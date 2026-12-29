@@ -20,10 +20,12 @@ import { outlineClasses } from './outlines.js';
 import { prepInput, prepTerrain, runRadius, shownAreas, chunkSurface, skirtLayout, pieceIndex, pickLevel, movingPr } from './terrainprep.js';
 import { simplifyRun, simplifyPath3 } from './simplify.js';
 import { shadowMap } from './maplayers.js';
-import { borderLoop, borderOffsets, borderPlace, coarseAt, holeBox, surroundZ, seamStrip, smoothstep, FEATHER } from './seam.js';
+import { borderLoop, borderOffsets, coarseAt, holeBox, surroundZ, seamStrip } from './seam.js';
 import { clearance, nextSeen, fade, stale, HIDE_DEPTH } from './sightline.js';
 import { COLORS, ZONES, fmtAge, DEFAULT_ANTIALIAS } from './mapstyle.js';
 import { slopeTilt, tiltReach } from './slope.js';
+import { NearForest, REACH } from './nearforest.js';
+import { LANDSCAPE_GLSL, TILE } from './landscape.js';
 // the app's other screens take these from ./mapstyle.js, so they need not load this file (and three.js) to start
 export { COLORS, ZONES, fmtAge };
 
@@ -36,13 +38,13 @@ const POI_STYLE = {
 
 // Automatic quality steps, best first: pixel ratio cap, share of trees drawn, how far from the camera lifts are
 // animated and their chairs and cabins drawn at all, within what distance those are drawn in full detail (metres),
-// and how many screen pixels of height error the far ground may have (coarser pieces far away). Detail goes first,
-// sharpness last: a step down lowers the far detail before it softens the picture.
+// how many screen pixels of height error the far ground may have (coarser pieces far away), and whether the ground's
+// finest patterns are painted (src/landscape.js). Detail goes first, sharpness last: a step down lowers the far detail before it softens the picture.
 const QUALITY = [
-  { pr: 2, trees: 1, lifts: 4500, near: 480, lod: 2 },
-  { pr: 2, trees: 0.75, lifts: 3500, near: 420, lod: 3 },
-  { pr: 1.5, trees: 0.5, lifts: 2500, near: 340, lod: 4 },
-  { pr: 1, trees: 0.3, lifts: 1600, near: 260, lod: 6 },
+  { pr: 2, trees: 1, lifts: 4500, near: 480, lod: 2, detail: 1 },
+  { pr: 2, trees: 0.75, lifts: 3500, near: 420, lod: 3, detail: 1 },
+  { pr: 1.5, trees: 0.5, lifts: 2500, near: 340, lod: 4, detail: 0 },
+  { pr: 1, trees: 0.3, lifts: 1600, near: 260, lod: 6, detail: 0 },
 ];
 // While the map moves, it is drawn at this share of its sharpness (never below 1x) and drawn sharp again once it
 // stops; only on screens drawn sharper than 1.2x, where it saves the most and shows the least.
@@ -59,35 +61,13 @@ const UP = new THREE.Vector3(0, 1, 0);
 // real line speeds of the carriers other than chairs (m/s)
 const CARRIER_SPEED = { cabin: 5, bar: 2.5, platter: 2.5, rope: 1.8, pad: 0.8 };
 
-// The land round the map, from its land cover file (SkiMap.landUniforms): forest where ESA's map has trees, snow on open
-// ground (fields, clearings: winter), ice on lakes, rock where the ground is bare. The cover is a share per 140 m cell;
-// a soft two-scale noise wobbles the line between forest and field so edges look natural instead of following the grid,
-// and far away (where the wobble is smaller than a pixel) the shares simply blend. c: the ground's colour without land
-// cover (height bands and rock); lp: local metres from the map's corner; alt: height in the mesh's units.
-const LAND_GLSL = `
-uniform sampler2D uLand;
-uniform float uHasLand, uLandC, uLandTl;
-uniform vec2 uLandO, uLandS, uMapO, uMapS;
-uniform vec3 cLOpen, cLIce, cLRock;
-float landHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-float landNoise(vec2 p) {
-  vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
-  return mix(mix(landHash(i), landHash(i + vec2(1.0, 0.0)), f.x), mix(landHash(i + vec2(0.0, 1.0)), landHash(i + vec2(1.0, 1.0)), f.x), f.y);
-}
-float landEdge(float share, float n) {
-  float t = share + n * 0.9 * min(1.0, share * (1.0 - share) * 4.0 + 0.15);   // wobble only where forest and field mix
-  float w = max(fwidth(t) * 0.75, 0.05);
-  return smoothstep(0.5 - w, 0.5 + w, t);
-}
-vec3 landColour(vec3 c, vec2 lp, float alt) {
-  vec4 L = uHasLand > 0.5 ? texture2D(uLand, (lp - uLandO + 0.5 * uLandC) / uLandS) : vec4(1.0, 0.0, 0.0, 1.0);
-  float n = landNoise(lp / 55.0) * 0.65 + landNoise(lp / 17.0) * 0.35 - 0.5;
-  if (alt <= uLandTl + 60.0) {
-    c = mix(cLOpen, c, landEdge(L.r, n));
-    c = mix(c, cLIce, landEdge(L.g, -n) * step(0.02, L.g));
-  }
-  return mix(c, cLRock, L.b * 0.85);
-}`;
+// after the lighting: the finely shaped normal, and sun and shade. With a coloured layer on (setLayer) the ground keeps
+// its plain light, so a colour reads the same everywhere on the mountain.
+const landLit = (sh) => {
+  sh.fragmentShader = sh.fragmentShader
+    .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nif (uOvMode == 0) normal = normalize((viewMatrix * vec4(gN, 0.0)).xyz);')
+    .replace('#include <aomap_fragment>', '#include <aomap_fragment>\nif (uOvMode == 0) { reflectedLight.directDiffuse = landLight(reflectedLight.directDiffuse, reflectedLight.indirectDiffuse); reflectedLight.indirectDiffuse = vec3(0.0); }');
+};
 
 /**
  * The weather and ground layers (setLayer, src/maplayers.js): the ground's own colour mixed with the layer's, the same
@@ -119,6 +99,24 @@ vec3 layerColour(vec3 c, vec3 p, vec3 n) {
   }
   return c;
 }`;
+
+// how far away the haze starts and where it hides everything (metres)
+const HAZE = [9500, 24000];
+
+/** The sky: the haze's own colour at the horizon, so far mountains melt into it, and a deeper blue higher up. */
+function skyDome(haze) {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(30000, 24, 12), new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false, fog: false,
+    uniforms: { uHaze: { value: haze }, uTop: { value: new THREE.Color('#3f7fc4') }, uBlue: { value: 1 } },
+    vertexShader: 'varying vec3 vDir; void main() { vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: `varying vec3 vDir; uniform vec3 uHaze, uTop; uniform float uBlue;
+void main() { gl_FragColor = vec4(mix(uHaze, uTop, smoothstep(0.0, 0.55, normalize(vDir).y) * uBlue), 1.0);
+#include <colorspace_fragment>
+}`,
+  }));
+  m.frustumCulled = false;
+  return m;
+}
 
 export class SkiMap {
   /**
@@ -181,7 +179,8 @@ export class SkiMap {
       const s = (this.scene = new THREE.Scene());
       this.sky = new THREE.Color('#b9d7f0');
       s.background = this.sky.clone();
-      s.fog = new THREE.Fog('#b9d7f0', 7000, 21000);
+      s.fog = new THREE.Fog('#b9d7f0', HAZE[0], HAZE[1]);
+      s.add((this.dome = skyDome(s.fog.color)));
       s.add(new THREE.HemisphereLight('#ffffff', '#8fa3b8', 0.95));
       const sun = new THREE.DirectionalLight('#fff3df', 2.3);
       sun.position.set(-0.6, 0.8, 0.45);
@@ -321,7 +320,7 @@ export class SkiMap {
       o.geometry?.dispose(); if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach((x) => x.dispose());
       for (const g of o.userData?.geos || []) g?.dispose();      // coarser ground pieces not drawn right now
     });
-    this.groundTex?.dispose(); this.zoneTex?.dispose(); this.canopyTex?.dispose(); this.landTex?.dispose(); this._layerU?.uOvRamp.value.dispose(); this._layerU?.uOvShade.value.dispose();
+    this.groundTex?.dispose(); this.zoneTex?.dispose(); this.canopyTex?.dispose(); this.landTex?.dispose(); this.reliefTex?.dispose(); this.noiseTex?.dispose(); this.crownTex?.dispose(); this.rockTex?.dispose(); this._layerU?.uOvRamp.value.dispose(); this._layerU?.uOvShade.value.dispose();
     this.renderer.dispose();
     this.renderer.forceContextLoss?.();
     this.renderer.domElement.remove();
@@ -461,19 +460,27 @@ export class SkiMap {
    */
   landUniforms() {
     if (this._landU) return this._landU;
-    const land = this.land, sr = this.resort.surround, { nx, ny, cell } = this.resort.grid;
+    const land = this.land, sr = this.resort.surround;
     const tex = new THREE.DataTexture(land ? land.rgba : new Uint8Array([255, 0, 0, 255]), land ? land.nx : 1, land ? land.ny : 1, THREE.RGBAFormat, THREE.UnsignedByteType);
     tex.minFilter = THREE.LinearFilter; tex.magFilter = THREE.LinearFilter; tex.needsUpdate = true;
     this.landTex = tex;
     const lin = (r, g, b) => new THREE.Color().setRGB(r / 255, g / 255, b / 255, THREE.SRGBColorSpace);
+    const pattern = (data) => {
+      const p = new THREE.DataTexture(data, TILE, TILE, THREE.RGBAFormat, THREE.UnsignedByteType);
+      p.wrapS = p.wrapT = THREE.RepeatWrapping; p.minFilter = THREE.LinearMipmapLinearFilter; p.magFilter = THREE.LinearFilter; p.generateMipmaps = true;
+      p.needsUpdate = true;
+      return p;
+    };
     this._landU = {
       uLand: { value: tex }, uHasLand: { value: land ? 1 : 0 },
       // texel centres: point (i, j) of the surrounding grid is at local metres (x0 + i * cell, y0 + j * cell)
       uLandO: { value: new THREE.Vector2(sr ? sr.x0 : 0, sr ? sr.y0 : 0) }, uLandC: { value: sr ? sr.cell : 1 },
       uLandS: { value: new THREE.Vector2(land ? land.nx * sr.cell : 1, land ? land.ny * sr.cell : 1) },
-      uMapO: { value: new THREE.Vector2(this.geo.W / 2, this.geo.H / 2) }, uMapS: { value: new THREE.Vector2((nx - 1) * cell, (ny - 1) * cell) },
+      uMapO: { value: new THREE.Vector2(this.geo.W / 2, this.geo.H / 2) },
       uLandTl: { value: (this.resort.treeline || 1300) - this.resort.grid.zmin },
-      cLOpen: { value: lin(228, 235, 240) }, cLIce: { value: lin(196, 212, 222) }, cLRock: { value: lin(124, 132, 141) },
+      uNoise: { value: (this.noiseTex = pattern(this.prep.patterns.noise)) }, uCrown: { value: (this.crownTex = pattern(this.prep.patterns.crown)) }, uRock: { value: (this.rockTex = pattern(this.prep.patterns.rock)) },
+      uDetail: (this.landDetail = { value: QUALITY[this.q || 0].detail }), cSnow: { value: lin(246, 250, 253) },
+      uNear: (this.nearAt = { value: new THREE.Vector3() }),   // where the thick forest close by stands (updateNearTrees): x, z, radius
     };
     return this._landU;
   }
@@ -516,6 +523,7 @@ export class SkiMap {
       U.uOvShade.value = tex; old.dispose();
     }
     if (this.trees) this.trees.visible = this.treesShown();
+    this.hideNearTrees();
     this.needsRender = true;
   }
 
@@ -524,8 +532,7 @@ export class SkiMap {
    * the snow, glade and zone shapes are stored as distance fields: each pixel holds how far it is
    * from the nearest edge. The graphics chip draws the edge exactly where that distance is zero, so
    * runs, glades and zones have smooth, crisp edges at any zoom from a small image (about half a mesh
-   * cell a pixel). Forest bands, alpine snow and rock are worked out per pixel from the height and
-   * steepness of the ground itself. Same palette as before.
+   * cell a pixel). Everything between them (snow, rock, forest, lakes) is painted by src/landscape.js.
    */
   groundMaterial(zmin) {
     const { nx, ny, cell } = this.resort.grid, geo = this.geo;
@@ -543,21 +550,22 @@ export class SkiMap {
     const canopyTex = new THREE.DataTexture(cv ? cv.cover : new Uint8Array([255]), cv ? cv.w : 1, cv ? cv.h : 1, THREE.RedFormat, THREE.UnsignedByteType);
     canopyTex.internalFormat = 'R8'; canopyTex.minFilter = THREE.LinearFilter; canopyTex.magFilter = THREE.LinearFilter; canopyTex.needsUpdate = true;
     this.canopyTex = canopyTex;
+    // ridges, hollows, shadows and level ground (src/landscape.js), one pixel per height point
+    const reliefTex = new THREE.DataTexture(this.prep.relief, nx, ny, THREE.RGBAFormat, THREE.UnsignedByteType);
+    reliefTex.minFilter = THREE.LinearMipmapLinearFilter; reliefTex.magFilter = THREE.LinearFilter; reliefTex.generateMipmaps = true; reliefTex.needsUpdate = true;
+    this.reliefTex = reliefTex;
 
     const lin = (r, g, b) => new THREE.Color().setRGB(r / 255, g / 255, b / 255, THREE.SRGBColorSpace);
     const Z = ['free', 'extreme', 'sled', 'race', 'learn', 'family', 'slow', 'park'].map((k) => lin(...ZONES[k].rgb));
-    const tl = (this.resort.treeline || 1300) - zmin;                // treeline in the mesh's height units
     // depth bias (pickLods): the ground is pushed back a little in depth, never moved on screen, so a run line floating
     // above the snow is never hidden by a coarser far piece. x: share of the distance in 3D; y: metres in 2D.
     this.groundBias = { value: new THREE.Vector2() };
     const U = {
       uBias: this.groundBias,
       uField: { value: fieldTex }, uZone: { value: zoneTex }, uCanopy: { value: canopyTex }, uHasCanopy: { value: cv ? 1 : 0 },
-      cOpen: { value: lin(228, 235, 240) }, ...this.landUniforms(),
+      uRelief: { value: reliefTex }, ...this.landUniforms(),
       uOrigin: { value: new THREE.Vector2(geo.W / 2, geo.H / 2) }, uSize: { value: new THREE.Vector2(W, H) },
-      uTl: { value: tl }, uCell: { value: cell },
-      cSnow: { value: lin(246, 250, 253) }, cGlade: { value: lin(176, 205, 190) }, cRock: { value: lin(124, 132, 141) }, cAlpine: { value: lin(226, 234, 240) },
-      cHigh: { value: lin(150, 182, 176) }, cMid: { value: lin(44, 104, 80) }, cLow: { value: lin(52, 122, 78) }, cValley: { value: lin(0x6a, 0x9a, 0x68) }, cZone: { value: Z },
+      uGrid: { value: new THREE.Vector2(nx, ny) }, cGlade: { value: lin(196, 216, 206) }, cZone: { value: Z },
       ...this.layerUniforms(),
     };
     const mat = new THREE.MeshLambertMaterial();
@@ -575,63 +583,49 @@ varying vec3 vGPos;
 varying vec3 vGNrm;
 uniform sampler2D uField;
 uniform sampler2D uCanopy;
+uniform sampler2D uRelief;
 uniform float uHasCanopy;
-uniform vec3 cOpen;
-${LAND_GLSL}
+${LANDSCAPE_GLSL}
 ${LAYER_GLSL}
 uniform highp usampler2D uZone;
-uniform vec2 uOrigin, uSize;
-uniform float uTl, uCell;
-uniform vec3 cSnow, cGlade, cRock, cAlpine, cHigh, cMid, cLow, cValley, cZone[8];
+uniform vec2 uOrigin, uSize, uGrid;
+uniform vec3 cGlade, cZone[8];
 // crisp but anti-aliased edge where a field crosses 0.5
 float edgeOf(float f, float fw) { float w = max(fw * 0.5, 0.002); return smoothstep(0.5 - w, 0.5 + w, f); }
 vec3 groundColour() {
   vec2 uv = vec2((vGPos.x + uOrigin.x) / uSize.x, (uOrigin.y - vGPos.z) / uSize.y);
   vec4 f = texture2D(uField, uv);
   vec3 fw = fwidth(f.rgb);
-  float cv = texture2D(uCanopy, uv).r, cvw = max(fwidth(cv) * 0.6, 0.03);   // tree cover, with a crisp forest edge
   float hu = (vGPos.x - vGPos.z) / 9.0, hw = fwidth(hu);
-  float alt = vGPos.y;
-  vec3 n = normalize(vGNrm);
-  float relief = 1.2 * sqrt(max(0.0, 1.0 - n.y * n.y)) / max(n.y, 0.05);   // rise over run, as the old per-triangle measure
-  bool alpine = alt > uTl + 60.0;
-  // forest bands by height, blended over ~40 m; alpine snow above the treeline; rock on steep ground
-  // low ground (more than 820 m below the treeline) turns a lighter valley green, exactly as buildSurround colours the
-  // land around the map, so low hills do not sit as a dark square in lighter land
-  vec3 low = mix(cLow, cValley, clamp((uTl - 820.0 - alt) / 250.0, 0.0, 1.0));
-  vec3 c = alt > uTl - 260.0 ? mix(cHigh, cAlpine, smoothstep(uTl + 40.0, uTl + 80.0, alt))
-                             : mix(mix(low, cMid, smoothstep(uTl - 460.0, uTl - 420.0, alt)), cHigh, smoothstep(uTl - 280.0, uTl - 240.0, alt));
-  // with real tree cover: forest only where the trees are; clearings and meadows below the treeline are snow
-  vec3 band = c;
-  if (uHasCanopy > 0.5 && !alpine) c = mix(cOpen, c, smoothstep(0.45 - cvw, 0.45 + cvw, cv));
-  // Near the map's edge the fine pattern fades into the coarse land around it, coloured exactly as buildSurround colours
-  // the surrounding land, so forest, snowy fields, lakes and rock carry on across the edge instead of stopping at it.
-  // Without a land cover file the coarse land is forest (as the surrounding land is drawn then).
-  {
-    vec2 lp = vec2(vGPos.x + uOrigin.x, uOrigin.y - vGPos.z);                  // local metres from the map's corner
-    float edge = min(min(lp.x, uSize.x - lp.x), min(lp.y, uSize.y - lp.y));
-    float k = smoothstep(60.0, 420.0, edge);
-    if (k < 1.0) c = mix(landColour(band, lp, alt), c, k);
-  }
-  c = mix(c, alt > uTl + 60.0 ? cSnow : cGlade, edgeOf(f.g, fw.g));
-  c = mix(c, cRock, smoothstep(-0.06, 0.06, relief - (alpine ? 0.7 : 0.95)));
-  float s = edgeOf(f.r, fw.r);
-  c = mix(c, cSnow, s);
+  float s = edgeOf(f.r, fw.r), glade = edgeOf(f.g, fw.g) * (1.0 - s);
+  vec3 relief = texture2D(uRelief, (uv * (uGrid - 1.0) + 0.5) / uGrid).rgb;
+  // the real tree cover where the map has it; near the map's edge it gives way to the coarser land cover of the land
+  // around (as that land is drawn), so forest, fields, lakes and rock carry on across the edge
+  vec2 lp = uv * uSize;
+  vec3 land = landCover(lp);
+  float k = smoothstep(60.0, 420.0, min(min(lp.x, uSize.x - lp.x), min(lp.y, uSize.y - lp.y)));
+  float forest = mix(land.r, uHasCanopy > 0.5 ? texture2D(uCanopy, uv).r : 1.0, k);
+  // a lake is where the land cover has water and the ground is dead level: its shore comes from the heights
+  float water = mix(land.g, smoothstep(0.08, 0.3, land.g) * relief.b, k);
+  relief = mix(vec3(0.5, 1.0, 0.0), relief, k);
+  vec3 c = landscape(vGPos, normalize(vGNrm), forest * (1.0 - glade * 0.6), water, land.b * uHasLand, relief, s);
+  c = mix(c, cGlade, glade * 0.7 * (1.0 - smoothstep(uLandTl + 30.0, uLandTl + 90.0, vGPos.y)));
   uint code = texture(uZone, uv).r;
   uint zn = code & 15u;
   if (zn > 0u) {
-    float k = edgeOf(f.b, fw.b) * ((code & 16u) > 0u ? 1.0 : s);
+    float tint = edgeOf(f.b, fw.b) * ((code & 16u) > 0u ? 1.0 : s);
     if (zn <= 2u) {            // freeride and extreme terrain: diagonal hatching
       float u = hu, w = min(hw * 0.6, 0.2);   // a stripe every ~6 m
       float t = fract(u);
       // thin stripes up close; from far away (stripes below a pixel) an even lighter tint instead
-      k *= mix(smoothstep(0.6 - w, 0.6 + w, t) * (1.0 - smoothstep(0.95 - w, 0.95 + w, t)), 0.35, smoothstep(0.15, 0.4, hw));
+      tint *= mix(smoothstep(0.6 - w, 0.6 + w, t) * (1.0 - smoothstep(0.95 - w, 0.95 + w, t)), 0.35, smoothstep(0.15, 0.4, hw));
     }
-    c = mix(c, cZone[zn - 1u], k);
+    c = mix(c, cZone[zn - 1u], tint);
   }
   return c;
 }`)
         .replace('#include <map_fragment>', 'diffuseColor.rgb = layerColour(groundColour(), vGPos, normalize(vGNrm));');
+      landLit(sh);
     };
     return mat;
   }
@@ -652,22 +646,7 @@ vec3 groundColour() {
     const { d } = borderOffsets(loop, (p) => D.pos[(p.j * G.nx + p.i) * 3 + 1] + zmin, (x, y) => coarseAt(sr, sh, x, y));
     const box = holeBox(sr, geo.W, geo.H);
     const inside = (x, y) => this.surfaceZ(x, y);
-    const pos = new Float32Array(nx * ny * 3), col = new Float32Array(nx * ny * 3);
-    const low = new THREE.Color('#6a9a68'), band = new THREE.Color('rgb(52,122,78)'), mid = new THREE.Color('rgb(44,104,80)'), high = new THREE.Color('rgb(150,182,176)'), c = new THREE.Color();
-    const tl = this.resort.treeline || 1300;
-    const rock = new THREE.Color().setRGB(124 / 255, 132 / 255, 141 / 255, THREE.SRGBColorSpace);
-    // same forest bands as the detailed map so the border between the two doesn't show, and near the border rock on
-    // steep ground as the detailed map has it (groundMaterial), fading out with the height correction (further out
-    // the coarse mesh is too coarse for it: grey blotches). up: the up part of the point's normal; near: 1 at the
-    // border, 0 from FEATHER metres out.
-    // (forest, snowy fields, lakes and bare rock from the land cover file are added per pixel by the material below)
-    const colour = (z, up, near, out, o) => {
-      if (z > tl + 60) c.setRGB(0.76, 0.81, 0.85); else if (z > tl - 260) c.copy(high); else if (z > tl - 440) c.copy(mid); else c.copy(band).lerp(low, Math.min(1, Math.max(0, (tl - 820 - z) / 250)));
-
-      const relief = (1.2 * Math.sqrt(Math.max(0, 1 - up * up))) / Math.max(up, 0.05);
-      if (near > 0) c.lerp(rock, near * smoothstep(-0.15, 0.15, relief - (z > tl + 60 ? 0.7 : 0.95)));
-      out[o * 3] = c.r; out[o * 3 + 1] = c.g; out[o * 3 + 2] = c.b;
-    };
+    const pos = new Float32Array(nx * ny * 3);
     for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
       const o = j * nx + i, x = x0 + i * cell, y = y0 + j * cell;
       const z = surroundZ(loop, d, x, y, sh[o] + sr.zmin, inside);
@@ -677,41 +656,34 @@ vec3 groundColour() {
     // the cells round and under the detailed map are left out (the strip below fills the space to its edge)
     const hidden = (i, j) => i >= box.i0 && i < box.i1 && j >= box.j0 && j < box.j1;
     const S = chunkSurface(pos, nx, ny, { C: 32, steps: [1, 2, 4], skip: hidden });
-    for (let o = 0; o < nx * ny; o++) {
-      const { out } = borderPlace(geo.W, geo.H, x0 + (o % nx) * cell, y0 + Math.floor(o / nx) * cell);
-      colour(pos[o * 3 + 1] + zmin, S.nrm[o * 3 + 1], 1 - smoothstep(0, FEATHER, out), col, o);
-    }
-    const C = new Float32Array(S.pos.length);
-    C.set(col);
-    for (let k = 0; k < S.skirtSrc.length; k++) { const v = nx * ny + k, o = S.skirtSrc[k]; C[v * 3] = col[o * 3]; C[v * 3 + 1] = col[o * 3 + 1]; C[v * 3 + 2] = col[o * 3 + 2]; }
-    const attrs = { position: new THREE.BufferAttribute(S.pos, 3), normal: new THREE.BufferAttribute(S.nrm, 3), color: new THREE.BufferAttribute(C, 3) };
-    const mat = new THREE.MeshLambertMaterial({ vertexColors: true });
-    // forest, snowy fields, lakes and bare rock from the land cover, per pixel (landColour, shared with the map's edge)
-    const land = !!this.land, U = { ...(land ? this.landUniforms() : {}), ...this.layerUniforms() };
+    const attrs = { position: new THREE.BufferAttribute(S.pos, 3), normal: new THREE.BufferAttribute(S.nrm, 3) };
+    const mat = new THREE.MeshLambertMaterial();
+    // forest, snowy fields, lakes and rock from the land cover, per pixel, as on the detailed map (src/landscape.js)
+    const U = { ...this.landUniforms(), ...this.layerUniforms() };
     mat.onBeforeCompile = (sh) => {
       Object.assign(sh.uniforms, U);
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vLPos;\nvarying vec3 vLNrm;')
         .replace('#include <begin_vertex>', '#include <begin_vertex>\nvLPos = position;\nvLNrm = normal;');
-      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vLPos;\nvarying vec3 vLNrm;\n${land ? LAND_GLSL : ''}\n${LAYER_GLSL}`)
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vLPos;\nvarying vec3 vLNrm;\n${LANDSCAPE_GLSL}\n${LAYER_GLSL}`)
         .replace('#include <color_fragment>', `#include <color_fragment>
-${land ? 'diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y - vLPos.z), vLPos.y);' : ''}
+vec3 land = landCover(vec2(vLPos.x + uMapO.x, uMapO.y - vLPos.z));
+diffuseColor.rgb = landscape(vLPos, normalize(vLNrm), land.r, land.g, land.b * uHasLand, vec3(0.5, 1.0, 0.0), 0.0);
 diffuseColor.rgb = layerColour(diffuseColor.rgb, vLPos, normalize(vLNrm));`);
+      landLit(sh);
     };
-    mat.customProgramCacheKey = () => (land ? 'land' : 'plainland');
+    mat.customProgramCacheKey = () => 'land';
     this.surroundGroup = this.piecesOf(S, attrs, new THREE.BufferAttribute(S.index, 1), mat);
     this.scene.add(this.surroundGroup);
     // the strip from the coarse mesh's hole to the detailed ground's edge: its inner points are the detailed ground's
     // own edge points (same place, height and shading), its outer points the coarse mesh's
     const st = seamStrip(sr, box, G.nx, G.ny, G.cell), n = st.verts.length;
-    const P = new Float32Array(n * 3), N = new Float32Array(n * 3), K = new Float32Array(n * 3);
+    const P = new Float32Array(n * 3), N = new Float32Array(n * 3);
     st.verts.forEach((v, k) => {
       const src = v.kind === 0 ? S : D;
       for (let a = 0; a < 3; a++) { P[k * 3 + a] = src.pos[v.o * 3 + a]; N[k * 3 + a] = src.nrm[v.o * 3 + a]; }
-      if (v.kind === 0) for (let a = 0; a < 3; a++) K[k * 3 + a] = col[v.o * 3 + a];
-      else colour(P[k * 3 + 1] + zmin, N[k * 3 + 1], 1, K, k);
     });
     const sg = new THREE.BufferGeometry();
-    sg.setAttribute('position', new THREE.BufferAttribute(P, 3)); sg.setAttribute('normal', new THREE.BufferAttribute(N, 3)); sg.setAttribute('color', new THREE.BufferAttribute(K, 3));
+    sg.setAttribute('position', new THREE.BufferAttribute(P, 3)); sg.setAttribute('normal', new THREE.BufferAttribute(N, 3));
     sg.setIndex(st.tris);
     sg.computeBoundingSphere();
     this.seam = new THREE.Mesh(sg, mat);
@@ -833,13 +805,19 @@ diffuseColor.rgb = layerColour(diffuseColor.rgb, vLPos, normalize(vLNrm));`);
     const treeMat = new THREE.MeshLambertMaterial({ stencilWrite: true, stencilWriteMask: 0, stencilRef: SEEN_BIT, stencilFuncMask: SEEN_BIT,
       stencilFunc: THREE.NotEqualStencilFunc, stencilFail: THREE.KeepStencilOp, stencilZFail: THREE.KeepStencilOp, stencilZPass: THREE.KeepStencilOp });
     // with a layer on, a tree takes the colour of the ground it stands on (its foot's height), so forests read as part of it
-    const LU = this.layerUniforms();
+    const LU = { ...this.layerUniforms() };
     treeMat.onBeforeCompile = (sh) => {
       Object.assign(sh.uniforms, LU);
-      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vTFoot;')
-        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvTFoot = instanceMatrix[3].xyz;');
-      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vTFoot;\n${LAYER_GLSL}`)
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vTFoot;\nvarying vec2 vTAt;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvTFoot = instanceMatrix[3].xyz;\nvTAt = vec2(position.y / 4.2, atan(position.z, position.x + 1e-4));');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vTFoot;\nvarying vec2 vTAt;\n${LAYER_GLSL}`)
         .replace('#include <color_fragment>', `#include <color_fragment>
+if (uOvMode == 0) {   // branches in layers, snow lying on top of each and shade under it (their average when far away)
+  float own = fract(dot(vTFoot.xz, vec2(0.137, 0.071))), b = vTAt.x * (5.0 + own * 2.0) + sin(vTAt.y * 3.0 + own * 40.0) * 0.16, w = fwidth(b);
+  float layer = mix(fract(b), 0.5, smoothstep(0.25, 0.7, w));
+  diffuseColor.rgb *= (0.50 + 0.85 * layer) * (0.55 + 0.6 * vTAt.x);
+  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.52, 0.68, 0.82), smoothstep(0.35, 0.95, 1.0 - layer + (own - 0.5) * 0.5) * 0.34);
+}
 if (uOvMode == 1) { vec4 o = texture2D(uOvRamp, vec2(clamp((vTFoot.y - uOvLo) / (uOvHi - uOvLo), 0.002, 0.998), 0.5)); diffuseColor.rgb = mix(diffuseColor.rgb, o.rgb * 0.82, o.a * 0.85); }`);
     };
     treeMat.customProgramCacheKey = () => 'tree';
@@ -850,7 +828,8 @@ if (uOvMode == 1) { vec4 o = texture2D(uOvRamp, vec2(clamp((vTFoot.y - uOvLo) / 
     const B = 5, bw = this.geo.W / B, bh = this.geo.H / B, lists = Array.from({ length: B * B }, () => []);
     for (const sp of spots) lists[Math.min(B - 1, Math.max(0, Math.floor(sp[1] / bh))) * B + Math.min(B - 1, Math.max(0, Math.floor(sp[0] / bw)))].push(sp);
     const m = new THREE.Matrix4(), qn = new THREE.Quaternion(), sc = new THREE.Vector3(), c = new THREE.Color();
-    const dark = new THREE.Color('#1f5a3c'), light = new THREE.Color('#2f7a4f'), frost = new THREE.Color('#dbe8e6');
+    const dark = new THREE.Color('#1d4534'), light = new THREE.Color('#3d7050'), frost = new THREE.Color('#c4d4da');
+    const tint = (p, r) => { const alt = p.y + zmin; return c.copy(dark).lerp(light, r).lerp(frost, alt > tl - 300 ? Math.min(0.2, (alt - (tl - 300)) / 800) : 0); };
     this.trees = new THREE.Group();
     for (const list of lists) {
       if (!list.length) continue;
@@ -863,9 +842,7 @@ if (uOvMode == 1) { vec4 o = texture2D(uOvRamp, vec2(clamp((vTFoot.y - uOvLo) / 
         if (tall) { const s = (tall * (0.85 + r * 0.3)) / 4.2; m.compose(p, qn, sc.set(s * 0.95, s, s * 0.95)); }
         else { const s = 2.6 + r * 1.5; m.compose(p, qn, sc.set(s * 1.3, s, s * 1.3)); }
         mesh.setMatrixAt(i, m);
-        const alt = p.y + this.resort.grid.zmin;
-        c.copy(dark).lerp(light, r).lerp(frost, alt > tl - 300 ? Math.min(0.75, (alt - (tl - 300)) / 200) : 0);
-        mesh.setColorAt(i, c);
+        mesh.setColorAt(i, tint(p, r));
       });
       mesh.computeBoundingSphere();
       mesh.userData.total = list.length;
@@ -873,6 +850,10 @@ if (uOvMode == 1) { vec4 o = texture2D(uOvRamp, vec2(clamp((vTFoot.y - uOvLo) / 
     }
     this.treeTotal = spots.length;
     this.scene.add(this.trees);
+    if (this.canopy) {
+      this.nearTrees = new NearForest({ canopy: this.canopy, mask, grid: this.resort.grid }, geo, treeMat, (x, y) => this.world(x, y), tint);
+      this.scene.add(this.nearTrees.mesh);
+    }
   }
 
   /**
@@ -891,6 +872,7 @@ if (uOvMode == 1) { vec4 o = texture2D(uOvRamp, vec2(clamp((vTFoot.y - uOvLo) / 
 
   /** Trees drawn per block: the quality step's share, thinned further with distance beyond TREES_FULL_M. */
   updateTrees() {
+    if (this.nearTrees) this.updateNearTrees();
     if (!this.trees?.visible) return;
     const share = QUALITY[this.q || 0].trees, cam = this.camera.position;
     for (const mesh of this.trees.children) {
@@ -898,6 +880,18 @@ if (uOvMode == 1) { vec4 o = texture2D(uOvRamp, vec2(clamp((vTFoot.y - uOvLo) / 
       const far = d <= TREES_FULL_M ? 1 : Math.max(FAR_TREES, TREES_FULL_M / d);
       mesh.count = Math.max(1, Math.floor(mesh.userData.total * share * far));
     }
+  }
+
+  /** Take the thick forest close by away until the next 3D frame decides. */
+  hideNearTrees() { if (this.nearTrees) { this.nearTrees.mesh.visible = false; this.nearAt.value.z = 0; } }
+
+  /** The thick forest close by (src/nearforest.js): in front of the camera, and only when it is near the ground. */
+  updateNearTrees() {
+    const N = this.nearTrees, cam = this.cam3.position, to = this.controls.target;
+    const far = cam.distanceTo(to), k = Math.min(1, REACH / far), x = cam.x + (to.x - cam.x) * k, z = cam.z + (to.z - cam.z) * k;
+    N.mesh.visible = this.treesShown() && !this.flight && !!QUALITY[this.q || 0].detail && cam.y - this.groundY(x, z) < 900 && this.geo.inBounds(...this.local(x, z));
+    this.nearAt.value.set(x, z, N.mesh.visible ? REACH : 0);
+    if (N.mesh.visible) N.follow(...this.local(x, z));
   }
 
   /** flat [x,y,...] polyline -> segment-pair world positions at `lift` metres above the snow */
@@ -1672,6 +1666,7 @@ if (uOvMode == 1) { vec4 o = texture2D(uOvRamp, vec2(clamp((vTFoot.y - uOvLo) / 
     }
     this.mode = mode;
     this.trees.visible = this.treesShown();
+    this.hideNearTrees();
     this.clamp2();
   }
 
@@ -2043,8 +2038,9 @@ if (uOvMode == 1) { vec4 o = texture2D(uOvRamp, vec2(clamp((vTFoot.y - uOvLo) / 
     this.scene.background.copy(fog.color);
     // Fully hidden from 16 km up (haze ends 1.5 km out); it thins quickly so the mountain resolves early.
     const thin = Math.min(1, k / 0.55), lf = Math.log(1500) + (Math.log(60000) - Math.log(1500)) * thin;
-    fog.near = 7000 * k;
-    fog.far = k >= 1 ? 21000 : Math.max(fog.near + 1, Math.exp(lf) * (1 - mix) + 21000 * mix);
+    fog.near = HAZE[0] * k;
+    fog.far = k >= 1 ? HAZE[1] : Math.max(fog.near + 1, Math.exp(lf) * (1 - mix) + HAZE[1] * mix);
+    this.dome.material.uniforms.uBlue.value = mix;
     this.overlay.style.opacity = String(Math.min(1, Math.max(0, (k - 0.75) / 0.25)));
   }
 
@@ -2102,6 +2098,7 @@ if (uOvMode == 1) { vec4 o = texture2D(uOvRamp, vec2(clamp((vTFoot.y - uOvLo) / 
     if (this.saver) q = QUALITY.length - 1;
     this.q = Math.max(0, Math.min(QUALITY.length - 1, q));
     this.needsRender = true;
+    if (this.landDetail) this.landDetail.value = QUALITY[this.q].detail;
     if (this.perf) this.perf.q = this.q;
     this.resize();
   }
@@ -2174,6 +2171,8 @@ if (uOvMode == 1) { vec4 o = texture2D(uOvRamp, vec2(clamp((vTFoot.y - uOvLo) / 
       if (now0 - (this.liftAt || 0) >= liftGap) { liftsMoved = this.animateLifts(this.t) > 0; this.liftAt = now0; }
     } else if (this.carriersShown) { this.animateLifts(this.t, true); liftsMoved = true; }
     if (now0 - (this.glowAt || 0) > 60000) this.updateGlow();
+    this.dome.visible = is3;
+    this.dome.position.copy(this.cam3.position);
     if (is3) this.updateTrees();
     // Avatars and markers are scaled with distance so they stay readable at mountain scale.
     // They grow as you zoom out so they stay findable, up to a cap (about 45 m tall for a

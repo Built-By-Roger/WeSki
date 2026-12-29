@@ -3,6 +3,8 @@
 // background worker (src/terrain.worker.js, while the map opens) and on the main thread (tests, or no worker).
 // Everything it returns is a typed array, so the worker hands it over without copying.
 
+import { patterns, reliefMap } from './landscape.js';
+
 export const CHUNK = 64;              // cells per ground piece side
 export const LOD_STEPS = [1, 2, 4, 8]; // every 1st, 2nd, 4th or 8th height in a piece
 
@@ -337,10 +339,10 @@ export function prepTerrain(R) {
   }
   const surface = chunkSurface(pos, nx, ny);
   const fields = groundFields(R);
-  return { mask, surface, fields };
+  return { mask, surface, fields, relief: reliefMap(h, nx, ny, cell), patterns: patterns() };
 }
 
 /** The typed arrays in a prepTerrain result, to hand over from a worker without copying. */
 export function prepBuffers(p) {
-  return [p.mask.buffer, p.surface.pos.buffer, p.surface.nrm.buffer, p.surface.index.buffer, p.surface.skirtSrc.buffer, p.fields.field.buffer, p.fields.zc.buffer];
+  return [p.mask.buffer, p.surface.pos.buffer, p.surface.nrm.buffer, p.surface.index.buffer, p.surface.skirtSrc.buffer, p.fields.field.buffer, p.fields.zc.buffer, p.relief.buffer, ...Object.values(p.patterns).map((a) => a.buffer)];
 }
