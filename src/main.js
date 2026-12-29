@@ -3572,7 +3572,7 @@ function liveSummary() {
   if (!st) return t('Loading…');
   if (st.assumed) return t('No live status for this mountain');
   const c = liveCounts(st);
-  return `${t('{0} of {1} lifts open', c.lifts.open, c.lifts.all)} · ${t('{0} of {1} runs open', c.trails.open, c.trails.all)}`;
+  return [c.lifts.all && t('{0} of {1} lifts open', c.lifts.open, c.lifts.all), c.trails.all && t('{0} of {1} runs open', c.trails.open, c.trails.all)].filter(Boolean).join(' · ') || t('Status not clear');
 }
 
 /** Where the status comes from, with the credits a source asks for (LiftRadar is CC BY 4.0: it and the site it read). */
@@ -3598,7 +3598,7 @@ function sheetLiveStatus() {
     const rank = (x) => STATES.indexOf(x.state);
     return [...items].sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name)).map((x) => `<div class="list-item"><div class="grow"><div class="t" style="font-weight:600" translate="no">${esc(x.name)}</div>${x.area ? `<div class="sub" translate="no">${esc(x.area)}</div>` : ''}</div><span class="sub"><b>${esc(t(STATE_LABEL[x.state]))}</b>${kind === 'trail' && x.groomed ? ` · ${esc(t('Groomed'))}` : ''}</span></div>`).join('') || '<p class="sub">None</p>';
   };
-  return [title, `<p class="sub">${esc(liveSummary())}</p><p class="note">${esc(t('Updated {0}, local time at the mountain', when))}</p>
+  return [title, `<p class="sub">${esc(liveSummary())}</p><p class="note">${esc(t(st.readOnly ? 'Read by LiftRadar at {0}, local time at the mountain. The resort’s report gives no time.' : 'Updated {0}, local time at the mountain', when))}</p>
     <div class="card"><div class="rowf"><div class="grow"><h4>Show the resort’s closures on the map</h4></div><label class="switch"><input type="checkbox" id="f-live-map" ${liveOnMap() ? 'checked' : ''} /><i></i></label></div>
       <div class="divide"></div>
       <div class="rowf"><div class="grow"><h4>Plan directions around the resort’s closures</h4><div class="sub">Off by default: a lift or run the resort reports closed is drawn grey, but directions still use it unless you switch this on. Your own closures always count.</div></div><label class="switch"><input type="checkbox" id="f-live-route" ${liveInRoutes() ? 'checked' : ''} /><i></i></label></div></div>
