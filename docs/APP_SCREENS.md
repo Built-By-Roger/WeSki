@@ -15,6 +15,26 @@ no saved day at that mountain: the owner's rule), More (menu) with two sub-scree
 advanced (the test mode is now "Simulated location" there, with an orange Simulation badge in the header), Map legend,
 Mountain weather (Summit/Base and Today/7 days switches, "More conditions" folds).
 
+## Ski days in and out as files (#1024)
+
+A card at the end of History imports GPX files (several at once) and exports all days; a saved day has "Export this day".
+Reading, writing and the rules are in `src/dayfiles.js`, the screens in `src/dayfilesui.js`, the browser test in
+`tests/smoke/dayfiles.mjs`. What is kept and sent: `docs/PRIVACY_DATA.md`.
+- Runs, lifts and totals of another app's file come from our own tracker (`src/tracker.js`) with the mountain's own ground
+  and lifts, so they can differ from what the other app showed. The mountain is found from the positions. A pause over 6
+  hours starts another day; points 10 to 30 seconds apart get points in between, or the tracker could not tell a lift from
+  a run; points further apart than that are not counted as travel, as on a live day.
+- Our own export carries the tracker's marks (run, lift) in GPX's place for extras, so it gives the same totals on another
+  phone. Saved directions and the group are not in the file. Exports are cut into files of 40 MB at most.
+- A day is not added again when its id is saved already, or when saved days together cover at least half of its
+  time. A longer file of a day already saved from a shorter one is refused with a message: an import never writes over a
+  saved day.
+- The file picker names the types it accepts, so an iPhone does not offer the camera or photos.
+- A day away from every map is saved with `origin` (where its metres are counted from) and listed in the History of every
+  mountain, without a replay. Its heights are the file's own and it knows no lifts, so its totals are rougher.
+- A file is saved through the phone's share sheet, on a computer as a download, in the Android app through our own small
+  plugin (`ios-beta/ShareFilePlugin.java`). Not tried on a real phone.
+
 ## Start screen and globe
 
 Start screen (owner's mock-up, 2026-11-17; title and pull-up from 2026-11-23, #83): no logo picture, "SkiWithMe" in

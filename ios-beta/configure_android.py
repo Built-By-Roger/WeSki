@@ -171,6 +171,14 @@ if DEPENDENCY not in text:
     text = text.replace("dependencies {\n", "dependencies {\n    " + DEPENDENCY + "\n")
     gradle.write_text(text)
 
+# Ski days saved as files (#1024): Android's web view can neither save a download nor open a share sheet, so a small plugin
+# of our own does, through the FileProvider that Capacitor's template already sets up for the cache folder.
+assert "${applicationId}.fileprovider" in manifest.read_text() and "<cache-path" in (res / "xml/file_paths.xml").read_text(), "FileProvider has changed"
+shutil.copyfile("ShareFilePlugin.java", java / "ShareFilePlugin.java")
+text = activity.read_text()
+assert text.count("super.onCreate(savedInstanceState);") == 1, "MainActivity has changed shape"
+activity.write_text(text.replace("super.onCreate(savedInstanceState);", "registerPlugin(ShareFilePlugin.class);\n        super.onCreate(savedInstanceState);"))
+
 background = res / "values/ic_launcher_background.xml"
 text, n = re.subn(r"#[0-9A-Fa-f]{6,8}", NAVY, background.read_text())
 assert n == 1, "launcher background colour not found"
