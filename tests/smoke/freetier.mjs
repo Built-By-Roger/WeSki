@@ -69,7 +69,6 @@ try {
   // three saved days at Jay Peak: today, three days ago, last month
   await page.evaluate(async () => {
     const day = (id, ago) => {
-      // not before midnight for today: in the first minute of a day "a minute ago" is yesterday, which is locked
       const start = ago ? Date.now() - ago * 864e5 - 60e3 : Math.max(Date.now() - 60e3, new Date().setHours(0, 0, 0, 0));
       return { id, resort: 'jay-peak', kind: 'solo', start, end: start + 3 * 3600e3, active: false, points: [], routes: [],
         stats: { runCount: 7, vert: 2100, skiDist: 12000, topSpeed: 18, avgSpeed: 9, skiTime: 5400, liftCount: 7, liftVert: 2100, liftDist: 9000, liftTime: 3000, runs: [] } };
@@ -91,16 +90,11 @@ try {
   await page.locator('#consent-ok').click();
   await page.locator('#start-panel').waitFor({ state: 'visible', timeout: 30000 });
 
-  // Start screen: History lists the earlier days locked
+  // Start screen: History lists every day, open
   await page.locator('#hist-btn').click();
   await page.locator('.mrow.day').first().waitFor({ state: 'visible', timeout: 10000 });
-  // "Simulate free tier" is only in a build with the testing switches (src/testtools.js); without them every day is open
-  if (!(await page.locator('.mrow.day.locked').count())) throw new Error('every saved day shows open: "Simulate free tier" is not in this build. Build with the testing switches first: VITE_TEST_TOOLS=1 npm run build:assets');
-  await page.locator('.mrow.day.locked').first().waitFor({ state: 'visible', timeout: 10000 });
-  if ((await page.locator('.mrow.day.locked').count()) !== 2) throw new Error('start-screen history should lock exactly the two earlier days');
+  if ((await page.locator('.mrow.day[data-act="start-day"]').count()) !== 3) throw new Error('start-screen history should list all three days, open');
   await shot('start-history');
-  await page.locator('.mrow.day.locked').first().click();
-  await expectUpsell('Unlock your saved ski days', 'start-history-upsell');
   await page.locator('#hist-btn').click();
 
   // the mountain's card: just the Download for offline button (the explanations are in More), and it needs the pass
@@ -112,6 +106,8 @@ try {
   await page.locator('#resort-card [data-act="download"]').waitFor({ state: 'visible', timeout: 15000 });
   if (await page.locator('#resort-card .card-offline .sub').count()) throw new Error('mountain card shows offline explanations again (they belong in More; the card keeps just the button)');
   await shot('start-card');
+  // "Simulate free tier" is only in a build with the testing switches (src/testtools.js); without them nothing needs a pass
+  if (!(await page.locator('#resort-card [data-act="download"] .pass-badge').count())) throw new Error('nothing needs a pass: "Simulate free tier" is not in this build. Build with the testing switches first: VITE_TEST_TOOLS=1 npm run build:assets');
   await page.locator('#resort-card [data-act="download"]').click();
   await expectUpsell('Download mountains for offline', 'start-card-upsell');
   await page.locator('[data-act="ski-here"][data-id="jay-peak"]').click({ timeout: 15000 });
@@ -130,19 +126,16 @@ try {
   await page.locator('#layer-panel [data-act="layer-off"]').click();
   await page.locator('#layer-panel').waitFor({ state: 'hidden', timeout: 5000 });
 
-  // History inside the mountain: today's day open, two locked cards under the unlock line
+  // History inside the mountain: every day is open without a pass, also the earlier ones
   await page.locator('[data-act="tab"][data-tab="history"]').click();
-  await page.locator('#sheet .lock-head').waitFor({ state: 'visible', timeout: 15000 });
-  if (!(await page.locator('#sheet .lock-head', { hasText: '2 ski days saved' }).count())) throw new Error('history should say "2 ski days saved"');
-  if ((await page.locator('#sheet .day-card.locked').count()) !== 2) throw new Error('history should show two locked cards');
-  if ((await page.locator('#sheet [data-act="open-session"]').count()) !== 1) throw new Error('today\'s saved day should stay open');
+  await page.locator('#sheet [data-act="open-session"]').first().waitFor({ state: 'visible', timeout: 15000 });
+  if ((await page.locator('#sheet [data-act="open-session"]').count()) !== 3) throw new Error('history should show all three days, open');
+  if (await page.locator('#sheet .pass-badge').count()) throw new Error('history should not ask for a pass');
   await shot('history');
-  await page.locator('#sheet .day-card.locked').first().click();
-  await expectUpsell('Unlock your saved ski days', 'history-upsell');
-  await page.locator('#sheet [data-act="open-session"]').click();
+  await page.locator('#sheet [data-act="open-session"][data-id="d-30"]').click();
   await page.locator('#sheet', { hasText: 'Replay on map' }).waitFor({ state: 'visible', timeout: 10000 });
 
-  // Forecast: the free taste (today and tomorrow at Jay Peak), the rest behind the pass
+  // Forecast: the free days at Jay Peak, the rest behind the pass
   await page.locator('[data-act="tab"][data-tab="forecast"]').click();
   await page.locator('#sheet .fc-lock').waitFor({ state: 'visible', timeout: 15000 });
   await page.locator('#sheet .fc-taste .fc-taste-day').first().waitFor({ state: 'visible', timeout: 30000 }).catch(() => {});
@@ -153,6 +146,9 @@ try {
 
   // Customize: on your own without a pass the costumes show locked and open the pass offer (#477)
   await page.locator('[data-act="tab"][data-tab="group"]:not(#group-pill)').click();
+  await page.locator('#sheet [data-act="create-group"]').waitFor({ state: 'visible', timeout: 15000 });
+  if (await page.locator('#sheet [data-act="create-group"] .pass-badge').count()) throw new Error('creating a group should not need a pass');
+  await shot('group');
   await page.locator('#sheet [data-act="open-sheet"][data-s="customize"]').click({ timeout: 15000 });
   await page.locator('#sheet [data-act="cust-tab"][data-v="outfit"]').click({ timeout: 10000 });
   await page.locator('#sheet [data-act="fun-locked"]').first().waitFor({ state: 'visible', timeout: 10000 });
@@ -206,10 +202,18 @@ try {
   await shot('layers-temperature');
   const days = page.locator('#layer-panel [data-act="layer-day"]');
   await days.nth(1).click();
-  await page.locator('#ly-hour').evaluate((e) => { e.value = 20; e.dispatchEvent(new globalThis.Event('input', { bubbles: true })); });
+  await page.locator('#ly-hour').evaluate((e) => { e.value = 20 * 60; for (const n of ['input', 'change']) e.dispatchEvent(new globalThis.Event(n, { bubbles: true })); });
   await days.nth(2).click();
-  const hour = await page.locator('#layer-panel').evaluate((e) => [e.querySelector('#ly-hour').value, e.querySelector('output').textContent].join());
-  if (hour !== '12,12p') throw new Error(`another day should show noon on the slider and beside it, not "${hour}"`);
+  const hour = await page.locator('#layer-panel').evaluate((e) => [e.querySelector('#ly-hour').value, e.querySelector('.ly-hour b').textContent].join());
+  if (hour !== '720,12:00p') throw new Error(`another day should show noon on the slider and beside it, not "${hour}"`);
+  // dragged away and back to where it was taken, the slider still goes along when the day is played
+  const bar = await page.locator('#ly-hour').boundingBox(), y = bar.y + bar.height / 2, x = bar.x + bar.width / 2;
+  await page.mouse.move(x, y); await page.mouse.down();
+  await page.mouse.move(x + 60, y, { steps: 4 }); await page.mouse.move(x, y, { steps: 4 }); await page.mouse.up();
+  const stood = +(await page.locator('#ly-hour').inputValue());
+  await page.locator('#layer-panel [data-act="layer-play"]').click();
+  await until(page, 'the slider to go along while the day is played', (v) => +globalThis.document.querySelector('#ly-hour').value > v + 20, stood, 10000);
+  await page.locator('#layer-panel [data-act="layer-play"]').click();
   await pick('wind');
   for (const [width, height] of [[320, 568], [375, 667], [390, 740], [390, 844], [390, 870]]) {
     await page.setViewportSize({ width, height });
@@ -235,6 +239,11 @@ try {
   await landed(page);
   await shot('layers-next-mountain');
   if ((await painted()).mode !== 0 || !(await page.locator('#layer-panel').isHidden())) throw new Error('the last mountain\'s layer is still on the next one');
+
+  // back from Apple's or Google's sign-in page on the way to creating a group: the mountain and its Group panel open again
+  await page.evaluate(() => sessionStorage.setItem('weski:reopen', JSON.stringify({ resort: 'jay-peak', at: Date.now() - 5 * 60e3, pin: null, group: true })));
+  await page.goto(ORIGIN);
+  await page.locator('#sheet [data-act="create-group"]').waitFor({ state: 'visible', timeout: 60000 });
 } catch (e) {
   problems.push(`free-tier smoke test stopped: ${e.message}`);
   if (page) await page.screenshot({ path: `${SHOT_DIR}/failure.png` }).catch(() => {});
@@ -245,5 +254,5 @@ if (problems.length) {
   console.error('Free-tier smoke test FAILED:\n' + problems.map((p) => ' - ' + p).join('\n'));
   process.exit(1);
 }
-console.log('Free-tier smoke test passed: locked days, forecast taste, offline download and their pass pop-ups, emergency free.');
+console.log('Free-tier smoke test passed: every saved day open, free forecast, offline download and their pass pop-ups, emergency free.');
 process.exit(0);

@@ -124,17 +124,51 @@ nothing from it goes into forecast scores, ratings or the map's lines.
 - **Which mountains:** `worker/liftradar-ids.json`, `{ "<our id>": ["<country>/<liftradar id>", ...] }`, made by
   `node tools/liftradar_ids.mjs <cache folder> [--report]`. A LiftRadar resort within 25 km is kept when at least two
   of its lifts, and at least 40% of them, match our map's lifts by name (the app's own matching). A big linked area can
-  keep several. On 2026-12-23: 167 of our 695 European mountains, from 188 LiftRadar resorts. A mountain with the
-  resort's own mtnpowder feed never uses LiftRadar. Rerun the tool after adding European mountains.
+  keep several. On 2026-12-29 (#1028): **274 of our 695 European mountains**, from 297 LiftRadar resorts (167 on
+  2026-12-23), so 290 mountains have live status with the 16 on the mtnpowder feed. That day 93 of the 274 had a report
+  with a time, younger than 36 hours; 160 were shown from a list without a report time (next point); 21 said "No live
+  status". A mountain with the resort's own
+  mtnpowder feed never uses LiftRadar. Rerun the tool after adding European mountains.
+- **Lists without a report time:** 177 of the 297 lists have `updated_at: null`. Then only LiftRadar's own reading time
+  (`fetched_at`) is known, so the 36 hours cannot show that the resort's report is old. The answer carries
+  `readOnly: true` and the sheet says "Read by LiftRadar at …" (string 3380). **For the owners to decide:** these lists
+  are shown, as they were at 101 of the mountains that had status before #1028.
+- **Why the other 421 have none** (`--report` lists each one): no LiftRadar resort with a list within 25 km (61), a
+  source closed to us or held back (86), only lift names from OpenStreetMap and no report (41), none of the lifts nearby
+  has a name on our map (130), or too few of them do (103). In that last group are parts of a big area that LiftRadar
+  lists as one, such as Brévent-Flégère (16 of Chamonix's 65 lifts): the 40% keeps them out on purpose, because the
+  list would mostly show lifts and runs that are not on that map.
+- **No report, no status:** LiftRadar fills in lift names from OpenStreetMap where it has no list. They match our map
+  perfectly and say nothing about any lift, so the tool leaves them out, and the server answers "no live status" for a
+  list in which no lift or run has a report.
+- **Held back in #1028** (`HELD_KEYS`), after reading each new source's robots.txt on 2026-12-29: Chamois
+  (`www.lovevda.it` closes its site to us by name), Chabanon (its robots.txt could not be read), Bardonecchia (closes
+  `/AJAX/`, where its lift states probably come from), and Björnrike, Klövsjö and Vemdalsskalet (`www.skistar.com`
+  closes `/_publicapi/`, and it is not known whether LiftRadar reads that).
+- **Waiting for the owners:** mountains that already had status from those two sites before #1028 were left as they are.
+  Lindvallen and Tandådalen read `www.skistar.com`; Brusson, Champorcher, Gressoney-Saint-Jean and Torgnon read
+  `www.lovevda.it`. The owners decide whether they stay.
 - **Freshness:** LiftRadar reads its sources about three times a day (about 08:20, 09:40 and 13:40 Central European
   time), so a lift closed for wind at 11:00 may show open until the afternoon. The sheet says so. Each file is read at
   most once an hour (`cachedLiftRadar`, Cloudflare's cache, User-Agent `weski-build`), as LiftRadar asks. The per-resort
   files are marked experimental by LiftRadar and may change without notice: a file that fails is left out, and if all
   of a mountain's files fail the endpoint answers 502 and the app says the status could not be loaded.
 - **States:** `open` is open, `closed` is closed, `preparation` (being got ready, not running) counts as closed with the
-  word kept in `raw`, anything else is `unknown`. Stale after 36 hours from the resort's report time (`updated_at`).
+  word kept in `raw`, anything else is `unknown`. Each list older than
+  36 hours is left out on its own, by the resort's report time (`updated_at`) or, without one, by `fetched_at`. A lift or
+  run with no report is not counted in "3 of 12 lifts open", and with no lift report at all the lift half is left out.
 - **Names:** European lists put numbers and lift kinds in front ("14 Priedröflift", "TK Grand Frémoux", "8er
-  Sommerberg", "C01 • Geils"); `prefixless` in `src/livestatus.js` drops them before the looser comparisons.
+  Sommerberg", "C01 • Geils"); `prefixless` in `src/livestatus.js` drops them before the looser comparisons. A list that
+  letters its lifts like the trail map ("A • Pralet", "Vinkelheisen (B)") loses the letter only when at least three names
+  and half of the list have one, and a leading "le", "la" or "les" is dropped. The name as written always wins before
+  either is dropped, and two names with different numbers ("Njivice 1", "Njivice 2") never match.
+- **Several entries on one name:** LiftRadar can list different runs under one name (two called La Tossa at Pal
+  Arinsal). When they disagree the state is `unknown` ("Status not clear"), never "partly open". Only named sections
+  ("Upper", "Lower") and our own aliases are joined as "partly open".
+- **Lift types:** LiftRadar gives each lift's type and so does our map. A chairlift, gondola or cable car never takes the
+  report of a drag lift or a carpet with the same name, or the other way round (before #1028 a closed gondola could show
+  "partly open" because the carpet beside it ran). To check matches, compare LiftRadar's `map_bottom_m` and `map_top_m`
+  with `bot` and `top` on our map: on 2026-12-29, 3,297 of 3,324 matched lifts agreed within 40 m.
 - **Credit:** the response carries `credit: [{ name, url }]` (LiftRadar and the file's own `source`), shown as links
   under the list. `public/legal/credits.html` credits LiftRadar and its main sources.
 
@@ -420,7 +454,7 @@ The free plan allows 50 subrequests per Worker call. On a cold cache one `cached
 
 ## Second forecast models (#555)
 
-These are used only to rate confidence (`docs/FORECAST_SCORING.md`, "Second models"). They never change a score or a shown number, with one exception: GFS's past snowfall dates the snow age (below).
+These are used only to rate confidence (`docs/FORECAST_SCORING.md`, "Second models"). They never change a score or a shown number of the 7 day forecast, with one exception: GFS's past snowfall dates the snow age (below). The same two models also give the rough outlook for days 8 to 15, kept apart (next section).
 
 | Model | Family | Where | How it reaches the Worker |
 | --- | --- | --- | --- |
@@ -441,17 +475,28 @@ the independent one. In the USA the NWS grid starts from the National Blend, whi
 are sent with `independent: false`: they can lower confidence, never raise it.
 
 **The job** (`.github/workflows/forecast-models.yml`, `tools/models/`):
-- It runs four times a day, 41 minutes past 04, 10, 16 and 22 UTC, from `main` only, and skips a run R2 already holds.
+- It runs from `main` only and skips a run R2 already holds; the test site's copy and the live copy are compared one by one,
+  so an upload that failed for one of them is made up at the next start.
+- **When it starts (#1014).** Every 3 hours by its own schedule, and also after each finished run of Radar grids, Radar
+  Alps, Snow analysis and Deploy. GitHub starts scheduled runs hours late and drops many: from 20 to 29 December 2026 this
+  job had 2.8 starts a day instead of 4, up to 12.8 hours apart, and a schedule of every 10 minutes (Radar Alps) had 4.2 a
+  day. The four scheduled jobs together had 13 a day, at most 7.2 hours apart. A start that finds nothing new costs a few
+  small requests. Dependable to the minute would need our Cloudflare Worker's own timer to start the job through GitHub's
+  API, which needs a GitHub token as a new Worker secret: not built.
+- **Failures (#1014).** On 20 and 29 December the ECMWF part failed because `data.ecmwf.int` kept closing connections
+  (GFS was not affected: each model is its own job). Each request is now tried 6 times, every second time from ECMWF's own
+  copy of the same files on AWS (`ecmwf-forecasts`, same licence). A server that does not answer while the job looks for
+  the newest run is an error; before, it counted as "not published", which could have put an older run back.
 - `tools/models/extract.py` fetches only the needed fields and steps by byte range (`.idx` / `.index` files). That is
-  about 310 MB for GFS and 190 MB for ECMWF.
+  about 317 MB for GFS (and 120 MB for its past snowfall, below) and 185 MB for ECMWF.
   - Fields: temperature, wind, gust, precipitation, snow share, cloud, visibility (GFS) and ground height.
   - Steps: every 3 h to 168 h; ECMWF every 3 h to 144 h, then every 6 h.
 - It keeps the grid cells of every catalog resort's summit and base: 4,501 resorts, 2,723 cells. It writes 64 gzipped
   shards (about 1.5 to 1.7 MB in all per model) and then deletes the downloads.
 - `tools/models/upload.mjs` uploads the shards first and `latest.json` last, then deletes runs older than the one before.
 - **Live upload.** It always uploads to the test site's prefix `preview/forecast/models/`. It uploads to the live prefix
-  `forecast/models/` only when the repository variable `FORECAST_MODELS` is `live`. That is the owner's approval, and it is
-  not set.
+  `forecast/models/` only when the repository variable `FORECAST_MODELS` is `live`. That is the owner's approval; it was
+  set when this was last checked (run of 2026-12-29).
 - The test site was filled by hand once (GFS run 2026-12-16 18Z, ECMWF 12Z). A run is used for up to 30 hours, so the test
   site's copy goes stale until the job runs from `main`.
 
@@ -497,6 +542,64 @@ roughly 0.45 MB each, so 5 to 6 GB downloaded per run. That is too much for four
 one run a day. The cheap slice is ECMWF's own ensemble mean and spread products (`em`/`es`): the same 4 fields, about
 2 × 4 × 61 fields per run, so about 220 MB, similar to the IFS job above. The output would be about 3 MB per run in R2.
 The engine would then get ranges past day 6 outside Switzerland, the way the MeteoSwiss ranges work (1.8.0).
+
+## Days 8 to 15 (#1014)
+
+A rough outlook for the days after the 7 day forecast, from GFS and ECMWF. It is a field of its own: the 7 day forecast,
+its scores, the confidence, the history and the archive never read it.
+
+**The job.** The same workflow, as two more jobs with their own files, `gfs-long` and `ecmwf-long`, beside `gfs` and `ecmwf`
+in R2. A failure there never touches the 7 day files, and the newest long run stays until a newer one replaces it.
+- Only the 00 and 12 UTC runs, which go to 360 h. ECMWF's 06 and 18 UTC runs stop at 144 h and are never taken.
+- Steps: every 6 h from 144 to 360 h. It starts at 144 h because a run can be up to 20 hours younger than the local
+  midnight that day 1 starts at.
+- Fields: 2 m temperature, the model's own highest and lowest of each 6 hours, 10 m wind, precipitation and its snow part;
+  for GFS also the height of the 0 °C level (`HGT:0C isotherm`) every 6 h from 6 to 360 h. ECMWF's open data has no such
+  field at the surface, so ECMWF's is always null; it is not worked out from other fields.
+- Measured on 2026-12-29: 221 MB for GFS and 129 MB for ECMWF per run, shards of 1.8 and 1.3 MB for all resorts. With two
+  runs a day that is about 700 MB more a day, on GitHub's machines. The 7 day downloads did not change. In R2: 132 more
+  objects written per 12 hours and copy, about 13 MB stored for both copies.
+
+**The Worker** (`worker/sources/outlook.js`) adds `outlook` to `/api/weather` for a listed resort asked for its own place.
+It is part of the pass: the app asks for it with `&outlook=1`, and the field is there only for an account with a pass (the
+same check as the directions data), in an answer that only that phone keeps. It is null when R2 holds no long run under 48
+hours old:
+
+    outlook: {
+      v: 1, rough: true,
+      models: [{ id: 'gfs' | 'ecmwf', label, family, run, resolutionKm }],
+      days: [{ date,                                   // local dates, day 8 to day 15 (day 1 is today)
+        models: { gfs: { summit: VALUES, base: VALUES }, ecmwf: { ... } },
+        spread: { summit: VALUES, base: VALUES } }],   // highest minus lowest model, null unless two models know it
+      freezing: { source: 'gfs', days: [{ date, summit: { frzMin, frzMax }, base: { ... } }] } | null   // days 1 to 7
+    }
+    VALUES: { snowCm, rainMm, tMin, tMax, windMax, frzMin, frzMax }   // cm, mm, °C, °C, m/s, m above the sea
+
+- **Unknown is null, never 0.** Snow, rain and wind need every hour of the local day, temperatures every 6 hour block (a
+  block counts for the day that holds its middle), the 0 °C level every 6-hourly time.
+- **Day 15 is often null** and ECMWF's day 14 at times: a run ends 360 h after it started, and it is some hours old before
+  it is here. Day 1 of `freezing` is null when the run started during that day.
+- Temperature is corrected to the site's height, and rain or snow decided, as for the hours of the second models above.
+- `frzMin` 0 means "at sea level or lower": GFS writes 0 there. Where the ground itself is below freezing GFS works the
+  level out below the ground, as forecasts usually do.
+- `windMax` is the strongest 10 m wind the model has at its 6-hourly times, for a 25 km cell. It has no gusts and is far
+  below what a ridge gets: not a figure for wind holds.
+- The two runs can be 12 hours apart, and one cell of 25 km smooths a mountain. Two models are not an ensemble: when they
+  agree it does not make the day sure.
+
+**In the app:** `outlookDays` in `src/forecast/outlook.js` (pure) turns the field into `[{ date, summit, base, models, rough:
+true }]`, with `{ snow, rain, tMin, tMax, wind, frz }` per site, each `[lowest, highest]` over the models or null, and `models`,
+how many models know that day's snow. With one model both ends are equal because there is nothing to compare.
+
+**Cost per call:** four R2 reads at most (Stowe's cold call goes from 38 to 42 of 50 subrequests, worked out, not counted
+again), kept in the Worker's memory like the others, about 6 KB more in the answer (before compression), and about 2.6 ms
+of CPU in Node with both shards unpacked and read afresh.
+
+**Not built:** ECMWF's open data also has a 0.1 degree folder (`ifs/0p1`, seen 2026-12-29). It would suit mountains better
+than 0.25 degrees, but a field has about six times the points, so the downloads grow by about that much. Its steps, fields
+and terms were not checked.
+
+Tests: `tests/forecast-outlook.test.js`, on cells of three resorts from the real runs of 2026-12-29.
 
 ## Estimated snow depth: NOAA SNODAS (#562)
 

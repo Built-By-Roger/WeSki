@@ -1,6 +1,7 @@
 import { RESORT_RE } from './evidence.js';
 import { SITES, forecastRows, historyAnswer, pendingRows } from './history.js';
 import { measuredFor, overlay } from './obs/index.js';
+import { outlookFor } from './sources/outlook.js';
 import { geosphereModel, meteoswissSecond, modelSnowFor, modelsFor } from './sources/models.js';
 import { geosphereNwp } from './sources/geosphere-nwp.js';
 import { snowpackFor } from './sources/snodas.js';
@@ -12,6 +13,7 @@ import { ensembleForResponse, hasEnsemble, meteoswissModel } from './meteoswiss.
 
 const RECORD_GATE_S = 1800;
 const FRESH_CACHE = 'public, max-age=900';
+const PASS_CACHE = 'private, max-age=900'; // an answer with a part of the pass: kept by that phone only
 const STALE_CACHE = 'public, max-age=60';
 const HISTORY_CACHE = 'public, max-age=300';
 
@@ -56,6 +58,17 @@ async function closeGate(id, now) {
 export function samePlace(listed, asked) {
   return ['lat', 'lon', 'blat', 'blon', 'tz'].every((k) => listed[k] === asked[k])
     && Math.round(listed.top) === asked.top && Math.round(listed.base) === asked.base;
+}
+
+/**
+ * The request is for the listed place give or take 1 km: the map's own points differ from the Forecast's by a few metres
+ * (0.55 km at most over the 1,346 maps in December 2026). Good enough for the rough outlook, which is worked out for the
+ * listed place, never for what is recorded or scored.
+ */
+export function nearPlace(listed, asked) {
+  const km = (a, b, c, d) => Math.hypot((a - c) * 111.2, (b - d) * 111.2 * Math.cos(a * Math.PI / 180));
+  return listed.tz === asked.tz && km(listed.lat, listed.lon, asked.lat, asked.lon) <= 1 && km(listed.blat, listed.blon, asked.blat, asked.blon) <= 1
+    && Math.abs(listed.top - asked.top) <= 100 && Math.abs(listed.base - asked.base) <= 100;
 }
 
 async function observationsFor(site, now, observe) {
@@ -176,9 +189,12 @@ async function lastGood(env, id, now) {
  * GET /api/weather. With `&id=<resort id>` of a resort on the server-side list (and a request for that resort's own place)
  * the forecast also feeds that resort's 72 hour history and archive. With `&stale=1` as well, when no source answers the
  * last good forecast is served, labelled stale with its age; without it the answer is a 502 as before.
+ * With `&outlook=1` the answer also has `outlook` (days 8 to 15, null when there is none) when `pass()` says the request
+ * comes from an account with a pass. Everyone else's answer is the shared one, and `pass` is not asked without it.
  */
-export async function weatherResponse(url, env, ctx, { forecastFn = forecast, observe = siteObservations, now = Date.now(), resolve = resortPlace, allow = null } = {}) {
+export async function weatherResponse(url, env, ctx, { forecastFn = forecast, observe = siteObservations, now = Date.now(), resolve = resortPlace, allow = null, pass = null } = {}) {
   const id = watchedId(url);
+  const asksOutlook = url.searchParams.get('outlook') === '1';
   if (await coldAndRefused(url, allow)) return respond({ error: 'too_many' }, 429);
   let result;
   try {
@@ -193,12 +209,24 @@ export async function weatherResponse(url, env, ctx, { forecastFn = forecast, ob
   if (id && env.FORECASTHIST) ctx.waitUntil(capture(env, id, url, result, now, observe, resolve));
   const out = { ...result };
   delete out.hours;
-  const [ensemble, models, snowpack, modelSnow] = id ? await Promise.all([hasEnsemble(id) && env.FORECASTHIST ? ensembleFor(env, id, url, now, resolve) : null, secondModels(env, id, url, result, now, resolve), snowpackOf(env, id, url, now, resolve), modelSnowOf(env, id, url, now, resolve)]) : [null, [], null, null];
+  const withPass = asksOutlook && await mayHaveOutlook(pass);
+  const [ensemble, models, snowpack, modelSnow, outlook] = id ? await Promise.all([hasEnsemble(id) && env.FORECASTHIST ? ensembleFor(env, id, url, now, resolve) : null, secondModels(env, id, url, result, now, resolve), snowpackOf(env, id, url, now, resolve), modelSnowOf(env, id, url, now, resolve), withPass ? outlookOf(env, id, url, now, resolve) : null]) : [null, [], null, null, null];
   if (ensemble) out.ensemble = ensemble;
   if (models.length) out.models = models;
   out.snowpack = snowpack;
   out.modelSnow = modelSnow;
-  return respond(out, 200, FRESH_CACHE);
+  if (withPass) out.outlook = outlook;
+  return respond(out, 200, withPass ? PASS_CACHE : asksOutlook ? 'no-store' : FRESH_CACHE);
+}
+
+/** Never lets the forecast fail: when the accounts do not answer, it goes out without the outlook. */
+async function mayHaveOutlook(pass) {
+  try {
+    return !!pass && await pass();
+  } catch (e) {
+    console.error('outlook pass check failed', { message: e.message });
+    return false;
+  }
 }
 
 /** Second forecast models (issue #555) for a resort on the list, asked for its own listed place; [] on any failure. */
@@ -246,6 +274,17 @@ async function modelSnowOf(env, id, url, now, resolve) {
     return listed && samePlace(listed.place, placeFrom(url)) ? await modelSnowFor(env, listed.id, listed.place.tz, now) : null;
   } catch (e) {
     console.error('model snow failed', { id, message: e.message });
+    return null;
+  }
+}
+
+/** The rough outlook for days 8 to 15 (issue #1014) for a resort on the list asked for its own place, near enough (nearPlace); null otherwise. */
+async function outlookOf(env, id, url, now, resolve) {
+  try {
+    const listed = await resolve(env, id, now);
+    return listed && nearPlace(listed.place, placeFrom(url)) ? await outlookFor(env, listed, now) : null;
+  } catch (e) {
+    console.error('outlook failed', { id, message: e.message });
     return null;
   }
 }

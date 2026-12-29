@@ -6,7 +6,7 @@ export async function createGroup() {
 export const createFamilyGroup = () => startGroup(true);
 async function startGroup(family) {
   const res = await fetch('/api/groups', { method: 'POST', ...(family && { headers: { 'content-type': 'application/json' }, body: JSON.stringify({ family: true }) }) });
-  if (res.status === 402) { const e = new Error('Creating a group needs a pass. Joining a friend\'s group is free.'); e.pass = true; throw e; }
+  if (res.status === 401) { const e = new Error('Creating a group is free, but it needs an account. Sign in here first.'); e.signIn = true; throw e; }
   if (res.status === 403) { const e = new Error('Agree to the notice first, signed in with your own email.'); e.consent = true; throw e; }
   if (res.status === 409 || res.status === 429) throw new Error('You have made several groups already. Close one, or try again later.');
   if (!res.ok) throw new Error('Could not create a group. Check your connection.');
