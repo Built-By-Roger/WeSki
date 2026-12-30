@@ -34,6 +34,7 @@ import { mergeAge, minorFromYear, isMinor } from './agesignal.js';
 import { scheme, cls, runColor, runSym, runCss, runName, levelName, classesUsed } from './rating.js';
 import { regionChoices, groupsOf, stateOn, toggleRegion, regionSummary, placeMatches, panelCount, sortPlaces, START_FILTERS, cleanStartFilters, PLACE_CHIPS, liftGroup, isGroomed, itemMatches, orderItems } from './filters.js';
 import PASSES from './passes.json';
+import { foldInfo } from './infofold.js';
 import { radarCard, paintRadar, toggleRadar } from './radarview.js';
 import { GroupClient, createGroup, createFamilyGroup, childCode } from './group.js';
 import { qrSvg } from './qr.js';
@@ -2554,7 +2555,7 @@ function zonesCard() {
   const lit = R.trails.some((t) => t.lit) ? '<p class="note">☾ Tap a run to see whether it is lit for night skiing.</p>' : '';
   const src = R.sources.zones ? `Zones come from: ${esc(R.sources.zones)}.${R.parks.some((p) => p.approx) ? ' Positions marked approximate on the map are estimates.' : ''} Slow and family zones are only shown where they have been checked against the resort’s own trail map.`
     : `No zones are recorded for ${esc(S.place.name)} yet.`;
-  return `<div class="card"><h3>Zones (painted on the snow)</h3>${rows.join('')}${lit}<p class="note">${src} Signs and ropes on the mountain always win.</p></div>`;
+  return `<div class="card"><h3>Zones (painted on the snow)</h3>${rows.join('')}${lit}<p class="note">${R.sources.zones ? '' : `${src} `}Signs and ropes on the mountain always win.</p>${R.sources.zones ? `<p data-info="zones">${src}</p>` : ''}</div>`;
 }
 
 function describeSpot(x, y, acc) {
@@ -2777,7 +2778,7 @@ function renderSheet() {
   if (!S.sheet) return;
   const fn = { group: sheetGroup, track: sheetTrack, history: () => badges.onHistory(sheetHistory()), session: sheetSession, badges: () => badges.sheet(), daypic: () => dayPicture.sheet(), more: sheetMore, legend: sheetLegend, place: sheetPlace, steps: sheetSteps, closures: sheetClosures, livestatus: sheetLiveStatus, weather: sheetWeather, routeprefs: sheetRoutePrefs, advanced: sheetAdvanced, search: sheetSearch, customize: sheetCustomize, pass: sheetPass, privacy: sheetPrivacy, report: sheetReport, safety: sheetSafety, sos: sheetSos, ...fcUi?.sheets }[S.sheet];
   const [title, html, small] = fn(S.sheetArg);
-  const body = $('#sheet-body'), keep = body.scrollTop, same = S.sheetTitle === title && S.sheetLang === getLang();
+  const body = $('#sheet-body'), keep = body.scrollTop, same = S.sheetTitle === title && S.sheetLang === getLang(), infoOpen = same && !!body.querySelector('.info-fold')?.open;
   S.sheetTitle = title; S.sheetLang = getLang();
   // size first, before any early return, so a panel never keeps the short size of the one before it
   $('#sheet').classList.toggle('small', !!small);
@@ -2796,6 +2797,7 @@ function renderSheet() {
   // a sideways row of choices stays where it was slid to (the costume rows): picking one must not send it back to the start
   const slid = same ? new Map([...body.querySelectorAll('[data-keep-x]')].map((el) => [el.dataset.keepX, el.scrollLeft])) : null;
   body.innerHTML = /* safe: each sheet builds its own HTML and is checked there */ html;
+  foldInfo(body, infoOpen);
   addClearButtons(body);   // before anything focuses a field: wrapping a focused field would drop its focus
   if (same) body.scrollTop = keep;
   if (slid) for (const el of body.querySelectorAll('[data-keep-x]')) if (slid.has(el.dataset.keepX)) el.scrollLeft = slid.get(el.dataset.keepX);
@@ -3170,7 +3172,7 @@ function sheetMore() {
     <div class="card"><button class="row-link" data-act="open-sheet" data-s="privacy">${ICON.lock}<div class="grow">Privacy &amp; map help<small>${prefs.get('contrib', null) ? 'Helping improve the maps' : 'Help improve the maps, report a mistake'}</small></div><span class="chev">›</span></button></div>
     <button class="btn outline" data-act="change-resort">${ICON.mtn}Change mountain</button>
     ${IN_APP ? '' : `<div class="card"><h4>Install SkiWithMe</h4><div class="icon-row">${ICON.share}<div class="txt">In Safari tap Share → Add to Home Screen. Open SkiWithMe from the icon for full screen and offline use.</div></div></div>`}
-    <div class="card"><h4>Map credits</h4><div class="icon-row">${ICON.layers}<div class="txt">Terrain: ${esc(src.terrain)}.<br>Trails, lifts, buildings, places: ${esc(src.map)}.${src.zones ? `<br>Zones: ${esc(src.zones)}.` : ''}<br><a href="/legal/credits" target="_blank" rel="noopener noreferrer">All credits and licences</a></div></div></div>
+    <div data-info="map"><b>Map credits</b><br>Terrain: ${esc(src.terrain)}.<br>Trails, lifts, buildings, places: ${esc(src.map)}.${src.zones ? `<br>Zones: ${esc(src.zones)}.` : ''}<br><a href="/legal/credits" target="_blank" rel="noopener noreferrer">All credits and licences</a></div>
     <div class="card"><div class="icon-row">${ICON.shield}<div class="txt">Not an official ${esc(S.place.name)} product. Closures you mark are your own; a live status, where shown, is the resort’s own feed and can lag. Follow mountain signs, ropes and ski patrol.</div></div></div>`];
 }
 
@@ -3515,7 +3517,7 @@ function sheetSos() {
       ${P.hours ? `<p class="sub">${t('Hours: {0}', esc(P.hours))}. ${t('Outside them, call {0}.', esc(main.phone))}</p>` : ''}
       ${(P.more || []).map((m) => `<p class="sos-label" translate="no">${esc(m.label)}</p>${callBtn(m, 'alt')}`).join('')}
       ${E.note ? `<p class="sub" translate="no">${esc(E.note)}</p>` : ''}
-      <p class="note">${t('Source: {0}, checked {1}.', `<a href="${esc(P.source)}" target="_blank" rel="noopener noreferrer" translate="no">${esc(sourceHost(P.source))}</a>`, esc(fmtDay(P.checked + 'T12:00:00')))} ${t('Numbers can change: check the trail map or signs at the resort.')}</p></div>`
+      <p data-info="patrol">${t('Source: {0}, checked {1}.', `<a href="${esc(P.source)}" target="_blank" rel="noopener noreferrer" translate="no">${esc(sourceHost(P.source))}</a>`, esc(fmtDay(P.checked + 'T12:00:00')))}</p><p class="note">${t('Numbers can change: check the trail map or signs at the resort.')}</p></div>`
     : `<div class="card sos-card"><h4>Ski patrol at this mountain</h4><p class="sub">No ski patrol number found for this mountain. Use the general emergency number, or tell any lift attendant or resort staff member.</p>${E.note ? `<p class="sub" translate="no">${esc(E.note)}</p>` : ''}</div>`;
   const gen = `<div class="card sos-card"><h4>General emergency number</h4>${general.map((g) => `<p class="sos-label">${esc(g.label)}</p>${callBtn(g, g === main ? 'red' : 'alt')}`).join('')}</div>`;
   let pos;
@@ -3683,7 +3685,7 @@ function sheetLiveStatus() {
       <div class="divide"></div>
       <div class="rowf"><div class="grow"><h4>Plan directions around the resort’s closures</h4><div class="sub">Off by default: a lift or run the resort reports closed is drawn grey, but directions still use it unless you switch this on. Your own closures always count.</div></div><label class="switch"><input type="checkbox" id="f-live-route" ${liveInRoutes() ? 'checked' : ''} /><i></i></label></div></div>
     <div class="card"><h3>Lifts</h3>${list(st.lifts, 'lift')}<h3 style="margin-top:14px">Runs</h3>${list(st.trails, 'trail')}</div>
-    <p class="note">${liveSource(st)}</p>${back}`];
+    <p class="note">${t('Signs at the lifts and ski patrol always win.')}</p><p data-info="live">${liveSource(st)}</p>${back}`];
 }
 
 function sheetLegend() {
@@ -3906,7 +3908,7 @@ function sheetWeather() {
   const cbox = (v, l) => `<div class="box cap"><b>${v}</b><span>${l}</span></div>`;
   const segs = `<div class="seg solid"><button data-act="wx-site" data-v="summit" class="${atBase ? '' : 'on'}">Summit</button><button data-act="wx-site" data-v="base" class="${atBase ? 'on' : ''}">Base</button></div>
     <div class="seg solid" style="margin-top:8px"><button data-act="wx-view" data-v="today" class="${week ? '' : 'on'}">Today</button><button data-act="wx-view" data-v="week" class="${week ? 'on' : ''}">7 days</button></div>`;
-  const foot = `<div class="wx-foot"><div class="grow"><b>${stale ? 'Saved ' : 'Updated '}${fmtClock(at)}${wx.loading ? ' · refreshing…' : ''}</b>Summit ${fmtVert(S.place.top)} / Base ${fmtVert(S.place.base)}<br>${wx.data.source === 'met' || wx.data.fillSource === 'met' ? `${t('gusts estimated')} · ` : ''}<a href="/legal/credits#wx" target="_blank" rel="noopener noreferrer">${t('Credits')}</a></div><button class="btn" data-act="wx-refresh">${ICON.refresh} Refresh</button></div>`;
+  const foot = `<div class="wx-foot"><div class="grow"><b>${stale ? 'Saved ' : 'Updated '}${fmtClock(at)}${wx.loading ? ' · refreshing…' : ''}</b>Summit ${fmtVert(S.place.top)} / Base ${fmtVert(S.place.base)}</div><button class="btn" data-act="wx-refresh">${ICON.refresh} Refresh</button></div><p data-info="forecast"><b>${t('Forecast')}:</b> <a href="/legal/credits#wx" target="_blank" rel="noopener noreferrer">${t('Credits')}</a>${wx.data.source === 'met' || wx.data.fillSource === 'met' ? ` · ${t('gusts estimated')}` : ''}</p>`;
   if (week) {
     const rows = d.time.map((t, i) => {
       const n = skiNotes(day(i), null, fmtSnow)[0];

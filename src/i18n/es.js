@@ -1300,6 +1300,8 @@ export default {
   3504: "Mostrar menos",
   3505: "La comparación es para mayores de 18 años.",
   3506: "Tiempo en la cima. Los días sin puntuación son una previsión aproximada.",
+  3507: "Créditos e información",
+  3508: "Las señales de los remontes y la patrulla de esquí siempre tienen prioridad.",
   2968: "Creada en este teléfono. Solo muestra las bajadas y los remontes que hiciste en la montaña: sin velocidad, sin nombres y sin el camino hasta allí.",
   2969: "Tu día de esquí en {0}: {1} de desnivel, {2} bajadas.",
   3000: "Avisos de nieve polvo",

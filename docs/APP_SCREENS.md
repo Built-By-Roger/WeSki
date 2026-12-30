@@ -290,3 +290,10 @@ a real phone.
 - European mountains get the same screen from LiftRadar (274 on 2026-12-29): the time is the report's in the
   mountain's time zone, or "Read by LiftRadar at …" when the list gives none (string 3380), each lift and run names its LiftRadar resort, and the note under the list says it is read a few
   times a day and links LiftRadar and the resort's source (string 2747).
+
+## Credits and information
+
+Credits, sources and how a number was made are folded away at the very bottom of a panel (Connor, 2026-12-30), closed, never
+between two pieces of information. Mark such a line with `data-info="<what it is about>"`; `foldInfo` (`src/infofold.js`)
+moves it down after each drawing. Warnings about safety stay where they are, and the credit on a map picture stays on the
+picture, because OpenStreetMap asks for that.
