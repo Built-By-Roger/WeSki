@@ -29,7 +29,7 @@ export default [
   { files: ['public/sw.js'], languageOptions: { globals: globals.serviceworker }, rules: { 'no-unused-vars': ['warn', { varsIgnorePattern: '^VERSION$' }] } },
   { files: ['worker/**/*.js', 'tools/preview/worker.js', 'tools/preview/testsite.js'], languageOptions: { globals: { ...globals.serviceworker, ...globals.node, WebSocketPair: 'readonly' } } },
   {
-    files: ['tools/**/*.mjs', 'tests/**/*.{js,mjs}', 'vite.config.js', 'eslint.config.js'],
+    files: ['tools/**/*.mjs', 'tests/**/*.{js,mjs}', 'vite.config.js', 'eslint.config.js', 'ios-beta/capacitor.config.js'],
     languageOptions: { globals: globals.node },
   },
   { files: ['tests/acceptance/*.mjs', 'tests/smoke/start.mjs', 'tests/smoke/sheet.mjs', 'tests/smoke/a11y.mjs'], languageOptions: { globals: { ...globals.node, ...globals.browser } } },

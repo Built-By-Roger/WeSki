@@ -165,7 +165,7 @@ the terms say so. Pocket mode (website only) stays on top of it. Not tried on a 
 The group screen's main button is "Invite your crew" (`share-code` in `src/main.js`, `src/invite.js`). Right after
 someone creates a group there, the screen also says "Your group is ready. Invite your crew…" until they share it. The
 message is "Ski with me on SkiWithMe — join my group with code <CODE>: <site>/join#<CODE>" (the live address in the phone apps,
-set by `ios-beta/prepare.mjs`). It opens the share sheet where the browser has one (`navigator.share`: iPhone Safari and,
+`site()` in `src/platform.js`). It opens the share sheet where the browser has one (`navigator.share`: iPhone Safari and,
 we expect, the iPhone app's web view); else it is copied with the toast "Invite copied."; else the code is shown. The
 Android app's web view has no share sheet, so there it is copied (a native share plugin would add one). Nothing is
 sent to our server. Not tried on a real phone.

@@ -74,7 +74,8 @@ jobs:
       - run: node tools/maps_r2.mjs drop
       - run: npm run build:assets
 
-  # Makes sure the iPhone build's text replacements still match the app, then builds it (about 2 minutes).
+  # Builds the iPhone app's files with its real plugins; the build stops if any of the website's shop is left in them
+  # (tools/phone_build.mjs). This job and the next keep their names: the rule for main asks for them (about 2 minutes).
   # Node 24 in this job and the next: the phone apps' Capacitor 9 tools (ios-beta/) need it.
   ios-prepare:
     runs-on: ubuntu-latest
@@ -87,10 +88,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm ci --prefix ios-beta --no-audit --no-fund
-      - run: node ios-beta/prepare.mjs
-      - run: npm run build:assets
+      - run: npm run build:ios
 
-  # The same check for the Android app, which adds a few edits of its own (prepare.mjs --android).
+  # The same for the Android app.
   android-prepare:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -102,8 +102,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm ci --prefix ios-beta --no-audit --no-fund
-      - run: node ios-beta/prepare.mjs --android
-      - run: npm run build:assets
+      - run: npm run build:android
 
   # Looks through the code for likely bugs (a name that does not exist, a typo in a variable). No style rules (about 1 minute).
   # Also: the pull request still combines with every feature being tried on the test site (#458), and that combination

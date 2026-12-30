@@ -73,8 +73,7 @@ jobs:
           path: smoke-output/
           if-no-files-found: ignore
 
-  # The iPhone build's text replacements still match the app, as the "ios-prepare" check does. A job of its own:
-  # prepare.mjs rewrites src/ in place, so it cannot share the smoke test's checkout.
+  # The iPhone app's files still build, as the "ios-prepare" check makes sure of.
   ios-prepare:
     needs: version
     runs-on: ubuntu-latest
@@ -87,8 +86,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm ci --prefix ios-beta --no-audit --no-fund
-      - run: node ios-beta/prepare.mjs
-      - run: npm run build:assets
+      - run: npm run build:ios
 
   # Every mountain's map is tested. Only reads the maps, so it gets the token that can do no more, as in checks.yml.
   test:

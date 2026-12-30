@@ -143,7 +143,7 @@ describe('going live only with a release', () => {
     expect(field(deploy.jobs['test-site'], 'needs')).toBe(`[${tests.join(', ')}, test-site-build]`);
     // each step exactly so: nothing that lets it fail quietly, skips the maps or takes other code than the run's own
     expect(deploy.jobs['lint-and-smoke']).toMatch(/\n {6}- run: npm run lint\n {6}- [^]*\n {6}- run: npm run smoke\n {6}- /);
-    expect(deploy.jobs['ios-prepare']).toMatch(/\n {6}- run: node ios-beta\/prepare\.mjs\n {6}- run: npm run build:assets\s*$/);
+    expect(deploy.jobs['ios-prepare']).toMatch(/\n {6}- run: npm run build:ios\s*$/);
     expect(deploy.jobs.test).toMatch(/\n {10}node tools\/maps_r2\.mjs pull --all\n[^]*\n {6}- run: npm test\s*$/);
     expect(deploy.text).not.toMatch(/WESKI_NO_MAPS|^\s+(- )?(ref|repository):/m);
   });

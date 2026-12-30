@@ -1944,4 +1944,5 @@ export default {
   3021: "Powder alerts: a message the evening before fresh snow",
   3680: "{0}: about {1} of new snow by 9 am on {2}",
   3681: "While it is on, our server keeps this phone’s notification address, your mountains and their names, the amount, and the app’s language and units. Switch it off and they are deleted. {0} delivers the message and can read it.",
+  3682: "Prices could not be loaded.",
 };

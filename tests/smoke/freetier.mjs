@@ -251,6 +251,40 @@ try {
   await page.evaluate(() => sessionStorage.setItem('weski:reopen', JSON.stringify({ resort: 'jay-peak', at: Date.now() - 5 * 60e3, pin: null, group: true })));
   await page.goto(ORIGIN);
   await page.locator('#sheet [data-act="create-group"]').waitFor({ state: 'visible', timeout: 60000 });
+
+  // the plans in a phone app, with a stand-in for its store: no signal at first, then prices (#1031)
+  const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  page = await phone.newPage();
+  page.on('pageerror', (e) => problems.push(`page error: ${e.message}`));
+  const plan = (name, price, renews) => ({ name, price, renews });
+  const answers = { '/api/config': { paywall: true, signIn: true, plans: { day: plan('Day Pass', 77.77), season: plan('Season Pass', 88.88, true), crew: { ...plan('Crew Season Pass', 99.99, true), seats: 6 } } },
+    '/api/me': { signedIn: true, email: 'a@example.com', pass: { active: true, plan: 'season', until: Date.now() + 90 * 864e5 }, purchases: [{ plan: 'season', store: 'apple', ends: Date.now() + 90 * 864e5 }] } };
+  await page.route('**/api/**', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(answers[new URL(route.request().url()).pathname] || {}) }));
+  await phone.addInitScript(() => {
+    localStorage.setItem('weski:installSeen', 'true'); localStorage.setItem('weski:ageGate', '"ok"');
+    globalThis.asked = 0;
+    globalThis.SkiWithMeStore = { name: 'apple', prices: async () => { globalThis.asked++; if (!globalThis.signal) throw new Error('offline'); return { day: '1,23 €', season: '4,56 €', crew: '7,89 €' }; } };
+  });
+  await page.goto(ORIGIN);
+  await page.locator('#f-consent').check({ timeout: 30000 });
+  await page.locator('#consent-ok').click();
+  await page.locator('[data-act="acct-chip"]').first().click();
+  const again = page.locator('#sheet-body [data-act="store-prices"]'), sheet = () => page.locator('#sheet-body').innerText();
+  await again.waitFor({ state: 'visible', timeout: 10000 });
+  await shot('store-no-prices');
+  const without = await sheet();
+  if (!without.includes('Prices could not be loaded.') || /price shown|a year\b|77\.77|88\.88|99\.99|\$/.test(without.slice(without.indexOf('Plans'))) || await page.locator('#sheet-body :is([data-act="buy"], [data-act="upgrade-ask"])').count()) throw new Error(`plans offered without a store price: ${without.slice(without.indexOf('Plans'))}`);
+  await page.waitForTimeout(500);
+  if (await page.evaluate(() => globalThis.asked) !== 1) throw new Error('the store is asked for its prices over and over');
+  await again.click();
+  await until(page, 'the store to be asked again', () => globalThis.asked === 2);
+  await again.waitFor({ state: 'visible', timeout: 10000 });
+  await page.evaluate(() => { globalThis.signal = true; globalThis.dispatchEvent(new globalThis.Event('online')); });
+  await page.locator('#sheet-body [data-act="upgrade-ask"]').click({ timeout: 10000 });
+  const withPrices = await sheet();
+  for (const s of ['1,23 €', '4,56 €', 'then charges 7,89 € a year', 'at the price shown']) if (!withPrices.includes(s)) throw new Error(`the plans lack "${s}" once the store has answered`);
+  if (await again.count()) throw new Error('"Try again" stays after the prices arrived');
+  await shot('store-prices');
 } catch (e) {
   problems.push(`free-tier smoke test stopped: ${e.message}`);
   if (page) await page.screenshot({ path: `${SHOT_DIR}/failure.png` }).catch(() => {});

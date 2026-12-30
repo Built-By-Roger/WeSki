@@ -1,6 +1,7 @@
 // The Forecast's "Powder alerts" screen (issue #1020, docs/POWDER_ALERTS.md): the switch, the amount of snow, the mountains and
 // the evening notification. What the switches do is in src/powderalerts.js.
 import { t } from '../i18n.js';
+import { PHONE } from '../platform.js';
 import { AMOUNTS } from '../powder.js';
 import { esc } from './text.js';
 
@@ -31,7 +32,7 @@ export function createPowderScreen(ctx) {
   }
 
   function push(s) {
-    const add = H().addToHome?.();
+    const add = !PHONE && H().addToHome?.();
     if (add) return `<div class="card"><p class="sub">${t('On an iPhone, evening notifications work when SkiWithMe is on your home screen: tap Share, then “Add to Home Screen”.')}</p></div>`;
     if (!P().offered()) return '';
     return `<div class="card">${toggle('fc-pw-push', s.push, t('Notification the evening before'), t('Sent between 6 and 9 pm at the mountain, also when the app is closed. Your phone asks for permission first.'), busy ? 'disabled' : '')}

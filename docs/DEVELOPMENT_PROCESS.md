@@ -62,14 +62,23 @@ reaches the live site, the live site changes only when an owner publishes a rele
 - Once Apple finishes processing, the workflow's second job (`ios-beta/testflight_distribute.py`) adds the build to the
   `dev` tester group by itself and, for an outside-testers group, sets "What to Test" and sends it for beta review.
 - App Store releases are still sent for review by hand in App Store Connect.
-- The iPhone build edits a copy of the app with exact text replacements in `ios-beta/prepare.mjs`. If the check
-  `ios-prepare` fails on a pull request, update the matching line in `ios-beta/prepare.mjs` to the new code.
+- The phone apps are built from the same `src/` as the website, with one setting: `npm run build:ios` or `npm run build:android`
+  (`vite build --mode ios` or `android`) instead of `npm run build`. Run `npm ci --prefix ios-beta` once before (Node 24).
+  - In the code, `PHONE` and `TARGET` in `src/platform.js` say which app is being built, and `site()` gives the web address for
+    links others open. Put website-only code behind `!PHONE` and phone-only code behind `PHONE`: the build drops the other side.
+  - The phone's plugins are all in `ios-beta/native.js`. Only a phone build takes it in: `#locator` in `src/main.js` is that file
+    there and `src/location.js` on the website (`vite.config.js`, "imports" in `package.json`).
+  - `tools/phone_build.mjs` reads the live address and the Google client from `wrangler.assets.jsonc`, and finishes the About and
+    legal pages: what stands between the "website only" marks in `public/about.html` is not in the phone apps.
+  - Every phone build ends with a look for Paddle's checkout, website prices, the service worker and the "add to home screen"
+    help on the About page, and stops if one is there. `tests/phone-build.test.js` does the same in `npm test`.
+- The check `ios-prepare` is that build with the real plugins. It keeps its old name because the rule for `main` asks for it.
 
 ## Android app (started 2026-11-30)
 
 - `ios-beta/package.json` forces `tar` ^8.0.2 (an `overrides` entry) for security alerts #32-#50; remove the override once
   `@capacitor/cli` itself asks for tar 8.
-- The Android app is built from the same folder as the iPhone app (`ios-beta/`): `prepare.mjs --android` makes the edits,
+- The Android app is built from the same folder as the iPhone app (`ios-beta/`): `npm run build:android` builds its files,
   `configure_android.py` sets the version, icon, opening screen and portrait mode. The "Android beta" workflow builds it
   for every published release (and on pull requests that touch `ios-beta/`), starts it on an emulated
   phone (the Android SDK cannot be downloaded in the cloud container, where dl.google.com is not reachable, so the build only
@@ -83,7 +92,7 @@ reaches the live site, the live site changes only when an owner publishes a rele
   workflow also makes the Play Store file `SkiWithMe-play.aab`, on `main` and releases only: a pull request never gets the key).
 - Passes in the Android app are bought through Google Play (built 2026-12-01, never tried on a phone): see "Google Play
   purchases" in `docs/PAID_TIER.md` and the owner's steps in `docs/STORE_RELEASE.md`.
-- The check `android-prepare` fails when `ios-beta/prepare.mjs --android` no longer matches `src/`, as `ios-prepare` does.
+- The check `android-prepare` is `npm run build:android`, as `ios-prepare` is for the iPhone.
 
 ## Map Studio edits (owners' agreement, 2026-11-29)
 
@@ -295,7 +304,8 @@ On since 2026-12-13 (GitHub → Settings → Branches → the rule for `main`, #
   "Checks / ios-prepare", "Checks / android-prepare", "Checks / lint", "Checks / python-syntax",
   "Checks / worker-dry-run" and "Checks / smoke-test".
 - Admins can still override in an emergency. A new job in `checks.yml` must be added to the rule by hand, and a renamed
-  one replaced there, or every pull request waits for a check that never comes.
+  one replaced there, or every pull request waits for a check that never comes. `ios-prepare` and `android-prepare` kept their
+  names when they became plain builds of each app (#1031), so the rule needed no change.
 - Only the owners can create, move or delete a `v*` tag, and so publish a release (Settings → Rules → Rulesets → "Release
   tags: owners only", #433).
 

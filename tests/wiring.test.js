@@ -77,7 +77,11 @@ describe('main.js is wired to the tested modules', () => {
     expect(part('async function startFamilyGroup(')).toContain('if(err.signIn){hideModal();awaitacct.refreshMe();askAccount();}');
   });
   it('the pass pop-up in the phone apps shows the store\'s prices, never ours', () => {
-    expect(part('function upsell(')).toContain("price=(k)=>esc((store?S.storePrices[k]:P[k]&&`$${P[k].price.toFixed(2)}`)||'')");
+    expect(part('function upsell(')).toContain("price=(k)=>esc((PHONE||store?storePrices.of(k):P[k]&&`$${P[k].price.toFixed(2)}`)||'')");
+    // the Plans card and the upgrade question too: no price until the store has answered
+    expect(part('function sheetPass(')).toContain('price=(k)=>(PHONE||store?storePrices.of(k):');
+    expect(part('function sheetPass(').match(/\.price\b/g)).toHaveLength(1);   // only there, on the website
+    expect(part('function sheetPass(')).toMatch(/if\(!price\(k\)\)return'';.*data-act='upgrade-ask'.*data-act='buy'/);   // nothing to buy without its price
   });
   it('age: an answer under 13 stops the same things from the store and from the year of birth', () => {
     const stop = part('async function stopUnder13(');

@@ -1434,4 +1434,5 @@ export default {
   3021: "Alertas de neve fresca: uma mensagem na noite anterior à neve",
   3680: "{0}: cerca de {1} de neve nova até às 9h de {2}",
   3681: "Enquanto está ligada, o nosso servidor guarda o endereço de notificações deste telemóvel, as tuas montanhas e os seus nomes, a quantidade, e o idioma e as unidades da app. Desliga-a e são apagados. {0} entrega a mensagem e pode lê-la.",
+  3682: "Não foi possível carregar os preços.",
 };

@@ -20,7 +20,7 @@ import { esc, hexColor, groupCode } from './safetext.js';
 import { avatarSvg } from './riderpic.js';
 import { stepColor, stepLevel, overWarning, wayOnWarning, noWayOnWarning, walkNote } from './routesteps.js';
 import { pocketOffered, removePocket } from './pocket.js';
-import { inPhoneApp } from './platform.js';
+import { PHONE, inPhoneApp, site } from './platform.js';
 import { createDayVideo, dayPath } from './dayvideo.js';
 import { createDayFiles } from './dayfilesui.js';
 import { createSendDay } from './sendday.js';
@@ -32,7 +32,7 @@ import { COLORS, ZONES, fmtAge, DEFAULT_ANTIALIAS } from './mapstyle.js';
 // The 3D map (three.js) loads when the first mountain opens, not with the start screen.
 let mapCodeP = null;
 const mapCode = () => (mapCodeP ||= import('./map.js'));
-import { Locator } from './location.js';
+import { Locator } from '#locator';   // src/location.js, or the phone's own GPS in ios-beta/native.js (vite.config.js)
 import { mergeAge, minorFromYear, isMinor } from './agesignal.js';
 import { scheme, cls, runColor, runSym, runCss, runName, levelName, classesUsed } from './rating.js';
 import { regionChoices, groupsOf, stateOn, toggleRegion, regionSummary, placeMatches, panelCount, sortPlaces, START_FILTERS, cleanStartFilters, PLACE_CHIPS, liftGroup, isGroomed, itemMatches, orderItems } from './filters.js';
@@ -50,6 +50,7 @@ import { createBadges } from './badgesui.js';
 import { sessionSummary } from './badges.js';
 import { createCompare } from './compare.js';
 import { createPowder } from './powderalerts.js';
+import { createStorePrices } from './storeprices.js';
 import { loadList } from './forecast/watchlist.js';
 import { canForecast } from './forecast/resorts.js';
 import { forecastPoints } from './forecast/catalog.js';
@@ -414,6 +415,7 @@ function initMap(id) {
     S.sense = new LiftSense(resort.lifts, S.geo); S.lift = null; S.hereRun = null;
     S.mlock = new MotionLock(resort.lifts); setMotionLock(false);
     S.loc = new Locator(S.geo, onFix, (m) => { S.gpsMsg = m; renderChrome(); if (m.startsWith('Location is blocked')) toast(m, 7000); });
+    if (PHONE) S.loc.onNotice = (m) => toast(m, 9000);
     if (S.testMode) S.loc.setSim(true);
     prefs.set('lastResort', id);
     markOpened(id);
@@ -1355,7 +1357,8 @@ function takeReopen() {
     return v && Date.now() - v.at < (v.group ? 15 : 1) * 60 * 1000 && placeById(v.resort)?.available ? v : null;
   } catch { return null; }
 }
-const updates = 'serviceWorker' in navigator && location.protocol === 'https:'
+// a phone app's files are inside the app: no service worker (updates, offline copies) there
+const updates = !PHONE && 'serviceWorker' in navigator && location.protocol === 'https:'
   ? watchUpdates({ sw: navigator.serviceWorker, isSafe: safeToReload, show: showUpdateBar })
   : null;
 if (updates) {
@@ -1402,7 +1405,7 @@ const fcHost = {
   pass: () => acct.hasPass(), askPassParts: () => acct.askPassParts(),
   upsell: (why) => upsell(why),
   // on an iPhone a website gets notifications only from the home screen
-  addToHome: () => !!acct.config().push && !IN_APP && navigator.standalone === false && !('PushManager' in window),
+  addToHome: () => !PHONE && !!acct.config().push && !IN_APP && navigator.standalone === false && !('PushManager' in window),
   get powder() { return powder; },
 };
 // powder alerts (#1020): src/powderalerts.js. The line at the top of the start screen, and the evening notification.
@@ -1417,6 +1420,9 @@ const powder = createPowder({
   show: showPowderBar,
   changed: () => { if (S.sheet === 'fcpowder' && !isHidden('#sheet')) renderSheet(); },
 });
+// the phone's own store prices, for the plans; asked again when the phone is back online while they are on screen
+const storePrices = createStorePrices({ store: acct.nativeStore, plans: () => Object.keys(acct.config().plans || {}), changed: () => { if (S.sheet === 'pass') renderSheet(); } });
+window.addEventListener('online', () => { if (S.sheet === 'pass' && !isHidden('#sheet')) storePrices.ask(); });
 function showPowderBar(alerts) {
   $('#powder-bar')?.remove();
   const el = document.createElement('div');
@@ -1485,7 +1491,8 @@ function openDoc(href) {
   v.querySelector('.doc-title').textContent = '';
   v.setAttribute('aria-label', t('Terms, privacy and About pages'));
   v.querySelector('iframe').title = t('Terms, privacy and About pages');
-  v.querySelector('iframe').src = href;
+  // a phone app's pages are plain files, which need their full name
+  v.querySelector('iframe').src = PHONE ? href.replace(/^(\/(?:legal\/[a-z]+|about))(?=$|#)/, '$1.html') : href;
   v.classList.remove('hidden');
   docDlg ||= openDialog(v, { focus: v.querySelector('.doc-back'), escape: closeDoc });
 }
@@ -2049,9 +2056,6 @@ function tracksCard() {
 }
 
 // ---------- family groups (#534): a parent adds a child under 13, seen by the parent only
-/** The app's web address, put in the child code's QR code (ios-beta/prepare.mjs puts the live one in the phone apps). */
-const siteOrigin = () => location.origin;
-
 function familyNotice() {
   const pts = FAMILY_NOTICE.points.map(([h, p]) => `<h3 style="margin:12px 0 2px">${esc(t(h))}</h3><p class="sub" style="margin:0">${esc(t(p))}</p>`).join('');
   showModal(`<div class="modal-box"><button class="x" data-act="family-cancel" aria-label="Close">✕</button>
@@ -2084,7 +2088,7 @@ function showChildCode(code, m) {
   showModal(`<div class="modal-box" style="text-align:center"><button class="x" data-act="modal-cancel" aria-label="Close">✕</button>
     <h2>${t('Add a child')}</h2>
     <p class="sub">${t('On your child\'s phone, open the camera and point it at this code. Or open SkiWithMe there, tap Join Group and type the code below.')}</p>
-    <div style="display:inline-block;background:#fff;padding:8px;border-radius:12px;margin:8px 0">${/* safe: an SVG made by src/qr.js from the code alone */ qrSvg(`${siteOrigin()}/?child=${typed}`, 220)}</div>
+    <div style="display:inline-block;background:#fff;padding:8px;border-radius:12px;margin:8px 0">${/* safe: an SVG made by src/qr.js from the code alone */ qrSvg(`${site()}/?child=${typed}`, 220)}</div>
     <div class="bigcode" translate="no" style="font-size:26px">${esc(typed)}</div>
     <p class="note">${esc(t('Works once, until {0}.', fmtClock(until)))}</p>
     <button class="btn" data-act="modal-cancel">${t('Done')}</button></div>`);
@@ -2441,7 +2445,7 @@ document.addEventListener('pointerdown', () => { if (S.voice) speaker.unlock(); 
  *  the phone awake so tracking, GPS and voice keep going in a pocket. Press and hold for 1.5 s to unlock. True on the
  *  website, false in the store apps, which keep tracking with the phone locked (so their screen-on notes are left out). */
 const POCKET = pocketOffered();
-const IN_APP = inPhoneApp(); // the phone apps are installed already: no install help (#475)
+const IN_APP = PHONE || inPhoneApp(); // the phone apps are installed already: no install help (#475)
 function setPocket(on) {
   const el = $('#pocket');
   if (!el) return;
@@ -2631,6 +2635,7 @@ function announcePills(pills) {
   if (said.length) say($('#sr-status'), said.join('. '));
 }
 function renderChrome() {
+  if (PHONE) S.loc?.setBackground(Boolean(S.session || S.sharing || S.nav));
   syncSensors();
   const sosOverLock = S.sheet === 'sos' && !isHidden('#mlock') && !isHidden('#sheet');
   $('#sheet').classList.toggle('over-lock', sosOverLock);
@@ -2757,6 +2762,7 @@ function openSheet(name, arg, back = false) {
     else S.sheetBack = [];                                                   // a tab button: a fresh start
   }
   S.sheet = name; S.sheetArg = arg;
+  if (name === 'pass') storePrices.ask();
   if (fresh) { S.sheetHtml = null; S.sheetTitle = null; $('#sheet-title').textContent = ''; $('#sheet-body').scrollTop = 0; }
   const tab = { group: 'group', customize: 'group', track: 'track', history: 'history', session: 'history', badges: 'history', daypic: 'history', dayvideo: 'history', more: 'more', routeprefs: 'more', advanced: 'more', closures: 'more', pass: 'more', privacy: 'more', report: 'more', forecast: 'forecast', fcday: 'forecast', fcadd: 'forecast', fcedit: 'forecast', fcpin: 'forecast', fctrip: 'forecast' }[name];
   if (tab) S.tab = tab;
@@ -3169,7 +3175,7 @@ const skiDayOf = (s) => new Date(s.start).toLocaleDateString('en-CA');
 function dayVideoData(id) {
   const s = (S.history || []).find((x) => x.id === id), d = dayPictureData(id), src = S.resort?.sources || {};
   if (!d || !S.map) return null;
-  return { ...d, map: S.map, site: siteOrigin().replace(/^https?:\/\//, ''), path: dayPath(s.points, s.stats, S.resort), totals: [s.stats.vert, s.stats.runCount, s.stats.skiDist],
+  return { ...d, map: S.map, site: site().replace(/^https?:\/\//, ''), path: dayPath(s.points, s.stats, S.resort), totals: [s.stats.vert, s.stats.runCount, s.stats.skiDist],
     facts: (vert, runs, dist) => [[t('Vertical'), ...vertParts(vert)], [t('Runs'), runs], [t('Distance'), ...distParts(dist)]],
     credit: [src.map, src.map?.includes('OpenStreetMap') && 'openstreetmap.org/copyright', src.landcover, src.terrain, src.surround].filter(Boolean).join(' · '),
     colour: S.profile.color, rider: ({ x, y, lift }) => ({ avatar: myAvatar(), lift: lift ? liftAt(x, y) : null }) };
@@ -3221,7 +3227,7 @@ function sheetMore() {
     <div class="card"><button class="row-link" data-act="open-sheet" data-s="advanced">${ICON.gear}<div class="grow">Appearance &amp; advanced<small>${TEST_TOOLS ? 'Dark or light, units, frame rate, simulated location' : 'Dark or light, units, frame rate'}</small></div><span class="chev">›</span></button></div>
     <div class="card"><button class="row-link" data-act="open-sheet" data-s="privacy">${ICON.lock}<div class="grow">Privacy &amp; map help<small>${prefs.get('contrib', null) ? 'Helping improve the maps' : 'Help improve the maps, report a mistake'}</small></div><span class="chev">›</span></button></div>
     <button class="btn outline" data-act="change-resort">${ICON.mtn}Change mountain</button>
-    ${IN_APP ? '' : `<div class="card"><h4>Install SkiWithMe</h4><div class="icon-row">${ICON.share}<div class="txt">In Safari tap Share → Add to Home Screen. Open SkiWithMe from the icon for full screen and offline use.</div></div></div>`}
+    ${PHONE || IN_APP ? '' : `<div class="card"><h4>Install SkiWithMe</h4><div class="icon-row">${ICON.share}<div class="txt">In Safari tap Share → Add to Home Screen. Open SkiWithMe from the icon for full screen and offline use.</div></div></div>`}
     <div data-info="map"><b>Map credits</b><br>Terrain: ${esc(src.terrain)}.<br>Trails, lifts, buildings, places: ${esc(src.map)}.${src.zones ? `<br>Zones: ${esc(src.zones)}.` : ''}<br><a href="/legal/credits" target="_blank" rel="noopener noreferrer">All credits and licences</a></div>
     <div class="card"><div class="icon-row">${ICON.shield}<div class="txt">Not an official ${esc(S.place.name)} product. Closures you mark are your own; a live status, where shown, is the resort’s own feed and can lag. Follow mountain signs, ropes and ski patrol.</div></div></div>`];
 }
@@ -3257,19 +3263,13 @@ const UPSELL = {
   costume: ['Costumes any time', 'In a group everyone can wear costumes. With a pass you wear yours any time, also skiing on your own.'],
 };
 const passBadge = () => (acct.hasPass() ? '' : ` <span class="pass-badge">${ICON.ticket}${t('Pass')}</span>`);
-/** Ask the phone's store for its prices, once; the pass screen is drawn again when they arrive. */
-function loadStorePrices(store) {
-  if (!store || S.storePrices) return;
-  S.storePrices = {};
-  store.prices().then((p) => { S.storePrices = p || {}; if (S.sheet === 'pass') renderSheet(); }).catch(() => {});
-}
 function upsell(why) {
   const [title, text] = UPSELL[why] || UPSELL.directions;
   const c = acct.config(), me = acct.account(), P = c.plans || {};
   // in the phone apps only the store's own price, or none until it has answered: that is what gets charged
   const store = acct.nativeStore();
-  loadStorePrices(store);
-  const price = (k) => esc((store ? S.storePrices[k] : P[k] && `$${P[k].price.toFixed(2)}`) || '');
+  storePrices.ask();
+  const price = (k) => esc((PHONE || store ? storePrices.of(k) : P[k] && `$${P[k].price.toFixed(2)}`) || '');
   const trialLeft = !me?.trialUsed && !me?.pass?.active;
   const trialBtn = !trialLeft ? '' : me?.signedIn
     ? '<button class="btn" data-act="up-trial">Try a free day</button>'
@@ -3310,7 +3310,7 @@ async function buyPlan(plan) {
     showSignIn();
     return;
   }
-  if (acct.nativeStore()) { await buyInApp(plan); return; }
+  if (PHONE || acct.nativeStore()) { await buyInApp(plan); return; }
   try { await acct.checkout(plan, async (ok) => { toast(ok ? 'Thank you! Your pass is on.' : 'Payment received. Your pass will appear in a minute.'); await afterPassChange(); renderSheet(); }); }
   catch (err) { toast(err.message); }
 }
@@ -3406,7 +3406,7 @@ function sheetPass(why) {
   who = simNote() + who;
   // inside the iPhone app: Apple only, with Apple's own prices (in the buyer's currency) once the App Store answers
   const store = acct.nativeStore();
-  loadStorePrices(store);
+  const price = (k) => (PHONE || store ? storePrices.of(k) : `$${P[k]?.price?.toFixed(2)}`);
   const google = store?.name === 'google';
   // Google Play: Buy shows once our server can check purchases with Google (its key is set)
   const canBuy = google ? !!c.googlePlay : store ? true : !!c.paddle;
@@ -3415,26 +3415,29 @@ function sheetPass(why) {
   const button = (k) => {
     const a = pick.action[k] || 'buy';
     if (a === 'have') return `<div class="per ok-text">${t('Your pass')}</div>`;
+    if (!price(k)) return '';   // never sold without its price on screen
     if (a === 'upgrade') return `<button class="btn sm" data-act="upgrade-ask">${t('Upgrade')}</button>`;
     return a === 'buy' && canBuy ? `<button class="btn sm" data-act="buy" data-plan="${esc(k)}">Buy</button>` : '';
   };
-  const plans = Object.entries(P).map(([k, p]) => `<div class="plan${k === 'season' ? ' best' : ''}"><div class="grow"><b>${esc(p.name)}</b>${k === 'season' ? ' <span class="tag">best value</span>' : ''}<div class="sub">${k === 'crew' ? t('Season Pass for you and {0} friends', crewFriends()) : PLAN_TEXT[k] || ''}</div></div><div class="pr"><div class="price">${esc(S.storePrices?.[k] || `$${p.price.toFixed(2)}`)}</div><div class="per">${p.renews ? 'a year' : ''}</div>
+  const plans = Object.entries(P).map(([k, p]) => `<div class="plan${k === 'season' ? ' best' : ''}"><div class="grow"><b>${esc(p.name)}</b>${k === 'season' ? ' <span class="tag">best value</span>' : ''}<div class="sub">${k === 'crew' ? t('Season Pass for you and {0} friends', crewFriends()) : PLAN_TEXT[k] || ''}</div></div><div class="pr"><div class="price">${esc(price(k))}</div><div class="per">${p.renews && price(k) ? 'a year' : ''}</div>
     ${button(k)}</div></div>`).join('');
   const planNote = [
     pick.yearly && pick.yearly.plan !== 'comp' ? t('Your {0} is on until {1}, so Day and Week passes are not needed.', t(P[pick.yearly.plan]?.name || 'Pass'), fmtDay(pick.yearly.until)) : '',
     pick.shortUntil ? t('A new Day or Week Pass starts when your current pass ends: {0}.', `${fmtDay(pick.shortUntil)} ${fmtClock(pick.shortUntil)}`) : '',
   ].filter(Boolean).map((x) => `<p class="note">${esc(x)}</p>`).join('')
-    + (pick.action.crew === 'upgrade' && S.askUpgrade
-      ? `<p class="note">${store ? t('Upgrade to the Crew Season Pass? Apple starts it now and refunds the unused part of your Season Pass, then charges {0} a year. Your pass then covers you and {1} friends.', esc(S.storePrices?.crew || `$${P.crew?.price?.toFixed(2)}`), crewFriends())
-        : t('Upgrade to the Crew Season Pass? Paddle charges the difference for the rest of your year now, then {0} a year. Your pass then covers you and {1} friends.', `$${P.crew?.price?.toFixed(2)}`, crewFriends())}</p><button class="btn" data-act="upgrade">${t('Confirm upgrade')}</button>`
+    + (pick.action.crew === 'upgrade' && S.askUpgrade && price('crew')
+      ? `<p class="note">${PHONE || store ? t('Upgrade to the Crew Season Pass? Apple starts it now and refunds the unused part of your Season Pass, then charges {0} a year. Your pass then covers you and {1} friends.', esc(price('crew')), crewFriends())
+        : t('Upgrade to the Crew Season Pass? Paddle charges the difference for the rest of your year now, then {0} a year. Your pass then covers you and {1} friends.', esc(price('crew')), crewFriends())}</p><button class="btn" data-act="upgrade">${t('Confirm upgrade')}</button>`
       : '');
+  const noPrice = !(PHONE || store) || !canBuy ? '' : storePrices.busy() ? `<p class="note">${t('Loading…')}</p>`
+    : storePrices.lost() ? `<p class="note">${t('Prices could not be loaded.')}</p><button class="btn alt" data-act="store-prices">${t('Try again')}</button>` : '';
   const trial = me?.signedIn && !me.trialUsed && !me.pass?.active ? '<button class="btn alt" data-act="trial">Try a free day</button>' : '';
   return ['SkiWithMe Pass', `
     ${reason ? `<div class="card"><p style="margin:0">${esc(reason)}</p></div>` : ''}
     ${open ? '<div class="card"><p class="ok-text" style="margin:0">Everything is free while SkiWithMe is in preview.</p></div>' : ''}
     <div class="card"><div class="cols2"><div><h4>Free</h4><ul class="ticks">${freeList().map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div><div><h4>With a pass</h4><ul class="ticks plus">${passList().map((x) => `<li>${x}</li>`).join('')}</ul></div></div></div>
     ${who}
-    <div class="card"><h4>Plans</h4>${plans}${planNote}${trial}${store ? `<p class="note">${google ? t('Payment is charged to your Google Play account. Season and Crew Season passes renew every year at the price shown until you cancel. Cancel any time in Manage subscription (or Google Play → Payments & subscriptions → Subscriptions); the pass runs to the end of the year you paid for. Day and Week passes do not renew.') : t('Payment is charged to your Apple Account. Season and Crew Season passes renew every year at the price shown until you cancel. Cancel at least 24 hours before the renewal date in Manage subscription (or iPhone Settings → your name → Subscriptions). Day and Week passes do not renew.')}</p>
+    <div class="card"><h4>Plans</h4>${plans}${noPrice}${planNote}${trial}${PHONE || store ? `${storePrices.any() ? `<p class="note">${google ? t('Payment is charged to your Google Play account. Season and Crew Season passes renew every year at the price shown until you cancel. Cancel any time in Manage subscription (or Google Play → Payments & subscriptions → Subscriptions); the pass runs to the end of the year you paid for. Day and Week passes do not renew.') : t('Payment is charged to your Apple Account. Season and Crew Season passes renew every year at the price shown until you cancel. Cancel at least 24 hours before the renewal date in Manage subscription (or iPhone Settings → your name → Subscriptions). Day and Week passes do not renew.')}</p>` : ''}
       ${google && !canBuy ? `<p class="note">${t('Passes cannot be bought in the Android app yet. A pass already on your account works here after you sign in.')}</p>` : ''}<button class="btn alt" data-act="store-restore">${t('Restore purchases')}</button><button class="btn alt" data-act="store-manage">${t('Manage subscription')}</button>`
     : `<p class="note">${canBuy ? 'Payments are handled by Paddle, our reseller. Prices in US dollars; tax is added where it applies.' : 'Payments open with the paid launch.'}</p>${canBuy ? `<p class="note">${t('Season and Crew Season passes renew every year at the price shown until you cancel. Cancel any time from the link in your Paddle receipt; the pass runs to the end of the year you paid for. Day and Week passes do not renew.')}</p>` : ''}`}</div>
     <p class="foot"><a href="/about" target="_blank" rel="noopener noreferrer">About</a> · <a href="/legal/terms" target="_blank" rel="noopener noreferrer">Terms</a> · <a href="/legal/privacy" target="_blank" rel="noopener noreferrer">Privacy</a> · <a href="/legal/refunds" target="_blank" rel="noopener noreferrer">Refunds</a></p>`];
@@ -4133,10 +4136,11 @@ async function downloadMountain(id, box) {
   const pl = placeById(id);
   const say = (html) => { if (box()) box().innerHTML = html; };
   try {
-    const app = await (await fetch('/offline.json', { cache: 'no-store' })).json();
+    // a phone app holds its own files, and saves each map file as it arrives (ios-beta/native.js)
+    const app = PHONE ? [] : await (await fetch('/offline.json', { cache: 'no-store' })).json();
     const files = mountainFiles(id, { z16: typeof DecompressionStream !== 'undefined', pass: acct.hasPass(), graphInline: !!(S.place?.id === id && S.resort?.graph) });
     const required = new Set([...app, ...files.required]), list = [...required, ...files.optional];
-    const store = await caches.open(MAP_CACHE);
+    const store = PHONE ? null : await caches.open(MAP_CACHE);
     let done = 0, bytes = 0;
     say(`<p class="sub">${t('Downloading…')} <span class="dl-n">0</span>/${list.length}</p><progress class="dl-p" max="${list.length}" value="0"></progress>`);
     for (const url of list) {
@@ -4145,7 +4149,7 @@ async function downloadMountain(id, box) {
       if (res?.ok) {
         const blob = await res.clone().blob();
         bytes += blob.size;
-        await store.put(at, res);
+        if (!PHONE) await store.put(at, res);
       } else if (required.has(url)) throw new Error(url);   // canopy, the outer terrain and graph.json (402 without a pass) may be missing
       done++;
       const n = box()?.querySelector('.dl-n'), pr = box()?.querySelector('.dl-p');
@@ -4495,10 +4499,13 @@ async function onClick(e) {
           : 'Could not complete the purchase. You were not charged. Try again later.', 5000);
       await afterPassChange(); renderSheet(); break;
     }
+    case 'store-prices':
+      storePrices.ask().then(() => { if (storePrices.lost()) say($('#sr-status'), t('Prices could not be loaded.')); });
+      renderSheet(); $('#sheet-title').focus({ preventScroll: true }); break;   // the button is gone while it asks
     case 'store-manage': acct.nativeStore()?.manage().catch(() => {}); break;
     case 'upgrade': {
       S.askUpgrade = false;
-      if (acct.nativeStore()) { await buyInApp('crew'); break; }
+      if (PHONE || acct.nativeStore()) { await buyInApp('crew'); break; }
       toast('Upgrading…');
       const r = await acct.upgradeToCrew().catch(() => ({ error: 'net' }));
       toast(r.ok ? (r.done ? t('Upgraded: your pass now covers you and {0} friends.', crewFriends()) : 'Upgrade received. Your Crew Pass will appear in a minute.')
@@ -4596,7 +4603,7 @@ async function onClick(e) {
       b.disabled = true;
       const code = S.group.code, keepFocus = document.activeElement === b;
       let how;
-      try { how = await shareInvite(inviteMessage(location.origin, S.group.code)); } finally { b.disabled = false; }
+      try { how = await shareInvite(inviteMessage(site(), S.group.code)); } finally { b.disabled = false; }
       if (how === 'copied') toast('Invite copied.');
       else if (how === 'failed') toast(`Code: ${code}`, 8000);
       if (how !== 'cancelled' && how !== 'failed' && S.groupFresh === code) {

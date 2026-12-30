@@ -7,7 +7,7 @@ vi.mock('@capgo/native-purchases', () => ({ NativePurchases: { addListener: asyn
 vi.mock('@capawesome/capacitor-age-signals', () => ({ AgeSignals: {} }));
 vi.mock('@capawesome/capacitor-app-review', () => ({ AppReview: { requestReview: async () => {} } }));
 vi.stubGlobal('window', { fetch: async () => new Response('{"ids":[]}') });
-const { PhoneLocator } = await import('../ios-beta/native.js');
+const { Locator } = await import('../ios-beta/native.js');
 
 describe('location in the phone apps', () => {
   let loc, errors, fixes;
@@ -16,7 +16,7 @@ describe('location in the phone apps', () => {
   beforeEach(() => {
     background.addWatcher = vi.fn(async () => 'w1'); background.removeWatcher = vi.fn(async () => {});
     errors = []; fixes = [];
-    loc = new PhoneLocator(null, (f) => fixes.push(f), (m) => errors.push(m));
+    loc = new Locator(null, (f) => fixes.push(f), (m) => errors.push(m));
   });
   it('an ordinary start asks', async () => {
     loc.start();

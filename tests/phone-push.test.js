@@ -1,10 +1,6 @@
 // Powder alerts as notifications in the phone apps (#1057): the bridge in ios-beta/native.js with a stand-in for the push plugin, what
-// src/powderalerts.js does with it, and the build switch in ios-beta/prepare.mjs. Not a real phone.
+// src/powderalerts.js does with it. The build switch: tests/phone-build.test.js. Not a real phone.
 import { describe, it, expect, vi } from 'vitest';
-import { spawnSync } from 'node:child_process';
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
 import { createPowder } from '../src/powderalerts.js';
 
 vi.mock('@capacitor/core', () => ({ Capacitor: { getPlatform: () => 'ios', isPluginAvailable: () => false }, CapacitorHttp: {}, registerPlugin: () => ({}) }));
@@ -92,25 +88,5 @@ describe('the switch in a phone app', () => {
       expect(x.ctx.post).toHaveBeenLastCalledWith('/api/powder/off');
       expect(plug.unregister).toHaveBeenCalled();
     }
-  });
-});
-
-describe('the build switch', () => {
-  it.each([['off', undefined], ['on', 'on']])('%s', (_, value) => {
-    const dir = mkdtempSync(join(tmpdir(), 'weski-push-'));
-    try {
-      mkdirSync(join(dir, 'public'));
-      for (const p of ['src', 'public/legal', 'public/about.html', 'wrangler.assets.jsonc']) cpSync(p, join(dir, p), { recursive: true });
-      cpSync('ios-beta', join(dir, 'ios-beta'), { recursive: true, filter: (p) => !p.includes('node_modules') });
-      const env = { ...process.env, PHONE_PUSH: value };
-      if (!value) delete env.PHONE_PUSH;
-      const run = spawnSync(process.execPath, [resolve('ios-beta/prepare.mjs')], { cwd: dir, encoding: 'utf8', env });
-      expect(run.stderr).toBe('');
-      const read = (f) => readFileSync(join(dir, 'ios-beta', f), 'utf8'), on = value === 'on';
-      expect(read('native.js').includes("const pushBuilt = 'on';")).toBe(on);
-      expect('@capacitor/push-notifications' in JSON.parse(read('package.json')).dependencies).toBe(on);
-      expect('PushNotifications' in JSON.parse(read('capacitor.config.json')).plugins).toBe(on);
-      if (!on) for (const f of ['package.json', 'capacitor.config.json']) expect(read(f)).toBe(readFileSync(`ios-beta/${f}`, 'utf8'));
-    } finally { rmSync(dir, { recursive: true, force: true }); }
   });
 });
