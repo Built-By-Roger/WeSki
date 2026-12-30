@@ -386,7 +386,7 @@ as they were: email, name, location, user ID and other user content were already
 Opt-in, for pass holders, never pre-ticked. The choices (mountains, amount of snow, what was already told) stay on the
 phone, and so does the check when the app is opened. Only while the second switch, "Notification the evening before", is on
 does the server keep one record per signed-in device (`powder`, `powder_follow` in `Accounts`): the browser's push address
-and its two public keys, the amount, the mountain ids, and per mountain the last morning that reached the amount. No
+and its two public keys, the amount (and that of a mountain given its own), the mountain ids, and per mountain the last morning that reached the amount. No
 position, language or time zone, and no log of messages. Deleted when it is switched off, with the sign-in, with the
 account, when the address stops working, and when the pass has ended (at the next start of the app or by a daily job).
 Switched off without signal, the phone asks again until the server has answered. The browser maker's push service

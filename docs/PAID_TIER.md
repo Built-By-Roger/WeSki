@@ -12,7 +12,7 @@ Before that (owner, 2026-11-23, #115) they were behind the pass.
 | Free (everyone; an account only where it says so) | SkiWithMe Pass |
 | --- | --- |
 | 3D map of every mountain; the map you open stays on the phone that day, even with no signal | Turn-by-turn and spoken directions anywhere on the mountain |
-| Your position and the run you are on | The full Forecast: all your mountains in one calendar, the days after the 6th, sorting by day, trip planner |
+| Your position and the run you are on | The full Forecast: all your mountains in one calendar, the days up to the 15th (estimated scores after the week), sorting by day |
 | Search, legend, mountain weather (the weather sheet: now, today and 7 days) | "Download for offline": whole mountains stored ahead of time, list with sizes, delete |
 | Ski forecast: 6 days (today and the next 5) for any mountain, one after another through the search | Costumes any time (free for everyone while in a group) |
 | Creating a group (needs an account, no pass), joining one (no account), sharing locations | |
@@ -28,7 +28,7 @@ server, so they can be enforced.
 How each gate behaves without a pass (rules in `src/passrules.js`, tested in `tests/passrules.test.js`):
 - **Forecast** (`src/forecast/ui.js` `sheetTaste`, `paidAction`): one mountain at a time (the one chosen with "Change
   mountain", else the one you are at, else the first on your list), with `FREE_FORECAST_DAYS` day cards that open the day
-  view. Later days, a list or calendar of several mountains (Add, Keep on my list), sorting and the trip planner open the
+  view. Later days, a list or calendar of several mountains (Add, Keep on my list), and sorting open the
   pop-up (`upsell('forecast')`). The rest of the list is kept for when a pass arrives. Most mountains have 7 forecast
   days (Swiss ones up to 9), so "the later days" are usually one day.
 - **Groups** (`create-group` in `src/main.js`, `createGroup` in `worker/index.js`): no pass, but an account. Signed out,

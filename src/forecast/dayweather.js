@@ -40,10 +40,11 @@ export function dayWeather(forecast, date) {
 
 const mid = (range) => (range ? (range[0] + range[1]) / 2 : null);
 
-/** The same for a day of the rough outlook (outlookDays). The long forecasts carry no cloud, so a dry day has no picture. */
+/** The same for a day of the outlook (outlookDays): the middle of the two models. No picture on a dry day when no cloud is known. */
 export function farWeather(day) {
   const s = day.summit;
-  return { icon: falling(mid(s.snow), mid(s.rain)), hi: mid(s.tMax), lo: mid(s.tMin), snow: null, rain: null, wind: mid(s.wind) };
+  const cloud = mid(s.cloud), sky = cloud == null ? null : cloud < 20 ? 'sun' : cloud < 70 ? 'part' : 'cloud';
+  return { icon: falling(mid(s.snow), mid(s.rain)) ?? sky, hi: mid(s.tMax), lo: mid(s.tMin), snow: mid(s.snow), rain: mid(s.rain), wind: mid(s.wind) };
 }
 
 /** What each picture is called, in words the app has. */

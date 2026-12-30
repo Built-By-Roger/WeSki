@@ -27,6 +27,9 @@ With no key the second switch is not there, and the rest works.
 
 Nothing here was tried on a real phone.
 
+**The bell** on every listed mountain in the Forecast, and in its day view, does the same as ticking it: red with a slash
+is off, filled is on. With the alerts off, tapping one switches them on for that mountain only.
+
 ## How the phone apps are told, and why this way (issue #1057)
 
 Two ways were compared:
@@ -70,7 +73,8 @@ switching notifications on would say "That did not work". The switch also needs 
   morning that reaches it too is the same snowfall: silent. It ends with a morning that stays under the amount, or after
   two days without reaching it. So a storm of three days gives one message, on its first evening.
 - Amounts offered: 5, 10, 15, 20, 30, 50 cm, or 2, 4, 6, 8, 12, 20 inches, following the app's units. It starts at 15 cm
-  or 6 in. No mountain is ticked beforehand. At most 10 mountains.
+  or 6 in. No mountain is ticked beforehand. At most 10 mountains. One amount counts for all; each mountain can have its
+  own beside its name (`cms`), and picking the amount for all again clears those.
 - The message says how much snow, not that the lifts run: the forecast does not know that.
 
 **Whose evening:** the mountain's, from 18:00 to 21:00 there. The server then needs no time zone of the phone, the snow
@@ -104,7 +108,7 @@ A phone that was off gets the message until 9:00. On the day itself, by the moun
 
 On the server, only while the evening notification is on, one record per signed-in device (`powder` and `powder_follow`
 in `Accounts`): the address and two keys the browser gave for its notifications, the amount, the ids of the picked
-mountains, and for each the last morning that reached the amount. `powder_resorts` holds mountain ids only, no person.
+mountains (each with its own amount where one was set), and for each the last morning that reached the amount. `powder_resorts` holds mountain ids only, no person.
 No position, no time zone, no log of messages, and for a browser no language.
 
 For a phone app the address is Apple's or Google's device token, without keys, and the record also has the text the message is

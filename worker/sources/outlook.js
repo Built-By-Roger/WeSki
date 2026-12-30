@@ -35,7 +35,7 @@ function freezing(cell, m, hours) {
   return { frzMin: span(at, Math.min), frzMax: span(at, Math.max) };
 }
 
-/** One model at one site for some local days: [{ snowCm, rainMm, tMin, tMax, windMax, frzMin, frzMax }], metric. */
+/** One model at one site for some local days: [{ snowCm, rainMm, tMin, tMax, windMax, frzMin, frzMax, cloud }], metric. */
 function siteDays(cell, m, days, alt) {
   const dT = cell.z == null ? null : (cell.z - alt) * LAPSE;
   const grid = days.flat();
@@ -53,6 +53,7 @@ function siteDays(cell, m, days, alt) {
       tMax: round(span(temps('x'), Math.max), 1),
       windMax: round(span(hs.map((h) => h.wind), Math.max), 1),
       ...freezing(cell, m, hours),
+      cloud: round(span(hs.slice(8, 17).map((h) => h.cloud), (...v) => sum(...v) / v.length), 0),   // the ski hours' average, null from files made before it was taken
     };
   });
 }
