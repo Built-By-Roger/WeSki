@@ -1,8 +1,8 @@
 // The official avalanche danger level for a mountain (issue #1055): GET /api/avalanche/<id>. Free for everyone.
 // Only services whose own terms allow reuse in a commercial app are asked (table in docs/FORECAST_SOURCES.md, "Avalanche
 // bulletins"). We pass on what the bulletin says and never work a level out: a bulletin that is late, over, unreadable or
-// has one value we do not know gives no level at all. The mountain's region comes from tools/avalanche_regions.mjs.
-import PLACES from './avalanche-regions.json';
+// has one value we do not know gives no level at all. The mountain's regions come from tools/avalanche_regions.mjs.
+import REGIONS from './avalanche-regions.json';
 import { UA, localParts } from './weather-util.js';
 import { count } from './usage.js';
 
@@ -10,7 +10,7 @@ const TTL_S = 600;              // a bulletin can be corrected at any time: look
 const FAIL_TTL_S = 60;          // after a failure the service is left alone this long
 const TIMEOUT_MS = 8000;
 const MAX_BYTES = 8e6;          // the Swiss file is 2 MB
-const SOON_MS = 12 * 3600e3;    // a new bulletin can be out some hours before it starts
+const NEXT_MS = 36 * 3600e3;    // tomorrow's bulletin is sent along once it is out
 const LONGEST_MS = 8 * 864e5;
 const LEVELS = { low: 1, moderate: 2, considerable: 3, high: 4, very_high: 5, no_rating: 0, no_snow: 0 };
 const PARTS = ['all_day', 'earlier', 'later'];
@@ -86,10 +86,20 @@ async function download(feed, url) {
   count('out:weather');
   const res = await fetch(url, { headers: { 'user-agent': UA, accept: 'application/json' }, signal: AbortSignal.timeout(TIMEOUT_MS) });
   if (!res.ok) fail(`answered ${res.status}`);
-  if (Number(res.headers.get('content-length')) > MAX_BYTES) fail('too long');
-  const text = await res.text();
-  if (text.length > MAX_BYTES) fail('too long');
-  return feed.read(JSON.parse(text));
+  return feed.read(JSON.parse(await readText(res)));
+}
+
+/** The answer's text, given up as soon as it passes the limit, whatever length it claims to have. */
+async function readText(res) {
+  const reader = res.body?.getReader() ?? fail('empty'), utf8 = new TextDecoder();
+  let bytes = 0, text = '';
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) return text + utf8.decode();
+    bytes += value.byteLength;
+    if (bytes > MAX_BYTES) { reader.cancel().catch(() => {}); fail('too long'); }
+    text += utf8.decode(value, { stream: true });
+  }
 }
 
 /** The entries at `url` from Cloudflare's cache, else from the service; null when the service failed. Only this short copy is kept. */
@@ -104,30 +114,34 @@ async function entries(feed, url) {
   return list;
 }
 
-/** The region's bulletin that holds now, else the next one if it starts within 12 hours; null otherwise. The newest wins. */
+/** The region's bulletin that holds now, then the next one within 36 hours: none, one or both. The newest wins. */
 export function pick(list, region, now) {
-  const open = (list ?? []).filter((e) => e.region === region && e.to > now && e.from <= now + SOON_MS);
-  const current = open.filter((e) => e.from <= now);
-  return (current.length ? current : open).sort((a, b) => a.from - b.from || a.published - b.published).at(current.length ? -1 : 0) ?? null;
+  const open = (list ?? []).filter((e) => e.region === region && e.to > now && e.from <= now + NEXT_MS).sort((a, b) => a.from - b.from || a.published - b.published);
+  const next = open.find((e) => e.from > now);
+  return [open.findLast((e) => e.from <= now), open.findLast((e) => e.from === next?.from)].filter(Boolean);
 }
 
 const respond = (body, maxAge) => new Response(JSON.stringify(body), { headers: { 'content-type': 'application/json', 'cache-control': `public, max-age=${maxAge}` } });
 
 /**
- * { bulletins: [{ region, provider, name, from, to, ratings: [{ level 0-5, above, below, part }] }] }: one for the summit's
- * region, a second when the base lies in another. No `ratings`: no level is available. An empty list: no service we may show.
+ * { bulletins: [{ region, name, provider, from, to, ratings: [{ level 0-5, above, below, part }] }] }: for every region the
+ * mountain lies in, the summit's first, the bulletin that holds now and the next one. No `ratings`: no level is available.
+ * `missing`: that part lies in a region whose level we may not show. An empty list: no service we may show.
  */
-export async function avalancheResponse(id, now = Date.now(), places = PLACES) {
+export async function avalancheResponse(id, now = Date.now(), { names, places } = REGIONS) {
   const regions = Object.hasOwn(places, id) ? places[id].split(' ') : [];
   if (!regions.length) return respond({ bulletins: [] }, 86400);
-  const files = new Map();   // two regions of one mountain are mostly in the same file: ask for it once
-  const bulletins = await Promise.all(regions.map(async (region) => {
-    const feed = feedOf(region), url = feed.url(now);
+  const files = new Map();   // the regions of one mountain are mostly in the same file: ask for it once
+  const bulletins = (await Promise.all(regions.map(async (region) => {
+    const feed = feedOf(region), name = names[region];
+    if (!feed) return { region, name, missing: true };
+    const url = feed.url(now);
     if (!files.has(url)) files.set(url, entries(feed, url));
     const found = pick(await files.get(url), region, now);
-    return { region, provider: feed.provider, ...(found && { name: found.name, from: found.from, to: found.to, ratings: found.ratings }) };
-  }));
+    if (!found.length) return { region, name, provider: feed.provider };
+    return found.map((b) => ({ region, name: b.name, provider: feed.provider, from: b.from, to: b.to, ratings: b.ratings }));
+  }))).flat();
   // the phone and the network may keep an answer, but never past the end of a bulletin in it
-  const ends = Math.min(...bulletins.map((b) => (b.to ? (b.to - now) / 1000 : FAIL_TTL_S)));
+  const ends = Math.min(...bulletins.filter((b) => !b.missing).map((b) => (b.to ? (b.to - now) / 1000 : FAIL_TTL_S)));
   return respond({ bulletins }, Math.max(0, Math.floor(Math.min(300, ends))));
 }

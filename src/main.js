@@ -209,7 +209,7 @@ function settingsArrived(keys) {
   for (const [k, f] of [['units', 'units'], ['maxDiff', 'maxDiff'], ['uphill', 'uphill'], ['voice', 'voice'], ['unofficial', 'unofficial'], ['showFps', 'showFps'], ['fps120', 'fps120'], ['smoothEdges', 'smooth'], ['landscape', 'landscape']]) {
     if (has(k)) S[f] = prefs.get(k, S[f]);
   }
-  if (has('units')) S.map?.setUnits(S.units);
+  if (has('units')) showUnits();
   if (has('fps120') && S.map) S.map.maxFps = S.fps120 ? 120 : 60;
   if (has('showFps')) fpsReadout();
   if (has('theme')) applyTheme(prefs.get('theme', 'dark'));
@@ -4016,7 +4016,15 @@ function startReplay(s, runIdx) {
 /** What the line's colours mean, under the replay's slider. */
 function speedBar() {
   const { css, marks } = speedScale(imp() ? 'mph' : 'kmh');
-  return `<div class="pl-scale"><div aria-hidden="true"><i style="background:${/* safe: our own colours */ css}"></i>${marks.map((m) => `<b style="left:${+m.left}%">${esc(m.text)}</b>`).join('')}</div><span>${speedUnit()}</span></div>`;
+  return `<div class="pl-scale" aria-hidden="true"><div><i style="background:${/* safe: our own colours */ css}"></i>${marks.map((m) => `<b style="left:${+m.left}%">${esc(m.text)}</b>`).join('')}</div><span>${speedUnit()}</span></div>`;
+}
+
+/** The skier's units on the map, and in the colours and scale of a replay that is running. */
+function showUnits() {
+  S.map?.setUnits(S.units);
+  if (!S.player) return;
+  S.map.setTrack(S.player.pts, imp() ? 'mph' : 'kmh');
+  $('#player .pl-scale').outerHTML = speedBar();
 }
 
 function playFrame(now) {
@@ -4676,7 +4684,7 @@ async function onClick(e) {
     case 'voice': setVoice(!S.voice); break;
     case 'pocket': setPocket(true); break;
     case 'max-diff': S.maxDiff = +d.v; prefs.set('maxDiff', S.maxDiff); if (S.nav) recalcNav(true); renderSheet(); break;
-    case 'units': S.units = d.v; prefs.set('units', S.units); powder.refresh(); S.map.setUnits(S.units); renderSheet(); renderChrome(); break;
+    case 'units': S.units = d.v; prefs.set('units', S.units); powder.refresh(); showUnits(); renderSheet(); renderChrome(); break;
     case 'open-closures': S.closureQ = ''; openSheet('closures'); break;
     case 'clear-closures': setClosures(new Set()); renderSheet(); break;
     case 'download': {

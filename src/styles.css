@@ -430,7 +430,7 @@ body.navigating #fabs { bottom: calc(var(--tabs) + 14px); }
 .wx-foot .grow b { display: block; color: var(--ink); font-size: 15.5px; }
 .wx-foot .btn { width: auto; margin: 0; padding: 12px 16px; font-size: 16px; }
 /* official avalanche level: the colours of the European danger scale, always with the number */
-.av-card p { margin: 6px 0; font-size: 14px; color: var(--muted); line-height: 1.4; } .av-card .av-area, .av-card .av-rule { color: var(--ink); }
+.av-card p { margin: 6px 0; font-size: 14px; color: var(--muted); line-height: 1.4; } .av-card .av-area, .av-card .av-rule, .av-card .av-early, .av-card .av-missing p { color: var(--ink); }
 .av-one + .av-one { border-top: 1px solid var(--edge); margin-top: 10px; padding-top: 6px; }
 .av-rows { list-style: none; margin: 8px 0; padding: 0; } .av-rows li { display: flex; gap: 12px; align-items: center; margin: 8px 0; }
 .av-rows span b { display: block; font-size: 16px; } .av-rows small { font-size: 13.5px; color: var(--muted); }
