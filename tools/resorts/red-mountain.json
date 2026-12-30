@@ -57,5 +57,11 @@
    ]
   }
  ],
- "extra_note": "T-Bar Slope is on the 2025/26 trail map (skimap.org 36741, and RED-Trail-Map-25-26-Web.pdf on redresort.com) as the open blue slope just east of the T-Bar, between the T-Bar and Face of Red, from the top of the T-Bar to the base, but not in OpenStreetMap: drawn by hand about 70 m beside the T-Bar line, approximate."
+ "extra_note": "T-Bar Slope is on the 2025/26 trail map (skimap.org 36741, and RED-Trail-Map-25-26-Web.pdf on redresort.com) as the open blue slope just east of the T-Bar, between the T-Bar and Face of Red, from the top of the T-Bar to the base, but not in OpenStreetMap: drawn by hand about 70 m beside the T-Bar line, approximate.",
+ "way_tags": {
+  "277944989": {
+   "aerialway:detachable": "no"
+  }
+ },
+ "way_tags_note": "Grey Mountain: \"The fixed-grip Poma quad chair\" (https://www.redresort.com/lift-expansion-is-official-for-red-mountain-resort/, read 2026-12-30). (#841)"
 }

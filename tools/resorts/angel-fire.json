@@ -326,5 +326,11 @@
    "Lower Leon's Lane"
   ]
  ],
- "shared_runs_note": "Lower Leon's Lane's last 26 m before the Bominable top is drawn along Headin' Home: Headin' Home keeps that stretch and Lower Leon's Lane ends where it joins it, as on the live map before the 2026-12-22 hand check (2026-12-22)"
+ "shared_runs_note": "Lower Leon's Lane's last 26 m before the Bominable top is drawn along Headin' Home: Headin' Home keeps that stretch and Lower Leon's Lane ends where it joins it, as on the live map before the 2026-12-22 hand check (2026-12-22)",
+ "way_tags": {
+  "1381817999": {
+   "aerialway:detachable": "no"
+  }
+ },
+ "way_tags_note": "\"1 high-speed six-pack, 2 high-speed quads, 1 fixed grip quad\": the fast quads are the Chile Express and the Southwest Flyer, so Rakes Rider is the fixed one (https://www.angelfireresort.com/mountain-stats/, read 2026-12-30). (#841)"
 }

@@ -35,5 +35,11 @@
  },
  "way_names": {
   "773552696": "Strata Access Road"
- }
+ },
+ "way_tags": {
+  "101303263": {
+   "aerialway:detachable": "no"
+  }
+ },
+ "way_tags_note": "\"Sugarlump is a fixed-grip quad chairlift\" (https://baldyresort.com/mountain/baldy-story/, read 2026-12-30). (#841)"
 }
