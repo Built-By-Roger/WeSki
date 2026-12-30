@@ -387,7 +387,7 @@ function initMap(id) {
     const map = await SkiMap.create($('#map'), resort, geo, sur ? new Uint16Array(sur) : null, canopy,
       { prep, antialias: smoothEdges(), landscape: S.landscape, fullLandscape: savedFullLandscape(prefs), landcover, cancelled: () => mapBuild !== build, paused: !!globe });
     if (!map) return;
-    const q0 = S.map?.nextStart() || 0;
+    const start = S.map?.nextStart();
     if (S.map) {                              // leaving the previous mountain
       S.loc?.setSim(false); S.loc?.stop();
       S.map.dispose();
@@ -404,7 +404,7 @@ function initMap(id) {
     S.map = map;
     if (import.meta.env.DEV) window.__map = S.map;   // for local browser checks only
     S.map.maxFps = S.fps120 ? 120 : 60;
-    if (q0) S.map.setQuality(q0);
+    if (start) S.map.startAs(start);
     fpsReadout();
     S.map.setUnits(S.units);
     S.map.setClosures(S.closures);

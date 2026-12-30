@@ -436,16 +436,26 @@ python3 tools/build_index.py public/data                 # the committed index l
 616 maps stand on 30 m satellite heights. `tools/reheight.py` puts better ones under a map without OpenStreetMap: runs, lifts,
 names, colours, joins and ids stay, and what is measured from heights is measured again. Sources: `docs/TERRAIN_SOURCES.md`.
 
-1. Have the map with its directions (`node tools/maps_r2.mjs pull <id>`). A map copied from the site lacks them.
+1. Have the map with its directions (`node tools/maps_r2.mjs pull <id>`). A map copied from the site lacks them, and
+   `reheight.py` refuses one: a push would send it without directions. It writes them inside `resort.json`, where push and
+   preview look for them.
 2. `python3 tools/fetch_dem.py terrarium <a.tif> <west> <south> <east> <north>` (Austria, Norway, New Zealand), `norway` for
    Kartverket's laser model, `swiss` for Switzerland. For a map across a border get both; the better one goes first below.
 3. `python3 tools/reheight.py public/data/<id> <new folder> --source "<credit>" --res <metres> <a.tif> [<b.tif>]`
 4. Read every LOOK line. A rating of the resort, of the owner or from OpenStreetMap never changes; a level guessed from the slope
-   follows only when it gets harder. Runs, lifts and joins that now go the wrong way are listed, not turned.
-5. `node tools/compare_trips.mjs public/data/<id> <new folder>`, then the gate, `line_checks.py heights` and the map tests.
+   follows only when it gets harder, also one the steepness check had already raised. Runs, lifts and joins that now go the
+   wrong way are listed, not turned.
+   **Joins that climb now:** the build chose their direction on the old heights. Directions walk one that climbs more than 5 m and
+   never use one above 40 m. Do not push the map before a person has looked at each on the preview and settled it: it stays
+   when skiers do cross there on foot or with their speed; otherwise it goes into `drop_links` (with a `links` line where the real
+   way runs) and the map is built again. Write down what was decided.
+5. `node tools/compare_trips.mjs public/data/<id> <new folder>`, then the gate, `line_checks.py heights` and the map tests. No trip
+   may be lost.
 6. Set the config's `dem`, `terrain_source` and `terrain_res` to the new source, or the next rebuild credits the old one. A rebuild
    also drops `shape`: run step 3 again after it.
-7. Preview, the owner's yes, then push.
+7. Put the new folder in `public/data/<id>`, then `python3 tools/build_index.py public/data`: the list holds each mountain's top,
+   base and terrain note.
+8. Preview, the owner's yes, then push.
 
 ## Building and checking a resort, step by step
 

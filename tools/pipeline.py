@@ -379,7 +379,9 @@ SOURCE_LABEL = {"canada": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (O
                 "copernicus": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, "
                               "provided under COPERNICUS by the European Union and ESA)",
                 "swiss": "swisstopo swissALTI3D 2 m", "ign": "IGN RGE ALTI 1 m", "gsi": "GSI Japan 5 m DEM",
-                "norway": "Kartverket national height model 1 m (CC BY 4.0)", "austria": "BEV ALS DTM 1 m (CC BY 4.0)"}
+                "norway": "Kartverket national height model 1 m (CC BY 4.0)", "austria": "BEV ALS DTM 1 m (CC BY 4.0)",
+                "terrarium": "Mapzen / AWS Terrain Tiles, made from geoland.at in Austria, Kartverket in Norway, LINZ in New Zealand (CC BY 4.0) "
+                             "and 30 m models elsewhere"}
 
 
 def terrain(rid, cfg, bbox, out, opt, log):

@@ -42,7 +42,7 @@ That is another **192 maps** if every row works out.
 
 | Country | 30 m maps | What was found |
 | --- | --- | --- |
-| Austria, BEV laser model 1 m | (109) | CC BY 4.0 in BEV's catalogue, and Saalbach and SkiWelt were built from it. But `data.bev.gv.at/robots.txt` closes `/download`, where the files are. `fetch_dem.py austria` is written and refuses to run until BEV has said yes and an owner sets `BEV_OK=1` by hand. It has not been run. Worth one email: 1 m instead of 10 m |
+| Austria, BEV laser model 1 m | (109) | CC BY 4.0 in BEV's catalogue, and Saalbach and SkiWelt were built from it. But `data.bev.gv.at/robots.txt` closes `/download`, where the files are. `fetch_dem.py` refuses that host in every reader, also `cog` for Saalbach and SkiWelt, until BEV has said yes and an owner sets `BEV_OK=1` by hand. Those two maps stay as built; rebuild them without `--terrain`. `austria` is the reader for the rest. It has not been run. Worth one email: 1 m instead of 10 m |
 | Austria, the states | (109) | Tyrol and Styria close their servers to programs; Salzburg, Upper Austria and Carinthia refused or did not answer; Vorarlberg opens only its catalogue. Lower Austria offers 10 m openly, no gain over the national model |
 | Germany, Bavaria | 29 | DGM1, 1 m, open data. The licence is loaded by script and could not be read: not confirmed |
 | Sweden | 47 | Lantmäteriet's open data is CC0 (its own page). The download server answers 403, it needs an account, and that the height model is part of the open data was not confirmed |

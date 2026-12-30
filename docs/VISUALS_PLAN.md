@@ -188,6 +188,9 @@ Rules it keeps:
   gives it back when it ends, and so does `measure` when stepping down turned out not to help (heat, Low Power Mode).
 - **Every mountain starts with its landscape** (`nextStart`): the next mountain takes over the step the phone settled on, but
   never a plain one. Until 2026-12-30 one heavy mountain, or battery saver, made the next one open plain from its first frame.
+  After two mountains in a row that had to go plain, the next one starts plain (`PLAIN_AFTER`); once one of those has room to
+  spare at the best step, the one after it tries its landscape again. Battery saver and a phone slowed by heat do not count.
+  Three frames in a row over 250 ms count as a very slow phone (`measure`); a single one is a hiccup.
   To tell on a phone: More, "Show fps". Q2 or Q3, or smooth ground with soft brown blots, is the plain ground.
 - **Plain without a graphics chip** (`softwareGpu`: SwiftShader, llvmpipe and the like), as in GitHub's browser tests. Only
   `tests/smoke/smoke.mjs` asks for the full landscape there (`weski:fullLandscape`, test builds only) and checks that its
@@ -204,7 +207,9 @@ Close up the edge between snow and rock was a wide grey smear on every mountain,
 multiplied. Nearer than about 3 m a pixel the edge is now drawn about a pixel wide (`seam` in `fullLand`) and broken up by the
 finest rock pattern, which used to have faded out by then; the patterns are read with anisotropy 4, so slopes seen at an angle
 are not smeared. Nothing to download. Measured with a turn of a third of a pixel a frame: edge contrast close up 2.81 to 3.53,
-flicker 0.83 to 1.23, against 4.1 to 4.4 for the whole mountain in view; frame time the same within the noise. What stays soft
+flicker 0.83 to 1.23, against 4.1 to 4.4 for the whole mountain in view; frame time the same within the noise. The extra flicker
+is the sharper edge itself: a wider edge (1.5 pixels) did not lower it, and a weaker rock pattern (0.35 for 0.6) took it from 1.25 to
+1.18 and the contrast from 3.58 to 3.46, so both stay as they are. What stays soft
 close up: the rock's own blocks (`rockTile`, 2.4 m a point in its largest layer) and outlines that follow a smooth slope.
 
 ### Finer ground: `shape.z8` (2026-12-30, issue #1069)

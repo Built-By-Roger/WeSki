@@ -52,6 +52,7 @@ const QUALITY = [
 // The first step that draws clearly less per pixel, and fewer pixels: only from here does "no faster" mean that the phone
 // itself is holding the app back (measure). A phone short of pixels gains nothing from the step before.
 const LIGHT_STEP = 2;
+const PLAIN_AFTER = 2;   // mountains in a row that had to go plain before the next one starts plain (nextStart)
 // While the map moves, it is drawn at this share of its sharpness (never below 1x) and drawn sharp again once it
 // stops; only on screens drawn sharper than 1.2x, where it saves the most and shows the least.
 // (movingPr in src/terrainprep.js)
@@ -2131,14 +2132,17 @@ if (uOvMode == 1) { vec4 o = texture2D(uOvRamp, vec2(clamp((vTFoot.y - uOvLo) / 
    */
   measure(gap, now) {
     const P = (this.perfAcc ||= { sum: 0, n: 0 });
-    if (gap > 250) return;                    // a hiccup (tab switch, GC), not the frame rate
-    P.sum += gap; P.n++;
-    if (P.n < 40) return;
+    // one long gap is a hiccup (tab switch, GC), not the frame rate; three in a row are a very slow phone
+    this.longRow = gap > 250 ? (this.longRow || 0) + 1 : 0;
+    if (this.longRow === 1 || this.longRow === 2) return;
+    P.sum += Math.min(gap, 1000); P.n++;
+    if (P.n < 40 && P.sum < 4000) return;     // 4 s are enough of a slow phone
     const avg = P.sum / P.n; P.sum = 0; P.n = 0;
     const q = this.q || 0;
     if (this.limited && avg < 24) this.limited = false;
     this.perf = { fps: Math.round(1000 / avg), q, limited: !!this.limited };
     if (this.autoQuality === false || this.limited || this.saver) return;
+    this.roomy = !q && avg < 17.6;
     // Did stepping down buy anything, against the step it started from? If frames are no faster, the phone itself is holding
     // the app back (heat, battery saving): lower quality cannot help, so give the quality back
     // and leave it alone until the frame rate recovers.
@@ -2175,10 +2179,25 @@ if (uOvMode == 1) { vec4 o = texture2D(uOvRamp, vec2(clamp((vTFoot.y - uOvLo) / 
   }
 
   /**
-   * The step the next mountain starts from: the one this phone settled on, but never one with plain ground. Each mountain
-   * shows its landscape first and goes plain only if it is too heavy itself (measure), not because the last one was.
+   * How the next mountain starts (startAs): the step this phone settled on, but with its landscape, even when this one went
+   * plain. Only after PLAIN_AFTER mountains in a row had to go plain does the next one start plain. When that one runs with
+   * room to spare at the best step, the one after it tries its landscape again. Battery saver and a phone held back by
+   * heat (limited) do not count.
    */
-  nextStart() { return Math.min((this.saver ? this.qSaved : this.q) || 0, LIGHT_STEP - 1); }
+  nextStart() {
+    const q = (this.saver ? this.qSaved : this.q) || 0;
+    let plainRow = this.plainRow || 0;
+    if (plainRow >= PLAIN_AFTER && this.roomy) plainRow = PLAIN_AFTER - 1;
+    else if (this.keepPlain && !this.dropFrom) plainRow++;
+    else if (this.perf && !this.limited && !this.dropFrom) plainRow = 0;
+    return { q: plainRow >= PLAIN_AFTER ? q : Math.min(q, LIGHT_STEP - 1), plainRow };
+  }
+
+  startAs({ q, plainRow }) {
+    this.plainRow = plainRow;
+    this.keepPlain = plainRow >= PLAIN_AFTER;
+    if (q || this.keepPlain) this.setQuality(q);
+  }
 
   setQuality(q) {
     if (this.saver) q = QUALITY.length - 1;

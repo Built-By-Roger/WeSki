@@ -9,8 +9,9 @@ the ground's finer shape for the screen. Each GeoTIFF (tools/fetch_dem.py) fills
 open; where none has data the old heights stay, blended in over BLEND cells so no step shows.
 
 A rating never gets easier here. A run the resort rates (ok), the owner rated (own) or OpenStreetMap rates keeps its
-level. A level guessed from the slope (u) follows the new slope only when that is harder; both kinds are listed, and so
-is every run that now climbs and lift that now goes down, for a person to look at. The new folder is never the old one.
+level, unless the steepness check (tools/steepness.py) raises it. A guessed level (u) follows the new slope only when that is
+harder; both kinds are listed, and so is every run or ski join that now climbs and lift that now goes down, for a person to
+look at. The new folder is never the old one, and holds the directions inside resort.json.
 """
 import argparse
 import gzip
@@ -28,6 +29,7 @@ import rasterio
 from rasterio.transform import from_origin
 from rasterio.warp import Resampling, reproject
 
+import ski_joins
 import steepness
 from build_data import repair_edges, summary_of
 
@@ -91,55 +93,88 @@ def write_shape(path, east, north, px):
         f.write(gzip.compress(b"SWF1" + struct.pack("<IIf", nx, ny, px) + east.tobytes() + north.tobytes(), 9, mtime=0))
 
 
-def relevel(T, old, scheme):
+def relevel(T, old, scheme, H, cell):
     """Apply the level rules above to one run whose top and bot are new; old: (top, bot) before. Returns what to list."""
-    if T.get("ok") or T.get("own") or not T.get("u"):
+    if T.get("ok") or T.get("own"):
         return None
+    d, base, why = T["d"], T["d"] - ("raised" in T), "raised by steepness"
     was, now = steepness.slope_level(*old, T["len"]), steepness.slope_level(T["top"], T["bot"], T["len"])
-    if T["d"] != was or now == was:      # another piece of the run or a neighbour set the level, not the slope
+    if T.get("u") and now > was and now > base:
+        base, why = now, "guessed level harder now"
+    a = steepness.too_steep({**T, "d": base}, H, cell) if scheme == "us" else None
+    level = base + bool(a)
+    eased = T.get("u") and base == was and now < was
+    if level < d or (level == d and eased):
+        return f"level would be easier, kept: {d}, the new heights say {now if eased else level}"
+    T["d"] = level
+    T.pop("raised", None)
+    if a:
+        T["raised"] = round(a)
+    if level == d:
         return None
-    if now > was:
-        T["d"] = now
-        if scheme != "us":
-            T["c"] = max(T.get("c", 0), now + 1)
-        return f"harder now: {was} -> {now}"
-    return f"would be easier, kept: {was}, slope says {now}"
+    if scheme != "us":
+        T["c"] = max(T.get("c", 0), level + 1)
+    return f"{why}: {d} -> {level}" + (f" ({a:.0f} degrees)" if a else "")
 
 
-def reheight(R, H):
-    """Measure a map again on the heights H (metres, row 0 = south), in place. Returns the lines to look at."""
+def climbing_joins(graph, was, H, old, cell):
+    """Ski joins that go up on the new heights H and did not on the old ones. was: the nodes' old heights."""
+    N, out = graph["nodes"], []
+    for e in graph["edges"]:
+        if e["k"] != "x":
+            continue
+        a, b = e["a"], e["b"]
+        before, after = (ski_joins.climb(p, e["bi"]) if p else 0 for p in (
+            ski_joins.profile(e["pts"], lambda x, y: float(steepness.height_at(h, cell, x, y))) for h in (old, H)))
+        ends = not e["bi"] and N[b][2] - N[a][2] > 3 >= was[b] - was[a]
+        crossed = [m for m in (ski_joins.JOIN_WALK_UP, ski_joins.JOIN_MAX_UP) if after > m >= before]
+        if ends or crossed:
+            use = "never use it" if after > ski_joins.JOIN_MAX_UP else "walk it" if after > ski_joins.JOIN_WALK_UP else "still ski it"
+            out.append(f"join climbs now: {a} to {b}, {after:.0f} m up over {e['len']:.0f} m, directions {use}")
+    return out
+
+
+def reheight(R, H, old):
+    """Measure a map again on the heights H (metres, row 0 = south; old: the ones it had), in place. Returns the lines to look at."""
     G, look, scheme = R["grid"], [], R.get("scheme", "us")
     elev = lambda x, y: float(steepness.height_at(H, G["cell"], x, y))
     label = lambda T: f"{T.get('name') or 'no name'} (osm {T.get('osm')})"
     for T in R["trails"]:
-        old, p = (T["top"], T["bot"]), T["pts"]
+        ends, p = (T["top"], T["bot"]), T["pts"]
         T["top"], T["bot"] = round(elev(p[0], p[1])), round(elev(p[-2], p[-1]))
-        if T["bot"] > T["top"] + 3 and old[1] <= old[0] + 3:
+        if T["bot"] > T["top"] + 3 and ends[1] <= ends[0] + 3:
             look.append(f"run climbs now: {label(T)}, {T['top']} m to {T['bot']} m")
-        said = relevel(T, old, scheme)
+        said = relevel(T, ends, scheme, H, G["cell"])
         if said:
-            look.append(f"guessed level {said}: {label(T)}")
-        if scheme == "us" and not T.get("ok") and not T.get("own") and "raised" not in T:
-            a = steepness.too_steep(T, H, G["cell"])
-            if a:
-                T["d"] += 1
-                T["raised"] = round(a)
-                look.append(f"raised by steepness ({a:.0f} degrees): {label(T)}")
+            look.append(f"{said}: {label(T)}")
     for L in R["lifts"]:
-        old, p = (L["top"], L["bot"]), L["pts"]
+        ends, p = (L["top"], L["bot"]), L["pts"]
         L["bot"], L["top"] = round(elev(p[0], p[1])), round(elev(p[-2], p[-1]))
-        if L["top"] < L["bot"] and old[0] >= old[1]:
+        if L["top"] < L["bot"] and ends[0] >= ends[1]:
             look.append(f"lift goes down now: {label(L)}, {L['bot']} m to {L['top']} m")
-    if "graph" in R:
-        N, was = R["graph"]["nodes"], [n[2] for n in R["graph"]["nodes"]]
-        for n in N:
-            n[2] = round(elev(n[0], n[1]), 1)
-        for e in R["graph"]["edges"]:
-            if e["k"] == "c" and N[e["b"]][2] > N[e["a"]][2] + 3 and was[e["b"]] <= was[e["a"]] + 3:
-                look.append(f"join climbs now: {e['a']} to {e['b']}, {N[e['b']][2] - N[e['a']][2]:.0f} m up")
+    N = R["graph"]["nodes"]
+    was = [n[2] for n in N]
+    for n in N:
+        n[2] = round(elev(n[0], n[1]), 1)
+    look += climbing_joins(R["graph"], was, H, old, G["cell"])
     R["shape"] = 1           # tells the app that shape.z8 is there to fetch
     R["summary"].update(summary_of(R["trails"], R["lifts"], lambda x, y: lonlat(R["proj"], x, y)))
     return look
+
+
+def with_directions(path):
+    """The map in a folder with its directions inside, as the build writes it and push and preview expect it. A map
+    copied from the live site has them beside it, in graph.json."""
+    with open(f"{path}/resort.json") as f:
+        R = json.load(f)
+    if "graph" not in R and os.path.exists(f"{path}/graph.json"):
+        with open(f"{path}/graph.json") as f:
+            R["graph"] = json.load(f)
+        R["graph"].pop("build", None), R.pop("build", None)      # the stamp of the old pair (tools/graph_split.mjs)
+    if not (R.get("graph") or {}).get("nodes"):
+        raise SystemExit(f"reheight.py: {path} has no directions, and a push would send it without any. Get the whole map: "
+                         "node tools/maps_r2.mjs pull <id>")
+    return R
 
 
 def lonlat(P, x, y):
@@ -156,14 +191,7 @@ def main():
     a = ap.parse_args()
     if os.path.exists(a.out) and os.path.samefile(a.map, a.out):
         raise SystemExit("reheight.py: write to a new folder, so the map can be compared with the old one")
-    with open(f"{a.map}/resort.json") as f:
-        R = json.load(f)
-    split = "graph" not in R and os.path.exists(f"{a.map}/graph.json")
-    if split:
-        with open(f"{a.map}/graph.json") as f:
-            R["graph"] = json.load(f)
-    elif "graph" not in R:
-        print("LOOK: this map came without its directions network: its points keep the old heights")
+    R = with_directions(a.map)
     G = R["grid"]
     nx, ny, cell = G["nx"], G["ny"], G["cell"]
     with tempfile.TemporaryDirectory() as tmp:
@@ -188,7 +216,7 @@ def main():
     H = q / 10.0 + zmin
     G.update(zmin=zmin, zmax=round(float(H.max()), 1))
     before = R["summary"].copy()
-    look = reheight(R, H)
+    look = reheight(R, H, old)
     S = R["sources"]
     if share >= WHOLE:
         S["terrain"], S["terrainRes"] = f"{a.source} ({a.res:g} m)", a.res
@@ -200,9 +228,6 @@ def main():
         if os.path.exists(f"{a.map}/{f}"):
             shutil.copy(f"{a.map}/{f}", f"{a.out}/{f}")
     q.tofile(f"{a.out}/terrain.bin")
-    if split:
-        with open(f"{a.out}/graph.json", "w") as f:
-            json.dump(R.pop("graph"), f, separators=(",", ":"))
     with open(f"{a.out}/resort.json", "w") as f:
         json.dump(R, f, separators=(",", ":"))
     W, D = (nx - 1) * cell, (ny - 1) * cell
@@ -216,6 +241,8 @@ def main():
     print(f"{len(look)} to look at")
     for line in look:
         print("  LOOK:", line)
+    if any("join climbs" in line for line in look):
+        print("Do not push this map before every climbing join is settled (docs/ADDING_MOUNTAINS.md, better heights, step 4)")
 
 
 if __name__ == "__main__":

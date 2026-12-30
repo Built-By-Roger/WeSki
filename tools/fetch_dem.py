@@ -8,7 +8,7 @@
   norway Kartverket national height model, 1 m laser read at 2 m (CC BY 4.0, EPSG:25833)      wcs.geonorge.no
   terrarium  Mapzen / AWS Terrain Tiles at zoom 14: national models of 8 to 10 m in Austria, Norway and New Zealand, 30 m in
          most other countries (docs/TERRAIN_SOURCES.md)      elevation-tiles-prod.s3.amazonaws.com
-  austria  BEV ALS DTM 1 m (CC BY 4.0, EPSG:3035). Refused until BEV allows it: see BEV_OK below
+  austria  BEV ALS DTM 1 m (CC BY 4.0, EPSG:3035). Refused until BEV allows it, also through cog: see allowed() below
   cog    any cloud-optimised GeoTIFF read over HTTP, reprojected to the EPSG code given:
            Austria  BEV ALS DTM 1 m (CC BY 4.0)   data.bev.gv.at/download/ALS/DTM/<date>/ALS_DTM_CRS3035RES50000mN<N>E<E>.tif
            Canada   NRCan HRDEM 1 m (OGL-Canada)  canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/<project>-1m-dtm.tif
@@ -20,7 +20,7 @@
          2014-2018 provided under COPERNICUS by the European Union and ESA"). A surface model (tree tops and roofs,
          not bare earth): the fallback where no national lidar can be read automatically.
 
-The cog, canada and copernicus sources print "share <source> <percent>" lines: how much of the area each source
+The cog, canada, copernicus and terrarium sources print "share <source> <percent>" lines: how much of the area each source
 filled (tools/pipeline.py reads them so the card and the quality gate know the terrain's resolution).
 
 usage: fetch_dem.py <swiss|ign|gsi|norway|terrarium|austria|canada|copernicus> <out.tif> <west> <south> <east> <north>   (degrees; pad ~700 m around the resort)
@@ -48,11 +48,24 @@ from pyproj import Transformer
 NODATA = -999999.0
 
 
-def get(url, tries=4):
+def allowed(url):
+    """Stop before a request to a host that closes its files to programs. data.bev.gv.at/robots.txt closes /download (read
+    2026-12-30), whatever the licence says. An owner who has BEV's permission sets BEV_OK=1 by hand."""
+    if (urllib.parse.urlsplit(url).hostname or "").endswith("bev.gv.at") and os.environ.get("BEV_OK") != "1":
+        raise SystemExit("fetch_dem.py: BEV's robots.txt closes its download folder to programs. Ask BEV first, then set BEV_OK=1 "
+                         "(docs/TERRAIN_SOURCES.md). A map already built from it is rebuilt without --terrain")
+
+
+def get(url, tries=4, said=None):
+    """said: a dict to fill with the answer's headers."""
+    allowed(url)
     for k in range(tries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "weski-build"})
-            return urllib.request.urlopen(req, timeout=180).read()
+            with urllib.request.urlopen(req, timeout=180) as r:
+                if said is not None:
+                    said.update({k.lower(): v for k, v in r.headers.items()})
+                return r.read()
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return None
@@ -82,7 +95,8 @@ def source_name(url):
 def cog(out, w, s, e, n, epsg, urls, res=2.0, names=None):
     """Window of one or more remote COGs, warped to a metric projection at `res` metres. Each url fills only the
     holes left by the ones before it, so the best source comes first. `names` labels each url in the share lines."""
-    import os
+    for url in urls:
+        allowed(url)
     from rasterio.vrt import WarpedVRT
     from rasterio.windows import from_bounds
     os.environ.setdefault("CURL_CA_BUNDLE", os.environ.get("SSL_CERT_FILE", "/etc/ssl/certs/ca-certificates.crt"))
@@ -235,11 +249,6 @@ def bev_tiles(w, s, e, n, edition="20230915"):
 def austria(out, w, s, e, n):
     """BEV's laser heights, only the window over the box. They stop at the border: read the Swiss side of a border map
     with `swiss` and give tools/reheight.py both files."""
-    # data.bev.gv.at/robots.txt closes /download to programs (read 2026-12-30), whatever the licence says. An owner who
-    # has BEV's permission sets this by hand.
-    if os.environ.get("BEV_OK") != "1":
-        raise SystemExit("fetch_dem.py: BEV's robots.txt closes its download folder to programs. Ask BEV first, then set "
-                         "BEV_OK=1 (docs/TERRAIN_SOURCES.md)")
     urls = bev_tiles(w, s, e, n)
     cog(out, w, s, e, n, 3035, urls, names={u: "1m" for u in urls})
 
@@ -251,6 +260,12 @@ def norway(out, w, s, e, n):
     windows(out, w, s, e, n, 25833, url, empty=0)
 
 
+def tile_res(sources):
+    """How fine a terrain tile is, from the source files its answer names. A tile on a border names both sides: then this is
+    the better one."""
+    return "10m" if any(k in sources for k in ("austria/", "kartverket/", "nzlinz/")) else "30m"
+
+
 def terrarium(out, w, s, e, n, z=14):
     """Mapzen / AWS Terrain Tiles, about 6 m a pixel in the Alps, written in the local UTM zone at 5 m."""
     from PIL import Image
@@ -258,12 +273,17 @@ def terrarium(out, w, s, e, n, z=14):
     at = lambda lat, lon: ((lon + 180) / 360 * N, (1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * N)
     (tx0, ty0), (tx1, ty1) = (tuple(map(int, at(*p))) for p in ((n, w), (s, e)))
     mos = np.full(((ty1 - ty0 + 1) * 256, (tx1 - tx0 + 1) * 256), NODATA, dtype="float32")
+    tiles = []
     for ty in range(ty0, ty1 + 1):
         for tx in range(tx0, tx1 + 1):
-            png = get(f"https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{tx}/{ty}.png")
+            said = {}
+            png = get(f"https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{tx}/{ty}.png", said=said)
             if png:
+                tiles.append(tile_res(said.get("x-amz-meta-x-imagery-sources", "")))
                 p = np.asarray(Image.open(io.BytesIO(png)).convert("RGB"), dtype=np.float64)
                 mos[(ty - ty0) * 256:(ty - ty0 + 1) * 256, (tx - tx0) * 256:(tx - tx0 + 1) * 256] = p[..., 0] * 256 + p[..., 1] + p[..., 2] / 256 - 32768
+    for name in sorted(set(tiles)):
+        print(f"share {name} {tiles.count(name) / len(tiles) * 100:.1f}")
     px = 2 * R / (N * 256)
     src_tr, crs = from_origin(-R + tx0 * 256 * px, R - ty0 * 256 * px, px, px), f"EPSG:{utm_epsg(w, s, e, n)}"
     bounds = (src_tr.c, src_tr.f - mos.shape[0] * px, src_tr.c + mos.shape[1] * px, src_tr.f)
