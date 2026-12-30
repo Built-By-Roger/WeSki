@@ -198,7 +198,7 @@ wraps Declared Age Range and Play Age Signals; fits Capacitor 8). `window.SkiWit
 asks the store at every app start, but only where the store says age assurance is required (so nobody else sees a
 prompt). `src/agesignal.js` reads the range; `storeAgeCheck` in `src/main.js` stores it in the same `ageGate` answer as
 the year-of-birth question (a store's "under 13" always wins; its "13 or over" never reopens an "under"). On "under 13"
-the phone also leaves its group, switches map help off and signs out. Any failure (iOS before 26.2, an old Play Store,
+the phone also leaves its group, switches map help off and signs out (without a signal, at the next start that has one). Any failure (iOS before 26.2, an old Play Store,
 no entitlement) falls back to the question. Terms 1 and the privacy policy ("Children") say so.
 
 What it does not do, and why that is acceptable for now:

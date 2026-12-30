@@ -587,6 +587,7 @@ async function boot() {
   const kidLink = childCode(new URLSearchParams(location.search).get('child'));
   if (kidLink) history.replaceState(null, '', location.pathname);
   const ageChecked = storeAgeCheck().catch(() => {});
+  acctReady.then(finishUnder13).catch(() => {});
   // opened from a powder notification (public/sw.js): the Forecast, over the start screen or the map
   const q = new URLSearchParams(location.search), alertTap = q.get('open') === 'forecast';
   if (alertTap) history.replaceState(null, '', location.pathname);
@@ -1815,6 +1816,8 @@ async function stopUnder13() {
   if (!prefs.get('group', null)?.kid) { prefs.set('group', null); if (S.group) await leaveGroup(false).catch(() => {}); }
   if (acct.signedIn()) { await acct.signOut().catch(() => {}); await afterPassChange().catch(() => {}); }
 }
+/** Signing out needs a signal: an "under 13" given without one is finished at the next start, once the account is known. */
+async function finishUnder13() { if (prefs.get('ageGate', null) === 'under' && acct.signedIn()) await stopUnder13(); }
 /** True when the person may go on; otherwise asks (then calls `then` if 13 or over) or explains, and returns false. */
 function ageOk(then) {
   const a = prefs.get('ageGate', null);
