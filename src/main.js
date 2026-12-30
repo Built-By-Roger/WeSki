@@ -3907,7 +3907,7 @@ function sheetWeather() {
   const cbox = (v, l) => `<div class="box cap"><b>${v}</b><span>${l}</span></div>`;
   const segs = `<div class="seg solid"><button data-act="wx-site" data-v="summit" class="${atBase ? '' : 'on'}">Summit</button><button data-act="wx-site" data-v="base" class="${atBase ? 'on' : ''}">Base</button></div>
     <div class="seg solid" style="margin-top:8px"><button data-act="wx-view" data-v="today" class="${week ? '' : 'on'}">Today</button><button data-act="wx-view" data-v="week" class="${week ? 'on' : ''}">7 days</button></div>`;
-  const foot = `<div class="wx-foot"><div class="grow"><b>${stale ? 'Saved ' : 'Updated '}${fmtClock(at)}${wx.loading ? ' · refreshing…' : ''}</b>Summit ${fmtVert(S.place.top)} / Base ${fmtVert(S.place.base)}</div><button class="btn" data-act="wx-refresh">${ICON.refresh} Refresh</button></div><p data-info="forecast"><a href="/legal/credits#wx" target="_blank" rel="noopener noreferrer">${t('Credits')}</a>${wx.data.source === 'met' || wx.data.fillSource === 'met' ? ` · ${t('gusts estimated')}` : ''}</p>`;
+  const foot = `<div class="wx-foot"><div class="grow"><b>${stale ? 'Saved ' : 'Updated '}${fmtClock(at)}${wx.loading ? ' · refreshing…' : ''}</b>Summit ${fmtVert(S.place.top)} / Base ${fmtVert(S.place.base)}</div><button class="btn" data-act="wx-refresh">${ICON.refresh} Refresh</button></div><p data-info="forecast"><b>${t('Forecast')}:</b> <a href="/legal/credits#wx" target="_blank" rel="noopener noreferrer">${t('Credits')}</a>${wx.data.source === 'met' || wx.data.fillSource === 'met' ? ` · ${t('gusts estimated')}` : ''}</p>`;
   if (week) {
     const rows = d.time.map((t, i) => {
       const n = skiNotes(day(i), null, fmtSnow)[0];

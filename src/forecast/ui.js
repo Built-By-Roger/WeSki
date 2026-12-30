@@ -217,7 +217,7 @@ function credits(forecasts) {
   // the sources themselves are on the credits page (owner, 2026-12-01): one link here keeps the screen clean, and the
   // CC BY sources (MET Norway, MeteoSwiss) allow credit by a link
   if (!sources.size) return '';
-  return `<p data-info="forecast"><a href="/legal/credits#wx" target="_blank" rel="noopener noreferrer">${t('Credits')}</a>${sources.has('met') ? ` · ${t('gusts estimated')}` : ''}</p>`;
+  return `<p data-info="forecast"><b>${t('Forecast')}:</b> <a href="/legal/credits#wx" target="_blank" rel="noopener noreferrer">${t('Credits')}</a>${sources.has('met') ? ` · ${t('gusts estimated')}` : ''}</p>`;
 }
 
 const back = (act, label) => `<button class="fc-back" data-act="${esc(act)}">‹ ${esc(t(label))}</button>`;
