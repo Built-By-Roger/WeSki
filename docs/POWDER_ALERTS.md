@@ -98,10 +98,10 @@ so a made-up address cannot make it call another site.
 **Website:** make the key once. On a computer signed in to Cloudflare with wrangler, in this repository:
 `node tools/push_key.mjs`. It makes a key pair and stores it as the live Worker's secret `VAPID_KEYS` without showing it.
 No account and no payment. Do not make it again later: every notification switched on before would stop working. The
-option shows from the next start of the app.
+option shows from the next start of the app. An owner reads the privacy policy before the key is made.
 
-The privacy policy says what is stored and who delivers the messages since 2026-12-29 (`docs/PRIVACY_DATA.md`, "Powder
-alerts"). An owner reads it before the key is made.
+**Before the release that carries this:** the privacy policy must say what is stored and who delivers the messages (see
+`docs/PRIVACY_DATA.md`, "Powder alerts").
 
 ### The phone apps
 

@@ -369,6 +369,10 @@ as they were: email, name, location, user ID and other user content were already
 
 ## Powder alerts (#1020, 2026-12-29)
 
+For the website, the texts due before the release with #1020 were written on 2026-12-30 (#1012): `public/legal/privacy.html` ("Powder
+alerts", "Notification services", "What leaves your phone only if you choose it", the choices list), the terms (sections 3, 5 and 7) and
+`docs/DATA_PROTECTION_ASSESSMENT.md` ("Added in version 2").
+
 Opt-in, for pass holders, never pre-ticked. The choices (mountains, amount of snow, what was already told) stay on the
 phone, and so does the check when the app is opened. Only while the second switch, "Notification the evening before", is on
 does the server keep one record per signed-in device (`powder`, `powder_follow` in `Accounts`): the browser's push address
@@ -378,9 +382,11 @@ account, when the address stops working, and when the pass has ended (at the nex
 Switched off without signal, the phone asks again until the server has answered. The browser maker's push service
 (Google, Apple, Mozilla or Microsoft) delivers the message: it sees the address, time and size, not the encrypted content.
 
-`public/legal/privacy.html` ("Powder alerts", "Notification services", "What stays only on your phone", the choices list), the terms
-(sections 3, 5 and 7) and `docs/DATA_PROTECTION_ASSESSMENT.md` say the same since 2026-12-29. The phone apps send none of this, so the
-store answers and the iPhone's manifest stay as they are until notifications are built there.
+**To do before the release with #1020:** the privacy policy must list this record and those four services
+(`public/legal/privacy.html`: the "Account" row, "Who else receives data", the choices list; it now also says the forecast
+watchlist stays on the phone, which is not so for mountains picked for a notification). `docs/DATA_PROTECTION_ASSESSMENT.md` says "no notifications to come back"
+under Minors: reword it. The phone apps send none of this, so the store answers and the iPhone's manifest stay as they are
+until notifications are built there.
 
 ## Groups
 
@@ -499,13 +505,15 @@ An audit of iPhone build 721 checked every data flow against Apple's definitions
   the barometer, motion-activity, compass and battery readings (#552). The "battery low" flag shared with a group (on by default, switchable off)
   is collected (held in the group's room with the position): "Other Data Types", linked, App Functionality. No push,
   crash, analytics or advertising SDK; no IDFA or IDFV.
+- **Fitness, linked (#1015, from 1.4.0):** the totals shown to a group are ski stats that leave the phone, by choice, for people 18 and
+  over. This settles the #1015 to-do below: the privacy policy, the terms (sections 7 and 8), the store answers (Apple: Fitness; Google:
+  Fitness info, not Physical activity) and the manifest say so since 2026-12-30.
 - **Crash Data, not linked:** the app error notes (#317, above) are sent by the app's own code and carry no identifier.
 - **Third parties seen by the phone directly:** the Forecast pin map loads MapLibre from cdnjs.cloudflare.com and map data
   from tiles.openfreemap.org (they see the phone's IP address). Workers Logs (`observability` in the wrangler configs) keep
   request URLs, including a forecast pin's position, for a few days.
-- **Fitness, linked (#1015, from 1.4.0):** the totals shown to a group are ski stats that leave the phone, by choice. The
-  privacy policy, the terms (sections 7 and 8), the store answers (Apple: Fitness; Google: Fitness info), the manifest and the "Your
-  data" card in the app (text 710) all say so since 2026-12-29.
+- **To do before the release with #1015:** the totals shown to a group are ski stats that leave the phone. The privacy
+  policy, the terms ("Your ski days, their tracks, stats and replays … stay on your phone"), the store answers (Apple: Fitness; Google: Physical activity) and the manifest still say they never do. (The "Your data" card in the app, text 710, already says it.)
 - Any new data the app sends must update the privacy policy, this file, the store answers and the manifest together.
 - The terms carry Apple's required route-guidance notice (Developer Program License Agreement 3.3.3) and Apple's minimum
   licence terms (section 4a). `docs/APP_STORE_EULA.txt` is the same text for App Store Connect's custom licence box;

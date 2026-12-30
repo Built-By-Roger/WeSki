@@ -22,7 +22,7 @@ Before that (owner, 2026-11-23, #115) they were behind the pass.
 | Report a map mistake, map help | |
 
 Why this split: the free map, groups and saved days are what people tell friends about, and the closest competitor gives
-friends and saved days away. Directions, offline maps and planning a trip are what a skier pays for. Directions need our
+friends and saved days away. Directions, offline maps and the full forecast are what a skier pays for. Directions need our
 server, so they can be enforced.
 
 How each gate behaves without a pass (rules in `src/passrules.js`, tested in `tests/passrules.test.js`):
@@ -66,7 +66,7 @@ written (`trialEmail` in `worker/accounts.js`: `name+anything@x` counts as `name
 `TRIAL_GONE_DAYS`, 2 years). There is no limit per network (owner, 2026-12-18): people sharing a lodge's Wi-Fi or a
 home connection each get their own free day. Someone making new email addresses can get more free days, each on a new
 account without the others' ski history; the owner accepted that. Throwaway email domains are not blocked. The terms
-(section 5) say the same since 2026-12-29: one free day per email address, no limit per network.
+(section 5) say the same since 2026-12-30: one free day per email address, no limit per network.
 
 \* Passes add up (owner, 2026-11-24): a Day or Week Pass bought while one of the account's Day or Week Passes runs starts
 when that one ends (`applyPurchase` in `worker/stores.js`), and the pass sheet says when. While a yearly pass is on (own

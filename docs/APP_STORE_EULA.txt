@@ -4,7 +4,7 @@ This is the licence agreement for the SkiWithMe app. It is the same text as our 
 at https://skiwithme.builtbyroger.app/legal/terms, which you also accept in the app before first use.
 
 Terms of Use and End-User Licence Agreement
-Last updated 29 December 2026
+Last updated 30 December 2026
 Please read the safety section (section 3). SkiWithMe is a recreational guide, not a safety device. Skiing and snowboarding are dangerous. Maps, ratings, closures, directions, positions, forecasts and lift waits in the app can be wrong or out of date. Resort signs, ropes, closures, staff and ski patrol always come first, and you are responsible for where and how you ski.
 
 YOUR USE OF THIS REAL TIME ROUTE GUIDANCE APPLICATION IS AT YOUR SOLE RISK. LOCATION DATA MAY NOT BE ACCURATE.
@@ -70,7 +70,7 @@ The privacy policy (https://skiwithme.builtbyroger.app/legal/privacy) says exact
 
 8. Group sharing
 Only share your location with people you trust, and only invite people who want to share with you. Anyone with a group’s code or invite link can join it while it is open, so share them only with those people. Do not use the app to follow, monitor or find someone who has not agreed, and do not join a group you were not invited to. Children under 13 can join only their own parent’s family group, added by that parent (section 1).
-In a group you can choose to compare ski totals: vertical, runs and ski days, today and this season, never a speed. It is off in every new group until you switch it on, only members who show their own totals see those of others, and a child under 13 in a family group cannot take part. Switching it off or leaving the group deletes your totals there.
+If you are 18 or over, you can choose to compare ski totals in a group: vertical, runs and ski days, today and this season, never a speed. It is off in every new group until you switch it on, and only members who show their own totals see those of others. If the app does not know yet whether you are 18, it asks for your year of birth when you switch it on. Switching it off or leaving the group deletes your totals there.
 Anyone can leave a group at any time. Any member can block another member: from then on neither sees the other’s location, name or meeting points in that group. The person who created a group can also remove a member, who then cannot rejoin that group. Display names and meeting-point names pass through a filter for offensive words. To report someone in your group, tap their rider and choose “Report this person” (the report comes to us, not to them), or email us. We review reports promptly and may suspend or close the account of anyone who breaks these terms (section 12). Everything a group stores is deleted 12 hours after its last activity. If phones only stay connected and nobody does anything in the group, that counts as activity for one day.
 
 9. Acceptable use

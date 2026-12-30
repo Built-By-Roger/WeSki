@@ -54,7 +54,7 @@ the stores last showed to the public, not since the last tag. The first store ve
 v1.2.2. After each store release, write here which build went out, and start the next notes from it. Apple allows 4,000
 characters; Google allows 500 per language, so Google gets a shorter list.
 
-### Version 1.4.0 (draft of 2026-12-29, for the owners to read)
+### Version 1.4.0 (draft of 2026-12-30, for the owners to read)
 
 Everything new since release `v.1.3.0` (whose apps are numbered 1.2.3). **Check first which version each store shows to the
 public.** If it is older than 1.2.3, add what `v.1.3.0` brought: "Sign in with Apple or Google" and "Parents can add a child under 13
@@ -73,7 +73,7 @@ SNOW AND WEATHER
 • Map layers: new snow, snow or rain, freezing level, temperature and wind, coloured on the 3D mountain. Today is free
 • With a pass: the days ahead, steepness, and sun and shade
 • With a pass: 15 days of forecast, the later ones estimated
-• With a pass: powder alerts. Pick your mountains and an amount, and see when fresh snow is coming as you open the app
+• With a pass: powder alerts. Pick your mountains and an amount for each, and see when fresh snow is coming as you open the app
 
 YOUR SKI DAYS
 • 28 badges, worked out on your phone. None for speed
@@ -83,7 +83,7 @@ YOUR SKI DAYS
 
 WITH FRIENDS
 • Invite your crew with a link
-• Compare vertical, runs and ski days in your group, if you choose to show yours
+• 18 or over? Compare vertical, runs and ski days in your group, if you choose to show yours
 • The Crew Season Pass now covers 6 people
 
 ON THE MOUNTAIN
@@ -99,10 +99,10 @@ Google (500 characters at most; this is 484):
 ```
 • Free now: create groups, open all saved ski days, 6-day forecast for any mountain
 • Weather layers on the 3D map
-• With a pass: 15-day rough outlook, powder alerts when you open the app
+• With a pass: 15-day forecast (later days estimated), powder alerts in the app
 • Badges and a picture of your day
 • Import and export ski days (GPX)
-• Invite friends with a link, compare totals if you choose
+• Invite friends with a link; compare totals (18+)
 • Crew Season Pass covers 6 people
 • Lift and run status at about 290 mountains, where reported
 • Clearer directions, ratings checked at 900+ mountains, many map fixes
@@ -322,8 +322,8 @@ Not collected (leave unticked): everything else, including Health, Photos or Vid
 only where the skier shares it), Search History (search
 stays on the phone), Coarse Location, Contacts, Product Interaction, Performance Data, Other Diagnostic Data
 and Advertising Data. The barometer and motion activity readings of #552, saved ski days, their tracks, badges and imported or
-exported files still stay on the phone; "Fitness" is ticked for the totals alone. Powder alert notifications exist only on the
-website, so nothing about them is answered here until they are built into the apps (`docs/POWDER_ALERTS.md`). The app has no analytics, crash, advertising or push SDK: the error notes are sent by the app's
+exported files still stay on the phone; "Fitness" is ticked for the totals alone. Powder alert notifications on the
+website change nothing here; the answers change only once they are switched on in the apps (`docs/POWDER_ALERTS.md`). The app has no analytics, crash, advertising or push SDK: the error notes are sent by the app's
 own code to our own server. `ios-beta/PrivacyInfo.xcprivacy` (the
 app's privacy manifest) says the same: change both together.
 

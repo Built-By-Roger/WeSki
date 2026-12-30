@@ -1,7 +1,7 @@
 # Data protection assessment: location data in SkiWithMe
 
 Built By Roger LLC, controller of SkiWithMe. First written 11 December 2026 (version 1), from the code at PR #334. Version 2,
-29 December 2026, a draft until an owner signs it: adds family groups (#534), ski totals shown to a group (#1015), powder alert
+30 December 2026, a draft until an owner signs it: adds family groups (#534), ski totals shown to a group (#1015), powder alert
 notifications (#1020) and the picture, import and export of ski days (#1015, #1024).
 **Review it every year and whenever a feature starts collecting or sharing location differently.** This document is the record
 the Connecticut Data Privacy Act asks for (Conn. Gen. Stat. 42-522: a documented assessment for each activity that processes
@@ -28,22 +28,9 @@ this document and the practices below.
 | 6 | Lift waits (with map help) | Lift, minutes, hour; live: lift, minutes, daily random key | Others see usual waits from 5 ski days and live waits from 2 phones | Live waits 1 hour; counts kept | Opt-in, own switch |
 | 7 | Forecast pins | The pin's position in a weather request | Only us (request logs) and the weather service | Logs a few days | The user places the pin |
 | 8 | Group member reports | Both members' names and member numbers, reason, note | Only us (email) | Up to 12 months | The reporter chooses |
-| 9 | A child under 13 in a parent's family group (#534) | The child's nickname, newest position, a random member number and key | The parent only | Until the group ends, or at once when the parent removes the child or withdraws | The parent's consent, confirmed by email a day later |
-| 10 | Exporting a ski day (#1024) | A file with the exact track, heights and times | Whoever the skier sends it to; never us | On the phone, and where it was sent | Each export is a choice, with a note that it can show a home or hotel |
-| 11 | Picture of the day (#1015) | A picture with the runs and lifts ridden; no speed, name, start or end mark | Whoever the skier sends it to; never us | On the phone, and where it was sent | Each picture is a choice |
-
-Two new activities carry no location but do carry something about a person:
-
-| # | Activity | What leaves the phone | Who sees it | Kept for | Choice |
-| --- | --- | --- | --- | --- | --- |
-| 12 | Ski totals shown to a group (#1015) | Vertical, runs and ski days, today and this season; no speed, place or mountain | Members of that group who show theirs too | Newest numbers only; until switched off, the member leaves or the group ends | Opt-in, off in every new group |
-| 13 | Powder alert notification (#1020), website only | The browser's notification address and keys, up to 10 mountains, an amount of snow | Us; the browser maker's service (Google, Apple, Mozilla or Microsoft) sees the address, time and size, not the content | Until switched off, signed out, the account is deleted, the address stops working or the pass ends | Opt-in: two switches, then the browser's own question |
-
-The picked mountains in 13 can hint at where someone plans to ski. They are kept with the account, but not with any position or date of
-travel.
 
 Not processed: no sale of data, no targeted advertising, no profiling for decisions about people, no data brokers, no tracking
-SDKs. Saved ski days and their tracks never reach us; imported files (#1024) are read on the phone only. The settings kept with a signed-in account (#488, 2026-12-15: rider look, name,
+SDKs. Saved ski days and their tracks never leave the phone. The settings kept with a signed-in account (#488, 2026-12-15: rider look, name,
 language, units, display and route choices, data-sharing switches) carry no location.
 
 ## Benefits
@@ -52,6 +39,23 @@ language, units, display and route choices, data-sharing switches) carry no loca
   knowing where you are on the map. These are the app's purpose.
 - **To all skiers:** more accurate maps, from map help and reports; quicker lifts, from wait times.
 - **To us:** a working product. Location is not monetised.
+
+## Added in version 2: more activities (30 December 2026)
+
+These belong to the table above and have letters, so that its numbers stay as they are. A to C involve location. D and E carry none,
+but do carry something about a person.
+
+| # | Activity | What leaves the phone | Who sees it | Kept for | Choice |
+| --- | --- | --- | --- | --- | --- |
+| A | A child under 13 in a parent's family group (#534) | The child's nickname, newest position, a random member number and key | The parent only | Until the group ends, or at once when the parent removes the child or withdraws | The parent's consent, confirmed by email a day later |
+| B | Exporting a ski day to a file (#1024) | A file with the exact track, heights and times | Whoever the skier sends it to; never us | On the phone, and where it was sent | Each export is a choice, with a note that it can show a home or hotel |
+| C | Picture of the day (#1015) | A picture with the runs and lifts ridden; no speed, name, start or end mark | Whoever the skier sends it to; never us | On the phone, and where it was sent | Each picture is a choice |
+| D | Ski totals shown to a group (#1015), for people 18 and over | Vertical, runs and ski days, today and this season; no speed, place or mountain | Members of that group who show theirs too | Newest numbers only; until switched off, the member leaves or the group ends | Opt-in, off in every new group |
+| E | Powder alert notification on the website (#1020) | The browser's notification address and keys, up to 10 mountains, an amount of snow for all or for each | Us; the browser maker's service (Google, Apple, Mozilla or Microsoft) sees the address, time and size, not the content | Until switched off, signed out, the account is deleted, the address stops working or the pass ends | Opt-in: two switches, then the browser's own question |
+
+So the sentence above that saved ski days never leave the phone has exceptions the skier chooses: B, C and D. None of A to E sends us
+the track of a saved day, and imported files (#1024) are read on the phone only. The picked mountains in E can hint at where someone
+plans to ski. They are kept with the account, but not with any position or date of travel.
 
 ## Risks to people
 
@@ -65,8 +69,8 @@ language, units, display and route choices, data-sharing switches) carry no loca
 5. **Harassment** through display names, meeting-point names or report notes.
 6. **Relying on a wrong position** in an emergency (a safety risk, covered by the terms rather than this document).
 7. **A shared file that shows a home.** An exported day holds the exact track from start to end.
-8. **Pressure from comparing or collecting.** Totals in a group and badges could push someone, a teenager above all, to ski longer
-   or to share more than they want.
+8. **Pressure from comparing or collecting.** Totals in a group could push someone to ski longer or to share more than they want, and
+   badges too, a teenager above all.
 9. **A notification address kept too long**, or used for something else than powder alerts.
 
 ## Safeguards in place (checked in the code)
@@ -101,11 +105,12 @@ language, units, display and route choices, data-sharing switches) carry no loca
   and hello@ is read daily during the season.
 - **Risk 7.** The screen says before an export that the file can show where someone started and ended. The picture of a day leaves
   out everything away from the runs and lifts, and marks no start or end.
-- **Risk 8.** Totals are off in every new group, shown only between members who both show theirs, and never hold a speed.
+- **Risk 8.** Totals are for people 18 and over, off in every new group, shown only between members who both show theirs, and never
+  hold a speed. The phone decides the age from the store's age range or the year-of-birth question.
   Badges never reward speed, hard runs, closed terrain, skiing in the dark or alone, or a biggest day (rules at the top of
   `src/badges.js`).
-- **Risk 9.** The record is deleted at each of the ends in row 13, with a daily check for ended passes. Messages go only to the four
-  makers' services and are encrypted for that one browser. There is no log of messages.
+- **Risk 9.** The record is deleted at each of the ends in row E, with a daily check for ended passes. Messages to a browser go only to
+  the four makers' services and are encrypted for that one browser. There is no log of messages.
 - **Rights.**
   - Access, correction, deletion and appeal by email to hello@builtbyroger.app, answered within 30 days (appeals 60).
   - Account deletion in the app. It removes everything about the account except, when the free day was used, a one-way
@@ -120,29 +125,29 @@ language, units, display and route choices, data-sharing switches) carry no loca
 - Where we do know a user is a minor (the store signal), we do not sell their data, do not use it for targeted advertising
   and do not profile them; we do none of these for anyone.
 - Minors' location is collected only for features they turn on themselves, and only for as long as the feature needs it.
-- No infinite feed, no reward for opening the app and no notification to come back to it. Since version 2 there are two things to
-  weigh here:
-  - **Powder alerts** send a notification only about fresh snow at mountains the skier picked, one for each snowfall, on the
-    website only, after two switches and the browser's question. They need a pass.
-  - **Badges** are earned by ski days, not by using the app. Two of the 28 count days in a row (3 and 5 ski days).
-- **Open point (version 2), for the owners:** whether badges for days in a row, the comparison in a group and the powder alert
-  notification are acceptable for 13 to 17 year olds under 42-529a, or should be closed to phones known to belong to a minor.
+- Nothing in the app is designed to make people use it longer: no streaks, no notifications to come back, no infinite feed.
 - **Open point.** The 2023 amendments may also require a visible signal to a minor while their precise location is being
   collected. The app shows the group's sharing state, and the phone shows its own location indicator while location is in
   use. We judge that enough for now. Recheck when the store signal is in wide use.
+- **Added in version 2:** two things to weigh against "no streaks" and what is said about notifications above.
+  - **Powder alerts** send a notification only about fresh snow at mountains the skier picked, one for each snowfall, after two
+    switches and a permission question. They need a pass.
+  - **Badges** are earned by ski days, not by using the app. Two of the 28 count days in a row (3 and 5 ski days).
+- **Open point (version 2), for the owners:** whether badges for days in a row and the powder alert notification are acceptable
+  for 13 to 17 year olds under 42-529a, or should be closed to phones known to belong to a minor, as comparing totals is.
 
 ## Conclusion
 
 The benefits outweigh the remaining risks, given the safeguards. Remaining risk is low and mostly about misuse by people who
-were given a group code. **Decision:** proceed (version 1). Version 2 waits for an owner's decision on the open point above and a
-signature.
+were given a group code. **Decision:** proceed (version 1). Version 2 waits for an owner's decision on its open point above and
+a signature.
 
 **Actions:**
 
 - Read hello@ daily in the ski season.
 - Repeat this assessment by 11 December 2027, or before any of these changes:
   - a child's phone sending anything more, or anyone but the parent seeing it;
-  - notifications inside the iPhone and Android apps;
+  - switching on notifications inside the iPhone and Android apps;
   - keeping tracks on the server;
   - a new place where positions are shown publicly.
 
