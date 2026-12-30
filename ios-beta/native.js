@@ -3,11 +3,11 @@ import { NativePurchases } from '@capgo/native-purchases';
 import { AgeSignals } from '@capawesome/capacitor-age-signals';
 import { AppReview } from '@capawesome/capacitor-app-review';
 import { AGE_GATES, ageFromRange, minorFromRange } from '../src/agesignal.js';
-import { Locator } from '../src/location.js';
+import { Locator as BrowserLocator } from '../src/location.js';
 import { gpsStep } from '../src/battery.js';
 
 const background = registerPlugin('BackgroundGeolocation');
-/** The same file runs in the iPhone app and the Android app (ios-beta/prepare.mjs --android). */
+/** The same file runs in the iPhone app and the Android app. The website's build never holds it (vite.config.js). */
 const ANDROID = Capacitor.getPlatform() === 'android';
 // Android 13+ keeps an app's notifications off until it asks, and the tracking plugin never asks, so the "Recording your
 // ski session" notification would not show (#278). TrackingNotice is our own small plugin (configure_android.py).
@@ -29,7 +29,7 @@ function askNotifications(notice) {
     .catch(console.warn);
   return notificationsAsked;
 }
-export const server = 'written by prepare.mjs';
+const server = import.meta.env.VITE_SITE;   // the live site (tools/phone_build.mjs)
 const bundledFetch = window.fetch.bind(window);
 const remoteMaps = bundledFetch('/data/r2.json').then(r => r.json()).then(data => new Set(data.ids));
 let mapDB;
@@ -122,11 +122,12 @@ window.fetch = async function(input, options = {}) {
   return mapResponse(await keep(result), json);
 };
 
-export class PhoneLocator extends Locator {
+/** What src/main.js imports from '#locator' in a phone build. */
+export class Locator extends BrowserLocator {
   backgroundEnabled = false;
   /** Battery saver (#552, src/battery.js): a position only after this many metres of movement. */
   step = gpsStep(false);
-  /** A one-off message for the skier (src/main.js shows it as a toast; set in ios-beta/prepare.mjs). */
+  /** A one-off message for the skier (src/main.js shows it as a toast). */
   onNotice = () => {};
   setBackground(enabled) {
     if (this.backgroundEnabled === enabled) return;
@@ -332,9 +333,8 @@ window.SkiWithMeSensors = {
 };
 
 // Powder alerts as notifications (#1057, docs/POWDER_ALERTS.md), through @capacitor/push-notifications. Off until an owner
-// switches PHONE_PUSH on for the build (ios-beta/prepare.mjs): without it the plugin is not in the app and nothing here exists.
+// switches PHONE_PUSH on for the build (ios-beta/capacitor.config.js): without it the plugin is not in the app and nothing here exists.
 // src/powderalerts.js uses it; the permission is asked only by ask(), when the skier turns the switch on.
-const pushBuilt = 'written by prepare.mjs';
 export function phonePush(plugin, platform) {
   let asking = null;
   const register = async () => {
@@ -370,7 +370,7 @@ export function phonePush(plugin, platform) {
     },
   };
 }
-if (pushBuilt === 'on') window.SkiWithMePush = phonePush(registerPlugin('PushNotifications'), ANDROID ? 'android' : 'ios');
+if (import.meta.env.VITE_PHONE_PUSH === 'on') window.SkiWithMePush = phonePush(registerPlugin('PushNotifications'), ANDROID ? 'android' : 'ios');
 
 // Ski days saved as files (#1024, src/dayfilesui.js). Android's web view has no share sheet and cannot save a download, so our
 // own small plugin (ios-beta/ShareFilePlugin.java, added by configure_android.py) does; the file crosses in 1 MB pieces.
@@ -406,7 +406,7 @@ if (!ANDROID && Capacitor.isPluginAvailable('SkiHealth')) {
 // no Android sheet, so its web sign-in opens in a browser tab from our server and comes back to skiwithme://signin with
 // a single-use code. The Google client for the iPhone is fixed when the app is built (its address scheme goes into
 // Info.plist, ios-beta/configure.py), so the Google button shows only when the server's matches it.
-const googleIosBuilt = 'written by prepare.mjs';
+const googleIosBuilt = import.meta.env.VITE_GOOGLE_IOS;
 const cancelled = error => /cancel|dismiss|closed|1001|12501|no credential/i.test(String(error?.code || '') + ' ' + String(error?.message || error));
 // loaded only when a sign-in starts: the plugin reads browser storage as soon as it loads
 let socialReady;

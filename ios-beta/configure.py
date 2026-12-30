@@ -123,7 +123,7 @@ if HEALTH_ON:
 # Sign in with Apple (#625) needs its own entitlement, which the profile carries once the App ID has the Sign in with
 # Apple capability. The signing step keeps only the entitlements the profile carries, so a build never fails for one.
 entitlements = {"com.apple.developer.declared-age-range": True, "com.apple.developer.applesignin": ["Default"]}
-# Powder alerts as notifications (#1057): only when an owner has switched PHONE_PUSH on (ios-beta/prepare.mjs).
+# Powder alerts as notifications (#1057): only when an owner has switched PHONE_PUSH on (ios-beta/capacitor.config.js).
 PUSH = os.environ.get("PHONE_PUSH") == "on"
 if PUSH:
     entitlements["aps-environment"] = "production"

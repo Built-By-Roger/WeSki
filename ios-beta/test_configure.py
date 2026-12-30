@@ -224,7 +224,7 @@ class PushStep(unittest.TestCase):
         self.assertRegex(SOURCE, r"\nif PUSH:\n    hand_over_push_address\(")
         self.assertLess(android.index('if os.environ.get("PHONE_PUSH") == "on":'), android.index("com.google.firebase"))
         package = json.loads((HERE / "package.json").read_text())
-        # Capacitor builds in what "dependencies" lists; prepare.mjs moves the plugin there when the switch is on
+        # Capacitor builds in what "dependencies" lists; capacitor.config.js adds the plugin when the switch is on
         self.assertNotIn("@capacitor/push-notifications", package["dependencies"])
         self.assertRegex(package["optionalDependencies"]["@capacitor/push-notifications"], r"^\d+\.\d+\.\d+$")
 

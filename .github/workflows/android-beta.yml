@@ -1,5 +1,5 @@
 name: Android beta
-# Builds the Android app from the same code as the iPhone app (ios-beta/, prepared with --android), starts it on an
+# Builds the Android app from the same code as the iPhone app (ios-beta/, `npm run build:android`), starts it on an
 # emulated phone and keeps the app file and a screenshot. Once the upload key exists (ANDROID_KEYSTORE_BASE64 and
 # friends) it also makes the Play Store file, and once the secret PLAY_SERVICE_ACCOUNT_JSON exists it sends every
 # published release (never a pull request or a hand run) to Google Play's Internal testing track, after the app has
@@ -10,6 +10,7 @@ on:
   pull_request:
     paths:
       - 'ios-beta/**'
+      - 'tools/phone_build.mjs'
       - '.github/workflows/android-beta.yml'
       - 'tools/release_version.mjs'
   workflow_dispatch:
@@ -58,8 +59,7 @@ jobs:
           APP_VERSION: ${{ needs.version.outputs.version }}
         run: |
           npm ci --prefix ios-beta --no-audit --no-fund
-          node ios-beta/prepare.mjs --android
-          npm run build:assets
+          npm run build:android
           mv dist ios-beta/www
           cd ios-beta
           npx --no-install cap add android

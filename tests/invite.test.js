@@ -3,7 +3,6 @@ import { describe, it, expect } from 'vitest';
 import { inviteMessage, shareInvite } from '../src/invite.js';
 import { useTable } from '../src/i18n.js';
 import fr from '../src/i18n/fr.js';
-import { readFileSync } from 'node:fs';
 
 const nav = ({ share, copy } = {}) => {
   const sent = [];
@@ -32,10 +31,6 @@ describe('the invite message', () => {
       expect(inviteMessage('https://skiwithme.builtbyroger.app', 'K7M2QX'))
         .toBe(fr[2623].replace('{0}', 'K7M2QX').replace('{1}', 'https://skiwithme.builtbyroger.app/join#K7M2QX'));
     } finally { useTable('en', null); }
-  });
-  it('the phone apps put the site address in, not the app\'s own (ios-beta/prepare.mjs)', () => {
-    expect(readFileSync('src/main.js', 'utf8')).toContain('inviteMessage(location.origin, S.group.code)');
-    expect(readFileSync('ios-beta/prepare.mjs', 'utf8')).toContain('replace(main,"location.origin, S.group.code"');
   });
 });
 

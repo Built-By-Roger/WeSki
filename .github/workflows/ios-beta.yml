@@ -58,8 +58,7 @@ jobs:
           APPLE_HEALTH: ${{ vars.APPLE_HEALTH }}
         run: |
           npm ci --prefix ios-beta --no-audit --no-fund
-          node ios-beta/prepare.mjs
-          npm run build:assets
+          npm run build:ios
           mv dist ios-beta/www
           cd ios-beta
           npx --no-install cap add ios

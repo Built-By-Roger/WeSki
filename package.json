@@ -3,10 +3,15 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
+  "imports": {
+    "#locator": "./src/location.js"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build && node tools/embed.mjs",
     "build:assets": "vite build && node tools/embed.mjs --none",
+    "build:ios": "vite build --mode ios",
+    "build:android": "vite build --mode android",
     "test": "vitest run",
     "lint": "eslint . --max-warnings 0",
     "smoke": "node tests/smoke/smoke.mjs && node tests/smoke/start.mjs && node tests/smoke/sheet.mjs && node tests/smoke/freetier.mjs && node tests/smoke/a11y.mjs && node tests/smoke/motionlock.mjs && node tests/smoke/dayfiles.mjs && node tests/smoke/csp.mjs && node tests/smoke/server.mjs",

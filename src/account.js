@@ -1,6 +1,8 @@
 // The SkiWithMe pass on this phone: what the server says about the signed-in account.
 // The server is the only judge of a pass. Paid features that matter (directions data) are refused
 // by the server without one; this file only decides what to show.
+import { PHONE, TARGET } from './platform.js';
+
 let cfg = null, me = null, cfgOk = false, meOk = false;
 
 const get = async (url) => {
@@ -43,7 +45,7 @@ export const signedIn = () => !!me?.signedIn;
 /** Does this phone have the pass right now? (Only for what to show; the server checks again.) */
 let simFree = false;
 /** "Simulate free tier" in Appearance & advanced: this phone acts as if it had no pass (testing only). */
-export const setSimFree = (on) => { simFree = !!on; };
+export const setSimFree = (on) => { simFree = !PHONE && !!on; };
 export const simulatingFree = () => simFree;
 export function hasPass() {
   if (simFree) return false;
@@ -140,8 +142,10 @@ export async function upgradeToCrew() {
 }
 
 let paddleP = null;
-/** Load Paddle's checkout (only when someone opens it) and open it for one plan. */
+/** Load Paddle's checkout (only when someone opens it) and open it for one plan. Website only: inside the phone apps passes
+ *  are bought through the phone's own store (ios-beta/native.js), so there the build leaves all of this out. */
 export async function checkout(plan, onDone) {
+  if (PHONE) throw new Error(TARGET === 'android' ? 'Passes cannot be bought in the Android app yet.' : 'Passes are bought through the App Store in the iPhone app.');
   const c = config();
   const price = c.paddle?.prices?.[plan];
   if (!c.paddle || !price) throw new Error('Payments are not open yet.');
@@ -183,7 +187,7 @@ let paddleDone = null;
  *  open the app shows its own bar with a Close button below the phone's top edge, and the checkout starts below the
  *  bar (html.paying and #pay-bar in styles.css). Close works before paying, after giving up, and after a purchase. */
 export function payBar(on) {
-  if (typeof document === 'undefined') return;
+  if (PHONE || typeof document === 'undefined') return;
   let bar = document.getElementById('pay-bar');
   document.documentElement.classList.toggle('paying', !!on);
   if (!on) { bar?.remove(); barKeeper?.disconnect(); barKeeper = null; return; }

@@ -1,4 +1,6 @@
 // Client for a private group room (WebSocket to the Cloudflare Durable Object).
+import { PHONE, site } from './platform.js';
+
 export async function createGroup() {
   return (await startGroup(false)).code;
 }
@@ -50,8 +52,8 @@ function told(code) {
 }
 
 function connectTo(code) {
-  const proto = location.protocol === 'https:' ? 'wss' : 'ws';
-  return new WebSocket(`${proto}://${location.host}/api/groups/${code}/ws`);
+  const server = PHONE ? site().replace(/^http/, 'ws') : `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}`;
+  return new WebSocket(`${server}/api/groups/${code}/ws`);
 }
 
 export const TELL_MS = 3 * 60 * 60 * 1000; // as AWAY_MS in worker/room.js: after that the group no longer shows them anyway
