@@ -62,6 +62,9 @@ describe('reading a bulletin', () => {
     expect(levels(e(-12, 12, 4, null), e(-4, 12, 2, 5))).toEqual([4, 2]);      // not known when: no proof
     expect(levels(e(-12, 12, 4), e(-4, 12, 2, 5))).toEqual([2]);               // a real update
     expect(levels(e(12, 36, 4), e(12, 36, 3, 5), e(24, 36, 2, 9))).toEqual([3, 2]);
+    expect(levels(e(-12, 12, 4), e(-4, 20, 2, 5))).toEqual([2]);
+    expect(levels(e(-12, 12, 4), e(-1, 3, 2, 5))).toEqual([4, 2]);             // the longer one holds again after the short one
+    expect(levels(e(12, 36, 4), e(12, 24, 2, 5))).toEqual([2, 4]);
     expect(levels(e(-1, 5, 3), e(-1, 5, 3))).toEqual([3]);
     expect(levels(...[1, 2, 3, 4, 5, 6, 7].map((i) => e(i, 20, 2)))).toEqual([]);
     expect(readCaaml(file(bulletin({ publicationTime: undefined })))[0].published).toBeNull();
