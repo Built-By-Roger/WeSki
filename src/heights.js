@@ -112,6 +112,26 @@ export async function fetchLandcover(base, fetcher = fetch) {
   try { const b = await fetchZ8(`${base}.z8`, fetcher); return b ? decodeLandcover(b) : null; } catch { return null; }
 }
 
+/**
+ * The ground's finer shape (tools/reheight.py): shape.z8 = gzip("SWF1", width, height, metres a pixel, east bytes, north
+ * bytes): what the height grid leaves out of the slope, 128 for nothing, SHAPE_STEP of slope a step, rows from south to
+ * north. Returns {w, h, cell, rg: Uint8Array (east, north per pixel: ready for a texture)}.
+ */
+export const SHAPE_STEP = 1 / 32;
+export function decodeShape(b) {
+  if (b.length < 16 || b[0] !== 0x53 || b[1] !== 0x57 || b[2] !== 0x46 || b[3] !== 0x31) throw new Error('not a ground shape');
+  const dv = new DataView(b.buffer, b.byteOffset, b.length), w = dv.getUint32(4, true), h = dv.getUint32(8, true), n = w * h;
+  if (!n || b.length !== 16 + 2 * n) throw new Error('ground shape is cut short');
+  const rg = new Uint8Array(2 * n);
+  for (let k = 0; k < n; k++) { rg[2 * k] = b[16 + k]; rg[2 * k + 1] = b[16 + n + k]; }
+  return { w, h, cell: dv.getFloat32(12, true), rg };
+}
+
+/** The ground's finer shape for a resort, or null when it cannot be read: the ground then looks as it does without one. */
+export async function fetchShape(base, fetcher = fetch) {
+  try { const b = await fetchZ8(`${base}.z8`, fetcher); return b ? decodeShape(b) : null; } catch { return null; }
+}
+
 /** The canopy grid for a resort, or null when it has none (older maps) or the browser cannot unzip it. */
 export async function fetchCanopy(base, fetcher = fetch) {
   if (typeof DecompressionStream === 'undefined') return null;

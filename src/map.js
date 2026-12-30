@@ -27,6 +27,7 @@ import { COLORS, ZONES, fmtAge, DEFAULT_ANTIALIAS } from './mapstyle.js';
 import { slopeTilt, tiltReach } from './slope.js';
 import { NearForest, REACH } from './nearforest.js';
 import { LANDSCAPE_GLSL, patterns, softwareGpu } from './landscape.js';
+import { SHAPE_STEP } from './heights.js';
 // the app's other screens take these from ./mapstyle.js, so they need not load this file (and three.js) to start
 export { COLORS, ZONES, fmtAge };
 
@@ -332,7 +333,7 @@ export class SkiMap {
       o.geometry?.dispose(); if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach((x) => x.dispose());
       for (const g of o.userData?.geos || []) g?.dispose();      // coarser ground pieces not drawn right now
     });
-    this.groundTex?.dispose(); this.zoneTex?.dispose(); this.canopyTex?.dispose(); this.landTex?.dispose(); this.reliefTex?.dispose(); this.noiseTex?.dispose(); this.crownTex?.dispose(); this.rockTex?.dispose(); this._layerU?.uOvRamp.value.dispose(); this._layerU?.uOvShade.value.dispose();
+    this.groundTex?.dispose(); this.zoneTex?.dispose(); this.canopyTex?.dispose(); this.landTex?.dispose(); this.reliefTex?.dispose(); this.shapeTex?.dispose(); this.noiseTex?.dispose(); this.crownTex?.dispose(); this.rockTex?.dispose(); this._layerU?.uOvRamp.value.dispose(); this._layerU?.uOvShade.value.dispose();
     this.renderer.dispose();
     this.renderer.forceContextLoss?.();
     this.renderer.domElement.remove();
@@ -502,6 +503,16 @@ export class SkiMap {
   /** How the ground is painted now (QUALITY detail); plain for good on this mountain once the phone needed it (measure). */
   detail() { return this.landscape && !this.keepPlain ? QUALITY[this.q || 0].detail : 0; }
 
+  /** The ground's finer shape (heights.js fetchShape), which comes after the map is on screen: it is lit by it from now on. */
+  setShape({ w, h, cell, rg }) {
+    const t = new THREE.DataTexture(rg, w, h, THREE.RGFormat, THREE.UnsignedByteType);
+    t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.unpackAlignment = 1; t.needsUpdate = true;
+    this.shapeTex?.dispose();
+    this.shapeU.uShape.value = this.shapeTex = t;
+    this.shapeU.uShapeS.value.set(w * cell, h * cell);
+    this.needsRender = true;
+  }
+
   /** The ground's shader code, without the patterns when the landscape is off. */
   landGLSL() { return `${this.landscape ? '' : '#define PLAIN_GROUND\n'}${LANDSCAPE_GLSL}`; }
 
@@ -592,6 +603,11 @@ export class SkiMap {
     reliefTex.minFilter = THREE.LinearMipmapLinearFilter; reliefTex.magFilter = THREE.LinearFilter; reliefTex.generateMipmaps = true; reliefTex.needsUpdate = true;
     this.reliefTex = reliefTex;
 
+    const noShape = new THREE.DataTexture(new Uint8Array([128, 128]), 1, 1, THREE.RGFormat, THREE.UnsignedByteType);
+    noShape.unpackAlignment = 1; noShape.needsUpdate = true;
+    this.shapeTex = noShape;
+    this.shapeU = { uShape: { value: noShape }, uShapeS: { value: new THREE.Vector2(1, 1) } };
+
     const lin = (r, g, b) => new THREE.Color().setRGB(r / 255, g / 255, b / 255, THREE.SRGBColorSpace);
     const Z = ['free', 'extreme', 'sled', 'race', 'learn', 'family', 'slow', 'park'].map((k) => lin(...ZONES[k].rgb));
     // depth bias (pickLods): the ground is pushed back a little in depth, never moved on screen, so a run line floating
@@ -600,7 +616,7 @@ export class SkiMap {
     const U = {
       uBias: this.groundBias,
       uField: { value: fieldTex }, uZone: { value: zoneTex }, uCanopy: { value: canopyTex }, uHasCanopy: { value: cv ? 1 : 0 },
-      uRelief: { value: reliefTex }, ...this.landUniforms(),
+      uRelief: { value: reliefTex }, ...this.shapeU, ...this.landUniforms(),
       uOrigin: { value: new THREE.Vector2(geo.W / 2, geo.H / 2) }, uSize: { value: new THREE.Vector2(W, H) },
       uGrid: { value: new THREE.Vector2(nx, ny) }, cGlade: { value: lin(196, 216, 206) }, cZone: { value: Z },
       ...this.layerUniforms(),
@@ -621,6 +637,8 @@ varying vec3 vGNrm;
 uniform sampler2D uField;
 uniform sampler2D uCanopy;
 uniform sampler2D uRelief;
+uniform sampler2D uShape;
+uniform vec2 uShapeS;
 uniform float uHasCanopy;
 ${this.landGLSL()}
 ${LAYER_GLSL}
@@ -646,11 +664,18 @@ vec3 groundColour() {
   vec2 lp = uv * uSize;
   float k = smoothstep(60.0, 420.0, min(min(lp.x, uSize.x - lp.x), min(lp.y, uSize.y - lp.y)));
   if (full || k < 1.0) land = landCover(lp);
+  vec3 n = normalize(vGNrm);
+#ifndef PLAIN_GROUND
+  if (full) {       // gullies and ribs finer than the height grid
+    vec2 more = (texture2D(uShape, lp / uShapeS).rg * 255.0 - 128.0) * ${/* safe: a number */ SHAPE_STEP} * k;
+    n = normalize(n / max(n.y, 0.2) + vec3(-more.x, 0.0, more.y));
+  }
+#endif
   float forest = mix(land.r, uHasCanopy > 0.5 ? texture2D(uCanopy, uv).r : 0.6, k);
   // a lake is where the land cover has water and the ground is dead level: its shore comes from the heights
   float water = mix(land.g, smoothstep(0.08, 0.3, land.g) * relief.b, k);
   relief = mix(vec3(0.5, 1.0, 0.0), relief, k);
-  vec3 c = landscape(vGPos, normalize(vGNrm), forest * (1.0 - glade * 0.6), water, land.b * uHasLand, relief, s);
+  vec3 c = landscape(vGPos, n, forest * (1.0 - glade * 0.6), water, land.b * uHasLand, relief, s);
   c = mix(c, cGlade, glade * 0.7 * (1.0 - smoothstep(uLandTl + 30.0, uLandTl + 90.0, vGPos.y)));
   uint code = texture(uZone, uv).r;
   uint zn = code & 15u;
@@ -2117,9 +2142,9 @@ if (uOvMode == 1) { vec4 o = texture2D(uOvRamp, vec2(clamp((vTFoot.y - uOvLo) / 
     // the app back (heat, battery saving): lower quality cannot help, so give the quality back
     // and leave it alone until the frame rate recovers.
     if (this.dropFrom) {
-      const { avg: before, q: q0 } = this.dropFrom;
+      const { avg: before, q: q0, plain } = this.dropFrom;
       if (avg > before * 0.88 && q >= LIGHT_STEP) {
-        this.dropFrom = null; this.limited = true; this.setQuality(q0); this.holdUntil = now + 6000;
+        this.dropFrom = null; this.limited = true; this.keepPlain = plain; this.setQuality(q0); this.holdUntil = now + 6000;
         this.perf = { fps: Math.round(1000 / avg), q: this.q, limited: true };
         return;
       }
@@ -2127,7 +2152,7 @@ if (uOvMode == 1) { vec4 o = texture2D(uOvRamp, vec2(clamp((vTFoot.y - uOvLo) / 
     if (avg > 24 && q < QUALITY.length - 1) {
       // dropping straight after a raise means the raise was too much: wait longer before retrying
       if (now - (this.raisedAt || -1e9) < 8000) this.raiseWait = Math.min(600000, (this.raiseWait || 20000) * 3);
-      this.dropFrom ||= { avg, q };       // where a row of steps down began
+      this.dropFrom ||= { avg, q, plain: !!this.keepPlain };       // where a row of steps down began
       // the ground stays plain from here on: the quality may rise again, but the mountain must not change its look with it
       if (!QUALITY[q + 1].detail) this.keepPlain = true;
       this.setQuality(q + 1); this.holdUntil = now + (this.raiseWait || 20000);
@@ -2147,6 +2172,12 @@ if (uOvMode == 1) { vec4 o = texture2D(uOvRamp, vec2(clamp((vTFoot.y - uOvLo) / 
     this.saver = on;
     if (on) { this.qSaved = this.q || 0; this.setQuality(QUALITY.length - 1); } else this.setQuality(this.qSaved ?? 0);
   }
+
+  /**
+   * The step the next mountain starts from: the one this phone settled on, but never one with plain ground. Each mountain
+   * shows its landscape first and goes plain only if it is too heavy itself (measure), not because the last one was.
+   */
+  nextStart() { return Math.min((this.saver ? this.qSaved : this.q) || 0, LIGHT_STEP - 1); }
 
   setQuality(q) {
     if (this.saver) q = QUALITY.length - 1;

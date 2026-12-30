@@ -166,6 +166,7 @@ describe('automatic quality', () => {
   it('a phone held back by heat, where nothing helps, gets its quality back', () => {
     const m = settle([36, 36, 36, 36], 12);
     expect([m.q, m.perf.limited]).toEqual([0, true]);
+    expect([m.detail(), m.looks]).toEqual([2, [true, false, true]]);      // the landscape as well: plain ground did not help
   });
   it('gains are counted from where the steps down began', () => {
     const m = settle([36, 32, 29, 17], 12);
@@ -181,6 +182,13 @@ describe('automatic quality', () => {
     const m = settle([16, 16, 16, 16], 1);
     m.setSaver(true); expect(m.detail()).toBe(0);
     m.setSaver(false); expect(m.detail()).toBe(2);
+  });
+  it('the next mountain starts with its landscape, whatever the last one needed', () => {
+    const m = settle([36, 35, 23, 17], 12);
+    expect([m.detail(), m.nextStart()]).toEqual([0, 1]);
+    const saving = settle([16, 16, 16, 16], 1);
+    saving.setSaver(true);
+    expect([saving.q, saving.nextStart()]).toEqual([3, 0]);      // battery saver's own step is not the phone's
   });
   it('a fast phone keeps the best step', () => expect(settle([16, 16, 16, 16], 12).q).toBe(0));
 });

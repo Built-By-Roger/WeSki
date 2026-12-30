@@ -1,5 +1,10 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
+import { Vector2 } from 'three';
+import { decodeShape, fetchShape, SHAPE_STEP } from '../src/heights.js';
+import { SkiMap } from '../src/map.js';
 import { fromR2 } from '../worker/maps.js';
 
 // a pretend R2 bucket: get() returns the object, or one without a body when the phone's copy is current
@@ -151,6 +156,37 @@ describe('land cover round the map (landcover.z8)', async () => {
     const env = { MAPS: bucket({ 'data/test-mtn/landcover.z8': 'zz' }) };
     const [q, u] = req('/data/test-mtn/landcover.z8');
     expect((await fromR2(q, env, u, ids)).status).toBe(200);
+  });
+});
+
+describe('finer ground (shape.z8)', () => {
+  const file = (w, h, east, north) => {
+    const b = new Uint8Array(16 + 2 * w * h), dv = new DataView(b.buffer);
+    b.set([0x53, 0x57, 0x46, 0x31]); dv.setUint32(4, w, true); dv.setUint32(8, h, true); dv.setFloat32(12, 8, true);
+    b.set(east, 16); b.set(north, 16 + w * h);
+    return b;
+  };
+  const served = (body, type = 'application/octet-stream') => async () => new Response(body, { headers: { 'content-type': type } });
+  it('puts east and north side by side for the graphics chip', () => {
+    expect(decodeShape(file(2, 1, [1, 2], [3, 4]))).toEqual({ w: 2, h: 1, cell: 8, rg: Uint8Array.from([1, 3, 2, 4]) });
+  });
+  it('a missing, cut or foreign file leaves the map as it was', async () => {
+    expect(() => decodeShape(file(2, 1, [1, 2], [3, 4]).subarray(0, 18))).toThrow('cut short');
+    expect((await fetchShape('/x', served(gzipSync(file(1, 1, [9], [8]))))).rg).toEqual(Uint8Array.from([9, 8]));
+    expect(await fetchShape('/x', served(gzipSync('SWC1 something else')))).toBe(null);
+    expect(await fetchShape('/x', served('<html>', 'text/html'))).toBe(null);
+    expect(await fetchShape('/x', async () => new Response('', { status: 404 }))).toBe(null);
+    expect(await fetchShape('/x', async () => { throw new Error('offline'); })).toBe(null);
+  });
+  it('tools/reheight.py writes the step the app reads', () => {
+    expect(readFileSync('tools/reheight.py', 'utf8')).toContain(`SHAPE_STEP = 1 / ${1 / SHAPE_STEP} `);
+  });
+  it('replaces the empty picture and asks for a new frame', () => {
+    const old = { dispose: vi.fn() }, U = { uShape: { value: old }, uShapeS: { value: new Vector2(1, 1) } };
+    const m = Object.assign(Object.create(SkiMap.prototype), { shapeTex: old, shapeU: U });
+    m.setShape(decodeShape(file(2, 1, [1, 2], [3, 4])));
+    expect(old.dispose).toHaveBeenCalled();
+    expect([U.uShape.value, U.uShapeS.value.toArray(), m.needsRender]).toEqual([m.shapeTex, [16, 8], true]);
   });
 });
 

@@ -185,7 +185,10 @@ Rules it keeps:
   where the steps down began.
 - **Plain once, plain for that mountain** (`keepPlain`): when the automatic quality has dropped to the plain ground, trees and
   sharpness may come back but the ground does not, so the mountain never changes its look back and forth. Battery saver
-  gives it back when it ends.
+  gives it back when it ends, and so does `measure` when stepping down turned out not to help (heat, Low Power Mode).
+- **Every mountain starts with its landscape** (`nextStart`): the next mountain takes over the step the phone settled on, but
+  never a plain one. Until 2026-12-30 one heavy mountain, or battery saver, made the next one open plain from its first frame.
+  To tell on a phone: More, "Show fps". Q2 or Q3, or smooth ground with soft brown blots, is the plain ground.
 - **Plain without a graphics chip** (`softwareGpu`: SwiftShader, llvmpipe and the like), as in GitHub's browser tests. Only
   `tests/smoke/smoke.mjs` asks for the full landscape there (`weski:fullLandscape`, test builds only) and checks that its
   shaders compiled.
@@ -194,6 +197,25 @@ Rules it keeps:
 
 Rock is still a judgement from steepness, helped by 140 m land cover: a face can be drawn where the real slope is snowed
 over, and a cliff smaller than the terrain grid (14 to 26 m) is missing. It is a picture, not hazard information.
+
+### Finer ground: `shape.z8` (2026-12-30, issue #1069)
+
+A map given better heights (`tools/reheight.py`, "Better heights under a built map" in `docs/ADDING_MOUNTAINS.md`) also gets a
+picture of the slopes its height grid leaves out, 8 to 10 m a pixel. The ground is lit by it, and rock is painted from it, so
+gullies and ribs show without a triangle more. It is fetched once the map is on screen (`fetchShape`), only when `resort.json`
+says `shape`, and not in battery saver, on the plain ground or with the phone's data saver on. Without it a map looks as before.
+
+How far the ground's lean is off from the laser heights, on average (Ischgl's Swiss half, 23 m grid / Hemsedal, 14 m grid):
+
+| Drawn from | Ischgl | Hemsedal |
+| --- | --- | --- |
+| 30 m satellite heights | 8.5 degrees | 5.7 |
+| laser heights on the same grid | 6.3 | 3.1 |
+| the same with the picture | 0.5 | 0.6 |
+
+So finer heights alone hardly show: most of the lost shape is lost in the grid. Cost: Ischgl 1.4 MB to download and about 5 MB on
+the graphics chip, Hemsedal 0.24 MB; unpacking takes about 4 ms. The frame time in five of six views stayed within 0.2 ms, and the
+whole-mountain view went from 2.4 to 4.2 ms (one desktop chip, one run each, so rough). Not tried on a real phone.
 
 ### Measured
 
