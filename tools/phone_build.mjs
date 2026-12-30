@@ -42,12 +42,17 @@ export function finishPages(dist, mode) {
   rmSync(join(dist, 'sw.js'), { force: true });
 }
 
+/** A price of ours in the built code: the server's price being read (`p.price`), one put together (`$${…}`, '$' + …) or one
+ *  typed out ($24.99, 24.99 USD). The store's own prices come as finished text, so a phone app has none of these. */
+export const WEBSITE_PRICE = /[\w$\])]\??\.price\b|\$\$\{|(['"`])\$\1\s*(\+|\.concat)|\$\s?\d+[.,]\d\d\b|\b\d+[.,]\d\d\s?USD\b/;
+
 /** What must never be in a phone app but is in this build of one (every phone build stops on it). */
 export function websiteLeftovers(dist) {
   const found = [], look = (file, tests) => { const text = readFileSync(join(dist, file), 'utf8'); for (const [what, re] of tests) if (re.test(text)) found.push(`${file}: ${what}`); };
   for (const f of readdirSync(join(dist, 'assets')).filter((f) => f.endsWith('.js'))) {
-    look(join('assets', f), [['Paddle’s checkout', /cdn\.paddle\.com|window\.Paddle|\.Checkout\b/], ['a website price', /price\??\.toFixed/], ['the service worker', /serviceWorker\.register/]]);
+    look(join('assets', f), [['Paddle’s checkout', /cdn\.paddle\.com|window\.Paddle|\.Checkout\b/], ['a website price', WEBSITE_PRICE], ['the service worker', /serviceWorker\.register/]]);
   }
+  look('index.html', [['a website price', WEBSITE_PRICE]]);
   look('about.html', [['Paddle', /paddle/i], ['a website price', /\$\s*\d/], ['“add to home screen” help', /add (it )?to (your )?home screen/i]]);
   if (existsSync(join(dist, 'sw.js'))) found.push('sw.js: the service worker');
   return found;

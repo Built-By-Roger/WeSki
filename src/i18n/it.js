@@ -1434,4 +1434,5 @@ export default {
   3021: "Avvisi neve fresca: un messaggio la sera prima della neve",
   3680: "{0}: circa {1} di neve fresca entro le 9 di {2}",
   3681: "Finché è attiva, il nostro server conserva l’indirizzo di notifica di questo telefono, le tue montagne e i loro nomi, la quantità, e la lingua e le unità dell’app. Disattivala e vengono cancellati. {0} consegna il messaggio e può leggerlo.",
+  3682: "Impossibile caricare i prezzi.",
 };

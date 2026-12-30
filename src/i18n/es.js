@@ -1434,4 +1434,5 @@ export default {
   3021: "Avisos de nieve polvo: un mensaje la tarde antes de la nieve nueva",
   3680: "{0}: unos {1} de nieve nueva hasta las 9:00 del {2}",
   3681: "Mientras está activada, nuestro servidor guarda la dirección de notificaciones de este teléfono, tus montañas y sus nombres, la cantidad, y el idioma y las unidades de la app. Al desactivarla se borran. {0} entrega el mensaje y puede leerlo.",
+  3682: "No se pudieron cargar los precios.",
 };

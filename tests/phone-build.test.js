@@ -7,7 +7,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { build } from 'vite';
-import { aboutPage, phoneSettings, websiteLeftovers } from '../tools/phone_build.mjs';
+import { WEBSITE_PRICE, aboutPage, phoneSettings, websiteLeftovers } from '../tools/phone_build.mjs';
 
 const config = readFileSync('wrangler.assets.jsonc', 'utf8');
 const live = config.match(/"pattern":\s*"([^"]+)"/)[1];
@@ -56,10 +56,33 @@ describe.each([['ios', 'the App Store'], ['android', 'Google Play']])('the %s ap
     for (const f of ['about.html', 'legal/terms.html', 'legal/privacy.html']) expect(read(app, f), f).not.toMatch(/href="\/(about|legal\/[a-z]+)["#]/);
     expect(read(app, 'about.html')).toContain('href="/legal/refunds.html"');
   });
+  // what the website leaves out and only the phones run: lost, tracking would stop with the screen off
+  it('keeps GPS going in the background while tracking, sharing or following directions, and passes its notices on', () => {
+    const on = /\.loc\?\.setBackground\((?:!!|Boolean)\((\w+)\.session\|\|\1\.sharing\|\|\1\.nav\)\)/, notice = /\.loc\.onNotice=(\w+)=>\w+\(\1,9e3\)/;
+    expect(code(app)).toMatch(on);
+    expect(code(app)).toMatch(notice);
+    for (const re of [on, notice]) expect(code('web')).not.toMatch(re);
+  });
+  it('opens the legal pages by their file names', () => {
+    const [, arg, change] = code(app).match(/querySelector\([`'"]iframe[`'"]\)\.src=((?:\w|\$)+)(\.replace\(.+?\.html[`'"]\))/);
+    const open = new Function(arg, `return ${arg}${change}`);
+    expect(['/legal/terms', '/legal/privacy#children', '/about', '/about#get', '/legal/terms.html'].map(open)).toEqual(['/legal/terms.html', '/legal/privacy.html#children', '/about.html', '/about.html#get', '/legal/terms.html']);
+  });
+  it('downloads a mountain without the website’s file list and cache, which it does not have', () => {
+    const download = (which) => { const all = code(which), at = all.indexOf('graphInline:!!('), end = all.indexOf('Download failed.', at); expect(at).toBeGreaterThan(0); return all.slice(all.lastIndexOf('async function', at), end); };
+    expect(download('web')).toMatch(/offline\.json[^]*caches\.open[^]*\.put\(/);
+    expect(download(app)).toContain('graphInline:');
+    expect(download(app)).not.toMatch(/offline\.json|caches|\.put\(/);
+  });
   it('has no notifications unless an owner switched them on', () => {
     expect(code(app)).not.toMatch(/registerPlugin\)?\([`'"]PushNotifications/);
     expect(code(app)).not.toContain('PushNotifications');
   });
+});
+
+describe('the search for website prices', () => {
+  it.each(['`$${p.price}`', 'x=`$${e.toFixed(2)}`', 'esc(P[k].price)', 'P.crew?.price?.toFixed(2)', '"$"+e', '`Season Pass $24.99 a year`', '"24.99 USD"', '"$ 1,99"'])('finds %s', (text) => expect(text).toMatch(WEBSITE_PRICE));
+  it.each(['store.prices()', 'e.priceString', 'class="price"', '"$1.html$2"', '"${e} a year"', '`${a}${b}`', 'x.replace(/a/,"$1")', '"$"', '2.50+e'])('leaves %s alone', (text) => expect(text).not.toMatch(WEBSITE_PRICE));
 });
 
 describe('the website', () => {

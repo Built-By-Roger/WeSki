@@ -1434,4 +1434,5 @@ export default {
   3021: "Pulverschnee-Alarm: eine Nachricht am Abend vor dem Neuschnee",
   3680: "{0}: etwa {1} Neuschnee bis {2}, 9 Uhr",
   3681: "Solange sie an ist, speichert unser Server die Mitteilungsadresse dieses Telefons, deine Berge und ihre Namen, die Menge sowie Sprache und Einheiten der App. Schalte sie aus, dann werden sie gelöscht. {0} stellt die Nachricht zu und kann sie lesen.",
+  3682: "Die Preise konnten nicht geladen werden.",
 };

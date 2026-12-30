@@ -50,6 +50,7 @@ import { createBadges } from './badgesui.js';
 import { sessionSummary } from './badges.js';
 import { createCompare } from './compare.js';
 import { createPowder } from './powderalerts.js';
+import { createStorePrices } from './storeprices.js';
 import { loadList } from './forecast/watchlist.js';
 import { canForecast } from './forecast/resorts.js';
 import { forecastPoints } from './forecast/catalog.js';
@@ -1419,6 +1420,9 @@ const powder = createPowder({
   show: showPowderBar,
   changed: () => { if (S.sheet === 'fcpowder' && !isHidden('#sheet')) renderSheet(); },
 });
+// the phone's own store prices, for the plans; asked again when the phone is back online while they are on screen
+const storePrices = createStorePrices({ store: acct.nativeStore, plans: () => Object.keys(acct.config().plans || {}), changed: () => { if (S.sheet === 'pass') renderSheet(); } });
+window.addEventListener('online', () => { if (S.sheet === 'pass' && !isHidden('#sheet')) storePrices.ask(); });
 function showPowderBar(alerts) {
   $('#powder-bar')?.remove();
   const el = document.createElement('div');
@@ -2758,6 +2762,7 @@ function openSheet(name, arg, back = false) {
     else S.sheetBack = [];                                                   // a tab button: a fresh start
   }
   S.sheet = name; S.sheetArg = arg;
+  if (name === 'pass') storePrices.ask();
   if (fresh) { S.sheetHtml = null; S.sheetTitle = null; $('#sheet-title').textContent = ''; $('#sheet-body').scrollTop = 0; }
   const tab = { group: 'group', customize: 'group', track: 'track', history: 'history', session: 'history', badges: 'history', daypic: 'history', dayvideo: 'history', more: 'more', routeprefs: 'more', advanced: 'more', closures: 'more', pass: 'more', privacy: 'more', report: 'more', forecast: 'forecast', fcday: 'forecast', fcadd: 'forecast', fcedit: 'forecast', fcpin: 'forecast', fctrip: 'forecast' }[name];
   if (tab) S.tab = tab;
@@ -3258,19 +3263,13 @@ const UPSELL = {
   costume: ['Costumes any time', 'In a group everyone can wear costumes. With a pass you wear yours any time, also skiing on your own.'],
 };
 const passBadge = () => (acct.hasPass() ? '' : ` <span class="pass-badge">${ICON.ticket}${t('Pass')}</span>`);
-/** Ask the phone's store for its prices, once; the pass screen is drawn again when they arrive. */
-function loadStorePrices(store) {
-  if (!store || S.storePrices) return;
-  S.storePrices = {};
-  store.prices().then((p) => { S.storePrices = p || {}; if (S.sheet === 'pass') renderSheet(); }).catch(() => {});
-}
 function upsell(why) {
   const [title, text] = UPSELL[why] || UPSELL.directions;
   const c = acct.config(), me = acct.account(), P = c.plans || {};
   // in the phone apps only the store's own price, or none until it has answered: that is what gets charged
   const store = acct.nativeStore();
-  loadStorePrices(store);
-  const price = (k) => esc((PHONE || store ? S.storePrices[k] : P[k] && `$${P[k].price.toFixed(2)}`) || '');
+  storePrices.ask();
+  const price = (k) => esc((PHONE || store ? storePrices.of(k) : P[k] && `$${P[k].price.toFixed(2)}`) || '');
   const trialLeft = !me?.trialUsed && !me?.pass?.active;
   const trialBtn = !trialLeft ? '' : me?.signedIn
     ? '<button class="btn" data-act="up-trial">Try a free day</button>'
@@ -3407,7 +3406,7 @@ function sheetPass(why) {
   who = simNote() + who;
   // inside the iPhone app: Apple only, with Apple's own prices (in the buyer's currency) once the App Store answers
   const store = acct.nativeStore();
-  loadStorePrices(store);
+  const price = (k) => (PHONE || store ? storePrices.of(k) : `$${P[k]?.price?.toFixed(2)}`);
   const google = store?.name === 'google';
   // Google Play: Buy shows once our server can check purchases with Google (its key is set)
   const canBuy = google ? !!c.googlePlay : store ? true : !!c.paddle;
@@ -3416,26 +3415,29 @@ function sheetPass(why) {
   const button = (k) => {
     const a = pick.action[k] || 'buy';
     if (a === 'have') return `<div class="per ok-text">${t('Your pass')}</div>`;
+    if (!price(k)) return '';   // never sold without its price on screen
     if (a === 'upgrade') return `<button class="btn sm" data-act="upgrade-ask">${t('Upgrade')}</button>`;
     return a === 'buy' && canBuy ? `<button class="btn sm" data-act="buy" data-plan="${esc(k)}">Buy</button>` : '';
   };
-  const plans = Object.entries(P).map(([k, p]) => `<div class="plan${k === 'season' ? ' best' : ''}"><div class="grow"><b>${esc(p.name)}</b>${k === 'season' ? ' <span class="tag">best value</span>' : ''}<div class="sub">${k === 'crew' ? t('Season Pass for you and {0} friends', crewFriends()) : PLAN_TEXT[k] || ''}</div></div><div class="pr"><div class="price">${esc(S.storePrices?.[k] || (PHONE ? '' : `$${p.price.toFixed(2)}`))}</div><div class="per">${p.renews ? 'a year' : ''}</div>
+  const plans = Object.entries(P).map(([k, p]) => `<div class="plan${k === 'season' ? ' best' : ''}"><div class="grow"><b>${esc(p.name)}</b>${k === 'season' ? ' <span class="tag">best value</span>' : ''}<div class="sub">${k === 'crew' ? t('Season Pass for you and {0} friends', crewFriends()) : PLAN_TEXT[k] || ''}</div></div><div class="pr"><div class="price">${esc(price(k))}</div><div class="per">${p.renews && price(k) ? 'a year' : ''}</div>
     ${button(k)}</div></div>`).join('');
   const planNote = [
     pick.yearly && pick.yearly.plan !== 'comp' ? t('Your {0} is on until {1}, so Day and Week passes are not needed.', t(P[pick.yearly.plan]?.name || 'Pass'), fmtDay(pick.yearly.until)) : '',
     pick.shortUntil ? t('A new Day or Week Pass starts when your current pass ends: {0}.', `${fmtDay(pick.shortUntil)} ${fmtClock(pick.shortUntil)}`) : '',
   ].filter(Boolean).map((x) => `<p class="note">${esc(x)}</p>`).join('')
-    + (pick.action.crew === 'upgrade' && S.askUpgrade
-      ? `<p class="note">${PHONE || store ? t('Upgrade to the Crew Season Pass? Apple starts it now and refunds the unused part of your Season Pass, then charges {0} a year. Your pass then covers you and {1} friends.', esc(S.storePrices?.crew || (PHONE ? '…' : `$${P.crew?.price?.toFixed(2)}`)), crewFriends())
-        : t('Upgrade to the Crew Season Pass? Paddle charges the difference for the rest of your year now, then {0} a year. Your pass then covers you and {1} friends.', `$${P.crew?.price?.toFixed(2)}`, crewFriends())}</p><button class="btn" data-act="upgrade">${t('Confirm upgrade')}</button>`
+    + (pick.action.crew === 'upgrade' && S.askUpgrade && price('crew')
+      ? `<p class="note">${PHONE || store ? t('Upgrade to the Crew Season Pass? Apple starts it now and refunds the unused part of your Season Pass, then charges {0} a year. Your pass then covers you and {1} friends.', esc(price('crew')), crewFriends())
+        : t('Upgrade to the Crew Season Pass? Paddle charges the difference for the rest of your year now, then {0} a year. Your pass then covers you and {1} friends.', esc(price('crew')), crewFriends())}</p><button class="btn" data-act="upgrade">${t('Confirm upgrade')}</button>`
       : '');
+  const noPrice = !(PHONE || store) || !canBuy ? '' : storePrices.busy() ? `<p class="note">${t('Loading…')}</p>`
+    : storePrices.lost() ? `<p class="note">${t('Prices could not be loaded.')}</p><button class="btn alt" data-act="store-prices">${t('Try again')}</button>` : '';
   const trial = me?.signedIn && !me.trialUsed && !me.pass?.active ? '<button class="btn alt" data-act="trial">Try a free day</button>' : '';
   return ['SkiWithMe Pass', `
     ${reason ? `<div class="card"><p style="margin:0">${esc(reason)}</p></div>` : ''}
     ${open ? '<div class="card"><p class="ok-text" style="margin:0">Everything is free while SkiWithMe is in preview.</p></div>' : ''}
     <div class="card"><div class="cols2"><div><h4>Free</h4><ul class="ticks">${freeList().map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div><div><h4>With a pass</h4><ul class="ticks plus">${passList().map((x) => `<li>${x}</li>`).join('')}</ul></div></div></div>
     ${who}
-    <div class="card"><h4>Plans</h4>${plans}${planNote}${trial}${PHONE || store ? `<p class="note">${google ? t('Payment is charged to your Google Play account. Season and Crew Season passes renew every year at the price shown until you cancel. Cancel any time in Manage subscription (or Google Play → Payments & subscriptions → Subscriptions); the pass runs to the end of the year you paid for. Day and Week passes do not renew.') : t('Payment is charged to your Apple Account. Season and Crew Season passes renew every year at the price shown until you cancel. Cancel at least 24 hours before the renewal date in Manage subscription (or iPhone Settings → your name → Subscriptions). Day and Week passes do not renew.')}</p>
+    <div class="card"><h4>Plans</h4>${plans}${noPrice}${planNote}${trial}${PHONE || store ? `${storePrices.any() ? `<p class="note">${google ? t('Payment is charged to your Google Play account. Season and Crew Season passes renew every year at the price shown until you cancel. Cancel any time in Manage subscription (or Google Play → Payments & subscriptions → Subscriptions); the pass runs to the end of the year you paid for. Day and Week passes do not renew.') : t('Payment is charged to your Apple Account. Season and Crew Season passes renew every year at the price shown until you cancel. Cancel at least 24 hours before the renewal date in Manage subscription (or iPhone Settings → your name → Subscriptions). Day and Week passes do not renew.')}</p>` : ''}
       ${google && !canBuy ? `<p class="note">${t('Passes cannot be bought in the Android app yet. A pass already on your account works here after you sign in.')}</p>` : ''}<button class="btn alt" data-act="store-restore">${t('Restore purchases')}</button><button class="btn alt" data-act="store-manage">${t('Manage subscription')}</button>`
     : `<p class="note">${canBuy ? 'Payments are handled by Paddle, our reseller. Prices in US dollars; tax is added where it applies.' : 'Payments open with the paid launch.'}</p>${canBuy ? `<p class="note">${t('Season and Crew Season passes renew every year at the price shown until you cancel. Cancel any time from the link in your Paddle receipt; the pass runs to the end of the year you paid for. Day and Week passes do not renew.')}</p>` : ''}`}</div>
     <p class="foot"><a href="/about" target="_blank" rel="noopener noreferrer">About</a> · <a href="/legal/terms" target="_blank" rel="noopener noreferrer">Terms</a> · <a href="/legal/privacy" target="_blank" rel="noopener noreferrer">Privacy</a> · <a href="/legal/refunds" target="_blank" rel="noopener noreferrer">Refunds</a></p>`];
@@ -4497,6 +4499,9 @@ async function onClick(e) {
           : 'Could not complete the purchase. You were not charged. Try again later.', 5000);
       await afterPassChange(); renderSheet(); break;
     }
+    case 'store-prices':
+      storePrices.ask().then(() => { if (storePrices.lost()) say($('#sr-status'), t('Prices could not be loaded.')); });
+      renderSheet(); $('#sheet-title').focus({ preventScroll: true }); break;   // the button is gone while it asks
     case 'store-manage': acct.nativeStore()?.manage().catch(() => {}); break;
     case 'upgrade': {
       S.askUpgrade = false;
