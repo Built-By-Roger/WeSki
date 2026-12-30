@@ -214,7 +214,7 @@ function credits(forecasts) {
   // the sources themselves are on the credits page (owner, 2026-12-01): one link here keeps the screen clean, and the
   // CC BY sources (MET Norway, MeteoSwiss) allow credit by a link
   if (!sources.size) return '';
-  return `<p class="fc-credit"><a href="/legal/credits#wx" target="_blank" rel="noopener noreferrer">${t('Credits')}</a>${sources.has('met') ? ` · ${t('gusts estimated')}` : ''}</p>`;
+  return `<p data-info="forecast"><a href="/legal/credits#wx" target="_blank" rel="noopener noreferrer">${t('Credits')}</a>${sources.has('met') ? ` · ${t('gusts estimated')}` : ''}</p>`;
 }
 
 const back = (act, label) => `<button class="fc-back" data-act="${esc(act)}">‹ ${esc(t(label))}</button>`;
@@ -371,7 +371,7 @@ export function sheetCalendar() {
     ${fc.footer ? `<p class="fc-line">${esc(fc.footer)}</p>` : ''}
     ${sortLine}
     ${table}
-    <p class="fc-legend">${t('Weather at the summit. Days without a score are a rough outlook.')}</p>
+    <p data-info="table">${t('Weather at the summit. Days without a score are a rough outlook.')}</p>
     ${credits(forecasts)}`, false];
 }
 
