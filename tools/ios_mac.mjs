@@ -21,15 +21,21 @@ export function afterBuild(job, messages) {
   return { spare: '', failed: true, line: `::error title=No free Mac::GitHub had no free ${job.name === 'spare' ? 'Mac of either kind' : `${mac} Mac`}. Nothing was built and nothing went to TestFlight. Start "iPhone beta" again later.` };
 }
 
-/** The job of this run and what GitHub wrote on it. The message can come a moment after the job has ended. */
-export async function look(gh, { run, attempt, name, wait = () => sleep(10_000) }) {
-  const { jobs } = await gh('GET', `/actions/runs/${run}/attempts/${attempt}/jobs?per_page=100`);
-  const job = jobs.find((j) => j.name === name);
-  if (!job) throw new Error(`This run has no job "${name}".`);
+const TRIES = 21, PAUSE = 10_000;   // over 3 minutes, inside the 5 the job has
+
+/** What to do, once GitHub has closed the job's record and said why it ended. Never a guess: without a known reason this fails. */
+export async function look(gh, { run, attempt, name, wait = sleep }) {
   for (let tries = 1; ; tries++) {
-    const messages = waitedInVain(job) ? (await gh('GET', `/check-runs/${job.id}/annotations`)).map((a) => a.message) : [];
-    if (messages.length || !waitedInVain(job) || tries === 3) return afterBuild(job, messages);
-    await wait();
+    const { jobs } = await gh('GET', `/actions/runs/${run}/attempts/${attempt}/jobs?per_page=100`);
+    const job = jobs.find((j) => j.name === name);
+    if (!job) throw new Error(`this run has no job "${name}"`);
+    if (job.status === 'completed') {
+      if (!waitedInVain(job)) return afterBuild(job, []);
+      const messages = (await gh('GET', `/check-runs/${job.id}/annotations`)).map((a) => a.message);
+      if (messages.some((m) => /not acquired by runner|cancel/i.test(m))) return afterBuild(job, messages);
+    }
+    if (tries === TRIES) throw new Error('no reason given after 3 minutes');
+    await wait(PAUSE);
   }
 }
 
@@ -41,7 +47,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     if (GITHUB_OUTPUT) appendFileSync(GITHUB_OUTPUT, `spare=${spare}\n`);
     if (failed) process.exitCode = 1;
   } catch (e) {
-    console.log(`::error title=The spare Mac was not tried::GitHub did not say why the build ended (${e.message}). If no Mac was free, start "iPhone beta" by hand on ${SPARE}.`);
+    console.log(`::error title=${process.argv[2] === 'spare' ? 'The spare Mac did not finish' : 'The spare Mac was not tried'}::GitHub did not say why the job "${process.argv[2]}" ended (${e.message}). If no Mac was free, start "iPhone beta" by hand on ${SPARE}.`);
     process.exitCode = 1;
   }
 }

@@ -283,7 +283,7 @@ describe('going live only with a release', () => {
   describe('the spare Mac of the iPhone build (#1076)', () => {
     const ios = read('ios-beta.yml');
     // how GitHub left the job "build" in runs 52607253053, 49064171179 and 52610776446: only the message differs
-    const unused = { conclusion: 'cancelled', runner_id: 0, steps: [] }, used = { runner_id: 7, steps: [{ name: 'Set up job' }] };
+    const unused = { status: 'completed', conclusion: 'cancelled', runner_id: 0, steps: [] }, used = { status: 'completed', runner_id: 7, steps: [{ name: 'Set up job' }] };
     const NO_MAC = 'The job was not acquired by Runner of type hosted even after multiple attempts';
     const ENDS = {
       success: [{ ...used, conclusion: 'success' }],
@@ -364,6 +364,13 @@ describe('going live only with a release', () => {
       for (const j of ['check-mac', 'check-spare']) expect(ios.jobs[j]).toContain('    permissions:\n      contents: read\n      actions: read\n      checks: read\n');
     });
 
+    it('each check asks with the run\'s own token about the right job, and hands on what the script found', () => {
+      const ask = (job, id) => `    steps:\n      - uses: actions/checkout@v7\n      - ${id}env:\n          GITHUB_TOKEN: \${{ github.token }}\n        run: node tools/ios_mac.mjs ${job}\n`;
+      expect(ios.jobs['check-mac'].endsWith(`    outputs:\n      spare: \${{ steps.mac.outputs.spare }}\n${ask('build', 'id: mac\n        ')}`)).toBe(true);
+      expect(ios.jobs['check-spare'].endsWith(ask('spare', ''))).toBe(true);
+      for (const j of ['build', 'spare']) expect(field(ios.jobs[j], 'name'), j).toBeUndefined();   // the script finds a job by this name
+    });
+
     it('a hand run may choose either Mac, and no paid one can be asked for', () => {
       expect(ios.on).toMatch(/\n {2}workflow_dispatch:\n {4}inputs:\n {6}mac:\n {8}description: .*\n {8}type: choice\n {8}options: \[xcode-27, macos-26\]\n {8}default: xcode-27\n$/);
       expect(SPARE).toBe('macos-26');
@@ -371,14 +378,44 @@ describe('going live only with a release', () => {
       expect(ios.text.match(/^.*\binputs\b(?!:).*$/gm).map((l) => l.trim())).toEqual(["runs-on: ${{ inputs.mac || 'xcode-27' }}", "MAC: ${{ inputs.mac || 'xcode-27' }}"]);
     });
 
-    it('asks GitHub about this attempt\'s own job, and waits a little for the message', async () => {
-      const asked = [], replies = [[], [{ message: NO_MAC }]];
-      const gh = async (_, path) => { asked.push(path); return path.includes('/attempts/') ? { jobs: [{ id: 5, name: 'version' }, { id: 9, name: 'build', labels: ['xcode-27'], ...unused }] } : replies.shift() ?? []; };
-      const of = (name) => look(gh, { run: 1, attempt: 2, name, wait: () => {} });
-      expect((await of('build')).spare).toBe('macos-26');
-      expect(asked).toEqual(['/actions/runs/1/attempts/2/jobs?per_page=100', '/check-runs/9/annotations', '/check-runs/9/annotations']);
-      expect((await of('build')).spare).toBe('');   // still no message: not known, so no second build
-      await expect(of('spare')).rejects.toThrow('no job "spare"');
+    describe('looking up why the job ended', () => {
+      /** GitHub's answers one after another (the last one stays), what was asked and how long the script waited. */
+      const answers = async (list, name = 'build') => {
+        const asked = [];
+        let waited = 0, now;
+        const gh = async (_, path) => {
+          asked.push(path);
+          if (!path.includes('/attempts/')) return (now[1] ? [{ message: now[1] }] : []);
+          now = list.length > 1 ? list.shift() : list[0];
+          return { jobs: [{ id: 5, name: 'version' }, { id: 9, name: 'build', labels: ['xcode-27'], ...now[0] }] };
+        };
+        const result = await look(gh, { run: 1, attempt: 2, name, wait: (ms) => { waited += ms; } }).catch((e) => e);
+        return { result, asked, waited };
+      };
+
+      it('waits for the closed record and for GitHub\'s message, about this attempt\'s own job', async () => {
+        const { result, asked } = await answers([[{ status: 'in_progress', conclusion: null, runner_id: 0, steps: [] }], [unused], [unused, NO_MAC]]);
+        expect(result.spare).toBe('macos-26');
+        const jobs = '/actions/runs/1/attempts/2/jobs?per_page=100';
+        expect(asked).toEqual([jobs, jobs, '/check-runs/9/annotations', jobs, '/check-runs/9/annotations']);
+      });
+
+      it.each([['no message', [unused]], ['a message it does not know', [unused, 'Something new']], ['a record that stays open', [{ status: 'in_progress', conclusion: null }]]])('fails rather than guess after some minutes of %s', async (_, answer) => {
+        const { result, waited } = await answers([answer]);
+        expect(result).toBeInstanceOf(Error);
+        expect(waited).toBeGreaterThanOrEqual(120_000);
+        expect(waited).toBeLessThan(240_000);   // the job itself is stopped after 5 minutes
+      });
+
+      it.each(Object.keys(ENDS).filter((e) => !['success', 'no Mac'].includes(e)))('answers at once, with no spare, after: %s', async (end) => {
+        const { result, waited } = await answers([ENDS[end]]);
+        expect(result).toMatchObject({ spare: '' });
+        expect(waited).toBe(0);
+      });
+
+      it('fails when the run has no such job', async () => {
+        expect((await answers([ENDS.success], 'spare')).result.message).toContain('no job "spare"');
+      });
     });
 
     it('the script hands the spare to the workflow, and fails with nothing handed over when GitHub does not answer', () => {
@@ -390,9 +427,12 @@ describe('going live only with a release', () => {
         expect(down.status).toBe(1);
         expect(down.stdout).toMatch(/^::error title=The spare Mac was not tried::.*HTTP 503/);
         expect(() => readFileSync(out)).toThrow();
-        const jobs = { jobs: [{ id: 9, name: 'build', labels: ['xcode-27'], ...unused }] };
-        expect(run(`Response.json(url.includes('/annotations') ? ${JSON.stringify([{ message: NO_MAC }])} : ${JSON.stringify(jobs)})`).status).toBe(0);
+        const noMac = (label) => run(`Response.json(url.includes('/annotations') ? ${JSON.stringify([{ message: NO_MAC }])} : ${JSON.stringify({ jobs: [{ id: 9, name: 'build', labels: [label], ...unused }] })})`);
+        expect(noMac('xcode-27').status).toBe(0);
         expect(readFileSync(out, 'utf8')).toBe('spare=macos-26\n');
+        const none = noMac(SPARE);
+        expect(none.status).toBe(1);   // the run turns red when there is no Mac at all
+        expect(none.stdout).toMatch(/^::error title=No free Mac::/);
       } finally {
         rmSync(dir, { recursive: true, force: true });
       }

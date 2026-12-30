@@ -39,6 +39,7 @@ jobs:
       MAC: ${{ inputs.mac || 'xcode-27' }}
     # One build and upload at a time. Only this job is serialised here, so a new release's build does not wait behind
     # the previous run's distribute job (which can poll Apple for up to 40 minutes); that job has its own group.
+    # Only one more can wait: a third takes its place (what to do then: "Publishing a release" in docs/DEVELOPMENT_PROCESS.md).
     concurrency:
       group: skiwithme-ios-beta
       cancel-in-progress: false

@@ -137,14 +137,20 @@ right tag: a tag left behind can count as the newest version, and "Waiting for r
    after about 15 minutes and the same run builds on the spare Mac, `macos-26`, in its job "spare" (#1076). Look at the jobs,
    not only at the colour of the run: **it may still be marked as failed** because "build" found no Mac. When "spare" and
    "distribute" are green, testers have the app. The run's summary page says which Mac built it.
+   - **Do not press "Re-run failed jobs" or "Re-run all jobs" on a run whose job "spare" is green.** It would build the app and
+     send it to TestFlight a second time. If "distribute" is green too, press nothing. If only "distribute" failed, run that job
+     again by itself: the arrows beside its name.
    - **Only a build that never started goes to the spare.** One that started and failed, ran out of time or was cancelled is
      not tried again, because it may already have sent the app to TestFlight. Cancelling the run stops everything.
    - **"No free Mac" in red:** the spare was not free either. Nothing was built. Open the run later and press "Re-run failed jobs".
    - **"The spare Mac was not tried" in red:** GitHub did not say why "build" ended. If "build" never started, go to Actions →
      iPhone beta → Run workflow → under "Use workflow from" open **Tags** and choose this release → set the Mac to `macos-26` →
      Run workflow. It goes to TestFlight as the release's own build would.
-   - **"spare" is green and only "distribute" failed?** Run "distribute" again by itself (the arrows beside its name). "Re-run
-     failed jobs" would build the app a second time.
+   - **"The spare Mac did not finish" in red:** the same for the spare. If "spare" never started, follow the steps above, later.
+   - **Three runs at the same time:** only one build can wait while another is being made, and a third takes its place. The job
+     that lost its place says "Canceling since a higher priority waiting request exists". Nothing was built in it. Once the
+     other runs are done, press "Re-run failed jobs" on its run if you still need that build; the newest release matters most.
+     So start no "iPhone beta" by hand while two runs are going.
    - The spare has an older iOS SDK: see "The Mac that builds the iPhone app" in `docs/STORE_RELEASE.md`.
 
 **Good to know:**
