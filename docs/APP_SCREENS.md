@@ -103,14 +103,16 @@ outline (`tools/fetch_names.py` → `tools/names_i18n.json`; run it again after 
 
 ## Emergency button (2026-11-23, issue #92)
 
-A red SOS button at the top of the map's right-hand column (and "Emergency" at the top of More) opens a sheet with the
+A red SOS button at the bottom of the map's right-hand column (and "Emergency" at the top of More) opens a sheet with the
 mountain's ski patrol number (tel: link), the country's general numbers (US 911; France 112; Switzerland 144, Rega 1414,
 112; Austria 140, 144, 112; Japan 119), the rule "if unsure, call the general number", the skier's coordinates, the run
 and lift they are on or near, and the source and check date. Free, never behind the paywall, bundled into the app
 (`src/emergency.json`, `src/emergency.js`), so it works offline.
 Adding a mountain's number: "Emergency number" in `docs/ADDING_MOUNTAINS.md`.
 Calling has not been tried on a real phone or in the TestFlight app.
-On screens up to 660 px high the map buttons stand in two columns, SOS top right, so the top labels never cover it (#443).
+**Folding map buttons** (Connor, 2026-12-30): SOS always shows. The small arrow above it unfolds the other
+buttons upward (2D, location, pocket mode, report, legend) and folds them again; the app starts folded, the phone remembers
+the choice (`fabsOpen`), and picking a map layer folds them. On screens up to 660 px high they stand in two rows (#443).
 
 ## Lift waits, group seats, ski pass filter (2026-11-29, #185, #187)
 

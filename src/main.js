@@ -161,6 +161,7 @@ const S = {
 
 // the weather and ground layers on the 3D map: the button that unfolds the icons, and the panel (src/layersui.js)
 const layersUi = createLayersUi({
+  prefs,
   map: () => S.map, place: () => S.place, weather: () => S.wx, refresh: () => refreshWeather(false).catch(() => {}),
   pass: () => acct.hasPass(), upsell: (why) => upsell(why), busy: () => !!(S.nav || S.player), changed: () => {},
   fmt: { temp: (c) => fmtTemp(c), wind: (ms) => `${fmtWind(ms)} ${imp() ? 'mph' : 'km/h'}`, snow: (cm) => fmtSnow(cm), height: (m) => fmtVert(m), time: (h, m) => `${h % 12 || 12}:${String(m).padStart(2, '0')}${h < 12 ? 'a' : 'p'}`, day: (iso, i, far) => dayLabel(iso, i, far) },
@@ -2623,6 +2624,7 @@ function renderChrome() {
   }
   document.body.classList.toggle('navigating', !!S.nav && !S.player);
   layersUi.render();
+  $('#fab-fold').setAttribute('aria-label', t($('#fabs').classList.contains('folded') ? 'Show the map buttons' : 'Hide the map buttons'));
   $('#mode-btn').textContent = S.map?.mode === '3d' ? '2D' : '3D';
   document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === S.tab));
 
@@ -2726,6 +2728,14 @@ function closeSheet() {
 }
 
 /** Sign-in button at the top right of the start panel: "Sign in", or the account's initial (teal ring with a pass). */
+/** The buttons at the right of the map: SOS always stands there, the others fold away behind the small arrow above it. */
+function showFabs(open) {
+  $('#fabs').classList.toggle('folded', !open);
+  $('#fab-fold').setAttribute('aria-expanded', String(open));
+  $('#fab-fold').setAttribute('aria-label', t(open ? 'Hide the map buttons' : 'Show the map buttons'));
+}
+showFabs(prefs.get('fabsOpen', false));
+
 function renderAcctChip() {
   const el = $('#acct-chip'); if (!el) return;
   const me = acct.account();
@@ -4183,7 +4193,9 @@ async function onClick(e) {
     }
     case 'mode': S.map.setMode(S.map.mode === '3d' ? '2d' : '3d'); renderChrome(); break;
     case 'legend': openSheet('legend'); break;
-    case 'layers': case 'layer-pick': case 'layer-day': case 'layer-off': case 'layer-play': case 'layer-retry': layersUi.act(act, d); break;
+    case 'layer-pick': case 'layer-off': layersUi.act(act, d); showFabs(!document.body.classList.contains('layer-on') && prefs.get('fabsOpen', false)); break;   // an open layer has the screen to itself
+    case 'layers': case 'layer-day': case 'layer-play': case 'layer-more': case 'layer-retry': layersUi.act(act, d); break;
+    case 'fab-fold': { const open = $('#fabs').classList.contains('folded'); prefs.set('fabsOpen', open); showFabs(open); break; }
     case 'sos': openSheet('sos'); break;
     case 'sos-locate':      // straight to GPS: no map-help question in an emergency (it is asked another time)
       if (S.testMode) { toast('Test mode: tap the map, then “Put me here”.'); break; }

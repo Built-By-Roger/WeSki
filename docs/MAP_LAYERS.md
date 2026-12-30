@@ -1,7 +1,10 @@
 # Map layers (issue #1013, beta)
 
 A button at the left of the map unfolds seven icons. An icon colours the whole 3D (or 2D) mountain and opens a panel with
-the numbers, the colour scale and the day and hour. The owners approved the idea on 2026-12-29; how it looks may change.
+the numbers and the day and hour. The panel opens small, so the coloured mountain stays in view: one line gives the base,
+middle and summit, each with a dot in the mountain's colour at that height. The arrow in it opens the large panel (colour
+scale, heights, how the layer is worked out), which the phone remembers. What must never be missed stays in the small one:
+"Not avalanche information", a rough outlook, a saved forecast. The owners approved the idea on 2026-12-29; how it looks may change.
 
 | Layer | What it shows | Choose | Free |
 | --- | --- | --- | --- |

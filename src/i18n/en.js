@@ -1802,6 +1802,11 @@ export default {
   2967: "Sharing did not work. Press and hold the picture to save it.",
   3440: "Sharing did not work. Try again.",
   3441: "Powder alerts: see when fresh snow is coming as you open the app",
+  3500: "Show the map buttons",
+  3501: "Hide the map buttons",
+  3502: "Not avalanche information.",
+  3503: "Show more",
+  3504: "Show less",
   2968: "Made on this phone. It shows only runs and lifts you rode on the mountain: no speed, no names, and nothing of the way there.",
   2969: "Your ski day at {0}: {1} of vertical, {2} runs.",
   // powder alerts (#1020)

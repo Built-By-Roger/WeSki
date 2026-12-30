@@ -196,7 +196,7 @@ try {
   const pick = async (id) => { await page.locator('#layers-btn').click(); await page.locator(`#layers-tray [data-id="${id}"]`).click(); };
   const painted = () => page.evaluate(() => { const u = globalThis.window.skiwithme.map._layerU; return { mode: u.uOvMode.value, strip: u.uOvRamp.value.image.data.some((v) => v > 0) }; });
   await pick('temp');
-  await page.locator('#layer-panel .ly-nums').waitFor({ state: 'visible', timeout: 10000 });
+  await page.locator('#layer-panel .ly-line').waitFor({ state: 'visible', timeout: 10000 });
   const ink = await painted();
   if (ink.mode !== 1 || !ink.strip) throw new Error(`the temperature layer did not colour the mountain: ${JSON.stringify(ink)}`);
   await shot('layers-temperature');
@@ -215,15 +215,22 @@ try {
   await until(page, 'the slider to go along while the day is played', (v) => +globalThis.document.querySelector('#ly-hour').value > v + 20, stood, 10000);
   await page.locator('#layer-panel [data-act="layer-play"]').click();
   await pick('wind');
+  if (!(await page.locator('#fabs.folded').count())) throw new Error('the map buttons should be folded behind the arrow above SOS while a layer is open');
   for (const [width, height] of [[320, 568], [375, 667], [390, 740], [390, 844], [390, 870]]) {
     await page.setViewportSize({ width, height });
-    await page.waitForTimeout(300);
-    if (width === 320) await shot('layers-wind-small');
-    const over = await page.evaluate(() => {
-      const box = (s) => globalThis.document.querySelector(s).getBoundingClientRect(), a = box('#sos-btn');
-      return a.top < 0 || ['#resort-btn', '#elev', '#layers-btn', '#layer-panel'].some((s) => { const b = box(s); return a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom; });
-    });
-    if (over) throw new Error(`SOS covers another button at ${width} x ${height} with a layer open`);
+    for (const buttons of ['folded', 'unfolded']) {
+      await page.waitForTimeout(300);
+      if (width === 320 || height === 844) await shot(`layers-wind-${width}-${buttons}`);
+      const wrong = await page.evaluate(() => {
+        const { document } = globalThis, box = (el) => el.getBoundingClientRect();
+        const seen = [...document.querySelectorAll('#fabs button')].filter((el) => box(el).width), out = [];
+        for (const el of seen) for (const s of ['#resort-btn', '#elev', '#layers-btn', '#layer-panel']) { const a = box(el), b = box(document.querySelector(s)); if (a.top < 0 || (a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom)) out.push(`${el.id || el.dataset.act} over ${s}`); }
+        const high = box(document.querySelector('#layer-panel')).height;
+        return high > 175 ? [...out, `the panel is ${Math.round(high)} px high`] : out;
+      });
+      if (wrong.length) throw new Error(`${width} x ${height}, a layer open, buttons ${buttons}: ${wrong.join(', ')}`);
+      await page.locator('#fab-fold').click();
+    }
   }
   await page.setViewportSize({ width: 390, height: 844 });
   await pick('steep');
