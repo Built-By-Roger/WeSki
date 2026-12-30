@@ -22,15 +22,15 @@ Mont Orignal, on a copy of the map of 13 December: 60 trips, none lost, none wit
 
 | Mountain | Chair | Way | Shown | New | What the resort says | Where |
 | --- | --- | --- | --- | --- | --- | --- |
-| `snow-valley-mountain` | Chair 1 | 7153966 | 9.7 min | 4.7 min | The Snow Valley Express (Chair 1), "Southern California's first high-speed detachable 6-seat chairlift" | https://www.bigbearmountainresort.com/blog/fish-camp-to-snow-valley |
-| `marmot-basin` | Paradise Quad | 157780577 | 9.5 min | 4.6 min | Paradise Quad: "carries skiers 1,450m in only 4.6 minutes" (a high-speed quad). Knob Quad: fixed-grip, 2.3 m/s, so 7.3 minutes for our 1006 m ("under eight minutes"). Eagle Ridge: "Fixed Grip Quad" | https://www.skimarmot.com/mountain/marmots-story/, https://www.skimarmot.com/new-updates/new-knob-quad-chair/ |
+| `snow-valley-mountain` | Chair 1 | 7153966 | 9.7 min | 4.7 min | The Snow Valley Express, "Southern California's first high-speed detachable 6-seat chairlift". The page does not name "Chair 1": the match rests on it being the only six-seater | https://www.bigbearmountainresort.com/blog/fish-camp-to-snow-valley |
+| `marmot-basin` | Paradise Quad | 157780577 | 9.5 min | 4.6 min | Paradise Quad: "carries skiers 1,450m in only 4.6 minutes" (a high-speed quad). Knob Quad: fixed-grip, 2.3 m/s, "inclined length of 1,087 metres", so 7.9 minutes ("under eight minutes"). Eagle Ridge: "Fixed Grip Quad" | https://www.skimarmot.com/mountain/marmots-story/, https://www.skimarmot.com/new-updates/new-knob-quad-chair/ |
 | `mont-sutton` | II | 332022024 | 8.1 min | 3.9 min | Its lift table says "II quadruple détachable" and "IV quadruple"; the figures page says 4 quads, "Incluant 1 détachable" | https://montsutton.com/conditions/, https://montsutton.com/fiche-technique/ |
 | `mont-orignal` | A | 258771796 | 6.9 min | 3.3 min | "un télésiège sextuple débrayable" | https://www.montorignal.com/ |
 | `mont-orford` | 5-Quad Alfred D. | 242170263 | 9.3 min | 8.8 min | The Alfred-Desrochers quad is a "quadruple fixe": "Durée du trajet, de la base au sommet : 8,78 minutes" | https://montorford.com/fr-ca/hiver/nouvelle-remontee-alfred-desrochers/ |
 
 ## Right: fixed-grip, or a slow time, in the resort's own words (21)
 
-Recorded in the config, so the chairs leave the list. Two get the resort's own time or speed: Knob Quad 7.3 min (shown 7.0) and Eagle Peak 11.9 min (shown 11.3).
+Recorded in the config, so the chairs leave the list. Two get the resort's own time or speed: Knob Quad 7.9 min (shown 7.0) and Eagle Peak 12.3 min (shown 11.3). Both are counted along the slope, not on the flat.
 
 | Mountain | Chairs | What the resort says | Where |
 | --- | --- | --- | --- |
@@ -40,11 +40,11 @@ Recorded in the config, so the chairs leave the list. Two get the resort's own t
 | `jay-peak` | Bonaventure Quad (199923204) | Its trail map prints "3 fixed grip chairs (Metro, Bonaventure & Taxi Quads)" | the resort's trail map PDF on https://jaypeakresort.com/ |
 | `red-mountain` | Grey Mountain Chair (277944989) | Grey Mountain: "The fixed-grip Poma quad chair" | https://www.redresort.com/lift-expansion-is-official-for-red-mountain-resort/ |
 | `angel-fire` | Rakes Rider (1381817999) | "1 high-speed six-pack, 2 high-speed quads, 1 fixed grip quad": the fast quads are the Chile Express and the Southwest Flyer, so Rakes Rider is the fixed one | https://www.angelfireresort.com/mountain-stats/ |
-| `marmot-basin` | Knob Quad (1228892495), Eagle Ridge Quad (191532777) | Paradise Quad: "carries skiers 1,450m in only 4.6 minutes" (a high-speed quad). Knob Quad: fixed-grip, 2.3 m/s, so 7.3 minutes for our 1006 m ("under eight minutes"). Eagle Ridge: "Fixed Grip Quad" | https://www.skimarmot.com/mountain/marmots-story/, https://www.skimarmot.com/new-updates/new-knob-quad-chair/ |
+| `marmot-basin` | Knob Quad (1228892495), Eagle Ridge Quad (191532777) | Paradise Quad: "carries skiers 1,450m in only 4.6 minutes" (a high-speed quad). Knob Quad: fixed-grip, 2.3 m/s, "inclined length of 1,087 metres", so 7.9 minutes ("under eight minutes"). Eagle Ridge: "Fixed Grip Quad" | https://www.skimarmot.com/mountain/marmots-story/, https://www.skimarmot.com/new-updates/new-knob-quad-chair/ |
 | `monarch-mountain` | Pioneer (96514207) | "Fixed Quad 1": Pioneer is its only quad | https://skimonarch.com/hours-stats/ |
 | `bromley-mountain-bromley-mountain` | Blue Ribbon Quad (171655467) | "1 Doppelmayr high-speed detachable quad, 1 Poma fixed grip quad"; the fast one is the Sun Mountain Express, so Blue Ribbon is the fixed one | https://bromley.com/about |
 | `magic-mountain` | Black Line Quad (1230989230) | "Two lifts are one-mile long fixed-grip chairlifts": the Red Chair and the Black Line Quad | https://www.magicmtn.com/about-magic |
-| `lookout-pass` | Eagle Peak (1006229162) | Eagle Peak runs at its maximum speed of "450ft/min" (2.29 m/s), which is 11.9 minutes for our 1630 m | https://skilookout.com/news/ |
+| `lookout-pass` | Eagle Peak (1006229162) | Eagle Peak runs at its maximum speed of "450ft/min" (2.29 m/s), which is 12.3 minutes for 1,682 m along the slope (ours: 1630 m flat, 415 m up) | https://skilookout.com/news/ |
 | `touristique-stoneham` | L'Eclipse (199289110), L'Aurore Boreale (199289109) | Four quads: "1 débrayable avec bulles \| 1 fixe avec tapis d'embarquement \| 2 fixes"; the detachable one is La Tempête Express, so all the others are fixed | https://ski-stoneham.com/montagne/donnees-techniques/ |
 | `mt-baldy-family` | Sugarlump Chair (Alyce) (101303263) | "Sugarlump is a fixed-grip quad chairlift" | https://baldyresort.com/mountain/baldy-story/ |
 | `pine-creek` | Lift (257372987) | "fixed grip quad" | https://www.pinecreekskiresort.com/history-of-pine-creek |
