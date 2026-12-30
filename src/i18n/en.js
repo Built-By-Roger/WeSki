@@ -1808,6 +1808,7 @@ export default {
   3503: "Show more",
   3504: "Show less",
   3505: "Comparing totals is for people 18 and over.",
+  3506: "Days without a score are a rough outlook: new snow at the summit, lowest to highest. Tap one for more.",
   2968: "Made on this phone. It shows only runs and lifts you rode on the mountain: no speed, no names, and nothing of the way there.",
   2969: "Your ski day at {0}: {1} of vertical, {2} runs.",
   // powder alerts (#1020)

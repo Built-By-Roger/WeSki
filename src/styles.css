@@ -778,6 +778,10 @@ textarea.field { resize: vertical; font: inherit; }
 .fc-grid .fc-cell .chip .st { font-size: 15px; }
 .fc-grid .fc-cell.skeleton .chip { background: transparent; } .fc-grid .fc-cell .sk { width: 26px; }
 .fc-grid .fc-failed { font-size: 13px; }
+/* days 8 to 15 further to the right: wide enough that the next day always peeks in, as a hint to scroll */
+.fc-grid.more .fc-cell, .fc-grid.more .fc-datehead { min-width: 40px; }
+.fc-grid .fc-datehead.far { box-sizing: border-box; }
+.fc-grid .fc-cell.far .chip { background: transparent; box-shadow: inset 0 0 0 1px var(--edge2); padding: 0 4px; } .fc-grid .fc-cell.far .chip b { font-size: 14px; white-space: nowrap; }
 @media (max-width: 379px) { .fc-grid .fc-rowhead { min-width: 88px; max-width: 88px; padding-left: 10px; } .fc-grid .fc-rowhead b { font-size: 13px; } .fc-grid .fc-cell, .fc-grid .fc-datehead { min-width: 35px; } }
 .fc-cell:focus-visible, .fc-datehead:focus-visible, .fc-back:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
 .fc-cell .sk, .sk { display: block; height: 16px; width: 44px; border-radius: 6px; background: var(--chip); animation: fcpulse 1.4s ease-in-out infinite; }

@@ -9,7 +9,7 @@ import { forgetModels, shardOf } from '../worker/sources/models.js';
 import { nearPlace, weatherResponse } from '../worker/capture.js';
 import { hourGrid, hourLabel } from '../worker/weather-util.js';
 import { loadWeather } from '../src/weather.js';
-import { outlookDays, outlookSnowAt, rangeText } from '../src/forecast/outlook.js';
+import { laterDates, outlookDays, outlookSnowAt, rangeText } from '../src/forecast/outlook.js';
 import { outlookCard } from '../src/forecast/outlookcard.js';
 import { SCALES, outlookRamp, scaleAt } from '../src/maplayers.js';
 
@@ -272,6 +272,11 @@ describe('the outlook on screen', () => {
     expect(rangeText([-9, 1], (v) => `${v}°C`)).toBe('-9 – 1°C');
     expect(rangeText([0.2, 5], (v) => (v < 1 ? '<1 cm' : '5 cm'))).toBe('<1 – 5 cm');
     expect(rangeText(null, cm)).toBe('–');
+  });
+  it('the calendar goes on with the days after its own, up to 15 in all', () => {
+    expect(laterDates(['2027-01-04', '2027-01-05'], [outlook, null, undefined])).toEqual(['2027-01-06']);
+    expect(laterDates(['2027-01-03'], [outlook], 2)).toEqual(['2027-01-05']);
+    expect(laterDates([], [outlook])).toEqual([]);
   });
   it('shows only the days after the scored forecast, and marks a day only one model knows', () => {
     const fmt = { snow: (v) => `${v} cm`, rain: (v) => `${v} mm`, temp: (v) => `${v}°`, day: (d) => d };

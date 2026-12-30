@@ -13,6 +13,7 @@ import { createPowderScreen } from './powderscreen.js';
 import { MATCH_KM } from './pin.js';
 import { loadForecast, withHistory, sourceAgeHours, columnDates, bandOf, timeBlocks, windowSummary, blockOfHour, ageHoursOf, isStale, rescored, localToday, statusAgeHours } from './data.js';
 import { outlookCard } from './outlookcard.js';
+import { laterDates, outlookDays } from './outlook.js';
 import { FREE_FORECAST_DAYS, forecastActionPaid, tasteResort, tasteDates, forecastDayOpen } from '../passrules.js';
 import { dayStats } from './daystats.js';
 import { FC_SHEETS } from './sheets.js';
@@ -244,6 +245,15 @@ function cellHtml(row, date) {
   if (e.state === 'loading') return `<td><button class="fc-cell skeleton" ${open} aria-label="${esc(t('{0}, {1}: {2}.', label, long, t('Loading forecasts…')))}"><span class="chip"><span class="sk"></span></span></button></td>`;
   const day = dayOf(row.forecast, date);
   const plain = (cls, top, line) => `<td><button class="fc-cell ${cls}" ${open} aria-label="${esc(t('{0}, {1}: {2}.', label, long, line))}"><span class="chip"><b class="st">${top}</b></span></button></td>`;
+  if (!day || day.status === 'insufficient') {
+    // after the last day with a score: the rough outlook (issue #1014), which opens the last scored day with the whole table
+    const later = outlookDays(row.forecast?.weather?.outlook).find((d) => d.date === date), snow = later?.summit.snow;
+    const last = row.forecast?.scored.days.filter((d) => d.status !== 'insufficient').at(-1)?.date;
+    if (snow && last && date > last) {
+      const inch = imperial(), [lo, hi] = snow.map((v) => Math.round(inch ? v / 2.54 : v)), range = lo === hi ? `${lo}` : `${lo}–${hi}`, unit = inch ? 'in' : 'cm';
+      return `<td><button class="fc-cell far" data-act="fc-day" data-r="${esc(resort.id)}" data-d="${esc(last)}" aria-label="${esc(t('{0}, {1}: {2}.', label, long, `${t('New snow')} ${range} ${unit}`))}"><span class="chip"><b>${range}</b><span class="lb">${unit}</span></span></button></td>`;
+    }
+  }
   if (!day) return plain('none', '–', t('No forecast'));
   if (day.status === 'closed') return plain('closed', '⊘', t('Closed'));
   if (day.status === 'insufficient') return plain('insuff', '–', t('Insufficient data'));
@@ -337,10 +347,12 @@ export function sheetCalendar() {
   const failedAll = all.length > 0 && all.every((r) => r.entry.state === 'error');
   const todays = [...hereExtra(), ...fc.list].filter((r) => r.tz).map((r) => localToday(r.tz)).sort();
   // short labels keep the columns narrow: "Tomorrow" is the weekday name, and still spoken in each cell's date
+  const far = laterDates(dates, forecasts.map((f) => f.weather?.outlook)), cols = [...dates, ...far];   // days 8 to 15, further to the right
   const dayLabel = (d) => (d === todays[0] ? t('Today') : fmtWeekday(d));
-  const head = dates.map((d) => `<th scope="col" aria-sort="${d === sortDate ? 'descending' : 'none'}"><button class="fc-datehead${d === sortDate ? ' on' : ''}" data-act="fc-sort" data-d="${esc(d)}"><span>${dayLabel(d)}</span><b>${fmtDayNumber(d)}</b><i aria-hidden="true">${d === sortDate ? '↓' : '↕'}</i></button></th>`).join('');
+  const head = dates.map((d) => `<th scope="col" aria-sort="${d === sortDate ? 'descending' : 'none'}"><button class="fc-datehead${d === sortDate ? ' on' : ''}" data-act="fc-sort" data-d="${esc(d)}"><span>${dayLabel(d)}</span><b>${fmtDayNumber(d)}</b><i aria-hidden="true">${d === sortDate ? '↓' : '↕'}</i></button></th>`).join('')
+    + far.map((d) => `<th scope="col"><div class="fc-datehead far"><span>${fmtWeekday(d)}</span><b>${fmtDayNumber(d)}</b></div></th>`).join('');
   const table = dates.length
-    ? `<div class="fc-scroll"><table class="fc-grid"><caption class="sr">${t('Ski score for each mountain on your list, by date')}</caption><thead><tr><th scope="col" class="fc-corner"><span class="sr">${t('Mountain')}</span></th>${head}</tr></thead><tbody>${shown.map((r) => rowHtml(r, dates, topId, closeIds)).join('')}</tbody></table></div>`
+    ? `<div class="fc-scroll"><table class="fc-grid${far.length ? ' more' : ''}"><caption class="sr">${t('Ski score for each mountain on your list, by date')}</caption><thead><tr><th scope="col" class="fc-corner"><span class="sr">${t('Mountain')}</span></th>${head}</tr></thead><tbody>${shown.map((r) => rowHtml(r, cols, topId, closeIds)).join('')}</tbody></table></div>`
     : `<div class="fc-scroll"><table class="fc-grid"><tbody>${shown.map((r) => rowHtml(r, ['·'], null)).join('')}</tbody></table></div>`;
   const sortLine = sortDate
     ? `<p class="fc-sortline">${t('Sorted by {0}', fmtShortDate(sortDate))} <button class="btn sm alt" data-act="fc-unsort">${t('Show your order')}</button></p>`
@@ -358,6 +370,7 @@ export function sheetCalendar() {
     ${table}
     <div class="wx-foot fc-foot"><div class="grow"><b>${esc(updated)}</b>${stale ? `<br>${t('Some forecasts are older than usual.')}` : ''}<br>${t('All times are each mountain’s local time.')}${noSeason ? `<br>${t('Season dates are unknown for some mountains: their scores assume the lifts are running.')}` : ''}${fc.footer ? `<br><span class="fc-line">${esc(fc.footer)}</span>` : ''}</div><button class="btn" data-act="fc-refresh">${esc(refreshLabel)}</button></div>
     <div class="fc-notes">
+    ${far.length ? `<p class="fc-legend">${t('Days without a score are a rough outlook: new snow at the summit, lowest to highest. Tap one for more.')}</p>` : ''}
     <p class="fc-legend">${t('Score out of 100')} · ${t('Tap a score for hourly detail')} · ${t('Green outline only at 90+')}</p>
     <p class="fc-legend fc-dots">${t('Dot under each day: how sure the forecast is')} <span>${dot('High')}${t('High')}</span> <span>${dot('Medium')}${t('Medium')}</span> <span>${dot('Low')}${t('Low')}</span></p>
     ${!forecasts.length || forecasts.some(historyShort) ? `<p class="fc-legend">${t('Snow history is limited for now, so confidence is Medium at best.')}</p>` : ''}

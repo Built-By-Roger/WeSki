@@ -1299,6 +1299,7 @@ export default {
   3503: "Afficher plus",
   3504: "Afficher moins",
   3505: "La comparaison est réservée aux personnes de 18 ans et plus.",
+  3506: "Les jours sans note sont une tendance approximative : neige fraîche au sommet, du minimum au maximum. Touche un jour pour en savoir plus.",
   2968: "Créée sur ce téléphone. Elle ne montre que vos descentes et remontées dans la station : pas de vitesse, pas de noms, rien du trajet pour venir.",
   2969: "Votre journée de ski à {0} : {1} de dénivelé, {2} descentes.",
   3000: "Alertes poudreuse",

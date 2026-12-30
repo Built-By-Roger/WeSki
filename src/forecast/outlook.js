@@ -32,6 +32,12 @@ export function outlookDays(outlook) {
   }).filter((d) => [d.summit, d.base].some((s) => Object.values(s).some(Boolean)));
 }
 
+/** The first days up to `count` in all: the calendar's own dates, then the outlook's days after them, oldest first. */
+export function laterDates(dates, outlooks, count = 15) {
+  const last = dates.at(-1);
+  return last ? [...new Set(outlooks.flatMap(outlookDays).filter((d) => d.date > last && d.summit.snow).map((d) => d.date))].sort().slice(0, Math.max(0, count - dates.length)) : [];
+}
+
 /** A range as text: "5 – 12 cm", one value when both ends read the same, "–" when unknown. */
 export function rangeText(range, fmt) {
   if (!range) return '–';
