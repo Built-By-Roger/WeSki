@@ -53,7 +53,7 @@ const cut = (from, to) => { const i = main.indexOf(from), j = main.indexOf(to, i
 
 describe('"Ask a parent or guardian" (src/main.js)', () => {
   afterEach(() => useTable('en', null));
-  it.each(LANGS.map(([code]) => code))('%s: says how a parent adds the child, with the names the switch and the button have', async (code) => {
+  it.each(LANGS.map(([code]) => code))('%s: says how a parent adds the child, with the names the switch and the buttons have', async (code) => {
     const table = (await import(`../src/i18n/${code}.js`)).default;
     useTable(code, code === 'en' ? null : table);
     let html = '';
@@ -61,9 +61,28 @@ describe('"Ask a parent or guardian" (src/main.js)', () => {
     const id = (text) => Object.keys(EN).find((k) => EN[k] === text);
     const hint = html.match(/<p>(.*?)<\/p>/g)[1];
     expect(hint).toContain(table[id('This group includes a child under 13')]);
+    expect(hint).toContain(table[id('Add a child')]);
     expect(hint).toContain(table[id('Join Group')]);
     expect(hint).not.toMatch(/undefined|[{}]/);
     if (code !== 'en') expect(hint).not.toContain('family group');
+  });
+});
+
+describe('the Strava buttons after an answer under 13 (src/main.js)', () => {
+  /** What a tap on the button does: main.js's own start of onClick, as far as the day buttons. */
+  function tap(act, ageGate) {
+    const did = [];
+    new Function('S', 'prefs', 'dayFiles', 'sendDay', 'ageRefused', 'e', `${cut('async function onClick(', "  if (act.startsWith('fc-'))")} } onClick(e);`)(
+      {}, { get: (k, d) => (k === 'ageGate' ? ageGate : d) }, { act: () => false }, { act: (a) => did.push(a) }, () => did.push('refused'),
+      { target: { closest: (s) => (s === '[data-act]' ? { dataset: { act }, closest: () => null } : null) } });
+    return did;
+  }
+  it('sends and connects nothing, and still disconnects', () => {
+    for (const act of ['send-strava', 'send-strava-link', 'send-strava-go']) {
+      expect(tap(act, 'under')).toEqual(['refused']);
+      for (const age of ['ok', null]) expect(tap(act, age)).toEqual([act]);
+    }
+    expect(tap('send-strava-off', 'under')).toEqual(['send-strava-off']);
   });
 });
 

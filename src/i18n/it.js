@@ -928,7 +928,7 @@ export default {
   1823: "OK",
   1824: "Chiedi a un genitore o tutore",
   1825: "Account, gruppi e invio di dati a SkiWithMe sono per chi ha almeno 13 anni. Puoi comunque guardare la mappa con un genitore o tutore.",
-  3700: "Un genitore o tutore può aggiungerti a un gruppo famiglia creando un gruppo in SkiWithMe con “{0}” attivato. Poi inquadra con la fotocamera il codice QR sul suo telefono, oppure tocca “{1}” e digita il suo codice.",
+  3700: "Un genitore o tutore può aggiungerti a un gruppo famiglia: deve creare un gruppo con “{0}” attivato e toccare “{1}”. Poi inquadra il codice QR che appare, oppure digita quel codice in “{2}”.",
   1826: "Perché segnali questa persona?",
   1827: "Nome o punto d’incontro offensivo",
   1828: "Tracciamento o pedinamento indesiderato",
