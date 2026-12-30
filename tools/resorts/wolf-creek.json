@@ -41,6 +41,9 @@
   "1m": 100.0
  },
  "way_tags": {
+  "258650172": {
+   "aerialway:detachable": "no"
+  },
   "138622382": {
    "aerialway:detachable": "yes"
   },
@@ -48,7 +51,7 @@
    "aerialway:detachable": "yes"
   }
  },
- "way_tags_note": "The resort's own page lists Raven, Charity Jane Express and Treasure Stoke under \"High-Speed Detachable Quad Chairlifts\", and Alberta and Tumbler under \"Quad Chairlifts\" (wolfcreekski.com/the-mountain, read 2026-12-25); it gives no ride times",
+ "way_tags_note": "The resort's own page lists Raven, Charity Jane Express and Treasure Stoke under \"High-Speed Detachable Quad Chairlifts\", and Alberta and Tumbler under \"Quad Chairlifts\" (wolfcreekski.com/the-mountain, read 2026-12-25); it gives no ride times Alberta stands under \"Quad Chairlifts\", apart from \"High-Speed Detachable Quad Chairlifts\" (https://wolfcreekski.com/the-mountain/, read 2026-12-30). The page does not itself say \"fixed-grip\". (#841)",
  "way_names": {
   "1252155652": "Foxy",
   "900528155": "C. Elliott Parkway",
