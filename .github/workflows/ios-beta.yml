@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       mac:
-        description: The Mac to build on. When no xcode-27 one is free, the run goes on by itself on macos-26.
+        description: The Mac to build on. When no xcode-27 one is free, the run goes on by itself on macos-26-intel.
         type: choice
-        options: [xcode-27, macos-26]
+        options: [xcode-27, macos-26, macos-26-intel]
         default: xcode-27
 permissions:
   contents: read
@@ -28,11 +28,11 @@ jobs:
     # not for a pre-release, nor for a release whose tag is not a version
     if: github.event_name != 'release' || (startsWith(github.ref, 'refs/tags/v') && !github.event.release.prerelease)
     # Xcode 27 image (iOS 27 SDK) for Apple's ITMS-90725 rule from April 2027 (#453); its default Xcode is /Applications/Xcode.app.
-    # A hand run may choose macos-26 itself (#1048), under the same April 2027 limit as the spare below.
+    # A hand run may choose a macos-26 one itself (#1048), under the same April 2027 limit as the spare below.
     runs-on: ${{ inputs.mac || 'xcode-27' }}
     # The signing secrets are only given to runs on main and v* tags; a hand run on another branch builds without them (#324).
     environment: ${{ (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && 'production' || '' }}
-    timeout-minutes: 35
+    timeout-minutes: 60   # an Intel Mac may be slower than the usual 11 to 22 minutes; not measured yet
     env:
       # powder alerts as notifications (#1057): the repository variable an owner sets to "on" (docs/POWDER_ALERTS.md)
       PHONE_PUSH: ${{ vars.PHONE_PUSH }}
@@ -214,7 +214,7 @@ jobs:
     if: ${{ !cancelled() && needs.check-mac.result == 'success' && needs.check-mac.outputs.spare != '' }}
     runs-on: ${{ needs.check-mac.outputs.spare }}
     environment: ${{ (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && 'production' || '' }}
-    timeout-minutes: 35
+    timeout-minutes: 60   # an Intel Mac may be slower than the usual 11 to 22 minutes; not measured yet
     env:
       PHONE_PUSH: ${{ vars.PHONE_PUSH }}
       MAC: ${{ needs.check-mac.outputs.spare }}

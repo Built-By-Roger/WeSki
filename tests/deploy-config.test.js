@@ -329,24 +329,25 @@ describe('going live only with a release', () => {
     it('builds on the Xcode 27 Mac, and on the spare too when GitHub had none, with that build\'s number for TestFlight', () => {
       for (const w of SENT) {
         expect(play(w, 'success'), w).toMatchObject({ macs: ['xcode-27'], number: 'number of build', results: { 'check-mac': 'skipped', spare: 'skipped', distribute: 'success' } });
-        expect(play(w, 'no Mac'), w).toMatchObject({ macs: ['xcode-27', 'macos-26'], number: 'number of spare', results: { 'check-spare': 'skipped', distribute: 'success' } });
+        expect(play(w, 'no Mac'), w).toMatchObject({ macs: ['xcode-27', 'macos-26-intel'], number: 'number of spare', results: { 'check-spare': 'skipped', distribute: 'success' } });
       }
-      expect(play('hand run on a branch', 'no Mac')).toMatchObject({ macs: ['xcode-27', 'macos-26'], results: { spare: 'success', distribute: 'skipped' } });
+      expect(play('hand run on a branch', 'no Mac')).toMatchObject({ macs: ['xcode-27', 'macos-26-intel'], results: { spare: 'success', distribute: 'skipped' } });
     });
 
     it.each(Object.keys(ENDS).filter((e) => !['success', 'no Mac'].includes(e)))('never builds a second time, nor sends anything on, after: %s', (end) => {
       for (const w of [...SENT, 'hand run on a branch']) expect(play(w, end), w).toMatchObject({ macs: ['xcode-27'], number: undefined, results: { spare: 'skipped', distribute: 'skipped' } });
       // whatever the message says, a job that had a Mac is never built again
       expect(afterBuild({ name: 'build', labels: ['xcode-27'], ...ENDS.timeout[0] }, [NO_MAC]).spare).toBe('');
-      expect(play('release', 'no Mac', { spare: end })).toMatchObject({ macs: ['xcode-27', 'macos-26'], number: undefined, results: { distribute: 'skipped' } });
+      expect(play('release', 'no Mac', { spare: end })).toMatchObject({ macs: ['xcode-27', 'macos-26-intel'], number: undefined, results: { distribute: 'skipped' } });
     });
 
     it('a hand run on the spare itself has no other, and with no Mac at all the run says so', () => {
-      expect(play('hand run on main', 'success', { mac: 'macos-26' })).toMatchObject({ macs: ['macos-26'], number: 'number of build' });
-      expect(play('hand run on main', 'no Mac', { mac: 'macos-26' })).toMatchObject({ macs: ['macos-26'], results: { 'check-mac': 'failure', spare: 'skipped', distribute: 'skipped' } });
+      expect(play('hand run on main', 'success', { mac: SPARE })).toMatchObject({ macs: ['macos-26-intel'], number: 'number of build' });
+      expect(play('hand run on main', 'no Mac', { mac: 'macos-26' })).toMatchObject({ macs: ['macos-26', 'macos-26-intel'], number: 'number of spare' });
+      expect(play('hand run on main', 'no Mac', { mac: SPARE })).toMatchObject({ macs: ['macos-26-intel'], results: { 'check-mac': 'failure', spare: 'skipped', distribute: 'skipped' } });
       expect(play('release', 'no Mac', { spare: 'no Mac' })).toMatchObject({ results: { 'check-spare': 'failure', distribute: 'skipped' } });
       expect(afterBuild({ name: 'spare', labels: [SPARE], ...unused }, [NO_MAC]).line).toMatch(/^::error title=No free Mac::GitHub had no free Mac of either kind\. Nothing was built .* again later\.$/);
-      expect(afterBuild({ name: 'build', labels: [SPARE], ...unused }, [NO_MAC]).line).toContain('GitHub had no free macos-26 Mac. Nothing was built');
+      expect(afterBuild({ name: 'build', labels: [SPARE], ...unused }, [NO_MAC]).line).toContain('GitHub had no free macos-26-intel Mac. Nothing was built');
     });
 
     it('nothing is built for a pre-release or a mistyped tag', () => {
@@ -372,8 +373,8 @@ describe('going live only with a release', () => {
     });
 
     it('a hand run may choose either Mac, and no paid one can be asked for', () => {
-      expect(ios.on).toMatch(/\n {2}workflow_dispatch:\n {4}inputs:\n {6}mac:\n {8}description: .*\n {8}type: choice\n {8}options: \[xcode-27, macos-26\]\n {8}default: xcode-27\n$/);
-      expect(SPARE).toBe('macos-26');
+      expect(ios.on).toMatch(/\n {2}workflow_dispatch:\n {4}inputs:\n {6}mac:\n {8}description: .*\n {8}type: choice\n {8}options: \[xcode-27, macos-26, macos-26-intel\]\n {8}default: xcode-27\n$/);
+      expect(SPARE).toBe('macos-26-intel');
       // used for the Mac and its name only: not in a shell line, nor in who gets the signing secrets
       expect(ios.text.match(/^.*\binputs\b(?!:).*$/gm).map((l) => l.trim())).toEqual(["runs-on: ${{ inputs.mac || 'xcode-27' }}", "MAC: ${{ inputs.mac || 'xcode-27' }}"]);
     });
@@ -395,7 +396,7 @@ describe('going live only with a release', () => {
 
       it('waits for the closed record and for GitHub\'s message, about this attempt\'s own job', async () => {
         const { result, asked } = await answers([[{ status: 'in_progress', conclusion: null, runner_id: 0, steps: [] }], [unused], [unused, NO_MAC]]);
-        expect(result.spare).toBe('macos-26');
+        expect(result.spare).toBe('macos-26-intel');
         const jobs = '/actions/runs/1/attempts/2/jobs?per_page=100';
         expect(asked).toEqual([jobs, jobs, '/check-runs/9/annotations', jobs, '/check-runs/9/annotations']);
       });
@@ -429,7 +430,7 @@ describe('going live only with a release', () => {
         expect(() => readFileSync(out)).toThrow();
         const noMac = (label) => run(`Response.json(url.includes('/annotations') ? ${JSON.stringify([{ message: NO_MAC }])} : ${JSON.stringify({ jobs: [{ id: 9, name: 'build', labels: [label], ...unused }] })})`);
         expect(noMac('xcode-27').status).toBe(0);
-        expect(readFileSync(out, 'utf8')).toBe('spare=macos-26\n');
+        expect(readFileSync(out, 'utf8')).toBe('spare=macos-26-intel\n');
         const none = noMac(SPARE);
         expect(none.status).toBe(1);   // the run turns red when there is no Mac at all
         expect(none.stdout).toMatch(/^::error title=No free Mac::/);

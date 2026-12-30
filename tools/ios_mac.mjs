@@ -6,8 +6,10 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { pathToFileURL } from 'node:url';
 import { client } from './usage/github.mjs';
 
+// An Intel Mac, because the arm64 ones (xcode-27, macos-26) run short together. It still builds the arm64 iPhone app.
 // Before April 2027 this image must have the iOS 27 SDK, or the spare must go: Apple then refuses other uploads (#453).
-export const SPARE = 'macos-26';
+// GitHub offers Xcode 27 on arm64 only (2026-12-30), and has said Intel Macs end with its macOS 15 image, in autumn 2027.
+export const SPARE = 'macos-26-intel';
 
 const waitedInVain = (job) => job.conclusion === 'cancelled' && !job.runner_id && !job.steps?.length;
 

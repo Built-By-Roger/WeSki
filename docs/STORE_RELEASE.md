@@ -41,12 +41,19 @@ number to edit, except on an urgent fix branched from `v.1.3.0` (below). The bui
 ## The Mac that builds the iPhone app
 
 A release builds on GitHub's `xcode-27` Mac, which has the iOS 27 SDK (Apple's building kit for that iOS version). When none is
-free, the same run goes on by itself on a spare, `macos-26` (#1076; what you see then is under "Publishing a release" in
-`docs/DEVELOPMENT_PROCESS.md`). A run by hand can also choose `macos-26` from the start (#1048).
+free, the same run goes on by itself on a spare, `macos-26-intel` (#1076; what you see then is under "Publishing a release" in
+`docs/DEVELOPMENT_PROCESS.md`). A run by hand can also choose `macos-26` or `macos-26-intel` from the start (#1048).
+
+**Why an Intel Mac:** `xcode-27` and `macos-26` both have Apple's own chip, and GitHub runs short of those together: on 2026-12-30
+one run got no `xcode-27` and the next no `macos-26`. The Intel Macs are a separate stock, also free for us. The app that comes out is the same kind of iPhone app.
+There is a report of `macos-26-intel` freezing in about 1 to 2 of 100 jobs
+([runner-images #15596](https://github.com/actions/runner-images/issues/15596)). A frozen build fails and is not tried again.
 
 **From April 2027 Apple only accepts uploads built with the iOS 27 SDK (#453).** Before then, either GitHub has put that SDK on
-`macos-26` (the step "Launch on iPhone Simulator" prints the Xcode version), or the spare must go: it would build the app and
-Apple would refuse it. The spare is set in `tools/ios_mac.mjs` (`SPARE`) and used by the job "spare" in
+`macos-26-intel` (the step "Launch on iPhone Simulator" prints the Xcode version), or the spare must go: it would build the app
+and Apple would refuse it. Expect the second: GitHub has Xcode 27 only on Macs with Apple's chip (2026-12-30), and
+[has said](https://github.blog/changelog/2025-09-19-github-actions-macos-13-runner-image-is-closing-down/) that its Intel Macs end
+in autumn 2027. The same limit holds for `macos-26` in a run by hand. The spare is set in `tools/ios_mac.mjs` (`SPARE`) and used by the job "spare" in
 `.github/workflows/ios-beta.yml`, where the choice for a run by hand is too. The larger Macs (`-large`, `-xlarge`) cost money
 and are not used.
 
