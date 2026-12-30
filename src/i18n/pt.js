@@ -1325,6 +1325,8 @@ export default {
   3623: "A carregar o nível oficial de avalanche…",
   3624: "Webcams no site da estância",
   3506: "Tempo no cume. Os dias sem pontuação são uma previsão aproximada.",
+  3507: "Créditos e informações",
+  3508: "As placas nos teleféricos e a patrulha de esqui sempre prevalecem.",
   2968: "Criada neste telemóvel. Mostra apenas as descidas e subidas que fizeste na montanha: sem velocidade, sem nomes e nada do caminho até lá.",
   2969: "O teu dia de esqui em {0}: {1} de desnível, {2} descidas.",
   3000: "Alertas de neve fresca",

@@ -1325,6 +1325,8 @@ export default {
   3623: "Caricamento del grado ufficiale di pericolo valanghe…",
   3624: "Webcam sul sito del comprensorio",
   3506: "Meteo in vetta. I giorni senza punteggio sono una tendenza indicativa.",
+  3507: "Crediti e informazioni",
+  3508: "I cartelli agli impianti e il soccorso piste hanno sempre la precedenza.",
   2968: "Creata su questo telefono. Mostra solo le discese e le risalite che hai fatto in montagna: niente velocità, niente nomi e nulla del tragitto per arrivarci.",
   2969: "La tua giornata di sci a {0}: {1} di dislivello, {2} discese.",
   3000: "Avvisi neve fresca",

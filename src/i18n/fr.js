@@ -1325,6 +1325,8 @@ export default {
   3623: "Chargement du niveau officiel d’avalanche…",
   3624: "Webcams sur le site de la station",
   3506: "Météo au sommet. Les jours sans note sont une tendance approximative.",
+  3507: "Crédits et informations",
+  3508: "Les panneaux aux remontées et les pisteurs ont toujours le dernier mot.",
   2968: "Créée sur ce téléphone. Elle ne montre que vos descentes et remontées dans la station : pas de vitesse, pas de noms, rien du trajet pour venir.",
   2969: "Votre journée de ski à {0} : {1} de dénivelé, {2} descentes.",
   3000: "Alertes poudreuse",

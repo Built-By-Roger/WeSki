@@ -1325,6 +1325,8 @@ export default {
   3623: "Amtliche Lawinenstufe wird geladen…",
   3624: "Webcams auf der Website des Skigebiets",
   3506: "Wetter am Gipfel. Tage ohne Wertung sind ein grober Ausblick.",
+  3507: "Quellen und Informationen",
+  3508: "Schilder an den Liften und die Pistenrettung haben immer Vorrang.",
   2968: "Auf diesem Handy erstellt. Es zeigt nur deine Abfahrten und Liftfahrten am Berg: keine Geschwindigkeit, keine Namen und nichts vom Weg dorthin.",
   2969: "Dein Skitag in {0}: {1} Höhenunterschied, {2} Abfahrten.",
   3000: "Pulverschnee-Alarm",

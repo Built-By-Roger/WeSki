@@ -1834,6 +1834,8 @@ export default {
   3623: "Loading the official avalanche level…",
   3624: "Webcams on the resort’s website",
   3506: "Weather at the summit. Days without a score are a rough outlook.",
+  3507: "Credits and information",
+  3508: "Signs at the lifts and ski patrol always win.",
   2968: "Made on this phone. It shows only runs and lifts you rode on the mountain: no speed, no names, and nothing of the way there.",
   2969: "Your ski day at {0}: {1} of vertical, {2} runs.",
   // powder alerts (#1020)
