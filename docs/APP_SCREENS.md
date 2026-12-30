@@ -118,6 +118,13 @@ Calling has not been tried on a real phone or in the TestFlight app.
 buttons upward (2D, location, pocket mode, report, legend) and folds them again; the app starts folded, the phone remembers
 the choice (`fabsOpen`), and picking a map layer folds them. On screens up to 660 px high they stand in two rows (#443).
 
+## Speed colours in the replay (Connor, 2026-12-30)
+
+The line of a replayed day or run is coloured by speed: green, yellow, orange, red at 10, 20, 30 and 40 mph (15, 30, 45 and
+60 km/h), blending in between, with the scale under the slider and a dot beside the current speed. `STOPS` in
+`src/speedcolour.js` holds the points. Each point takes the mean over 4 s on either side, so uneven GPS makes no stripes.
+Lift rides stay grey and stops pink. It is drawn on the phone from the saved day; the picture and the video of a day show no speed.
+
 ## Lift waits, group seats, ski pass filter (2026-11-29, #185, #187)
 
 - **Lift waits** (`src/waits.js`, read "Lift waits" in `docs/PRIVACY_DATA.md` first): the phone measures the line before

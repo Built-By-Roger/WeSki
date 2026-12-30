@@ -151,8 +151,10 @@ label.lbl { display: block; font-size: 13px; font-weight: 600; color: var(--mute
 #player .row { display: flex; align-items: center; gap: 10px; }
 #player button { background: rgba(255,255,255,.16); border-radius: 10px; min-width: 42px; height: 38px; padding: 0 10px; font-weight: 700; }
 #player input[type=range] { flex: 1; accent-color: var(--amber); height: 30px; }
+#pl-b::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 50%; background: var(--sp, transparent); }
+.pl-scale { display: flex; align-items: flex-start; gap: 10px; margin-top: 6px; font-size: 12px; } .pl-scale div { position: relative; flex: 1; height: 24px; } .pl-scale i { display: block; height: 8px; border-radius: 4px; } .pl-scale b { position: absolute; top: 9px; transform: translateX(-50%); font-weight: 600; opacity: .9; } .pl-scale span { line-height: 1; opacity: .9; }
 #player .info { font-size: 13px; opacity: .9; display: flex; justify-content: space-between; margin-top: 4px; font-variant-numeric: tabular-nums; }
-body.playing #fabs { bottom: calc(var(--tabs) + 110px); }
+body.playing #fabs { bottom: calc(var(--tabs) + 142px); }
 
 #toast { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(var(--tabs) + 18px); z-index: 40; max-width: 88vw; background: rgba(20,32,44,.94); color: #fff; padding: 10px 15px; border-radius: 12px; font-size: 14px; font-weight: 500; text-align: center; box-shadow: 0 4px 18px rgba(0,0,0,.3); }
 .note { font-size: 12.5px; color: var(--muted); margin: 6px 2px; }
