@@ -61,6 +61,20 @@ def pitch(T, H, cell, window=WINDOW):
     return math.degrees(math.atan(best))
 
 
+def too_steep(T, H, cell):
+    """The pitch of a run that is too steep for its level, or None. Runs the resort rates are for the caller to skip."""
+    if T.get("glade") or T.get("len", 0) < 60 or T["d"] not in RAISE:
+        return None
+    a = pitch(T, H, cell)
+    return a if a > RAISE[T["d"]] else None
+
+
+def slope_level(top, bot, length):
+    """The level guessed for a run nobody rates, from its mean slope."""
+    grade = (top - bot) / max(length, 1)
+    return 0 if grade < 0.14 else 1 if grade < 0.28 else 2 if grade < 0.42 else 3
+
+
 def tune(ids):
     names = ["green", "blue", "black", "double"]
     by = {k: [] for k in range(4)}

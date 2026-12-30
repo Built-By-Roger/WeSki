@@ -134,6 +134,7 @@ document for that subject, and dated notes in the log. Where a note and the code
 | --- | --- |
 | Any change: issue, branch, review, release, test site, phone builds | `docs/DEVELOPMENT_PROCESS.md` |
 | Add or rebuild a mountain, map storage, mountain cards | `docs/ADDING_MOUNTAINS.md`; then pass `docs/MOUNTAIN_CHECKLIST.md` and update its row |
+| Finer terrain heights: sources per country, licences, what is closed | `docs/TERRAIN_SOURCES.md` |
 | The running mountain loop | `tools/bulk/LOOP.md`, `tools/bulk/batch-*.md` |
 | Trail ratings, resort feeds, reading a trail map | `docs/TRAIL_RATINGS.md` |
 | Config keys, missing or doubled runs, joins, what is hidden | `docs/MAP_CONFIG.md` |

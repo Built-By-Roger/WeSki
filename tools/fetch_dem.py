@@ -5,6 +5,10 @@
   ign    IGN France RGE ALTI, 1 m LiDAR / photogrammetry (EPSG:2154)  data.geopf.fr
   gsi    GSI Japan 5 m LiDAR DEM tiles, 10 m where 5 m is missing     cyberjapandata.gsi.go.jp
          (written in the local UTM zone)
+  norway Kartverket national height model, 1 m laser read at 2 m (CC BY 4.0, EPSG:25833)      wcs.geonorge.no
+  terrarium  Mapzen / AWS Terrain Tiles at zoom 14: national models of 8 to 10 m in Austria, Norway and New Zealand, 30 m in
+         most other countries (docs/TERRAIN_SOURCES.md)      elevation-tiles-prod.s3.amazonaws.com
+  austria  BEV ALS DTM 1 m (CC BY 4.0, EPSG:3035). Refused until BEV allows it: see BEV_OK below
   cog    any cloud-optimised GeoTIFF read over HTTP, reprojected to the EPSG code given:
            Austria  BEV ALS DTM 1 m (CC BY 4.0)   data.bev.gv.at/download/ALS/DTM/<date>/ALS_DTM_CRS3035RES50000mN<N>E<E>.tif
            Canada   NRCan HRDEM 1 m (OGL-Canada)  canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-lidar/<project>-1m-dtm.tif
@@ -19,7 +23,7 @@
 The cog, canada and copernicus sources print "share <source> <percent>" lines: how much of the area each source
 filled (tools/pipeline.py reads them so the card and the quality gate know the terrain's resolution).
 
-usage: fetch_dem.py <swiss|ign|gsi> <out.tif> <west> <south> <east> <north>   (degrees; pad ~700 m around the resort)
+usage: fetch_dem.py <swiss|ign|gsi|norway|terrarium|austria|canada|copernicus> <out.tif> <west> <south> <east> <north>   (degrees; pad ~700 m around the resort)
 """
 import io
 import json
@@ -220,8 +224,65 @@ def swiss(out, w, s, e, n):
     write(out, arr[0], tr, "EPSG:2056")
 
 
-def ign(out, w, s, e, n, res=2.0, chunk=2000):
-    tf = Transformer.from_crs("EPSG:4326", "EPSG:2154", always_xy=True)
+def bev_tiles(w, s, e, n, edition="20230915"):
+    """Addresses of BEV's 50 km laser tiles over a box, each named by its south-west corner in EPSG:3035."""
+    tf = Transformer.from_crs("EPSG:4326", "EPSG:3035", always_xy=True)
+    xs, ys = zip(*(tf.transform(lon, lat) for lon in (w, e) for lat in (s, n)))
+    span = lambda v: range(int(min(v) // 50000) * 50000, int(max(v)) + 1, 50000)
+    return [f"https://data.bev.gv.at/download/ALS/DTM/{edition}/ALS_DTM_CRS3035RES50000mN{y}E{x}.tif" for y in span(ys) for x in span(xs)]
+
+
+def austria(out, w, s, e, n):
+    """BEV's laser heights, only the window over the box. They stop at the border: read the Swiss side of a border map
+    with `swiss` and give tools/reheight.py both files."""
+    # data.bev.gv.at/robots.txt closes /download to programs (read 2026-12-30), whatever the licence says. An owner who
+    # has BEV's permission sets this by hand.
+    if os.environ.get("BEV_OK") != "1":
+        raise SystemExit("fetch_dem.py: BEV's robots.txt closes its download folder to programs. Ask BEV first, then set "
+                         "BEV_OK=1 (docs/TERRAIN_SOURCES.md)")
+    urls = bev_tiles(w, s, e, n)
+    cog(out, w, s, e, n, 3035, urls, names={u: "1m" for u in urls})
+
+
+def norway(out, w, s, e, n):
+    """Kartverket's bare-earth model as GeoTIFF windows (WCS). It answers 0 where it has no data."""
+    url = ("https://wcs.geonorge.no/skwms1/wcs.hoyde-dtm-nhm-25833?service=WCS&version=1.0.0&request=GetCoverage"
+           "&coverage=nhm_dtm_topo_25833&crs=EPSG:25833&format=GeoTIFF&bbox={},{},{},{}&width={}&height={}")
+    windows(out, w, s, e, n, 25833, url, empty=0)
+
+
+def terrarium(out, w, s, e, n, z=14):
+    """Mapzen / AWS Terrain Tiles, about 6 m a pixel in the Alps, written in the local UTM zone at 5 m."""
+    from PIL import Image
+    N, R = 2 ** z, 20037508.342789244
+    at = lambda lat, lon: ((lon + 180) / 360 * N, (1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * N)
+    (tx0, ty0), (tx1, ty1) = (tuple(map(int, at(*p))) for p in ((n, w), (s, e)))
+    mos = np.full(((ty1 - ty0 + 1) * 256, (tx1 - tx0 + 1) * 256), NODATA, dtype="float32")
+    for ty in range(ty0, ty1 + 1):
+        for tx in range(tx0, tx1 + 1):
+            png = get(f"https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{tx}/{ty}.png")
+            if png:
+                p = np.asarray(Image.open(io.BytesIO(png)).convert("RGB"), dtype=np.float64)
+                mos[(ty - ty0) * 256:(ty - ty0 + 1) * 256, (tx - tx0) * 256:(tx - tx0 + 1) * 256] = p[..., 0] * 256 + p[..., 1] + p[..., 2] / 256 - 32768
+    px = 2 * R / (N * 256)
+    src_tr, crs = from_origin(-R + tx0 * 256 * px, R - ty0 * 256 * px, px, px), f"EPSG:{utm_epsg(w, s, e, n)}"
+    bounds = (src_tr.c, src_tr.f - mos.shape[0] * px, src_tr.c + mos.shape[1] * px, src_tr.f)
+    tr, wd, ht = calculate_default_transform("EPSG:3857", crs, mos.shape[1], mos.shape[0], *bounds, resolution=5.0)
+    dst = np.full((ht, wd), NODATA, dtype="float32")
+    reproject(mos, dst, src_transform=src_tr, src_crs="EPSG:3857", dst_transform=tr, dst_crs=crs, src_nodata=NODATA, dst_nodata=NODATA, resampling=Resampling.bilinear)
+    write(out, dst, tr, crs)
+
+
+def ign(out, w, s, e, n):
+    url = ("https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&FORMAT=image/geotiff"
+           "&LAYERS=ELEVATION.ELEVATIONGRIDCOVERAGE.HIGHRES&CRS=EPSG:2154&BBOX={},{},{},{}&WIDTH={}&HEIGHT={}")
+    windows(out, w, s, e, n, 2154, url)
+
+
+def windows(out, w, s, e, n, epsg, url, res=2.0, chunk=2000, empty=-9000):
+    """A box from a map server that answers with GeoTIFFs, a piece at a time. url takes west, south, east, north, width
+    and height; heights at or below `empty` count as missing."""
+    tf = Transformer.from_crs("EPSG:4326", f"EPSG:{epsg}", always_xy=True)
     xs, ys = zip(*(tf.transform(lon, lat) for lon in (w, e) for lat in (s, n)))
     x0, y0 = math.floor(min(xs) / res) * res, math.floor(min(ys) / res) * res
     nx, ny = int(math.ceil((max(xs) - x0) / res)), int(math.ceil((max(ys) - y0) / res))
@@ -230,14 +291,12 @@ def ign(out, w, s, e, n, res=2.0, chunk=2000):
         for i in range(0, nx, chunk):
             cw, ch = min(chunk, nx - i), min(chunk, ny - j)
             bx0, by0 = x0 + i * res, y0 + j * res
-            data = get("https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&FORMAT=image/geotiff"
-                       "&LAYERS=ELEVATION.ELEVATIONGRIDCOVERAGE.HIGHRES&CRS=EPSG:2154"
-                       f"&BBOX={bx0},{by0},{bx0 + cw * res},{by0 + ch * res}&WIDTH={cw}&HEIGHT={ch}")
+            data = get(url.format(bx0, by0, bx0 + cw * res, by0 + ch * res, cw, ch))
             with MemoryFile(data) as m, m.open() as src:
                 a = src.read(1)
-            a[a < -9000] = NODATA
+            a[a <= empty] = NODATA
             full[ny - j - ch:ny - j, i:i + cw] = a   # rows run north to south
-    write(out, full, from_origin(x0, y0 + ny * res, res, res), "EPSG:2154")
+    write(out, full, from_origin(x0, y0 + ny * res, res, res), f"EPSG:{epsg}")
 
 
 def gsi(out, w, s, e, n):
@@ -300,4 +359,4 @@ if __name__ == "__main__":
     if sys.argv[1] == "cog":
         cog(sys.argv[2], *map(float, sys.argv[3:7]), int(sys.argv[7]), sys.argv[8:])
     else:
-        {"swiss": swiss, "ign": ign, "gsi": gsi, "canada": canada, "copernicus": copernicus}[sys.argv[1]](sys.argv[2], *map(float, sys.argv[3:7]))
+        {"swiss": swiss, "ign": ign, "gsi": gsi, "norway": norway, "terrarium": terrarium, "austria": austria, "canada": canada, "copernicus": copernicus}[sys.argv[1]](sys.argv[2], *map(float, sys.argv[3:7]))

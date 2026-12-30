@@ -363,7 +363,7 @@ def record_terrain(rid, cfg, label, shares):
     credits name it and the app can say when the terrain is coarse (30 m)."""
     if not cfg.get("auto"):
         return
-    fine = shares.get("1m", 0) + shares.get("other", 0) * (cfg.get("dem", {}).get("source") in ("swiss", "ign", "gsi"))
+    fine = shares.get("1m", 0) + shares.get("other", 0) * (cfg.get("dem", {}).get("source") in ("swiss", "ign", "gsi", "norway"))
     res = 1 if fine >= 80 else 10 if fine + shares.get("10m", 0) >= 80 else 30
     parts = ", ".join(f"{TERRAIN_NAMES.get(k, k)} {v:.0f}%" for k, v in sorted(shares.items(), key=lambda x: -x[1]))
     path = f"{ROOT}/tools/resorts/{rid}.json"
@@ -378,7 +378,8 @@ def record_terrain(rid, cfg, label, shares):
 SOURCE_LABEL = {"canada": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada)",
                 "copernicus": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, "
                               "provided under COPERNICUS by the European Union and ESA)",
-                "swiss": "swisstopo swissALTI3D 2 m", "ign": "IGN RGE ALTI 1 m", "gsi": "GSI Japan 5 m DEM"}
+                "swiss": "swisstopo swissALTI3D 2 m", "ign": "IGN RGE ALTI 1 m", "gsi": "GSI Japan 5 m DEM",
+                "norway": "Kartverket national height model 1 m (CC BY 4.0)", "austria": "BEV ALS DTM 1 m (CC BY 4.0)"}
 
 
 def terrain(rid, cfg, bbox, out, opt, log):

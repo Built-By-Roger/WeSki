@@ -16,12 +16,16 @@ Config (all optional):
 """
 import json
 import math
+import os
 import re
 import sys
 import xml.etree.ElementTree as ET
 
 import numpy as np
 from shapely.geometry import LineString, Point, Polygon
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import steepness
 
 cfg = json.load(open(sys.argv[1]))
 osm_path, out = sys.argv[2], sys.argv[3]
@@ -152,14 +156,11 @@ for e in R["graph"]["edges"]:
         touch.setdefault(e["r"], []).extend(at_node.get(e["a"], []) + at_node.get(e["b"], []))
 for T in R["trails"]:
     if (T.get("osm") in tags or T.get("traced")) and not rated(T):     # traced: drawn by hand, no map data rating
-        grade = (T["top"] - T["bot"]) / max(T["len"], 1)
-        slope = 0 if grade < 0.14 else 1 if grade < 0.28 else 2 if grade < 0.42 else 3
+        slope = steepness.slope_level(T["top"], T["bot"], T["len"])
         same, near = by_name.get(T["name"]), touch.get(T["id"])
         T["d"] = max(set(same), key=same.count) if same else min(near) if near and T["len"] < 150 else slope
 
 # The resort's own published ratings win over the map data (tools/official_ratings.py).
-import os
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import official_ratings
 official = official_ratings.load(R["id"])
 official_ratings.check_scheme(R["id"], official, SCHEME)
@@ -237,16 +238,13 @@ if official:
 
 # Steepness check (tools/steepness.py, issue #45): a rating from OpenStreetMap alone that is far easier than the
 # measured pitch is shown one level harder and marked "raised" (degrees). North American scheme only for now.
-import steepness
 for T in R["trails"]:
     T.pop("raised", None)
 if SCHEME == "us" and os.path.exists(f"{out}/terrain.bin"):
     _H = steepness.heights(R, out)
     for T in R["trails"]:
-        if T.get("ok") or T.get("glade") or T.get("len", 0) < 60 or T["d"] not in steepness.RAISE:
-            continue
-        a = steepness.pitch(T, _H, G["cell"])
-        if a > steepness.RAISE[T["d"]]:
+        a = None if T.get("ok") else steepness.too_steep(T, _H, G["cell"])
+        if a:
             T["d"] += 1
             T["raised"] = round(a)
             count["raised by steepness"] = count.get("raised by steepness", 0) + 1

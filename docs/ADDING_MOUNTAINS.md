@@ -422,7 +422,7 @@ python3 tools/build_index.py public/data                 # the committed index l
   own tree pattern into it over the last ~400 m inside its edge (`LAND_GLSL` in `src/map.js`). Before, the surrounding
   land was coloured by height alone (almost all forest), so snowy clearings stopped in a straight line at the edge.
   Maps without the file still fade their clearings into forest at the edge. Needs `surround.bin` (run after `build_extras.py`).
-- `pipeline.py` runs these after every build; `maps_r2.mjs` uploads and downloads `canopy.z8` and `landcover.z8` when there is one.
+- `pipeline.py` runs these after every build; `maps_r2.mjs` uploads and downloads `canopy.z8`, `landcover.z8` and `shape.z8` when there is one.
 - Runs are drawn at their measured width (`w`), or 26 m (greens 30 m) instead of 50-60 m; slope outlines are filled.
 - **Preview a branch before it reaches main:** `node tools/preview/deploy.mjs <ids>` bundles the app into the
   separate Worker `skiwithme-preview` (https://skiwithme-preview.cjmcg10.workers.dev) and uploads the named
@@ -430,6 +430,22 @@ python3 tools/build_index.py public/data                 # the committed index l
   resort opens from the live map files. Sign-in, groups and purchases there are for testers only ("Test site" in
   `docs/DEVELOPMENT_PROCESS.md`); weather and resort status come from the live site.
   Remove it with `npx wrangler delete -c tools/preview/wrangler.jsonc`.
+
+## Better heights under a built map (2026-12-30, issue #1069)
+
+616 maps stand on 30 m satellite heights. `tools/reheight.py` puts better ones under a map without OpenStreetMap: runs, lifts,
+names, colours, joins and ids stay, and what is measured from heights is measured again. Sources: `docs/TERRAIN_SOURCES.md`.
+
+1. Have the map with its directions (`node tools/maps_r2.mjs pull <id>`). A map copied from the site lacks them.
+2. `python3 tools/fetch_dem.py terrarium <a.tif> <west> <south> <east> <north>` (Austria, Norway, New Zealand), `norway` for
+   Kartverket's laser model, `swiss` for Switzerland. For a map across a border get both; the better one goes first below.
+3. `python3 tools/reheight.py public/data/<id> <new folder> --source "<credit>" --res <metres> <a.tif> [<b.tif>]`
+4. Read every LOOK line. A rating of the resort, of the owner or from OpenStreetMap never changes; a level guessed from the slope
+   follows only when it gets harder. Runs, lifts and joins that now go the wrong way are listed, not turned.
+5. `node tools/compare_trips.mjs public/data/<id> <new folder>`, then the gate, `line_checks.py heights` and the map tests.
+6. Set the config's `dem`, `terrain_source` and `terrain_res` to the new source, or the next rebuild credits the old one. A rebuild
+   also drops `shape`: run step 3 again after it.
+7. Preview, the owner's yes, then push.
 
 ## Building and checking a resort, step by step
 
