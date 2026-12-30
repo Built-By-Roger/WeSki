@@ -464,7 +464,10 @@ The group code is the only key to a group (#223, 2026-11-30):
   (`compare` in its settings). Members of a family group who are children cannot send any.
   Only for 18 and over (Connor, 2026-12-30): the phone knows it from the store's age range, or from the year-of-birth question,
   asked when comparing is switched on and nothing is known (`minor` in its settings: under 18 or not, and when; never the
-  year; asked again a year after "under 18"). For someone under 18 the card is not shown and nothing is sent.
+  year; asked again a year after "under 18"). Totals are sent only while the phone knows an adult: with no answer, or one
+  that has run out, nothing is sent, totals already in the room are taken back and the switch shows off. For someone under
+  18 the card is not shown, and the stored choice (`compare`) is cleared when that answer is stored. An answer under 13
+  also leaves the group (not a parent's family group), switches map help off and signs out on this phone.
 - Badges and the picture of the day (#1015) are worked out on the phone from the saved days and send us nothing. The
   picture goes only where the skier shares it.
 - Not done: codes are still 6 characters.

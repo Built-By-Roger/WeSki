@@ -174,7 +174,7 @@ const badges = createBadges({
   changed: () => { if (['history', 'session', 'badges'].includes(S.sheet)) renderSheet(); compare.sync(); },
 });
 const compare = createCompare({
-  minor: () => isMinor(prefs.get('minor', null)) === true,
+  age: () => isMinor(prefs.get('minor', null)),
   prefs, group: () => S.group, myId: () => myId(), place: () => S.place, days: () => badges.days(), fmtVert: (m) => fmtVert(m),
   live: () => (S.session && S.tracker ? sessionSummary({ ...S.session, stats: S.tracker.stats }, S.place) : null),
 });
@@ -1788,16 +1788,24 @@ function askLiftWaits() {
 const AGE_GATED = new Set(['create-group', 'join-group', 'start-join-go', 'signin-start', 'signin-provider', 'link-start', 'report-send', 'report-reply', 'fb-send']);
 const AGE_MIN = 13;
 /** Where the law makes the App Store or Google Play share the person's age range (Texas SB 2420; ios-beta/native.js
- *  sets window.SkiWithMeAge), the store's answer decides ahead of the year-of-birth question. A store's "under 13"
- *  closes the same features, and stops what this phone was still sending: the group is left, map help switched off and
- *  the account signed out on this phone. The website has no store signal and keeps the question alone. */
+ *  sets window.SkiWithMeAge), the store's answer decides ahead of the year-of-birth question. Either answer
+ *  "under 13" closes the same features, and stops what this phone was still sending (stopUnder13): the group is left, map
+ *  help switched off and the account signed out on this phone. The website has no store signal and keeps the question alone. */
 async function storeAgeCheck() {
   const store = await window.SkiWithMeAge?.check().catch(() => null);
   const minor = window.SkiWithMeAge?.minor;
-  if (minor === true || minor === false) prefs.set('minor', { minor, at: Date.now() });
+  if (minor === true || minor === false) keepMinor({ minor, at: Date.now() });
   if (!store) return;
   prefs.set('ageGate', mergeAge(prefs.get('ageGate', null), store));
-  if (store !== 'under') return;
+  if (store === 'under') await stopUnder13();
+}
+/** Under 18 or not, kept with when it was learned. Comparing totals is for adults: a minor's choice is not kept. */
+function keepMinor(answer) {
+  prefs.set('minor', answer);
+  if (answer.minor) prefs.set('compare', null);
+}
+/** An "under 13", from the store or the year of birth, stops what this phone was still sending. */
+async function stopUnder13() {
   prefs.set('contrib', null); prefs.set('contribW', false);
   // a child in their parent's family group stays in it: the parent agreed to that (#534)
   if (!prefs.get('group', null)?.kid) { prefs.set('group', null); if (S.group) await leaveGroup(false).catch(() => {}); }
@@ -3651,12 +3659,14 @@ function liveSummary() {
   return [c.lifts.all && t('{0} of {1} lifts open', c.lifts.open, c.lifts.all), c.trails.all && t('{0} of {1} runs open', c.trails.open, c.trails.all)].filter(Boolean).join(' · ') || t('Status not clear');
 }
 
+/** What to know before relying on the status: always in view. */
+const liveCaution = (st) => esc(t(st.source === 'liftradar' ? 'From LiftRadar (CC BY 4.0), which collects the resort’s own reports, matched to the map by name. It is read a few times a day, so it can be hours behind. Signs at the lifts and ski patrol always win.' : 'Signs at the lifts and ski patrol always win.'));
 /** Where the status comes from, with the credits a source asks for (LiftRadar is CC BY 4.0: it and the site it read). */
 function liveSource(st) {
   if (st.source !== 'liftradar') return esc(t('From the resort’s own status feed (mtnpowder.com), matched to the map by name. Signs at the lifts and ski patrol always win.'));
   const credit = st.credit?.length ? st.credit : [{ name: 'LiftRadar', url: 'https://liftradar.eu/' }];
   const links = credit.map((c) => `<a href="${esc(c.url)}" target="_blank" rel="noopener" translate="no">${esc(c.name)}</a>`).join(', ');
-  return `${esc(t('From LiftRadar (CC BY 4.0), which collects the resort’s own reports, matched to the map by name. It is read a few times a day, so it can be hours behind. Signs at the lifts and ski patrol always win.'))} ${esc(t('Credits'))}: ${links}`;
+  return `${esc(t('Credits'))}: ${links}`;
 }
 
 function sheetLiveStatus() {
@@ -3679,7 +3689,7 @@ function sheetLiveStatus() {
       <div class="divide"></div>
       <div class="rowf"><div class="grow"><h4>Plan directions around the resort’s closures</h4><div class="sub">Off by default: a lift or run the resort reports closed is drawn grey, but directions still use it unless you switch this on. Your own closures always count.</div></div><label class="switch"><input type="checkbox" id="f-live-route" ${liveInRoutes() ? 'checked' : ''} /><i></i></label></div></div>
     <div class="card"><h3>Lifts</h3>${list(st.lifts, 'lift')}<h3 style="margin-top:14px">Runs</h3>${list(st.trails, 'trail')}</div>
-    <p class="note">${t('Signs at the lifts and ski patrol always win.')}</p><p data-info="live">${liveSource(st)}</p>${back}`];
+    <p class="note">${liveCaution(st)}</p><p data-info="live">${liveSource(st)}</p>${back}`];
 }
 
 function sheetLegend() {
@@ -4272,10 +4282,10 @@ async function onClick(e) {
       // born in the year that makes 13 this year counts as 13: a year alone cannot tell, and asking the day is more than needed
       const ok = new Date().getFullYear() - y >= AGE_MIN;
       prefs.set('ageGate', ok ? 'ok' : 'under');
-      prefs.set('minor', minorFromYear(y));
+      keepMinor(minorFromYear(y));
       hideModal();
       const then = S.ageThen; S.ageThen = null;
-      if (ok) then?.(); else ageRefused();
+      if (ok) then?.(); else { stopUnder13().catch(() => {}); ageRefused(); }   // not waited for: signing out can hang on a poor signal
       break;
     }
     case 'resume-sharing': case 'resume-later':

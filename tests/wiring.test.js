@@ -79,6 +79,24 @@ describe('main.js is wired to the tested modules', () => {
   it('the pass pop-up in the phone apps shows the store\'s prices, never ours', () => {
     expect(part('function upsell(')).toContain("price=(k)=>esc((store?S.storePrices[k]:P[k]&&`$${P[k].price.toFixed(2)}`)||'')");
   });
+  it('age: an answer under 13 stops the same things from the store and from the year of birth', () => {
+    const stop = part('async function stopUnder13(');
+    for (const s of ["prefs.set('contrib',null)", "prefs.set('contribW',false)", "if(!prefs.get('group',null)?.kid)", 'leaveGroup(false)', 'acct.signOut()']) expect(stop).toContain(s);
+    expect(part('async function storeAgeCheck(')).toContain("if(store==='under')awaitstopUnder13()");
+    expect(part("case 'age-go'", "case 'resume-sharing'")).toMatch(/else\{stopUnder13\(\)[^}]*\}\);ageRefused\(\)/);
+  });
+  it('comparing totals: the age decides, and a minor\'s choice is cleared whichever way the answer came', () => {
+    expect(main).toContain("age:()=>isMinor(prefs.get('minor',null))");
+    expect(part('function keepMinor(')).toContain("if(answer.minor)prefs.set('compare',null)");
+    expect(main.match(/prefs\.set\('minor'/g)).toHaveLength(1);
+    expect(part('async function storeAgeCheck(')).toContain('keepMinor(');
+    expect(part("case 'age-go'", "case 'resume-sharing'")).toContain('keepMinor(minorFromYear(y))');
+  });
+  it('lift status: the warning is in view, only the credit folds', () => {
+    expect(part('const liveCaution', ';\n')).toContain('hoursbehind');
+    expect(part('function liveSource(')).not.toContain('hoursbehind');
+    expect(part('function sheetLiveStatus(')).toContain("<pclass='note'>${liveCaution(st)}</p>");
+  });
   it('free forecast: the chosen mountain is passed on (src/forecast/ui.js)', () => {
     expect(tight(code('src/forecast/ui.js'))).toContain('tasteResort(fc.here,fc.list,fc.pick)');
   });
