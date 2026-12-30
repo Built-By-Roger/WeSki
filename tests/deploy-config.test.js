@@ -361,8 +361,16 @@ describe('going live only with a release', () => {
       // GitHub leaves a value empty when its job is not named under "needs": the spare's app would have no version
       for (const [name, job] of Object.entries(ios.jobs)) for (const [, n] of job.matchAll(/\bneeds\.([\w-]+)/g)) expect((field(job, 'needs') || '').split(/[[\], ]+/), name).toContain(n);
       expect(readFileSync('.github/workflows/ios-beta.yml', 'utf8').match(/xcodebuild -exportArchive/g)).toHaveLength(1);
-      expect(ios.jobs.build).toContain('run: echo "Build $NUMBER was made on the Mac $MAC." >> "$GITHUB_STEP_SUMMARY"');
+      expect(ios.jobs.build).toContain('          echo "Build $NUMBER was made on the Mac $MAC." >> "$GITHUB_STEP_SUMMARY"\n');
       for (const j of ['check-mac', 'check-spare']) expect(ios.jobs[j]).toContain('    permissions:\n      contents: read\n      actions: read\n      checks: read\n');
+    });
+
+    it('only the Intel Mac skips the simulator launch, and the run says so', () => {
+      const cond = ios.jobs.build.match(/- name: Launch on iPhone Simulator\n {8}if: (.*)\n/)[1];
+      const macs = ios.on.match(/options: \[(.*)\]/)[1].split(', ');
+      expect(macs.filter((mac) => !evaluate(cond.replace('env.MAC', `'${mac}'`), WAYS.release))).toEqual([SPARE]);
+      expect(ios.jobs.build).toContain(`if [ "$MAC" = ${SPARE} ]; then echo "The launch on the iPhone Simulator was skipped`);
+      expect(ios.jobs.build).toMatch(/- name: Build for iPhone\n(?: {8}.*\n)*? {10}xcodebuild -version\n/);
     });
 
     it('each check asks with the run\'s own token about the right job, and hands on what the script found', () => {

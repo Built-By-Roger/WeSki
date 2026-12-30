@@ -80,12 +80,14 @@ jobs:
       - name: Build for iPhone
         working-directory: ios-beta
         run: |
+          xcodebuild -version
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/iphone" CODE_SIGNING_ALLOWED=NO build
           ditto -c -k --keepParent "$RUNNER_TEMP/iphone/Build/Products/Release-iphoneos/App.app" "$RUNNER_TEMP/SkiWithMe-unsigned.zip"
       - name: Launch on iPhone Simulator
+        # over 18 minutes on the Intel Mac (run 52790056337): it could use up the time before the upload
+        if: env.MAC != 'macos-26-intel'
         working-directory: ios-beta
         run: |
-          xcodebuild -version
           # the newest iOS runtime's iPhone; "Duo" (foldable) is skipped so the screenshot stays a normal phone
           device=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; ds=json.load(sys.stdin)["devices"]; print(next(d["udid"] for rt in sorted((r for r in ds if "iOS" in r), reverse=True) for d in ds[rt] if "iPhone" in d["name"] and "Duo" not in d["name"]))')
           xcrun simctl boot "$device"
@@ -188,7 +190,9 @@ jobs:
       - name: Say which Mac built it
         env:
           NUMBER: ${{ steps.number.outputs.number }}
-        run: echo "Build $NUMBER was made on the Mac $MAC." >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          echo "Build $NUMBER was made on the Mac $MAC." >> "$GITHUB_STEP_SUMMARY"
+          if [ "$MAC" = macos-26-intel ]; then echo "The launch on the iPhone Simulator was skipped: it is too slow on this Mac." >> "$GITHUB_STEP_SUMMARY"; fi
   # Did the build fail, or was there no Mac for it? Only the second gives the spare a turn (#1076). A run cancelled by hand stops here.
   check-mac:
     needs: build

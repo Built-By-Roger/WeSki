@@ -50,8 +50,11 @@ There is a report of `macos-26-intel` freezing in about 1 to 2 of 100 jobs
 ([runner-images #15596](https://github.com/actions/runner-images/issues/15596)). A frozen build fails and is not tried again. It can hold up
 the next build for up to an hour before GitHub stops it: cancel the run by hand when nothing moves for a long time.
 
+On `macos-26-intel` the test launch on the iPhone Simulator is skipped, because it is too slow there (still running after 18
+minutes, against 8 to 11 on `xcode-27`). So the first install from TestFlight is the first time that build is opened.
+
 **From April 2027 Apple only accepts uploads built with the iOS 27 SDK (#453).** Before then, either GitHub has put that SDK on
-`macos-26-intel` (the step "Launch on iPhone Simulator" prints the Xcode version), or the spare must go: it would build the app
+`macos-26-intel` (the step "Build for iPhone" prints the Xcode version), or the spare must go: it would build the app
 and Apple would refuse it. Expect the second: GitHub has Xcode 27 only on Macs with Apple's chip (2026-12-30), and
 [has said](https://github.blog/changelog/2025-09-19-github-actions-macos-13-runner-image-is-closing-down/) that its Intel Macs end
 in autumn 2027. The same limit holds for `macos-26` in a run by hand. The spare is set in `tools/ios_mac.mjs` (`SPARE`) and used by the job "spare" in
