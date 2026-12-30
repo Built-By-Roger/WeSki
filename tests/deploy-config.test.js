@@ -10,12 +10,10 @@ import { SPARE, afterBuild, look } from '../tools/ios_mac.mjs';
 
 const jsonc = (f) => JSON.parse(readFileSync(f, 'utf8').replace(/(^|\s)\/\/.*$/gm, '').replace(/,(\s*[}\]])/g, '$1'));
 
-/** A workflow with each `*name` replaced by what stands under `&name`, so a job that borrows its steps is judged by them. */
+/** A workflow's text. Anchors are refused: a job that borrows its steps or secrets that way would go unread here. */
 const workflow = (f, text = readFileSync(`.github/workflows/${f}`, 'utf8')) => {
-  const full = text.replace(/^( {4}[\w-]+:) \*([\w-]+)$/gm, (_, key, name) => `${key}\n${text.match(new RegExp(`^ {4}[\\w-]+: &${name}\\n((?: {6}.*\\n|\\n)+)`, 'm'))[1].trimEnd()}`)
-    .replace(/^( {4}[\w-]+:) &[\w-]+$/gm, '$1');
-  expect(full, f).not.toMatch(/^\s*(?:- )?(?:[\w-]+: )?[*&][A-Za-z]|<<:/m);   // any other kind would go unread here
-  return full;
+  expect(text, f).not.toMatch(/^\s*(?:- )?(?:[\w-]+: )?[*&][A-Za-z]|<<:/m);
+  return text;
 };
 
 describe('deploy configuration', () => {
@@ -43,7 +41,7 @@ describe('deploy configuration', () => {
     const use = 'run: ${{ secrets.CLOUDFLARE_API_TOKEN }}', ok = job('a:', 'environment: production', use);
     expect(wrong(`on: push\njobs:\n${ok}`)).toEqual([]);
     expect(wrong(`env:\n  T: \${{ secrets.CLOUDFLARE_API_TOKEN }}\njobs:\n${ok}`)).toEqual(['env:']);
-    expect(wrong(workflow('borrowed', `on: push\njobs:\n${job('a:', 'environment: production', 'steps: &s', `  - ${use}`)}${job('b:', 'steps: *s')}`))).toEqual(['b:']);
+    expect(() => workflow('borrowed', 'jobs:\n  a:\n    steps: *s\n')).toThrow();
     for (const bad of [[use], ["run: ${{ secrets['CLOUDFLARE_API_TOKEN'] }}"], ['secrets: inherit'], ['run: ${{ toJSON(secrets) }}'], ['environment: production-test', use]]) {
       expect(wrong(`on: push\njobs:\n${ok}${job('b: # note', ...bad)}`), bad.join()).toEqual(['b: # note']);
     }
@@ -109,7 +107,7 @@ describe('going live only with a release', () => {
   /** A GitHub expression (or text with ${{ }} in it) worked out for one way of starting. */
   const evaluate = (text, started, { needs = {}, inputs = {}, stopped = false } = {}) => {
     const github = JSON.parse(JSON.stringify(started).toLowerCase());
-    const run = (e) => new Function('github', 'startsWith', 'needs', 'inputs', 'cancelled', `return ${e.replace(/needs\.([\w-]+)/g, "needs['$1']").replace(/\.release\./g, '.release?.').replace(/'[^']*'/g, (s) => s.toLowerCase())}`)(github, (a, b) => a.startsWith(b), needs, inputs, () => stopped);
+    const run = (e) => new Function('github', 'startsWith', 'needs', 'inputs', 'cancelled', 'always', `return ${e.replace(/needs\.([\w-]+)/g, "needs['$1']").replace(/\.release\./g, '.release?.').replace(/'[^']*'/g, (s) => s.toLowerCase())}`)(github, (a, b) => a.startsWith(b), needs, inputs, () => stopped, () => true);
     return /\$\{\{/.test(text) ? text.replace(/\$\{\{(.*?)\}\}/g, (_, e) => run(e)) : run(text);
   };
   const field = (job, name) => job.match(new RegExp(`^ {4}${name}: (.*?)(?: +#.*)?$`, 'm'))?.[1];
@@ -162,7 +160,7 @@ describe('going live only with a release', () => {
       const free = Object.keys(jobs).filter((j) => j !== 'version' && !waits(wf, jobs[j]));
       expect(free, f).toEqual(f === 'deploy.yml' ? ['test-site-build'] : []);   // that one runs on main only
       const inSpite = Object.keys(jobs).filter((j) => /always\(|failure\(|cancelled\(/.test(field(jobs[j], 'if')));
-      expect(inSpite, f).toEqual(f === 'ios-beta.yml' ? ['check-mac', 'spare', 'check-spare', 'distribute'] : []);   // played out below (#1076)
+      expect(inSpite, f).toEqual(f === 'ios-beta.yml' ? ['check-mac'] : []);   // played out below (#1076)
       expect(text.match(/^jobs:[^]*/m)[0], f).not.toMatch(/\$\{\{[^}]*(github\.ref_name|github\.ref\s*\}\})/);
     }
   });
@@ -294,75 +292,69 @@ describe('going live only with a release', () => {
       'cancelled by hand while waiting': [unused, 'The run was canceled by @someone.'],
       'cancelled by hand while building': [{ ...used, conclusion: 'cancelled' }, 'The operation was canceled.'],
     };
-    /** Plays the workflow out: the Macs that were asked for, the jobs that ran, how each ended and the build number handed to TestFlight. */
-    const play = (way, build, { spare = 'success', mac } = {}) => {
-      const ends = { build, spare }, needs = {}, macs = {}, inputs = mac ? { mac } : {};
-      let stopped = false, number;
+    /** Plays one run out: the Mac it asked for, whether it started the spare run, how its jobs ended and what TestFlight got. */
+    const play = (way, build, inputs = {}) => {
+      const needs = {}, out = {};
+      // as seen in runs 52797386895 (no Mac) and 52788177150 (cancelled by hand): then only always() lets a later job run
+      let stopped = false;
       for (const [name, job] of Object.entries(ios.jobs)) {
-        const cond = (field(job, 'if') || 'true').replace(/^\$\{\{(.*)\}\}$/, '$1'), scope = { needs, inputs, stopped };
-        const before = (field(job, 'needs') || '').split(/[[\], ]+/).filter(Boolean);
-        const free = /cancelled\(/.test(cond) || (!stopped && before.every((n) => needs[n].result === 'success'));
-        // a job sees only the jobs it names under "needs"
-        scope.needs = Object.fromEntries(before.map((n) => [n, needs[n]]));
+        const cond = field(job, 'if') || 'true', before = (field(job, 'needs') || '').split(/[[\], ]+/).filter(Boolean);
+        const scope = { inputs, stopped, needs: Object.fromEntries(before.map((n) => [n, needs[n]])) };
         needs[name] = { result: 'skipped', outputs: {} };
-        if (!free || !evaluate(cond, WAYS[way], scope)) continue;
-        needs[name].result = 'success';
-        if (name === 'version' && refused(way)) needs[name].result = 'failure';
-        if (ends[name]) {
-          macs[name] = evaluate(field(job, 'runs-on'), WAYS[way], scope);
-          expect(evaluate(job.match(/^ {6}MAC: (.*)$/m)[1], WAYS[way], scope)).toBe(macs[name]);   // what the run says built it
-          const [record] = ENDS[ends[name]];
-          needs[name] = { result: record.conclusion, outputs: record.runner_id ? { build_number: `number of ${name}` } : {} };
-          stopped ||= ends[name].startsWith('cancelled by hand');
+        if (!/always\(\)/.test(cond) && (stopped || before.some((n) => needs[n].result !== 'success'))) continue;
+        if (!evaluate(cond, WAYS[way], scope)) continue;
+        needs[name].result = name === 'version' && refused(way) ? 'failure' : 'success';
+        if (name === 'build') {
+          out.mac = evaluate(field(job, 'runs-on'), WAYS[way], scope);
+          expect(evaluate(job.match(/^ {6}MAC: (.*)$/m)[1], WAYS[way], scope)).toBe(out.mac);   // what the run says built it
+          needs.build = { result: ENDS[build][0].conclusion, outputs: { build_number: 'its number' } };
+          stopped = build === 'no Mac' || build.startsWith('cancelled by hand');
         }
-        const asked = job.match(/run: node tools\/ios_mac\.mjs (\S+)$/m)?.[1];
-        if (asked) {
-          const [record, message] = ENDS[ends[asked]], r = afterBuild({ name: asked, labels: [macs[asked]], ...record }, message ? [message] : []);
-          needs[name] = { result: r.failed ? 'failure' : 'success', outputs: { spare: r.spare } };
+        if (name === 'check-mac') {
+          const [record, message] = out.mac ? ENDS[build] : [{ status: 'completed', conclusion: 'skipped', steps: [] }];
+          const r = afterBuild({ labels: [out.mac], ...record }, message ? [message] : []);
+          out.spare = r.spare;
+          if (r.failed) needs[name].result = 'failure';
         }
-        if (name === 'distribute') number = evaluate(job.match(/ BUILD_NUMBER: (.*)$/m)[1], WAYS[way], scope);
+        if (name === 'distribute') out.number = evaluate(job.match(/ BUILD_NUMBER: (.*)$/m)[1], WAYS[way], scope);
       }
-      return { macs: Object.values(macs), number, results: Object.fromEntries(Object.entries(needs).map(([n, v]) => [n, v.result])) };
+      return { mac: undefined, spare: false, number: undefined, ...out, results: Object.fromEntries(Object.entries(needs).map(([n, v]) => [n, v.result])) };
     };
     const SENT = [...MAIN, ...LIVE].filter((w) => w !== 'merge');
 
-    it('builds on the Xcode 27 Mac, and on the spare too when GitHub had none, with that build\'s number for TestFlight', () => {
+    it('builds on the Xcode 27 Mac and hands that build to TestFlight, and starts the spare only when GitHub had no Mac', () => {
       for (const w of SENT) {
-        expect(play(w, 'success'), w).toMatchObject({ macs: ['xcode-27'], number: 'number of build', results: { 'check-mac': 'skipped', spare: 'skipped', distribute: 'success' } });
-        expect(play(w, 'no Mac'), w).toMatchObject({ macs: ['xcode-27', 'macos-26-intel'], number: 'number of spare', results: { 'check-spare': 'skipped', distribute: 'success' } });
+        expect(play(w, 'success'), w).toMatchObject({ mac: 'xcode-27', spare: false, number: 'its number', results: { 'check-mac': 'skipped', distribute: 'success' } });
+        expect(play(w, 'no Mac'), w).toMatchObject({ mac: 'xcode-27', spare: true, number: undefined, results: { 'check-mac': 'success', distribute: 'skipped' } });
       }
-      expect(play('hand run on a branch', 'no Mac')).toMatchObject({ macs: ['xcode-27', 'macos-26-intel'], results: { spare: 'success', distribute: 'skipped' } });
+      expect(play('hand run on a branch', 'no Mac', { mac: 'macos-26' })).toMatchObject({ mac: 'macos-26', spare: true });
     });
 
-    it.each(Object.keys(ENDS).filter((e) => !['success', 'no Mac'].includes(e)))('never builds a second time, nor sends anything on, after: %s', (end) => {
-      for (const w of [...SENT, 'hand run on a branch']) expect(play(w, end), w).toMatchObject({ macs: ['xcode-27'], number: undefined, results: { spare: 'skipped', distribute: 'skipped' } });
+    it.each(Object.keys(ENDS).filter((e) => !['success', 'no Mac'].includes(e)))('starts no other build, nor sends anything on, after: %s', (end) => {
+      for (const w of [...SENT, 'hand run on a branch']) expect(play(w, end), w).toMatchObject({ spare: false, number: undefined, results: { distribute: 'skipped' } });
       // whatever the message says, a job that had a Mac is never built again
-      expect(afterBuild({ name: 'build', labels: ['xcode-27'], ...ENDS.timeout[0] }, [NO_MAC]).spare).toBe('');
-      expect(play('release', 'no Mac', { spare: end })).toMatchObject({ macs: ['xcode-27', 'macos-26-intel'], number: undefined, results: { distribute: 'skipped' } });
+      expect(afterBuild({ labels: ['xcode-27'], ...ENDS.timeout[0] }, [NO_MAC]).spare).toBe(false);
     });
 
-    it('a hand run on the spare itself has no other, and with no Mac at all the run says so', () => {
-      expect(play('hand run on main', 'success', { mac: SPARE })).toMatchObject({ macs: ['macos-26-intel'], number: 'number of build' });
-      expect(play('hand run on main', 'no Mac', { mac: 'macos-26' })).toMatchObject({ macs: ['macos-26', 'macos-26-intel'], number: 'number of spare' });
-      expect(play('hand run on main', 'no Mac', { mac: SPARE })).toMatchObject({ macs: ['macos-26-intel'], results: { 'check-mac': 'failure', spare: 'skipped', distribute: 'skipped' } });
-      expect(play('release', 'no Mac', { spare: 'no Mac' })).toMatchObject({ results: { 'check-spare': 'failure', distribute: 'skipped' } });
-      expect(afterBuild({ name: 'spare', labels: [SPARE], ...unused }, [NO_MAC]).line).toMatch(/^::error title=No free Mac::GitHub had no free Mac of either kind\. Nothing was built .* again later\.$/);
-      expect(afterBuild({ name: 'build', labels: [SPARE], ...unused }, [NO_MAC]).line).toContain('GitHub had no free macos-26-intel Mac. Nothing was built');
+    it('the run on the spare Mac sends its build like any other, never starts another run, and says so when it found no Mac', () => {
+      const inputs = { mac: SPARE, for_run: '7' };
+      for (const w of ['hand run on a release tag', 'hand run on main']) expect(play(w, 'success', inputs), w).toMatchObject({ mac: SPARE, number: 'its number', results: { distribute: 'success' } });
+      for (const end of Object.keys(ENDS)) expect(play('hand run on a release tag', end, inputs).spare, end).toBe(false);
+      expect(play('hand run on a release tag', 'no Mac', inputs).results).toMatchObject({ 'check-mac': 'failure', distribute: 'skipped' });
+      expect(afterBuild({ labels: [SPARE], ...unused }, [NO_MAC]).line).toMatch(/^::error title=No free Mac::GitHub had no free macos-26-intel Mac\. Nothing was built/);
     });
 
-    it('nothing is built for a pre-release or a mistyped tag', () => {
-      for (const w of ['pre-release', 'release without a version tag', ...MISTYPED]) expect(play(w, 'no Mac'), w).toMatchObject({ macs: [], results: { 'check-mac': 'skipped', spare: 'skipped', 'check-spare': 'skipped', distribute: 'skipped' } });
+    it('nothing is built or started for a pre-release or a mistyped tag', () => {
+      for (const w of ['pre-release', 'release without a version tag', ...MISTYPED]) expect(play(w, 'success'), w).toMatchObject({ mac: undefined, spare: false, results: { build: 'skipped', distribute: 'skipped' } });
     });
 
-    it('both Macs do the same steps with the same secrets rule, settings and place in the queue, written once', () => {
-      const same = (job) => job.replace(/^ {2}[\w-]+:\n/, '').replace(/^ {4}(needs|if|runs-on): .*\n| {6}MAC: .*\n/gm, '');
-      expect(same(ios.jobs.spare)).toBe(same(ios.jobs.build));
-      expect(same(ios.jobs.build)).toMatch(/ {4}environment: [^]* {4}concurrency:\n {6}group: skiwithme-ios-beta\n {6}cancel-in-progress: false\n[^]*Sign and upload to TestFlight/);
-      // GitHub leaves a value empty when its job is not named under "needs": the spare's app would have no version
-      for (const [name, job] of Object.entries(ios.jobs)) for (const [, n] of job.matchAll(/\bneeds\.([\w-]+)/g)) expect((field(job, 'needs') || '').split(/[[\], ]+/), name).toContain(n);
-      expect(readFileSync('.github/workflows/ios-beta.yml', 'utf8').match(/xcodebuild -exportArchive/g)).toHaveLength(1);
-      expect(ios.jobs.build).toContain('          echo "Build $NUMBER was made on the Mac $MAC." >> "$GITHUB_STEP_SUMMARY"\n');
-      for (const j of ['check-mac', 'check-spare']) expect(ios.jobs[j]).toContain('    permissions:\n      contents: read\n      actions: read\n      checks: read\n');
+    it('a hand run may choose either kind of Mac, no paid one, and what is typed in reaches no shell line', () => {
+      expect(ios.on).toMatch(/\n {6}mac:\n {8}description: .*\n {8}type: choice\n {8}options: \[xcode-27, macos-26, macos-26-intel\]\n {8}default: xcode-27\n/);
+      expect([...ios.on.matchAll(/^ {6}(\w+):$/gm)].map((m) => m[1])).toEqual(['mac', 'for_run', 'title']);
+      expect(SPARE).toBe('macos-26-intel');
+      const title = 'RELEASE_TITLE: ${{ github.event.release.name || github.event.release.tag_name || inputs.title }}';
+      expect(ios.text.match(/^.*\binputs\b(?!:).*$/gm).map((l) => l.trim())).toEqual(["run-name: ${{ inputs.for_run && format('iPhone beta on the spare Mac, for run {0}', inputs.for_run) || '' }}",
+        "runs-on: ${{ inputs.mac || 'xcode-27' }}", "MAC: ${{ inputs.mac || 'xcode-27' }}", title, title]);
     });
 
     it('only the Intel Mac skips the simulator launch, and the run says so', () => {
@@ -373,18 +365,13 @@ describe('going live only with a release', () => {
       expect(ios.jobs.build).toMatch(/- name: Build for iPhone\n(?: {8}.*\n)*? {10}xcodebuild -version\n/);
     });
 
-    it('each check asks with the run\'s own token about the right job, and hands on what the script found', () => {
-      const ask = (job, id) => `    steps:\n      - uses: actions/checkout@v7\n      - ${id}env:\n          GITHUB_TOKEN: \${{ github.token }}\n        run: node tools/ios_mac.mjs ${job}\n`;
-      expect(ios.jobs['check-mac'].endsWith(`    outputs:\n      spare: \${{ steps.mac.outputs.spare }}\n${ask('build', 'id: mac\n        ')}`)).toBe(true);
-      expect(ios.jobs['check-spare'].endsWith(ask('spare', ''))).toBe(true);
-      for (const j of ['build', 'spare']) expect(field(ios.jobs[j], 'name'), j).toBeUndefined();   // the script finds a job by this name
-    });
-
-    it('a hand run may choose either Mac, and no paid one can be asked for', () => {
-      expect(ios.on).toMatch(/\n {2}workflow_dispatch:\n {4}inputs:\n {6}mac:\n {8}description: .*\n {8}type: choice\n {8}options: \[xcode-27, macos-26, macos-26-intel\]\n {8}default: xcode-27\n$/);
-      expect(SPARE).toBe('macos-26-intel');
-      // used for the Mac and its name only: not in a shell line, nor in who gets the signing secrets
-      expect(ios.text.match(/^.*\binputs\b(?!:).*$/gm).map((l) => l.trim())).toEqual(["runs-on: ${{ inputs.mac || 'xcode-27' }}", "MAC: ${{ inputs.mac || 'xcode-27' }}"]);
+    it('the jobs ask with the run\'s own token, and only the one that starts the spare may start runs', () => {
+      expect(ios.jobs['check-mac']).toMatch(/\n {4}permissions:\n {6}contents: read\n {6}actions: write\n {6}checks: read\n {4}steps:\n {6}- uses: actions\/checkout@v7\n {6}- env:\n {10}GITHUB_TOKEN: \$\{\{ github\.token \}\}\n {10}RELEASE_TITLE: .*\n {8}run: node tools\/ios_mac\.mjs\n$/);
+      expect(ios.text.match(/: write/g)).toHaveLength(1);
+      expect(field(ios.jobs.build, 'name')).toBeUndefined();   // the script finds the job by this name
+      // run again by hand, "build" stops before it builds when the spare has it
+      expect(ios.jobs.build).toMatch(/\n {4}permissions:\n {6}contents: read\n {6}actions: read\n/);
+      expect(ios.jobs.build).toMatch(/ {8}if: github\.run_attempt > 1\n {8}env:\n {10}GITHUB_TOKEN: \$\{\{ github\.token \}\}\n {8}run: node tools\/ios_mac\.mjs again\n {6}- run: npm ci\n/);
     });
 
     describe('looking up why the job ended', () => {
@@ -396,15 +383,15 @@ describe('going live only with a release', () => {
           asked.push(path);
           if (!path.includes('/attempts/')) return (now[1] ? [{ message: now[1] }] : []);
           now = list.length > 1 ? list.shift() : list[0];
-          return { jobs: [{ id: 5, name: 'version' }, { id: 9, name: 'build', labels: ['xcode-27'], ...now[0] }] };
+          return { jobs: [{ id: 5, name: 'version' }, { id: 9, name, labels: ['xcode-27'], ...now[0] }] };
         };
-        const result = await look(gh, { run: 1, attempt: 2, name, wait: (ms) => { waited += ms; } }).catch((e) => e);
+        const result = await look(gh, { run: 1, attempt: 2, wait: (ms) => { waited += ms; } }).catch((e) => e);
         return { result, asked, waited };
       };
 
       it('waits for the closed record and for GitHub\'s message, about this attempt\'s own job', async () => {
         const { result, asked } = await answers([[{ status: 'in_progress', conclusion: null, runner_id: 0, steps: [] }], [unused], [unused, NO_MAC]]);
-        expect(result.spare).toBe('macos-26-intel');
+        expect(result).toEqual({ spare: true, mac: 'xcode-27' });
         const jobs = '/actions/runs/1/attempts/2/jobs?per_page=100';
         expect(asked).toEqual([jobs, jobs, '/check-runs/9/annotations', jobs, '/check-runs/9/annotations']);
       });
@@ -418,33 +405,68 @@ describe('going live only with a release', () => {
 
       it.each(Object.keys(ENDS).filter((e) => !['success', 'no Mac'].includes(e)))('answers at once, with no spare, after: %s', async (end) => {
         const { result, waited } = await answers([ENDS[end]]);
-        expect(result).toMatchObject({ spare: '' });
+        expect(result).toMatchObject({ spare: false });
         expect(waited).toBe(0);
       });
 
       it('fails when the run has no such job', async () => {
-        expect((await answers([ENDS.success], 'spare')).result.message).toContain('no job "spare"');
+        expect((await answers([ENDS.success], 'other')).result.message).toContain('no job "build"');
       });
     });
 
-    it('the script hands the spare to the workflow, and fails with nothing handed over when GitHub does not answer', () => {
-      const dir = mkdtempSync(join(tmpdir(), 'ios-mac-')), out = join(dir, 'output');
-      const run = (reply) => spawnSync(process.execPath, ['--import', `data:text/javascript,${encodeURIComponent(`globalThis.fetch = async (url) => ${reply}`)}`, 'tools/ios_mac.mjs', 'build'],
-        { encoding: 'utf8', env: { ...process.env, GITHUB_TOKEN: 'x', GITHUB_REPOSITORY: 'a/b', GITHUB_RUN_ID: '1', GITHUB_RUN_ATTEMPT: '1', GITHUB_OUTPUT: out } });
-      try {
-        const down = run("new Response('down', { status: 503 })");
-        expect(down.status).toBe(1);
-        expect(down.stdout).toMatch(/^::error title=The spare Mac was not tried::.*HTTP 503/);
-        expect(() => readFileSync(out)).toThrow();
-        const noMac = (label) => run(`Response.json(url.includes('/annotations') ? ${JSON.stringify([{ message: NO_MAC }])} : ${JSON.stringify({ jobs: [{ id: 9, name: 'build', labels: [label], ...unused }] })})`);
-        expect(noMac('xcode-27').status).toBe(0);
-        expect(readFileSync(out, 'utf8')).toBe('spare=macos-26-intel\n');
-        const none = noMac(SPARE);
-        expect(none.status).toBe(1);   // the run turns red when there is no Mac at all
-        expect(none.stdout).toMatch(/^::error title=No free Mac::/);
-      } finally {
-        rmSync(dir, { recursive: true, force: true });
-      }
+    describe('starting the run on the spare Mac', () => {
+      const SHA = 'a'.repeat(40), made = { display_title: 'iPhone beta on the spare Mac, for run 7', html_url: 'https://github.test/run/8' };
+      /** Runs the script as the workflow does, against a GitHub that answers like this; returns what it printed and sent. */
+      const script = (args, { label = 'xcode-27', message = NO_MAC, runs = [], sha = SHA, down = '', env = {} } = {}) => {
+        const dir = mkdtempSync(join(tmpdir(), 'ios-mac-')), log = join(dir, 'log');
+        const answers = [['/jobs?', { jobs: [{ id: 9, name: 'build', labels: [label], ...unused }] }], ['/annotations', [{ message }]], ['/runs?event=', { workflow_runs: runs }], ['/commits/', { sha }], ['/dispatches', made]];
+        const fake = `import { appendFileSync } from 'node:fs';
+          globalThis.fetch = async (url, { method, body }) => {
+            appendFileSync(${JSON.stringify(log)}, JSON.stringify([method, url.replace('https://api.github.com/repos/a/b', ''), body && JSON.parse(body)]) + '\\n');
+            if (${JSON.stringify(down)} && url.includes(${JSON.stringify(down)})) return new Response('down', { status: 503 });
+            return Response.json(${JSON.stringify(answers)}.find(([part]) => url.includes(part))[1]);
+          };`;
+        try {
+          const { status, stdout } = spawnSync(process.execPath, ['--import', `data:text/javascript,${encodeURIComponent(fake)}`, 'tools/ios_mac.mjs', ...args], { encoding: 'utf8',
+            env: { ...process.env, GITHUB_TOKEN: 'x', GITHUB_REPOSITORY: 'a/b', GITHUB_RUN_ID: '7', GITHUB_RUN_ATTEMPT: '1', GITHUB_SHA: SHA, GITHUB_REF: 'refs/tags/v1.4.0', RELEASE_TITLE: 'Fresh snow', ...env } });
+          const calls = readFileSync(log, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+          return { status, stdout, calls, sent: calls.filter(([method]) => method !== 'GET') };
+        } finally {
+          rmSync(dir, { recursive: true, force: true });
+        }
+      };
+
+      it('starts it on the release\'s own tag, with its title, and says where it is', () => {
+        const r = script([]);
+        expect(r.sent).toEqual([['POST', '/actions/workflows/ios-beta.yml/dispatches', { ref: 'v1.4.0', inputs: { mac: SPARE, for_run: '7', title: 'Fresh snow' } }]]);
+        expect(r.calls.map((c) => c[1])).toContain('/commits/tags/v1.4.0');
+        expect(r.status).toBe(0);
+        expect(r.stdout).toMatch(/^::notice title=No free xcode-27 Mac::.*https:\/\/github\.test\/run\/8/);
+        expect(script([], { env: { GITHUB_REF: 'refs/heads/claude/1-x', RELEASE_TITLE: '' } }).sent[0][2]).toEqual({ ref: 'claude/1-x', inputs: { mac: SPARE, for_run: '7', title: '' } });
+        // the name by which it is found again is the one the workflow gives it
+        const [, given] = ios.text.match(/^run-name: .*format\('(.*?)', inputs\.for_run\)/m);
+        expect(given.replace('{0}', '7')).toBe(made.display_title);
+      });
+
+      it.each([['it was started before, whatever became of it', { runs: [{ display_title: 'iPhone beta' }, made] }, 0], ['the run was cancelled by hand', { message: 'The run was canceled by @someone.' }, 0],
+        ['this is the run on the spare Mac', { label: SPARE }, 1], ['the branch or tag has moved', { sha: 'b'.repeat(40) }, 1], ['GitHub does not say why the build ended', { down: '/annotations' }, 1],
+        ['GitHub does not say which runs there are', { down: '/runs?event=' }, 1]])('starts none when %s', (_, github, status) => {
+        expect(script([], github)).toMatchObject({ sent: [], status });
+      });
+
+      it('fails with what to do when GitHub refuses to start it', () => {
+        const r = script([], { down: '/dispatches' });
+        expect(r.status).toBe(1);
+        expect(r.stdout).toMatch(/^::error title=The spare Mac was not started::.*HTTP 503.*start one by hand on macos-26-intel/);
+      });
+
+      it('a build that somebody runs again stops when the spare Mac has it, or when that is not known', () => {
+        expect(script(['again'], { runs: [{ display_title: 'iPhone beta on the spare Mac, for run 70' }] })).toMatchObject({ status: 0, stdout: '', sent: [] });
+        const r = script(['again'], { runs: [made] });
+        expect(r).toMatchObject({ status: 1, sent: [] });
+        expect(r.stdout).toMatch(/^::error title=Already on the spare Mac::.*github\.test\/run\/8/);
+        expect(script(['again'], { down: '/runs?event=' })).toMatchObject({ status: 1, sent: [] });
+      });
     });
   });
 
@@ -456,7 +478,7 @@ describe('going live only with a release', () => {
 
   it('testers get each signed iPhone build, and Google Play only a release', () => {
     const ios = read('ios-beta.yml'), android = read('android-beta.yml');
-    expect(Object.keys(WAYS).filter((w) => evaluate(field(ios.jobs.distribute, 'if').slice(3, -2), WAYS[w], { needs: { build: { result: 'success' }, spare: { result: 'skipped' } } }))).toEqual([...MAIN, ...LIVE, ...MISTYPED, 'pre-release']);
+    expect(Object.keys(WAYS).filter((w) => evaluate(field(ios.jobs.distribute, 'if'), WAYS[w]))).toEqual([...MAIN, ...LIVE, ...MISTYPED, 'pre-release']);
     expect(ios.text).toMatch(/name: Sign and upload to TestFlight\n {8}if: /);
     expect(android.text).toMatch(/name: Build the Play Store file[^\n]*\n {8}id: play-file\n {8}if: /);
     const send = android.text.match(/name: Send the Play Store file[^\n]*\n {8}if: (.*)/)[1];
