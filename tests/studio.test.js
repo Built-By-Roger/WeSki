@@ -220,6 +220,16 @@ describe('Map Studio server', () => {
     expect(r.status).toMatchObject({ state: 'queued', mode: 'check', prior: 'ready' });
   });
 
+  it('Publish refuses a map whose climbing joins are not decided, and changes nothing', async () => {
+    const now = Date.UTC(2026, 10, 29, 12), prev = `preview/data/${ID}/resort.json`, gh = fakeGithub();
+    const env = { STUDIO_GITHUB_TOKEN: 't', MAPS: bucket({ [`data/${ID}/resort.json`]: '{"v":1}', [prev]: '{"v":2,"climbing":[{"a":1},{"a":2}]}',
+      [`studio/status/${ID}.json`]: JSON.stringify({ state: 'ready', pr: { number: 7 }, updated: now }) }) };
+    expect((await publish(env, ID, { now, fetchImpl: gh.fetchImpl })).error).toMatch(/uphill .*\(2\): ask Claude/);
+    expect([env.MAPS.text(`data/${ID}/resort.json`), gh.calls.length, (await getStatus(env, ID, now)).state]).toEqual(['{"v":1}', 0, 'ready']);
+    await env.MAPS.put(prev, '{"v":2}');
+    expect((await publish(env, ID, { now, fetchImpl: gh.fetchImpl })).ok).toBe(true);
+  });
+
   it('Publish backs up the live map, copies the preview into place with correctly named grids, and merges the record', async () => {
     const live = `data/${ID}/`, prev = `preview/data/${ID}/`;
     const oldBin = 'old heights', newBin = 'new heights';

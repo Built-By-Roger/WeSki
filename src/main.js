@@ -1,7 +1,7 @@
 import '@fontsource-variable/montserrat';
 import '@fontsource-variable/nunito-sans';
 import { Geo, nearestOnLine } from './geo.js';
-import { fetchHeights, fetchCanopy, fetchLandcover } from './heights.js';
+import { fetchHeights, fetchCanopy, fetchLandcover, fetchShape } from './heights.js';
 import { sameBuild, gridChanged, sharedClosures, takeClosures } from './mapstamp.js';
 import { repairEdges } from './seam.js';
 const noZ16 = new Set();
@@ -387,7 +387,7 @@ function initMap(id) {
     const map = await SkiMap.create($('#map'), resort, geo, sur ? new Uint16Array(sur) : null, canopy,
       { prep, antialias: smoothEdges(), landscape: S.landscape, fullLandscape: savedFullLandscape(prefs), landcover, cancelled: () => mapBuild !== build, paused: !!globe });
     if (!map) return;
-    const q0 = S.map?.q || 0;   // keep the quality step the phone settled on at the last resort
+    const start = S.map?.nextStart();
     if (S.map) {                              // leaving the previous mountain
       S.loc?.setSim(false); S.loc?.stop();
       S.map.dispose();
@@ -404,7 +404,7 @@ function initMap(id) {
     S.map = map;
     if (import.meta.env.DEV) window.__map = S.map;   // for local browser checks only
     S.map.maxFps = S.fps120 ? 120 : 60;
-    if (q0) S.map.setQuality(q0);
+    if (start) S.map.startAs(start);
     fpsReadout();
     S.map.setUnits(S.units);
     S.map.setClosures(S.closures);
@@ -424,6 +424,8 @@ function initMap(id) {
     await recoverSession();
     if (S.crumbsOn) { startCrumbs(resumeOffered()); loadHistory(); }
     applySaver();
+    // finer ground, once the map is on screen: only for a map built with it, and not on a phone that draws the plain ground
+    if (resort.shape && map.detail() && !navigator.connection?.saveData) fetchShape(`/data/${id}/shape`).then((s) => { if (s && S.map === map) map.setShape(s); });
     if (!ticking) { ticking = true; setInterval(tick, 1000); }
     window.skiwithme = S; // handy for debugging from the Safari console
     flushContrib().catch(() => {});

@@ -151,6 +151,8 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
 - Two runs, `["trail:A", "trail:B"]`: for a run whose top stops short of the run it leaves from (2026-11-18). A run's
   bottom: `["trail:A (bottom)", "trail:B" | "<lift> (base)"]`.
 - Config `links` that name a lift which no longer exists crash the build: remove the link.
+- **`joins_kept`** keeps a join that climbs since the map got better heights: `[[from, to, "why, with the date"], ...]`, in the words of
+  `drop_links` or by place. Without it such a map cannot be pushed ("Better heights under a built map", `docs/ADDING_MOUNTAINS.md`).
 - **`drop_links` takes out a join the build made up by itself** (#657): `[["trail:A", "trail:B", "why, with the date"], ...]`, from
   where the join starts to where it leads, in the words of `links`: `"trail:Name"`, `"<lift> (top)"`, `"<lift> (base)"`. The name of
   a run means all its pieces; `"trail:#<way id>"` means one piece, and so one join. `python3 tools/ski_joins.py public/data/<id>`

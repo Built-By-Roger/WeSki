@@ -185,7 +185,15 @@ Rules it keeps:
   where the steps down began.
 - **Plain once, plain for that mountain** (`keepPlain`): when the automatic quality has dropped to the plain ground, trees and
   sharpness may come back but the ground does not, so the mountain never changes its look back and forth. Battery saver
-  gives it back when it ends.
+  gives it back when it ends, and so does `measure` when stepping down turned out not to help (heat, Low Power Mode).
+- **Every mountain starts with its landscape** (`nextStart`): the next mountain takes over the step the phone settled on, but
+  never a plain one. Until 2026-12-30 one heavy mountain, or battery saver, made the next one open plain from its first frame.
+  The same when someone comes back to the map from the start screen or another app. After two starts in a row that had to go
+  plain, one starts plain (`PLAIN_AFTER`). While the phone holds a usable rate there (`USABLE_MS`, about 28 frames a second), the
+  landscape is tried again at the next start, and after each failed try twice as many starts later, at most 8. A phone slower than that on plain
+  ground stays plain. Battery saver and a phone slowed by heat do not count. The ground goes plain only after two slow
+  measurements in a row, each without its longest quarter of frames, so stalls while a map loads do not do it (`measure`).
+  To tell on a phone: More, "Show fps". Q2 or Q3, or smooth ground with soft brown blots, is the plain ground.
 - **Plain without a graphics chip** (`softwareGpu`: SwiftShader, llvmpipe and the like), as in GitHub's browser tests. Only
   `tests/smoke/smoke.mjs` asks for the full landscape there (`weski:fullLandscape`, test builds only) and checks that its
   shaders compiled.
@@ -194,6 +202,36 @@ Rules it keeps:
 
 Rock is still a judgement from steepness, helped by 140 m land cover: a face can be drawn where the real slope is snowed
 over, and a cliff smaller than the terrain grid (14 to 26 m) is missing. It is a picture, not hazard information.
+
+### Crisp snow and rock edges close up (2026-12-30, issue #1069)
+
+Close up the edge between snow and rock was a wide grey smear on every mountain, whatever its heights: three soft limits
+multiplied. Nearer than about 3 m a pixel the edge is now drawn about a pixel wide (`seam` in `fullLand`) and broken up by the
+finest rock pattern, which used to have faded out by then; the patterns are read with anisotropy 4, so slopes seen at an angle
+are not smeared. Nothing to download. Measured with a turn of a third of a pixel a frame: edge contrast close up 2.81 to 3.53,
+flicker 0.83 to 1.23, against 4.1 to 4.4 for the whole mountain in view; frame time the same within the noise. The extra flicker
+is the sharper edge itself: a wider edge (1.5 pixels) did not lower it, and a weaker rock pattern (0.35 for 0.6) took it from 1.25 to
+1.18 and the contrast from 3.58 to 3.46, so both stay as they are. What stays soft
+close up: the rock's own blocks (`rockTile`, 2.4 m a point in its largest layer) and outlines that follow a smooth slope.
+
+### Finer ground: `shape.z8` (2026-12-30, issue #1069)
+
+A map given better heights (`tools/reheight.py`, "Better heights under a built map" in `docs/ADDING_MOUNTAINS.md`) also gets a
+picture of the slopes its height grid leaves out, 8 to 10 m a pixel. The ground is lit by it, and rock is painted from it, so
+gullies and ribs show without a triangle more. It is fetched once the map is on screen (`fetchShape`), only when `resort.json`
+says `shape`, and not in battery saver, on the plain ground or with the phone's data saver on. Without it a map looks as before.
+
+How far the ground's lean is off from the laser heights, on average (Ischgl's Swiss half, 23 m grid / Hemsedal, 14 m grid):
+
+| Drawn from | Ischgl | Hemsedal |
+| --- | --- | --- |
+| 30 m satellite heights | 8.5 degrees | 5.7 |
+| laser heights on the same grid | 6.3 | 3.1 |
+| the same with the picture | 0.5 | 0.6 |
+
+So finer heights alone hardly show: most of the lost shape is lost in the grid. Cost: Ischgl 1.4 MB to download and about 5 MB on
+the graphics chip, Hemsedal 0.24 MB; unpacking takes about 4 ms. The frame time in five of six views stayed within 0.2 ms, and the
+whole-mountain view went from 2.4 to 4.2 ms (one desktop chip, one run each, so rough). Not tried on a real phone.
 
 ### Measured
 

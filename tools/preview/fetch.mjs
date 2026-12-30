@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { joinGraph } from '../graph_split.mjs';
 
 const NEEDED = ['resort.json', 'graph.json', 'terrain.bin'];
-const MAP = [...NEEDED, 'surround.bin', 'canopy.z8', 'landcover.z8'];
+const MAP = [...NEEDED, 'surround.bin', 'canopy.z8', 'landcover.z8', 'shape.z8'];
 const PACKED = ['terrain.z16', 'surround.z16'];   // made from the .bin files on upload: an old one is removed, not fetched
 
 /** list(prefix) gives {key: etag}; download(key, file) rejects when the file does not arrive. Returns the file count. */

@@ -1258,19 +1258,11 @@ def main():
     for i, P in enumerate(pois):
         P["id"] = i
     # summary: the highest line in the file, shown or not. The app shows the summit of tools/summit.py (build_index.py, #812)
-    main = [L for L in lift_out if L["kind"] not in ("carpet", "surface")] or lift_out
-    hi = max(main, key=lambda L: L["top"])
-    lo = min(main, key=lambda L: L["bot"])
     ll = lambda x, y: [round(v, 5) for v in reversed(inv.transform(x + x0, y + y0))]
-    top_el = max(max(T["top"] for T in trails), hi["top"])
-    tt = max(trails, key=lambda T: T["top"])     # hike-to terrain can start above the highest lift
-    summit_xy = (tt["pts"][0], tt["pts"][1]) if tt["top"] > hi["top"] else (hi["pts"][-2], hi["pts"][-1])
     out = {
         "id": cfg["id"], "name": cfg["name"], "region": cfg["region"], "tz": cfg["tz"],
-        "summary": {
-            "top": top_el, "base": lo["bot"], "trails": len({T["name"] for T in trails if T["name"]}), "lifts": len(lift_out),
-            "summit": ll(*summit_xy), "baseAt": ll(lo["pts"][0], lo["pts"][1]),
-        },
+        "summary": {**summary_of(trails, lift_out, ll),
+                    "trails": len({T["name"] for T in trails if T["name"]}), "lifts": len(lift_out)},
         "sources": {
             "terrain": cfg.get("terrain_source", "USGS 3DEP 1 m LiDAR DEM (public domain)"),
             **({"terrainRes": cfg["terrain_res"]} if cfg.get("terrain_res") else {}),
@@ -1631,6 +1623,15 @@ class GraphBuilder:
         self.pts.append((float(p[0]), float(p[1])))
         self.grid.setdefault(key, []).append(len(self.pts) - 1)
         return len(self.pts) - 1
+
+
+def summary_of(trails, lifts, ll):
+    """The map's highest and lowest point and where they are. ll: [latitude, longitude] of a place on the map."""
+    main = [L for L in lifts if L["kind"] not in ("carpet", "surface")] or lifts
+    hi, lo = max(main, key=lambda L: L["top"]), min(main, key=lambda L: L["bot"])
+    tt = max(trails, key=lambda T: T["top"])     # hike-to terrain can start above the highest lift
+    summit = tt["pts"][:2] if tt["top"] > hi["top"] else hi["pts"][-2:]
+    return {"top": max(tt["top"], hi["top"]), "base": lo["bot"], "summit": ll(*summit), "baseAt": ll(*lo["pts"][:2])}
 
 
 def repair_edges(h, depth=3):

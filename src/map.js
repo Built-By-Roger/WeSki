@@ -27,6 +27,7 @@ import { COLORS, ZONES, fmtAge, DEFAULT_ANTIALIAS } from './mapstyle.js';
 import { slopeTilt, tiltReach } from './slope.js';
 import { NearForest, REACH } from './nearforest.js';
 import { LANDSCAPE_GLSL, patterns, softwareGpu } from './landscape.js';
+import { SHAPE_STEP } from './heights.js';
 // the app's other screens take these from ./mapstyle.js, so they need not load this file (and three.js) to start
 export { COLORS, ZONES, fmtAge };
 
@@ -51,6 +52,8 @@ const QUALITY = [
 // The first step that draws clearly less per pixel, and fewer pixels: only from here does "no faster" mean that the phone
 // itself is holding the app back (measure). A phone short of pixels gains nothing from the step before.
 const LIGHT_STEP = 2;
+const PLAIN_AFTER = 2;   // starts in a row that had to go plain before the next one starts plain (nextStart)
+const USABLE_MS = 36;    // a frame rate that is fine to use, a 30 fps low-power limit included
 // While the map moves, it is drawn at this share of its sharpness (never below 1x) and drawn sharp again once it
 // stops; only on screens drawn sharper than 1.2x, where it saves the most and shows the least.
 // (movingPr in src/terrainprep.js)
@@ -311,7 +314,7 @@ export class SkiMap {
     this.ro = new ResizeObserver(() => this.resize());
     this.ro.observe(container);
     this.running = true;
-    this.onVis = () => { if (this.dead) return; this.running = document.visibilityState === 'visible'; if (this.running) this.loop(); };
+    this.onVis = () => { if (this.dead) return; this.running = document.visibilityState === 'visible'; if (this.running) { this.comeBack(); this.loop(); } };
     document.addEventListener('visibilitychange', this.onVis);
     this.loop();
   }
@@ -332,7 +335,7 @@ export class SkiMap {
       o.geometry?.dispose(); if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach((x) => x.dispose());
       for (const g of o.userData?.geos || []) g?.dispose();      // coarser ground pieces not drawn right now
     });
-    this.groundTex?.dispose(); this.zoneTex?.dispose(); this.canopyTex?.dispose(); this.landTex?.dispose(); this.reliefTex?.dispose(); this.noiseTex?.dispose(); this.crownTex?.dispose(); this.rockTex?.dispose(); this._layerU?.uOvRamp.value.dispose(); this._layerU?.uOvShade.value.dispose();
+    this.groundTex?.dispose(); this.zoneTex?.dispose(); this.canopyTex?.dispose(); this.landTex?.dispose(); this.reliefTex?.dispose(); this.shapeTex?.dispose(); this.noiseTex?.dispose(); this.crownTex?.dispose(); this.rockTex?.dispose(); this._layerU?.uOvRamp.value.dispose(); this._layerU?.uOvShade.value.dispose();
     this.renderer.dispose();
     this.renderer.forceContextLoss?.();
     this.renderer.domElement.remove();
@@ -482,6 +485,7 @@ export class SkiMap {
       if (!data) return null;
       const p = new THREE.DataTexture(data, Math.sqrt(data.length / 4), Math.sqrt(data.length / 4), THREE.RGBAFormat, THREE.UnsignedByteType);
       p.wrapS = p.wrapT = THREE.RepeatWrapping; p.minFilter = THREE.LinearMipmapLinearFilter; p.magFilter = THREE.LinearFilter; p.generateMipmaps = true;
+      p.anisotropy = Math.min(4, this.renderer.capabilities.getMaxAnisotropy());   // or slopes seen at an angle look smeared
       p.needsUpdate = true;
       return p;
     };
@@ -501,6 +505,16 @@ export class SkiMap {
 
   /** How the ground is painted now (QUALITY detail); plain for good on this mountain once the phone needed it (measure). */
   detail() { return this.landscape && !this.keepPlain ? QUALITY[this.q || 0].detail : 0; }
+
+  /** The ground's finer shape (heights.js fetchShape), which comes after the map is on screen: it is lit by it from now on. */
+  setShape({ w, h, cell, rg }) {
+    const t = new THREE.DataTexture(rg, w, h, THREE.RGFormat, THREE.UnsignedByteType);
+    t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.unpackAlignment = 1; t.needsUpdate = true;
+    this.shapeTex?.dispose();
+    this.shapeU.uShape.value = this.shapeTex = t;
+    this.shapeU.uShapeS.value.set(w * cell, h * cell);
+    this.needsRender = true;
+  }
 
   /** The ground's shader code, without the patterns when the landscape is off. */
   landGLSL() { return `${this.landscape ? '' : '#define PLAIN_GROUND\n'}${LANDSCAPE_GLSL}`; }
@@ -592,6 +606,11 @@ export class SkiMap {
     reliefTex.minFilter = THREE.LinearMipmapLinearFilter; reliefTex.magFilter = THREE.LinearFilter; reliefTex.generateMipmaps = true; reliefTex.needsUpdate = true;
     this.reliefTex = reliefTex;
 
+    const noShape = new THREE.DataTexture(new Uint8Array([128, 128]), 1, 1, THREE.RGFormat, THREE.UnsignedByteType);
+    noShape.unpackAlignment = 1; noShape.needsUpdate = true;
+    this.shapeTex = noShape;
+    this.shapeU = { uShape: { value: noShape }, uShapeS: { value: new THREE.Vector2(1, 1) } };
+
     const lin = (r, g, b) => new THREE.Color().setRGB(r / 255, g / 255, b / 255, THREE.SRGBColorSpace);
     const Z = ['free', 'extreme', 'sled', 'race', 'learn', 'family', 'slow', 'park'].map((k) => lin(...ZONES[k].rgb));
     // depth bias (pickLods): the ground is pushed back a little in depth, never moved on screen, so a run line floating
@@ -600,7 +619,7 @@ export class SkiMap {
     const U = {
       uBias: this.groundBias,
       uField: { value: fieldTex }, uZone: { value: zoneTex }, uCanopy: { value: canopyTex }, uHasCanopy: { value: cv ? 1 : 0 },
-      uRelief: { value: reliefTex }, ...this.landUniforms(),
+      uRelief: { value: reliefTex }, ...this.shapeU, ...this.landUniforms(),
       uOrigin: { value: new THREE.Vector2(geo.W / 2, geo.H / 2) }, uSize: { value: new THREE.Vector2(W, H) },
       uGrid: { value: new THREE.Vector2(nx, ny) }, cGlade: { value: lin(196, 216, 206) }, cZone: { value: Z },
       ...this.layerUniforms(),
@@ -621,6 +640,8 @@ varying vec3 vGNrm;
 uniform sampler2D uField;
 uniform sampler2D uCanopy;
 uniform sampler2D uRelief;
+uniform sampler2D uShape;
+uniform vec2 uShapeS;
 uniform float uHasCanopy;
 ${this.landGLSL()}
 ${LAYER_GLSL}
@@ -646,11 +667,18 @@ vec3 groundColour() {
   vec2 lp = uv * uSize;
   float k = smoothstep(60.0, 420.0, min(min(lp.x, uSize.x - lp.x), min(lp.y, uSize.y - lp.y)));
   if (full || k < 1.0) land = landCover(lp);
+  vec3 n = normalize(vGNrm);
+#ifndef PLAIN_GROUND
+  if (full) {       // gullies and ribs finer than the height grid
+    vec2 more = (texture2D(uShape, lp / uShapeS).rg * 255.0 - 128.0) * ${/* safe: a number */ SHAPE_STEP} * k;
+    n = normalize(n / max(n.y, 0.2) + vec3(-more.x, 0.0, more.y));
+  }
+#endif
   float forest = mix(land.r, uHasCanopy > 0.5 ? texture2D(uCanopy, uv).r : 0.6, k);
   // a lake is where the land cover has water and the ground is dead level: its shore comes from the heights
   float water = mix(land.g, smoothstep(0.08, 0.3, land.g) * relief.b, k);
   relief = mix(vec3(0.5, 1.0, 0.0), relief, k);
-  vec3 c = landscape(vGPos, normalize(vGNrm), forest * (1.0 - glade * 0.6), water, land.b * uHasLand, relief, s);
+  vec3 c = landscape(vGPos, n, forest * (1.0 - glade * 0.6), water, land.b * uHasLand, relief, s);
   c = mix(c, cGlade, glade * 0.7 * (1.0 - smoothstep(uLandTl + 30.0, uLandTl + 90.0, vGPos.y)));
   uint code = texture(uZone, uv).r;
   uint zn = code & 15u;
@@ -2104,35 +2132,41 @@ if (uOvMode == 1) { vec4 o = texture2D(uOvRamp, vec2(clamp((vTFoot.y - uOvLo) / 
    * tree count, how far away lifts are animated), and turned back up when there is room.
    */
   measure(gap, now) {
-    const P = (this.perfAcc ||= { sum: 0, n: 0 });
-    if (gap > 250) return;                    // a hiccup (tab switch, GC), not the frame rate
-    P.sum += gap; P.n++;
-    if (P.n < 40) return;
-    const avg = P.sum / P.n; P.sum = 0; P.n = 0;
+    const W = (this.gaps ||= []);
+    W.push(gap);
+    this.gapsMs = (this.gapsMs || 0) + gap;
+    if (W.length < 40 && (W.length < 5 || this.gapsMs < 4000)) return;     // 4 s are enough of a very slow phone
+    // without the longest quarter: stalls (a map still loading, another app, GC) are not the frame rate
+    const usual = W.sort((a, b) => a - b).slice(0, W.length - Math.ceil(W.length / 4)), avg = usual.reduce((s, v) => s + v, 0) / usual.length;
+    this.gaps = null; this.gapsMs = 0;
     const q = this.q || 0;
     if (this.limited && avg < 24) this.limited = false;
     this.perf = { fps: Math.round(1000 / avg), q, limited: !!this.limited };
+    if (!this.saver) this.steady = avg < USABLE_MS ? (this.steady || 0) + 1 : 0;
     if (this.autoQuality === false || this.limited || this.saver) return;
     // Did stepping down buy anything, against the step it started from? If frames are no faster, the phone itself is holding
     // the app back (heat, battery saving): lower quality cannot help, so give the quality back
     // and leave it alone until the frame rate recovers.
     if (this.dropFrom) {
-      const { avg: before, q: q0 } = this.dropFrom;
+      const { avg: before, q: q0, plain } = this.dropFrom;
       if (avg > before * 0.88 && q >= LIGHT_STEP) {
-        this.dropFrom = null; this.limited = true; this.setQuality(q0); this.holdUntil = now + 6000;
+        this.dropFrom = null; this.limited = true; this.keepPlain = plain; this.setQuality(q0); this.holdUntil = now + 6000;
         this.perf = { fps: Math.round(1000 / avg), q: this.q, limited: true };
         return;
       }
     }
     if (avg > 24 && q < QUALITY.length - 1) {
+      // plain ground only after two slow measurements in a row
+      if (!QUALITY[q + 1].detail && !this.keepPlain && !this.slow) { this.slow = true; return; }
+      this.slow = false;
       // dropping straight after a raise means the raise was too much: wait longer before retrying
       if (now - (this.raisedAt || -1e9) < 8000) this.raiseWait = Math.min(600000, (this.raiseWait || 20000) * 3);
-      this.dropFrom ||= { avg, q };       // where a row of steps down began
+      this.dropFrom ||= { avg, q, plain: !!this.keepPlain };       // where a row of steps down began
       // the ground stays plain from here on: the quality may rise again, but the mountain must not change its look with it
       if (!QUALITY[q + 1].detail) this.keepPlain = true;
       this.setQuality(q + 1); this.holdUntil = now + (this.raiseWait || 20000);
     } else {
-      this.dropFrom = null;
+      this.dropFrom = null; this.slow = false;
       if (avg < 17.6 && q > 0 && now > (this.holdUntil || 0)) { this.setQuality(q - 1); this.raisedAt = now; this.holdUntil = now + 6000; }
     }
   }
@@ -2148,6 +2182,32 @@ if (uOvMode == 1) { vec4 o = texture2D(uOvRamp, vec2(clamp((vTFoot.y - uOvLo) / 
     if (on) { this.qSaved = this.q || 0; this.setQuality(QUALITY.length - 1); } else this.setQuality(this.qSaved ?? 0);
   }
 
+  /**
+   * How the map starts next time (startAs), on another mountain or when someone comes back to this one: the step this phone
+   * settled on, but with the landscape, even when it went plain this time. Only after PLAIN_AFTER starts in a row that had to go
+   * plain does one start plain. While the phone holds a usable rate there, the landscape is tried again: at the next start
+   * at first, after a failed try twice as many starts later, at most 8. A phone too slow even on plain ground stays plain.
+   * Battery saver and a phone held back by heat (limited) do not count.
+   */
+  nextStart() {
+    const q = (this.saver ? this.qSaved : this.q) || 0, sure = this.steady >= 2;
+    let { row, wait, left } = this.begun || { row: 0, wait: 1, left: 1 };
+    if (row >= PLAIN_AFTER) {
+      if (sure && --left <= 0) { row = PLAIN_AFTER - 1; wait = Math.min(8, wait * 2); }
+    } else if (this.keepPlain && !this.dropFrom) { row++; left = wait; }
+    else if (sure && !this.limited && !this.dropFrom) { row = 0; wait = 1; }
+    return { q: row >= PLAIN_AFTER ? q : Math.min(q, LIGHT_STEP - 1), row, wait, left };
+  }
+
+  startAs({ q, ...begun }) {
+    const plain = begun.row >= PLAIN_AFTER, same = q === (this.q || 0) && plain === !!this.keepPlain;
+    Object.assign(this, { begun, keepPlain: plain, steady: 0, slow: false, dropFrom: null, gaps: null, gapsMs: 0 });
+    if (!same) this.setQuality(q);
+  }
+
+  /** Back on the map from the start screen or another app: a moment when the ground may change its look unseen. */
+  comeBack() { if (!this.saver && this.autoQuality !== false) this.startAs(this.nextStart()); }
+
   setQuality(q) {
     if (this.saver) q = QUALITY.length - 1;
     this.q = Math.max(0, Math.min(QUALITY.length - 1, q));
@@ -2158,7 +2218,10 @@ if (uOvMode == 1) { vec4 o = texture2D(uOvRamp, vec2(clamp((vTFoot.y - uOvLo) / 
   }
 
   /** Stop drawing while the start screen covers the map. */
-  setPaused(p) { this.paused = p; }
+  setPaused(p) {
+    if (this.paused && !p) this.comeBack();
+    this.paused = p;
+  }
 
   /**
    * Sharpness while moving: a little softer while the camera moves, sharp again SHARP_AFTER_MS after it stops. The
