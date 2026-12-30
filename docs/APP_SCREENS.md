@@ -248,8 +248,9 @@ Both are on the weather sheet and on the Forecast tab's day view, free for every
 **Avalanche danger** (`src/avalanche.js`, `worker/avalanche.js`). Where a service's licence allows it: the official level 1
 to 5 with its word, the area, the heights, how long it is valid, the credit and a link to the full bulletin. Elsewhere only
 a link to the official site, or no card where we know no site. We never work a level out. A bulletin that is over, missing or unreadable
-says "not available"; nothing is kept on the phone. When the base lies in another warning region than the summit, both are
-shown. The day view shows the card today, and on a later day only when a bulletin already reaches into it.
+says "not available"; nothing is kept on the phone. Every warning region that a lift or run touches is shown by name, and a
+part in a region whose level we may not show is named first, with its own bulletin. A short linked source line stays on the card
+(SLF asks for it); the licence is in "Credits and information". The day view shows a bulletin on the days it holds, today or later.
 Which services, and why not the others: "Avalanche bulletins" in `docs/FORECAST_SOURCES.md`.
 
 **Webcams** (`src/webcams.js`, `src/webcams.json`): a link to the resort's own webcam page, opened outside the app. No

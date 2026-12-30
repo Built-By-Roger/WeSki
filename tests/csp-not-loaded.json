@@ -46,6 +46,7 @@
     "https://accounts.google.com": "Google's sign-in page, reached by our server's redirect (worker/signin.js); no page loads it",
     "https://avalanche.report": "link to an official avalanche bulletin (src/avalanche.js); its data is asked by the server (worker/avalanche.js)",
     "https://bollettini.aineva.it": "link to an official avalanche bulletin (src/avalanche.js); its data is asked by the server (worker/avalanche.js)",
+    "https://www.avalanches.org": "link to the official avalanche bulletins of Europe (src/avalanche.js)",
     "https://avalanche.ca": "link to an official avalanche bulletin (src/avalanche.js)",
     "https://avalanche.org": "link to an official avalanche bulletin (src/avalanche.js)",
     "https://bollettini-en.aineva.it": "link to an official avalanche bulletin (src/avalanche.js)",

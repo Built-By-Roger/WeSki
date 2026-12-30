@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { speedColour, runSpeeds, speedScale, STOPS } from '../src/speedcolour.js';
 
 describe('replay speed colours', () => {
@@ -28,5 +29,21 @@ describe('replay speed colours', () => {
     const s = speedScale('kmh');
     expect(s.marks.map((m) => m.text)).toEqual(['15', '30', '45', '60+']);
     expect(s.marks.at(-1).left).toBeLessThan(90);
+  });
+  it('changes the line and the scale of a running replay with the units (src/main.js)', () => {
+    const main = readFileSync('src/main.js', 'utf8'), code = main.slice(main.indexOf('/** What the line\'s colours mean'), main.indexOf('function playFrame('));
+    const tap = main.match(/case 'units': (.*) break;/)[1], arrived = main.match(/if \(has\('units'\)\) .*/)[0];
+    const run = (line, player) => {
+      const log = [], bar = {}, S = { units: 'imperial', player, map: { setUnits: (u) => log.push(u), setTrack: (...a) => log.push(a) } };
+      new Function('S', 'd', 'prefs', 'powder', 'renderSheet', 'renderChrome', 'imp', 'speedUnit', 'speedScale', 'esc', '$', 'has', `${code}\n${line}`)(
+        S, { v: 'metric' }, { set() {} }, { refresh() {} }, () => {}, () => {}, () => S.units === 'imperial', () => 'km/h', speedScale, String, () => bar, () => { S.units = 'metric'; return true; });
+      return { log, bar: bar.outerHTML };
+    };
+    for (const line of [tap, arrived]) {
+      const { log, bar } = run(line, { pts: ['track'] });
+      expect(log).toEqual(['metric', [['track'], 'kmh']]);
+      expect(bar).toMatch(/^<div class="pl-scale" aria-hidden="true">.*60\+.*<span>km\/h<\/span><\/div>$/);   // the unit is hidden with its scale
+      expect(run(line, null)).toEqual({ log: ['metric'], bar: undefined });
+    }
   });
 });
