@@ -48,11 +48,23 @@ describe('reading a bulletin', () => {
   it('picks the bulletin that holds now, the newest one, and the next one after it', () => {
     const e = (from, to, published = from) => ({ region: 'CH-1', from: NOW + from * H, to: NOW + to * H, published });
     const old = e(-30, -1), cur = e(-3, 5), corrected = e(-3, 5, NOW), next = e(5, 29), later = e(29, 53), far = e(40, 64);
-    expect(pick([old, later, next, cur, corrected], 'CH-1', NOW)).toEqual([corrected, next]);
+    expect(pick([old, later, next, cur, corrected], 'CH-1', NOW)).toEqual([corrected, next, later]);
     expect(pick([old, next, e(5, 29, NOW)], 'CH-1', NOW)).toEqual([e(5, 29, NOW)]);
     expect(pick([old, far], 'CH-1', NOW)).toEqual([]);
     expect(pick([cur], 'CH-2', NOW)).toEqual([]);
     expect(pick(null, 'CH-1', NOW)).toEqual([]);
+  });
+  it('sends every part of a split day, and hides a bulletin only behind one published later', () => {
+    const e = (from, to, level, published = 1) => ({ region: 'CH-1', from: NOW + from * H, to: NOW + to * H, published, ratings: [{ level }] });
+    const levels = (...list) => pick(list, 'CH-1', NOW).map((b) => b.ratings[0].level);
+    expect(levels(e(12, 24, 2), e(24, 36, 4))).toEqual([2, 4]);
+    expect(levels(e(-12, 12, 4), e(-4, 12, 2))).toEqual([4, 2]);               // published together: neither replaces the other
+    expect(levels(e(-12, 12, 4, null), e(-4, 12, 2, 5))).toEqual([4, 2]);      // not known when: no proof
+    expect(levels(e(-12, 12, 4), e(-4, 12, 2, 5))).toEqual([2]);               // a real update
+    expect(levels(e(12, 36, 4), e(12, 36, 3, 5), e(24, 36, 2, 9))).toEqual([3, 2]);
+    expect(levels(e(-1, 5, 3), e(-1, 5, 3))).toEqual([3]);
+    expect(levels(...[1, 2, 3, 4, 5, 6, 7].map((i) => e(i, 20, 2)))).toEqual([]);
+    expect(readCaaml(file(bulletin({ publicationTime: undefined })))[0].published).toBeNull();
   });
 });
 
@@ -178,9 +190,18 @@ describe('the card', () => {
     expect(next).toContain('Level 4'); expect(next).not.toContain('Level 2');
     expect(next).toMatch(/Not valid yet: this level holds from Thu, Dec 31, 12:00/);
     expect(all(two)).not.toContain('Not valid yet');
+    const split = [{ ...good, from: MID, to: MID + 12 * H, ratings: level(2) }, { ...good, from: MID + 12 * H, to: MID + 24 * H, ratings: level(4) }];
+    for (const html of [all(split), all(split, { ...opts, date: '2026-12-31' })]) { expect(html).toContain('Level 2'); expect(html).toContain('Level 4'); }
     const only = all(two.slice(1));   // nothing for today: the sheet shows the next one, and says so
     expect(only).toContain('Level 4'); expect(only).toContain('Not valid yet');
     expect(all(two.slice(1), { ...opts, date: '2026-12-30' })).not.toMatch(/Level \d/);
+  });
+  it('shows a 17:00 to 17:00 bulletin on both its days, and keeps to its day when the clocks change', () => {
+    const on = (from, to, now) => (date) => avalancheCard(place, { bulletins: validBulletins({ bulletins: [{ ...good, from, to }] }) }, { ...opts, date }, now).includes('Level 3');
+    const evening = on(Date.UTC(2026, 11, 30, 16), Date.UTC(2026, 11, 31, 16), NOW);
+    expect(['2026-12-30', '2026-12-31', '2027-01-01'].map(evening)).toEqual([true, true, false]);
+    const spring = on(Date.UTC(2027, 2, 27, 23), Date.UTC(2027, 2, 28, 22), Date.UTC(2027, 2, 27, 12));   // a day of 23 hours in Zurich
+    expect(['2027-03-27', '2027-03-28', '2027-03-29'].map(spring)).toEqual([false, true, false]);
   });
   it('shows every area by name, and says which has no level right now', () => {
     const five = ['A', 'B', 'C', 'D', 'E'].map((name, i) => ({ ...good, region: `CH-111${i}`, name: `Area ${name}`, ratings: level(i + 1) }));

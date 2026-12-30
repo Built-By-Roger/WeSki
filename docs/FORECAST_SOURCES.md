@@ -682,7 +682,8 @@ was so for parts of 13 maps, and the nearest region to every such point was on t
 **Asking:** `GET /api/avalanche/<id>`, only for an id in that file. One file covers a country or province, so all its
 mountains share one copy in Cloudflare's cache, asked again after 10 minutes (one minute after a failure), with a limit of 8 seconds and
 8 MB, counted while reading. A bulletin with a level, height or time we do not know is dropped whole: "not available", never a guess.
-The answer holds the bulletin in force and the next one (starting within 36 hours). Each is shown on the days it holds; one that
+The answer holds every bulletin in force or starting within 36 hours. One replaces another only when it was published later and has the same
+start or is in force too; otherwise both are shown. More than six for one area counts as "not available". Each is shown on the days it holds; one that
 ends at midnight does not count for the day after, and one that has not started says from when it holds.
 
 **Live check (2026-12-30, from the build machine, not from Cloudflare):** all four services answered. Ten Swiss regions (Jura and

@@ -144,7 +144,7 @@ function creditHtml(shown) {
 /**
  * The card's HTML. state: { bulletins, loading } or undefined; opts: { height(m) → text, locale, date } where `date` is the
  * Forecast tab's day ("YYYY-MM-DD"). A bulletin is shown on the days it holds; another day than today shows the card only
- * when one does. Without a day (the weather sheet) an area with nothing for today shows its next bulletin.
+ * when one does. Without a day (the weather sheet) an area with nothing for today shows the bulletins of its next day.
  */
 export function avalancheCard(place, state, opts, now = Date.now()) {
   const list = state?.bulletins ?? [], tz = place.tz || undefined, today = localDay(now, tz), day = opts.date ?? today;
@@ -156,8 +156,9 @@ export function avalancheCard(place, state, opts, now = Date.now()) {
   let body;
   if (list.length) {
     const shown = [...new Map(list.filter((b) => !b.missing).map((b) => [b.region, b])).values()].flatMap(({ region, name }) => {
-      const of = (from) => from.filter((b) => b.region === region), own = of(onDay);
-      return own.length ? own : (!opts.date && of(live)[0]) || { region, name };
+      const of = (from) => from.filter((b) => b.region === region), own = of(onDay), next = opts.date ? [] : of(live);
+      if (own.length) return own;
+      return next.length ? next.filter((b) => localDay(b.from, tz) === localDay(next[0].from, tz)) : { region, name };
     });
     const levels = shown.filter((b) => b.ratings);
     body = missingHtml(list.filter((b) => b.missing)) + shown.map((b) => `<div class="av-one">${bulletinHtml(b, place, opts, now)}</div>`).join('') + (levels.length ? creditHtml(levels) : '');

@@ -11,6 +11,7 @@ const FAIL_TTL_S = 60;          // after a failure the service is left alone thi
 const TIMEOUT_MS = 8000;
 const MAX_BYTES = 8e6;          // the Swiss file is 2 MB
 const NEXT_MS = 36 * 3600e3;    // tomorrow's bulletin is sent along once it is out
+const MOST = 6;                 // bulletins sent for one region
 const LONGEST_MS = 8 * 864e5;
 const LEVELS = { low: 1, moderate: 2, considerable: 3, high: 4, very_high: 5, no_rating: 0, no_snow: 0 };
 const PARTS = ['all_day', 'earlier', 'later'];
@@ -35,7 +36,7 @@ function entry(region, name, from, to, published, ratings) {
   if (!REGION.test(region) || typeof name !== 'string' || !name || name.length > 120) fail('region');
   if (!(to > from) || to - from > LONGEST_MS) fail('time');
   if (!ratings.length || ratings.length > 8) fail('levels');
-  return { region, name, from, to, published: Number.isFinite(published) ? published : from, ratings };
+  return { region, name, from, to, published: Number.isFinite(published) ? published : null, ratings };
 }
 
 /** One entry, or none when a part of it is not what we know (logged): never half a bulletin. */
@@ -114,18 +115,23 @@ async function entries(feed, url) {
   return list;
 }
 
-/** The region's bulletin that holds now, then the next one within 36 hours: none, one or both. The newest wins. */
+/**
+ * The region's bulletins that hold now or start within 36 hours, by start time. One gives way only to a later issue (by publication
+ * time) for the same start, or to one that holds now as well; without that proof both stay, so the higher level is never hidden.
+ * More than MOST is no answer we understand: no level.
+ */
 export function pick(list, region, now) {
-  const open = (list ?? []).filter((e) => e.region === region && e.to > now && e.from <= now + NEXT_MS).sort((a, b) => a.from - b.from || a.published - b.published);
-  const next = open.find((e) => e.from > now);
-  return [open.findLast((e) => e.from <= now), open.findLast((e) => e.from === next?.from)].filter(Boolean);
+  const open = (list ?? []).filter((e) => e.region === region && e.to > now && e.from <= now + NEXT_MS);
+  const replaced = (e) => open.some((f) => e.published != null && f.published > e.published && (f.from === e.from || (e.from <= now && f.from <= now)));
+  const left = new Map(open.filter((e) => !replaced(e)).map((e) => [JSON.stringify([e.from, e.to, e.ratings]), e]));
+  return left.size > MOST ? [] : [...left.values()].sort((x, y) => x.from - y.from || x.to - y.to);
 }
 
 const respond = (body, maxAge) => new Response(JSON.stringify(body), { headers: { 'content-type': 'application/json', 'cache-control': `public, max-age=${maxAge}` } });
 
 /**
  * { bulletins: [{ region, name, provider, from, to, ratings: [{ level 0-5, above, below, part }] }] }: for every region the
- * mountain lies in, the summit's first, the bulletin that holds now and the next one. No `ratings`: no level is available.
+ * mountain lies in, the summit's first, the bulletins that hold now or start within 36 hours. No `ratings`: no level is available.
  * `missing`: that part lies in a region whose level we may not show. An empty list: no service we may show.
  */
 export async function avalancheResponse(id, now = Date.now(), { names, places } = REGIONS) {
