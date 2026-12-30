@@ -447,7 +447,7 @@ names, colours, joins and ids stay, and what is measured from heights is measure
    wrong way are listed, not turned.
    **Joins that climb now:** the build chose their direction on the old heights. Directions walk one that climbs more than 5 m and
    never use one above 40 m. `reheight.py` marks the map (`climbing` in `resort.json`), and `maps_r2.mjs push` refuses it until each
-   has a decision; the preview works. A person looks at each there and records it in `tools/resorts/<id>.json`:
+   has a decision, and so does Map Studio's Publish (upload the preview again after deciding); the preview works. A person looks at each there and records it in `tools/resorts/<id>.json`:
    - **keep**, when skiers do cross there on foot or with their speed: `"joins_kept": [["trail:#123", "Lift (base)", "why, with the
      date"], ...]`, one line a join, its two ends in the words of the LOOK line (the numbers at the end are the place);
    - **take out**: the same two ends in `drop_links`, a `links` line where the real way runs, build the map again.

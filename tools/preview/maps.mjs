@@ -17,6 +17,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node
 import { join } from 'node:path';
 import { packResort } from '../heights_pack.mjs';
 import { splitGraph } from '../graph_split.mjs';
+import { configOf, forPreview } from '../climbing_joins.mjs';
 import { API, curl, list } from '../r2_api.mjs';
 import { fetchPreview } from './fetch.mjs';
 
@@ -39,7 +40,7 @@ for (const id of ids) {
   const dir = `public/data/${id}`, tmp = join(out, id);
   if (!existsSync(`${dir}/resort.json`)) throw new Error(`${dir}/resort.json not found (node tools/maps_r2.mjs pull ${id})`);
   mkdirSync(tmp, { recursive: true });
-  const { resort: R, graph } = splitGraph(JSON.parse(readFileSync(`${dir}/resort.json`, 'utf8')));   // stamped (#204)
+  const { resort: R, graph } = splitGraph(forPreview(JSON.parse(readFileSync(`${dir}/resort.json`, 'utf8')), configOf(id)));   // stamped (#204)
   writeFileSync(join(tmp, 'graph.json'), JSON.stringify(graph || {}));
   writeFileSync(join(tmp, 'resort.json'), JSON.stringify(R));
   for (const [name, buf] of Object.entries(packResort(dir, R))) writeFileSync(join(tmp, name), buf);

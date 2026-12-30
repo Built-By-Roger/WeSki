@@ -105,11 +105,12 @@ const put = (key, file, type) => {
 // imported only when maps are sent, so that --prebuilt runs none of the app's own code (src/)
 const { packResort } = ids.length ? await import('../heights_pack.mjs') : {};
 const { splitGraph } = ids.length ? await import('../graph_split.mjs') : {};
+const { configOf, forPreview } = ids.length ? await import('../climbing_joins.mjs') : {};
 for (const id of ids) {
   const dir = `public/data/${id}`, tmp = join(out, 'maps', id);
   if (!existsSync(`${dir}/resort.json`)) throw new Error(`${dir}/resort.json not found (node tools/maps_r2.mjs pull ${id})`);
   mkdirSync(tmp, { recursive: true });
-  const { resort: R, graph } = splitGraph(JSON.parse(readFileSync(`${dir}/resort.json`, 'utf8')));   // stamped (#204)
+  const { resort: R, graph } = splitGraph(forPreview(JSON.parse(readFileSync(`${dir}/resort.json`, 'utf8')), configOf(id)));   // stamped (#204)
   writeFileSync(join(tmp, 'graph.json'), JSON.stringify(graph || {}));
   writeFileSync(join(tmp, 'resort.json'), JSON.stringify(R));
   for (const [name, buf] of Object.entries(packResort(dir, R))) writeFileSync(join(tmp, name), buf);

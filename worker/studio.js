@@ -117,6 +117,9 @@ export async function publish(env, id, { now = Date.now(), fetchImpl = fetch, by
   if (!r2.ids.includes(id)) return { error: 'this mountain is kept in git, not R2: it goes live with the first release after its record pull request is merged' };
   const prev = (await listAll(env, `preview/data/${id}/`)).map((o) => ({ key: o.key.slice('preview/data/'.length + id.length + 1), name: o.key.split('/').pop() }));
   if (!prev.some((f) => f.name === 'resort.json')) return { error: 'the rebuilt map is not on the preview' };
+  // marked by tools/reheight.py; the preview upload takes the mark off once every join has a decision (tools/climbing_joins.mjs)
+  const climbing = (await readObj(env, `preview/data/${id}/resort.json`))?.climbing?.length;
+  if (climbing) return { error: `links between runs that go uphill on the new heights still need your decision (${climbing}): ask Claude to list them, say which to keep, and publish once the map is on the preview again` };
   const stamp = stampOf(now);
   const kept = await backupLive(env, id, stamp);
   const written = await copyInto(env, id, `preview/data/${id}/`, prev);

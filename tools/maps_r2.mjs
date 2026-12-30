@@ -22,7 +22,7 @@ import { tmpdir } from 'node:os';
 import { API, curl, list } from './r2_api.mjs';
 import { packResort, isPackedCopy } from './heights_pack.mjs';
 import { splitGraph, joinGraph } from './graph_split.mjs';
-import { settled } from './climbing_joins.mjs';
+import { configOf, settled } from './climbing_joins.mjs';
 import { pullReason, shouldPull, savedState, staleFolders, groupById, olderThanLive } from './r2_fresh.mjs';
 
 const DATA = 'public/data';
@@ -51,8 +51,8 @@ const readState = (id) => { try { return JSON.parse(readFileSync(join(DATA, id, 
 
 /** The map in a folder as it may go live; throws when its climbing joins are not settled. */
 function mapToPush(id) {
-  const cfg = `tools/resorts/${id}.json`, R = JSON.parse(readFileSync(join(DATA, id, 'resort.json'), 'utf8'));
-  try { return settled(R, existsSync(cfg) ? JSON.parse(readFileSync(cfg, 'utf8')) : {}); } catch (e) { throw new Error(`${id}: ${e.message}`, { cause: e }); }
+  const R = JSON.parse(readFileSync(join(DATA, id, 'resort.json'), 'utf8'));
+  try { return settled(R, configOf(id)); } catch (e) { throw new Error(`${id}: ${e.message}`, { cause: e }); }
 }
 
 async function push(id) {

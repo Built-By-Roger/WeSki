@@ -2,6 +2,8 @@
 // live at once, so tools/maps_r2.mjs sends no map before a person has decided about each: "joins_kept" in
 // tools/resorts/<id>.json keeps one, "drop_links" there and a new build take it out (docs/ADDING_MOUNTAINS.md).
 
+import { existsSync, readFileSync } from 'node:fs';
+
 /** The map as it may go live, without the mark. Throws while a marked join has no decision. */
 export function settled({ climbing = [], ...R }, cfg = {}) {
   const open = [], keep = cfg.joins_kept || [];
@@ -18,4 +20,14 @@ export function settled({ climbing = [], ...R }, cfg = {}) {
   }
   if (open.length) throw new Error(`not pushed, joins that climb now are not settled (docs/ADDING_MOUNTAINS.md, "Better heights under a built map"):\n  ${open.join('\n  ')}`);
   return R;
+}
+
+export function configOf(id) {
+  const file = `tools/resorts/${id}.json`;
+  return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {};
+}
+
+/** The map for the preview: any may go there, but only an unsettled one keeps its mark, which stops Map Studio's Publish (worker/studio.js). */
+export function forPreview(R, cfg) {
+  try { return settled(R, cfg); } catch { return R; }
 }

@@ -3,7 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { settled } from '../tools/climbing_joins.mjs';
+import { forPreview, settled } from '../tools/climbing_joins.mjs';
 
 const J = { a: 1, b: 2, up: 6, len: 30, from: ['trail:#7', 'trail:Blue', '60.1,8.1'], to: ['Lift (base)', '60.2,8.2'] };
 const J2 = { ...J, a: 3, from: ['trail:#8', 'trail:Blue', '60.3,8.3'] };
@@ -24,6 +24,11 @@ describe('joins that climb since a map got better heights', () => {
   it('a join taken out by drop_links must be gone from the map', () => {
     expect(() => settled({ climbing: [J] }, { drop_links: [['trail:Blue', 'Lift (base)', why]] })).toThrow('build it again');
   });
+});
+
+it('the preview takes any map, and the mark stays on it only until all is decided', () => {
+  expect(forPreview(R, {})).toEqual(R);
+  expect(forPreview({ id: 'a', climbing: [J] }, { joins_kept: [['trail:#7', 'Lift (base)', why]] })).toEqual({ id: 'a' });
 });
 
 describe('maps_r2.mjs push', () => {
