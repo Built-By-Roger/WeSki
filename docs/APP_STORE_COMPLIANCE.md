@@ -15,8 +15,8 @@ Claude's work, checked against the code and the platforms' published rules; it i
 | Refund policy | `public/legal/refunds.html` | the source |
 | Store privacy answers and iPhone privacy manifest | `docs/STORE_RELEASE.md`, `ios-beta/PrivacyInfo.xcprivacy` | the audit of build 721 |
 
-The legal pages are bundled into the iPhone and Android apps at build time (`npm run build:assets` copies `public/` into the
-app; `ios-beta/prepare.mjs` points their links at the bundled `.html` files), and the website serves the same files. A change
+The legal pages are bundled into the iPhone and Android apps at build time (`npm run build:ios` and `build:android` copy `public/` into
+the app; `tools/phone_build.mjs` points their links at the bundled `.html` files), and the website serves the same files. A change
 to the terms means: edit `terms.html`, bump `TERMS_V` in `src/main.js` to the new date (everyone agrees again on the
 "Before you ski" screen; signed-in agreements are recorded on the server), run `python3 tools/eula_text.py`, paste the new text
 into App Store Connect. `tests/legal.test.js` fails if the date, the EULA text, the route-guidance notice, Apple's minimum
@@ -242,7 +242,7 @@ without the entitlement (the workflow prints a warning) and only the year-of-bir
   - The indemnity covers only deliberate misuse or breaking the law.
   - No arbitration clause and no shortened claim period.
   - Residual risk: a court can still read any clause narrowly. The safety notices (section 3) are the main protection.
-- **About page inside the store apps** (`ios-beta/prepare.mjs`): website prices, Paddle and "add this site to your phone"
+- **About page inside the store apps** ("website only" marks in the page, `tools/phone_build.mjs`): website prices, Paddle and "add this site to your phone"
   are left out, so nothing in the apps points to buying outside the App Store or Google Play (App Review 3.1.1 and 3.1.3).
   The terms and refund policy still describe website purchases. They are legal text with no buy link, which is common.
 

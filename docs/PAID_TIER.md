@@ -213,8 +213,9 @@ Durable Object, SQLite), `worker/index.js` (routes). Phone: `src/account.js`, th
 
 ### Apple in-app purchases (iPhone app, #118, built 2026-11-25)
 
-- Inside the iPhone app every pass is bought through Apple; Paddle's checkout cannot open there (`ios-beta/prepare.mjs`
-  makes `checkout` throw). Products `app.builtbyroger.skiwithme.{day,week,season,crew}`: Day and Week non-renewing,
+- Inside the iPhone app every pass is bought through Apple; Paddle's checkout cannot open there (a phone build
+  leaves it out: `PHONE` in `src/account.js`, `tests/phone-build.test.js`), and no website price shows: a plan has no price until
+  the store answers. Products `app.builtbyroger.skiwithme.{day,week,season,crew}`: Day and Week non-renewing,
   Season and Crew auto-renewing yearly in the group "SkiWithMe Pass" (Crew above Season). Plugin `@capgo/native-purchases`
   (StoreKit 2) in `ios-beta/package.json`; `ios-beta/native.js` exposes `window.SkiWithMeStore` {prices, buy, restore,
   manage}, which `src/account.js` (`nativeStore`, `buyApple`, `restoreApple`) and the pass sheet use. On the web it is

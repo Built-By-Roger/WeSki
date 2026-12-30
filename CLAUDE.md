@@ -74,8 +74,9 @@ document for that subject, and dated notes in the log. Where a note and the code
   Without the maps only Jay Peak is tested and the run prints "maps not downloaded", which fails in CI unless
   `WESKI_NO_MAPS=1` is set on purpose. Agent worktrees under `.claude/` are left out by `vite.config.js`.
 - `npm run lint` fails on any warning (`--max-warnings 0`). `npm run smoke` opens the app in headless Chrome.
-- The checks `ios-prepare` and `android-prepare` fail when `ios-beta/prepare.mjs` no longer matches `src/`: update the
-  matching line there.
+- `npm run build:ios` and `npm run build:android` build the phone apps from the same `src/` (after `npm ci --prefix ios-beta`).
+  What differs is behind `PHONE` in `src/platform.js`. The checks `ios-prepare` and `android-prepare` run them, and fail when
+  Paddle, a website price or the service worker is left in a phone build.
 
 ## The cloud session
 

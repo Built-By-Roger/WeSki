@@ -110,5 +110,5 @@ from the website, so these headers do not reach them. The sign-in pages the Work
 
 Backups (owner, 2026-12-15): the apps' data is in the phone's own backup and moves to a new phone, except the sign-in
 (`docs/PRIVACY_DATA.md`, "Phone backups"; `ios-beta/configure_android.py`, `ios-beta/configure.py`). `useLegacyBridge`
-in `ios-beta/capacitor.config.json` stays: the background location plugin needs it, or location updates stop after five
+in `ios-beta/capacitor.config.js` stays: the background location plugin needs it, or location updates stop after five
 minutes in the background (the plugin's README, "Android").

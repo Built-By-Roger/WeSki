@@ -55,7 +55,7 @@ service takes ordinary requests.
 **Apple's sign-in token** may be renewed at most every 20 minutes and is good for an hour, so `Accounts` keeps one for 40 minutes
 and every mountain of the evening uses it (`powder_apns`).
 
-**The build switch.** `PHONE_PUSH` = `on` (a GitHub repository variable) makes `ios-beta/prepare.mjs` add the Capacitor plugin,
+**The build switch.** `PHONE_PUSH` = `on` (a GitHub repository variable) makes `ios-beta/capacitor.config.js` add the Capacitor plugin,
 `configure.py` the entitlement and the hand-over of the phone's address, `configure_android.py` the icon. Without it the plugin is
 not in the app at all. For Android the variable counts only when the secret `GOOGLE_SERVICES_JSON` is there too. For the iPhone
 the signing step leaves the entitlement out, with a warning, when the profile does not carry it; the app then works, but
