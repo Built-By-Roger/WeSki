@@ -645,3 +645,35 @@ snapshot (a missed day). The app checks it again (`src/forecast/snowpack.js`: `v
 **Checked on 2026-12-16's analysis:** Park City summit 67 cm against the Thaynes Canyon SNOTEL station (2,822 m) 71 cm;
 Stowe 0 cm at base and summit against Mount Mansfield SCAN 0 in at 06:00 UTC (it then rose to 5 in by the evening).
 
+
+## Avalanche bulletins (#1055)
+
+Terms read on 2026-12-30 on the providers' own pages. Rule: a level is shown only when the published terms clearly allow
+reuse in a commercial app. "No" and "unclear" get a link to the official site and nothing else.
+
+| Provider | Terms | Reuse in a commercial app | In the app |
+| --- | --- | --- | --- |
+| SLF (Switzerland, Liechtenstein) | [CC BY 4.0, visible credit that links www.slf.ch](https://www.slf.ch/en/services-and-products/slf-data-service/) | Yes | Level |
+| avalanche.report (Tyrol, South Tyrol, Trentino, Carinthia) | [CC BY 4.0, "including for commercial purposes"](https://avalanche.report/more/open-data): name the service, link, say what was changed, no endorsement, own User-Agent. Other services' bulletins on that site and the EAWS icons are excluded | Yes | Level |
+| AINEVA (Piedmont, Aosta Valley, Lombardy, Veneto, Friuli Venezia Giulia) | [CC BY 4.0, owned by the regional services](https://bollettini.aineva.it/content/more/open-data/en.html) | Yes | Level |
+| NVE, Varsom (Norway) | [NLOD, credit "Varsler fra Snøskredvarslingen i Norge og www.varsom.no"](https://api.nve.no/doc/snoeskredvarsel/) | Yes | Level |
+| Val d'Aran (lauegi.report), Aragon (aludes.aragon.es) | CC BY 4.0 in the sites' own source | Yes | Not built (few mountains, another format) |
+| Météo-France | Archive: [Licence Ouverte 2.0](https://www.data.gouv.fr/datasets/archive-des-bulletins-avalanches). The [live service](https://www.data.gouv.fr/dataservices/api-bulletin-avalanche) states no licence and needs an account and a key | Unclear | Link |
+| Avalanche Canada | [Written consent](https://avalanche.ca/terms-of-use), [sharing policy](https://avalanche.ca/data-sharing-policy) | No | Link |
+| avalanche.org (US National Avalanche Center and local centres) | [All rights reserved, no licence](https://avalanche.org/purpose-liability/); the [API notes](https://github.com/NationalAvalancheCenter/Avalanche.org-Public-API-Docs) give usage advice only | Unclear | Link |
+| CAIC (Colorado) | [Written permission](https://avalanche.state.co.us/terms-use) | No | Link to avalanche.org |
+| Bavaria | [Permission needed, links welcome](https://lawinenwarndienst.bayern.de/impressum/) | No | Link |
+| Salzburg, Styria, Upper and Lower Austria, Vorarlberg | They repeat avalanche.report's text, which names only avalanche.report's own addresses | Unclear | Link |
+| SAIS (Scotland) | [Copyright notice only](https://www.sais.gov.uk/credits/) | Unclear | Link |
+| Sweden, Slovakia, Iceland, New Zealand | Not read | Unclear | Link |
+
+**Region of a mountain:** `tools/avalanche_regions.mjs` finds the summit and base inside the official region outlines and
+writes `worker/avalanche-regions.json`. Outlines: [EAWS regions](https://gitlab.com/eaws/eaws-regions), CC0 1.0, and NVE's
+own (NLOD). A summit in a region whose service we may not show gets no level.
+
+**Asking:** `GET /api/avalanche/<id>`, only for an id in that file. One file covers a country or province, so all its
+mountains share one copy in Cloudflare's cache, asked again after 10 minutes (one minute after a failure), with a limit of 8 seconds and
+8 MB. A bulletin with a level, height or time we do not know is dropped whole: "not available", never a guess.
+
+**Live check (2026-12-30, from the build machine, not from Cloudflare):** all four services answered. Ten Swiss regions (Jura and
+lowlands) had no bulletin that day, so mountains there say "not available". The connection to SLF failed once and worked on the next try.

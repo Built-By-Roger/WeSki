@@ -234,7 +234,7 @@ needed. When one is merged it is part of `main`, and after the merge the others 
   "test-site" until it is merged (the test site then keeps its previous version).
 
 It holds the newest `main` and the features being tried, so it is ahead of the live site until the next release: a mountain that is merged but not
-released shows there. Weather (`/api/weather`) and history (`/api/history/<id>`) run the test site's own code since #555,
+released shows there. Weather (`/api/weather`), history (`/api/history/<id>`) and the avalanche level (`/api/avalanche/<id>`) run the test site's own code since #555,
 with no stores (so no recording, and no MeteoSwiss ranges there), the second models from R2 `preview/forecast/models/` and
 the SNODAS snow estimate from `preview/forecast/snow/` (#562).
 Still passed on to the live site, read-only: forecasts and resort status, so a change to that server code, and the resort

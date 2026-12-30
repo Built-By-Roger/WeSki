@@ -2,7 +2,7 @@
 // {0}, {1}… are filled in by the app (a name, a number). Keep the numbers stable: change the
 // English text of a number only together with every language file.
 // Used only through t() in code (spoken directions, step text): never matched against page text.
-export const CODE_ONLY = [[135, 138], [177, 188], [567, 598], [804, 999], [2764, 2765], [2900, 2999], [3000, 3099]];
+export const CODE_ONLY = [[135, 138], [177, 188], [567, 598], [804, 999], [2764, 2765], [2900, 2999], [3000, 3099], [3600, 3639]];
 // Names of badges, which a run or a lift may have too ("Explorer"): translated only through t().
 export const CODE_NAMES = [[2911, 2938]];
 export default {
@@ -1833,6 +1833,31 @@ export default {
   3504: "Show less",
   3505: "Comparing totals is for people 18 and over.",
   3506: "Weather at the summit. A score with ~ is an estimate for a day further ahead.",
+  3600: "Avalanche danger",
+  3601: "Level 1 of 5: low",
+  3602: "Level 2 of 5: moderate",
+  3603: "Level 3 of 5: considerable",
+  3604: "Level 4 of 5: high",
+  3605: "Level 5 of 5: very high",
+  3606: "No level given",
+  3607: "The official service gives no level for this area right now. That does not mean it is safe.",
+  3608: "Above {0}",
+  3609: "Below {0}",
+  3610: "Above the treeline",
+  3611: "Below the treeline",
+  3612: "All heights",
+  3613: "first part of the day",
+  3614: "later in the day",
+  3615: "Area: {0}",
+  3616: "Valid from {0} until {1}",
+  3617: "For terrain outside the marked runs. On the mountain, the resort’s signs and ski patrol decide.",
+  3618: "The official level is not available right now. Check the official bulletin before you leave the marked runs.",
+  3619: "We do not show the level for this area. Read the official bulletin before you leave the marked runs.",
+  3620: "Full bulletin",
+  3621: "Official bulletin: {0}",
+  3622: "From the official bulletin by {0} ({1}). We show its danger level only.",
+  3623: "Loading the official avalanche level…",
+  3624: "Webcams on the resort’s website",
   3507: "Credits and information",
   3508: "Signs at the lifts and ski patrol always win.",
   3509: "No ski score yet",

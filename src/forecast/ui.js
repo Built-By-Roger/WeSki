@@ -5,6 +5,8 @@ import { loadCatalog, searchResorts, sameName, resortFor, canForecast, hasHeight
 import { VIEW_KEY, loadList, saveList, syncList, add, insertAt, sortRows, scoredDay, topPickId, closeCallIds } from './watchlist.js';
 import { loadHistory, loadWeather } from '../weather.js';
 import { snowDepthCard } from './snowdepth.js';
+import { avalancheSlot } from '../avalanche.js';
+import { webcamLink } from '../webcams.js';
 import { createPinScreen } from './pinscreen.js';
 import { setupGrid } from './gridkeys.js';
 import { createTripScreen } from './tripscreen.js';
@@ -88,6 +90,7 @@ const noteShown = (n) => (n.code === 'NT_VERY_COLD' ? { ...n, params: [fmtTemp(n
 const fmtSnow = (cm) => (imperial() ? `${(cm / 2.54).toFixed(cm < 25.4 ? 1 : 0)} in` : `${Math.round(cm)} cm`);
 const fmtAmount = (cm) => (imperial() ? `${Math.round(cm / 2.54)} in` : `${Math.round(cm)} cm`);
 const fmtRain = (mm) => (imperial() ? `${(mm / 25.4).toFixed(1)} in` : `${Math.round(mm)} mm`);
+const fmtAlt = (m) => (imperial() ? `${Math.round(m * 3.28084).toLocaleString(locale())} ft` : `${Math.round(m).toLocaleString(locale())} m`);
 const fmtVis = (m) => (m == null ? '–' : imperial() ? `${(m / 1609.34).toFixed(m < 1609 ? 1 : 0)} mi` : `${(m / 1000).toFixed(m < 1000 ? 1 : 0)} km`);
 
 // ---------- loading
@@ -587,11 +590,13 @@ export function sheetDay(arg) {
       + (free ? '' : /* safe: the card escapes every value (src/forecast/outlookcard.js) */ outlookCard(forecast.weather?.outlook, near.at(-1) ?? dates.at(-1), { snow: fmtSnow, rain: fmtRain, temp: fmtTemp, day: fmtShortDate }));
     notes = dayNotes(resort, forecast, day);
   }
+  // the official avalanche level is safety information: there on a locked day and without a forecast too (#1055)
+  const extras = /* safe: both escape every value (src/avalanche.js, src/webcams.js) */ avalancheSlot(resort, { height: fmtAlt, locale: locale(), date: arg.date }) + webcamLink(resort.id);
   const hours = forecast ? ageHoursOf(forecast.at) : 0;
   const foot = forecast ? `<div class="wx-foot fc-foot"><div class="grow"><b>${ageLine(forecast)}</b>${isStale(hours) || forecast.serverStale ? `<br>${t('Some forecasts are older than usual.')}` : ''}</div><button class="btn" data-act="fc-refresh">${esc(fc.updating ? t('Updating…') : online() ? t('Refresh') : t('Refresh when online'))}</button></div>${credits([forecast])}` : '';
   return [resort.name, `${fc.dayFrom === 'trip' ? back('fc-trip-back', 'Plan a trip') : back('fc-home', 'Forecast')}${offlineBanner()}
     <p class="fc-dateline"><b>${esc(fmtLongDate(arg.date))}</b><br><span class="sub">${esc(t('Times are local to the mountain ({0}).', resort.tz))}</span></p>
-    ${stepper}${bellHtml(resort, true)}${body}${notes || dayNotes(resort)}${foot}`, false];
+    ${stepper}${bellHtml(resort, true)}${body}${extras}${notes || dayNotes(resort)}${foot}`, false];
 }
 
 // ---------- S3 add a mountain
