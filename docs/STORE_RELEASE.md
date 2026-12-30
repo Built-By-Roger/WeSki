@@ -280,6 +280,12 @@ is a transfer the user starts and expects, which Google does not count as sharin
 (only with a group, a report or map help) and Other user-generated content. Crash logs are not optional (there is no
 switch for the error notes).
 
+**When notifications are switched on** (#1057, `docs/POWDER_ALERTS.md`; not before): Apple: Device ID becomes **Linked: Yes** (the
+notification address is kept with the signed-in device), still App Functionality, no tracking; Other Data Types also covers the picked mountains and the
+amount of snow. Change `NSPrivacyCollectedDataTypeLinked` of DeviceID in `ios-beta/PrivacyInfo.xcprivacy` to true in the same
+release. Google: Device or other IDs and Other actions also cover it (optional); Apple and Google deliver as our service providers,
+so "shared" stays none. "No push SDK" above then no longer holds for Android (Firebase Cloud Messaging, without Analytics).
+
 - **Tracking (Apple) / data shared with third parties for advertising (Google):** No. No ads, nothing sold.
 - **Encrypted in transit:** Yes. **Can people ask for deletion:** Yes: in the app (More → account → Delete my account)
   and by email to hello@builtbyroger.app.

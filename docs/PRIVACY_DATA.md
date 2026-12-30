@@ -367,7 +367,7 @@ App functionality; Name and Other User Content cover the display name and the lo
 The terms (dated 2026-12-13, `TERMS_V`) say that directions in a group follow its creator's pass. For groups, store answers and `ios-beta/PrivacyInfo.xcprivacy` stayed
 as they were: email, name, location, user ID and other user content were already declared as linked.
 
-## Powder alerts (#1020, 2026-12-29)
+## Powder alerts (#1020, 2026-12-29; phone apps #1057)
 
 Opt-in, for pass holders, never pre-ticked. The choices (mountains, amount of snow, what was already told) stay on the
 phone, and so does the check when the app is opened. Only while the second switch, "Notification the evening before", is on
@@ -378,11 +378,15 @@ account, when the address stops working, and when the pass has ended (at the nex
 Switched off without signal, the phone asks again until the server has answered. The browser maker's push service
 (Google, Apple, Mozilla or Microsoft) delivers the message: it sees the address, time and size, not the encrypted content.
 
-**To do before the release with #1020:** the privacy policy must list this record and those four services
-(`public/legal/privacy.html`: the "Account" row, "Who else receives data", the choices list; it now also says the forecast
-watchlist stays on the phone, which is not so for mountains picked for a notification). `docs/DATA_PROTECTION_ASSESSMENT.md` says "no notifications to come back"
-under Minors: reword it. The phone apps send none of this, so the store answers and the iPhone's manifest stay as they are
-until notifications are built there.
+**In the phone apps (#1057, 2026-12-30): applies once an owner has switched it on** (`docs/POWDER_ALERTS.md`, "The phone apps");
+until then the apps send none of this. The same record, with Apple's or Google's device token as the address, plus the text
+the message is made from: title and sentence in the app's language, language, units and the picked mountains' names. Same
+switch, same deletion; the token also goes when Apple or Google says it is dead. Apple (APNs) or Google (Firebase Cloud
+Messaging) delivers the message and can read it: mountain, snow, day. No position. On Android, Google's messaging library is in
+the app only then; it makes its address when the skier switches the notification on, not before. Google Analytics is not in it.
+
+The privacy policy lists all of this, website and apps, as applying from the day it is switched on. The store answers change on
+that day: `docs/STORE_RELEASE.md`, "When notifications are switched on".
 
 ## Groups
 

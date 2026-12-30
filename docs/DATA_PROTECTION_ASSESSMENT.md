@@ -31,6 +31,11 @@ Not processed: no sale of data, no targeted advertising, no profiling for decisi
 SDKs. Saved ski days and their tracks never leave the phone. The settings kept with a signed-in account (#488, 2026-12-15: rider look, name,
 language, units, display and route choices, data-sharing switches) carry no location.
 
+Powder alerts as notifications (#1020 on the website, #1057 in the phone apps; **applies once switched on**) use no location either.
+The server keeps the device's notification address, the mountains picked and the amount of snow, and for the phone apps the
+message's words, language and units. A picked mountain says where someone may want to ski, not where they are. Apple or Google can
+read a message sent to a phone app. Opt-in, and deleted with the switch, the sign-out, the account or the end of the pass.
+
 ## Benefits
 
 - **To the skier and their group:** finding friends on a large mountain; meeting up; directions to a friend or meeting point;
@@ -92,7 +97,9 @@ language, units, display and route choices, data-sharing switches) carry no loca
 - Where we do know a user is a minor (the store signal), we do not sell their data, do not use it for targeted advertising
   and do not profile them; we do none of these for anyone.
 - Minors' location is collected only for features they turn on themselves, and only for as long as the feature needs it.
-- Nothing in the app is designed to make people use it longer: no streaks, no notifications to come back, no infinite feed.
+- Nothing in the app is designed to make people use it longer: no streaks, no infinite feed, no notifications meant to bring them
+  back. The one notification (powder alerts, #1020 and #1057; applies once an owner switches it on) is off until the skier picks
+  mountains and an amount of snow, comes at most once per snowfall, and carries nothing about the person.
 - **Open point.** The 2023 amendments may also require a visible signal to a minor while their precise location is being
   collected. The app shows the group's sharing state, and the phone shows its own location indicator while location is in
   use. We judge that enough for now. Recheck when the store signal is in wide use.

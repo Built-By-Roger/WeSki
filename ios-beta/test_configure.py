@@ -133,5 +133,35 @@ class BackupStep(unittest.TestCase):
         self.assertNotRegex(text, r'exclude domain="(file|database|sharedpref|external)"')
 
 
+
+# Powder alerts as notifications (#1057): everything native waits for the build switch PHONE_PUSH.
+class PushStep(unittest.TestCase):
+    def test_app_delegate_hands_over_the_address_once(self):
+        scope = {"re": re, "Path": Path}
+        exec(SOURCE[SOURCE.index("PUSH_ADDRESS = "):SOURCE.index("\nif PUSH:\n    hand_over")], scope)
+        for name, text in delegates():
+            with self.subTest(name), tempfile.TemporaryDirectory() as d:
+                f = Path(d) / "AppDelegate.swift"
+                f.write_text(text)
+                scope["hand_over_push_address"](f)
+                scope["hand_over_push_address"](f)
+                out = f.read_text()
+                self.assertEqual(out.count("name: .capacitorDidRegisterForRemoteNotifications, object: deviceToken"), 1)
+                self.assertEqual(out.count("name: .capacitorDidFailToRegisterForRemoteNotifications, object: error"), 1)
+                self.assertEqual(out.count("{"), out.count("}"))
+                self.assertIn("didFinishLaunchingWithOptions", out)
+
+    def test_nothing_native_without_the_switch(self):
+        android = (HERE / "configure_android.py").read_text()
+        self.assertIn('PUSH = os.environ.get("PHONE_PUSH") == "on"', SOURCE)
+        self.assertRegex(SOURCE, r'if PUSH:\n    entitlements\["aps-environment"\] = "production"')
+        self.assertRegex(SOURCE, r"\nif PUSH:\n    hand_over_push_address\(")
+        self.assertLess(android.index('if os.environ.get("PHONE_PUSH") == "on":'), android.index("com.google.firebase"))
+        package = json.loads((HERE / "package.json").read_text())
+        # Capacitor builds in what "dependencies" lists; prepare.mjs moves the plugin there when the switch is on
+        self.assertNotIn("@capacitor/push-notifications", package["dependencies"])
+        self.assertRegex(package["optionalDependencies"]["@capacitor/push-notifications"], r"^\d+\.\d+\.\d+$")
+
+
 if __name__ == "__main__":
     unittest.main()

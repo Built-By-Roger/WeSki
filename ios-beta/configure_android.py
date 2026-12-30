@@ -92,6 +92,19 @@ assert text.count("</manifest>") == 1
 for line in PERMISSIONS:
     if '"' + line.split('"')[1] + '"' not in text:
         text = text.replace("</manifest>", "    " + line + "\n</manifest>")
+# Powder alerts as notifications (#1057): only when an owner has switched PHONE_PUSH on and given Google's file
+# (android-beta.yml). A one-colour icon, as Android asks, and no address made at Google before the skier switches them on.
+if os.environ.get("PHONE_PUSH") == "on":
+    assert text.count("</application>") == 1
+    text = text.replace("</application>", """    <meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@drawable/ic_push" />
+        <meta-data android:name="firebase_messaging_auto_init_enabled" android:value="false" />
+    </application>""")
+    (res / "drawable").mkdir(exist_ok=True)
+    (res / "drawable/ic_push.xml").write_text("""<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M1,20 L9,5 L13,12.5 L15.5,8.5 L23,20 Z" />
+</vector>
+""")
 manifest.write_text(text)
 
 strings = res / "values/strings.xml"
