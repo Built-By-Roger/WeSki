@@ -72,7 +72,7 @@ FREE FOR EVERYONE NOW
 SNOW AND WEATHER
 • Map layers: new snow, snow or rain, freezing level, temperature and wind, coloured on the 3D mountain. Today is free
 • With a pass: the days ahead, steepness, and sun and shade
-• With a pass: a rough outlook for up to 15 days
+• With a pass: 15 days of forecast, the later ones estimated
 • With a pass: powder alerts. Pick your mountains and an amount, and see when fresh snow is coming as you open the app
 
 YOUR SKI DAYS
