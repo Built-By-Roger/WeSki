@@ -1365,3 +1365,4 @@ html.tablet #layers, html.tablet #layer-panel { left: calc(var(--side) + 12px); 
 .cmp i { display: inline-block; width: 11px; height: 11px; margin-right: 7px; border-radius: 50%; }
 .card > .rowf + .seg { margin-top: 12px; }
 .daypic { display: block; height: min(45vh, 520px); max-width: 100%; aspect-ratio: 9 / 16; margin: 4px auto 14px; border-radius: 18px; box-shadow: 0 6px 24px rgba(0, 0, 0, .35); }
+#sheet-body .daypic ~ a.btn { color: var(--teal-ink); text-decoration: none; } #sheet-body .daypic ~ a.btn.alt { color: var(--ink); } #dv-bar { display: block; margin: 14px 0 18px; }

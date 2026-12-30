@@ -293,12 +293,21 @@ window.SkiWithMeReview = {
   request: () => Promise.race([AppReview.requestReview(), new Promise((_, no) => setTimeout(() => no(new Error('review timeout')), 8000))]),
 };
 
-// The picture of a ski day (#1015, src/daypic.js). Android's web view has no share sheet and cannot save a download, so our
+// The picture (#1015, src/daypic.js) and the video (#1026, src/dayvideo.js) of a ski day. Android's web view has no share sheet and cannot save a download, so our
 // own small plugin (ios-beta/SharePicturePlugin.java, added by configure_android.py) opens the phone's. The iPhone's web
 // view has navigator.share, which src/daypic.js uses by itself.
 if (ANDROID) {
   const sharePicture = registerPlugin('SharePicture');
-  window.SkiWithMeShare = { /** Resolves once the share sheet is open. */ picture: data => sharePicture.share({data}) };
+  const PIECE = 1 << 20;   // base64 letters handed over at a time (a multiple of 4): a video is too long for one message
+  let last = Promise.resolve();   // one file at a time, so that the pieces of two never mix
+  const send = async (data, type) => {
+    for (let at = 0; at < data.length; at += PIECE) await sharePicture.add({data: data.slice(at, at + PIECE), type, first: at === 0});
+    return sharePicture.share({type});
+  };
+  window.SkiWithMeShare = {
+    /** data: the file in base64, type: image/jpeg or video/mp4. Resolves once the share sheet is open. */
+    picture(data, type) { return (last = last.catch(() => {}).then(() => send(data, type))); },
+  };
 }
 
 // Phone sensors (#552): the barometer, motion activity, the phone's heading and the battery, from our own small plugin

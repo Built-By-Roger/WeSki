@@ -16,8 +16,8 @@ info.update({
     "NSLocationAlwaysAndWhenInUseUsageDescription": "Keep recording runs and updating your group during an active ski session while your screen is locked.",
     # motion sensors (#552, ios-beta/PhoneSensorsPlugin.swift): the barometric altimeter and motion activity
     "NSMotionUsageDescription": "Use the barometer and your motion (standing, walking, driving) for steadier vertical, quicker lift and run detection, and to leave walking and driving out of your ski stats. It stays on your phone.",
-    # "Save Image" in the share sheet of the picture of a day (src/daypic.js): add only, the app never reads photos
-    "NSPhotoLibraryAddUsageDescription": "Save the picture of your ski day to your photos.",
+    # "Save Image" or "Save Video" in the share sheet of a ski day (src/daypic.js, src/dayvideo.js): add only, the app never reads photos
+    "NSPhotoLibraryAddUsageDescription": "Save a picture or video of your ski day to your photos.",
     "UIBackgroundModes": ["location"],
     "ITSAppUsesNonExemptEncryption": False,
     "CFBundleShortVersionString": version,
