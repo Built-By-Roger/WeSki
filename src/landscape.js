@@ -5,8 +5,10 @@
 
 export const TILE = 256;
 // The soft noise and the tree tops cover four and two times the ground, at the same sharpness, so the same spot does not
-// come back in rows (Connor, 2026-12-30). Laid out once, in the worker: a pixel still takes a single read of each.
+// come back in rows (Connor, 2026-12-30). Laid out once, in the worker, so that costs a pixel nothing; what bends the
+// ground (wideNoise in the shader) costs it four more small reads of the noise at detail 1 and 2.
 const NOISE = TILE * 4, CROWN = TILE * 2;
+const WIDE_MIP = 3, WIDE = NOISE >> WIDE_MIP;   // the small copy of the noise that bends the ground, and its size
 
 /** The same numbers on every phone and every time, so a mountain always looks the same. */
 function random(seed) {
@@ -230,11 +232,20 @@ vec4 rockAt(vec3 p, float lean, vec2 size, vec2 side, vec3 dx, vec3 dy) {
   return textureGrad(uRock, (p.xy + vec2(p.y * lean, 0.0)) / size, (dx.xy + vec2(dx.y * lean, 0.0)) / size, (dy.xy + vec2(dy.y * lean, 0.0)) / size) * side.x
        + textureGrad(uRock, (p.zy - vec2(p.y * lean, 0.0)) / size, (dx.zy - vec2(dx.y * lean, 0.0)) / size, (dy.zy - vec2(dy.y * lean, 0.0)) / size) * side.y;
 }
+// The noise's small copy, blended here and not by the graphics chip: a chip blends in about 256 steps, and the ground is
+// moved so far by this that each step would be a jump of up to a metre, cutting tree tops into strips close up.
+vec4 wideNoise(highp vec2 uv) {
+  highp vec2 at = uv * ${WIDE}.0 - 0.5, f = fract(at);
+  ivec2 a = ivec2(floor(at)), b = (a + 1) & ${WIDE - 1};
+  a &= ${WIDE - 1};
+  return mix(mix(texelFetch(uNoise, a, ${WIDE_MIP}), texelFetch(uNoise, ivec2(b.x, a.y), ${WIDE_MIP}), f.x),
+             mix(texelFetch(uNoise, ivec2(a.x, b.y), ${WIDE_MIP}), texelFetch(uNoise, b, ${WIDE_MIP}), f.x), f.y);
+}
 vec3 fullLand(vec3 p, vec3 n, float forest, float water, float bare, vec3 relief, float calm) {
   vec2 q = vec2(p.x, -p.z), qr = mat2(0.8, 0.6, -0.6, 0.8) * q;
   // The ground the patterns are laid on is bent gently with one very wide noise, so that no two copies of them line up or
   // look alike (bent harder, the trees look combed). The same at every distance: nothing changes while zooming.
-  vec4 wide = textureLod(uNoise, q / 56000.0 + 0.37, 3.0);
+  vec4 wide = wideNoise(q / 56000.0 + 0.37);
   vec2 bend = (wide.rg - 0.5) * 1000.0;
   q += bend; qr += bend.yx;
   vec4 big = texture2D(uNoise, q / 4520.0), mid = texture2D(uNoise, qr / 1148.0);

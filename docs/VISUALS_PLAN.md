@@ -173,7 +173,9 @@ Rules it keeps:
   same all over the mountain, and the thick forest close by is away on the steepness and sun layers.
 - **No shimmer, no visible repeat.** The patterns are three pictures made in the worker (`patterns`, the same on every
   phone): noise 1024 pixels, tree tops 512, rock 256. The random layout is worked out there once, not per pixel (patches
-  turned and blended in the shader took twice as long), and `bend` shifts every copy a little differently, at all distances alike. Each fades to its average before a pixel covers more than it can show. A new pattern needs the
+  turned and blended in the shader took twice as long), and `bend` shifts every copy a little differently, at all
+  distances alike (`wideNoise` blends it by hand: the chip's own blending moves in steps that cut tree tops into strips
+  close up). Each fades to its average before a pixel covers more than it can show. A new pattern needs the
   same: one that repeats every few pixels shows as a woven grid over the whole mountain.
 - **Plain on slow phones.** `QUALITY` `detail`: 2 everything; 1 (step 1) without the finest patterns and the thick forest
   close by; 0 (steps 2 and 3, battery saver) plain snow, forest and rock colours, returned before any pattern is read, with

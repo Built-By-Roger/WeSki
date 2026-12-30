@@ -1,6 +1,6 @@
 // The landscape's pure parts: the ground's patterns, the shape of the land, and the thick forest close to the camera.
 import { describe, it, expect, vi } from 'vitest';
-import { TILE, noiseTile, crownTile, rockTile, reliefMap, softwareGpu } from '../src/landscape.js';
+import { TILE, LANDSCAPE_GLSL, noiseTile, crownTile, rockTile, reliefMap, softwareGpu } from '../src/landscape.js';
 import { cellTrees, NearForest, CELL, SIDE, PER_CELL, CLEAR } from '../src/nearforest.js';
 import { prepInput, prepTerrain, prepBuffers, groundFields } from '../src/terrainprep.js';
 import { SkiMap } from '../src/map.js';
@@ -33,6 +33,18 @@ describe('ground patterns', () => {
       }
       expect(Math.abs(same / all)).toBeLessThan(0.3);   // 1 where the same picture comes round again
     }
+  });
+  it('the ground is bent without jumps: the wide noise is blended in the shader, not in the 256 steps of a graphics chip', () => {
+    const [, body] = LANDSCAPE_GLSL.match(/vec4 wideNoise\(highp vec2 uv\) \{([^]*?)\n\}/);
+    expect(LANDSCAPE_GLSL).toMatch(/vec4 wide = wideNoise\([^;]+;\s+vec2 bend = \(wide\.rg - 0\.5\) \* [\d.]+;/);
+    expect(body).not.toMatch(/texture(2D|Lod|Grad)?\(/);
+    // the size it counts in and wraps at is that of the copy it reads, or the ground would tear where the noise comes round
+    const mips = [...body.matchAll(/texelFetch\(uNoise, .+?, (\d)\)/g)].map((m) => Number(m[1]));
+    expect(mips).toHaveLength(4);
+    expect(new Set(mips).size).toBe(1);
+    const size = Math.sqrt(noiseTile().length / 4) / 2 ** mips[0];
+    expect(Number(body.match(/uv \* (\d+)\.0/)[1])).toBe(size);
+    expect([...body.matchAll(/&=? (\d+)/g)].map((m) => Number(m[1]))).toEqual([size - 1, size - 1]);
   });
 });
 
