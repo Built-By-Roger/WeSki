@@ -916,6 +916,10 @@ textarea.field { resize: vertical; font: inherit; }
 .fc-tripranking { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 10px; }
 .fc-tripcard { border: 1.5px solid var(--edge2); border-radius: 14px; padding: 10px 12px; }
 .fc-tripcard h4 { margin: 0 0 4px; font-size: 17px; }
+.run-facts dl { margin: 0 0 8px; }
+.run-facts dl > div { display: flex; justify-content: space-between; gap: 14px; padding: 7px 0; border-top: 1px solid var(--edge2); font-size: 15px; }
+.run-facts dl > div:first-child { border-top: 0; }
+.run-facts dt { color: var(--muted); } .run-facts dd { margin: 0; font-weight: 700; text-align: right; }
 .fc-tripfacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin: 8px 0 4px; }
 .fc-tripfacts dt { font-size: 12px; font-weight: 700; color: var(--muted); }
 .fc-tripfacts dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
@@ -1361,3 +1365,4 @@ html.tablet #layers, html.tablet #layer-panel { left: calc(var(--side) + 12px); 
 .cmp i { display: inline-block; width: 11px; height: 11px; margin-right: 7px; border-radius: 50%; }
 .card > .rowf + .seg { margin-top: 12px; }
 .daypic { display: block; height: min(45vh, 520px); max-width: 100%; aspect-ratio: 9 / 16; margin: 4px auto 14px; border-radius: 18px; box-shadow: 0 6px 24px rgba(0, 0, 0, .35); }
+#sheet-body .daypic ~ a.btn { color: var(--teal-ink); text-decoration: none; } #sheet-body .daypic ~ a.btn.alt { color: var(--ink); } #dv-bar { display: block; margin: 14px 0 18px; }

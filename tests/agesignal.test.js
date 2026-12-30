@@ -1,5 +1,7 @@
-import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ageFromRange, mergeAge, minorFromRange, minorFromYear, isMinor, AGE_GATES } from '../src/agesignal.js';
+import * as acct from '../src/account.js';
 
 describe('store age signals', () => {
   it('reads Apple and Google answers', () => {
@@ -41,5 +43,48 @@ describe('under 18 (comparing totals)', () => {
     expect(isMinor(minorFromYear(2009, now), now + 366 * 86400e3)).toBe(null);
     expect(isMinor(minorFromYear(1990, now), now + 3 * 366 * 86400e3)).toBe(false);
     expect(isMinor(null)).toBe(null);
+  });
+});
+
+describe('an answer under 13 given without a signal (src/main.js)', () => {
+  afterEach(() => vi.unstubAllGlobals());
+  const main = readFileSync('src/main.js', 'utf8');
+  const cut = (from, to) => { const i = main.indexOf(from), j = main.indexOf(to, i); if (i < 0 || j < 0) throw new Error(`not in src/main.js: ${from}`); return main.slice(i, j); };
+  /** main.js's own stopUnder13 and the start of the app that waits for the account, on the real src/account.js and a made-up server. */
+  function phone(kept) {
+    const server = { online: true, signedIn: true }, store = new Map(Object.entries(kept));
+    vi.stubGlobal('localStorage', { getItem: () => null, setItem() {}, removeItem() {} });
+    vi.stubGlobal('fetch', async (url) => {
+      if (!server.online) throw new TypeError('Failed to fetch');
+      if (url === '/api/auth/signout') server.signedIn = false;
+      return new Response(JSON.stringify(url === '/api/me' ? { signedIn: server.signedIn } : {}));
+    });
+    const prefs = { get: (k, d) => store.get(k) ?? d, set: (k, v) => store.set(k, v) };
+    const none = () => {}, soon = async () => {};
+    const { stop, start } = new Function('prefs', 'acct', 'S', 'leaveGroup', 'afterPassChange', 'TERMS_V', 'settingSync', 'tidyMaps', 'watchPassEnd', 'renderAcctChip', 'renderSheet', 'powder',
+      `${cut('async function stopUnder13(', '/** True when the person may go on')}
+      return { stop: stopUnder13, start() { ${cut('const acctReady =', '\n')} return ${cut('acctReady.then(finishUnder13)', ';')}; } };`)(
+      prefs, { ...acct, syncConsent: soon }, {}, async () => {}, () => acct.refreshMe(), 'v', { sync: soon }, none, none, none, none, { sync: soon });
+    return { server, store, stop, start };
+  }
+  it('signs the account out at the next start with a signal', async () => {
+    const { server, stop, start } = phone({ ageGate: 'under' });
+    await acct.refreshMe();
+    server.online = false;
+    await stop(); await start();
+    expect(acct.signedIn()).toBe(true);
+    server.online = true;
+    await start();
+    expect([server.signedIn, acct.signedIn()]).toEqual([false, false]);
+  });
+  it('leaves a child in the parent\'s family group, and everyone 13 or over signed in', async () => {
+    const group = { code: 'ABC', kid: true }, child = phone({ ageGate: 'under', group });
+    await child.start();
+    expect(child.store.get('group')).toEqual(group);
+    for (const ageGate of ['ok', null]) {
+      const { server, start } = phone({ ageGate });
+      await start();
+      expect([server.signedIn, acct.signedIn()]).toEqual([true, true]);
+    }
   });
 });

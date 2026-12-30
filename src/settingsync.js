@@ -44,6 +44,7 @@ export const SETTINGS = {
   trackNoteOff: bool,
   showFps: bool,
   fps120: bool,
+  landscape: bool,
   smoothEdges: (v) => (v === null ? null : bool(v)),
   // data-sharing choices: map help, lift waits, and whether the map-help question was answered
   contrib: stamp(null),

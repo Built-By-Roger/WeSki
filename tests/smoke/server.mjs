@@ -411,6 +411,16 @@ try {
   await anna.locator('#sheet [data-act="kid-remove"]').click();
   await until(kid, 'the child to be out of the group', () => !globalThis.window.skiwithme.group);
   await until(anna, 'the child to be gone from Anna\'s group', () => !globalThis.window.skiwithme.group?.state?.members.some((m) => m.name === 'Sparrow'));
+
+  step = 'an age under 13 answered while in a group';
+  await groupOpen(ben);
+  await ben.evaluate(() => { globalThis.localStorage.removeItem('weski:minor'); globalThis.localStorage.setItem('weski:contrib', '1'); });
+  await ben.locator('#sheet label.switch:has(#f-compare)').click();
+  await ben.locator('#f-birthyear').selectOption(String(new Date().getFullYear() - 10), { timeout: 15000 });
+  await ben.locator('#modal [data-act="age-go"]').click();
+  await until(ben, 'Ben to be sent to a parent and out of the group', () => /Ask a parent or guardian/.test(globalThis.document.querySelector('#modal:not(.hidden)')?.textContent) && !globalThis.window.skiwithme.group && !globalThis.window.skiwithme.sharing
+    && ['group', 'contrib', 'compare'].every((k) => globalThis.localStorage.getItem(`weski:${k}`) === 'null'));
+  await until(anna, "Ben to be gone from Anna's group", () => !globalThis.window.skiwithme.group?.state?.members.some((m) => m.name === 'Ben'));
 } catch (e) {
   problems.push(`stopped at "${step}": ${e.message}`);
   for (const [name, page] of Object.entries(people)) await page.screenshot({ path: `${SHOT_DIR}/failure-${name}.png` }).catch(() => {});

@@ -113,8 +113,8 @@ describe('totals for a group', () => {
 
   const setUp = () => {
     const store = new Map(), out = [], g = { code: 'ABCDEF', status: 'online', skew: 0, state: { members: [{ id: 'me', name: 'Ann' }] }, client: { send: (m) => { out.push(m); return true; } } };
-    const box = { g, out, live: null, c: null, store };
-    box.c = createCompare({ minor: () => false, prefs: { get: (k, d) => store.get(k) ?? d, set: (k, v) => store.set(k, v) }, group: () => box.g, myId: () => 'me', place: () => ALPS, days: () => [], live: () => box.live, fmtVert: (m) => `${m} m` });
+    const box = { g, out, live: null, c: null, store, age: false };
+    box.c = createCompare({ age: () => box.age, prefs: { get: (k, d) => store.get(k) ?? d, set: (k, v) => store.set(k, v) }, group: () => box.g, myId: () => 'me', place: () => ALPS, days: () => [], live: () => box.live, fmtVert: (m) => `${m} m` });
     return box;
   };
   it('sends nothing until switched on, then at most once a minute, and takes it back when switched off', () => {
@@ -141,9 +141,24 @@ describe('totals for a group', () => {
     expect(b.out.at(-1)).toEqual({ t: 'totals', on: false });
     vi.useRealTimers();
   });
+  it('sends only for a known adult: with the age unknown, totals are taken back and the card stays, switched off', () => {
+    for (const [age, shown] of [[null, true], [true, false]]) {
+      const b = setUp();
+      b.c.set(true);
+      b.g.state.members[0].totals = { ...b.out[0], at: Date.now() };
+      b.age = age;
+      b.c.sync();
+      expect(b.out.slice(1), `age ${age}`).toEqual([{ t: 'totals', on: false }]);
+      delete b.g.state.members[0].totals;
+      b.c.sync(Date.now() + 2 * SEND_EVERY_MS);
+      expect(b.out).toHaveLength(2);
+      expect(b.c.card().includes('id="f-compare"')).toBe(shown);
+      expect(b.c.card()).not.toMatch(/ checked/);
+    }
+  });
   it('looks at the days at most once a minute, also while nothing changes', () => {
     const b = setUp(), days = vi.fn(() => []);
-    b.c = createCompare({ minor: () => false, prefs: { get: () => 'ABCDEF', set() {} }, group: () => b.g, myId: () => 'me', place: () => ALPS, days: () => [], live: () => { days(); return null; }, fmtVert: String });
+    b.c = createCompare({ age: () => false, prefs: { get: () => 'ABCDEF', set() {} }, group: () => b.g, myId: () => 'me', place: () => ALPS, days: () => [], live: () => { days(); return null; }, fmtVert: String });
     b.c.sync(0 + SEND_EVERY_MS);
     b.g.state.members[0].totals = { ...b.out[0], at: 0 };
     for (let s = 1; s <= 600; s++) b.c.sync(SEND_EVERY_MS + s * 1000);

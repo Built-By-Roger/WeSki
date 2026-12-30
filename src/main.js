@@ -5,7 +5,7 @@ import { fetchHeights, fetchCanopy, fetchLandcover } from './heights.js';
 import { sameBuild, gridChanged, sharedClosures, takeClosures } from './mapstamp.js';
 import { repairEdges } from './seam.js';
 const noZ16 = new Set();
-import { trailAt, hereNow, unlistedNote } from './ontrail.js';
+import { trailAt, hereNow } from './ontrail.js';
 import { matchProblem, problemsAt, sentByMe, reportExtras, replyExtras } from './reportmatch.js';
 import { daySummary, blockedPlaces, contribBody } from './contrib.js';
 import { liftWaits, waitRows, currentWaits, waitJustNow, liftKey } from './waits.js';
@@ -14,12 +14,13 @@ import { loadLiveStatus, matchLive, shutIds, counts as liveCounts, STATE_LABEL, 
 import { getOff, Guide, Speaker } from './voice.js';
 import { Tracker, LiftSense, computeStats, smoothSpeed, ST } from './tracker.js';
 import { MotionLock } from './motionlock.js';
-import { TEST_TOOLS, savedTestMode, savedSimFree } from './testtools.js';
+import { TEST_TOOLS, savedTestMode, savedSimFree, savedFullLandscape } from './testtools.js';
 import { esc, hexColor, groupCode } from './safetext.js';
 import { avatarSvg } from './riderpic.js';
 import { stepColor, stepLevel, overWarning, wayOnWarning, noWayOnWarning, walkNote } from './routesteps.js';
 import { pocketOffered, removePocket } from './pocket.js';
 import { inPhoneApp } from './platform.js';
+import { createDayVideo, dayPath } from './dayvideo.js';
 import { createDayFiles } from './dayfilesui.js';
 import { ticksDue } from './ticks.js';
 import { closeDay } from './dayend.js';
@@ -52,6 +53,7 @@ import { createDayPicture, trackParts } from './daypic.js';
 import { loadWeather, loadHistory as loadSnowHistory, describeCode, hourIndex, skiNotes } from './weather.js';
 import { COMING_SOON } from './resorts.js';
 import { Clouds } from './clouds.js';
+import { runCard, runRating, ratingNotes, pinPieces } from './runcard.js';
 import { dragPanel, dragStops } from './drag.js';
 import { parseLook, lookString, shownLook, funUnlocked, hasFun, isBasic, SKIN, HAIR_COLORS, LENS, HAT_COLORS, PANTS, GEAR, HEADS, HAIRS, OUTFITS, TOPPERS, EYES, BACKS } from './look.js';
 import { t, getLang, setLang, initialLang, watchPage, onLangChange, LANGS } from './i18n.js';
@@ -138,6 +140,7 @@ const S = {
   simFree: savedSimFree(),   // "Simulate free tier": lasts until the app is closed, so a pass never stays hidden by mistake
   showFps: prefs.get('showFps', false),
   fps120: prefs.get('fps120', false),
+  landscape: prefs.get('landscape', true),
   smooth: prefs.get('smoothEdges', null),   // antialiasing: null = the default (on)
   me: null,                 // {x, y, lat, lon, heading, acc, t}
   pose: new RidePose(),     // skiing or standing, for the rider's figure (src/ridepose.js)
@@ -174,11 +177,12 @@ const badges = createBadges({
   changed: () => { if (['history', 'session', 'badges'].includes(S.sheet)) renderSheet(); compare.sync(); },
 });
 const compare = createCompare({
-  minor: () => isMinor(prefs.get('minor', null)) === true,
+  age: () => isMinor(prefs.get('minor', null)),
   prefs, group: () => S.group, myId: () => myId(), place: () => S.place, days: () => badges.days(), fmtVert: (m) => fmtVert(m),
   live: () => (S.session && S.tracker ? sessionSummary({ ...S.session, stats: S.tracker.stats }, S.place) : null),
 });
 const dayPicture = createDayPicture({ data: (id) => dayPictureData(id), redraw: () => { if (S.sheet === 'daypic') renderSheet(); }, toast: (m) => toast(m, 5000), inApp: inPhoneApp() });
+const dayVideo = createDayVideo({ data: (id) => dayVideoData(id), redraw: () => { if (['dayvideo', 'session'].includes(S.sheet)) renderSheet(); }, back: (id) => openSheet('session', id), toast: (m) => toast(m, 5000), say: (m) => say($('#sr-status'), m), awake: (on) => { S.filming = on; return on ? wakeLock() : releaseWake(); }, inApp: inPhoneApp() });
 prefs.set('profile', S.profile, true);   // made by the app, not the skier's change (#488)
 
 // ---------- settings that follow the account (#488, src/settingsync.js): signed in, a change is sent to the account
@@ -198,7 +202,7 @@ function settingsArrived(keys) {
     S.group?.client.updateProfile(S.group.state?.kid && S.group.client.profile?.name ? { ...S.profile, name: S.group.client.profile.name } : S.profile);
     if (S.me && S.map?.me) S.map.setMe({ ...S.map.me, avatar: myAvatar(), color: S.profile.color });
   }
-  for (const [k, f] of [['units', 'units'], ['maxDiff', 'maxDiff'], ['uphill', 'uphill'], ['voice', 'voice'], ['unofficial', 'unofficial'], ['showFps', 'showFps'], ['fps120', 'fps120'], ['smoothEdges', 'smooth']]) {
+  for (const [k, f] of [['units', 'units'], ['maxDiff', 'maxDiff'], ['uphill', 'uphill'], ['voice', 'voice'], ['unofficial', 'unofficial'], ['showFps', 'showFps'], ['fps120', 'fps120'], ['smoothEdges', 'smooth'], ['landscape', 'landscape']]) {
     if (has(k)) S[f] = prefs.get(k, S[f]);
   }
   if (has('units')) S.map?.setUnits(S.units);
@@ -364,13 +368,13 @@ function initMap(id) {
     const heights = new Uint16Array(buf);
     repairEdges(heights, resort.grid.nx, resort.grid.ny);   // a few maps have a broken outermost row (src/seam.js)
     // the ground's heavy set-up runs in a background worker, so the screen does not freeze while it is worked out
-    const prep = await SkiMap.prepare(resort, { h: heights });
+    const prep = await SkiMap.prepare(resort, { h: heights }, { landscape: S.landscape });
     if (mapBuild !== build) return;
     while (mapGate) { await mapGate.p; if (mapBuild !== build) return; }   // see holdMapBuild
     // built a step at a time, a frame drawn between steps, so the globe and clouds never freeze (SkiMap.create)
     const geo = new Geo(resort, heights);
     const map = await SkiMap.create($('#map'), resort, geo, sur ? new Uint16Array(sur) : null, canopy,
-      { prep, antialias: smoothEdges(), landcover, cancelled: () => mapBuild !== build, paused: !!globe });
+      { prep, antialias: smoothEdges(), landscape: S.landscape, fullLandscape: savedFullLandscape(prefs), landcover, cancelled: () => mapBuild !== build, paused: !!globe });
     if (!map) return;
     const q0 = S.map?.q || 0;   // keep the quality step the phone settled on at the last resort
     if (S.map) {                              // leaving the previous mountain
@@ -583,6 +587,7 @@ async function boot() {
   const kidLink = childCode(new URLSearchParams(location.search).get('child'));
   if (kidLink) history.replaceState(null, '', location.pathname);
   const ageChecked = storeAgeCheck().catch(() => {});
+  acctReady.then(finishUnder13).catch(() => {});
   // opened from a powder notification (public/sw.js): the Forecast, over the start screen or the map
   const q = new URLSearchParams(location.search), alertTap = q.get('open') === 'forecast';
   if (alertTap) history.replaceState(null, '', location.pathname);
@@ -1788,21 +1793,31 @@ function askLiftWaits() {
 const AGE_GATED = new Set(['create-group', 'join-group', 'start-join-go', 'signin-start', 'signin-provider', 'link-start', 'report-send', 'report-reply', 'fb-send']);
 const AGE_MIN = 13;
 /** Where the law makes the App Store or Google Play share the person's age range (Texas SB 2420; ios-beta/native.js
- *  sets window.SkiWithMeAge), the store's answer decides ahead of the year-of-birth question. A store's "under 13"
- *  closes the same features, and stops what this phone was still sending: the group is left, map help switched off and
- *  the account signed out on this phone. The website has no store signal and keeps the question alone. */
+ *  sets window.SkiWithMeAge), the store's answer decides ahead of the year-of-birth question. Either answer
+ *  "under 13" closes the same features, and stops what this phone was still sending (stopUnder13): the group is left, map
+ *  help switched off and the account signed out on this phone. The website has no store signal and keeps the question alone. */
 async function storeAgeCheck() {
   const store = await window.SkiWithMeAge?.check().catch(() => null);
   const minor = window.SkiWithMeAge?.minor;
-  if (minor === true || minor === false) prefs.set('minor', { minor, at: Date.now() });
+  if (minor === true || minor === false) keepMinor({ minor, at: Date.now() });
   if (!store) return;
   prefs.set('ageGate', mergeAge(prefs.get('ageGate', null), store));
-  if (store !== 'under') return;
+  if (store === 'under') await stopUnder13();
+}
+/** Under 18 or not, kept with when it was learned. Comparing totals is for adults: a minor's choice is not kept. */
+function keepMinor(answer) {
+  prefs.set('minor', answer);
+  if (answer.minor) prefs.set('compare', null);
+}
+/** An "under 13", from the store or the year of birth, stops what this phone was still sending. */
+async function stopUnder13() {
   prefs.set('contrib', null); prefs.set('contribW', false);
   // a child in their parent's family group stays in it: the parent agreed to that (#534)
   if (!prefs.get('group', null)?.kid) { prefs.set('group', null); if (S.group) await leaveGroup(false).catch(() => {}); }
   if (acct.signedIn()) { await acct.signOut().catch(() => {}); await afterPassChange().catch(() => {}); }
 }
+/** Signing out needs a signal: an "under 13" given without one is finished at the next start, once the account is known. */
+async function finishUnder13() { if (prefs.get('ageGate', null) === 'under' && acct.signedIn()) await stopUnder13(); }
 /** True when the person may go on; otherwise asks (then calls `then` if 13 or over) or explains, and returns false. */
 function ageOk(then) {
   const a = prefs.get('ageGate', null);
@@ -1850,10 +1865,10 @@ function askMapHelp() {
 let lock = null;
 async function wakeLock() {
   // Keep the screen awake while tracking/sharing: iOS stops web GPS when the screen locks.
-  if (!(S.tracker || S.crumbRec || S.nav || (S.group && S.sharing)) || document.visibilityState !== 'visible') return;
+  if (!(S.tracker || S.crumbRec || S.nav || S.filming || (S.group && S.sharing)) || document.visibilityState !== 'visible') return;
   try { if (!lock || lock.released) lock = await navigator.wakeLock?.request('screen'); } catch { /* not supported / denied */ }
 }
-function releaseWake() { if (!(S.tracker || S.crumbRec || S.nav || (S.group && S.sharing))) { lock?.release?.().catch(() => {}); lock = null; } }
+function releaseWake() { if (!(S.tracker || S.crumbRec || S.nav || S.filming || (S.group && S.sharing))) { lock?.release?.().catch(() => {}); lock = null; } }
 
 // ---------- sessions (solo tracking and group sessions)
 function startSession(kind) {
@@ -2557,12 +2572,7 @@ function describeSpot(x, y, acc) {
   const bits = [`Elevation ${fmtVert(S.geo.elev(x, y))}`];
   if (best) {
     bits.unshift(`<span class="${runCss(S.resort, best.t)}">${runSym(S.resort, best.t)}</span> On ${esc(runName(best.t) || 'a connector trail')}${best.t.glade ? ' (glade)' : ''}`);
-    if (best.t.u) bits.push('Rating not in the map data: shown as a guess');
-    if (best.t.raised) bits.push('Rating raised: steeper than its OpenStreetMap rating');
-    else if (!best.t.ok && !S.resort.sources.ratings) bits.push('Rating not yet checked against the resort’s own list');
-    const unl = unlistedNote(best.t);
-    if (unl) bits.push(esc(unl));
-    if (best.t.unof) bits.push('Not on the resort’s trail map: rating unconfirmed, may be ungroomed or unpatrolled');
+    bits.push(...ratingNotes(S.resort, best.t));
     const tag = (k, name) => `<span class="zn" style="--zn-l:${ZONES[k].ink};--zn-d:rgb(${ZONES[k].rgb})">${ZONES[k].sym} ${esc(name || ZONES[k].name)}</span>`;
     const tz = best.t.z || (best.t.slow ? 'slow' : null);
     if (tz) bits.push(tag(tz));
@@ -2706,6 +2716,7 @@ function openSheet(name, arg, back = false) {
   // remember the button that opened the panel, to put the focus back there when it closes
   if (wasHidden) { const a = document.activeElement; S.sheetOpener = a && a !== document.body && !$('#sheet').contains(a) ? a : null; }
   if (isForecastSheet(S.sheet) && !isForecastSheet(name)) fcUi?.onClose();
+  if (S.sheet === 'dayvideo' && name !== 'dayvideo') dayVideo.close();
   if (!back) {
     const top = S.sheetBack.at(-1);
     if (wasHidden || isForecastSheet(name)) S.sheetBack = [];                // the Forecast has its own "‹" control
@@ -2716,7 +2727,7 @@ function openSheet(name, arg, back = false) {
   }
   S.sheet = name; S.sheetArg = arg;
   if (fresh) { S.sheetHtml = null; S.sheetTitle = null; $('#sheet-title').textContent = ''; $('#sheet-body').scrollTop = 0; }
-  const tab = { group: 'group', customize: 'group', track: 'track', history: 'history', session: 'history', badges: 'history', daypic: 'history', more: 'more', routeprefs: 'more', advanced: 'more', closures: 'more', pass: 'more', privacy: 'more', report: 'more', forecast: 'forecast', fcday: 'forecast', fcadd: 'forecast', fcedit: 'forecast', fcpin: 'forecast', fctrip: 'forecast' }[name];
+  const tab = { group: 'group', customize: 'group', track: 'track', history: 'history', session: 'history', badges: 'history', daypic: 'history', dayvideo: 'history', more: 'more', routeprefs: 'more', advanced: 'more', closures: 'more', pass: 'more', privacy: 'more', report: 'more', forecast: 'forecast', fcday: 'forecast', fcadd: 'forecast', fcedit: 'forecast', fcpin: 'forecast', fctrip: 'forecast' }[name];
   if (tab) S.tab = tab;
   $('#sheet').classList.remove('hidden');
   renderSheet();
@@ -2729,6 +2740,7 @@ function openSheet(name, arg, back = false) {
 }
 function closeSheet() {
   if (isForecastSheet(S.sheet)) fcUi?.onClose();
+  if (S.sheet === 'dayvideo') dayVideo.close();
   $('#sheet').classList.remove('over-start');
   S.buyAfter = null; S.groupAfter = false;
   S.sheet = null; S.tab = 'map'; S.sheetBack = [];
@@ -2770,7 +2782,7 @@ function renderAcctChip() {
 function renderSheet() {
   renderAcctChip();
   if (!S.sheet) return;
-  const fn = { group: sheetGroup, track: sheetTrack, history: () => badges.onHistory(sheetHistory()), session: sheetSession, badges: () => badges.sheet(), daypic: () => dayPicture.sheet(), more: sheetMore, legend: sheetLegend, place: sheetPlace, steps: sheetSteps, closures: sheetClosures, livestatus: sheetLiveStatus, weather: sheetWeather, routeprefs: sheetRoutePrefs, advanced: sheetAdvanced, search: sheetSearch, customize: sheetCustomize, pass: sheetPass, privacy: sheetPrivacy, report: sheetReport, safety: sheetSafety, sos: sheetSos, ...fcUi?.sheets }[S.sheet];
+  const fn = { group: sheetGroup, track: sheetTrack, history: () => badges.onHistory(sheetHistory()), session: sheetSession, badges: () => badges.sheet(), daypic: () => dayPicture.sheet(), dayvideo: () => dayVideo.sheet(), more: sheetMore, legend: sheetLegend, place: sheetPlace, steps: sheetSteps, closures: sheetClosures, livestatus: sheetLiveStatus, weather: sheetWeather, routeprefs: sheetRoutePrefs, advanced: sheetAdvanced, search: sheetSearch, customize: sheetCustomize, pass: sheetPass, privacy: sheetPrivacy, report: sheetReport, safety: sheetSafety, sos: sheetSos, ...fcUi?.sheets }[S.sheet];
   const [title, html, small] = fn(S.sheetArg);
   const body = $('#sheet-body'), keep = body.scrollTop, same = S.sheetTitle === title && S.sheetLang === getLang(), infoOpen = same && !!body.querySelector('.info-fold')?.open;
   S.sheetTitle = title; S.sheetLang = getLang();
@@ -3098,6 +3110,7 @@ function sheetSession(id) {
     <button class="btn" data-act="replay" data-id="${esc(s.id)}" ${s.points.length < 2 || s.origin ? 'disabled' : ''}>▶ Replay on map</button>
     ${statGrid(s.stats, false)}
     ${s.points.length > 1 && !s.origin ? `<button class="btn outline" data-act="daypic" data-id="${esc(s.id)}">${t('Picture of the day')}</button>` : ''}
+    ${/* safe: made in src/dayvideo.js from our own texts */ dayVideo.button(s)}
     ${/* safe: made in src/badgesui.js from our own texts */ badges.dayCard(s.id)}
     ${liftLines(s)}
     <div class="card"><h3>Runs</h3>${runs || '<p class="sub">No complete runs in this session.</p>'}</div>
@@ -3118,6 +3131,16 @@ function dayPictureData(id) {
 }
 
 const skiDayOf = (s) => new Date(s.start).toLocaleDateString('en-CA');
+
+/** What the video of a saved day shows (src/dayvideo.js): the picture's facts and track, on the 3D map. */
+function dayVideoData(id) {
+  const s = (S.history || []).find((x) => x.id === id), d = dayPictureData(id), src = S.resort?.sources || {};
+  if (!d || !S.map) return null;
+  return { ...d, map: S.map, site: siteOrigin().replace(/^https?:\/\//, ''), path: dayPath(s.points, s.stats, S.resort), totals: [s.stats.vert, s.stats.runCount, s.stats.skiDist],
+    facts: (vert, runs, dist) => [[t('Vertical'), ...vertParts(vert)], [t('Runs'), runs], [t('Distance'), ...distParts(dist)]],
+    credit: [src.map, src.map?.includes('OpenStreetMap') && 'openstreetmap.org/copyright', src.landcover, src.terrain, src.surround].filter(Boolean).join(' · '),
+    colour: S.profile.color, rider: ({ x, y, lift }) => ({ avatar: myAvatar(), lift: lift ? liftAt(x, y) : null }) };
+}
 
 /** "How was it?" on a saved day: optional, asked once per mountain and day, sent without identity, place or time of day. */
 function feedbackCard(s) {
@@ -3611,7 +3634,9 @@ function sheetAdvanced() {
       ${L('fps120', 'Off: the map moves at up to 60 frames a second, which keeps the phone cooler and the battery going. On: up to 120 on screens that support it.')}
       <div class="divide"></div>
       <div class="rowf"><div class="grow"><h4>Smooth edges</h4><div class="sub">Softens jagged edges on the 3D map. Applies the next time you open a mountain.</div></div><label class="switch"><input type="checkbox" id="f-smooth" ${smoothEdges() ? 'checked' : ''} /><i></i></label></div>
-      ${L('smooth', 'Off by default on very sharp screens, where jagged edges are hard to see and smoothing them costs the most speed. Turn it off if the map feels slow; turn it on if edges look jagged.')}</div>
+      ${L('smooth', 'Off by default on very sharp screens, where jagged edges are hard to see and smoothing them costs the most speed. Turn it off if the map feels slow; turn it on if edges look jagged.')}
+      <div class="divide"></div>
+      <div class="rowf"><div class="grow"><h4>Real landscape</h4><div class="sub">Rock, snow, forest and ice as they look in winter. Turn it off if the map feels slow. Applies the next time you open a mountain.</div></div><label class="switch"><input type="checkbox" id="f-landscape" ${S.landscape ? 'checked' : ''} /><i></i></label></div></div>
     ${TEST_TOOLS ? `<div class="card"><div class="rowf"><div class="grow"><h4>Simulated location</h4>${S.testMode ? `<span class="pill sim" style="margin:2px 0 6px">${ICON.sim}Simulated location</span>` : ''}<div class="sub">${S.testMode ? 'Tap the map to place your simulated position.' : 'Try sharing and rerouting away from the mountain.'}</div></div><label class="switch"><input type="checkbox" id="f-test" ${S.testMode ? 'checked' : ''} /><i></i></label></div>
       ${L('sim', 'Tap the map, then “Put me here”. Sharing, directions and tracking then use that spot instead of GPS. Turn this off to go back to real GPS.')}
       <div class="divide"></div>
@@ -3651,12 +3676,14 @@ function liveSummary() {
   return [c.lifts.all && t('{0} of {1} lifts open', c.lifts.open, c.lifts.all), c.trails.all && t('{0} of {1} runs open', c.trails.open, c.trails.all)].filter(Boolean).join(' · ') || t('Status not clear');
 }
 
+/** What to know before relying on the status: always in view. */
+const liveCaution = (st) => esc(t(st.source === 'liftradar' ? 'From LiftRadar (CC BY 4.0), which collects the resort’s own reports, matched to the map by name. It is read a few times a day, so it can be hours behind. Signs at the lifts and ski patrol always win.' : 'Signs at the lifts and ski patrol always win.'));
 /** Where the status comes from, with the credits a source asks for (LiftRadar is CC BY 4.0: it and the site it read). */
 function liveSource(st) {
   if (st.source !== 'liftradar') return esc(t('From the resort’s own status feed (mtnpowder.com), matched to the map by name. Signs at the lifts and ski patrol always win.'));
   const credit = st.credit?.length ? st.credit : [{ name: 'LiftRadar', url: 'https://liftradar.eu/' }];
   const links = credit.map((c) => `<a href="${esc(c.url)}" target="_blank" rel="noopener" translate="no">${esc(c.name)}</a>`).join(', ');
-  return `${esc(t('From LiftRadar (CC BY 4.0), which collects the resort’s own reports, matched to the map by name. It is read a few times a day, so it can be hours behind. Signs at the lifts and ski patrol always win.'))} ${esc(t('Credits'))}: ${links}`;
+  return `${esc(t('Credits'))}: ${links}`;
 }
 
 function sheetLiveStatus() {
@@ -3679,7 +3706,7 @@ function sheetLiveStatus() {
       <div class="divide"></div>
       <div class="rowf"><div class="grow"><h4>Plan directions around the resort’s closures</h4><div class="sub">Off by default: a lift or run the resort reports closed is drawn grey, but directions still use it unless you switch this on. Your own closures always count.</div></div><label class="switch"><input type="checkbox" id="f-live-route" ${liveInRoutes() ? 'checked' : ''} /><i></i></label></div></div>
     <div class="card"><h3>Lifts</h3>${list(st.lifts, 'lift')}<h3 style="margin-top:14px">Runs</h3>${list(st.trails, 'trail')}</div>
-    <p class="note">${t('Signs at the lifts and ski patrol always win.')}</p><p data-info="live">${liveSource(st)}</p>${back}`];
+    <p class="note">${liveCaution(st)}</p><p data-info="live">${liveSource(st)}</p>${back}`];
 }
 
 function sheetLegend() {
@@ -3755,7 +3782,7 @@ function searchResults() {
   const me = S.me && S.me.inBounds && Date.now() - S.me.t < 60000 ? S.me : null;
   const rows = orderItems(hit, q, me);
   const head = filtered ? `<p class="found">${rows.length === 1 ? t('1 found') : t('{0} found', rows.length)}${me ? ' · ' + t('nearest first') : ''}</p>` : '';
-  return head + rows.slice(0, 80).map(({ it: i, d }) => { const m = i.k !== 'trail' && placeTr(i.name); return `<button class="srow" data-act="search-go" data-k="${esc(i.k)}" data-v="${esc(i.v)}">${/* safe: made in searchIndex from our own signs */ i.badge}<span class="grow"><b translate="no">${esc(i.name)}</b>${m ? `<small class="means" translate="no">(${esc(m)})</small>` : ''}<small>${esc(i.sub)}${me && Number.isFinite(d) ? ` · ${fmtDist(d)}` : ''}</small></span><i>›</i></button>`; }).join('');
+  return head + rows.slice(0, 80).map(({ it: i, d }) => { const m = i.k !== 'trail' && placeTr(i.name); return `<button class="srow" data-act="search-go" data-k="${esc(i.k)}" data-v="${esc(i.v)}" data-name="${esc(i.name)}">${/* safe: made in searchIndex from our own signs */ i.badge}<span class="grow"><b translate="no">${esc(i.name)}</b>${m ? `<small class="means" translate="no">(${esc(m)})</small>` : ''}<small>${esc(i.sub)}${me && Number.isFinite(d) ? ` · ${fmtDist(d)}` : ''}</small></span><i>›</i></button>`; }).join('');
 }
 function sheetSearch() {
   return [`Search ${S.place.name}`, `<label class="search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 21 21"/></svg><input id="f-search" type="search" placeholder="Lodges, runs, lifts, food…" value="${esc(S.searchQ || '')}" autocomplete="off" autocorrect="off" spellcheck="false" /></label>
@@ -3776,20 +3803,20 @@ function searchFilter(act, v) {
   if (act !== 'sf-open') $('#sheet-body')?.scrollTo?.(0, 0);
 }
 /** Show a search result: frame it on the map and offer directions to it. */
-function searchGo(k, v) {
+function searchGo(k, v, found) {
   if (k === 'poi') {
     const p = S.resort.pois[+v];
     S.map.focus(p.x, p.y, 650);
     openSheet('place', { type: 'poi', id: p.id });
     return;
   }
-  let pts = [], x, y, name;
+  let pts = [], x, y, name, ids;
   if (k === 'trail') {
     const ts = v.split(',').map((i) => S.resort.trails[+i]);
     for (const t of ts) pts.push(...t.pts);
     // directions go to the top of the run, where you would start skiing it
     const top = ts.reduce((a, b) => (b.top > a.top ? b : a));
-    [x, y] = [top.pts[0], top.pts[1]]; name = top.name;
+    [x, y] = [top.pts[0], top.pts[1]]; name = found || top.name; ids = [top, ...ts.filter((r) => r !== top)].map((r) => r.id);
   } else if (k === 'park') {
     const p = S.resort.parks[+v];
     pts = p.pts; [x, y] = [p.pts[0], p.pts[1]]; name = p.name;
@@ -3798,7 +3825,7 @@ function searchGo(k, v) {
     pts = l.pts; [x, y] = [l.pts[0], l.pts[1]]; name = l.name;   // a lift starts at its bottom station
   }
   S.map.fit(pts);
-  S.pin = { x, y, name, kind: k };
+  S.pin = { x, y, name, kind: k, ...(ids && { ids }) };
   S.map.setPin(S.pin);
   openSheet('place', { type: 'pin' });
 }
@@ -3815,17 +3842,19 @@ function sheetPlace(ev) {
   if (ev.type === 'friend') {
     const f = friends().find((m) => m.id === ev.id);
     if (!f) return [t('Friend'), '<p class="sub">No longer in the group.</p>', true];
-    return [f.name, `<div class="rowf"><div class="dot" style="width:48px;height:48px;border-radius:50%;background:${hexColor(f.color)}22;display:grid;place-items:center">${riderPic(f.avatar, f.color)}</div><div class="grow"><div class="sub ${f.stale ? 'warn-ink' : ''}">${!f.sharing ? 'Sharing paused' : f.stale ? 'Location is stale' : 'Live'} · last updated ${fmtAge(f.age)}</div><div class="sub">${describeSpot(f.x, f.y, f.acc)}</div></div></div><button class="btn go" data-act="nav-friend" data-id="${esc(f.id)}">Directions to ${esc(f.name)}</button>${memberSafety(f)}`, true];
+    return [f.name, `<div class="rowf"><div class="dot" style="width:48px;height:48px;border-radius:50%;background:${hexColor(f.color)}22;display:grid;place-items:center">${riderPic(f.avatar, f.color)}</div><div class="grow"><div class="sub ${f.stale ? 'warn-ink' : ''}">${!f.sharing ? 'Sharing paused' : f.stale ? 'Location is stale' : 'Live'} · last updated ${fmtAge(f.age)}</div><div class="sub">${/* safe: describeSpot escapes the names in it */ describeSpot(f.x, f.y, f.acc)}</div></div></div><button class="btn go" data-act="nav-friend" data-id="${esc(f.id)}">Directions to ${esc(f.name)}</button>${memberSafety(f)}`, true];
   }
   if (ev.type === 'meet') {
     const m = S.map.meet, canMeet = S.group && !S.group.state?.kid && !S.group.state?.waiting;
     return [m?.name || t('Meeting point'), `<p class="sub">Shared meeting point${S.group?.state?.meet ? ` set by ${esc(S.group.state.meet.by)}` : ''}</p><button class="btn go" data-act="nav-meet">Directions</button>${canMeet ? '<button class="btn alt" data-act="clear-meet">Clear meeting point</button>' : ''}`, true];
   }
   const p = S.pin;
-  const where = p.kind === 'trail' ? `Top of the run · Elevation ${fmtVert(S.geo.elev(p.x, p.y))}` : p.kind === 'lift' ? `Bottom of the lift · Elevation ${fmtVert(S.geo.elev(p.x, p.y))}` : describeSpot(p.x, p.y);
+  const found = pinPieces(S.resort, p), rated = runRating(S.resort, found), run = found[0] || (p.kind ? null : trailAt(S.resort, p.x, p.y)?.t);
+  const where = p.kind === 'trail' ? [...rated.signs, 'Top of the run', `Elevation ${fmtVert(S.geo.elev(p.x, p.y))}`, ...rated.notes].join(' · ') : p.kind === 'lift' ? `Bottom of the lift · Elevation ${fmtVert(S.geo.elev(p.x, p.y))}` : describeSpot(p.x, p.y);
   const pm = p.name && placeTr(p.name);
   const canMeet = S.group && !S.group.state?.kid && !S.group.state?.waiting;
-  return [p.name || t('Dropped pin'), `${pm ? `<p class="means" translate="no">(${esc(pm)})</p>` : ''}<p class="sub">${where}</p><button class="btn go" data-act="nav-pin">Directions${passBadge()}</button>
+  return [p.name || t('Dropped pin'), `${pm ? `<p class="means" translate="no">(${esc(pm)})</p>` : ''}<p class="sub">${/* safe: our own words, signs and escaped notes */ where}</p><button class="btn go" data-act="nav-pin">Directions${passBadge()}</button>
+    ${run ? /* safe: escaped in src/runcard.js */ runCard({ resort: S.resort, geo: S.geo, place: S.place, run, ...(found.length && { name: p.name, above: found }), fmt: { dist: fmtDist, height: fmtVert, dur: fmtDur, clock: radarClock } }) : ''}
     ${canMeet ? '<button class="btn alt" data-act="meet-here">Make this the group meeting point</button>' : ''}
     ${S.testMode ? '<button class="btn alt" data-act="sim-here">Put me here (test mode)</button>' : ''}
     <button class="btn alt" data-act="remove-pin">Remove pin</button>
@@ -3984,12 +4013,16 @@ function playFrame(now) {
   requestAnimationFrame(playFrame);
 }
 
-function stopReplay() {
-  const sid = S.player?.sid;
+/** End the replay and leave the open panel as it is. */
+function endReplay() {
   S.player = null;
   document.body.classList.remove('playing');
   $('#player').classList.add('hidden');
   S.map.setTrack(null); S.map.setPlayhead(null);
+}
+function stopReplay() {
+  const sid = S.player?.sid;
+  endReplay();
   if (sid) openSheet('session', sid);
   renderChrome();
 }
@@ -4149,6 +4182,7 @@ function onInput(e) {
   else if (t.id === 'f-saver' && e.type === 'change') { prefs.set('saver', t.checked); applySaver(); }
   else if (t.id === 'f-compare' && e.type === 'change') { setCompare(t.checked); renderSheet(); }
   else if (t.id === 'f-batwarn' && e.type === 'change') { prefs.set('batWarn', t.checked); tellGroupBattery(); }
+  else if (t.id === 'f-landscape' && e.type === 'change') { S.landscape = t.checked; prefs.set('landscape', S.landscape); toast('Applies the next time you open a mountain.'); }
   else if (t.id === 'f-smooth' && e.type === 'change') { S.smooth = t.checked; prefs.set('smoothEdges', S.smooth); toast('Applies the next time you open a mountain.'); }
   else if (t.id === 'f-fps120' && e.type === 'change') { S.fps120 = t.checked; prefs.set('fps120', S.fps120); if (S.map) S.map.maxFps = S.fps120 ? 120 : 60; }
   else if (t.id === 'f-simfree' && e.type === 'change') {
@@ -4272,10 +4306,10 @@ async function onClick(e) {
       // born in the year that makes 13 this year counts as 13: a year alone cannot tell, and asking the day is more than needed
       const ok = new Date().getFullYear() - y >= AGE_MIN;
       prefs.set('ageGate', ok ? 'ok' : 'under');
-      prefs.set('minor', minorFromYear(y));
+      keepMinor(minorFromYear(y));
       hideModal();
       const then = S.ageThen; S.ageThen = null;
-      if (ok) then?.(); else ageRefused();
+      if (ok) then?.(); else { stopUnder13().catch(() => {}); ageRefused(); }   // not waited for: signing out can hang on a poor signal
       break;
     }
     case 'resume-sharing': case 'resume-later':
@@ -4558,7 +4592,7 @@ async function onClick(e) {
     case 'nav-pin': if (S.pin) startNav({ type: 'pin', name: S.pin.name || 'Dropped pin', x: S.pin.x, y: S.pin.y }); break;
     case 'search': if (S.sheet === 'search') closeSheet(); else { openSheet('search'); setTimeout(() => $('#f-search')?.focus({ preventScroll: true }), 60); } break;
     case 'sf-kind': case 'sf-cls': case 'sf-flag': case 'sf-lg': case 'sf-open': case 'sf-clear': searchFilter(act, d.v); break;
-    case 'search-go': $('#f-search')?.blur(); searchGo(d.k, d.v); break;
+    case 'search-go': $('#f-search')?.blur(); searchGo(d.k, d.v, d.name); break;
     case 'nav-meet': startNav({ type: 'meet', name: S.map.meet?.name || 'Meeting point' }); break;
     case 'end-nav': endNav(); break;
     case 'steps': openSheet('steps'); break;
@@ -4566,6 +4600,9 @@ async function onClick(e) {
     case 'cmp-span': compare.span(d.v); renderSheet(); break;
     case 'daypic': dayPicture.open(d.id); openSheet('daypic'); break;
     case 'daypic-share': await dayPicture.share(); break;
+    case 'dayvideo': if (S.player) endReplay(); openSheet('dayvideo'); dayVideo.open(d.id); renderSheet(); break;
+    case 'dayvideo-share': await dayVideo.share(); break;
+    case 'dayvideo-cancel': dayVideo.cancel(); break;
     case 'crumb-scope': S.crumbScope = d.v; if (!S.historyLoaded) loadHistory(); showTracks(); renderSheet(); break;
     case 'theme': prefs.set('theme', d.v); applyTheme(d.v); renderSheet(); break;
     case 'meet': proposeMeet(); break;
