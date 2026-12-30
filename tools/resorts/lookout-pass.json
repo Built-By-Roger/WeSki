@@ -37,5 +37,11 @@
  "rename": {
   "Eagle's Fligh": "Eagle's Flight",
   "Rocking Thunder": "Rolling Thunder"
- }
+ },
+ "way_tags": {
+  "1006229162": {
+   "aerialway:duration": "11.9"
+  }
+ },
+ "way_tags_note": "Eagle Peak runs at its maximum speed of \"450ft/min\" (2.29 m/s), which is 11.9 minutes for our 1630 m (https://skilookout.com/news/, read 2026-12-30). (#841)"
 }

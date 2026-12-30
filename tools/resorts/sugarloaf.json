@@ -119,5 +119,17 @@
   "Narrow Gauge Station": "Narrow Gauge Food Court",
   "Widowmaker Lounge": "Widowmaker",
   "Bullwinkles": "Bullwinkle's"
- }
+ },
+ "way_tags": {
+  "137778470": {
+   "aerialway:detachable": "no"
+  },
+  "137778672": {
+   "aerialway:detachable": "no"
+  },
+  "137778679": {
+   "aerialway:detachable": "no"
+  }
+ },
+ "way_tags_note": "\"3 SuperQuads, 3 high-capacity quads\": the fast ones are the SuperQuad, Whiffletree and Bucksaw Express, so these three are the others (https://www.sugarloaf.com/media-room, read 2026-12-30). The page does not itself say \"fixed-grip\". (#841)"
 }
