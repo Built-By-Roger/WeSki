@@ -196,6 +196,7 @@ export async function powderEvening(here, accounts, env, id, tz, now, { site, be
   const who = (r) => people.filter((_, i) => results[i] === r).map((p) => p.session);
   const gone = who('gone'), later = who('later'), refused = who('refused').length;
   if (gone.length || later.length) await accounts.powderSent(id, { gone, later });
+  if (auth.rejected) console.error('powder alerts: Apple or Google does not accept our key', JSON.stringify({ id, reason: auth.rejected }));
   if (refused) console.error('powder alerts refused by the push service', JSON.stringify({ id, refused }));
   return { id, sent: who('sent').length, gone: gone.length, later: later.length, refused, known: snow?.hours ?? 0 };
 }

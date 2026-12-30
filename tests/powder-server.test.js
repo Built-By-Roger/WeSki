@@ -422,7 +422,7 @@ describe('the phone apps', () => {
     const fcm = (status, errorCode) => ({ fcm: [status, { error: { details: [{ errorCode }] } }] });
     for (const [platform, answers, result, left] of [
       ['ios', { apns: [410, { reason: 'Unregistered' }] }, 'gone', 0], ['ios', { apns: [400, { reason: 'BadDeviceToken' }] }, 'gone', 0],
-      ['ios', { apns: [503, { reason: 'Shutdown' }] }, 'later', 1], ['ios', { apns: [403, { reason: 'InvalidProviderToken' }] }, 'refused', 1],
+      ['ios', { apns: [503, { reason: 'Shutdown' }] }, 'later', 1], ['ios', { apns: [403, { reason: 'Forbidden' }] }, 'refused', 1],
       ['android', fcm(404, 'UNREGISTERED'), 'gone', 0], ['android', fcm(503, 'UNAVAILABLE'), 'later', 1], ['android', fcm(400, 'INVALID_ARGUMENT'), 'refused', 1],
     ]) {
       const a = store(both), err = vi.spyOn(console, 'error').mockImplementation(() => {});
@@ -431,6 +431,28 @@ describe('the phone apps', () => {
       err.mockRestore();
       expect(a.count('powder')).toBe(left);
       expect(a.count('powder_follow')).toBe(left);
+    }
+  });
+
+  it('a key of ours that is not accepted costs nobody the alert: it is sent once the key is right', async () => {
+    const google = (status, name, details) => ({ fcm: [status, { error: { status: name, details } }] });
+    for (const [platform, answers, reason] of [
+      ['ios', { apns: [403, { reason: 'InvalidProviderToken' }] }, 'InvalidProviderToken'], ['ios', { apns: [403, { reason: 'BadEnvironmentKeyIdInToken' }] }, 'BadEnvironmentKeyIdInToken'],
+      ['android', google(401, 'UNAUTHENTICATED'), 'UNAUTHENTICATED'], ['android', google(403, 'PERMISSION_DENIED', [{ reason: 'SERVICE_DISABLED' }]), 'PERMISSION_DENIED'],
+    ]) {
+      const a = store(both), err = vi.spyOn(console, 'error').mockImplementation(() => {});
+      await a.powderSet((await skier(a, 'one')).session, kept(platform), true);
+      expect((await evening(a, both, answers)).out, reason).toMatchObject({ later: 1, refused: 0 });
+      expect(err.mock.calls.flat().join()).toContain(reason);
+      err.mockRestore();
+      expect((await evening(a, both)).out, reason).toMatchObject({ sent: 1 });
+    }
+    // the same status with a code about this one address is not about our key
+    for (const [code, result] of [['SENDER_ID_MISMATCH', 'gone'], ['THIRD_PARTY_PERMISSION_DENIED', 'refused']]) {
+      const a = store(both), err = vi.spyOn(console, 'error').mockImplementation(() => {});
+      await a.powderSet((await skier(a, 'one')).session, kept('android'), true);
+      expect((await evening(a, both, google(403, 'PERMISSION_DENIED', [{ errorCode: code }]))).out, code).toMatchObject({ [result]: 1 });
+      err.mockRestore();
     }
   });
 

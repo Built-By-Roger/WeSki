@@ -48,7 +48,8 @@ Cloudflare's own proxies, which apparently change to HTTP/2 ([workerd #4841](htt
 August 2025), and Cloudflare speaks HTTP/2 to servers that offer it
 ([HTTP/2 to origin](https://developers.cloudflare.com/speed/optimization/protocol/http2-to-origin/)). Other projects report it
 working. On a developer's own computer (`wrangler dev`) it does **not** work. So the first real message to an iPhone is the
-real proof; if it fails, the log line "powder alerts" shows `later` for every iPhone, and nothing else is affected. Google's
+real proof; if it fails, the log line "powder alerts" shows `later` for every iPhone, and nothing else is affected. A key
+Apple or Google does not accept also gives `later`, and a log line "does not accept our key" with the reason. Google's
 service takes ordinary requests.
 
 **Apple's sign-in token** may be renewed at most every 20 minutes and is good for an hour, so `Accounts` keeps one for 40 minutes

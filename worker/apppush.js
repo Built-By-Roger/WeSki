@@ -52,9 +52,13 @@ export async function appAuth(env, people, { bearer = null, now = Date.now(), fe
 }
 
 const APNS_GONE = ['BadDeviceToken', 'DeviceTokenNotForTopic', 'ExpiredToken', 'Unregistered'];
-const outcome = (status, gone) => (status >= 200 && status < 300 ? 'sent' : gone ? 'gone' : status === 429 || status >= 500 ? 'later' : 'refused');
+// Answers about our own key, not about the phone's address. Apple gives them as reasons; Google as a status without an FCM code.
+const APNS_OURS = ['BadCertificate', 'BadCertificateEnvironment', 'BadEnvironmentKeyIdInToken', 'ExpiredProviderToken', 'InvalidProviderToken', 'MissingProviderToken', 'UnrelatedKeyIdInToken'];
+const FCM_OURS = ['UNAUTHENTICATED', 'PERMISSION_DENIED'];
+const outcome = (status, gone, ourKey) => (status >= 200 && status < 300 ? 'sent' : gone ? 'gone' : ourKey || status === 429 || status >= 500 ? 'later' : 'refused');
 
-/** Send one message to one app; the same answers as sendPush (worker/webpush.js). Never throws. */
+/** Send one message to one app; the same answers as sendPush (worker/webpush.js). Never throws. When the service does not
+ *  accept our key, the answer is 'later' and auth.rejected says why. */
 export async function sendApp(auth, person, { id, cm, morning, ttlS, now = Date.now(), fetchFn = fetch }) {
   try {
     const [, kind, token] = /^(apns|fcm):(.+)$/.exec(person.endpoint);
@@ -67,11 +71,15 @@ export async function sendApp(auth, person, { id, cm, morning, ttlS, now = Date.
         { 'apns-topic': PACKAGE, 'apns-push-type': 'alert', 'apns-priority': '10', 'apns-expiration': String(Math.floor(now / 1000) + ttlS), 'apns-collapse-id': tag },
         { aps: { alert: { title, body }, sound: 'default' }, ...data });
       const { reason } = res.ok ? {} : await res.json().catch(() => ({}));
-      return outcome(res.status, res.status === 410 || APNS_GONE.includes(reason));
+      const ourKey = APNS_OURS.includes(reason);
+      if (ourKey) auth.rejected = reason;
+      return outcome(res.status, res.status === 410 || APNS_GONE.includes(reason), ourKey);
     }
     const res = await post(`https://fcm.googleapis.com/v1/projects/${auth.project}/messages:send`, {},
       { message: { token, data, android: { priority: 'HIGH', ttl: `${ttlS}s`, notification: { title, body, tag, channel_id: 'powder' } } } });
-    const codes = res.ok ? [] : ((await res.json().catch(() => null))?.error?.details ?? []).map((d) => d.errorCode);
-    return outcome(res.status, codes.includes('UNREGISTERED') || codes.includes('SENDER_ID_MISMATCH'));
+    const error = res.ok ? null : (await res.json().catch(() => null))?.error;
+    const codes = (error?.details ?? []).map((d) => d.errorCode).filter(Boolean), ourKey = !codes.length && FCM_OURS.includes(error?.status);
+    if (ourKey) auth.rejected = error.status;
+    return outcome(res.status, codes.includes('UNREGISTERED') || codes.includes('SENDER_ID_MISMATCH'), ourKey);
   } catch { return 'later'; }
 }
