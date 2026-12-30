@@ -116,13 +116,14 @@ async function entries(feed, url) {
 }
 
 /**
- * The region's bulletins that hold now or start within 36 hours, by start time. One gives way only to a later issue (by publication
- * time) for the same start, or to one that holds now as well; without that proof both stay, so the higher level is never hidden.
+ * The region's bulletins that hold now or start within 36 hours, by start time. One gives way only to a bulletin that was published
+ * later, ends at the same time or later, and has the same start or holds now as well. Otherwise both stay, so the higher level is
+ * never hidden.
  * More than MOST is no answer we understand: no level.
  */
 export function pick(list, region, now) {
   const open = (list ?? []).filter((e) => e.region === region && e.to > now && e.from <= now + NEXT_MS);
-  const replaced = (e) => open.some((f) => e.published != null && f.published > e.published && (f.from === e.from || (e.from <= now && f.from <= now)));
+  const replaced = (e) => open.some((f) => e.published != null && f.published > e.published && f.to >= e.to && (f.from === e.from || (e.from <= now && f.from <= now)));
   const left = new Map(open.filter((e) => !replaced(e)).map((e) => [JSON.stringify([e.from, e.to, e.ratings]), e]));
   return left.size > MOST ? [] : [...left.values()].sort((x, y) => x.from - y.from || x.to - y.to);
 }
