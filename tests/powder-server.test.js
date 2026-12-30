@@ -89,6 +89,17 @@ describe('the records', () => {
     expect(a.powderClaim('jay-peak', '2027-01-14', SNOW)).toHaveLength(1);
   });
 
+  it('a mountain with an amount of its own is told by that one, and changing it is kept', async () => {
+    const a = store(env), s = await skier(a, 'one'), both = (cms) => ({ ...follow(1, ['jay-peak', 'stowe'], 15), cms });
+    await a.powderSet(s.session, both({ 'jay-peak': 30 }), true);
+    expect([a.powderClaim('jay-peak', M, SNOW).length, a.powderClaim('stowe', M, SNOW).length]).toEqual([0, 1]);
+    const before = a.writes();
+    await a.powderSet(s.session, both({ 'jay-peak': 30 }), true);
+    expect(a.writes()).toBe(before);
+    await a.powderSet(s.session, both({}), true);
+    expect([a.powderClaim('jay-peak', M, SNOW).length, a.powderClaim('stowe', M, SNOW).length]).toEqual([1, 0]);
+  });
+
   it('an unknown forecast tells no one and leaves the mountain to be looked at again', async () => {
     const a = store(env);
     await a.powderSet((await skier(a, 'one')).session, follow(1), true);
@@ -153,7 +164,7 @@ describe('the records', () => {
     const sql = { exec: (q, ...args) => { if (!args.length && (q.match(/;/g) || []).length > 1) { db.exec(q); return []; } return db.prepare(q).all(...args); } };
     powderTables(sql); powderTables(sql);
     const cols = (t) => sql.exec(`PRAGMA table_info(${t})`).map((c) => c.name);
-    expect([cols('powder_follow').at(-1), cols('powder_resorts').at(-1)]).toEqual(['tries', 'tz']);
+    expect([cols('powder_follow').slice(-2), cols('powder_resorts').at(-1)]).toEqual([['tries', 'cm'], 'tz']);
   });
 
   it('more followers than one call may send to: the rest in the next run', async () => {
@@ -285,7 +296,9 @@ describe('the message', () => {
 describe('the request from the phone', () => {
   const body = (p = {}) => ({ sub: { endpoint: sub(1).endpoint, keys: { p256dh: sub(1).p256dh, auth: sub(1).auth } }, ids: ['jay-peak'], cm: 15, ...p });
   it('takes only what it needs, checked', () => {
-    expect(cleanFollow(body())).toEqual({ kind: 'web', sub: sub(1), ids: ['jay-peak'], cm: 15 });
+    expect(cleanFollow(body())).toEqual({ kind: 'web', sub: sub(1), ids: ['jay-peak'], cm: 15, cms: {} });
+    expect(cleanFollow(body({ cms: { 'jay-peak': 30 } })).cms).toEqual({ 'jay-peak': 30 });
+    for (const cms of [{ 'jay-peak': 3 }, { stowe: 30 }]) expect(cleanFollow(body({ cms })), JSON.stringify(cms)).toBeNull();
     expect(cleanSub({ endpoint: 'https://example.com', keys: {} })).toBeNull();
     for (const p of [{ ids: [] }, { ids: ['../x'] }, { ids: Array.from({ length: 11 }, (_, i) => 'm' + i + 'x') }, { ids: [7] }, { cm: 3 }, { cm: '15' }, { sub: null }]) expect(cleanFollow(body(p)), JSON.stringify(p)).toBeNull();
     expect(cleanFollow(null)).toBeNull();
@@ -377,7 +390,7 @@ describe('the phone apps', () => {
   });
 
   it('takes an app’s address and words only when they look right', () => {
-    expect(cleanFollow({ ...app(), app: { ...app().app, token: IOS.toUpperCase() } })).toEqual({ kind: 'ios', sub: { endpoint: `apns:${IOS}`, p256dh: '', auth: '' }, ids: ['jay-peak'], cm: 15, words: words() });
+    expect(cleanFollow({ ...app(), app: { ...app().app, token: IOS.toUpperCase() } })).toEqual({ kind: 'ios', sub: { endpoint: `apns:${IOS}`, p256dh: '', auth: '' }, ids: ['jay-peak'], cm: 15, cms: {}, words: words() });
     expect(cleanFollow(app('android')).sub.endpoint).toBe(`fcm:${DROID}`);
     for (const over of [{ platform: 'web' }, { platform: 'constructor' }, { token: '../../x' }, { token: 7 }, { words: null }, { words: words([]) }, { words: words(undefined, { lang: 'x' }) }, { words: words(undefined, { units: 'x' }) }, { words: words(undefined, { line: 'x'.repeat(201) }) }]) expect(cleanFollow(app('ios', undefined, over)), JSON.stringify(over).slice(0, 60)).toBeNull();
   });

@@ -487,7 +487,7 @@ async function api(request, env, url, ctx) {
     const places = follow ? await Promise.all(follow.ids.map((id) => resortPlace(env, id))) : [];
     if (!follow || places.some((p) => !p) || (follow.kind === 'web' && !(await usableKey(follow.sub)))) return json({ error: 'invalid' }, 400);
     if (follow.words) follow.words.names = Object.fromEntries(places.map((p, i) => [p.id, follow.words.names[follow.ids[i]]]));
-    const r = await accounts(env).powderSet(session(request), { ...follow, ids: [...new Set(places.map((p) => p.id))], zones: Object.fromEntries(places.map((p) => [p.id, p.place.tz])) }, paywallOn(env));
+    const r = await accounts(env).powderSet(session(request), { ...follow, ids: [...new Set(places.map((p) => p.id))], cms: Object.fromEntries(follow.ids.flatMap((id, i) => (id in follow.cms ? [[places[i].id, follow.cms[id]]] : []))), zones: Object.fromEntries(places.map((p) => [p.id, p.place.tz])) }, paywallOn(env));
     return r ? json(r, r.error === 'too_many' ? 429 : r.error ? 402 : 200) : json({ error: 'signed_out' }, 401);
   }
   if (path === '/api/powder/off' && method === 'POST') {

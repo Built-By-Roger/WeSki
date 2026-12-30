@@ -780,7 +780,10 @@ textarea.field { resize: vertical; font: inherit; }
 .fc-grid .fc-cell, .fc-grid .fc-datehead { width: 61px; box-sizing: border-box; }
 .fc-grid .fc-cell .chip { height: auto; gap: 2px; padding: 7px 2px 8px; border-radius: 13px; line-height: 1.15; font-size: 12px; font-variant-numeric: tabular-nums; }
 .fc-grid .fc-cell .chip .sc { font-size: 21px; line-height: 1.05; white-space: nowrap; } .fc-grid .fc-cell .chip .lb { font-size: 11px; min-height: 13px; }
-.fc-grid .fc-cell.far .chip { background: transparent; box-shadow: inset 0 0 0 1px var(--edge2); } .fc-grid .fc-cell.far .chip .sc { font-size: 17px; line-height: 22px; }
+.fc-cell .est { font-style: normal; font-size: .72em; font-weight: 700; opacity: .85; }
+.fc-bell { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 44px; height: 44px; margin: 0 0 -8px -11px; color: var(--bad-ink); } .fc-bell svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fc-bell.on { color: var(--teal); } .fc-bell.on svg { fill: currentColor; } .fc-bell.on .cut { display: none; } .fc-bell.wide { width: auto; margin: 0; padding: 0 14px 0 10px; border: 1px solid var(--edge2); border-radius: 12px; font-size: 14px; font-weight: 700; }
+.fc-pwlist li { display: flex; align-items: center; gap: 10px; } .fc-pwlist li .check { flex: 1; min-width: 0; } .fc-pwlist li .field { flex: none; width: 92px; margin: 3px 0; padding: 8px; }
 .wx-ic { display: block; width: 32px; height: 32px; }
 .wx-cloud { fill: #dbe6f2; } .wx-cloud.back { fill: #93a8bf; } .wx-flake, .wx-drop, .wx-fog { stroke-width: 1.700; stroke-linecap: round; } .wx-flake { stroke: #fff; } .wx-drop { stroke: #5db4ff; stroke-width: 2.200; } .wx-fog { stroke: #b4c3d3; stroke-width: 2.200; }
 :root[data-theme="light"] .wx-cloud { fill: #a3b4c6; } :root[data-theme="light"] .wx-cloud.back { fill: #7d90a5; } :root[data-theme="light"] .wx-flake { stroke: #2f7fd0; } :root[data-theme="light"] .wx-drop { stroke: #1668c4; } :root[data-theme="light"] .wx-fog { stroke: #7d90a5; }

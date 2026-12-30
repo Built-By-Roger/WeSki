@@ -27,10 +27,11 @@ describe('a day\'s weather', () => {
     expect(dayWeather(undefined, D)).toBeNull();
     expect(dayWeather(forecast({ snowfall: hours(24, () => null), weather_code: hours(24, () => null) }), D)).toMatchObject({ icon: null, snow: null });
   });
-  it('the rough outlook: snow or rain, and no made-up sky', () => {
-    const day = (snow, rain) => farWeather({ summit: { snow, rain, tMin: [-9, -7], tMax: [-2, 0], wind: null } });
-    expect(day([0, 6], [0, 0])).toEqual({ icon: 'snow', hi: -1, lo: -8, snow: null, rain: null, wind: null });
+  it('a day of the outlook: the middle of the two models, and no made-up sky', () => {
+    const day = (snow, rain, cloud = null) => farWeather({ summit: { snow, rain, tMin: [-9, -7], tMax: [-2, 0], wind: null, cloud } });
+    expect(day([0, 6], [0, 0])).toEqual({ icon: 'snow', hi: -1, lo: -8, snow: 3, rain: 0, wind: null });
     expect(day([0, 0], [0, 0]).icon).toBeNull();
+    expect([[0, 10], [30, 60], [80, 100]].map((c) => day([0, 0], [0, 0], c).icon)).toEqual(['sun', 'part', 'cloud']);
   });
   it('every picture is drawn and has a word', () => {
     for (const [icon, word] of Object.entries(ICON_WORDS)) { expect(weatherIcon(icon)).toContain('<svg'); expect(t(word)).toBeTruthy(); }

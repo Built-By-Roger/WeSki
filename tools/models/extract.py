@@ -439,15 +439,17 @@ def write_shards(model, run, outdir, cell_json, extra, downloaded):
 # ---- days 8 to 15 (issue #1014): the "-long" models
 
 def long_ranges(model, index_text, step):
-    """The messages of one step file for the long run, by field. A field the file lacks is an error, except GFS's 0 degC level."""
+    """The messages of one step file for the long run, by field. A field the file lacks is an error, except
+    GFS's 0 degC level and the total cloud."""
     out = {}
     if model == 'gfs-long':
         lines = [l.split(':') for l in index_text.strip().split('\n')]
         block = f'{step - 6}-{step} hour'
         want = {('HGT', '0C isotherm', f'{step} hour fcst'): 'z0'}
+        extra = {'z0', 'c'}
         if step in MODELS[model]['steps']:
             want.update({('TMP', '2 m above ground', f'{step} hour fcst'): 't', ('UGRD', '10 m above ground', f'{step} hour fcst'): 'u',
-                         ('VGRD', '10 m above ground', f'{step} hour fcst'): 'v10'})
+                         ('VGRD', '10 m above ground', f'{step} hour fcst'): 'v10', ('TCDC', 'entire atmosphere', f'{step} hour fcst'): 'c'})
             if step == MODELS[model]['steps'][0]:
                 want[('HGT', 'surface', f'{step} hour fcst')] = 'z'
             else:
@@ -457,9 +459,9 @@ def long_ranges(model, index_text, step):
             key = want.get((p[3], p[4], p[5]))
             if key and key not in out:
                 out[key] = (int(p[1]), int(lines[n + 1][1]) - 1 if n + 1 < len(lines) else int(p[1]) + 4_000_000)
-        missing = set(want.values()) - set(out) - {'z0'}
+        missing = set(want.values()) - set(out) - extra
     else:
-        want = {'2t': 't', '10u': 'u', '10v': 'v10', 'tp': 'tp', 'sf': 'sf'}
+        want = {'2t': 't', '10u': 'u', '10v': 'v10', 'tp': 'tp', 'sf': 'sf', 'tcc': 'c'}
         if step != MODELS[model]['steps'][0]:
             want.update({'mx2t6': 'x', 'mn2t6': 'n'})
         for line in index_text.strip().split('\n'):
@@ -467,7 +469,7 @@ def long_ranges(model, index_text, step):
             key = want.get(d.get('param')) if d.get('levtype') == 'sfc' else None
             if key and key not in out:
                 out[key] = (d['_offset'], d['_offset'] + d['_length'] - 1)
-        missing = set(want.values()) - set(out)
+        missing = set(want.values()) - set(out) - {'c'}
     if missing:
         raise RuntimeError(f'{model} step {step}: no {", ".join(sorted(missing))} in the file')
     return out
@@ -483,6 +485,7 @@ def long_cell(rows, steps, zero_steps, z, model):
         return [None if v is None else int(round(v * scale)) for v in values]
 
     out = {k: [] for k in 'tpfwxn'}
+    out_c = [num(s, 'c') for s in steps]
     for i, s in enumerate(steps):
         for key, src in (('t', 't'), ('x', 'x'), ('n', 'n')):
             v = num(s, src)
@@ -501,7 +504,7 @@ def long_cell(rows, steps, zero_steps, z, model):
                         f = min(1.0, max(0.0, sb - sa) / p) if p > 0.05 else 0.0
         out['p'].append(p)
         out['f'].append(f)
-    cell = {'z': None if z is None or math.isnan(z) else int(round(z)), **{k: ints(v, 10) for k, v in out.items()}}
+    cell = {'z': None if z is None or math.isnan(z) else int(round(z)), **{k: ints(v, 10) for k, v in out.items()}, 'c': ints(out_c, 1)}
     if zero_steps:
         cell['z0'] = ints([num(s, 'z0') for s in zero_steps], 1)
     return cell
@@ -542,7 +545,7 @@ def run_long(model, run, resorts, outdir, workers=8):
                     if eccodes.codes_get(gid, 'bitmapPresent'):
                         vals = np.where(vals == eccodes.codes_get(gid, 'missingValue', float), np.nan, vals)
                     eccodes.codes_release(gid)
-                    scale = 1000 if key in ('tp', 'sf') else 1 / G if key == 'z' and not gfs else 1
+                    scale = 1000 if key in ('tp', 'sf') else 1 / G if key == 'z' and not gfs else 100 if key == 'c' and not gfs else 1
                     for k, v in zip(where, vals[flat] * scale):
                         rows.setdefault(k, {}).setdefault(s, {})[key] = float(v)
             print(f'{model} {run}: {min(part + workers, len(wanted))}/{len(wanted)} steps, {downloaded / 1e6:.0f} MB read', file=sys.stderr)
