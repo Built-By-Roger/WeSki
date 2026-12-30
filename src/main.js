@@ -36,7 +36,7 @@ import { regionChoices, groupsOf, stateOn, toggleRegion, regionSummary, placeMat
 import PASSES from './passes.json';
 import { foldInfo } from './infofold.js';
 import { radarCard, paintRadar, toggleRadar } from './radarview.js';
-import { avalancheSlot } from './avalanche.js';
+import { avalancheSlot, onAvalancheDrawn } from './avalanche.js';
 import { webcamLink } from './webcams.js';
 import { GroupClient, createGroup, createFamilyGroup, childCode } from './group.js';
 import { qrSvg } from './qr.js';
@@ -2769,6 +2769,7 @@ function renderAcctChip() {
   }
 }
 
+onAvalancheDrawn(() => foldInfo($('#sheet-body')));
 function renderSheet() {
   renderAcctChip();
   if (!S.sheet) return;

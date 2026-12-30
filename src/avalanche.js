@@ -92,6 +92,7 @@ async function load(id) {
 
 function redraw(id) {
   for (const el of document.querySelectorAll('[data-av]')) if (el.dataset.av === id && slots.has(id)) el.innerHTML = /* safe: avalancheCard escapes every value */ slots.get(id)();
+  drawn();
 }
 
 const localDay = (ms, timeZone) => new Date(ms).toLocaleDateString('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' });
@@ -108,7 +109,8 @@ function bulletinHtml(b, place, { height, locale }, now) {
   return `<p class="av-area">${t('Area: {0}', `<b translate="no">${esc(b.name)}</b>`)}</p><ul class="av-rows" role="list">${rows}</ul>
     ${b.ratings.some((r) => r.level === 0) ? `<p>${t('The official service gives no level for this area right now. That does not mean it is safe.')}</p>` : ''}
     <p>${esc(t('Valid from {0} until {1}', when(b.from), when(b.to)))}</p>
-    <p>${t('From the official bulletin by {0} ({1}). We show its danger level only.', home ? `<a href="${esc(home)}" target="_blank" rel="noopener noreferrer">${esc(writer)}</a>` : esc(writer), `<a href="/legal/credits#avalanche" target="_blank" rel="noopener noreferrer">${esc(licence)}</a>`)} ${link(page(b.region), t('Full bulletin'))}</p>`;
+    <p>${link(page(b.region), t('Full bulletin'))}</p>
+    <p data-info="avalanche"><b>${t('Avalanche danger')}:</b> ${t('From the official bulletin by {0} ({1}). We show its danger level only.', home ? `<a href="${esc(home)}" target="_blank" rel="noopener noreferrer">${esc(writer)}</a>` : esc(writer), `<a href="/legal/credits#avalanche" target="_blank" rel="noopener noreferrer">${esc(licence)}</a>`)}</p>`;
 }
 
 /**
@@ -129,6 +131,10 @@ export function avalancheCard(place, state, opts, now = Date.now()) {
   else body = `<p>${t('We do not show the level for this area. Read the official bulletin before you leave the marked runs.')}</p>${siteLink}`;
   return `<div class="card av-card">${HEAD()}${body}${rule}</div>`;
 }
+
+/** What to do after a card was drawn again: main.js moves its credit to the bottom of the panel. */
+let drawn = () => {};
+export const onAvalancheDrawn = (cb) => { drawn = cb; };
 
 /** The card in its place on a sheet: asks the server when needed and fills itself in when the answer comes. */
 export function avalancheSlot(place, opts) {
