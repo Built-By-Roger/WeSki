@@ -111,5 +111,11 @@
   "Chalet 562",
   "Pump House",
   "Garage Mi-Montagne"
- ]
+ ],
+ "way_tags": {
+  "30794224": {
+   "aerialway:detachable": "no"
+  }
+ },
+ "way_tags_note": "The resort's lift feed marks its high-speed chairs and has Edge as \"Quad Chair\" (https://mtnpowder.com/feed?resortId=4, read 2026-12-30). The page does not itself say \"fixed-grip\". (#841)"
 }
