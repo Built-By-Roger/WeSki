@@ -21,12 +21,24 @@ const NOT_FOUND = '{"_notFound":true}';
  */
 const SHARE_MS = 60e3;
 const shared = new Map();
-function share(key, load) {
+/**
+ * How many requests this copy of the Worker had refused because the run had used up its outside requests ("Too many
+ * subrequests"). Some callers carry on without the answer (station measurements, the MET Norway fill), so the history
+ * keeper compares this count before and after a mountain: a forecast put together past the limit is never recorded.
+ */
+let refusals = 0;
+export const limitRefusals = () => refusals;
+export const noteRefusal = (e) => { if (/too many subrequests/i.test(e?.message || '')) refusals++; };
+
+function share(key, ask) {
+  const load = async () => {
+    try { return await ask(); } catch (e) { noteRefusal(e); throw e; }
+  };
   if (typeof caches === 'undefined') return load(); // not in a Worker (tests, the offline tools): nothing to save
   const now = Date.now();
   const hit = shared.get(key);
   if (hit && now - hit.at < SHARE_MS) return hit.text;
-  if (shared.size > 200) for (const [k, v] of shared) if (now - v.at >= SHARE_MS) shared.delete(k);
+  for (const [k, v] of shared) if (now - v.at >= SHARE_MS) shared.delete(k);
   const text = load();
   shared.set(key, { at: now, text });
   text.catch(() => { if (shared.get(key)?.text === text) shared.delete(key); });

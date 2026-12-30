@@ -8,6 +8,8 @@ import { inca } from './obs/inca.js';
 import { resortPlace } from './catalog.js';
 import { siteObservations } from './observations.js';
 import { forecast, placeFrom } from './weather.js';
+import { limitRefusals } from './weather-util.js';
+import { flush } from './usage.js';
 import { ensembleForResponse, hasEnsemble, meteoswissModel } from './meteoswiss.js';
 
 const RECORD_GATE_S = 1800;
@@ -68,8 +70,9 @@ async function observationsFor(site, now, observe) {
 }
 
 /** Writes one fetched forecast (and, in the USA, the stations' measurements) into the resort's store.
- *  pendingToo: also keep the forecast hours still ahead for a US resort, so its history has no gaps between recordings. */
-async function recordResult(env, listed, result, now, observe, pendingToo = false, target = store(env, listed.id)) {
+ *  pendingToo: also keep the forecast hours still ahead for a US resort, so its history has no gaps between recordings.
+ *  check: called when everything is fetched, just before the write; it throws when the answers are not to be recorded. */
+async function recordResult(env, listed, result, now, observe, pendingToo = false, target = store(env, listed.id), check = null) {
   const { lat, lon, top, base, blat, blon } = listed.place;
   const { grid, summit, base: basePoints } = result.hours;
   const issuedAt = Date.parse(result.issuedAt);
@@ -81,6 +84,7 @@ async function recordResult(env, listed, result, now, observe, pendingToo = fals
   ]);
   const weather = { ...result };
   delete weather.hours;
+  check?.();
   return target.record({
     id: listed.id, place: listed.place, source: result.source, model: result.model, issuedAt, fetchedAt: Date.parse(result.fetchedAt), ms0: grid[0],
     forecast: { summit: forecastRows(summit, grid, tag), base: forecastRows(basePoints, grid, tag) }, observed: { summit: summitObs, base: baseObs }, weather,
@@ -107,13 +111,11 @@ async function capture(env, id, url, result, now, observe, resolve) {
 // ---- the history keeper (issue #186): records the mapped mountains on a schedule, whether or not anyone is looking
 
 const KEEP_EVERY_MS = 5 * 60e3;
+const GATED = 'recorded in the last 30 minutes';
 /** Every mapped mountain is recorded at least this often: 9 hours is 108 runs of the 5 minute job (issue #551). */
 export const KEEP_ROUND_HOURS = 9;
 export const KEEP_MIN_PER_RUN = 4;
-/**
- * At most this many a run: each is a Durable Object call from the scheduled run, which also reads MeteoSwiss, inside the
- * free plan's 50 outside requests per invocation; 24 a run is about 6,900 recordings a day (docs/FORECAST_HISTORY.md).
- */
+/** At most this many a run: 24 is about 6,900 recordings a day (the limits checked are in docs/FORECAST_HISTORY.md). */
 export const KEEP_MAX_PER_RUN = 24;
 
 /** Mountains recorded per run, following the length of the list: 1,343 mapped mountains take 13 a run (a round of 8.6 h). */
@@ -127,21 +129,22 @@ export function keepSlice(ids, now, per = keepPerRun(ids.length)) {
 }
 
 /**
- * Fetch and record one listed resort's forecast now. Runs inside that resort's own Durable Object (ForecastHistory.keep),
- * which passes itself as `here` so the gate and the record need no extra call (an id that resolves to another resort
- * through an alias goes to that resort's store).
+ * Fetch and record one listed resort's forecast now. Both ways of the keeper use it: the scheduled job (keepHistory), where
+ * the resort's store is called only for the gate and the finished record, and the resort's own Durable Object
+ * (ForecastHistory.keep), which passes itself as `here` so the gate and the record need no extra call (an id that resolves
+ * to another resort through an alias goes to that resort's store).
  */
-export async function keepResort(env, id, now = Date.now(), { forecastFn = forecast, observe = siteObservations, resolve = resortPlace, here = null } = {}) {
+export async function keepResort(env, id, now = Date.now(), { forecastFn = forecast, observe = siteObservations, resolve = resortPlace, here = null, check = null } = {}) {
   try {
     const listed = await resolve(env, id, now);
     if (!listed) return { id, kept: false, why: 'not on the resort list' };
     const target = here && listed.id === id ? here : store(env, listed.id);
-    if (!(await target.due(now))) return { id, kept: false, why: 'recorded in the last 30 minutes' };
+    if (!(await target.due(now))) return { id, kept: false, why: GATED };
     const p = listed.place, url = new URL('https://keeper.invalid/api/weather');
     for (const [k, v] of Object.entries({ lat: p.lat, lon: p.lon, blat: p.blat, blon: p.blon, top: Math.round(p.top), base: Math.round(p.base), tz: p.tz })) url.searchParams.set(k, v);
     const result = await forecastFn(url, now);
     if (result.error) return { id, kept: false, why: result.error };
-    const outcome = await recordResult(env, listed, result, now, observe, true, target);
+    const outcome = await recordResult(env, listed, result, now, observe, true, target, check);
     return { id, kept: !!outcome.recorded, why: outcome.reason };
   } catch (e) {
     console.error('history keeper failed', { id, message: e.message });
@@ -150,15 +153,85 @@ export async function keepResort(env, id, now = Date.now(), { forecastFn = forec
 }
 
 /**
- * One run of the keeper: the next few mapped mountains, each fetched and recorded by its own Durable Object. Calls running
- * at the same time inside one object share that object's allowance of outside requests (50 on the free plan, and every
- * cache lookup counts): when all four went through one shared object, about two in three failed with "Too many
- * subrequests" (December 2026). One mountain takes about 30 with a cold cache.
+ * Mountains fetched at the same time by the scheduled job. One mountain asks at most three addresses at once (summit, base,
+ * alerts) and a Worker may wait for six answers at once; with more, requests would queue while their 8 seconds run out.
  */
-export async function keepHistory(env, ids, now = Date.now()) {
-  const out = await Promise.all(keepSlice(ids, now).map((id) => store(env, id).keep(id, now).catch((e) => ({ id, kept: false, why: e.message }))));
-  const missed = out.filter((o) => !o.kept);
-  if (missed.length) console.log('history keeper', JSON.stringify(missed));
+export const KEEP_LANES = 2;
+/** After this long the scheduled job starts no more mountains itself: the rest go to their own stores, all at once. */
+export const KEEP_START_MS = 210e3;
+/** One mountain's fetching is given up after this long (its slowest sources time out, one after the other, in about 48 s). */
+export const KEEP_ONE_MS = 60e3;
+const KEEPER_STORE = '_keeper';   // the keeper's note of its own runs (no resort id starts with an underscore)
+const RUN_KEY = 'keeper:run';
+
+/** Note that the run of this 5 minute slot started. Returns the slot of the run before when that one never finished, else null. */
+export async function runStart(storage, slot) {
+  const last = await storage.get(RUN_KEY);
+  await storage.put({ [RUN_KEY]: { slot, done: false } });
+  return last && !last.done && last.slot !== slot ? last.slot : null;
+}
+
+export async function runEnd(storage, slot) {
+  const last = await storage.get(RUN_KEY);
+  if (last?.slot === slot) await storage.put({ [RUN_KEY]: { slot, done: true } });
+}
+
+const runNote = async (env, method, slot) => {
+  try { return await store(env, KEEPER_STORE)[method](slot); } catch (e) {
+    console.error('history keeper note failed', { method, message: e.message });
+    return null;
+  }
+};
+
+/** The mountain's own store fetches and records it, inside its own allowance: awake, and billed, while the sources answer. */
+const keepInStore = async (env, id, now) => {
+  try { return await store(env, id).keep(id, now); } catch (e) { return { id, kept: false, why: e.message }; }
+};
+
+/** One mountain fetched here, in the scheduled job. Its store is called for the gate and for the finished record only. */
+async function keepOutside(env, id, now, { oneMs, ...sources }) {
+  const before = limitRefusals();
+  let timer, late = false;
+  const tooLate = new Promise((done) => { timer = setTimeout(() => { late = true; done({ id, kept: false, why: 'too slow' }); }, oneMs); });
+  // answers that came after the time was up, or past the limit of outside requests (some may be missing), are not recorded
+  const check = () => {
+    if (late) throw new Error('too slow');
+    if (limitRefusals() !== before) throw new Error('out of outside requests');
+  };
+  try { return await Promise.race([keepResort(env, id, now, { ...sources, check }), tooLate]); } finally { clearTimeout(timer); }
+}
+
+/**
+ * One run of the keeper: the next few mapped mountains (issue #186). Since #639 the scheduled job fetches the forecasts
+ * itself, KEEP_LANES mountains at a time: a Worker is billed for its CPU time only, a Durable Object for every second it is
+ * awake, waiting for a weather service included. It needs Workers Paid, which allows enough outside requests a run.
+ * Whatever is not recorded that way goes the old way, through the mountain's own store: a failed mountain, every one left
+ * after the run met the limit of outside requests or ran long, and, when the run before was cut off, that run's
+ * mountains and this run's. The store's 30 minute gate refuses a second recording. docs/FORECAST_HISTORY.md
+ */
+export async function keepHistory(env, ids, now = Date.now(), { lanes = KEEP_LANES, startMs = KEEP_START_MS, oneMs = KEEP_ONE_MS, clock = Date.now, ...sources } = {}) {
+  const slot = Math.floor(now / KEEP_EVERY_MS), began = clock(), refusedBefore = limitRefusals();
+  const cutOff = await runNote(env, 'runStart', slot);
+  const mine = keepSlice(ids, now), queue = [...mine], got = new Map();
+  const lane = async () => {
+    while (queue.length && limitRefusals() === refusedBefore && clock() - began < startMs) {
+      const id = queue.shift();
+      got.set(id, await keepOutside(env, id, now, { ...sources, oneMs }));
+    }
+  };
+  if (cutOff == null) await Promise.all(Array.from({ length: lanes }, lane));
+  const here = [...got.values()].filter((o) => o.kept).length;
+  const missed = cutOff == null ? [] : keepSlice(ids, cutOff * KEEP_EVERY_MS).filter((id) => !mine.includes(id));
+  const rest = [...missed, ...mine.filter((id) => !got.get(id)?.kept && got.get(id)?.why !== GATED)];
+  for (const o of await Promise.all(rest.map((id) => keepInStore(env, id, now)))) got.set(o.id, o);
+  const out = [...missed, ...mine].map((id) => got.get(id));
+  // the outside fetches this run counted (issue #221): the scheduled job has no other flush
+  const saves = [];
+  flush(env, { waitUntil: (p) => saves.push(p) }, { force: true });
+  await Promise.all([...saves, runNote(env, 'runEnd', slot)]);
+  console.log('history keeper run', JSON.stringify({ mountains: out.length, here, inStore: rest.length, seconds: Math.round((clock() - began) / 1000), ...(cutOff == null ? {} : { cutOff }) }));
+  const failed = out.filter((o) => !o.kept);
+  if (failed.length) console.log('history keeper', JSON.stringify(failed));
   return out;
 }
 

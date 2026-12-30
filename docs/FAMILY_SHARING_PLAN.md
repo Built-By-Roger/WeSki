@@ -45,6 +45,10 @@ group can see the child, the child's nickname or where the child is, and the ser
 4. If the store says the phone belongs to a child under 13 (the Texas age check in the phone apps), the app keeps the
    child in this group instead of leaving it, as it does for other groups.
 
+An invite link (#1027) changes none of this. A link to another group is refused where the child joined the parent's group in
+that same browser. Anywhere else, such as the website when the child joined in the app, the link cannot tell: the
+year-of-birth question is the guard there, as with a typed code. Someone who opens a link with the family's group code waits for the parent like anyone who typed it.
+
 ## Where the rules live (the server decides, not the app)
 
 | Rule | Code |

@@ -118,5 +118,6 @@
    "method": "a guess by steepness, made harder only"
   }
  ],
- "way_ratings_note": "2026-12-23: the unnamed line 810028923 (126 m, about 45 % on average, 62 % over 50 m) has no level from the resort: black as a guess. No easier way between the lifts is lost."
+ "way_ratings_note": "2026-12-23: the unnamed line 810028923 (126 m, about 45 % on average, 62 % over 50 m) has no level from the resort: black as a guess. No easier way between the lifts is lost.",
+ "list_check": "2026-12-29: no typed list with levels on bridgerbowl.com (trail map, snow report, statistics, safety, questions and guide pages opened; its grooming report names runs without levels). The trail map PDF it links is on cdn.sanity.io, whose robots.txt closes PDF files, so it was not opened."
 }
