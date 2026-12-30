@@ -28,7 +28,7 @@ mountains with a hidden run was on this computer with its route data. **Check ea
 ## Hidden: approved by an owner on 2026-12-30
 
 The first 11 are missing from both the resort's current map and its own run list, and an independent second reader agreed.
-Mt. Baker's run is hidden by the owner's decision. `--without` cuts off no other run, with two exceptions: Leisse (below),
+Mt. Baker's run is hidden by the owner's decision. `--without` cuts off no other run, with two exceptions: Leisse (its unnamed pieces, below),
 and Upper Prophecy Glades, which alone cuts off the way into Lower Prophecy Glades, so both are hidden or neither.
 
 | # | Mountain | Run (way) | Level, length | Why |
@@ -52,7 +52,8 @@ and Upper Prophecy Glades, which alone cuts off the way into Lower Prophecy Glad
 - **89751998** (red, 534 m) **stays**: it leaves the red run Glacier and is the way to 1390576819, which leads on to Dahu and
   Génépy. Its last 85 m or so, past that junction, went only to Leisse and now stop in the open at 3,005 m: cut them on the
   corrected copy (`tools/cut_ends.py`).
-- **713694660** (43 m, level) **stays**: it joins the foot of the Grande Motte cable car to the start of Rabotch.
+- **713694660** (43 m, level) **stays**: it joins the foot of the Grande Motte cable car to the start of Rabotch. On the drawn
+  lines only Leisse led onto it, so check on the corrected copy that directions still join the cable car and Rabotch.
 
 After this no drawn line leads into the Leisse valley. At Mt. Baker no unnamed piece is left near the hidden run.
 
