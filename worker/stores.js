@@ -8,7 +8,7 @@ import { liveNow, LIVE_WINDOW_S, LIVE_KEEP_S } from '../src/waits.js';
 import { randomBelow } from '../src/random.js';
 import { HistoryStore } from './history.js';
 import { ensembleStep, ensembleRecord } from './meteoswiss.js';
-import { keepResort } from './capture.js';
+import { keepResort, runStart, runEnd } from './capture.js';
 import { flush } from './usage.js';
 import { addFeedbackCounts, FEEDBACK_PER_NETWORK_PER_DAY } from './calibration.js';
 import { CONFIDENCE, scoreProblems } from './confidence.js';
@@ -48,15 +48,18 @@ export class ForecastHistory extends DurableObject {
   historyRows(now) { return this.store.historyRows(now); } // /api/history (worker/capture.js)
   lastGood(now) { return this.store.lastGood(now); }
   archive(sinceMs, limit) { return this.store.archive(sinceMs, limit); }
+  // the history keeper's note of its own runs, in one extra instance named '_keeper' (issue #639)
+  runStart(slot) { return runStart(this.ctx.storage, slot); }
+  runEnd(slot) { return runEnd(this.ctx.storage, slot); }
   // MeteoSwiss ensemble ranges (issue #57) live in one extra instance of this class, named '_meteoswiss' (no resort id
   // can start with an underscore). The scheduled job runs its steps here, so the file reading is done by the object.
   async ensembleStep(now) {
     try { return await ensembleStep(this.ctx.storage, (url, init) => fetch(url, init), now); } finally { flush(this.env, this.ctx, { force: true }); }
   }
   ensembleFor(id, now) { return ensembleRecord(this.ctx.storage, id, now); }
-  // The history keeper (issue #186) does each mountain's fetching in that mountain's own instance: a Durable Object call
-  // has its own allowance of CPU time and outside requests, which the scheduled job itself does not have room for, and
-  // calls running together in one object share it (one shared '_keeper' object failed two runs in three).
+  // The history keeper's second way (issue #186; since #639 the scheduled job fetches first, worker/capture.js): the
+  // fetching done in the mountain's own instance, which has its own allowance of CPU time and outside requests. Calls
+  // running together in one object share it (one shared object for all failed two runs in three).
   // The outside fetches it counts are written to the usage counts here: the Worker's own flush never runs in this object
   // (issue #221). Forced, since the keeper runs only every few minutes.
   async keep(id, now) {
