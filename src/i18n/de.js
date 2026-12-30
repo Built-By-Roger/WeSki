@@ -1298,6 +1298,7 @@ export default {
   3502: "Keine Lawineninformation.",
   3503: "Mehr anzeigen",
   3504: "Weniger anzeigen",
+  3505: "Der Vergleich ist für Personen ab 18 Jahren.",
   2968: "Auf diesem Handy erstellt. Es zeigt nur deine Abfahrten und Liftfahrten am Berg: keine Geschwindigkeit, keine Namen und nichts vom Weg dorthin.",
   2969: "Dein Skitag in {0}: {1} Höhenunterschied, {2} Abfahrten.",
   3000: "Pulverschnee-Alarm",

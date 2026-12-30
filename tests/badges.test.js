@@ -114,7 +114,7 @@ describe('totals for a group', () => {
   const setUp = () => {
     const store = new Map(), out = [], g = { code: 'ABCDEF', status: 'online', skew: 0, state: { members: [{ id: 'me', name: 'Ann' }] }, client: { send: (m) => { out.push(m); return true; } } };
     const box = { g, out, live: null, c: null, store };
-    box.c = createCompare({ prefs: { get: (k, d) => store.get(k) ?? d, set: (k, v) => store.set(k, v) }, group: () => box.g, myId: () => 'me', place: () => ALPS, days: () => [], live: () => box.live, fmtVert: (m) => `${m} m` });
+    box.c = createCompare({ minor: () => false, prefs: { get: (k, d) => store.get(k) ?? d, set: (k, v) => store.set(k, v) }, group: () => box.g, myId: () => 'me', place: () => ALPS, days: () => [], live: () => box.live, fmtVert: (m) => `${m} m` });
     return box;
   };
   it('sends nothing until switched on, then at most once a minute, and takes it back when switched off', () => {
@@ -143,7 +143,7 @@ describe('totals for a group', () => {
   });
   it('looks at the days at most once a minute, also while nothing changes', () => {
     const b = setUp(), days = vi.fn(() => []);
-    b.c = createCompare({ prefs: { get: () => 'ABCDEF', set() {} }, group: () => b.g, myId: () => 'me', place: () => ALPS, days: () => [], live: () => { days(); return null; }, fmtVert: String });
+    b.c = createCompare({ minor: () => false, prefs: { get: () => 'ABCDEF', set() {} }, group: () => b.g, myId: () => 'me', place: () => ALPS, days: () => [], live: () => { days(); return null; }, fmtVert: String });
     b.c.sync(0 + SEND_EVERY_MS);
     b.g.state.members[0].totals = { ...b.out[0], at: 0 };
     for (let s = 1; s <= 600; s++) b.c.sync(SEND_EVERY_MS + s * 1000);

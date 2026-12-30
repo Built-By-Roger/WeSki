@@ -1298,6 +1298,7 @@ export default {
   3502: "No es información sobre aludes.",
   3503: "Mostrar más",
   3504: "Mostrar menos",
+  3505: "La comparación es para mayores de 18 años.",
   2968: "Creada en este teléfono. Solo muestra las bajadas y los remontes que hiciste en la montaña: sin velocidad, sin nombres y sin el camino hasta allí.",
   2969: "Tu día de esquí en {0}: {1} de desnivel, {2} bajadas.",
   3000: "Avisos de nieve polvo",

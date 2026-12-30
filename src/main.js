@@ -30,7 +30,7 @@ import { COLORS, ZONES, fmtAge, DEFAULT_ANTIALIAS } from './mapstyle.js';
 let mapCodeP = null;
 const mapCode = () => (mapCodeP ||= import('./map.js'));
 import { Locator } from './location.js';
-import { mergeAge } from './agesignal.js';
+import { mergeAge, minorFromYear, isMinor } from './agesignal.js';
 import { scheme, cls, runColor, runSym, runCss, runName, levelName, classesUsed } from './rating.js';
 import { regionChoices, groupsOf, stateOn, toggleRegion, regionSummary, placeMatches, panelCount, sortPlaces, START_FILTERS, cleanStartFilters, PLACE_CHIPS, liftGroup, isGroomed, itemMatches, orderItems } from './filters.js';
 import PASSES from './passes.json';
@@ -173,6 +173,7 @@ const badges = createBadges({
   changed: () => { if (['history', 'session', 'badges'].includes(S.sheet)) renderSheet(); compare.sync(); },
 });
 const compare = createCompare({
+  minor: () => isMinor(prefs.get('minor', null)) === true,
   prefs, group: () => S.group, myId: () => myId(), place: () => S.place, days: () => badges.days(), fmtVert: (m) => fmtVert(m),
   live: () => (S.session && S.tracker ? sessionSummary({ ...S.session, stats: S.tracker.stats }, S.place) : null),
 });
@@ -1791,6 +1792,8 @@ const AGE_MIN = 13;
  *  the account signed out on this phone. The website has no store signal and keeps the question alone. */
 async function storeAgeCheck() {
   const store = await window.SkiWithMeAge?.check().catch(() => null);
+  const minor = window.SkiWithMeAge?.minor;
+  if (minor === true || minor === false) prefs.set('minor', { minor, at: Date.now() });
   if (!store) return;
   prefs.set('ageGate', mergeAge(prefs.get('ageGate', null), store));
   if (store !== 'under') return;
@@ -1804,6 +1807,18 @@ function ageOk(then) {
   const a = prefs.get('ageGate', null);
   if (a === 'ok') return true;
   if (a === 'under') { ageRefused(); return false; }
+  askBirthYear(then);
+  return false;
+}
+/** Comparing totals is for people 18 and over (Connor, 2026-12-30): asked once here when the app does not know yet. */
+function setCompare(on) {
+  if (!on || isMinor(prefs.get('minor', null)) === false) { compare.set(on); return; }
+  askBirthYear(() => {
+    if (isMinor(prefs.get('minor', null)) === false) compare.set(true); else toast('Comparing totals is for people 18 and over.', 5000);
+    renderSheet();
+  });
+}
+function askBirthYear(then) {
   S.ageThen = then;
   const now = new Date().getFullYear();
   const years = Array.from({ length: 100 }, (_, i) => now - i);
@@ -1811,7 +1826,6 @@ function ageOk(then) {
     <h2>${t('What year were you born?')}</h2>
     <select class="field" id="f-birthyear"><option value="">${t('Year')}</option>${years.map((y) => `<option value="${y}">${y}</option>`).join('')}</select>
     <button class="btn" data-act="age-go">${t('Continue')}</button></div>`);
-  return false;
 }
 function ageRefused() {
   showModal(`<div class="modal-box agegate"><button class="x" data-act="modal-cancel" aria-label="Close">✕</button>
@@ -4131,7 +4145,7 @@ function onInput(e) {
   else if (t.id === 'f-compass' && e.type === 'change') setCompass(t.checked);
   else if (t.id === 'f-motion' && e.type === 'change') setMotion(t.checked);
   else if (t.id === 'f-saver' && e.type === 'change') { prefs.set('saver', t.checked); applySaver(); }
-  else if (t.id === 'f-compare' && e.type === 'change') { compare.set(t.checked); renderSheet(); }
+  else if (t.id === 'f-compare' && e.type === 'change') { setCompare(t.checked); renderSheet(); }
   else if (t.id === 'f-batwarn' && e.type === 'change') { prefs.set('batWarn', t.checked); tellGroupBattery(); }
   else if (t.id === 'f-smooth' && e.type === 'change') { S.smooth = t.checked; prefs.set('smoothEdges', S.smooth); toast('Applies the next time you open a mountain.'); }
   else if (t.id === 'f-fps120' && e.type === 'change') { S.fps120 = t.checked; prefs.set('fps120', S.fps120); if (S.map) S.map.maxFps = S.fps120 ? 120 : 60; }
@@ -4256,6 +4270,7 @@ async function onClick(e) {
       // born in the year that makes 13 this year counts as 13: a year alone cannot tell, and asking the day is more than needed
       const ok = new Date().getFullYear() - y >= AGE_MIN;
       prefs.set('ageGate', ok ? 'ok' : 'under');
+      prefs.set('minor', minorFromYear(y));
       hideModal();
       const then = S.ageThen; S.ageThen = null;
       if (ok) then?.(); else ageRefused();

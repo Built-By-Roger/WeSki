@@ -1298,6 +1298,7 @@ export default {
   3502: "Geen lawine-informatie.",
   3503: "Meer tonen",
   3504: "Minder tonen",
+  3505: "Vergelijken is voor mensen van 18 jaar en ouder.",
   2968: "Op deze telefoon gemaakt. Je ziet alleen je afdalingen en liftritten op de berg: geen snelheid, geen namen en niets van de weg ernaartoe.",
   2969: "Jouw skidag in {0}: {1} hoogteverschil, {2} afdalingen.",
   3000: "Poedersneeuwmeldingen",

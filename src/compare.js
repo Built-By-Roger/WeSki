@@ -20,12 +20,12 @@ export function compareRows(members, span, now, tz) {
 }
 
 /**
- * ctx: {prefs, group(): the open group or null, myId(), place(), days(): session summaries or null while loading,
+ * ctx: {prefs, minor(): known to be under 18: no card, and nothing sent, group(): the open group or null, myId(), place(), days(): session summaries or null while loading,
  * live(): summary of the day being recorded or null, fmtVert(m)}.
  */
 export function createCompare(ctx) {
   let span = 'today', sent = { at: 0, sig: '' }, offAt = 0;
-  const on = () => { const g = ctx.group(); return !!g && ctx.prefs.get('compare', null) === g.code; };
+  const on = () => { const g = ctx.group(); return !!g && !ctx.minor() && ctx.prefs.get('compare', null) === g.code; };
   const usable = (g) => g?.state && !g.state.kid && !g.state.waiting;
   const mine = (g) => g.state.members.find((m) => m.id === ctx.myId())?.totals;
 
@@ -57,7 +57,7 @@ export function createCompare(ctx) {
   /** The card in the Group panel. */
   function card() {
     const g = ctx.group();
-    if (!usable(g)) return '';
+    if (!usable(g) || ctx.minor()) return '';
     const yes = on(), season = span === 'season';
     // my own numbers only count as shown once the group has them; after switching off nothing is drawn from an old state
     const rows = yes ? compareRows(g.state.members, span, Date.now() - (g.skew || 0), ctx.place()?.tz) : [];

@@ -462,6 +462,9 @@ The group code is the only key to a group (#223, 2026-11-30):
   sends them only to members who show theirs too. Switching off or leaving deletes them; a member who only goes offline
   keeps them there, unseen after 3 hours, until the room is wiped. The phone remembers the choice as the group's code
   (`compare` in its settings). Members of a family group who are children cannot send any.
+  Only for 18 and over (Connor, 2026-12-30): the phone knows it from the store's age range, or from the year-of-birth question,
+  asked when comparing is switched on and nothing is known (`minor` in its settings: under 18 or not, and when; never the
+  year; asked again a year after "under 18"). For someone under 18 the card is not shown and nothing is sent.
 - Badges and the picture of the day (#1015) are worked out on the phone from the saved days and send us nothing. The
   picture goes only where the skier shares it.
 - Not done: codes are still 6 characters.
