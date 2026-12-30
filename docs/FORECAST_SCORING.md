@@ -442,6 +442,28 @@ What it means: how much the day's score moves when the temperature, the snow or 
 
 **Close call.** In the calendar sorted by a date, the first two mountains are tagged "Close call" instead of "Top pick" when both are `ok` that day, at least one has an `uncertainty`, and their unrounded scores differ by no more than the larger uncertainty (a missing one counts as 0). Without an uncertainty nothing changes (design AC-13). The trip planner's "Too close to call" rule is unchanged.
 
+## Estimated scores for days 8 to 15 (Connor, 2026-12-30)
+
+The days after the hourly forecast get an **estimate**, marked with "~" on the screen. The engine is unchanged, so
+`SCORING_VERSION` is too; the estimate is made in front of it, in `src/forecast/farscore.js`, and kept apart in
+`scored.far`, never in `scored.days`. The history, the archive, the calibration and the trip planner do not read it.
+
+1. The long GFS and ECMWF files give one figure a day at the summit and the base: snow, rain, lowest and highest
+   temperature, strongest wind (`docs/FORECAST_SOURCES.md`, "Days 8 to 15").
+2. Each model's day is spread over 24 hours: the temperature as a cosine with its high at 14:00; the wind 80% of the
+   day's strongest, gusts 1.5 times that; snow and rain evenly over as many hours as they need at 0.8 cm and 1.6 mm an
+   hour (rain under 1 mm a day is left out); cloudy, visibility unknown.
+3. The hours follow the scored ones, so the snow surface remembers the days before, and the normal engine scores them once
+   for each model. The estimate is the average of the models' scores; with one model it is that one's.
+4. A day a model does not know whole gets no score from it; with neither the box shows "–" and what is known.
+   A closed day stays closed. Confidence is always Low, there is no best window and no hourly detail, and the only day
+   notes are out of season and very cold. An estimated day can be sorted by, but never carries "Top pick" or "Close call".
+
+**Checked** on 30 December 2026 on 54 mountains and 242 mountain-days that also had a real score (days 3 to 7 of the same
+forecast): on average 5.5 points off, 0.6 too low, the same score word on 63% of days and at most one word off on 94%.
+That checks the spreading over the day, not the weather models: 8 to 15 days ahead the weather itself is much less
+certain, and no season of outcomes has been compared yet.
+
 ## Codes
 
 The engine returns `{ code, params }` and never a sentence. A parameter is a raw number (an hour is the local hour 0 to 23, a count is a number); the UI formats it. Codes are opaque strings. English templates for the codes that already exist are in `design/forecast/ux-prd.md` section 8.

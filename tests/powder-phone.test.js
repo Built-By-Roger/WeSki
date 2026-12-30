@@ -22,7 +22,7 @@ afterEach(() => vi.unstubAllGlobals());
 describe('the line in the app', () => {
   it('is off with nothing picked until the skier switches it on', async () => {
     const { p, ctx, shown } = phone();
-    expect(p.state()).toEqual({ on: false, push: false, cm: 15, ids: [] });
+    expect(p.state()).toEqual({ on: false, push: false, cm: 15, cms: {}, ids: [] });
     await p.check(NOW);
     p.setOn(true);
     expect(p.state().ids).toEqual([]);
@@ -41,6 +41,28 @@ describe('the line in the app', () => {
     await p.check(NOW + 4 * 3600e3);
     expect(shown).toHaveLength(1);
     expect(ctx.post).not.toHaveBeenCalled();
+  });
+
+  it('each mountain can have its own amount; the one for all clears them', async () => {
+    const { p, shown } = phone();
+    p.setOn(true); p.follow('jay-peak', true); p.follow('zermatt', true);
+    p.setAmount(30, 'zermatt');
+    expect(p.state()).toMatchObject({ cm: 15, cms: { zermatt: 30 } });
+    expect([p.amountOf('jay-peak'), p.amountOf('zermatt')]).toEqual([15, 30]);
+    await p.check(NOW);
+    expect(shown[0].map((a) => a.id)).toEqual(['jay-peak']);   // 24 cm at both
+    p.setAmount(20);
+    expect(p.state().cms).toEqual({});
+  });
+
+  it('the bell switches the alerts on for its mountain alone', () => {
+    const { p } = phone();
+    p.setOn(true); p.follow('jay-peak', true); p.setOn(false);
+    expect(p.follows('jay-peak')).toBe(false);
+    p.bell('zermatt', true);
+    expect(p.state()).toMatchObject({ on: true, ids: ['zermatt'] });
+    p.bell('jay-peak', true); p.bell('zermatt', false);
+    expect([p.follows('jay-peak'), p.follows('zermatt')]).toEqual([true, false]);
   });
 
   it('is silent without a pass, over another screen, for an old saved forecast and with no forecast', async () => {

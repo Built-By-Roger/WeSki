@@ -18,10 +18,15 @@ export function createPowderScreen(ctx) {
 
   const toggle = (id, on, title, sub, attrs = '') => `<div class="rowf"><div class="grow"><b id="${id}-t">${title}</b>${sub ? `<div class="sub" id="${id}-d">${sub}</div>` : ''}</div><label class="switch"><input type="checkbox" id="${id}" aria-labelledby="${id}-t"${sub ? ` aria-describedby="${id}-d"` : ''} ${on ? 'checked' : ''} ${attrs} /><i></i></label></div>`;
 
+  const options = (picked) => {
+    const units = H().units(), inch = units === 'imperial';
+    return (AMOUNTS[units] ?? AMOUNTS.metric).map((cm) => `<option value="${+cm}" ${cm === picked ? 'selected' : ''}>${Math.round(inch ? cm / 2.54 : cm)} ${inch ? 'in' : 'cm'}</option>`).join('');
+  };
+
   function mountains(s) {
     const list = ctx.list();
     if (!list.length) return `<p class="sub">${t('Add a mountain to your Forecast list first. Pins you dropped yourself cannot be followed.')}</p><button class="btn alt" data-act="fc-add">${t('Add a mountain')}</button>`;
-    return `<ul class="fc-pwlist" role="list">${list.map((r, i) => `<li><label class="check"><input type="checkbox" id="fc-pw-m${i}" data-m="${esc(r.id)}" ${s.ids.includes(r.id) ? 'checked' : ''} /> <span translate="no">${esc(ctx.nameOf(r))}</span></label></li>`).join('')}</ul>
+    return `<ul class="fc-pwlist" role="list">${list.map((r, i) => `<li><label class="check"><input type="checkbox" id="fc-pw-m${i}" data-m="${esc(r.id)}" ${s.ids.includes(r.id) ? 'checked' : ''} /> <span translate="no">${esc(ctx.nameOf(r))}</span></label>${s.ids.includes(r.id) ? `<select class="field" id="fc-pw-a${i}" data-amount="${esc(r.id)}" aria-label="${esc(t('Least new snow for {0}', ctx.nameOf(r)))}">${options(P().amountOf(r.id))}</select>` : ''}</li>`).join('')}</ul>
       ${s.ids.length ? '' : `<p class="note">${t('Pick at least one mountain.')}</p>`}`;
   }
 
@@ -35,12 +40,10 @@ export function createPowderScreen(ctx) {
   }
 
   function sheet() {
-    const s = P().state(), units = H().units();
-    const unit = units === 'imperial' ? 'in' : 'cm';
-    const amounts = (AMOUNTS[units] ?? AMOUNTS.metric).map((cm) => `<option value="${+cm}" ${cm === s.cm ? 'selected' : ''}>${Math.round(units === 'imperial' ? cm / 2.54 : cm)} ${unit}</option>`).join('');
+    const s = P().state();
     return [t('Powder alerts'), `${ctx.back('fc-home', 'Forecast')}${ctx.offlineBanner()}
       <div class="card">${toggle('fc-pw-on', s.on, t('Tell me when fresh snow is coming'), t('One message for each snowfall, the evening before. Without the notification it shows when you open the app.'))}</div>
-      ${s.on ? `<div class="card"><label class="lbl" for="fc-pw-cm">${t('New snow by 9 am the next morning, at least')}</label><select class="field" id="fc-pw-cm">${amounts}</select>
+      ${s.on ? `<div class="card"><label class="lbl" for="fc-pw-cm">${t('New snow by 9 am the next morning, at least')}</label><select class="field" id="fc-pw-cm">${options(s.cm)}</select><p class="note">${t('For all your mountains. Some get more snow than others: give one its own amount beside its name.')}</p>
         <h3 id="fc-pw-h">${t('Mountains on your list')}</h3><div role="group" aria-labelledby="fc-pw-h">${mountains(s)}</div></div>${push(s)}` : ''}
       <p class="fc-note">${t('Counted over 24 hours at the summit. A forecast can be wrong, and it does not know whether the lifts run: check with the resort.')}</p>`, false];
   }
@@ -56,7 +59,8 @@ export function createPowderScreen(ctx) {
     if (type !== 'change') return true;
     const redraw = () => { ctx.focusSel(`#${el.id}`); H().render(); };
     if (el.id === 'fc-pw-on') { why = ''; P().setOn(el.checked); redraw(); }
-    else if (el.id === 'fc-pw-cm') P().setAmount(+el.value);
+    else if (el.id === 'fc-pw-cm') { P().setAmount(+el.value); redraw(); }
+    else if (el.dataset.amount) { P().setAmount(+el.value, el.dataset.amount); redraw(); }
     else if (el.id === 'fc-pw-push') {
       busy = true;
       why = '';

@@ -1,8 +1,8 @@
 // Days 8 to 15 (issue #1014): the server's `outlook` field as ranges a screen can show. Pure, no network.
-// The field and its limits: docs/FORECAST_SOURCES.md, "Days 8 to 15". These days are a rough guide and are never scored.
+// The field and its limits: docs/FORECAST_SOURCES.md, "Days 8 to 15". Their estimated score is made in farscore.js.
 
 // each range runs from the lowest `lo` to the highest `hi` of the models that know the day
-const RANGES = { snow: ['snowCm', 'snowCm'], rain: ['rainMm', 'rainMm'], tMin: ['tMin', 'tMin'], tMax: ['tMax', 'tMax'], wind: ['windMax', 'windMax'], frz: ['frzMin', 'frzMax'] };
+const RANGES = { snow: ['snowCm', 'snowCm'], rain: ['rainMm', 'rainMm'], tMin: ['tMin', 'tMin'], tMax: ['tMax', 'tMax'], wind: ['windMax', 'windMax'], frz: ['frzMin', 'frzMax'], cloud: ['cloud', 'cloud'] };
 
 function siteRanges(sites) {
   const known = (k) => sites.map((s) => s?.[k]).filter(Number.isFinite);
@@ -13,8 +13,8 @@ function siteRanges(sites) {
 }
 
 /**
- * `[{ date, summit, base, models, rough: true }]`, oldest first. summit and base: `{ snow, rain, tMin, tMax, wind, frz }`,
- * each `[lowest, highest]` over the models (cm, mm, °C, °C, m/s, m above the sea) or null when no model knows it. `models`
+ * `[{ date, summit, base, models, rough: true }]`, oldest first. summit and base: `{ snow, rain, tMin, tMax, wind, frz, cloud }`,
+ * each `[lowest, highest]` over the models (cm, mm, °C, °C, m/s, m above the sea, %) or null when no model knows it. `models`
  * is how many models know the day's snow: with 1 the two ends are equal because there is nothing to compare, not because
  * the forecast is sure. A day no model knows anything about is left out; anything malformed gives [].
  */

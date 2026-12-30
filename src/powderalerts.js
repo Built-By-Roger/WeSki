@@ -23,14 +23,16 @@ const sameKey = (buf, bytes) => !!buf && buf.byteLength === bytes.length && new 
 export function createPowder(ctx) {
   const { prefs } = ctx;
   let checkedAt = 0, checking = false, timer = 0, busy = false, sends = 0;
-  const raw = () => ({ on: false, ids: [], last: {}, push: false, ...prefs.get('powder', {}) });
+  const raw = () => ({ on: false, ids: [], cms: {}, last: {}, push: false, ...prefs.get('powder', {}) });
   // srv in there: the server may hold a record of this phone. It stays true until the server has answered that it is gone.
   const save = (patch) => prefs.set('powder', { ...raw(), ...patch });
 
-  /** {on, push, cm, ids}: only mountains still on the Forecast list count. */
+  /** {on, push, cm, cms, ids}: only mountains still on the Forecast list count. cms: {id: amount} where it is not `cm`. */
   function state() {
     const s = raw(), listed = new Set(ctx.list().map((r) => r.id));
-    return { on: !!s.on, push: !!s.push, cm: amountFor(s.cm, ctx.units()), ids: s.ids.filter((id) => listed.has(id)).slice(0, MAX_MOUNTAINS) };
+    const cm = amountFor(s.cm, ctx.units()), ids = s.ids.filter((id) => listed.has(id)).slice(0, MAX_MOUNTAINS);
+    const cms = Object.fromEntries(ids.filter((id) => Number.isFinite(s.cms[id])).map((id) => [id, amountFor(s.cms[id], ctx.units())]).filter(([, v]) => v !== cm));
+    return { on: !!s.on, push: !!s.push, cm, cms, ids };
   }
 
   /** Is the evening notification possible here? Without the server's key, or in a phone app, its switch is not shown. */
@@ -69,7 +71,7 @@ export function createPowder(ctx) {
     await keepWords();
     sends++;
     save({ srv: true });
-    return ctx.post('/api/powder', { sub: sub.toJSON(), ids: s.ids, cm: s.cm });
+    return ctx.post('/api/powder', { sub: sub.toJSON(), ids: s.ids, cm: s.cm, ...(Object.keys(s.cms).length ? { cms: s.cms } : {}) });
   }
   function sendSoon() {
     if (!raw().push) return;
@@ -134,7 +136,7 @@ export function createPowder(ctx) {
       if (found.some((f) => f?.snow)) checkedAt = now;   // no forecast at all (no signal): look again next time
       const last = { ...cur.last }, alerts = [];
       for (const f of found.filter(Boolean)) {
-        const d = decide(f.snow, s.cm, f.morning, last[f.r.id] ?? null);
+        const d = decide(f.snow, s.cms[f.r.id] ?? s.cm, f.morning, last[f.r.id] ?? null);
         if (d.last) last[f.r.id] = d.last; else delete last[f.r.id];
         if (d.alert) alerts.push({ id: f.r.id, name: f.r.name, cm: f.snow.cm, today: f.today });
       }
@@ -143,7 +145,7 @@ export function createPowder(ctx) {
     } finally { checking = false; }
   }
 
-  return {
+  const api = {
     state, offered, setPush, sync, check,
     setOn(on) {
       checkedAt = 0;
@@ -151,7 +153,20 @@ export function createPowder(ctx) {
       save({ on: false, last: {} });
       if (raw().push) stopPush();
     },
-    setAmount(cm) { save({ cm: amountFor(cm, ctx.units()) }); checkedAt = 0; sendSoon(); },
+    /** The amount for every mountain, or for the one with this id. */
+    setAmount(cm, id = null) {
+      const v = amountFor(cm, ctx.units());
+      save(id ? { cms: { ...raw().cms, [id]: v } } : { cm: v, cms: {} });
+      checkedAt = 0;
+      sendSoon();
+    },
+    amountOf(id) { const s = state(); return s.cms[id] ?? s.cm; },
+    follows(id) { const s = state(); return s.on && s.ids.includes(id); },
+    /** The bell at one mountain. With the alerts off, it switches them on for this mountain alone. False: too many. */
+    bell(id, want) {
+      if (want && !state().on) { save({ on: true, cm: state().cm, ids: [] }); }
+      return api.follow(id, want);
+    },
     /** Tick or untick a mountain; false when there are already MAX_MOUNTAINS. */
     follow(id, want) {
       const ids = state().ids.filter((x) => x !== id), last = { ...raw().last };
@@ -165,4 +180,5 @@ export function createPowder(ctx) {
     /** The Forecast list, the language or the units changed. */
     refresh: sendSoon,
   };
+  return api;
 }
