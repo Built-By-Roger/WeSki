@@ -4,6 +4,13 @@
 then. Some of it has been replaced since. For what holds now read `CLAUDE.md` and the document for the job.
 Newest first. Day-to-day changes are in the git history and the merged pull requests.
 
+## 2026-12-29: new prices and a wider free tier (#1012)
+
+Both owners: Day $1.99, Week $3.99, Season $15.99, Crew Season $29.99 for 6 people (were $2.99, $5.99, $24.99, and $44.99
+for 4). Free without a pass now: creating a group (an account is still needed, for the limits per account), every saved
+ski day with stats and replays, and a 6-day forecast for any mountain, one at a time. The pass keeps directions, offline
+downloads and the full Forecast. Details: `docs/PAID_TIER.md`.
+
 ## 2026-12-20: Sign in with Apple and Google, a backup email sender (#625)
 
 Owner decision: one sign-in card everywhere (Apple, then Google, then "Use email instead"); a confirmed email that

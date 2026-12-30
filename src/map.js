@@ -19,6 +19,7 @@ import { scheme, cls, runColor, runSym, runName } from './rating.js';
 import { outlineClasses } from './outlines.js';
 import { prepInput, prepTerrain, runRadius, shownAreas, chunkSurface, skirtLayout, pieceIndex, pickLevel, movingPr } from './terrainprep.js';
 import { simplifyRun, simplifyPath3 } from './simplify.js';
+import { heightGrid, shadowMap } from './maplayers.js';
 import { borderLoop, borderOffsets, borderPlace, coarseAt, holeBox, surroundZ, seamStrip, smoothstep, FEATHER } from './seam.js';
 import { clearance, nextSeen, fade, stale, HIDE_DEPTH } from './sightline.js';
 import { COLORS, ZONES, fmtAge, DEFAULT_ANTIALIAS } from './mapstyle.js';
@@ -86,6 +87,37 @@ vec3 landColour(vec3 c, vec2 lp, float alt) {
     c = mix(c, cLIce, landEdge(L.g, -n) * step(0.02, L.g));
   }
   return mix(c, cLRock, L.b * 0.85);
+}`;
+
+/**
+ * The weather and ground layers (setLayer, src/maplayers.js): the ground's own colour mixed with the layer's, the same
+ * way on the map, the land round it and the trees. uOvMode 0 off; 1 by height, from a strip of colours (uOvRamp) that
+ * runs from uOvLo to uOvHi metres above the map's lowest point; 2 steepness of the ground, the strip runs from 0 to 60
+ * degrees; 3 sun and shade: the slope against the sun's direction, and uOvShade where higher ground is in the way.
+ */
+const LAYER_GLSL = `
+uniform int uOvMode;
+uniform sampler2D uOvRamp, uOvShade;
+uniform float uOvLo, uOvHi, uOvLine;
+uniform vec3 uOvSun;
+uniform vec2 uOvO, uOvS;
+vec3 layerColour(vec3 c, vec3 p, vec3 n) {
+  if (uOvMode == 0) return c;
+  if (uOvMode == 3) {
+    vec2 uv = vec2((p.x + uOvO.x) / uOvS.x, (uOvO.y - p.z) / uOvS.y);
+    float lit = all(greaterThan(uv, vec2(0.0))) && all(lessThan(uv, vec2(1.0))) ? texture2D(uOvShade, uv).r : 1.0;
+    float s = max(0.0, dot(n, uOvSun)) * smoothstep(0.35, 0.65, lit) * step(0.0, uOvSun.y);
+    vec3 shade = vec3(0.075, 0.115, 0.30), sun = mix(vec3(0.93, 0.62, 0.20), vec3(1.0, 0.86, 0.36), smoothstep(0.25, 0.8, s));
+    return mix(c, mix(shade, sun, smoothstep(0.02, 0.22, s)), 0.78);
+  }
+  float v = uOvMode == 2 ? degrees(acos(clamp(n.y, 0.0, 1.0))) / 60.0 : (p.y - uOvLo) / (uOvHi - uOvLo);
+  vec4 o = texture2D(uOvRamp, vec2(clamp(v, 0.002, 0.998), 0.5));
+  c = mix(c, o.rgb, o.a);
+  if (uOvMode == 1) {   // a crisp line at one height (the freezing level)
+    float d = abs(p.y - uOvLine), w = max(fwidth(p.y) * 1.6, 2.0);
+    c = mix(vec3(0.02, 0.05, 0.12), c, smoothstep(w * 0.6, w, d));
+  }
+  return c;
 }`;
 
 export class SkiMap {
@@ -289,7 +321,7 @@ export class SkiMap {
       o.geometry?.dispose(); if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach((x) => x.dispose());
       for (const g of o.userData?.geos || []) g?.dispose();      // coarser ground pieces not drawn right now
     });
-    this.groundTex?.dispose(); this.zoneTex?.dispose(); this.canopyTex?.dispose(); this.landTex?.dispose();
+    this.groundTex?.dispose(); this.zoneTex?.dispose(); this.canopyTex?.dispose(); this.landTex?.dispose(); this._layerU?.uOvRamp.value.dispose(); this._layerU?.uOvShade.value.dispose();
     this.renderer.dispose();
     this.renderer.forceContextLoss?.();
     this.renderer.domElement.remove();
@@ -446,6 +478,52 @@ export class SkiMap {
     return this._landU;
   }
 
+  layerUniforms() {
+    if (this._layerU) return this._layerU;
+    const ramp = new THREE.DataTexture(new Uint8Array(256 * 4), 256, 1, THREE.RGBAFormat, THREE.UnsignedByteType);
+    ramp.colorSpace = THREE.SRGBColorSpace; ramp.minFilter = ramp.magFilter = THREE.LinearFilter; ramp.needsUpdate = true;
+    const shade = new THREE.DataTexture(new Uint8Array([255]), 1, 1, THREE.RedFormat, THREE.UnsignedByteType);
+    shade.internalFormat = 'R8'; shade.minFilter = shade.magFilter = THREE.LinearFilter; shade.unpackAlignment = 1; shade.needsUpdate = true;
+    this._layerU = {
+      uOvMode: { value: 0 }, uOvRamp: { value: ramp }, uOvShade: { value: shade }, uOvLo: { value: 0 }, uOvHi: { value: 1 }, uOvLine: { value: -1e6 },
+      uOvSun: { value: new THREE.Vector3(0, 1, 0) }, uOvO: { value: new THREE.Vector2(this.geo.W / 2, this.geo.H / 2) }, uOvS: { value: new THREE.Vector2(this.geo.W, this.geo.H) },
+    };
+    return this._layerU;
+  }
+
+  /** The heights a layer by height is painted over: the map's own lowest and highest point and some of the land round it (m above the sea). */
+  layerRange() { const z = this.resort.grid.zmin; return [z - 300, z + Math.max(600, this.groundTop() + 300)]; }
+
+  /** Trees stand in the 3D view, except on the steepness and sun layers, where they would hide the ground being shown. */
+  treesShown() { const m = this._layerU?.uOvMode.value || 0; return this.mode === '3d' && m < 2; }
+
+  /**
+   * Paint a layer over the mountain (src/maplayers.js, src/layersui.js), or take it off with null. l: { ramp } colours by
+   * height over layerRange(), with { line } a height (m above the sea) to mark; { steep } colours from 0 to 60 degrees;
+   * or { sun: { alt, az } }.
+   */
+  setLayer(l) {
+    const U = this.layerUniforms(), z = this.resort.grid.zmin;
+    U.uOvMode.value = !l ? 0 : l.ramp ? 1 : l.steep ? 2 : 3;
+    const strip = l?.ramp || l?.steep;
+    if (strip) { U.uOvRamp.value.image.data.set(strip); U.uOvRamp.value.needsUpdate = true; }
+    if (l?.ramp) { const [lo, hi] = this.layerRange(); U.uOvLo.value = lo - z; U.uOvHi.value = hi - z; U.uOvLine.value = l.line == null ? -1e6 : l.line - z; }
+    if (l?.sun) {
+      const { alt, az } = l.sun, n = 160;
+      U.uOvSun.value.set(Math.sin(az) * Math.cos(alt), Math.sin(alt), -Math.cos(az) * Math.cos(alt));
+      // the heights are read once, and the same small picture is filled again: the sun can move many times a second
+      this.shadeHeights ||= heightGrid((x, y) => this.geo.elev(x, y), this.geo.W, this.geo.H, n);
+      const shade = shadowMap(this.shadeHeights, this.geo.W, this.geo.H, l.sun, n), old = U.uOvShade.value;
+      if (old.image.width === n) { old.image.data.set(shade); old.needsUpdate = true; } else {
+        const tex = new THREE.DataTexture(shade, n, n, THREE.RedFormat, THREE.UnsignedByteType);
+        tex.internalFormat = 'R8'; tex.minFilter = tex.magFilter = THREE.LinearFilter; tex.unpackAlignment = 1; tex.needsUpdate = true;
+        U.uOvShade.value = tex; old.dispose();
+      }
+    }
+    if (this.trees) this.trees.visible = this.treesShown();
+    this.needsRender = true;
+  }
+
   /**
    * The ground's look. Instead of one flat colour per triangle (saw-toothed squares along every run),
    * the snow, glade and zone shapes are stored as distance fields: each pixel holds how far it is
@@ -485,6 +563,7 @@ export class SkiMap {
       uTl: { value: tl }, uCell: { value: cell },
       cSnow: { value: lin(246, 250, 253) }, cGlade: { value: lin(176, 205, 190) }, cRock: { value: lin(124, 132, 141) }, cAlpine: { value: lin(226, 234, 240) },
       cHigh: { value: lin(150, 182, 176) }, cMid: { value: lin(44, 104, 80) }, cLow: { value: lin(52, 122, 78) }, cValley: { value: lin(0x6a, 0x9a, 0x68) }, cZone: { value: Z },
+      ...this.layerUniforms(),
     };
     const mat = new THREE.MeshLambertMaterial();
     mat.onBeforeCompile = (sh) => {
@@ -504,6 +583,7 @@ uniform sampler2D uCanopy;
 uniform float uHasCanopy;
 uniform vec3 cOpen;
 ${LAND_GLSL}
+${LAYER_GLSL}
 uniform highp usampler2D uZone;
 uniform vec2 uOrigin, uSize;
 uniform float uTl, uCell;
@@ -556,7 +636,7 @@ vec3 groundColour() {
   }
   return c;
 }`)
-        .replace('#include <map_fragment>', 'diffuseColor.rgb = groundColour();');
+        .replace('#include <map_fragment>', 'diffuseColor.rgb = layerColour(groundColour(), vGPos, normalize(vGNrm));');
     };
     return mat;
   }
@@ -611,19 +691,18 @@ vec3 groundColour() {
     for (let k = 0; k < S.skirtSrc.length; k++) { const v = nx * ny + k, o = S.skirtSrc[k]; C[v * 3] = col[o * 3]; C[v * 3 + 1] = col[o * 3 + 1]; C[v * 3 + 2] = col[o * 3 + 2]; }
     const attrs = { position: new THREE.BufferAttribute(S.pos, 3), normal: new THREE.BufferAttribute(S.nrm, 3), color: new THREE.BufferAttribute(C, 3) };
     const mat = new THREE.MeshLambertMaterial({ vertexColors: true });
-    if (this.land) {
-      // forest, snowy fields, lakes and bare rock from the land cover, per pixel (landColour, shared with the map's edge)
-      const U = this.landUniforms();
-      mat.onBeforeCompile = (sh) => {
-        Object.assign(sh.uniforms, U);
-        sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vLPos;')
-          .replace('#include <begin_vertex>', '#include <begin_vertex>\nvLPos = position;');
-        sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vLPos;\n${LAND_GLSL}`)
-          .replace('#include <color_fragment>', `#include <color_fragment>
-diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y - vLPos.z), vLPos.y);`);
-      };
-      mat.customProgramCacheKey = () => 'land';
-    }
+    // forest, snowy fields, lakes and bare rock from the land cover, per pixel (landColour, shared with the map's edge)
+    const land = !!this.land, U = { ...(land ? this.landUniforms() : {}), ...this.layerUniforms() };
+    mat.onBeforeCompile = (sh) => {
+      Object.assign(sh.uniforms, U);
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vLPos;\nvarying vec3 vLNrm;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvLPos = position;\nvLNrm = normal;');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vLPos;\nvarying vec3 vLNrm;\n${land ? LAND_GLSL : ''}\n${LAYER_GLSL}`)
+        .replace('#include <color_fragment>', `#include <color_fragment>
+${land ? 'diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y - vLPos.z), vLPos.y);' : ''}
+diffuseColor.rgb = layerColour(diffuseColor.rgb, vLPos, normalize(vLNrm));`);
+    };
+    mat.customProgramCacheKey = () => (land ? 'land' : 'plainland');
     this.surroundGroup = this.piecesOf(S, attrs, new THREE.BufferAttribute(S.index, 1), mat);
     this.scene.add(this.surroundGroup);
     // the strip from the coarse mesh's hole to the detailed ground's edge: its inner points are the detailed ground's
@@ -758,6 +837,17 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
     // through the trees but never through the ground
     const treeMat = new THREE.MeshLambertMaterial({ stencilWrite: true, stencilWriteMask: 0, stencilRef: SEEN_BIT, stencilFuncMask: SEEN_BIT,
       stencilFunc: THREE.NotEqualStencilFunc, stencilFail: THREE.KeepStencilOp, stencilZFail: THREE.KeepStencilOp, stencilZPass: THREE.KeepStencilOp });
+    // with a layer on, a tree takes the colour of the ground it stands on (its foot's height), so forests read as part of it
+    const LU = this.layerUniforms();
+    treeMat.onBeforeCompile = (sh) => {
+      Object.assign(sh.uniforms, LU);
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vTFoot;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvTFoot = instanceMatrix[3].xyz;');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vTFoot;\n${LAYER_GLSL}`)
+        .replace('#include <color_fragment>', `#include <color_fragment>
+if (uOvMode == 1) { vec4 o = texture2D(uOvRamp, vec2(clamp((vTFoot.y - uOvLo) / (uOvHi - uOvLo), 0.002, 0.998), 0.5)); diffuseColor.rgb = mix(diffuseColor.rgb, o.rgb * 0.82, o.a * 0.85); }`);
+    };
+    treeMat.customProgramCacheKey = () => 'tree';
     const geo = M.treeGeometry();
     // Trees in blocks of the map, each its own mesh: blocks off screen are skipped, and far blocks draw only part of
     // their trees (updateTrees). Within a block the trees are in random order, so any first part of them is an even
@@ -1586,7 +1676,7 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
       this.camera = this.cam3;
     }
     this.mode = mode;
-    this.trees.visible = mode === '3d';
+    this.trees.visible = this.treesShown();
     this.clamp2();
   }
 

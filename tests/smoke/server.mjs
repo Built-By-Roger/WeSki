@@ -68,7 +68,7 @@ async function person(name, at, { link, birthYear } = {}) {
   await context.addInitScript((aged) => {
     const set = (k, v) => localStorage.setItem(`weski:${k}`, JSON.stringify(v));
     set('installSeen', true); set('contribAsked', true); set('trackNoteOff', true);
-    if (aged) set('ageGate', 'ok');
+    if (aged) { set('ageGate', 'ok'); set('minor', { minor: false, at: Date.now() }); }
   }, !birthYear);
   await context.exposeBinding('cspViolation', (src, v) => problems.push(`${name}: the security policy blocked ${v.directive}: ${v.blocked} (on ${v.page})`));
   await context.addInitScript(() => {
@@ -183,8 +183,9 @@ try {
   await tab(anna, 'group');
   await anna.locator('#f-name').fill('Anna');
   await anna.locator('#sheet [data-act="create-group"]').click();
-  await expectUpsell(anna, 'Create your own group');
-  await expectStatus(anna, 'creating a group without a pass', 402, '/api/groups', 'POST');
+  // free, but from an account (#1012): the pass screen opens at its sign-in
+  await inSheet(anna, 'Creating a group is free, but it needs an account.');
+  await expectStatus(anna, 'creating a group signed out', 401, '/api/groups', 'POST');
 
   step = 'the weather sheet';
   // what server-worker.js answers (-10 C at 1000 m, 10 m/s of wind, 1 cm of snow an hour), in the units on screen
@@ -285,6 +286,19 @@ try {
   await sees(ben, 'Ben', 'Anna', ANNA);
   places.Ben = BEN_LATER;
   await sees(anna, 'Anna', 'Ben', BEN_LATER);
+
+  step = 'comparing totals (#1015)';               // off for both; the table is only for members who both show theirs
+  const compareOn = async (page, on) => { await groupOpen(page); await page.locator('#f-compare').setChecked(on, { force: true }); };
+  const names = (page, n) => until(page, `${n} in the totals table`, (n) => globalThis.document.querySelectorAll('#sheet table.cmp tbody tr').length === n, n);
+  for (const p of [anna, ben]) { await groupOpen(p); if (await p.locator('#f-compare').isChecked()) throw new Error('comparing was switched on without being asked for'); }
+  await compareOn(ben, true);
+  await names(ben, 1);
+  if (await anna.evaluate(() => globalThis.window.skiwithme.group.state.members.some((m) => m.totals))) throw new Error("Anna was sent Ben's totals without showing hers");
+  await compareOn(anna, true);
+  await names(anna, 2);
+  await names(ben, 2);
+  await compareOn(ben, false);
+  await names(anna, 1);
 
   step = 'directions to a friend';                 // free in a group
   await ben.locator('#sheet [data-act="nav-friend"]').click();
@@ -397,6 +411,16 @@ try {
   await anna.locator('#sheet [data-act="kid-remove"]').click();
   await until(kid, 'the child to be out of the group', () => !globalThis.window.skiwithme.group);
   await until(anna, 'the child to be gone from Anna\'s group', () => !globalThis.window.skiwithme.group?.state?.members.some((m) => m.name === 'Sparrow'));
+
+  step = 'an age under 13 answered while in a group';
+  await groupOpen(ben);
+  await ben.evaluate(() => { globalThis.localStorage.removeItem('weski:minor'); globalThis.localStorage.setItem('weski:contrib', '1'); });
+  await ben.locator('#sheet label.switch:has(#f-compare)').click();
+  await ben.locator('#f-birthyear').selectOption(String(new Date().getFullYear() - 10), { timeout: 15000 });
+  await ben.locator('#modal [data-act="age-go"]').click();
+  await until(ben, 'Ben to be sent to a parent and out of the group', () => /Ask a parent or guardian/.test(globalThis.document.querySelector('#modal:not(.hidden)')?.textContent) && !globalThis.window.skiwithme.group && !globalThis.window.skiwithme.sharing
+    && ['group', 'contrib', 'compare'].every((k) => globalThis.localStorage.getItem(`weski:${k}`) === 'null'));
+  await until(anna, "Ben to be gone from Anna's group", () => !globalThis.window.skiwithme.group?.state?.members.some((m) => m.name === 'Ben'));
 } catch (e) {
   problems.push(`stopped at "${step}": ${e.message}`);
   for (const [name, page] of Object.entries(people)) await page.screenshot({ path: `${SHOT_DIR}/failure-${name}.png` }).catch(() => {});

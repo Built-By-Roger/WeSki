@@ -1,5 +1,5 @@
 // The SkiWithMe pass on this phone: what the server says about the signed-in account.
-// The server is the only judge of a pass. Paid features that matter (directions data, creating groups) are refused
+// The server is the only judge of a pass. Paid features that matter (directions data) are refused
 // by the server without one; this file only decides what to show.
 let cfg = null, me = null, cfgOk = false, meOk = false;
 
@@ -56,6 +56,12 @@ export const passActive = (m, now = Date.now()) => !!(m?.signedIn && m.pass?.act
 /** Has the server answered about this phone's pass in this session? Nothing is removed from the phone on a guess
  *  (offline, a failed request, or "Simulate free tier" only change what is shown). */
 export const passKnown = () => !simFree && cfgOk && (!cfg?.paywall || meOk);
+
+/** Has the server answered in this session who is signed in? */
+export const accountKnown = () => cfgOk && meOk;
+export const postJson = post;
+/** Ask the server for the parts of a forecast that need a pass? Also before it has answered who this is: it decides itself. */
+export const askPassParts = () => hasPass() || !passKnown();
 
 export const startSignIn = (email) => post('/api/auth/start', { email });
 
@@ -123,7 +129,7 @@ export const deleteAccount = async () => { const r = await post('/api/account/de
 export const familyConsent = (v) => post('/api/family/consent', { v });
 export const familyWithdraw = () => post('/api/family/withdraw');
 export const startTrial = async () => { const r = await post('/api/trial'); await refreshMe(); return r; };
-export const setCrew = async (emails) => { const r = await post('/api/crew', { emails }); await refreshMe(); return r; };
+export const setCrew = async (emails) => { const r = await post('/api/crew', { emails, all: true }); await refreshMe(); return r; };
 /** Website Season Pass to Crew: Paddle switches the subscription and charges the difference; the Crew Pass arrives by
  *  Paddle's signed message a few seconds later, so wait for it. Returns {ok} or {error}. */
 export async function upgradeToCrew() {

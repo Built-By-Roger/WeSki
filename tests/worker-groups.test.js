@@ -1108,6 +1108,28 @@ describe('groups and their creator\'s pass', () => {
     expect(await w.directions(code)).toBe(200);
   });
 
+  it('an account without a pass creates groups, but gives no directions until it has one (owners, 2026-12-29)', async () => {
+    const w = await world();
+    const { code, ws, room } = await w.group();
+    await ws.say({ t: 'meet', point: { lat: 44, lon: -72, name: 'Lodge' } });
+    expect(room.room.meet.name).toBe('Lodge');
+    expect(await w.directions(code)).toBe(402);
+    w.pay(START + 5 * DAY);
+    expect(await w.directions(code)).toBe(200);
+  });
+
+  it('without a pass the limits per account still hold, and signed out no group is made', async () => {
+    const w = await world();
+    for (let i = 0; i < GROUPS_PER_ACCOUNT; i++) await w.group();
+    expect((await w.create()).status).toBe(409);
+    for (const cookie of ['', `sw_session=${'0'.repeat(64)}`]) {
+      const res = await w.create(cookie);
+      expect(res.status).toBe(401);
+      expect((await res.json()).error).toBe('sign_in');
+    }
+    expect(w.listed()).toHaveLength(GROUPS_PER_ACCOUNT);
+  });
+
   it('a pass renewed before it ends never interrupts the group, and a free day counts as a pass', async () => {
     const w = await world();
     expect(await w.store.startTrial(w.session, 'net')).toEqual({ ok: true });
@@ -1198,6 +1220,14 @@ describe('groups and their creator\'s pass', () => {
     expect((await w.create()).status).toBe(409);
     vi.setSystemTime(START + OPENING_MS);
     expect((await w.create()).status).toBe(200);
+  });
+
+  it('group places are counted per address, however it is written, and other people have their own', async () => {
+    const w = await world(), cookie = async (email) => `sw_session=${(await w.store.openSession(email, 'iPhone')).session}`;
+    for (let i = 0; i < GROUPS_PER_ACCOUNT; i++) expect((await w.create()).status).toBe(200);
+    expect((await w.create(await cookie('ski+two@example.com'))).status).toBe(409);
+    expect((await w.create(await cookie('snow@example.com'))).status).toBe(200);
+    expect(w.store.rows('SELECT email FROM accounts ORDER BY email').map((r) => r.email)).toEqual(['ski+two@example.com', 'ski@example.com', 'snow@example.com']);
   });
 
   it('a code in another account\'s list is not given out, and an ended group only clears its own entry', async () => {

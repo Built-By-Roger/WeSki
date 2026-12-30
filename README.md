@@ -9,8 +9,8 @@ LiDAR terrain, puts your group on it with live GPS, and gives turn-by-turn direc
 or a meeting point. It installs from the browser onto the home screen (no app store yet) and works offline once a resort
 is downloaded. 60 resorts are built so far, in the USA, France, Switzerland, Italy, Austria and Japan.
 
-The map is free everywhere. A SkiWithMe Pass (day, week or season) adds directions, creating groups and full history;
-the Forecast section is free. Made by Built By Roger LLC. Not an official product of any resort.
+The map, groups, every saved ski day and a 6-day forecast for any mountain are free. A SkiWithMe Pass (day, week, season
+or crew season for 6 people) adds spoken turn-by-turn directions, offline downloads and the full Forecast. Made by Built By Roger LLC. Not an official product of any resort.
 
 ## Features
 

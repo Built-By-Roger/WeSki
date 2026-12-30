@@ -108,7 +108,7 @@ text = activity.read_text()
 if text.count("super.onCreate(savedInstanceState);") == 1:
     # Capacitor 9's template already has onCreate (it turns on edge-to-edge): register our plugin before it runs.
     activity.write_text(text.replace("super.onCreate(savedInstanceState);",
-                                     "registerPlugin(TrackingNoticePlugin.class);\n        registerPlugin(PhoneSensorsPlugin.class);\n        super.onCreate(savedInstanceState);"))
+                                     "registerPlugin(TrackingNoticePlugin.class);\n        registerPlugin(PhoneSensorsPlugin.class);\n        registerPlugin(SharePicturePlugin.class);\n        super.onCreate(savedInstanceState);"))
 else:
     assert text.count("public class MainActivity extends BridgeActivity {}") == 1, "MainActivity has changed shape"
     activity.write_text(text.replace("import com.getcapacitor.BridgeActivity;", "import android.os.Bundle;\nimport com.getcapacitor.BridgeActivity;").replace(
@@ -117,6 +117,7 @@ else:
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(TrackingNoticePlugin.class);
         registerPlugin(PhoneSensorsPlugin.class);
+        registerPlugin(SharePicturePlugin.class);
         super.onCreate(savedInstanceState);
     }
 }"""))
@@ -164,6 +165,10 @@ public class TrackingNoticePlugin extends Plugin {
 # Phone sensors (#552): our own plugin for the barometer, motion activity, the heading and the battery. Motion activity
 # is Google's Activity Recognition, in the same Play services library the tracking plugin already uses for location.
 shutil.copyfile("PhoneSensorsPlugin.java", java / "PhoneSensorsPlugin.java")
+# The picture of a ski day (#1015): Android's web view has no share sheet, so a small plugin of our own opens the phone's.
+# It hands the picture over through the FileProvider that Capacitor's template already sets up for the cache folder.
+assert "${applicationId}.fileprovider" in manifest.read_text() and "<cache-path" in (res / "xml/file_paths.xml").read_text(), "FileProvider has changed"
+shutil.copyfile("SharePicturePlugin.java", java / "SharePicturePlugin.java")
 text = gradle.read_text()
 DEPENDENCY = 'implementation "com.google.android.gms:play-services-location:21.4.0"'
 if DEPENDENCY not in text:

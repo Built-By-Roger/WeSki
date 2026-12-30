@@ -107,14 +107,16 @@ and "sécurité des pistes" only as the whole name.
 
 ## Emergency button (2026-11-23, issue #92)
 
-A red SOS button at the top of the map's right-hand column (and "Emergency" at the top of More) opens a sheet with the
+A red SOS button at the bottom of the map's right-hand column (and "Emergency" at the top of More) opens a sheet with the
 mountain's ski patrol number (tel: link), the country's general numbers (US 911; France 112; Switzerland 144, Rega 1414,
 112; Austria 140, 144, 112; Japan 119), the rule "if unsure, call the general number", the skier's coordinates, the run
 and lift they are on or near, and the source and check date. Free, never behind the paywall, bundled into the app
 (`src/emergency.json`, `src/emergency.js`), so it works offline.
 Adding a mountain's number: "Emergency number" in `docs/ADDING_MOUNTAINS.md`.
 Calling has not been tried on a real phone or in the TestFlight app.
-On screens up to 660 px high the map buttons stand in two columns, SOS top right, so the top labels never cover it (#443).
+**Folding map buttons** (Connor, 2026-12-30): SOS always shows. The small arrow above it unfolds the other
+buttons upward (2D, location, pocket mode, report, legend) and folds them again; the app starts folded, the phone remembers
+the choice (`fabsOpen`), and picking a map layer folds them. On screens up to 660 px high they stand in two rows (#443).
 
 ## Lift waits, group seats, ski pass filter (2026-11-29, #185, #187)
 
@@ -176,6 +178,38 @@ tapped, as with a typed code.
 - **Phone apps:** the link opens the website, also where the app is installed; the box says how to get the app and to enter
   the code there. Opening the app itself needs the owners' accounts: "Invite links that open the apps" in
   `docs/STORE_RELEASE.md`.
+
+## Badges, comparing with friends, picture of the day (2026-12-28, issue #1015)
+
+All free. None of it shows or uses a top speed. Not tried on a real phone.
+
+**Badges** (`src/badges.js` the rules, `src/badgesui.js` the screen): 28 badges for ski days, vertical, runs, distance,
+mountains, countries, early lifts, full days, days in a row and seasons. They are worked out from the saved days each time,
+so nothing is stored for them, and deleting a day can take a badge away. Simulated days and days without a run never count. Imported
+days count (Zach, 2026-12-29), but one from a mountain without a map here counts for no mountain or country.
+There is no badge for speed, hard runs, closed terrain, skiing in the dark, skiing alone, or a record in one day: a badge
+must not push a tired skier on. An early lift counts from 7:00 to 9:00 and a full day is 5 hours between 7:00 and 17:00, in
+the mountain's own time. They open from the top of History. A new badge shows one short note after the day is saved, never
+while recording, moving or under the motion lock.
+
+**Compare with friends** (`src/compare.js`, card on the Group screen): a table of vertical, runs and ski days, today and
+this season, for the members who switched on "Show my totals to this group". Off at first in every group. A season starts on
+1 August (1 January south of the equator). What is sent and kept: "Groups" in `docs/PRIVACY_DATA.md`.
+
+**Picture of the day** (`src/daypic.js`, button on a saved day): a 1080 × 1920 picture drawn on the phone, with mountain,
+date, vertical, runs, distance, time and the runs and lifts ridden over the mountain's own ground heights, with the terrain
+credit. Only finished runs and lifts close to the resort's own lines are drawn, so the way from a car or a house never is. It
+covers one recording. It opens the share sheet where there is one, else it is saved as a file; the Android app uses its own
+small plugin (`ios-beta/SharePicturePlugin.java`), since its web view has no share sheet.
+
+## Powder alerts (2026-12-29, issue #1020)
+
+Forecast → "Powder alerts" (pass holders). A switch that starts off, an amount of snow in the app's units, a tick per
+mountain on the Forecast list (none ticked), and, where the server has its key and the browser can do it, a second switch
+for the evening notification. Without the notification a line at the top of the start screen says it when the app is opened
+(`#powder-bar`): one tap opens the Forecast, ✕ closes it. It is part of the start screen, so it
+never covers the map. Rules, storage and the owner's steps:
+`docs/POWDER_ALERTS.md`.
 
 ## Store rating pop-up (2026-12-15, issue #537)
 
@@ -255,3 +289,10 @@ a real phone.
 - European mountains get the same screen from LiftRadar (274 on 2026-12-29): the time is the report's in the
   mountain's time zone, or "Read by LiftRadar at …" when the list gives none (string 3380), each lift and run names its LiftRadar resort, and the note under the list says it is read a few
   times a day and links LiftRadar and the resort's source (string 2747).
+
+## Credits and information
+
+Credits, sources and how a number was made are folded away at the very bottom of a panel (Connor, 2026-12-30), closed, never
+between two pieces of information. Mark such a line with `data-info="<what it is about>"`; `foldInfo` (`src/infofold.js`)
+moves it down after each drawing. Warnings about safety stay where they are, and the credit on a map picture stays on the
+picture, because OpenStreetMap asks for that.

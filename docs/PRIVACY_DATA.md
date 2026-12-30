@@ -234,14 +234,14 @@ when the phone is offline) and lost WebGL drawing on the map or globe (`webglcon
   `docs/STORE_RELEASE.md` and `ios-beta/PrivacyInfo.xcprivacy`. There is no switch and no age question for error
   notes: they are sent from every phone, including one that never signed in or joined a group.
 
-## Offline maps and locked days (on the phone only, 2026-11-23)
+## Offline maps and saved days (on the phone only, 2026-11-23)
 
 Three small lists in the phone's settings, never sent: `openedMaps` {mountain id: local date it was opened today},
 `recentMaps` {mountain id: time it was last opened} and `offlineMaps` {mountain id: {at, bytes}} for downloads. With a
 pass, the downloads and the five mountains opened last stay on the phone and other saved maps are deleted at start-up
 (#319). Without a pass, map files of mountains opened on an earlier day
 are deleted from the phone's `weski-map` cache at the next start-up with a server answer. Saved ski days are never
-deleted for lack of a pass: earlier days are only shown locked (`historyView` in `src/passrules.js`).
+deleted for lack of a pass, and since 2026-12-29 every one opens without a pass.
 `public/legal/privacy.html` ("What stays only on your phone") says the same.
 
 ## Phone sensors and the battery flag (#552, 2026-12-17)
@@ -367,6 +367,23 @@ App functionality; Name and Other User Content cover the display name and the lo
 The terms (dated 2026-12-13, `TERMS_V`) say that directions in a group follow its creator's pass. For groups, store answers and `ios-beta/PrivacyInfo.xcprivacy` stayed
 as they were: email, name, location, user ID and other user content were already declared as linked.
 
+## Powder alerts (#1020, 2026-12-29)
+
+Opt-in, for pass holders, never pre-ticked. The choices (mountains, amount of snow, what was already told) stay on the
+phone, and so does the check when the app is opened. Only while the second switch, "Notification the evening before", is on
+does the server keep one record per signed-in device (`powder`, `powder_follow` in `Accounts`): the browser's push address
+and its two public keys, the amount (and that of a mountain given its own), the mountain ids, and per mountain the last morning that reached the amount. No
+position, language or time zone, and no log of messages. Deleted when it is switched off, with the sign-in, with the
+account, when the address stops working, and when the pass has ended (at the next start of the app or by a daily job).
+Switched off without signal, the phone asks again until the server has answered. The browser maker's push service
+(Google, Apple, Mozilla or Microsoft) delivers the message: it sees the address, time and size, not the encrypted content.
+
+**To do before the release with #1020:** the privacy policy must list this record and those four services
+(`public/legal/privacy.html`: the "Account" row, "Who else receives data", the choices list; it now also says the forecast
+watchlist stays on the phone, which is not so for mountains picked for a notification). `docs/DATA_PROTECTION_ASSESSMENT.md` says "no notifications to come back"
+under Minors: reword it. The phone apps send none of this, so the store answers and the iPhone's manifest stay as they are
+until notifications are built there.
+
 ## Groups
 
 Positions relay through the group's Durable Object while sharing is on; the room is wiped when the group
@@ -438,6 +455,21 @@ The group code is the only key to a group (#223, 2026-11-30):
   count) and emailed together at the next midnight UTC or when the group ends, whichever is first. They are deleted
   once that email has gone; if it fails, they are kept (also after the group ends) and the email is tried again every
   hour. The room also keeps a count of today's reports, and who reported whom for at most 40 people.
+- Comparing totals (#1015): off until a member switches on "Show my totals to this group" (Group screen, never
+  pre-ticked, and off again in every new group). While it is on, the phone sends the group vertical, runs and ski days,
+  today and this season, at most once a minute and only when they changed. No speed, place, mountain or track. The room
+  keeps only the newest numbers and when they came (`totals` in `worker/room.js`, checked and capped by `cleanTotals`), and
+  sends them only to members who show theirs too. Switching off or leaving deletes them; a member who only goes offline
+  keeps them there, unseen after 3 hours, until the room is wiped. The phone remembers the choice as the group's code
+  (`compare` in its settings). Members of a family group who are children cannot send any.
+  Only for 18 and over (Connor, 2026-12-30): the phone knows it from the store's age range, or from the year-of-birth question,
+  asked when comparing is switched on and nothing is known (`minor` in its settings: under 18 or not, and when; never the
+  year; asked again a year after "under 18"). Totals are sent only while the phone knows an adult: with no answer, or one
+  that has run out, nothing is sent, totals already in the room are taken back and the switch shows off. For someone under
+  18 the card is not shown, and the stored choice (`compare`) is cleared when that answer is stored. An answer under 13
+  also leaves the group (not a parent's family group), switches map help off and signs out on this phone.
+- Badges and the picture of the day (#1015) are worked out on the phone from the saved days and send us nothing. The
+  picture goes only where the skier shares it.
 - Not done: codes are still 6 characters.
 
 ## Family groups: a child under 13 (2026-12-15, #534)
@@ -476,6 +508,8 @@ An audit of iPhone build 721 checked every data flow against Apple's definitions
 - **Third parties seen by the phone directly:** the Forecast pin map loads MapLibre from cdnjs.cloudflare.com and map data
   from tiles.openfreemap.org (they see the phone's IP address). Workers Logs (`observability` in the wrangler configs) keep
   request URLs, including a forecast pin's position, for a few days.
+- **To do before the release with #1015:** the totals shown to a group are ski stats that leave the phone. The privacy
+  policy, the terms ("Your ski days, their tracks, stats and replays … stay on your phone"), the store answers (Apple: Fitness; Google: Physical activity) and the manifest still say they never do. (The "Your data" card in the app, text 710, already says it.)
 - Any new data the app sends must update the privacy policy, this file, the store answers and the manifest together.
 - The terms carry Apple's required route-guidance notice (Developer Program License Agreement 3.3.3) and Apple's minimum
   licence terms (section 4a). `docs/APP_STORE_EULA.txt` is the same text for App Store Connect's custom licence box;
