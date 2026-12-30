@@ -146,6 +146,13 @@ describe('sending a day', () => {
     expect((await call(null, '/api/strava/send', DAY)).status).toBe(409);
     expect(sent).toEqual([]);
   });
+  it('reads nothing of the day from someone without a sign-in or a connection', async () => {
+    for (const session of [null, 'f'.repeat(64), await signIn('b@example.com')]) {
+      const request = new Request('https://app.test/api/strava/send', { method: 'POST', headers: session ? { cookie: `sw_session=${session}` } : {}, body: JSON.stringify(DAY) });
+      expect((await worker.fetch(request, env, { waitUntil() {} })).status).toBe(409);
+      expect(request.bodyUsed).toBe(false);
+    }
+  });
   it('renews a key that ran out and keeps the new one', async () => {
     vi.useFakeTimers({ now: Date.now() + 7 * 3600e3, toFake: ['Date'] });
     strava.token = (form) => { expect(form.get('refresh_token')).toBe('r1'); return Response.json({ access_token: 'a2', refresh_token: 'r2', expires_at: Date.now() / 1000 + 21600 }); };

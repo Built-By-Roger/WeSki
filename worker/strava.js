@@ -103,6 +103,7 @@ export async function stravaResponse(request, env, url, { store, session, json, 
     return json({ ok: true });
   }
   if (what === 'send' && post) {
+    if (!(await store.stravaKeys(session))) return no('link', 409);   // before the large body is read
     const b = await readJson(request, MAX_GPX + 1000);
     if (!b) return no('big', 413);
     const sport = Object.hasOwn(SPORTS, b.sport) && SPORTS[b.sport];
