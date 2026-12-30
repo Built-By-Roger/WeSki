@@ -20,6 +20,7 @@ import { avatarSvg } from './riderpic.js';
 import { stepColor, stepLevel, overWarning, wayOnWarning, noWayOnWarning, walkNote } from './routesteps.js';
 import { pocketOffered, removePocket } from './pocket.js';
 import { inPhoneApp } from './platform.js';
+import { createDayFiles } from './dayfilesui.js';
 import { ticksDue } from './ticks.js';
 import { closeDay } from './dayend.js';
 import { goodDay, markAsked, noteLaunch, readRate, shouldAsk, writeRate } from './rateprompt.js';
@@ -64,6 +65,7 @@ import { ActivityGate, activityFor, nearSkiing } from './activity.js';
 import { BatteryWatch, shareLowBattery } from './battery.js';
 import { CompassSmoother } from './compass.js';
 import { inviteMessage, shareInvite } from './invite.js';
+import { catchJoinLink, groupFull, keepJoinLink, takeJoinLink } from './joinlink.js';
 import { createSensors, sensorOn, motionState } from './sensors.js';
 
 const $ = (s) => document.querySelector(s);
@@ -254,6 +256,12 @@ function saveStartFilters() {
   if (JSON.stringify(prefs.get('startFilters', null)) !== JSON.stringify(v)) prefs.set('startFilters', v);
 }
 const placeById = (id) => PLACES.find((r) => r.id === id);
+// Ski days in from other apps and out as files (#1024)
+const dayFiles = createDayFiles({
+  sessions, places: () => PLACES, here: () => (S.place && S.resort && S.geo ? { id: S.place.id, geo: S.geo, resort: S.resort } : null), inApp: inPhoneApp(),
+  saved: () => { S.allDays = null; return loadHistory(); }, redraw: () => { if (S.sheet === 'history' || S.sheet === 'session') renderSheet(); },
+  toast: (m) => toast(m, 5000), modal: (html) => showModal(/* safe: made in src/dayfilesui.js */ html), closeModal: () => hideModal(), fmtDate: (x) => fmtDay(x),
+});
 /** Settings that belong to one mountain (closures, saved routes, tracks...) are stored per resort. */
 const pkey = (k) => `${k}:${S.place.id}`;
 const resortOf = (session) => session.resort || 'jay-peak'; // sessions saved before multi-resort were all Jay Peak
@@ -551,6 +559,7 @@ async function boot() {
       hideSplash();
       if (saved) ageChecked.then(() => { const cur = prefs.get('group', null); if (cur) joinGroup(saved.code, saved.sharing, true, saved.resume, saved.nick ? { nick: saved.nick } : null); });
       if (back?.resort === want) restoreAfterReload(back, acctReady);
+      else if (q.has('forecast')) { forecastHere(q.get('skip')); openSheet('forecast'); }   // the forecast link of a mountain's public page (#1022)
     } catch (e) { bootFailed(e); }
     return;
   }
@@ -850,17 +859,19 @@ async function renderDayList(q) {
     try { S.allDays = (await sessions.list()).filter((s) => !s.active); } catch { S.allDays = []; }
     if (!S.histOnly) return;
   }
-  const name = (s) => placeById(resortOf(s))?.name || resortOf(s);
+  const name = (s) => placeById(resortOf(s))?.name || (s.origin ? s.place || t('Another mountain') : resortOf(s));
   const days = S.allDays.filter((s) => !q || name(s).toLowerCase().includes(q));
   $('#resort-list').innerHTML = days.length
     ? days.map((s) => `<button class="mrow day${dayOpen(s, acct.hasPass()) ? '' : ' locked'}" data-act="${dayOpen(s, acct.hasPass()) ? 'start-day' : 'day-locked'}" data-id="${esc(s.id)}" data-r="${esc(resortOf(s))}">${thumbPic(placeById(resortOf(s)) || { id: resortOf(s), name: name(s), region: '' })}<span class="grow"><span class="nm"><b>${esc(name(s))}</b></span><small>${fmtDate(s.start)} · ${s.kind === 'group' ? 'Group' : 'Solo'}</small>${dayOpen(s, acct.hasPass()) ? `<small>${+s.stats.runCount} run${s.stats.runCount === 1 ? '' : 's'} · ${fmtVert(s.stats.vert)} · top ${fmtSpeed(s.stats.topSpeed)} ${speedUnit()}</small>` : `<small class="locked-note">${t('Locked: unlock your ski days with a pass')}</small>`}</span><i>${dayOpen(s, acct.hasPass()) ? '›' : ICON.lock}</i></button>`).join('')
     : `<p class="start-empty">${S.allDays.length ? 'No saved day matches that search.' : 'No saved ski days yet. Start tracking on a mountain and your days will be listed here.'}</p>`;
+  dayFiles.markList($('#resort-list'), days);
   if (globe && !$('#start').classList.contains('focus') && !$('#start-panel').classList.contains('hidden')) requestAnimationFrame(() => layoutGlobe(true));
 }
 
 /** Open a saved day from the home screen: fly into its mountain and show that day. */
 async function openDay(rid, sid) {
   const r = placeById(rid);
+  if (S.allDays?.find((s) => s.id === sid)?.origin) { toast(t('There is no map for this day. Open any mountain and look in its History.'), 5000); return; }
   if (!r?.available || !globe) { toast('That mountain\'s map is not available.'); return; }
   hideStartPanel();
   $('#start').classList.add('focus');
@@ -981,6 +992,7 @@ function nearMe() {
 
 /** Joined from inside a mountain, but the group is on another one: offer to go there. */
 function offerGroupMountain(code, r) {
+  if ($('#modal:not(.hidden) #f-join')) return;   // an invite link's box is open: it would be lost (#1027)
   showModal(`<div class="modal-box"><h2>Your group is at ${esc(r.name)}</h2><p>Group ${esc(code)} is skiing at ${esc(r.name)}, not ${esc(S.place.name)}. Go there to see everyone on the right map?</p>
     <button class="btn" data-act="go-group-mtn" data-code="${esc(code)}" data-id="${esc(r.id)}">Go to ${esc(r.name)}</button><button class="btn alt" data-act="modal-cancel">Stay here</button></div>`);
 }
@@ -992,26 +1004,43 @@ async function goGroupMountain(code, id) {
 }
 
 // ---------- join a group from the start screen: the code says which mountain, so go straight there
-function startJoinAsk() {
-  showModal(`<div class="modal-box"><h2>Join a group</h2><p>Enter the code your friend shared. You'll go straight to the mountain the group is on.</p>
-    <input class="field code" id="f-join" maxlength="13" placeholder="CODE" autocapitalize="characters" autocomplete="off" />
-    <p class="err" id="join-err"></p>
+/** link: {code} from an invite link (src/joinlink.js), '' when it held no whole code. The person may be in a group already. */
+function startJoinAsk(link = null) {
+  const code = link?.code || '', now = link && (S.group?.code || prefs.get('group', null)?.code);
+  if (now && now === code) { openSheet('group'); toast(t('You are already in this group.')); return; }
+  if (now && !code) { toast(t('This invite link is not complete. Ask your friend for the code.'), 6000); return; }
+  if (now && prefs.get('group', null)?.kid) {
+    showModal(`<div class="modal-box"><h2>${t('Your parent\'s group')}</h2><p>${t('This phone is in a parent\'s group, so it cannot join another group from a link.')}</p>
+      <button class="btn" data-act="modal-cancel">OK</button></div>`);
+    return;
+  }
+  const intro = now ? t('You are in group {0} now. Joining group {1} takes you out of it. Your runs are saved on this phone.', now, code)
+    : code ? t('This link is an invite to group {0}. Join only if you know who sent it.', code) : 'Enter the code your friend shared. You\'ll go straight to the mountain the group is on.';
+  showModal(`<div class="modal-box"><h2>Join a group</h2><p>${esc(intro)}</p>
+    <input class="field code" id="f-join" maxlength="13" placeholder="CODE" aria-label="${t('Join with a code')}" autocapitalize="characters" autocomplete="off" value="${esc(code)}" ${now ? 'readonly data-noclear' : ''} />
+    <p class="err" id="join-err" role="alert">${link && !code ? t('This invite link is not complete. Ask your friend for the code.') : ''}</p>
     <p class="note">Your location is shared with the group as soon as you create or join it. You can pause it any time.</p>
-    <button class="btn" data-act="start-join-go">Join Group</button><button class="btn alt" data-act="modal-cancel">Cancel</button></div>`);
-  setTimeout(() => $('#f-join')?.focus(), 50);
+    <button class="btn" data-act="start-join-go">${now ? t('Leave my group and join') : 'Join Group'}</button><button class="btn alt" data-act="modal-cancel">Cancel</button>
+    ${link && !IN_APP ? `<p class="note">${t('Prefer the phone app? Get it, then tap Join Group there and enter this code.')} <a href="/about#get" target="_blank" rel="noopener noreferrer" style="color:inherit">${t('Get the app')}</a></p>` : ''}</div>`);
+  if (!code) setTimeout(() => $('#f-join')?.focus(), 50);
+}
+/** After the start: the box for the invite link the app was opened with. A start that failed keeps it for the next try. */
+function openJoinLink() {
+  const link = (globe || S.map) && takeJoinLink();
+  if (link) startJoinAsk(link);
 }
 
 async function startJoinGo(btn) {
   const kid = childCode($('#f-join').value);
   if (kid) { hideModal(); childJoin(kid); return; }
   const code = ($('#f-join').value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-  const err = (t) => { $('#join-err').textContent = t; btn.disabled = false; btn.textContent = 'Join Group'; };
+  const label = btn.textContent, err = (t) => { $('#join-err').textContent = t; btn.disabled = false; btn.textContent = label; };
   if (!groupCode(code)) return err('A group code is 6 letters and numbers.');
   btn.disabled = true; btn.textContent = 'Finding the group…';
   let info;
   try {
     const res = await fetch(`/api/groups/${code}`, { cache: 'no-store' });
-    if (res.status === 404) return err('No group with that code. Check it with your friend.');
+    if (res.status === 404) return err(t('This group has ended, or the code is wrong. Ask your friend for a new invite.'));
     if (res.status === 429) return err(t('Too many group codes were tried from this network. Try again in an hour.'));
     if (!res.ok) throw new Error();
     info = await res.json();
@@ -1019,7 +1048,23 @@ async function startJoinGo(btn) {
   const r = info.resort ? placeById(info.resort) : null;
   if (!r) return err('This group has not picked a mountain yet. Ask your friend to open the group on their mountain.');
   if (!r.available) return err(`This group is at ${r.name}, whose map is not ready yet.`);
+  if (!btn.isConnected || isHidden('#modal')) return;   // cancelled meanwhile
+  // from a link the person may be on a mountain, in another group: that one is left only now that the new one is found
+  if (S.group && !S.group.state) return err(t('Not connected. Try again in a moment.'));
+  if (S.group && groupFull(info)) return err(t('This group is full. You are still in your own group.'));
+  if (S.group?.state.family && S.group.state.owner === myId() && !confirm(t('Leave and end this group for everyone? Your child\'s nickname and location are deleted, and your runs are saved on this phone.'))) return err('');
   hideModal();
+  if (!globe && r.id === S.place?.id) {
+    if (S.group) await leaveGroup(false);
+    await joinGroup(code, true); openSheet('group');
+    return;
+  }
+  if (!globe) {
+    keepJoinLink(code);                           // leaving a mountain can load a new version of the app: asked again then
+    await leaveResort(true);
+    if (!globe) { toast(t('Could not reach the group. Try again in a moment.')); return; }
+    takeJoinLink();
+  }
   await travelToGroup(code, r);
 }
 
@@ -1551,7 +1596,8 @@ document.addEventListener('click', (e) => {
   });
 }, true);
 
-boot();
+catchJoinLink();
+boot().then(openJoinLink);
 
 /** Shown when tracking starts on the website (unless switched off): the screen has to stay on, pocket mode helps. */
 function trackNotice() {
@@ -1846,7 +1892,7 @@ function showTracks() {
   if (S.crumbRec) lists.push(S.crumbRec.points);
   if (S.crumbScope === 'all') {
     lists.push(...(S.tracksSaved || []));
-    for (const s of S.history || []) lists.push(s.points);
+    for (const s of S.history || []) if (!s.origin) lists.push(s.points);
   }
   S.map.setBreadcrumbs(lists);
 }
@@ -2646,6 +2692,7 @@ function renderSheet() {
     paintRadar({ place: S.place, places: PLACES, imperial: imp(), coldIn: radarCold, clock: radarClock, force: S.radarForce });
     S.radarForce = false;
   }
+  if (S.sheet === 'history') dayFiles.markList(body, S.history);
   const pv = $('#av-preview');
   if (pv) {
     const flat = () => { pv.innerHTML = avatarSvg(S.profile.avatar.split('~')[0], S.profile.color); };
@@ -2894,7 +2941,7 @@ function sheetHistory() {
   if (!S.historyLoaded) { loadHistory(); return ['Your ski days', '<p class="sub">Loading…</p>']; }
   const loose = prefs.get(pkey('routes'), []);
   const looseHtml = loose.length ? `<div class="card"><h3>Recent directions</h3>${loose.slice().reverse().map((r, k) => routeRow(r, 'loose', loose.length - 1 - k)).join('')}</div>` : '';
-  const elsewhere = S.historyElsewhere ? `<p class="note">${+S.historyElsewhere} saved day${S.historyElsewhere > 1 ? 's' : ''} at other resorts: open that resort to see ${S.historyElsewhere > 1 ? 'them' : 'it'}.</p>` : '';
+  const elsewhere = /* safe: made in src/dayfilesui.js */ dayFiles.card(list.length + S.historyElsewhere > 0) + (S.historyElsewhere ? `<p class="note">${+S.historyElsewhere} saved day${S.historyElsewhere > 1 ? 's' : ''} at other resorts: open that resort to see ${S.historyElsewhere > 1 ? 'them' : 'it'}.</p>` : '');
   // The welcome screen, with its own Start tracking button, only shows before the first saved day at this mountain.
   if (!list.length) {
     return ['Your ski days', `<div class="empty">${FIRST_DAY}<h3>Your first ski day<br>starts here</h3><p>Finish a tracking session to save your runs and replay them.</p>
@@ -2916,6 +2963,8 @@ async function loadHistory() {
   try { all = (await sessions.list()).filter((s) => !s.active); } catch { /* storage unavailable */ }
   S.history = all.filter((s) => resortOf(s) === S.place.id);
   S.historyElsewhere = all.length - S.history.length;
+  // an imported day at a mountain we have no map of (origin) is listed at every mountain
+  if (all.some((s) => s.origin)) { S.history = all.filter((s) => s.origin || S.history.includes(s)); S.historyElsewhere = all.length - S.history.length; }
   showTracks();
   S.historyLoaded = true;
   if (S.pendingDay && S.history.some((s) => s.id === S.pendingDay)) { const id = S.pendingDay; S.pendingDay = null; openSheet('session', id); return; }
@@ -2942,11 +2991,12 @@ function sheetSession(id) {
   const routes = (s.routes || []).map((r, i) => routeRow(r, s.id, i)).join('');
   return [`${fmtDate(s.start)} · ${s.kind === 'group' ? 'Group' : 'Solo'}`, `
     ${feedbackCard(s)}
-    <button class="btn" data-act="replay" data-id="${esc(s.id)}" ${s.points.length < 2 ? 'disabled' : ''}>▶ Replay on map</button>
+    <button class="btn" data-act="replay" data-id="${esc(s.id)}" ${s.points.length < 2 || s.origin ? 'disabled' : ''}>▶ Replay on map</button>
     ${statGrid(s.stats, false)}
     ${liftLines(s)}
     <div class="card"><h3>Runs</h3>${runs || '<p class="sub">No complete runs in this session.</p>'}</div>
     ${routes ? `<div class="card"><h3>Routes</h3>${routes}</div>` : ''}
+    ${/* safe: made in src/dayfilesui.js */ dayFiles.exportButton(s.id)}
     <button class="btn alt" data-act="tab" data-tab="history">Back to history</button>
     <button class="btn danger" data-act="delete-session" data-id="${esc(s.id)}">Delete session</button>`];
 }
@@ -2955,6 +3005,7 @@ const skiDayOf = (s) => new Date(s.start).toLocaleDateString('en-CA');
 
 /** "How was it?" on a saved day: optional, asked once per mountain and day, sent without identity, place or time of day. */
 function feedbackCard(s) {
+  if (s.imported) return /* safe: made in src/dayfilesui.js */ dayFiles.note(s);
   if (s.sim || Date.now() - s.start > (FEEDBACK_MAX_AGE_DAYS - 2) * 864e5 || feedbackAsked(prefs, resortOf(s), skiDayOf(s))) return '';
   const f = S.fb?.id === s.id ? S.fb : (S.fb = { id: s.id, rating: 0, tags: [] });
   const rate = [1, 2, 3, 4, 5].map((n) => `<button data-act="fb-rate" data-v="${n}" aria-pressed="${f.rating === n}" aria-label="${f.rating === n ? t('Rated {0} of 5', n) : t('Rate {0} of 5', n)}" class="${f.rating === n ? 'on' : ''}">${n}</button>`).join('');
@@ -3355,7 +3406,7 @@ async function flushContrib() {
   try { all = await sessions.list(); } catch { return; }
   const byDay = new Map();
   for (const s of all) {
-    if (s.active || resortOf(s) !== S.place.id || s.start < since || !s.points?.length) continue;
+    if (s.active || s.imported || resortOf(s) !== S.place.id || s.start < since || !s.points?.length) continue;   // imported days are never sent
     const day = new Date(s.start).toLocaleDateString('en-CA');
     if (day >= today || done.has(`${S.place.id}:${day}`)) continue;
     (byDay.get(day) || byDay.set(day, []).get(day)).push(s);
@@ -3452,7 +3503,7 @@ function liveSummary() {
   if (!st) return t('Loading…');
   if (st.assumed) return t('No live status for this mountain');
   const c = liveCounts(st);
-  return `${t('{0} of {1} lifts open', c.lifts.open, c.lifts.all)} · ${t('{0} of {1} runs open', c.trails.open, c.trails.all)}`;
+  return [c.lifts.all && t('{0} of {1} lifts open', c.lifts.open, c.lifts.all), c.trails.all && t('{0} of {1} runs open', c.trails.open, c.trails.all)].filter(Boolean).join(' · ') || t('Status not clear');
 }
 
 /** Where the status comes from, with the credits a source asks for (LiftRadar is CC BY 4.0: it and the site it read). */
@@ -3478,7 +3529,7 @@ function sheetLiveStatus() {
     const rank = (x) => STATES.indexOf(x.state);
     return [...items].sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name)).map((x) => `<div class="list-item"><div class="grow"><div class="t" style="font-weight:600" translate="no">${esc(x.name)}</div>${x.area ? `<div class="sub" translate="no">${esc(x.area)}</div>` : ''}</div><span class="sub"><b>${esc(t(STATE_LABEL[x.state]))}</b>${kind === 'trail' && x.groomed ? ` · ${esc(t('Groomed'))}` : ''}</span></div>`).join('') || '<p class="sub">None</p>';
   };
-  return [title, `<p class="sub">${esc(liveSummary())}</p><p class="note">${esc(t('Updated {0}, local time at the mountain', when))}</p>
+  return [title, `<p class="sub">${esc(liveSummary())}</p><p class="note">${esc(t(st.readOnly ? 'Read by LiftRadar at {0}, local time at the mountain. The resort’s report gives no time.' : 'Updated {0}, local time at the mountain', when))}</p>
     <div class="card"><div class="rowf"><div class="grow"><h4>Show the resort’s closures on the map</h4></div><label class="switch"><input type="checkbox" id="f-live-map" ${liveOnMap() ? 'checked' : ''} /><i></i></label></div>
       <div class="divide"></div>
       <div class="rowf"><div class="grow"><h4>Plan directions around the resort’s closures</h4><div class="sub">Off by default: a lift or run the resort reports closed is drawn grey, but directions still use it unless you switch this on. Your own closures always count.</div></div><label class="switch"><input type="checkbox" id="f-live-route" ${liveInRoutes() ? 'checked' : ''} /><i></i></label></div></div>
@@ -3740,6 +3791,7 @@ const hourLabelFull = (iso) => { const h = +iso.slice(11, 13); return `${h % 12 
 
 // ---------- playback
 function startReplay(s, runIdx) {
+  if (s.origin) { toast(t('There is no map of this mountain here, so the day has no replay.')); return; }
   let pts = s.points;
   if (runIdx != null) { const r = s.stats.runs[runIdx]; pts = s.points.slice(r.i0, r.i1 + 1); }
   if (pts.length < 2) return;
@@ -3988,10 +4040,12 @@ async function onClick(e) {
   if (!b) return;
   const act = b.dataset.act, d = b.dataset;
   S.navFromSheet = !!b.closest('#sheet-body');
+  if (dayFiles.act(act, d)) return;
   if (act.startsWith('fc-')) { fcUi?.onClick(b); return; }
   // a child joining with the parent's code needs no age question: the parent agreed for them (#534)
   const kidJoin = (act === 'join-group' && childCode($('#f-code')?.value)) || (act === 'start-join-go' && childCode($('#f-join')?.value));
-  if ((AGE_GATED.has(act) || (act === 'maphelp' && d.v === '1')) && !kidJoin && !ageOk(() => onClick({ target: b }))) return;
+  const joinBox = act === 'start-join-go' && b.closest('.modal-box');   // the age question takes its place: put back after, with its code
+  if ((AGE_GATED.has(act) || (act === 'maphelp' && d.v === '1')) && !kidJoin && !ageOk(() => { if (joinBox) { showModal(''); $('#modal').append(joinBox); } onClick({ target: b }); })) return;
   switch (act) {
     case 'tab':
       if (d.tab === 'track' && !S.historyLoaded) loadHistory();

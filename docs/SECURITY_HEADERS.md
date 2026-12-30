@@ -4,7 +4,7 @@ Added for #323 (2026-12-10). Every page and static file of the app is sent with 
 page may do (map files from R2 and answers from `/api/` do not carry them). They are defined once in `worker/headers.js`
 and copied into `public/_headers`: the live site serves its static files from Cloudflare's asset store, which reads
 `_headers`; the Worker adds the same headers to the pages it makes itself (`serveStatic` for local runs, `smallPage` for
-the sign-in and sign-out pages). `tests/headers.test.js` fails when the two differ in either direction.
+the sign-in and sign-out pages, `worker/mountainpage.js` for the mountains' public pages). `tests/headers.test.js` fails when the two differ in either direction.
 
 | Header | Value, in short | What it does |
 | --- | --- | --- |
