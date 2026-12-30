@@ -1299,7 +1299,7 @@ export default {
   3503: "Mostra di più",
   3504: "Mostra meno",
   3505: "Il confronto è riservato a chi ha almeno 18 anni.",
-  3506: "I giorni senza punteggio sono una tendenza indicativa: neve fresca in vetta, dal minimo al massimo. Tocca un giorno per saperne di più.",
+  3506: "Meteo in vetta. I giorni senza punteggio sono una tendenza indicativa.",
   2968: "Creata su questo telefono. Mostra solo le discese e le risalite che hai fatto in montagna: niente velocità, niente nomi e nulla del tragitto per arrivarci.",
   2969: "La tua giornata di sci a {0}: {1} di dislivello, {2} discese.",
   3000: "Avvisi neve fresca",
