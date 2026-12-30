@@ -2,7 +2,7 @@
 // Drawing and encoding need a browser with an H.264 encoder and a graphics chip: checked by hand in headless Chrome.
 import { readFileSync } from 'node:fs';
 import { afterEach, describe, it, expect, vi } from 'vitest';
-import { createDayVideo, creditFit, dayPath, hideOthers, lengthOf, mp4, pathAt, reach, videoConfig } from '../src/dayvideo.js';
+import { createDayVideo, creditFit, dayPath, hideOthers, landscapeAt, lengthOf, mp4, pathAt, reach, videoConfig } from '../src/dayvideo.js';
 import { sharePicture } from '../src/daypic.js';
 
 const resort = { trails: [{ pts: [0, 0, 0, 1000] }], lifts: [{ pts: [50, 0, 50, 1000] }] };
@@ -118,6 +118,19 @@ describe('a replay that is still running', () => {
       S, { body: el }, () => el, (...a) => log.push(['sheet', ...a]), () => {}, () => {}, { open: (id) => log.push(['film', id]) }, { id: 'opened' });
     expect(S.player).toBe(null);
     expect(log).toEqual([['track', null], ['playhead', null], ['sheet', 'dayvideo'], ['film', 'opened']]);
+  });
+});
+
+describe('the landscape in the video', () => {
+  it.each([['drawn', 2, true], ['plain', 0, false]])('has its sky round the video\'s camera and no patch of forest where the map was left: %s', (_, detail, sky) => {
+    const forest = { mesh: { visible: true } }, at = { x: 5, y: 6, z: 7 }, undo = [];
+    const map = { nearTrees: forest, hideNearTrees() { this.nearTrees.mesh.visible = false; }, detail: () => detail, dome: { visible: !sky, position: { copy(p) { Object.assign(this, p); } } } };
+    landscapeAt(map, { position: at }, (o, key, v) => { undo.push([o, key, o[key]]); o[key] = v; });
+    expect(map.nearTrees).toBe(null);           // so updateTrees leaves it hidden
+    expect(forest.mesh.visible).toBe(false);
+    expect(map.dome).toMatchObject({ visible: sky, position: at });
+    for (const [o, key, v] of undo.reverse()) o[key] = v;
+    expect(map.nearTrees).toBe(forest);         // the map plants it again in its next picture
   });
 });
 

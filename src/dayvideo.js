@@ -264,6 +264,14 @@ export function hideOthers(map) {
   return () => all.forEach((o, i) => { o.visible = were[i]; });
 }
 
+/** The landscape follows the map's own camera: here the sky stands round the video's, and the thick forest close by, still where the map was left, is not drawn. */
+export function landscapeAt(map, cam, set) {
+  map.hideNearTrees();
+  set(map, 'nearTrees', null);     // updateTrees would bring it back
+  set(map.dome, 'visible', map.detail() > 0);
+  map.dome.position.copy(cam.position);
+}
+
 const nextFrame = () => new Promise((res) => { requestAnimationFrame(res); });   // waits while the app is off the screen
 
 /**
@@ -304,6 +312,7 @@ export async function film(d, config, logo, { stopped, progress, awake }) {
       set(fog, 'near', Math.max(fog.near, far * 1.2)); set(fog, 'far', Math.max(fog.far, far * HAZE));
       if (map._layerU) set(map._layerU.uOvMode, 'value', 0);
       set(map.trees, 'visible', true);
+      landscapeAt(map, cam, set);
       showOthers = hideOthers(map);
       map.t += 1 / FPS;
       map.place(map.playObj, { x: now.x, y: now.y, heading: now.heading, moving: !now.lift, ...d.rider(now) }, d.colour, '', true);
