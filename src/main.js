@@ -3999,12 +3999,16 @@ function playFrame(now) {
   requestAnimationFrame(playFrame);
 }
 
-function stopReplay() {
-  const sid = S.player?.sid;
+/** End the replay and leave the open panel as it is. */
+function endReplay() {
   S.player = null;
   document.body.classList.remove('playing');
   $('#player').classList.add('hidden');
   S.map.setTrack(null); S.map.setPlayhead(null);
+}
+function stopReplay() {
+  const sid = S.player?.sid;
+  endReplay();
   if (sid) openSheet('session', sid);
   renderChrome();
 }
@@ -4581,7 +4585,7 @@ async function onClick(e) {
     case 'cmp-span': compare.span(d.v); renderSheet(); break;
     case 'daypic': dayPicture.open(d.id); openSheet('daypic'); break;
     case 'daypic-share': await dayPicture.share(); break;
-    case 'dayvideo': openSheet('dayvideo'); dayVideo.open(d.id); renderSheet(); break;
+    case 'dayvideo': if (S.player) endReplay(); openSheet('dayvideo'); dayVideo.open(d.id); renderSheet(); break;
     case 'dayvideo-share': await dayVideo.share(); break;
     case 'dayvideo-cancel': dayVideo.cancel(); break;
     case 'crumb-scope': S.crumbScope = d.v; if (!S.historyLoaded) loadHistory(); showTracks(); renderSheet(); break;

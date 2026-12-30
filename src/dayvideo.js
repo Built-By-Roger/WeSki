@@ -254,6 +254,16 @@ function numbers(c, facts, sizes) {
   });
 }
 
+/** Hide everyone and every line on the map that is not the day's own; the function returned puts back what was changed. */
+export function hideOthers(map) {
+  const friends = [...map.friends.values()].map((f) => f.obj);
+  // flat: a route or a replay's track is one line or a list of them
+  const all = [map.meObj, map.pinObj, map.navPinObj, map.meetObj, map.crumbs, map.trackLine, map.routeLine, friends, [...map.cars.values()]].flat().filter(Boolean);
+  const were = all.map((o) => o.visible);
+  for (const o of all) o.visible = false;
+  return () => all.forEach((o, i) => { o.visible = were[i]; });
+}
+
 const nextFrame = () => new Promise((res) => { requestAnimationFrame(res); });   // waits while the app is off the screen
 
 /**
@@ -285,6 +295,7 @@ export async function film(d, config, logo, { stopped, progress, awake }) {
   const draw = (sec) => {
     const k = (sec - INTRO) / (all - INTRO - OUTRO), now = pathAt(path, k), riding = k > 0 && k < 1, { cam, far } = view(sec, all), undo = [];
     const set = (o, key, v) => { undo.push([o, key, o[key]]); o[key] = v; };
+    let showOthers = null;
     // a turned phone or a new quality step gives the map its own size back
     if (gl.width !== W || gl.height !== H) { map.renderer.setPixelRatio(1); map.renderer.setSize(W, H, false); }
     try {
@@ -293,8 +304,7 @@ export async function film(d, config, logo, { stopped, progress, awake }) {
       set(fog, 'near', Math.max(fog.near, far * 1.2)); set(fog, 'far', Math.max(fog.far, far * HAZE));
       if (map._layerU) set(map._layerU.uOvMode, 'value', 0);
       set(map.trees, 'visible', true);
-      const friends = [...map.friends.values()].map((f) => f.obj);
-      for (const o of [map.meObj, map.pinObj, map.navPinObj, map.meetObj, map.crumbs, map.trackLine, ...(map.routeLine || []), ...friends, ...map.cars.values()]) if (o) set(o, 'visible', false);
+      showOthers = hideOthers(map);
       map.t += 1 / FPS;
       map.place(map.playObj, { x: now.x, y: now.y, heading: now.heading, moving: !now.lift, ...d.rider(now) }, d.colour, '', true);
       map.glide(map.playObj, 1 / FPS);
@@ -306,6 +316,7 @@ export async function film(d, config, logo, { stopped, progress, awake }) {
     } finally {
       for (const l of lines) map.scene.remove(l.obj);
       map.playObj.visible = false;
+      showOthers?.();
       for (const [o, key, v] of undo.reverse()) o[key] = v;
     }
     c.drawImage(gl, 0, 0);          // at once: the 3D canvas is empty again after this turn

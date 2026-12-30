@@ -2,7 +2,7 @@
 // Drawing and encoding need a browser with an H.264 encoder and a graphics chip: checked by hand in headless Chrome.
 import { readFileSync } from 'node:fs';
 import { afterEach, describe, it, expect, vi } from 'vitest';
-import { createDayVideo, creditFit, dayPath, lengthOf, mp4, pathAt, reach, videoConfig } from '../src/dayvideo.js';
+import { createDayVideo, creditFit, dayPath, hideOthers, lengthOf, mp4, pathAt, reach, videoConfig } from '../src/dayvideo.js';
 import { sharePicture } from '../src/daypic.js';
 
 const resort = { trails: [{ pts: [0, 0, 0, 1000] }], lifts: [{ pts: [50, 0, 50, 1000] }] };
@@ -95,6 +95,29 @@ describe('where it is offered and what it says', () => {
     const main = readFileSync('src/main.js', 'utf8'), data = main.slice(main.indexOf('function dayVideoData'), main.indexOf('function feedbackCard'));
     expect(data).toContain('dayPath');
     expect(data).not.toMatch(/peed|profile\.name|group/i);
+  });
+});
+
+describe('a replay that is still running', () => {
+  const line = (visible = true) => ({ visible });
+  it.each([['none', null], ['one line', line()], ['a group', Object.assign(line(), { children: [line()] })], ['a list of lines', [line(), line(false)]]])('keeps its track out of the picture and puts it back: %s', (_, trackLine) => {
+    const map = { meObj: line(), pinObj: line(false), navPinObj: line(false), meetObj: line(), crumbs: null, trackLine, routeLine: [line(), line()], friends: new Map([['a', { obj: line() }]]), cars: new Map([['c', line()]]) };
+    const drawn = [trackLine, map.meObj, map.pinObj, map.meetObj, map.routeLine, map.friends.get('a').obj, map.cars.get('c')].flat().filter(Boolean), before = drawn.map((o) => o.visible);
+    const putBack = hideOthers(map);
+    expect(drawn.filter((o) => o.visible)).toEqual([]);
+    putBack();
+    expect(drawn.map((o) => o.visible)).toEqual(before);
+  });
+  it('ends when a video is started, and the panel stays on the day that was open', () => {
+    const main = readFileSync('src/main.js', 'utf8'), log = [];
+    const replay = main.slice(main.indexOf('/** End the replay'), main.indexOf('// ---------- offline download'));
+    const tap = main.match(/case 'dayvideo': (.*) break;/)[1];
+    const S = { player: { sid: 'replayed' }, map: { setTrack: (v) => log.push(['track', v]), setPlayhead: (v) => log.push(['playhead', v]) } };
+    const el = { classList: { add() {}, remove() {} } };
+    new Function('S', 'document', '$', 'openSheet', 'renderChrome', 'renderSheet', 'dayVideo', 'd', `${replay}\n${tap}`)(
+      S, { body: el }, () => el, (...a) => log.push(['sheet', ...a]), () => {}, () => {}, { open: (id) => log.push(['film', id]) }, { id: 'opened' });
+    expect(S.player).toBe(null);
+    expect(log).toEqual([['track', null], ['playhead', null], ['sheet', 'dayvideo'], ['film', 'opened']]);
   });
 });
 

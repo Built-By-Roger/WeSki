@@ -184,7 +184,7 @@ tapped, as with a typed code.
 `src/dayvideo.js`, "Make a video" under the button of the picture of the day (next section): 720 × 1280, 30 frames a
 second, 15 to 20 seconds, about 13 MB, no sound. The day's runs and lift rides one after another on the 3D map, with
 vertical, runs and distance counting up, the mountain, the date, our name and address, and the map's credits in full. The
-track comes from the same `trackParts` as the picture, and friends, pins, routes and map layers are left out. So
+track comes from the same `trackParts` as the picture, and friends, pins, routes, a replay's track and map layers are left out (a running replay ends when a video is started). So
 are the first and last 200 m of the day, and the skier in the opening and closing seconds: the order of a replay would show
 where someone set off and stopped. The numbers still count the whole day.
 
