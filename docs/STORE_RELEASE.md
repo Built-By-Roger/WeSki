@@ -264,6 +264,10 @@ and Advertising Data. The app has no analytics, crash, advertising or push SDK: 
 own code to our own server. `ios-beta/PrivacyInfo.xcprivacy` (the
 app's privacy manifest) says the same: change both together.
 
+**Strava (#1056), only once it is switched on** (`docs/STRAVA_AND_HEALTH.md`): Apple, tick Fitness (linked, App Functionality, no
+tracking) and add it to `ios-beta/PrivacyInfo.xcprivacy` and its test; Google, Health and fitness → Physical activity, collected, processed
+ephemerally, optional; sending it on to Strava is a transfer the user starts. **Apple Health** changes no answer: it stays on the phone.
+
 Phone backups (`docs/PRIVACY_DATA.md`, "Phone backups") are the skier's own iCloud or Google backup and are not data we collect: no answer changes for them.
 
 **Google Play Data safety** uses the same facts: collected are Location → Precise location (App functionality, Analytics),

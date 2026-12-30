@@ -1,11 +1,14 @@
 # The iPhone build's backup step (ios-beta/configure.py, #323) against the AppDelegate of Capacitor's own iOS templates,
 # when ios-beta's packages are installed (the "Checks" python job does not install them: it tests a copy kept here).
 import json
+import os
+import plistlib
 import re
 import shutil
 import tarfile
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -108,6 +111,68 @@ class SensorsStep(unittest.TestCase):
             self.assertRegex(java, r"@PluginMethod\s+public void " + method + r"\(")
         self.assertEqual(android.count("registerPlugin(SharePicturePlugin.class)"), 2)   # both shapes of MainActivity
         self.assertIn('shutil.copyfile("SharePicturePlugin.java"', android)
+
+
+class HealthStep(unittest.TestCase):
+    """Save to Apple Health (#1056): nothing of it in the build unless the switch APPLE_HEALTH is on."""
+    STEP = SOURCE[SOURCE.index("HEALTH_ON = "):SOURCE.index("\n# Age signals")]
+    ENTITLEMENTS = SOURCE[SOURCE.index('entitlements = {"com.apple'):SOURCE.index("\n# Google's sign-in")]
+
+    def build(self, switch):
+        with tempfile.TemporaryDirectory() as d:
+            app, added = Path(d), []
+            (app / "capacitor.config.json").write_text(json.dumps({"packageClassList": ["PhoneSensorsPlugin"]}))
+            plist = app / "Info.plist"
+            scope = {"os": os, "re": re, "Path": Path, "json": json, "shutil": shutil, "plistlib": plistlib, "app": app, "plist": plist, "info": {"A": "b"}}
+            exec(SENSORS, scope)
+            scope["add_swift_source"] = lambda *a: added.append(a[2:])
+            plist.write_bytes(plistlib.dumps(scope["info"]))
+            with unittest.mock.patch.dict(os.environ, {} if switch is None else {"APPLE_HEALTH": switch}):
+                if switch is None:
+                    os.environ.pop("APPLE_HEALTH", None)
+                exec(self.STEP, scope)
+                exec(self.ENTITLEMENTS, scope)
+            return (added, json.loads((app / "capacitor.config.json").read_text())["packageClassList"],
+                    plistlib.loads(plist.read_bytes()), plistlib.loads((app / "App.entitlements").read_bytes()))
+
+    def test_off_leaves_the_build_as_it_was(self):
+        for switch in (None, "", "off"):
+            with self.subTest(switch):
+                added, plugins, info, entitlements = self.build(switch)
+                self.assertEqual((added, plugins, info), ([], ["PhoneSensorsPlugin"], {"A": "b"}))
+                self.assertEqual(sorted(entitlements), ["com.apple.developer.applesignin", "com.apple.developer.declared-age-range"])
+
+    def test_on_adds_the_plugin_its_texts_and_the_entitlement(self):
+        added, plugins, info, entitlements = self.build("on")
+        self.assertEqual(added[0][0], "HealthPlugin.swift")
+        self.assertEqual(plugins, ["PhoneSensorsPlugin", "HealthPlugin"])
+        self.assertIn("does not read", info["NSHealthShareUsageDescription"])
+        self.assertTrue(info["NSHealthUpdateUsageDescription"])
+        self.assertIs(entitlements["com.apple.developer.healthkit"], True)
+
+    def test_both_plugins_join_the_app_target_side_by_side(self):
+        for name, text in projects():
+            with self.subTest(name), tempfile.TemporaryDirectory() as d:
+                scope = {"re": re, "Path": Path, "json": json, "shutil": shutil}
+                exec(SENSORS, scope)
+                project = Path(d) / "project.pbxproj"
+                project.write_text(text)
+                scope["add_swift_source"](project, d, str(HERE / "PhoneSensorsPlugin.swift"))
+                scope["add_swift_source"](project, d, str(HERE / "HealthPlugin.swift"), ("5A1F00000000000000000005", "5A1F00000000000000000006"))
+                out = project.read_text()
+                for plugin in ("PhoneSensorsPlugin", "HealthPlugin"):
+                    self.assertEqual(out.count(plugin + ".swift in Sources */,"), 1)
+                self.assertEqual(len(re.findall(r"5A1F0000000000000000000[3-6] /\*[^*]*\*/ = ", out)), 4)
+
+    def test_the_plugin_only_writes(self):
+        swift = (HERE / "HealthPlugin.swift").read_text()
+        self.assertIn("read: nil", swift)
+        self.assertNotRegex(swift, r"HK\w*Query|activeEnergyBurned")
+        self.assertIn('jsName = "SkiHealth"', swift)
+        self.assertIn("@objc(HealthPlugin)", swift)
+        self.assertIn("registerPlugin('SkiHealth')", (HERE / "native.js").read_text())
+        workflow = (HERE / "../.github/workflows/ios-beta.yml").read_text()
+        self.assertIn("APPLE_HEALTH: ${{ vars.APPLE_HEALTH }}", workflow)
 
 
 class BackupStep(unittest.TestCase):

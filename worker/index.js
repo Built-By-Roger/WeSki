@@ -7,6 +7,7 @@ import { FILES } from './static/manifest.js';
 import { ALPHABET, applyMessage, publicState, newRoom, roomInfo, spend, IDLE_MS, GROUP_MISSES_PER_HOUR, touchDue, heard, SAVE_MS, SEND_MS, reportEmail, reportNoticeEmail, heldReportsEmail, HELLO_MS, MAX_SOCKETS, HELD_MAX, PASS_CHECK_MS, OLD_GROUP_PASS_MS, EMPTY_MS, OPENING_MS, present } from './room.js';
 import { PLANS, EMAIL_RE, normEmail, sessionFromCookie, sessionCookie, signInEmail, newSignInEmail, closedSignInEmail, flowCookie, flowFromCookie, safeEqual, randomToken, verifyPaddle, purchaseFromEvent, sendRenewalReminders, sha256, SESSION_TTL_MS, refundFromEvent, unknownPrices } from './accounts.js';
 import { verifyIdToken, providerReady, authorizeUrl, appleExchange, appleRevoke, PROVIDERS } from './signin.js';
+import { stravaReady, stravaResponse, stravaRevoke } from './strava.js';
 import { paddleApi, cancelPaddleSub } from './paddleapi.js';
 import { verifyAppleJws, appleRecord, readNotification } from './apple.js';
 import { lookUp, confirm as confirmGoogle, eventId as googleEventId, CONFIRM_WINDOW_MS } from './google.js';
@@ -350,6 +351,8 @@ async function api(request, env, url, ctx) {
       plans: PLANS,
       // Google Play billing is ready on the server (the Android app shows Buy only then; worker/google.js)
       googlePlay: !!env.GOOGLE_PLAY_KEY,
+      // sending a ski day to Strava (#1056, worker/strava.js): the button shows only with its two secrets
+      strava: stravaReady(env),
       // powder alerts as notifications (#1020): the public half of our push key; null hides the switch
       push: pushKeys(env)?.pub ?? null,
       // and in the phone apps (#1057, worker/apppush.js): which of them this server has a key for
@@ -396,6 +399,7 @@ async function api(request, env, url, ctx) {
   }
   const signInRes = await providerRoutes(request, env, url, ctx, path, method);
   if (signInRes) return signInRes;
+  if (path.startsWith('/api/strava/')) return stravaResponse(request, env, url, { store: accounts(env), session: session(request), json, readJson });
   if (path === '/api/me' && method === 'GET') {
     const me = await accounts(env).me(session(request));
     const res = json(me ? { signedIn: true, ...me, paywall: paywallOn(env) } : { signedIn: false, paywall: paywallOn(env) });
@@ -429,7 +433,9 @@ async function api(request, env, url, ctx) {
     }
     const codes = await accounts(env).accountGroups?.(session(request));
     const appleTokens = await accounts(env).appleTokens?.(session(request)) || [];
+    const strava = await accounts(env).stravaKeys?.(session(request));
     const ok = await accounts(env).deleteAccount(session(request));
+    if (ok && strava?.refresh) ctx?.waitUntil?.(stravaRevoke(env, strava.refresh));
     // Apple asks apps to end their Sign in with Apple link when an account is deleted (#625); a failure never blocks it
     if (ok && appleTokens.length) ctx?.waitUntil?.(Promise.all(appleTokens.map((t) => appleRevoke(env, t.refresh, t.client))));
     if (ok && codes?.length) {
@@ -702,6 +708,8 @@ export default {
         // powder alerts (#1020): the records of accounts whose pass ended
         anyPush(env) && accounts(env).powderDaily(now).then((n) => n && console.log('powder alerts ended', n))
           .catch((e) => console.error('powder alerts: the daily clean-up failed', e?.message || e)),
+        // Strava keys nobody used for weeks (#1056)
+        accounts(env).stravaTidy(now).catch((e) => console.error('strava clean-up failed', e?.message || e)),
       ]).then(() => flush(env, ctx, { force: true })));
       return;
     }

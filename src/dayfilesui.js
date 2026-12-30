@@ -147,6 +147,7 @@ export function createDayFiles(ctx) {
     const missing = left ? `<p>${esc(t('Days left out because their mountain’s map could not be loaded: {0}. Check your connection and try again.', left))}</p>` : '';
     ctx.modal(`<div class="modal-box"><h2>${esc(parts.length ? t('Ready to save') : t('The file could not be made.'))}</h2>
       ${parts.length ? `<p>${esc(t('Ski days in it: {0}. Size: {1} MB.', days, mb < 0.1 ? '0.1' : mb.toFixed(1)))}</p><p>${esc(t('It holds your exact track and times, and can show where you started and ended, such as your home or hotel. Share it only with people you trust.'))}</p>` : ''}${missing}
+      ${parts.length ? `<p class="note">${esc(t('For Strava: save the file, then choose it on Strava’s upload page. That works best on a computer.'))} <a href="https://www.strava.com/upload/select" target="_blank" rel="noopener noreferrer">${esc(t('Strava’s upload page'))}</a></p>` : ''}
       ${ready.map((_, i) => `<button class="btn" data-act="dayfile-save" data-i="${i}">${esc(ready.length > 1 ? t('Save file {0} of {1}', i + 1, ready.length) : t('Save file'))}</button>`).join('')}
       <button class="btn alt" data-act="modal-cancel">${esc(t('Close'))}</button></div>`);
   }
@@ -180,6 +181,8 @@ export function createDayFiles(ctx) {
   };
 
   return {
+    /** The map a saved day lies on: {geo, name} (src/sendday.js). */
+    place: async (s) => { const id = s.resort || 'jay-peak'; return { geo: (await resortOf(id)).geo, name: placeName(id) || '' }; },
     /** Handles one of this file's buttons; false when the button is not ours. */
     act(name, data) { if (!Object.hasOwn(actions, name)) return false; actions[name](data); return true; },
     /** The card in History. */

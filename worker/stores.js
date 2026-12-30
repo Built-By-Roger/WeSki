@@ -20,6 +20,7 @@ import { sendMail } from './mail.js';
 import { FAMILY_NOTICE_V, CONFIRM_RETRY_MS, CONFIRM_TRIES, confirmDelay, confirmMail, confirmEmail } from './family.js';
 import { cleanRecord } from '../src/settingsync.js';
 import { SOURCE_RE } from './links.js';
+import { UNUSED_MS as STRAVA_UNUSED_MS } from './strava.js';
 import { powderTables, powderTidy, powderSame, powderSave, powderDaily, powderDelete, powderClaim, powderSent, powderApns, powderEvening } from './powder.js';
 
 export const POWDER_SAVES_PER_HOUR = 30;   // changes to the powder alerts of one account
@@ -136,6 +137,8 @@ export class Accounts extends DurableObject {
     for (const col of ['email_login INTEGER DEFAULT 1', 'link_offer INTEGER DEFAULT 0']) {
       if (!this.rows('PRAGMA table_info(accounts)').some((c) => c.name === col.split(' ')[0])) this.sql.exec(`ALTER TABLE accounts ADD COLUMN ${col}`);
     }
+    // the key to add ski days to someone's Strava (#1056, worker/strava.js); nothing about the days themselves
+    this.sql.exec('CREATE TABLE IF NOT EXISTS strava (account TEXT PRIMARY KEY, access TEXT, refresh TEXT, expires INTEGER, used INTEGER)');
     // how each device signed in (email, apple, google): the family consent names it (#625)
     powderTables(this.sql);   // powder alerts (#1020, worker/powder.js)
     if (!this.rows('PRAGMA table_info(sessions)').some((c) => c.name === 'way')) this.sql.exec("ALTER TABLE sessions ADD COLUMN way TEXT DEFAULT 'email'");
@@ -467,10 +470,10 @@ export class Accounts extends DurableObject {
 
   /** Keep a checked Apple or Google identity for a few minutes under a single-use code (the website and Android flows:
    *  the provider posts to our server, which then sends the browser or app back with this code). Only its hash is kept. */
-  async putHandoff(data) {
+  async putHandoff(data, ttl = HANDOFF_TTL_MS) {
     const now = Date.now(), code = randomToken();
     this.sql.exec('DELETE FROM handoffs WHERE expires < ?', now);
-    this.sql.exec('INSERT INTO handoffs VALUES (?, ?, ?)', await sha256(code), JSON.stringify(data), now + HANDOFF_TTL_MS);
+    this.sql.exec('INSERT INTO handoffs VALUES (?, ?, ?)', await sha256(code), JSON.stringify(data), now + ttl);
     return code;
   }
 
@@ -612,6 +615,52 @@ export class Accounts extends DurableObject {
     return this.rows("SELECT refresh, client FROM identities WHERE account = ? AND provider = 'apple' AND refresh IS NOT NULL", acc);
   }
 
+  // ---- Strava (#1056, worker/strava.js)
+  /** A single-use value that ties Strava's answer to this account, or null when signed out, or 'limited'. */
+  async stravaStart(session) {
+    const id = await this.accountFor(session);
+    if (!id) return null;
+    if (!this.allow('strava-start:' + id, 10, 3600e3)) return 'limited';
+    return this.putHandoff({ strava: id }, NONCE_TTL_MS);
+  }
+  /** Uses that value up: was it given to the account signed in here? */
+  async stravaMine(session, state) {
+    const id = await this.accountFor(session), data = await this.takeHandoff(state);
+    return !!id && data?.strava === id;
+  }
+  async stravaSave(session, k) {
+    const id = await this.accountFor(session);
+    if (!id) return false;
+    this.sql.exec('INSERT OR REPLACE INTO strava VALUES (?, ?, ?, ?, ?)', id, k.access, k.refresh, k.expires, Date.now());
+    return true;
+  }
+  /** The account's key {access, refresh, expires}, or null. */
+  async stravaKeys(session) {
+    const id = await this.accountFor(session);
+    if (!id) return null;
+    this.stravaTidy();
+    this.sql.exec('UPDATE strava SET used = ? WHERE account = ?', Date.now(), id);
+    return this.one('SELECT access, refresh, expires FROM strava WHERE account = ?', id);
+  }
+  stravaRenew(old, k) { this.sql.exec('UPDATE strava SET access = ?, refresh = ?, expires = ? WHERE refresh = ?', k.access, k.refresh, k.expires, old); }
+  stravaForget(refresh) { this.sql.exec('DELETE FROM strava WHERE refresh = ?', refresh); }
+  stravaTidy(now = Date.now()) { this.sql.exec('DELETE FROM strava WHERE used < ?', now - STRAVA_UNUSED_MS); }
+  /** Deletes the key at once: {refresh} to end it at Strava too (null when there was none), or null when signed out. */
+  async stravaRemove(session) {
+    const id = await this.accountFor(session);
+    if (!id) return null;
+    const refresh = this.one('SELECT refresh FROM strava WHERE account = ?', id)?.refresh || null;
+    this.sql.exec('DELETE FROM strava WHERE account = ?', id);
+    return { refresh };
+  }
+  /** One send of a day at a time: 'ok', 'twice' (it was sent in the last two minutes) or 'busy' (30 days this hour). */
+  async stravaClaim(session, day) {
+    const id = await this.accountFor(session);
+    if (!id || !this.allow(`strava-day:${id}:${day}`, 1, 120e3)) return 'twice';
+    return this.allow('strava-days:' + id, 30, 3600e3) ? 'ok' : 'busy';
+  }
+  async stravaRelease(session, day) { this.sql.exec('DELETE FROM limits WHERE k = ?', `strava-day:${await this.accountFor(session)}:${day}`); }
+
   /** Is this "sign out everywhere" link still good? (Looking does not use it up.) */
   async revokeValid(token) {
     const r = this.one('SELECT expires FROM revokes WHERE hash = ?', await sha256(token));
@@ -682,7 +731,7 @@ export class Accounts extends DurableObject {
       devices: this.rows('SELECT hash, created, seen, device FROM sessions WHERE account = ? ORDER BY seen DESC', id)
         .map((d) => ({ created: d.created, seen: d.seen, name: deviceName(d.device), current: d.hash === mine })),
       terms: this.rows('SELECT v, at FROM consents WHERE account = ? ORDER BY at', id),
-      ways: this.waysOf(id), linkOffer: !!acc.link_offer,
+      ways: this.waysOf(id), linkOffer: !!acc.link_offer, strava: !!this.one('SELECT 1 FROM strava WHERE account = ?', id),
     };
   }
 
@@ -978,7 +1027,7 @@ export class Accounts extends DurableObject {
       const day = Date.parse(new Date().toISOString().slice(0, 10));
       this.sql.exec('INSERT OR REPLACE INTO trial_gone VALUES (?, ?)', await this.trialCode(acc.trial_key || trialEmail(acc.email)), day);
     }
-    for (const q of ['DELETE FROM sessions WHERE account = ?', 'DELETE FROM revokes WHERE account = ?', 'DELETE FROM purchases WHERE account = ?', 'DELETE FROM crew WHERE owner = ?', 'DELETE FROM consents WHERE account = ?', 'DELETE FROM reminders WHERE account = ?', 'DELETE FROM made_groups WHERE account = ?', 'DELETE FROM family_consents WHERE account = ?', 'DELETE FROM settings WHERE account = ?', 'DELETE FROM identities WHERE account = ?', 'DELETE FROM accounts WHERE id = ?']) this.sql.exec(q, id);
+    for (const q of ['DELETE FROM sessions WHERE account = ?', 'DELETE FROM revokes WHERE account = ?', 'DELETE FROM purchases WHERE account = ?', 'DELETE FROM crew WHERE owner = ?', 'DELETE FROM consents WHERE account = ?', 'DELETE FROM reminders WHERE account = ?', 'DELETE FROM made_groups WHERE account = ?', 'DELETE FROM family_consents WHERE account = ?', 'DELETE FROM settings WHERE account = ?', 'DELETE FROM identities WHERE account = ?', 'DELETE FROM strava WHERE account = ?', 'DELETE FROM accounts WHERE id = ?']) this.sql.exec(q, id);
     this.sql.exec('DELETE FROM crew WHERE email = ?', acc.email);
     this.sql.exec('DELETE FROM logins WHERE email = ?', acc.email);
     powderTidy(this.sql, id);

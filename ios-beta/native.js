@@ -57,6 +57,7 @@ function mapResponse(bytes, json) {
   return new Response(bytes, {headers: {'content-type': json ? 'application/json' : 'application/octet-stream'}});
 }
 const requestTimeout = 10000;
+const stravaTimeout = 40000;   // a whole ski day goes up, and our server waits for Strava's answer (worker/strava.js)
 const revalidateTimeout = 2500;
 function requestBody(body) {
   if (!body) return undefined;
@@ -79,10 +80,10 @@ window.fetch = async function(input, options = {}) {
       return new Response(ok ? Uint8Array.from(atob(result.data), c => c.charCodeAt(0)) : null,
         {status: ok ? 200 : (result.status === 200 ? 502 : result.status), headers: {'content-type': type}});
     }
-    const method = options.method || 'GET';
+    const method = options.method || 'GET', timeout = url.pathname.startsWith('/api/strava/') ? stravaTimeout : requestTimeout;
     const result = await CapacitorHttp.request({url: server + url.pathname + url.search, method,
       headers: options.headers || {}, data: requestBody(options.body), responseType: 'json',
-      connectTimeout: requestTimeout, readTimeout: requestTimeout});
+      connectTimeout: requestTimeout, readTimeout: timeout});
     return new Response(result.status === 204 ? null : JSON.stringify(result.data), {status: result.status, headers:{'content-type':'application/json'}});
   }
   const [, prefix, id, name] = url.pathname.split('/');
@@ -392,6 +393,13 @@ if (ANDROID) {
   };
 }
 
+// One ski day to Apple Health (#1056, src/sendday.js), through our own small plugin (ios-beta/HealthPlugin.swift). It is in the
+// app only when it was built with the switch APPLE_HEALTH (ios-beta/configure.py); without it the button does not show.
+if (!ANDROID && Capacitor.isPluginAvailable('SkiHealth')) {
+  const health = registerPlugin('SkiHealth');
+  window.SkiWithMeHealth = { save: day => health.save(day) };
+}
+
 // Sign in with Apple and Google (#625), through @capgo/capacitor-social-login. src/account.js asks our server for a
 // single-use nonce, then calls signIn here; the ID token goes back to our server (worker/signin.js), which checks it.
 // iPhone: Apple's own sheet and Google's own sign-in. Android: Google through the phone's Credential Manager; Apple has
@@ -410,6 +418,14 @@ function socialInit(ids) {
   })).catch(error => { socialReady = undefined; throw error; });
   return socialReady;
 }
+// Connecting Strava (#1056, src/sendday.js, worker/strava.js): its page opens in the phone's own browser sheet and comes back to
+// skiwithme://signin. Resolves what came back, or null when the sheet was closed.
+window.SkiWithMeStrava = {
+  async open(url) {
+    try { return new URL((await (await social()).openAuthSession({url, callbackURLScheme: 'skiwithme'})).callbackURL).searchParams; }
+    catch (error) { if (cancelled(error)) return null; throw error; }
+  },
+};
 window.SkiWithMeSignIn = {
   /** Whether this app can offer the provider with the server's ids (src/account.js providerWays). */
   can(provider, ids = {}) {

@@ -267,14 +267,15 @@ export const GPX_TAIL = '</gpx>\n';
 /**
  * One saved day as a GPX track. Any app can read the positions, heights and times; our own marks (run or lift, per point)
  * sit in GPX's place for extras, so the day has the same totals when it is imported again. No group code, no names.
+ * plain: leave our own marks out (Strava, src/sendday.js).
  */
-export function dayTrack(s, geo, name) {
+export function dayTrack(s, geo, name, plain = false) {
   const mark = `<swm:day id="${esc(s.id)}" resort="${esc(s.resort || 'jay-peak')}"${s.sim ? ' sim="1"' : ''}/>`;
-  const out = [`<trk>${name ? `<name>${esc(name.replace(/\p{Cc}/gu, ' '))}</name>` : ''}<extensions>${mark}</extensions><trkseg>\n`];
+  const out = [`<trk>${name ? `<name>${esc(name.replace(/\p{Cc}/gu, ' '))}</name>` : ''}${plain ? '' : `<extensions>${mark}</extensions>`}<trkseg>\n`];
   s.points.forEach(([t, x, y, z, st, gap], i) => {
     const [lat, lon] = geo.toLatLon(x, y);
     if (gap && i) out.push('</trkseg><trkseg>\n');
-    out.push(`<trkpt lat="${lat.toFixed(7)}" lon="${lon.toFixed(7)}">${s.noHeights ? '' : `<ele>${z.toFixed(2)}</ele>`}<time>${/* safe: digits */ new Date(t).toISOString()}</time>${st ? `<extensions><swm:s>${+st}</swm:s></extensions>` : ''}</trkpt>\n`);
+    out.push(`<trkpt lat="${lat.toFixed(7)}" lon="${lon.toFixed(7)}">${s.noHeights ? '' : `<ele>${z.toFixed(2)}</ele>`}<time>${/* safe: digits */ new Date(t).toISOString()}</time>${st && !plain ? `<extensions><swm:s>${+st}</swm:s></extensions>` : ''}</trkpt>\n`);
   });
   out.push('</trkseg></trk>\n');
   return out.join('');
