@@ -188,9 +188,11 @@ Rules it keeps:
   gives it back when it ends, and so does `measure` when stepping down turned out not to help (heat, Low Power Mode).
 - **Every mountain starts with its landscape** (`nextStart`): the next mountain takes over the step the phone settled on, but
   never a plain one. Until 2026-12-30 one heavy mountain, or battery saver, made the next one open plain from its first frame.
-  After two mountains in a row that had to go plain, the next one starts plain (`PLAIN_AFTER`); once one of those has room to
-  spare at the best step, the one after it tries its landscape again. Battery saver and a phone slowed by heat do not count.
-  Three frames in a row over 250 ms count as a very slow phone (`measure`); a single one is a hiccup.
+  The same when someone comes back to the map from the start screen or another app. After two starts in a row that had to go
+  plain, one starts plain (`PLAIN_AFTER`). While the phone holds a usable rate there (`USABLE_MS`, about 28 frames a second), the
+  landscape is tried again at the next start, and after each failed try twice as many starts later, at most 8. A phone slower than that on plain
+  ground stays plain. Battery saver and a phone slowed by heat do not count. The ground goes plain only after two slow
+  measurements in a row, each without its longest quarter of frames, so stalls while a map loads do not do it (`measure`).
   To tell on a phone: More, "Show fps". Q2 or Q3, or smooth ground with soft brown blots, is the plain ground.
 - **Plain without a graphics chip** (`softwareGpu`: SwiftShader, llvmpipe and the like), as in GitHub's browser tests. Only
   `tests/smoke/smoke.mjs` asks for the full landscape there (`weski:fullLandscape`, test builds only) and checks that its

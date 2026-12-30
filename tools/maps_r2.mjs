@@ -22,6 +22,7 @@ import { tmpdir } from 'node:os';
 import { API, curl, list } from './r2_api.mjs';
 import { packResort, isPackedCopy } from './heights_pack.mjs';
 import { splitGraph, joinGraph } from './graph_split.mjs';
+import { settled } from './climbing_joins.mjs';
 import { pullReason, shouldPull, savedState, staleFolders, groupById, olderThanLive } from './r2_fresh.mjs';
 
 const DATA = 'public/data';
@@ -48,13 +49,19 @@ const etags = (id) => list(`data/${id}/`);
 const localSums = (dir) => Object.fromEntries([...FILES, ...OPTIONAL, ...PACKED].filter((f) => existsSync(join(dir, f))).map((f) => [f, md5(readFileSync(join(dir, f)))]));
 const readState = (id) => { try { return JSON.parse(readFileSync(join(DATA, id, STATE), 'utf8')); } catch { return null; } };
 
+/** The map in a folder as it may go live; throws when its climbing joins are not settled. */
+function mapToPush(id) {
+  const cfg = `tools/resorts/${id}.json`, R = JSON.parse(readFileSync(join(DATA, id, 'resort.json'), 'utf8'));
+  try { return settled(R, existsSync(cfg) ? JSON.parse(readFileSync(cfg, 'utf8')) : {}); } catch (e) { throw new Error(`${id}: ${e.message}`, { cause: e }); }
+}
+
 async function push(id) {
   const dir = join(DATA, id);
   if (!existsSync(join(dir, 'resort.json'))) throw new Error(`${dir}/resort.json not found`);
   const tmp = join(tmpdir(), `r2-${id}`);
   mkdirSync(tmp, { recursive: true });
   // stamped split (tools/graph_split.mjs): the app checks the two files come from the same build
-  const { resort: R, graph } = splitGraph(JSON.parse(readFileSync(join(dir, 'resort.json'), 'utf8')));
+  const { resort: R, graph } = splitGraph(mapToPush(id));
   writeFileSync(join(tmp, 'graph.json'), JSON.stringify(graph || {}));
   writeFileSync(join(tmp, 'resort.json'), JSON.stringify(R));
   for (const [name, buf] of Object.entries(packResort(dir, R))) writeFileSync(join(tmp, name), buf);
@@ -130,6 +137,7 @@ if (cmd === 'status') {
   const all = ids[0] === '--all'
     ? JSON.parse(readFileSync(join(DATA, 'index.json'), 'utf8')).map((r) => r.id).filter((id) => !KEEP.includes(id) && onDisk(id))
     : ids;
+  for (const id of all) if (onDisk(id)) mapToPush(id);       // before the first upload, so a refusal leaves nothing half sent
   try { await pool(all.map((id) => () => push(id)), 3); } finally { save(); }
 } else if (cmd === 'drop') {
   prune();

@@ -52,7 +52,8 @@ const QUALITY = [
 // The first step that draws clearly less per pixel, and fewer pixels: only from here does "no faster" mean that the phone
 // itself is holding the app back (measure). A phone short of pixels gains nothing from the step before.
 const LIGHT_STEP = 2;
-const PLAIN_AFTER = 2;   // mountains in a row that had to go plain before the next one starts plain (nextStart)
+const PLAIN_AFTER = 2;   // starts in a row that had to go plain before the next one starts plain (nextStart)
+const USABLE_MS = 36;    // a frame rate that is fine to use, a 30 fps low-power limit included
 // While the map moves, it is drawn at this share of its sharpness (never below 1x) and drawn sharp again once it
 // stops; only on screens drawn sharper than 1.2x, where it saves the most and shows the least.
 // (movingPr in src/terrainprep.js)
@@ -313,7 +314,7 @@ export class SkiMap {
     this.ro = new ResizeObserver(() => this.resize());
     this.ro.observe(container);
     this.running = true;
-    this.onVis = () => { if (this.dead) return; this.running = document.visibilityState === 'visible'; if (this.running) this.loop(); };
+    this.onVis = () => { if (this.dead) return; this.running = document.visibilityState === 'visible'; if (this.running) { this.comeBack(); this.loop(); } };
     document.addEventListener('visibilitychange', this.onVis);
     this.loop();
   }
@@ -2131,18 +2132,18 @@ if (uOvMode == 1) { vec4 o = texture2D(uOvRamp, vec2(clamp((vTFoot.y - uOvLo) / 
    * tree count, how far away lifts are animated), and turned back up when there is room.
    */
   measure(gap, now) {
-    const P = (this.perfAcc ||= { sum: 0, n: 0 });
-    // one long gap is a hiccup (tab switch, GC), not the frame rate; three in a row are a very slow phone
-    this.longRow = gap > 250 ? (this.longRow || 0) + 1 : 0;
-    if (this.longRow === 1 || this.longRow === 2) return;
-    P.sum += Math.min(gap, 1000); P.n++;
-    if (P.n < 40 && P.sum < 4000) return;     // 4 s are enough of a slow phone
-    const avg = P.sum / P.n; P.sum = 0; P.n = 0;
+    const W = (this.gaps ||= []);
+    W.push(gap);
+    this.gapsMs = (this.gapsMs || 0) + gap;
+    if (W.length < 40 && (W.length < 5 || this.gapsMs < 4000)) return;     // 4 s are enough of a very slow phone
+    // without the longest quarter: stalls (a map still loading, another app, GC) are not the frame rate
+    const usual = W.sort((a, b) => a - b).slice(0, W.length - Math.ceil(W.length / 4)), avg = usual.reduce((s, v) => s + v, 0) / usual.length;
+    this.gaps = null; this.gapsMs = 0;
     const q = this.q || 0;
     if (this.limited && avg < 24) this.limited = false;
     this.perf = { fps: Math.round(1000 / avg), q, limited: !!this.limited };
+    if (!this.saver) this.steady = avg < USABLE_MS ? (this.steady || 0) + 1 : 0;
     if (this.autoQuality === false || this.limited || this.saver) return;
-    this.roomy = !q && avg < 17.6;
     // Did stepping down buy anything, against the step it started from? If frames are no faster, the phone itself is holding
     // the app back (heat, battery saving): lower quality cannot help, so give the quality back
     // and leave it alone until the frame rate recovers.
@@ -2155,6 +2156,9 @@ if (uOvMode == 1) { vec4 o = texture2D(uOvRamp, vec2(clamp((vTFoot.y - uOvLo) / 
       }
     }
     if (avg > 24 && q < QUALITY.length - 1) {
+      // plain ground only after two slow measurements in a row
+      if (!QUALITY[q + 1].detail && !this.keepPlain && !this.slow) { this.slow = true; return; }
+      this.slow = false;
       // dropping straight after a raise means the raise was too much: wait longer before retrying
       if (now - (this.raisedAt || -1e9) < 8000) this.raiseWait = Math.min(600000, (this.raiseWait || 20000) * 3);
       this.dropFrom ||= { avg, q, plain: !!this.keepPlain };       // where a row of steps down began
@@ -2162,7 +2166,7 @@ if (uOvMode == 1) { vec4 o = texture2D(uOvRamp, vec2(clamp((vTFoot.y - uOvLo) / 
       if (!QUALITY[q + 1].detail) this.keepPlain = true;
       this.setQuality(q + 1); this.holdUntil = now + (this.raiseWait || 20000);
     } else {
-      this.dropFrom = null;
+      this.dropFrom = null; this.slow = false;
       if (avg < 17.6 && q > 0 && now > (this.holdUntil || 0)) { this.setQuality(q - 1); this.raisedAt = now; this.holdUntil = now + 6000; }
     }
   }
@@ -2179,25 +2183,30 @@ if (uOvMode == 1) { vec4 o = texture2D(uOvRamp, vec2(clamp((vTFoot.y - uOvLo) / 
   }
 
   /**
-   * How the next mountain starts (startAs): the step this phone settled on, but with its landscape, even when this one went
-   * plain. Only after PLAIN_AFTER mountains in a row had to go plain does the next one start plain. When that one runs with
-   * room to spare at the best step, the one after it tries its landscape again. Battery saver and a phone held back by
-   * heat (limited) do not count.
+   * How the map starts next time (startAs), on another mountain or when someone comes back to this one: the step this phone
+   * settled on, but with the landscape, even when it went plain this time. Only after PLAIN_AFTER starts in a row that had to go
+   * plain does one start plain. While the phone holds a usable rate there, the landscape is tried again: at the next start
+   * at first, after a failed try twice as many starts later, at most 8. A phone too slow even on plain ground stays plain.
+   * Battery saver and a phone held back by heat (limited) do not count.
    */
   nextStart() {
-    const q = (this.saver ? this.qSaved : this.q) || 0;
-    let plainRow = this.plainRow || 0;
-    if (plainRow >= PLAIN_AFTER && this.roomy) plainRow = PLAIN_AFTER - 1;
-    else if (this.keepPlain && !this.dropFrom) plainRow++;
-    else if (this.perf && !this.limited && !this.dropFrom) plainRow = 0;
-    return { q: plainRow >= PLAIN_AFTER ? q : Math.min(q, LIGHT_STEP - 1), plainRow };
+    const q = (this.saver ? this.qSaved : this.q) || 0, sure = this.steady >= 2;
+    let { row, wait, left } = this.begun || { row: 0, wait: 1, left: 1 };
+    if (row >= PLAIN_AFTER) {
+      if (sure && --left <= 0) { row = PLAIN_AFTER - 1; wait = Math.min(8, wait * 2); }
+    } else if (this.keepPlain && !this.dropFrom) { row++; left = wait; }
+    else if (sure && !this.limited && !this.dropFrom) { row = 0; wait = 1; }
+    return { q: row >= PLAIN_AFTER ? q : Math.min(q, LIGHT_STEP - 1), row, wait, left };
   }
 
-  startAs({ q, plainRow }) {
-    this.plainRow = plainRow;
-    this.keepPlain = plainRow >= PLAIN_AFTER;
-    if (q || this.keepPlain) this.setQuality(q);
+  startAs({ q, ...begun }) {
+    const plain = begun.row >= PLAIN_AFTER, same = q === (this.q || 0) && plain === !!this.keepPlain;
+    Object.assign(this, { begun, keepPlain: plain, steady: 0, slow: false, dropFrom: null, gaps: null, gapsMs: 0 });
+    if (!same) this.setQuality(q);
   }
+
+  /** Back on the map from the start screen or another app: a moment when the ground may change its look unseen. */
+  comeBack() { if (!this.saver && this.autoQuality !== false) this.startAs(this.nextStart()); }
 
   setQuality(q) {
     if (this.saver) q = QUALITY.length - 1;
@@ -2209,7 +2218,10 @@ if (uOvMode == 1) { vec4 o = texture2D(uOvRamp, vec2(clamp((vTFoot.y - uOvLo) / 
   }
 
   /** Stop drawing while the start screen covers the map. */
-  setPaused(p) { this.paused = p; }
+  setPaused(p) {
+    if (this.paused && !p) this.comeBack();
+    this.paused = p;
+  }
 
   /**
    * Sharpness while moving: a little softer while the camera moves, sharp again SHARP_AFTER_MS after it stops. The

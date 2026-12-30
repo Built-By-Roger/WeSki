@@ -12,15 +12,17 @@ its folder to programs, refuses, or does not answer is not used, whatever its li
 
 | Country | 30 m maps | Source | Licence and credit | Reader |
 | --- | --- | --- | --- | --- |
-| Austria | 109 | Digitales Geländemodell Österreich, 10 m from laser scans, through the AWS Terrain Tiles | CC BY 4.0 (record of geoland.at on data.gv.at). "Digitales Geländemodell (DGM) Österreich, geoland.at" | `fetch_dem.py terrarium` |
+| Austria | 103 of 109 | Digitales Geländemodell Österreich, 10 m from laser scans, through the AWS Terrain Tiles | CC BY 4.0 (record of geoland.at on data.gv.at). "Digitales Geländemodell (DGM) Österreich, geoland.at" | `fetch_dem.py terrarium` |
 | Norway | 54 | Kartverket's national height model, 1 m laser, read at 2 m | CC BY 4.0 (kartverket.no, terms of use). "© Kartverket" | `fetch_dem.py norway` (or `terrarium`, 10 m) |
 | New Zealand | 12 | LINZ 8 m elevation model, through the AWS Terrain Tiles | CC BY 4.0 (LINZ's own catalogue record). "Toitū Te Whenua Land Information New Zealand" | `fetch_dem.py terrarium` |
 | Switzerland | border parts | swissALTI3D 2 m | free, commercial use allowed, source required (swisstopo's terms). "swissALTI3D © swisstopo" | `fetch_dem.py swiss` |
 
-That is **175 of the 616 maps**. `terrarium` gives 10 m or better only in these three countries: each tile names what it was made
+That is **169 of the 616 maps**. `terrarium` gives 10 m or better only in these three countries: each tile names what it was made
 from in its answer (`x-amz-meta-x-imagery-sources`: `austria/`, `kartverket/` and `nzlinz/` are the fine ones, `eudem` and
-`srtm` are 30 m). South Tyrol and Czechia were looked at and are 30 m there. One tile was looked at in each country, so check
-the header at a new mountain. The host is Amazon's open data store and has no `robots.txt`; the app already uses these tiles for
+`srtm` are 30 m). South Tyrol and Czechia were looked at and are 30 m there. A tile on a border names both
+sides and counts as 30 m. Austria was counted on 2026-12-30: the middle tile of all 109 maps, and the corners of the 12 near a
+border. Five are 30 m in the middle (Hagenberg, Heutal, Hochlitten, Steinplatte, Zinkenlifte), Unterberghorn in one corner. In Norway
+and New Zealand one tile was looked at, so those numbers are upper limits. The host is Amazon's open data store and has no `robots.txt`; the app already uses these tiles for
 the land around a map.
 
 ## Licence read, reader still to write

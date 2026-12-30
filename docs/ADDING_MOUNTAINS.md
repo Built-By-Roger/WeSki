@@ -446,9 +446,11 @@ names, colours, joins and ids stay, and what is measured from heights is measure
    follows only when it gets harder, also one the steepness check had already raised. Runs, lifts and joins that now go the
    wrong way are listed, not turned.
    **Joins that climb now:** the build chose their direction on the old heights. Directions walk one that climbs more than 5 m and
-   never use one above 40 m. Do not push the map before a person has looked at each on the preview and settled it: it stays
-   when skiers do cross there on foot or with their speed; otherwise it goes into `drop_links` (with a `links` line where the real
-   way runs) and the map is built again. Write down what was decided.
+   never use one above 40 m. `reheight.py` marks the map (`climbing` in `resort.json`), and `maps_r2.mjs push` refuses it until each
+   has a decision; the preview works. A person looks at each there and records it in `tools/resorts/<id>.json`:
+   - **keep**, when skiers do cross there on foot or with their speed: `"joins_kept": [["trail:#123", "Lift (base)", "why, with the
+     date"], ...]`, one line a join, its two ends in the words of the LOOK line (the numbers at the end are the place);
+   - **take out**: the same two ends in `drop_links`, a `links` line where the real way runs, build the map again.
 5. `node tools/compare_trips.mjs public/data/<id> <new folder>`, then the gate, `line_checks.py heights` and the map tests. No trip
    may be lost.
 6. Set the config's `dem`, `terrain_source` and `terrain_res` to the new source, or the next rebuild credits the old one. A rebuild

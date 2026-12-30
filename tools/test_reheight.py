@@ -111,18 +111,28 @@ class Measures(unittest.TestCase):
         R = world([run(1000, 900, ok=True)], nodes=[[0, 100, 10], [500, 100, 0]], edges=[join(0, 1, [0, 100, 500, 100])])
         pts = list(R["trails"][0]["pts"])
         look = "\n".join(reheight.reheight(R, ramp(900, 1000), ramp(1000, 900)))
-        for said in ("run climbs now", "lift goes down now", "join climbs now: 0 to 1, 50 m up over 500 m, directions never use it"):
+        for said in ("run climbs now", "lift goes down now", "50 m up over 500 m, directions never use it"):
             self.assertIn(said, look)
         self.assertEqual(R["trails"][0]["pts"], pts)
 
     def joins(self, H, *edges):
-        R = world([run(1000, 900, ok=True)], nodes=[[0, 100, 1000], [500, 100, 950]], edges=edges)
+        R = self.R = world([run(1000, 900, ok=True)], nodes=[[0, 100, 1000], [500, 100, 950]], edges=edges)
         return [x for x in reheight.reheight(R, H, ramp(1000, 900)) if "join" in x]
+
+    def test_the_map_is_marked_until_each_is_settled(self):
+        E, P = join(0, 1, [0, 100, 500, 100]), {"a": 0, "b": 1, "k": "p", "r": 0, "len": 500, "bi": False, "pts": [0, 100, 500, 100]}
+        self.joins(ramp(1000, 1040), E, P)
+        want = [{"a": 0, "b": 1, "up": 20, "len": 500, "from": ["trail:#1", "trail:Run", "47.001,10.0"], "to": ["trail:#1", "trail:Run", "47.001,10.005"]}]
+        self.assertEqual(self.R["climbing"], want)
+        reheight.reheight(self.R, ramp(1000, 1040), ramp(1000, 1040))           # done again on the same heights: still marked
+        self.assertEqual(self.R["climbing"], want)
+        reheight.reheight(self.R, ramp(1000, 900), ramp(1000, 1040))
+        self.assertNotIn("climbing", self.R)
 
     def test_joins_that_climb_are_listed_with_what_directions_do(self):
         E = join(0, 1, [0, 100, 500, 100])
-        self.assertEqual(self.joins(ramp(1000, 1008), E), ["join climbs now: 0 to 1, 4 m up over 500 m, directions still ski it"])
-        self.assertEqual(self.joins(ramp(1000, 1040), E), ["join climbs now: 0 to 1, 20 m up over 500 m, directions walk it"])
+        self.assertEqual(self.joins(ramp(1000, 1008), E), ["join climbs now: 47.001,10.0 -> 47.001,10.005, 4 m up over 500 m, directions still ski it"])
+        self.assertEqual(self.joins(ramp(1000, 1040), E), ["join climbs now: 47.001,10.0 -> 47.001,10.005, 20 m up over 500 m, directions walk it"])
         self.assertEqual(self.joins(ramp(1000, 950), E), [])
         self.assertEqual(self.joins(ramp(1000, 1100), {**E, "k": "w"}), [])       # a walk may climb
         self.assertEqual(self.joins(ramp(1000, 1100), {**E, "bi": True}), [])     # skied both ways: one way is down
@@ -240,6 +250,13 @@ class Whole(unittest.TestCase):
         self.assertRegex(R["sources"]["terrain"], r"^Laser \(5 m, 5\d% of the map\); Copernicus$")
         self.assertLess(np.abs(np.diff(H[30])).max(), 20)       # no step of 100 m where they meet
 
+    def test_heights_that_are_coarse_in_places_keep_the_coarse_note(self):
+        with rasterio.open(f"{self.tmp.name}/all.tif", "r+") as f:
+            f.update_tags(res=30)
+        out = f"{self.tmp.name}/new"
+        self.assertEqual(self.cmd(out, "all.tif").returncode, 0)
+        self.assertEqual(self.read(out)[0]["sources"], {"terrain": "Laser (30 m)", "terrainRes": 30})
+
     def test_the_old_map_is_never_overwritten(self):
         r = self.cmd(self.map, "all.tif")
         self.assertNotEqual(r.returncode, 0)
@@ -261,15 +278,20 @@ class Sources(unittest.TestCase):
         said = io.StringIO()
         with mock.patch.object(fetch_dem, "get", answer), tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(said):
             fetch_dem.terrarium(f"{d}/a.tif", 12.601, 47.301, 12.602, 47.302)
+            with rasterio.open(f"{d}/a.tif") as f:
+                print("tag", f.tags()["res"])
         return said.getvalue()
 
     @unittest.skipUnless(rasterio, NEEDS)
     def test_terrain_tiles_say_how_fine_they_are(self):
-        self.assertIn("share 10m 100.0\n", self.terrarium("austria/ogd-10m-at.tif, eudem/eudem_dem_5deg_n45e010.tif"))
-        self.assertIn("share 30m 100.0\n", self.terrarium("eudem/eudem_dem_5deg_n45e010.tif"))
+        for sources, res in (("austria/ogd-10m-at.tif", 10), ("austria/ogd-10m-at.tif, eudem/eudem_dem_5deg_n45e010.tif", 30), ("eudem/a.tif", 30)):
+            said = self.terrarium(sources)
+            self.assertIn(f"share {res}m 100.0\n", said)
+            self.assertIn(f"tag {res}\n", said)
 
     def test_a_rebuild_on_terrain_tiles_credits_who_made_them(self):
-        self.assertEqual([fetch_dem.tile_res(s) for s in ("kartverket/a.tif", "nzlinz/a.tif", "srtm/a.tif", "")], ["10m", "10m", "30m", "30m"])
+        self.assertEqual([fetch_dem.tile_res(s) for s in ("kartverket/a.tif", "nzlinz/a.tif, nzlinz/b.tif", "srtm/a.tif", "", "austria/a.tif, eudem/b.tif")],
+                         ["10m", "10m", "30m", "30m", "30m"])
         cfg = {"auto": True, "dem": {"source": "terrarium"}, "country": "Austria"}
         with tempfile.TemporaryDirectory() as root:
             os.makedirs(f"{root}/tools/resorts")
@@ -289,7 +311,7 @@ class Sources(unittest.TestCase):
     def test_bev_is_not_read_without_its_permission(self):
         env = {k: v for k, v in os.environ.items() if k != "BEV_OK"}
         box = [12.6, 47.3, 12.7, 47.4]
-        with mock.patch.dict(os.environ, env, clear=True), mock.patch.object(fetch_dem.urllib.request, "urlopen") as asked, \
+        with mock.patch.dict(os.environ, env, clear=True), mock.patch.object(fetch_dem.web, "open") as asked, \
                 mock.patch.object(fetch_dem.rasterio, "open") as opened:
             for rid in ("saalbach", "skiwelt"):
                 with open(f"{HERE}/resorts/{rid}.json") as f:
@@ -298,10 +320,34 @@ class Sources(unittest.TestCase):
                     fetch_dem.cog("/dev/null", *box, d["epsg"], d["urls"])
                 with self.assertRaisesRegex(SystemExit, "Ask BEV first"):
                     fetch_dem.get(d["urls"][0])
+                with self.assertRaisesRegex(SystemExit, "Ask BEV first"):
+                    fetch_dem.get(d["urls"][0].replace("gv.at/", "gv.at./"))
             with mock.patch.object(fetch_dem, "bev_tiles", return_value=[d["urls"][0]]), self.assertRaisesRegex(SystemExit, "Ask BEV first"):
                 fetch_dem.austria("/dev/null", *box)
             asked.assert_not_called()
             opened.assert_not_called()
+
+    def test_bev_is_not_reached_through_a_redirect(self):
+        import http.server
+        import threading
+
+        class Away(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                self.send_response(302)
+                self.send_header("Location", "https://data.bev.gv.at/download/a.tif")
+                self.end_headers()
+
+            def log_message(self, *a):
+                pass
+        s = http.server.HTTPServer(("127.0.0.1", 0), Away)
+        threading.Thread(target=s.serve_forever, daemon=True).start()
+        self.addCleanup(s.server_close), self.addCleanup(s.shutdown)
+        url = f"http://127.0.0.1:{s.server_port}/a.tif"
+        env = {k: v for k, v in os.environ.items() if k != "BEV_OK"}
+        with mock.patch.dict(os.environ, env, clear=True), mock.patch("socket.getaddrinfo", side_effect=lambda h, p, *a, **k: [(2, 1, 6, "", (h, p))] if h == "127.0.0.1" else self.fail(f"asked {h}")):
+            for ask in (fetch_dem.get, fetch_dem.final):
+                with self.assertRaisesRegex(SystemExit, "Ask BEV first"):
+                    ask(url)
 
     @unittest.skipUnless(rasterio, NEEDS)
     def test_a_box_is_put_together_from_pieces_the_right_way_up(self):

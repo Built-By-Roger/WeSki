@@ -51,9 +51,35 @@ NODATA = -999999.0
 def allowed(url):
     """Stop before a request to a host that closes its files to programs. data.bev.gv.at/robots.txt closes /download (read
     2026-12-30), whatever the licence says. An owner who has BEV's permission sets BEV_OK=1 by hand."""
-    if (urllib.parse.urlsplit(url).hostname or "").endswith("bev.gv.at") and os.environ.get("BEV_OK") != "1":
+    host = (urllib.parse.urlsplit(url).hostname or "").rstrip(".")
+    if (host == "bev.gv.at" or host.endswith(".bev.gv.at")) and os.environ.get("BEV_OK") != "1":
         raise SystemExit("fetch_dem.py: BEV's robots.txt closes its download folder to programs. Ask BEV first, then set BEV_OK=1 "
                          "(docs/TERRAIN_SOURCES.md). A map already built from it is rebuilt without --terrain")
+
+
+class Redirects(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        allowed(newurl)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+web = urllib.request.build_opener(Redirects)
+
+
+def final(url, tries=4):
+    """Where an address ends after its redirects, each checked: GDAL follows them without asking. None: nothing there."""
+    allowed(url)
+    for k in range(tries):
+        try:
+            with web.open(urllib.request.Request(url, headers={"User-Agent": "weski-build", "Range": "bytes=0-0"}), timeout=60) as r:
+                return r.geturl()
+        except urllib.error.HTTPError as e:
+            if e.code in (403, 404):
+                return None
+        except Exception as e:
+            print(f"  {url.rsplit('/', 1)[-1]}: {str(e)[:80]}, trying again", flush=True)
+        time.sleep(3 * (k + 1))
+    return None
 
 
 def get(url, tries=4, said=None):
@@ -62,7 +88,7 @@ def get(url, tries=4, said=None):
     for k in range(tries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "weski-build"})
-            with urllib.request.urlopen(req, timeout=180) as r:
+            with web.open(req, timeout=180) as r:
                 if said is not None:
                     said.update({k.lower(): v for k, v in r.headers.items()})
                 return r.read()
@@ -75,10 +101,13 @@ def get(url, tries=4, said=None):
     raise SystemExit(f"failed: {url}")
 
 
-def write(path, arr, transform, crs):
+def write(path, arr, transform, crs, res=None):
+    """res: how fine the ground really is, in metres, when the grid is finer than that (tools/reheight.py reads it)."""
     with rasterio.open(path, "w", driver="GTiff", height=arr.shape[0], width=arr.shape[1], count=1, dtype="float32",
                        crs=crs, transform=transform, nodata=NODATA, compress="deflate", tiled=True) as dst:
         dst.write(arr.astype("float32"), 1)
+        if res:
+            dst.update_tags(res=res)
     print(f"{path}: {arr.shape[1]}x{arr.shape[0]}, z {arr[arr > -9000].min():.0f}..{arr.max():.0f}, holes {(arr < -9000).mean() * 100:.2f}%")
 
 
@@ -115,8 +144,11 @@ def cog(out, w, s, e, n, epsg, urls, res=2.0, names=None):
         before = int((arr < -9000).sum())
         if not before:
             break
+        there = final(url)
         try:
-            opened = rasterio.open("/vsicurl/" + url)
+            if not there:
+                raise OSError("nothing at this address")
+            opened = rasterio.open("/vsicurl/" + there)
         except Exception as ex:   # a tile that does not exist (open sea, outside a survey) leaves its holes
             print(f"  {url.rsplit('/', 1)[-1]}: not readable ({str(ex)[:80]})", flush=True)
             continue
@@ -261,9 +293,10 @@ def norway(out, w, s, e, n):
 
 
 def tile_res(sources):
-    """How fine a terrain tile is, from the source files its answer names. A tile on a border names both sides: then this is
-    the better one."""
-    return "10m" if any(k in sources for k in ("austria/", "kartverket/", "nzlinz/")) else "30m"
+    """How fine a terrain tile is, from the source files its answer names. A tile on a border names both sides and not how much
+    of it each filled: it counts as the coarser."""
+    names = [s.strip() for s in sources.split(",")]
+    return "10m" if all(s.startswith(("austria/", "kartverket/", "nzlinz/")) for s in names) else "30m"
 
 
 def terrarium(out, w, s, e, n, z=14):
@@ -290,7 +323,7 @@ def terrarium(out, w, s, e, n, z=14):
     tr, wd, ht = calculate_default_transform("EPSG:3857", crs, mos.shape[1], mos.shape[0], *bounds, resolution=5.0)
     dst = np.full((ht, wd), NODATA, dtype="float32")
     reproject(mos, dst, src_transform=src_tr, src_crs="EPSG:3857", dst_transform=tr, dst_crs=crs, src_nodata=NODATA, dst_nodata=NODATA, resampling=Resampling.bilinear)
-    write(out, dst, tr, crs)
+    write(out, dst, tr, crs, res=10 if tiles.count("10m") >= 0.8 * len(tiles) else 30)      # the limit of tools/pipeline.py
 
 
 def ign(out, w, s, e, n):

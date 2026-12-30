@@ -191,7 +191,7 @@ describe('automatic quality', () => {
     expect([next.q, next.detail()]).toEqual([1, 1]);
     const saving = settle([16, 16, 16, 16], 1);
     saving.setSaver(true);
-    expect([saving.q, saving.nextStart()]).toEqual([3, { q: 0, plainRow: 0 }]);      // battery saver's own step is not the phone's
+    expect([saving.q, saving.nextStart()]).toEqual([3, { q: 0, row: 0, wait: 1, left: 1 }]);      // battery saver's own step is not the phone's
   });
   const SLOW = [36, 35, 23, 23], FINE = [16, 16, 16, 16], HOT = [36, 36, 36, 36];
   // the mountains of one session, each on a phone that takes these times; the ground each one starts with
@@ -200,12 +200,38 @@ describe('automatic quality', () => {
     return phones.map((ms) => { const start = last?.nextStart(), at = settle(ms, 0, start).detail() > 0; last = settle(ms, 12, start); return at; });
   };
   it('after two mountains in a row that had to go plain, the next one starts plain', () => {
-    expect(session(SLOW, SLOW, SLOW, SLOW)).toEqual([true, true, false, false]);
+    expect(session(SLOW, SLOW, SLOW)).toEqual([true, true, false]);
     expect(session(SLOW, FINE, SLOW, FINE)).toEqual([true, true, true, true]);
   });
-  it('a mountain that started plain and has room to spare gives the next one its landscape back', () => {
-    expect(session(SLOW, SLOW, FINE, FINE, FINE)).toEqual([true, true, false, true, true]);
-    expect(session(SLOW, SLOW, FINE, SLOW, SLOW)).toEqual([true, true, false, true, false]);
+  it('a phone that holds a usable rate gets its landscape back, at 60, 48 or a capped 30 frames a second', () => {
+    for (const ms of [16, 21, 33.3]) {
+      const phone = [ms, ms, ms, ms];
+      expect(session(SLOW, SLOW, phone, phone, phone)).toEqual([true, true, false, true, true]);
+    }
+  });
+  it('a phone too slow for the landscape tries it again ever more rarely, one too slow for plain ground not at all', () => {
+    const tries = session(...Array(40).fill(SLOW)).map((at, k) => (at ? k : -1)).filter((k) => k >= 0);
+    expect(tries).toEqual([0, 1, 3, 6, 11, 20, 29, 38]);
+    expect(session(...Array(20).fill([90, 80, 60, 50])).lastIndexOf(true)).toBe(1);
+  });
+  it('coming back to the map counts as a start, and changes nothing before anything was measured', () => {
+    const m = settle(SLOW, 12), back = () => { m.setPaused(true); m.setPaused(false); return m.detail() > 0; };
+    expect(m.detail()).toBe(0);
+    expect([back(), back(), back()]).toEqual([true, true, true]);
+    let now = 2e6;
+    const move = (ms) => { for (let k = 0; k < 480; k++) { now += ms[m.q]; m.measure(ms[m.q], now); } };
+    move(SLOW);
+    expect([m.detail(), back(), back()]).toEqual([0, false, false]);
+    move([21, 21, 21, 21]);
+    expect([m.detail(), back()]).toEqual([0, true]);
+  });
+  it('stalls while a map loads do not make the ground plain', () => {
+    const m = settle(FINE, 0), looks = new Set();
+    let now = 1e6;
+    const frames = (n, ms) => { for (let k = 0; k < n; k++) { now += ms; m.measure(ms, now); looks.add(m.detail() > 0); } };
+    frames(14, 300); frames(40, 16); frames(14, 300);        // two bursts of 4 s without a normal frame
+    for (let k = 0; k < 6; k++) { frames(8, 240); frames(32, 16); }
+    expect([...looks]).toEqual([true]);
   });
   it('a fine phone, a hot one and battery saver never start plain', () => {
     expect(session(FINE, FINE, FINE, FINE)).toEqual([true, true, true, true]);
@@ -213,6 +239,10 @@ describe('automatic quality', () => {
     let m = settle(FINE, 2);
     for (let k = 0; k < 4; k++) { m.setSaver(true); m = settle(FINE, 2, m.nextStart()); }
     expect(m.detail()).toBe(2);
+  });
+  it('gains of a very slow phone count in full', () => {
+    const m = settle([2500, 2500, 1400, 1400], 3);
+    expect([m.detail(), m.q, m.perf.limited]).toEqual([0, 3, false]);
   });
   it('a very slow phone does not stay in the landscape, and single long gaps do not count', () => {
     const m = settle([400, 390, 280, 200], 2);

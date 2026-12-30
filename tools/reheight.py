@@ -117,21 +117,29 @@ def relevel(T, old, scheme, H, cell):
     return f"{why}: {d} -> {level}" + (f" ({a:.0f} degrees)" if a else "")
 
 
-def climbing_joins(graph, was, H, old, cell):
-    """Ski joins that go up on the new heights H and did not on the old ones. was: the nodes' old heights."""
-    N, out = graph["nodes"], []
-    for e in graph["edges"]:
+def climbing_joins(R, was, H, old):
+    """Ski joins that go up on the new heights H and did not on the old ones, or were marked before and still do. was: the nodes'
+    old heights. Each names its two ends in the words of the config's "drop_links", and by place."""
+    N, out, cell = R["graph"]["nodes"], [], R["grid"]["cell"]
+    marked = {(j["a"], j["b"]) for j in R.get("climbing", [])}
+    at, _ = ski_joins.places(R["graph"]["edges"], R["trails"], R.get("pois", []))
+    words = lambda n: sorted(at.get(n, ())) + ["{},{}".format(*lonlat(R["proj"], *N[n][:2]))]
+    for e in R["graph"]["edges"]:
         if e["k"] != "x":
             continue
         a, b = e["a"], e["b"]
         before, after = (ski_joins.climb(p, e["bi"]) if p else 0 for p in (
             ski_joins.profile(e["pts"], lambda x, y: float(steepness.height_at(h, cell, x, y))) for h in (old, H)))
-        ends = not e["bi"] and N[b][2] - N[a][2] > 3 >= was[b] - was[a]
-        crossed = [m for m in (ski_joins.JOIN_WALK_UP, ski_joins.JOIN_MAX_UP) if after > m >= before]
-        if ends or crossed:
-            use = "never use it" if after > ski_joins.JOIN_MAX_UP else "walk it" if after > ski_joins.JOIN_WALK_UP else "still ski it"
-            out.append(f"join climbs now: {a} to {b}, {after:.0f} m up over {e['len']:.0f} m, directions {use}")
+        ends = not e["bi"] and N[b][2] - N[a][2] > 3
+        if (ends and was[b] - was[a] <= 3 or any(after > m >= before for m in (ski_joins.JOIN_WALK_UP, ski_joins.JOIN_MAX_UP))
+                or (a, b) in marked and (ends or after > ski_joins.JOIN_WALK_UP)):
+            out.append({"a": a, "b": b, "up": round(after), "len": round(e["len"]), "from": words(a), "to": words(b)})
     return out
+
+
+def join_line(j):
+    use = "never use it" if j["up"] > ski_joins.JOIN_MAX_UP else "walk it" if j["up"] > ski_joins.JOIN_WALK_UP else "still ski it"
+    return f"join climbs now: {' = '.join(j['from'])} -> {' = '.join(j['to'])}, {j['up']} m up over {j['len']} m, directions {use}"
 
 
 def reheight(R, H, old):
@@ -156,7 +164,11 @@ def reheight(R, H, old):
     was = [n[2] for n in N]
     for n in N:
         n[2] = round(elev(n[0], n[1]), 1)
-    look += climbing_joins(R["graph"], was, H, old, G["cell"])
+    joins = climbing_joins(R, was, H, old)
+    look += map(join_line, joins)
+    R.pop("climbing", None)
+    if joins:
+        R["climbing"] = joins         # tools/maps_r2.mjs does not push the map before each has a decision
     R["shape"] = 1           # tells the app that shape.z8 is there to fetch
     R["summary"].update(summary_of(R["trails"], R["lifts"], lambda x, y: lonlat(R["proj"], x, y)))
     return look
@@ -217,11 +229,16 @@ def main():
     G.update(zmin=zmin, zmax=round(float(H.max()), 1))
     before = R["summary"].copy()
     look = reheight(R, H, old)
-    S = R["sources"]
+    S, res = R["sources"], a.res
+    for path in a.dem:
+        with rasterio.open(path) as src:
+            res = max(res, float(src.tags().get("res", 0)))
+    if res > a.res:
+        print(f"these heights are {res:g} m ground in places (a border tile of the terrain tiles): the map keeps that note")
     if share >= WHOLE:
-        S["terrain"], S["terrainRes"] = f"{a.source} ({a.res:g} m)", a.res
+        S["terrain"], S["terrainRes"] = f"{a.source} ({res:g} m)", res
     else:
-        S["terrain"] = f"{a.source} ({a.res:g} m, {share * 100:.0f}% of the map); {S['terrain']}"
+        S["terrain"] = f"{a.source} ({res:g} m, {share * 100:.0f}% of the map); {S['terrain']}"
 
     os.makedirs(a.out, exist_ok=True)
     for f in ("surround.bin", "canopy.z8", "landcover.z8"):     # tied to the grid's size and place, which do not change
@@ -242,7 +259,7 @@ def main():
     for line in look:
         print("  LOOK:", line)
     if any("join climbs" in line for line in look):
-        print("Do not push this map before every climbing join is settled (docs/ADDING_MOUNTAINS.md, better heights, step 4)")
+        print("maps_r2.mjs push refuses this map until every climbing join has a decision (docs/ADDING_MOUNTAINS.md, better heights, step 4)")
 
 
 if __name__ == "__main__":
