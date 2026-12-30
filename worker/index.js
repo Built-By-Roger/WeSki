@@ -18,6 +18,7 @@ import { mountainResponse } from './mountainpage.js';
 import { studioResponse } from './studio.js';
 import { SECURITY_HEADERS } from './headers.js';
 import { radarResponse } from './radar.js';
+import { avalancheResponse } from './avalanche.js';
 import { weatherResponse, historyResponse, ENSEMBLE_STORE, keepHistory } from './capture.js';
 import { liftStatusResponse, statusResponse } from './resort-status.js';
 import { feedbackResponse, archiveExportResponse, networkOf } from './calibration.js';
@@ -325,6 +326,9 @@ async function api(request, env, url, ctx) {
   if (path === '/api/elevation' && method === 'GET') return elevationResponse(url, { allow: () => netAllow(request, env, 'elevation') });
   const historyId = method === 'GET' && /^\/api\/history\/([a-z0-9-]{2,40})$/.exec(path)?.[1];
   if (historyId) return historyResponse(historyId, env);
+  // the official avalanche danger level (#1055, worker/avalanche.js): free, never behind the pass
+  const avalancheId = method === 'GET' && /^\/api\/avalanche\/([a-z0-9-]{2,60})$/.exec(path)?.[1];
+  if (avalancheId) return avalancheResponse(avalancheId);
   const statusId = method === 'GET' && /^\/api\/resort-status\/([a-z0-9-]{2,40})$/.exec(path)?.[1];
   if (statusId) return statusResponse(statusId);
   const liftStatusId = method === 'GET' && /^\/api\/lift-status\/([a-z0-9-]{2,40})$/.exec(path)?.[1];

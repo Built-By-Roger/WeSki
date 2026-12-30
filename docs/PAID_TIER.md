@@ -19,6 +19,7 @@ Before that (owner, 2026-11-23, #115) they were behind the pass.
 | Group meeting points; directions to a meeting point or to a friend in the group while the group's creator has a pass | Powder alerts: a line about fresh snow when the app is opened, and where the browser and the server can do it a message the evening before; the pass screen says only what works where it is shown (`docs/POWDER_ALERTS.md`) |
 | Tracking and saving every ski day (automatic), with all stats and replays | |
 | Emergency (SOS) sheet, offline | |
+| Official avalanche danger level where we may show it, and the link to a resort's webcams (#1055) | |
 | Report a map mistake, map help | |
 
 Why this split: the free map, groups and saved days are what people tell friends about, and the closest competitor gives

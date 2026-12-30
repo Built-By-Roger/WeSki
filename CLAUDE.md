@@ -114,7 +114,7 @@ document for that subject, and dated notes in the log. Where a note and the code
 - **Launch order:** paid web app first, then the App Store and Google Play.
 - **Price:** the map is free everywhere. The passes (Day, Week, Season, Crew Season) and their prices are `PLANS` in
   `worker/accounts.js`; a change goes there first, then Paddle ("Changing a price" in `docs/PAID_TIER.md`).
-- **Never locked:** emergency numbers, the weather sheet, creating a group (needs an account), group meeting points, saved
+- **Never locked:** emergency numbers, the avalanche level, the weather sheet, creating a group (needs an account), group meeting points, saved
   days with their replays, and a 6-day forecast of any mountain, one at a time. Saved days are never deleted.
 - **Directions in a group:** to a meeting point or a friend, free for every member while the group's creator has a pass.
 - **Skier data:** map help and lift waits are opt-in, never pre-ticked (`docs/PRIVACY_DATA.md`).

@@ -211,6 +211,22 @@ for the evening notification. Without the notification a line at the top of the 
 never covers the map. Rules, storage and the owner's steps:
 `docs/POWDER_ALERTS.md`.
 
+## Avalanche level and webcams (2026-12-30, issue #1055)
+
+Both are on the weather sheet and on the Forecast tab's day view, free for everyone, on a locked day and without a forecast too.
+
+**Avalanche danger** (`src/avalanche.js`, `worker/avalanche.js`). Where a service's licence allows it: the official level 1
+to 5 with its word, the area, the heights, how long it is valid, the credit and a link to the full bulletin. Elsewhere only
+a link to the official site, or no card where we know no site. We never work a level out. A bulletin that is over, missing or unreadable
+says "not available"; nothing is kept on the phone. When the base lies in another warning region than the summit, both are
+shown. The day view shows the card today, and on a later day only when a bulletin already reaches into it.
+Which services, and why not the others: "Avalanche bulletins" in `docs/FORECAST_SOURCES.md`.
+
+**Webcams** (`src/webcams.js`, `src/webcams.json`): a link to the resort's own webcam page, opened outside the app. No
+picture is embedded or copied. To add one: the page must be on the resort's (or its lift company's) own site, answer our
+`weski-build` client with 200, and be allowed by the site's robots.txt. A site that refuses automated clients is left out
+(the Epic resorts, for example). The first 50 were checked on 2026-12-30.
+
 ## Store rating pop-up (2026-12-15, issue #537)
 
 The iPhone and Android apps ask for a store rating with Apple's and Google's own pop-ups (StoreKit's review request,
