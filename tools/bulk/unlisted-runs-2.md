@@ -1,7 +1,7 @@
 # Runs we show although the resort's file does not mention them (#736)
 
-Counted again and read by hand on 2026-12-30. **Nothing is hidden by this page.** The proposals below wait for an
-owner's yes; one rename is in a config.
+Counted again and read by hand on 2026-12-30. **12 runs are hidden in the configs** since the owner's yes of
+2026-12-30, and one is renamed. The live maps change only with a corrected copy (`rebuild-queue.md`, rows 1564 to 1575).
 
 ## The count
 
@@ -13,30 +13,30 @@ mountains that `tools/official/<id>.json` does not mention, after today's config
 | 2026-12-24, in the issue | 2,521 | out of 1,006 rating-checked |
 | 2026-12-30, before this page | 2,011 | 430 of 1,086 |
 | 2026-12-30, with the rename below | 2,010 | 430 of 1,086 |
+| 2026-12-30, with the rename and the 12 runs hidden | 1,997 | 429 of 1,086 |
 
 The two dates were not counted by the same script, so the difference is a direction, not a measured gain.
-Of the 2,010: **174** have no way back to a lift, **84** end over 800 m from a lift, **1,752** are the rest. A candidate
+Of the 1,997: **168** have no way back to a lift, **84** end over 800 m from a lift, **1,745** are the rest. A candidate
 is not a mistake: links, parts of runs and other spellings are normal.
 
 **Order:** no way back to a lift, then far from a lift, then the rest; inside each, hardest level first, then longest.
 
 **Limit of "no way back" and "nothing is cut off".** Both come from the drawn lines of the live map (ends that meet
 within 30 m, lift stations within 100 m), not from the app's router: the live route data needs a pass, and none of the
-mountains with a proposal was on this computer with its route data. **Check each one with the router before hiding it.**
+mountains with a hidden run was on this computer with its route data. **Check each one with the router on its corrected copy.**
 
-## Proposed to hide: for an owner to say yes or no
+## Hidden: approved by an owner on 2026-12-30
 
-Each is missing from both the resort's current map and its own run list. The second look was made later, from the
-picture alone, by the **same reader, second look**: it is not an independent reading. `--without` cuts off no
-other run, except for Leisse as noted.
+The first 11 are missing from both the resort's current map and its own run list, and an independent second reader agreed.
+Mt. Baker's run is hidden by the owner's decision. `--without` cuts off no other run, with two exceptions: Leisse (its unnamed pieces, below),
+and Upper Prophecy Glades, which alone cuts off the way into Lower Prophecy Glades, so both are hidden or neither.
 
 | # | Mountain | Run (way) | Level, length | Why |
 | --- | --- | --- | --- | --- |
-| 6 | Tignes - Val d'Isère | **Leisse** (236562466, 1390576817) | ski route, 1.2 km | **First to decide: the hardest one here that has no way back and is not faded.** Leaves the Grande Motte towards the Leisse valley, where there is no lift. The map draws nothing there. The unnamed pieces 1390576818, 713694660 and 89751998 hang on it and have to be looked at with it |
+| 6 | Tignes - Val d'Isère | **Leisse** (236562466, 1390576817) | ski route, 1.2 km | no way back, not faded. Leaves the Grande Motte towards the Leisse valley, where there is no lift. The map draws nothing there. Its unnamed pieces: see below |
 | 1 | Tignes - Val d'Isère | **Col Pers** (148902875, 1013289307) | ski route, 9.1 km | faded. Leaves the Pisaillas glacier; the map draws nothing beyond the glacier's own runs |
 | 39 | Tignes - Val d'Isère | **Couloir de petite balme** (1382225842) | ski route, 190 m | faded. A gully in the rock face between Pramecou and the Grande Motte runs; no line on the map |
 | 45 | Tignes - Val d'Isère | **couloir de grande balme** (1382225843) | ski route, 49 m | faded. As above |
-| 66 | Canaan Valley | **Meadow Glades** (1154483617) | black, 266 m | between Meadow 3 and Prosperity the map draws only forest |
 | 69 | Mt. Rose | **Comstock Glade** (662529033) | black, 204 m | faded. Between Bruce's and Washoe Zephyr the map draws only forest; it does name other glades |
 | rest | Tignes - Val d'Isère | **Vallons de la Sache** (256863936) | ski route, 3.7 km | "Vallon de la Sache" is a place name on the map; the only line there is the black run Sache, which we have |
 | rest | Tignes - Val d'Isère | **Les Grands Vallons** (52876754) | ski route, 2.5 km | a place name on the map, without a line |
@@ -44,6 +44,18 @@ other run, except for Leisse as noted.
 | rest | Tignes - Val d'Isère | **Pylônes** (238067705) | ski route, 1.3 km | nothing is drawn under the Tommeuses lift |
 | rest | Canaan Valley | **Lower Prophecy Glades** (1154483625) | black, 461 m | between Prosperity and Dark Side of the Moon the map draws only forest |
 | rest | Canaan Valley | **Upper Prophecy Glades** (1237430318) | black, 218 m | as above |
+| 10 | Mt. Baker | **Inside Cliff Boundary Run** (386883616, 386883683, 386883712) | double black, 965 m | **the owner's decision, not two sources.** The 2026-27 map (www.mtbaker.us) draws no run there: the line lies between North Face and The Chute, in the "extreme danger zone", beside "danger cliffs". The map prints two black diamonds without a name in that zone, and the resort has no typed run list |
+
+**The unnamed pieces at Leisse** (heights and ends from the live map):
+
+- **1390576818** (83 m) starts on Leisse and ends on 89751998. Without Leisse nothing leads to it: **left out too**.
+- **89751998** (red, 534 m) **stays**: it leaves the red run Glacier and is the way to 1390576819, which leads on to Dahu and
+  Génépy. Its last 85 m or so, past that junction, went only to Leisse and now stop in the open at 3,005 m: cut them on the
+  corrected copy (`tools/cut_ends.py`).
+- **713694660** (43 m, level) **stays**: it joins the foot of the Grande Motte cable car to the start of Rabotch. On the drawn
+  lines only Leisse led onto it, so check on the corrected copy that directions still join the cable car and Rabotch.
+
+After this no drawn line leads into the Leisse valley. At Mt. Baker no unnamed piece is left near the hidden run.
 
 "rest" (and "far" below) are lower in the order; they were read because the same map was open. "Faded" runs are drawn pale and
 directions avoid them already; the others look like any run of the resort, so they matter more.
@@ -88,7 +100,7 @@ Sources, all read 2026-12-30:
 
 | # | Mountain | Run | What is missing |
 | --- | --- | --- | --- |
-| 10 | Mt. Baker | Inside Cliff Boundary Run (386883616, 386883683, 386883712) | **An owner may want to look at this one: double black, 965 m, not faded.** The 2026-27 map (www.mtbaker.us) draws no run there: the line lies between North Face and The Chute, in the "extreme danger zone", beside "danger cliffs". But the map prints two black diamonds without a name in that zone, and the resort has no typed run list, so the rule of two sources is not met |
+| 66 | Canaan Valley | Meadow Glades (1154483617) | black, 266 m, not faded. On neither the list nor by name on the 2026 map, but the map draws a wide clearing without a name between Meadow 3 and Prosperity, so it may be this run. An earlier version of this page said "only forest" there; the independent reader found that wrong |
 | 2 | Sonnenkopf | Kuhtäli | not in the resort's printed table; its map may not be read |
 | 14, 27 | Saalbach | Zum Kendlhof, Zum Stererhof | the site lists pistes by number; its map may not be read |
 | 32, rest | Jay Peak | Face Ridge, Pumphouse Chute | on neither the 2025-26 map nor the list, but the map draws pale strips without a name on that face. Both are faded |
@@ -113,7 +125,7 @@ Feldberg, Apex.
 
 ## What is left
 
-- The router check and an independent second reader for the 12 proposals, then the owner's answer.
+- The router check of the 12 hidden runs, on each corrected copy before it goes live.
 - The rest of the list, from number 47 on, except the runs named above. Zermatt (51, 116, 125) and Sillian (53) have
   pages that open, but no result yet.
 - The 84 far from a lift: only Vallée Perdue was read.
