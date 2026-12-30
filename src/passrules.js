@@ -23,13 +23,13 @@ export function forecastAccess(pass) {
 
 /**
  * Does this Forecast button need a pass? shown: mountains in the Forecast now (your list plus the one you are at);
- * listed: mountains on your list. Without a pass: no trip planner, no powder alerts, no sorting by day, no second mountain.
+ * listed: mountains on your list. Without a pass: no trip planner (no button since 2026-12-30), no powder alerts, no sorting by day, no second mountain.
  */
 export function forecastActionPaid(act, pass, { shown = 0, listed = 0 } = {}) {
   const can = forecastAccess(pass);
   if (can.full) return false;
   if (act === 'fc-upsell') return true;
-  if ((act === 'fc-trip' && !can.trip) || act === 'fc-powder') return true;
+  if ((act === 'fc-trip' && !can.trip) || act === 'fc-powder' || act === 'fc-bell') return true;
   if ((act === 'fc-sort' || act === 'fc-unsort') && !can.calendar) return true;
   if ((act === 'fc-add' || act === 'fc-doadd') && shown >= can.mountains) return true;
   if (act === 'fc-keep' && listed >= can.mountains) return true;
