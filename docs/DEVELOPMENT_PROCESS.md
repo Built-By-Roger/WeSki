@@ -139,7 +139,8 @@ right tag: a tag left behind can count as the newest version, and "Waiting for r
    The summary page of a run says which Mac built it.
    - **Only a build that never started goes to the spare.** One that started and failed, ran out of time or was cancelled is
      not tried again, because it may already have sent the app to TestFlight.
-   - **To stop it:** cancel the run that is going. Once the second run is there, cancel that one.
+   - **To stop it:** cancel the run that is going. Once the second run is there, cancel that one. A run cancelled in the seconds
+     while "check-mac" is working can still start the second run: look at the list, and cancel that one too.
    - **"Re-run failed jobs" on the first, red run:** not needed. If a Mac is free by then, "build" sees that the spare has this
      build and stops ("Already on the spare Mac"). Go on in the second run; if its build is green and only "distribute" failed,
      "Re-run failed jobs" there is right and does not build again.

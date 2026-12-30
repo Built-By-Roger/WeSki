@@ -295,7 +295,7 @@ describe('going live only with a release', () => {
     /** Plays one run out: the Mac it asked for, whether it started the spare run, how its jobs ended and what TestFlight got. */
     const play = (way, build, inputs = {}) => {
       const needs = {}, out = {};
-      // as seen in runs 52797386895 (no Mac) and 52788177150 (cancelled by hand): then only always() lets a later job run
+      // after a hand cancel only always() lets a later job run
       let stopped = false;
       for (const [name, job] of Object.entries(ios.jobs)) {
         const cond = field(job, 'if') || 'true', before = (field(job, 'needs') || '').split(/[[\], ]+/).filter(Boolean);
@@ -307,11 +307,12 @@ describe('going live only with a release', () => {
         if (name === 'build') {
           out.mac = evaluate(field(job, 'runs-on'), WAYS[way], scope);
           expect(evaluate(job.match(/^ {6}MAC: (.*)$/m)[1], WAYS[way], scope)).toBe(out.mac);   // what the run says built it
-          needs.build = { result: ENDS[build][0].conclusion, outputs: { build_number: 'its number' } };
-          stopped = build === 'no Mac' || build.startsWith('cancelled by hand');
+          // the jobs list says "cancelled" for a job that got no Mac, but a condition sees "abandoned" (reported, not documented)
+          needs.build = { result: build === 'no Mac' ? 'abandoned' : ENDS[build][0].conclusion, outputs: { build_number: 'its number' } };
+          stopped = build.startsWith('cancelled by hand');
         }
         if (name === 'check-mac') {
-          const [record, message] = out.mac ? ENDS[build] : [{ status: 'completed', conclusion: 'skipped', steps: [] }];
+          const [record, message] = ENDS[build];
           const r = afterBuild({ labels: [out.mac], ...record }, message ? [message] : []);
           out.spare = r.spare;
           if (r.failed) needs[name].result = 'failure';
@@ -345,7 +346,7 @@ describe('going live only with a release', () => {
     });
 
     it('nothing is built or started for a pre-release or a mistyped tag', () => {
-      for (const w of ['pre-release', 'release without a version tag', ...MISTYPED]) expect(play(w, 'success'), w).toMatchObject({ mac: undefined, spare: false, results: { build: 'skipped', distribute: 'skipped' } });
+      for (const w of ['pre-release', 'release without a version tag', ...MISTYPED]) expect(play(w, 'success'), w).toMatchObject({ mac: undefined, spare: false, results: { build: 'skipped', 'check-mac': 'skipped', distribute: 'skipped' } });
     });
 
     it('a hand run may choose either kind of Mac, no paid one, and what is typed in reaches no shell line', () => {

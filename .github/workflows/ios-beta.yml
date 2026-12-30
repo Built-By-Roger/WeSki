@@ -209,11 +209,11 @@ jobs:
           echo "Build $NUMBER was made on the Mac $MAC." >> "$GITHUB_STEP_SUMMARY"
           if [ "$MAC" = macos-26-intel ]; then echo "The launch on the iPhone Simulator was skipped: it is too slow on this Mac." >> "$GITHUB_STEP_SUMMARY"; fi
   # Did the build fail, or was there no Mac for it? Only then does the script start this workflow again on the spare Mac (#1076).
-  # always(), because GitHub skipped this job with !cancelled() when it had no Mac (run 52797386895). The script leaves a run
-  # cancelled by hand alone.
+  # No list of results here: when GitHub finds no Mac the result is "abandoned", which its documentation does not name, and a
+  # condition that listed "cancelled" and "failure" skipped this job (run 52797386895). The script leaves a hand cancel alone.
   check-mac:
     needs: build
-    if: always() && needs.build.result != 'success'
+    if: always() && needs.build.result != 'success' && needs.build.result != 'skipped'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
