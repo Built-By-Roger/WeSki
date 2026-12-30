@@ -25,7 +25,7 @@ import { clearance, nextSeen, fade, stale, HIDE_DEPTH } from './sightline.js';
 import { COLORS, ZONES, fmtAge, DEFAULT_ANTIALIAS } from './mapstyle.js';
 import { slopeTilt, tiltReach } from './slope.js';
 import { NearForest, REACH } from './nearforest.js';
-import { LANDSCAPE_GLSL, TILE, patterns, softwareGpu } from './landscape.js';
+import { LANDSCAPE_GLSL, patterns, softwareGpu } from './landscape.js';
 // the app's other screens take these from ./mapstyle.js, so they need not load this file (and three.js) to start
 export { COLORS, ZONES, fmtAge };
 
@@ -479,7 +479,7 @@ export class SkiMap {
     if (this.landscape) tiles ||= this.prep.patterns || patterns();
     const pattern = (data) => {
       if (!data) return null;
-      const p = new THREE.DataTexture(data, TILE, TILE, THREE.RGBAFormat, THREE.UnsignedByteType);
+      const p = new THREE.DataTexture(data, Math.sqrt(data.length / 4), Math.sqrt(data.length / 4), THREE.RGBAFormat, THREE.UnsignedByteType);
       p.wrapS = p.wrapT = THREE.RepeatWrapping; p.minFilter = THREE.LinearMipmapLinearFilter; p.magFilter = THREE.LinearFilter; p.generateMipmaps = true;
       p.needsUpdate = true;
       return p;

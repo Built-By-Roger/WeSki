@@ -4,15 +4,18 @@
 // finer than a pixel turns into its average instead of shimmering. No three.js and no DOM: the worker uses it too.
 
 export const TILE = 256;
+// The soft noise and the tree tops cover four and two times the ground, at the same sharpness, so the same spot does not
+// come back in rows (Connor, 2026-12-30). Laid out once, in the worker: a pixel still takes a single read of each.
+const NOISE = TILE * 4, CROWN = TILE * 2;
 
 /** The same numbers on every phone and every time, so a mountain always looks the same. */
 function random(seed) {
   return () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 }
 
-/** RGBA picture from two TILE x TILE grids (0 to 1): a, b, then the slope of `a` along x and y (128 = level). */
-function pack(a, b, steep) {
-  const n = TILE, out = new Uint8Array(n * n * 4), at = (x, y) => a[((y + n) % n) * n + ((x + n) % n)];
+/** RGBA picture from two n x n grids (0 to 1): a, b, then the slope of `a` along x and y (128 = level). */
+function pack(n, a, b, steep) {
+  const out = new Uint8Array(n * n * 4), at = (x, y) => a[((y + n) % n) * n + ((x + n) % n)];
   for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
     const o = y * n + x;
     out[o * 4] = a[o] * 255; out[o * 4 + 1] = b[o] * 255;
@@ -24,23 +27,32 @@ function pack(a, b, steep) {
 
 /** Soft clouds of noise at five sizes, repeating without a seam. Red and green are two different ones. */
 export function noiseTile() {
-  const rnd = random(11), n = TILE;
+  const rnd = random(11), n = NOISE;
   const cloud = () => {
     const v = new Float32Array(n * n);
-    for (let cells = 4, amp = 0.5; cells <= 64; cells *= 2, amp *= 0.55) {
+    for (let cells = 16, amp = 0.5; cells <= 256; cells *= 2, amp *= 0.55) {
       const g = Float32Array.from({ length: cells * cells }, rnd), step = n / cells;
-      for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
-        const i = Math.floor(x / step), j = Math.floor(y / step), i1 = (i + 1) % cells, j1 = (j + 1) % cells;
-        let u = x / step - i, w = y / step - j;
-        u = u * u * (3 - 2 * u); w = w * w * (3 - 2 * w);
-        v[y * n + x] += amp * ((g[j * cells + i] * (1 - u) + g[j * cells + i1] * u) * (1 - w) + (g[j1 * cells + i] * (1 - u) + g[j1 * cells + i1] * u) * w);
+      const ease = Float32Array.from({ length: step }, (_, k) => (k / step) ** 2 * (3 - (2 * k) / step));
+      // a row of grid points drawn out over the picture's width; every line in between is a blend of two such rows
+      const row = (j) => Float32Array.from({ length: n }, (_, x) => {
+        const c = Math.floor(x / step), a = g[j * cells + c];
+        return amp * (a + (g[j * cells + (c + 1) % cells] - a) * ease[x % step]);
+      });
+      const first = row(0);
+      let up = first;
+      for (let j = 0; j < cells; j++) {
+        const low = j + 1 < cells ? row(j + 1) : first;
+        for (let k = 0; k < step; k++) for (let x = 0, o = (j * step + k) * n; x < n; x++, o++) v[o] += up[x] + (low[x] - up[x]) * ease[k];
+        up = low;
       }
     }
-    let lo = Infinity, hi = -Infinity;
-    for (const k of v) { lo = Math.min(lo, k); hi = Math.max(hi, k); }
-    return v.map((k) => (k - lo) / (hi - lo));
+    // the same middle and contrast whatever the size: a few extremes are cut off
+    let sum = 0, sq = 0;
+    for (const k of v) { sum += k; sq += k * k; }
+    const mean = sum / v.length, gain = 0.18 / Math.sqrt(sq / v.length - mean * mean);
+    return v.map((k) => Math.max(0, Math.min(1, 0.5 + (k - mean) * gain)));
   };
-  return pack(cloud(), cloud(), 9);
+  return pack(n, cloud(), cloud(), 9);
 }
 
 /**
@@ -48,22 +60,26 @@ export function noiseTile() {
  * forest's real cover is above it, so thin forest is scattered trees and thick forest is closed).
  */
 export function crownTile() {
-  const rnd = random(23), n = TILE, cells = 20, step = n / cells;
+  const rnd = random(23), n = CROWN, cells = 40, step = n / cells;
   const trees = Array.from({ length: cells * cells }, (_, k) => [((k % cells) + rnd()) * step, (Math.floor(k / cells) + rnd()) * step, 0.55 + rnd() * 0.45, rnd()]);
-  const a = new Float32Array(n * n), b = new Float32Array(n * n);
-  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
-    const i = Math.floor(x / step), j = Math.floor(y / step);
-    let top = 0, id = 0, near = Infinity;
-    for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) {
-      const t = trees[((j + dj + cells) % cells) * cells + ((i + di + cells) % cells)];
-      let dx = Math.abs(x - t[0]), dy = Math.abs(y - t[1]);
-      dx = Math.min(dx, n - dx); dy = Math.min(dy, n - dy);
-      const d = Math.hypot(dx, dy) / (step * t[2]);
-      if (d < near) { near = d; id = t[3]; top = Math.max(0, 1 - d) * t[2]; }
+  const a = new Float32Array(n * n), b = new Float32Array(n * n), T = new Float64Array(9 * 4);
+  for (let j = 0; j < cells; j++) for (let i = 0; i < cells; i++) {
+    // the nine trees that can reach this square, moved across the edge where the picture comes round again
+    for (let k = 0; k < 9; k++) {
+      const x = i + (k % 3) - 1, y = j + Math.floor(k / 3) - 1, wx = (x + cells) % cells, wy = (y + cells) % cells, t = trees[wy * cells + wx];
+      T.set([t[0] + (x - wx) * step, t[1] + (y - wy) * step, 1 / (step * t[2]) ** 2, wy * cells + wx], k * 4);
     }
-    a[y * n + x] = top; b[y * n + x] = id;
+    for (let y = Math.ceil(j * step); y < (j + 1) * step; y++) for (let x = Math.ceil(i * step); x < (i + 1) * step; x++) {
+      let near = Infinity, best = 0;
+      for (let k = 0; k < 36; k += 4) {
+        const dx = x - T[k], dy = y - T[k + 1], d = (dx * dx + dy * dy) * T[k + 2];
+        if (d < near) { near = d; best = k; }
+      }
+      const t = trees[T[best + 3]];
+      a[y * n + x] = Math.max(0, 1 - Math.sqrt(near)) * t[2]; b[y * n + x] = t[3];
+    }
   }
-  return pack(a, b, 5);
+  return pack(n, a, b, 5);
 }
 
 /**
@@ -216,7 +232,12 @@ vec4 rockAt(vec3 p, float lean, vec2 size, vec2 side, vec3 dx, vec3 dy) {
 }
 vec3 fullLand(vec3 p, vec3 n, float forest, float water, float bare, vec3 relief, float calm) {
   vec2 q = vec2(p.x, -p.z), qr = mat2(0.8, 0.6, -0.6, 0.8) * q;
-  vec4 big = texture2D(uNoise, q / 1130.0), mid = texture2D(uNoise, qr / 287.0);
+  // The ground the patterns are laid on is bent gently with one very wide noise, so that no two copies of them line up or
+  // look alike (bent harder, the trees look combed). The same at every distance: nothing changes while zooming.
+  vec4 wide = textureLod(uNoise, q / 56000.0 + 0.37, 3.0);
+  vec2 bend = (wide.rg - 0.5) * 1000.0;
+  q += bend; qr += bend.yx;
+  vec4 big = texture2D(uNoise, q / 4520.0), mid = texture2D(uNoise, qr / 1148.0);
   // metres a pixel covers: the finest patterns fade out before they are small enough to repeat visibly. The slopes of p
   // are taken here, outside the branches below, where the graphics chip cannot work them out itself.
   vec3 dx = dFdx(p), dy = dFdy(p);
@@ -227,9 +248,9 @@ vec3 fullLand(vec3 p, vec3 n, float forest, float water, float bare, vec3 relief
   gSun = relief.g; gOpen = relief.r * 2.0 - 1.0;
 
   // open snow: hollows a little bluer, and drifts and ripples drawn out along the wind
-  vec4 drift = texture2D(uNoise, qr / vec2(310.0, 120.0));
+  vec4 drift = texture2D(uNoise, qr / vec2(1240.0, 480.0));
   vec2 bump = (big.ba - 0.5) * 0.45 + (drift.ba - 0.5) * vec2(0.16, 0.34);
-  if (uDetail > 1.5) bump += (texture2D(uNoise, (qr + (mid.rg - 0.5) * 34.0) / vec2(71.0, 29.0)).ba - 0.5) * vec2(0.10, 0.20) * close;
+  if (uDetail > 1.5) bump += (texture2D(uNoise, (qr + (mid.rg - 0.5) * 34.0) / vec2(284.0, 116.0)).ba - 0.5) * vec2(0.10, 0.20) * close;
   vec3 c = mix(vec3(0.70, 0.79, 0.88), vec3(0.88, 0.92, 0.95), smoothstep(-0.7, 0.4, gOpen + (drift.r - 0.5) * 0.6));
   float rough = 1.0 - calm;
 
@@ -239,15 +260,15 @@ vec3 fullLand(vec3 p, vec3 n, float forest, float water, float bare, vec3 relief
   if (forest > 0.01) {
     float under = 1.0 - smoothstep(uNear.z * 0.7, uNear.z + 0.01, distance(p.xz, uNear.xy));
     vec2 qx = vec2(dx.x, -dx.z), qy = vec2(dy.x, -dy.z);
-    vec4 mean = textureLod(uCrown, vec2(0.5), 8.0);
-    vec4 crown = mix(textureGrad(uCrown, (q + (mid.rg - 0.5) * 9.0) / 128.0, qx / 128.0, qy / 128.0), mean, smoothstep(1.0, 3.5, px));
-    vec4 clump = mix(textureGrad(uCrown, qr / 487.0, qx / 487.0, qy / 487.0), mean, smoothstep(6.0, 18.0, px));
-    if (uDetail > 1.5 && close > 0.0) crown.r = max(0.0, crown.r + (textureGrad(uNoise, q / 23.0, qx / 23.0, qy / 23.0).r - 0.5) * 0.55 * close);
+    vec4 mean = textureLod(uCrown, vec2(0.5), 9.0);
+    vec4 crown = mix(textureGrad(uCrown, (q + (mid.rg - 0.5) * 9.0) / 256.0, qx / 256.0, qy / 256.0), mean, smoothstep(1.0, 3.5, px));
+    vec4 clump = mix(textureGrad(uCrown, qr / 974.0, qx / 974.0, qy / 974.0), mean, smoothstep(6.0, 18.0, px));
+    if (uDetail > 1.5 && close > 0.0) crown.r = max(0.0, crown.r + (textureGrad(uNoise, q / 92.0, qx / 92.0, qy / 92.0).r - 0.5) * 0.55 * close);
     float cover = forest + wob * 0.5 * min(1.0, forest * (1.0 - forest) * 4.0);
     float wood = smoothstep(-0.08, 0.08, cover - 0.06 - crown.g * 0.8) * smoothstep(0.03, 0.16, crown.r);
     // between the trees: shaded snow, darker the closer they stand
     c = mix(c, mix(vec3(0.42, 0.50, 0.58), vec3(0.075, 0.115, 0.115), smoothstep(0.35, 0.9, cover)), smoothstep(0.2, 0.75, cover) * 0.9);
-    float top = crown.r * 0.95 + clump.r * 0.38;
+    float top = crown.r * 0.95 + clump.r * 0.38 + (wide.r - 0.5) * 0.4;   // whole hillsides a little lighter or darker
     vec3 tree = mix(vec3(0.022, 0.050, 0.040), vec3(0.115, 0.215, 0.145), smoothstep(0.12, 0.95, top + wob * 0.55));
     tree = mix(tree, vec3(0.56, 0.66, 0.70), smoothstep(0.35, 1.15, top + wob * 0.5) * mix(0.34, 0.85, cold));
     tree = mix(tree, tree * 0.45 + vec3(0.016, 0.030, 0.026), under);
@@ -265,7 +286,7 @@ vec3 fullLand(vec3 p, vec3 n, float forest, float water, float bare, vec3 relief
   vec3 facet = vec3(0.0);
   if (slope > 0.40 && rough > 0.0) {
     vec2 side = n.zx * n.zx / dot(n.xz, n.xz);
-    vec3 r = vec3(p.x, p.y + (big.g - 0.5) * 120.0, p.z);
+    vec3 r = vec3(p.x + bend.x, p.y + (big.g - 0.5) * 120.0, p.z + bend.y);
     vec4 face = rockAt(r, 0.0, vec2(610.0, 370.0), side, dx, dy), part = rockAt(r, 0.35, vec2(173.0, 118.0), side, dx, dy);
     float grain = part.r;
     vec4 lean = face * 0.7 + part;

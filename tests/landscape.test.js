@@ -10,16 +10,28 @@ import { loadResort } from './helpers.js';
 describe('ground patterns', () => {
   it.each([['noise', noiseTile], ['tree tops', crownTile], ['rock', rockTile]])('%s: the same every time, repeats without a seam, level on average', (_, make) => {
     const a = make();
-    expect(a).toHaveLength(TILE * TILE * 4);
-    expect(make()).toEqual(a);
-    const step = (x0, x1) => { let d = 0; for (let y = 0; y < TILE; y++) d += Math.abs(a[(y * TILE + x0) * 4] - a[(y * TILE + x1) * 4]); return d / TILE; };
+    const n = Math.sqrt(a.length / 4);
+    expect(n % TILE).toBe(0);
+    expect(Buffer.compare(Buffer.from(make().buffer), Buffer.from(a.buffer))).toBe(0);
+    const step = (x0, x1) => { let d = 0; for (let y = 0; y < n; y++) d += Math.abs(a[(y * n + x0) * 4] - a[(y * n + x1) * 4]); return d / n; };
     let inside = 0;
-    for (let x = 0; x < TILE - 1; x++) inside = Math.max(inside, step(x, x + 1));
-    expect(step(TILE - 1, 0)).toBeLessThanOrEqual(inside);
+    for (let x = 0; x < n - 1; x++) inside = Math.max(inside, step(x, x + 1));
+    expect(step(n - 1, 0)).toBeLessThanOrEqual(inside);
     for (const ch of [2, 3]) {      // a leaning average would tilt the light on the whole mountain once far away
       let sum = 0;
       for (let o = ch; o < a.length; o += 4) sum += a[o];
-      expect(Math.abs(sum / (TILE * TILE) - 127.5)).toBeLessThan(10);
+      expect(Math.abs(sum / (n * n) - 127.5)).toBeLessThan(10);
+    }
+  });
+  it('the noise does not come back within its picture, so no rows of the same blotches', () => {
+    const a = noiseTile(), n = Math.sqrt(a.length / 4);
+    for (const [dx, dy] of [[TILE, 0], [0, TILE], [TILE, TILE], [2 * TILE, 0]]) {
+      let same = 0, all = 0;
+      for (let y = 0; y < n; y += 3) for (let x = 0; x < n; x += 3) {
+        const v = a[(y * n + x) * 4] - 127;
+        same += v * (a[(((y + dy) % n) * n + ((x + dx) % n)) * 4] - 127); all += v * v;
+      }
+      expect(Math.abs(same / all)).toBeLessThan(0.3);   // 1 where the same picture comes round again
     }
   });
 });
