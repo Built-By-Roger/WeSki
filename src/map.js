@@ -18,6 +18,7 @@ import { RideGroups, liftCapacity } from './liftgroups.js';
 import { scheme, cls, runColor, runSym, runName } from './rating.js';
 import { outlineClasses } from './outlines.js';
 import { prepInput, prepTerrain, runRadius, shownAreas, chunkSurface, skirtLayout, pieceIndex, pickLevel, movingPr } from './terrainprep.js';
+import { runSpeeds, speedColour } from './speedcolour.js';
 import { simplifyRun, simplifyPath3 } from './simplify.js';
 import { borderLoop, borderOffsets, borderPlace, coarseAt, holeBox, surroundZ, seamStrip, smoothstep, FEATHER } from './seam.js';
 import { clearance, nextSeen, fade, stale, HIDE_DEPTH } from './sightline.js';
@@ -1735,23 +1736,26 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
     for (const l of this.routeLine) this.scene.add(l);
   }
 
-  /** Recorded track for playback: points [[t,x,y,z,state,gap],...] */
-  setTrack(points) {
+  /** Recorded track for playback: points [[t,x,y,z,state,gap],...], runs coloured by speed (unit: 'mph' or 'kmh'). */
+  setTrack(points, unit) {
     this.needsRender = true;
-    if (this.trackLine) { this.scene.remove(this.trackLine); this.trackLine.geometry.dispose(); this.trackLine.material.dispose(); this.trackLine = null; }
+    if (this.trackLine) { for (const l of this.trackLine) { this.scene.remove(l); l.geometry.dispose(); l.material.dispose(); } this.trackLine = null; }
     this.playObj.visible = false;
     if (!points || points.length < 2) return;
-    const pos = [], col = [], c = new THREE.Color();
+    const pos = [], col = [], c = new THREE.Color(), speeds = runSpeeds(points);
+    const tone = (v) => { const [r, g, b] = speedColour(v, unit); c.setRGB(r / 255, g / 255, b / 255, THREE.SRGBColorSpace); col.push(c.r, c.g, c.b); };
     for (let i = 1; i < points.length; i++) {
       const a = points[i - 1], b = points[i];
       if (b[5]) continue;
       const pa = this.world(a[1], a[2], 5), pb = this.world(b[1], b[2], 5);
       pos.push(pa.x, pa.y, pa.z, pb.x, pb.y, pb.z);
-      c.set(b[4] === 1 ? COLORS.track : b[4] === 2 ? '#c9ced6' : '#ffc2df');
+      if (speeds[i] != null) { tone(speeds[i - 1] ?? speeds[i]); tone(speeds[i]); continue; }   // the line itself blends from one point to the next
+      c.set(b[4] === 2 ? '#c9ced6' : '#ffc2df');
       col.push(c.r, c.g, c.b, c.r, c.g, c.b);
     }
-    this.trackLine = this.fatLine(pos, '#fff', 4.5, { colors: col, overlay: true, order: 19 });
-    this.scene.add(this.trackLine);
+    // the dark edge keeps the colours apart from the runs' own green and red
+    this.trackLine = [this.fatLine(pos, '#0b1d2e', 8.5, { overlay: true, opacity: 0.8, order: 18 }), this.fatLine(pos, '#fff', 5, { colors: col, overlay: true, order: 19 })];
+    for (const l of this.trackLine) this.scene.add(l);
   }
 
   /** Replay marker: the same animated avatar as live tracking. p: {x, y, heading, moving, avatar, color, snap} */

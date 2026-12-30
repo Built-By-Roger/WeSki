@@ -12,6 +12,7 @@ import { liftWaits, waitRows, currentWaits, waitJustNow, liftKey } from './waits
 import { Router, suggestMeetingPoint, DIFF_NAMES, TOLERANCE, GRADE_NAMES } from './routing.js';
 import { loadLiveStatus, matchLive, shutIds, counts as liveCounts, STATE_LABEL, STATES, liveLocalTime } from './livestatus.js';
 import { getOff, Guide, Speaker } from './voice.js';
+import { speedScale, speedColour } from './speedcolour.js';
 import { Tracker, LiftSense, computeStats, smoothSpeed, ST } from './tracker.js';
 import { MotionLock } from './motionlock.js';
 import { TEST_TOOLS, savedTestMode, savedSimFree } from './testtools.js';
@@ -3798,15 +3799,21 @@ function startReplay(s, runIdx) {
   closeSheet();
   S.player = { pts, i: 0, t: pts[0][0], playing: true, rate: 20, label: runIdx != null ? `Run ${runIdx + 1}` : fmtDate(s.start), sid: s.id };
   document.body.classList.add('playing');
-  S.map.setTrack(pts);
+  S.map.setTrack(pts, imp() ? 'mph' : 'kmh');
   const flat = [];
   for (const p of pts) if (S.geo.inBounds(p[1], p[2])) flat.push(p[1], p[2]);
   if (flat.length >= 4) S.map.fit(flat);
   $('#player').classList.remove('hidden');
-  $('#player').innerHTML = `<div class="row"><button data-act="play-toggle" id="pl-play">❚❚</button><input type="range" id="pl-seek" min="0" max="1000" value="0" /><button data-act="play-rate" id="pl-rate">20×</button><button data-act="play-close">✕</button></div><div class="info"><span id="pl-a"></span><span id="pl-b"></span></div>`;
+  $('#player').innerHTML = `<div class="row"><button data-act="play-toggle" id="pl-play">❚❚</button><input type="range" id="pl-seek" min="0" max="1000" value="0" /><button data-act="play-rate" id="pl-rate">20×</button><button data-act="play-close">✕</button></div><div class="info"><span id="pl-a"></span><span id="pl-b"></span></div>${speedBar()}`;
   S.player.last = performance.now();
   requestAnimationFrame(playFrame);
   renderChrome();
+}
+
+/** What the line's colours mean, under the replay's slider. */
+function speedBar() {
+  const { css, marks } = speedScale(imp() ? 'mph' : 'kmh');
+  return `<div class="pl-scale"><div aria-hidden="true"><i style="background:${/* safe: our own colours */ css}"></i>${marks.map((m) => `<b style="left:${+m.left}%">${esc(m.text)}</b>`).join('')}</div><span>${speedUnit()}</span></div>`;
 }
 
 function playFrame(now) {
@@ -3835,7 +3842,8 @@ function playFrame(now) {
   if (!P.seeking) $('#pl-seek').value = String(Math.round(((P.t - t0) / (t1 - t0 || 1)) * 1000));
   const st = b[4];
   $('#pl-a').textContent = `${P.label} · ${fmtClock(P.t)} · ${['stopped', 'skiing', 'on lift'][st]}`;
-  $('#pl-b').textContent = `${fmtSpeed(smoothSpeed(P.pts, Math.min(P.i + 1, P.pts.length - 1)))} ${speedUnit()} · ${fmtVert(b[3])}`;
+  $('#pl-b').textContent = `${fmtSpeed(sp)} ${speedUnit()} · ${fmtVert(b[3])}`;
+  $('#pl-b').style.setProperty('--sp', st === ST.SKI ? `rgb(${speedColour(sp, imp() ? 'mph' : 'kmh').map(Math.round).join(',')})` : 'transparent');
   requestAnimationFrame(playFrame);
 }
 
