@@ -26,9 +26,11 @@ this document and the practices below.
 | 6 | Lift waits (with map help) | Lift, minutes, hour; live: lift, minutes, daily random key | Others see usual waits from 5 ski days and live waits from 2 phones | Live waits 1 hour; counts kept | Opt-in, own switch |
 | 7 | Forecast pins | The pin's position in a weather request | Only us (request logs) and the weather service | Logs a few days | The user places the pin |
 | 8 | Group member reports | Both members' names and member numbers, reason, note | Only us (email) | Up to 12 months | The reporter chooses |
+| 9 | One ski day to Strava (#1056; applies once switched on) | That day's exact track, heights, times, sport, the mountain's name | Strava, and whoever the skier's Strava settings allow; it passes through our server | Not kept by us; Strava's key with the account until disconnected, 29 days unused or the account is deleted | Each day is a tap, after an explanation |
 
 Not processed: no sale of data, no targeted advertising, no profiling for decisions about people, no data brokers, no tracking
-SDKs. Saved ski days and their tracks never leave the phone. The settings kept with a signed-in account (#488, 2026-12-15: rider look, name,
+SDKs. Saved ski days and their tracks never leave the phone, except a day the skier sends to
+Strava (row 9). Saving a day to Apple Health (#1056, once switched on) stays on the phone. The settings kept with a signed-in account (#488, 2026-12-15: rider look, name,
 language, units, display and route choices, data-sharing switches) carry no location.
 
 ## Benefits
@@ -46,6 +48,9 @@ language, units, display and route choices, data-sharing switches) carry no loca
    what the feature needs (Connecticut 42-529a).
 3. **Exposure of where someone is or lives.** Through a public report placed at a home, a forecast pin, or a breach of the
    server.
+   A ski day sent to Strava can also show a home or hotel: the box says so before the first connection and before every
+   send, says that Strava's settings decide who sees it, and only one day goes at a time. A stolen Strava key could add
+   activities but not read any (`activity:write` only); it is held like the other account data and deleted when unused.
 4. **Re-identification** from map-help squares or wait times.
 5. **Harassment** through display names, meeting-point names or report notes.
 6. **Relying on a wrong position** in an emergency (a safety risk, covered by the terms rather than this document).

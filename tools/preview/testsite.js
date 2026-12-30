@@ -8,7 +8,7 @@ import { CSP, SECURITY_HEADERS } from '../../worker/headers.js';
  *  usage pages, map help, App Store and Google Play purchases) stays off. */
 const OWN = [
   /^\/api\/(config|me|consent|trial|crew|settings)$/, /^\/api\/auth\/[a-z-]+(\/[a-z-]+)?$/, /^\/api\/account\/delete$/, /^\/api\/pass\/upgrade$/,
-  /^\/api\/paddle\/webhook$/, /^\/api\/groups(\/|$)/, /^\/api\/family(\/|$)/,
+  /^\/api\/paddle\/webhook$/, /^\/api\/groups(\/|$)/, /^\/api\/family(\/|$)/, /^\/api\/strava\//,
 ];
 export const ownRoute = (path) => OWN.some((re) => re.test(path));
 
@@ -37,7 +37,8 @@ export function testEnv(env) {
     APPLE_SIGNIN_KEY: env.APPLE_SIGNIN_KEY, GOOGLE_WEB_CLIENT_ID: env.GOOGLE_WEB_CLIENT_ID, GOOGLE_IOS_CLIENT_ID: env.GOOGLE_IOS_CLIENT_ID,
     SIGNIN_ONLY: list,
   };
-  return { ACCOUNTS: env.ACCOUNTS, GROUPS: env.GROUPS, RESORTLOG: env.RESORTLOG, IP_SALT: env.IP_SALT, PAYWALL: 'on', ...signin, ...mail, ...sandboxPaddle(env) };
+  return { ACCOUNTS: env.ACCOUNTS, GROUPS: env.GROUPS, RESORTLOG: env.RESORTLOG, IP_SALT: env.IP_SALT, PAYWALL: 'on',
+    STRAVA_CLIENT_ID: env.STRAVA_CLIENT_ID, STRAVA_CLIENT_SECRET: env.STRAVA_CLIENT_SECRET, ...signin, ...mail, ...sandboxPaddle(env) };
 }
 
 /**

@@ -266,6 +266,7 @@ put one in a chat or an issue.
 6. Sign in with Apple and Google (#625): `APPLE_SIGNIN_KEY` and, optionally, `BREVO_API_KEY` (steps and the ids in
    `docs/SIGN_IN_SETUP.md`). Only a confirmed email on `TEST_EMAILS` gets in that way; to try Hide My Email and "Link an
    existing account", add that Apple forwarding address (Apple Account → Sign in with Apple → SkiWithMe) to the list.
+7. Strava (#1056, optional): `STRAVA_CLIENT_ID` and `STRAVA_CLIENT_SECRET` (steps in `docs/STRAVA_AND_HEALTH.md`).
 
 With a live Paddle token or API key the test site offers no checkout at all (`tools/preview/testsite.js`), and
 `tests/testsite.test.js` fails if its settings point at a live store or at the live Paddle account.

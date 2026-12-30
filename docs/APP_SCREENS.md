@@ -17,7 +17,8 @@ Mountain weather (Summit/Base and Today/7 days switches, "More conditions" folds
 
 ## Ski days in and out as files (#1024)
 
-A card at the end of History imports GPX files (several at once) and exports all days; a saved day has "Export this day".
+A card at the end of History imports GPX files (several at once) and exports all days; a saved day has "Export this day"
+(and, once switched on, "Send to Strava" and "Save to Apple Health": `docs/STRAVA_AND_HEALTH.md`).
 Reading, writing and the rules are in `src/dayfiles.js`, the screens in `src/dayfilesui.js`, the browser test in
 `tests/smoke/dayfiles.mjs`. What is kept and sent: `docs/PRIVACY_DATA.md`.
 - Runs, lifts and totals of another app's file come from our own tracker (`src/tracker.js`) with the mountain's own ground

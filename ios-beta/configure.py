@@ -67,13 +67,13 @@ add_privacy_manifest("ios/App/App.xcodeproj/project.pbxproj", app)
 # heading and the battery. The file is added to the app target's sources, after the template's CapacitorView.swift, and
 # its class name to capacitor.config.json's packageClassList (written by `cap add ios` above), where Capacitor looks for
 # the plugins it registers at start. The web view controller stays the template's, or the status bar step's.
-def add_swift_source(project, app_dir, source="PhoneSensorsPlugin.swift"):
+def add_swift_source(project, app_dir, source="PhoneSensorsPlugin.swift", ids=("5A1F00000000000000000003", "5A1F00000000000000000004")):
     name = Path(source).name
     shutil.copyfile(source, Path(app_dir) / name)
     text = Path(project).read_text()
     if name in text:
         return
-    file_id, build_id = "5A1F00000000000000000003", "5A1F00000000000000000004"
+    file_id, build_id = ids
     edits = [
         (r"(\n(\t+)\w+ /\* CapacitorView\.swift in Sources \*/ = \{isa = PBXBuildFile;[^\n]*)",
          r"\g<1>\n\g<2>" + build_id + " /* " + name + " in Sources */ = {isa = PBXBuildFile; fileRef = " + file_id + " /* " + name + " */; };"),
@@ -85,7 +85,7 @@ def add_swift_source(project, app_dir, source="PhoneSensorsPlugin.swift"):
     for pattern, replacement in edits:
         text, n = re.subn(pattern, replacement, text, count=1)
         if n != 1:
-            raise SystemExit("Review the phone sensors step: the Xcode project no longer matches " + pattern)
+            raise SystemExit("Review the step that adds " + name + ": the Xcode project no longer matches " + pattern)
     Path(project).write_text(text)
 
 
@@ -100,6 +100,22 @@ def register_plugin(config, name="PhoneSensorsPlugin"):
 add_swift_source("ios/App/App.xcodeproj/project.pbxproj", app)
 register_plugin(app / "capacitor.config.json")
 
+# Saving a ski day to Apple Health (#1056, ios-beta/HealthPlugin.swift, docs/STRAVA_AND_HEALTH.md): off until an owner sets the
+# repository variable APPLE_HEALTH to "on". It needs the HealthKit capability on the App ID and a new provisioning profile,
+# so without the switch nothing of it is in the build: no plugin, no permission text, no entitlement, and no button.
+HEALTH_ON = os.environ.get("APPLE_HEALTH", "").strip().lower() == "on"
+HEALTH_TEXTS = {
+    "NSHealthUpdateUsageDescription": "Save a ski day you choose as a workout, with its distance and route.",
+    # SkiWithMe never reads health data; Apple's upload check can ask every app with HealthKit for this text
+    "NSHealthShareUsageDescription": "SkiWithMe does not read your health data. It only saves the ski days you choose.",
+}
+HEALTH_ENTITLEMENT = {"com.apple.developer.healthkit": True}
+if HEALTH_ON:
+    add_swift_source("ios/App/App.xcodeproj/project.pbxproj", app, "HealthPlugin.swift", ("5A1F00000000000000000005", "5A1F00000000000000000006"))
+    register_plugin(app / "capacitor.config.json", "HealthPlugin")
+    info.update(HEALTH_TEXTS)
+    plist.write_bytes(plistlib.dumps(info))
+
 # Age signals (Texas SB 2420; src/agesignal.js): Apple's Declared Age Range needs this entitlement. The signing step in
 # .github/workflows/ios-beta.yml uses the file only when the provisioning profile carries the capability (Apple
 # Developer -> Identifiers -> app.builtbyroger.skiwithme -> Declared Age Range, then a new profile); without it the app
@@ -107,7 +123,8 @@ register_plugin(app / "capacitor.config.json")
 # Sign in with Apple (#625) needs its own entitlement, which the profile carries once the App ID has the Sign in with
 # Apple capability. The signing step keeps only the entitlements the profile carries, so a build never fails for one.
 (app / "App.entitlements").write_bytes(plistlib.dumps({"com.apple.developer.declared-age-range": True,
-                                                       "com.apple.developer.applesignin": ["Default"]}))
+                                                       "com.apple.developer.applesignin": ["Default"],
+                                                       **(HEALTH_ENTITLEMENT if HEALTH_ON else {})}))
 
 # Google's sign-in on the iPhone (#625) returns to the app by the iPhone client's reversed id, an address scheme that has
 # to be in Info.plist when the app is built. It comes from GOOGLE_IOS_CLIENT_ID in wrangler.assets.jsonc; while that is

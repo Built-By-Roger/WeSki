@@ -21,6 +21,7 @@ import { stepColor, stepLevel, overWarning, wayOnWarning, noWayOnWarning, walkNo
 import { pocketOffered, removePocket } from './pocket.js';
 import { inPhoneApp } from './platform.js';
 import { createDayFiles } from './dayfilesui.js';
+import { createSendDay } from './sendday.js';
 import { ticksDue } from './ticks.js';
 import { closeDay } from './dayend.js';
 import { goodDay, markAsked, noteLaunch, readRate, shouldAsk, writeRate } from './rateprompt.js';
@@ -291,6 +292,13 @@ const dayFiles = createDayFiles({
   sessions, places: () => PLACES, here: () => (S.place && S.resort && S.geo ? { id: S.place.id, geo: S.geo, resort: S.resort } : null), inApp: inPhoneApp(),
   saved: () => { S.allDays = null; return loadHistory(); }, redraw: () => { if (S.sheet === 'history' || S.sheet === 'session') renderSheet(); },
   toast: (m) => toast(m, 5000), modal: (html) => showModal(/* safe: made in src/dayfilesui.js */ html), closeModal: () => hideModal(), fmtDate: (x) => fmtDay(x),
+});
+// One saved day to Strava or Apple Health (#1056)
+const sendDay = createSendDay({
+  sessions, place: (s) => dayFiles.place(s), acct, saved: () => { S.allDays = null; return loadHistory(); },
+  redraw: () => { if (S.sheet === 'history' || S.sheet === 'session') renderSheet(); }, toast: (m) => toast(m, 6000),
+  modal: (html) => showModal(/* safe: made in src/sendday.js */ html), closeModal: () => hideModal(), signIn: () => openSheet('pass'),
+  rides: () => parseLook(S.profile.avatar).ride, native: () => window.SkiWithMeStrava || null, health: () => window.SkiWithMeHealth || null,
 });
 /** Settings that belong to one mountain (closures, saved routes, tracks...) are stored per resort. */
 const pkey = (k) => `${k}:${S.place.id}`;
@@ -576,6 +584,15 @@ async function boot() {
       q.delete('auth');
       history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : ''));
       acctReady.then(() => acct.finishHandoff(auth)).then((r) => { if (r.ok && acct.account()?.linkOffer) openSheet('pass'); return afterProvider(r, r.ways ? 'add' : 'in'); }).catch(() => toast('Check your connection and try again.'));
+    }
+  }
+  // back from Strava on the website (#1056)
+  {
+    const q = new URLSearchParams(location.search), code = q.get('strava'), state = q.get('st');
+    if (code) {
+      q.delete('strava'); q.delete('st');
+      history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : ''));
+      acctReady.then(() => sendDay.finish(code, state)).catch(() => toast(t('Check your connection and try again.')));
     }
   }
   // the child code from a parent's QR code, scanned with the phone's camera (#534)
@@ -3048,7 +3065,7 @@ function sheetHistory() {
   if (!S.historyLoaded) { loadHistory(); return ['Your ski days', '<p class="sub">Loading…</p>']; }
   const loose = prefs.get(pkey('routes'), []);
   const looseHtml = loose.length ? `<div class="card"><h3>Recent directions</h3>${loose.slice().reverse().map((r, k) => routeRow(r, 'loose', loose.length - 1 - k)).join('')}</div>` : '';
-  const elsewhere = /* safe: made in src/dayfilesui.js */ dayFiles.card(list.length + S.historyElsewhere > 0) + (S.historyElsewhere ? `<p class="note">${+S.historyElsewhere} saved day${S.historyElsewhere > 1 ? 's' : ''} at other resorts: open that resort to see ${S.historyElsewhere > 1 ? 'them' : 'it'}.</p>` : '');
+  const elsewhere = /* safe: made in src/dayfilesui.js */ dayFiles.card(list.length + S.historyElsewhere > 0) + /* safe: made in src/sendday.js */ sendDay.card() + (S.historyElsewhere ? `<p class="note">${+S.historyElsewhere} saved day${S.historyElsewhere > 1 ? 's' : ''} at other resorts: open that resort to see ${S.historyElsewhere > 1 ? 'them' : 'it'}.</p>` : '');
   // The welcome screen, with its own Start tracking button, only shows before the first saved day at this mountain.
   if (!list.length) {
     return ['Your ski days', `<div class="empty">${FIRST_DAY}<h3>Your first ski day<br>starts here</h3><p>Finish a tracking session to save your runs and replay them.</p>
@@ -3100,6 +3117,7 @@ function sheetSession(id) {
     ${liftLines(s)}
     <div class="card"><h3>Runs</h3>${runs || '<p class="sub">No complete runs in this session.</p>'}</div>
     ${routes ? `<div class="card"><h3>Routes</h3>${routes}</div>` : ''}
+    ${/* safe: made in src/sendday.js */ sendDay.buttons(s)}
     ${/* safe: made in src/dayfilesui.js */ dayFiles.exportButton(s.id)}
     <button class="btn alt" data-act="tab" data-tab="history">Back to history</button>
     <button class="btn danger" data-act="delete-session" data-id="${esc(s.id)}">Delete session</button>`];
@@ -4185,7 +4203,7 @@ async function onClick(e) {
   if (!b) return;
   const act = b.dataset.act, d = b.dataset;
   S.navFromSheet = !!b.closest('#sheet-body');
-  if (dayFiles.act(act, d)) return;
+  if (dayFiles.act(act, d) || sendDay.act(act, d)) return;
   if (act.startsWith('fc-')) { fcUi?.onClick(b); return; }
   // a child joining with the parent's code needs no age question: the parent agreed for them (#534)
   const kidJoin = (act === 'join-group' && childCode($('#f-code')?.value)) || (act === 'start-join-go' && childCode($('#f-join')?.value));

@@ -31,6 +31,7 @@
     "https://appleid.apple.com": "Sign in with Apple: keys, token exchange and revoke (worker/signin.js); the browser is only sent there by our server's redirect, a top-level page change the policy does not cover"
   },
   "link": {
+    "https://www.strava.com": "Strava (issue #1056): the Worker sends a ski day there (worker/strava.js); in the app only pages someone opens with a tap: connecting, their activity, the upload page (src/sendday.js)",
     "http://www.topografix.com": "the name of the GPX format, written into the ski day files we export (src/dayfiles.js, issue #1024); nothing opens it",
     "https://skiwithme.builtbyroger.app": "links in the daily email (worker/digest.js); the app itself is 'self'",
     "https://www.openstreetmap.org": "links to the map in the daily email (worker/digest.js, worker/mapgaps.js)",
