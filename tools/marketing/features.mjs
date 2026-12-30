@@ -137,7 +137,7 @@ const FEATURES = {
     cover: 11.0,
     // me: where the viewer's own phone is (local metres); share: their sharing is on
     crew: { code: 'K7M2QP', me: [990, 1860], friends: [
-      { ...JAKE, legs: [{ lift: 'Superstar Express Six' }, { run: 'Superstar' }], at: 95 },
+      { ...JAKE, legs: [{ lift: 'Superstar Six' }, { run: 'Superstar' }], at: 95 },
       { ...EMMA, legs: [{ run: 'Superstar' }], speed: 8, at: 28 },
       { ...SAM, legs: [{ run: 'Skyelark - Upper' }, { run: 'Bittersweet' }], speed: 9, at: 70 },
     ] },
