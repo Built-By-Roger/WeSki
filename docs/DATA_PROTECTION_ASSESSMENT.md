@@ -86,7 +86,9 @@ language, units, display and route choices, data-sharing switches) carry no loca
 
 ## Minors (Connecticut 42-529a, 42-529b)
 
-- The app is general-audience. We generally do not know who is 13 to 17, because the age check keeps only "13 or over".
+- The app is general-audience. We generally do not know who is 13 to 17, because the age check
+  keeps only "13 or over" and, since #1015, "18 or over" on the phone; it never reaches us. Comparing totals in a group is closed to
+  anyone the phone knows to be under 18.
 - Where we do know a user is a minor (the store signal), we do not sell their data, do not use it for targeted advertising
   and do not profile them; we do none of these for anyone.
 - Minors' location is collected only for features they turn on themselves, and only for as long as the feature needs it.

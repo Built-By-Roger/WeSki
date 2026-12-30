@@ -2,7 +2,7 @@ import { Capacitor, CapacitorHttp, registerPlugin } from '@capacitor/core';
 import { NativePurchases } from '@capgo/native-purchases';
 import { AgeSignals } from '@capawesome/capacitor-age-signals';
 import { AppReview } from '@capawesome/capacitor-app-review';
-import { AGE_GATES, ageFromRange } from '../src/agesignal.js';
+import { AGE_GATES, ageFromRange, minorFromRange } from '../src/agesignal.js';
 import { Locator } from '../src/location.js';
 import { gpsStep } from '../src/battery.js';
 
@@ -280,6 +280,7 @@ window.SkiWithMeAge = {
     catch { return null; }
     if (!required) return null;
     const result = await AgeSignals.requestAgeRange(ANDROID ? undefined : {ageGates: AGE_GATES}).catch(() => null);
+    this.minor = minorFromRange(result);   // under 18? (src/main.js, comparing totals)
     return ageFromRange(result);
   },
 };

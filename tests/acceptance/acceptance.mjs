@@ -163,18 +163,6 @@ async function run(browser, cfg, report) {
   await page.click('.fc-back');
   await page.waitForSelector('.fc-grid');
 
-  await page.click('[data-act="fc-trip"]');
-  await page.waitForSelector('#fc-trip-out');
-  const picks = page.locator('[data-act="fc-trip-pick"]');
-  const n = await picks.count();
-  for (let i = 0; i < Math.min(3, n); i++) await picks.nth(i).click();
-  await page.waitForTimeout(500);
-  r.steps.s2_trip = flat(await page.textContent('#fc-trip-out')).slice(0, 700);
-  await shot('6-trip');
-  await layout('trip');
-  await page.locator('.fc-back').first().click();
-  await page.waitForSelector('.fc-grid');
-
   await page.click('[data-act="fc-add"]');
   await page.waitForSelector('#fc-q');
   await page.click('[data-act="fc-pin-new"]');

@@ -179,6 +179,8 @@ try {
 
   // 4. pocket mode: hold Enter to unlock
   if (await page.locator('#fabs [data-act="pocket"]').count()) {
+    await page.locator('#fab-fold').click();
+    if (await page.locator('#fab-fold').getAttribute('aria-expanded') !== 'true') fail('the arrow above SOS did not unfold the map buttons');
     await page.locator('#fabs [data-act="pocket"]').click();
     await page.locator('#pocket:not(.hidden)').waitFor({ timeout: 5000 });
     if (await focusId() !== 'pocket') fail(`pocket mode on: focus on ${await focusId()}, not the pocket screen`);
@@ -202,6 +204,8 @@ try {
   // 9. the labels' longest texts, on the smallest phone
   const smallScreen = async () => {
     await page.setViewportSize({ width: 320, height: 568 });
+    if (await page.locator('#fabs.folded').count()) await page.locator('#fab-fold').click();   // all of them, unfolded
+    await page.waitForTimeout(400);
     for (const lang of ['de', 'es', 'fr', 'it', 'ja', 'ko', 'nl', 'pt', 'zh', 'en']) {
       const blocked = await page.evaluate(async (lang) => {
         const S = window.skiwithme;

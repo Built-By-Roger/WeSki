@@ -372,7 +372,7 @@ as they were: email, name, location, user ID and other user content were already
 Opt-in, for pass holders, never pre-ticked. The choices (mountains, amount of snow, what was already told) stay on the
 phone, and so does the check when the app is opened. Only while the second switch, "Notification the evening before", is on
 does the server keep one record per signed-in device (`powder`, `powder_follow` in `Accounts`): the browser's push address
-and its two public keys, the amount, the mountain ids, and per mountain the last morning that reached the amount. No
+and its two public keys, the amount (and that of a mountain given its own), the mountain ids, and per mountain the last morning that reached the amount. No
 position, language or time zone, and no log of messages. Deleted when it is switched off, with the sign-in, with the
 account, when the address stops working, and when the pass has ended (at the next start of the app or by a daily job).
 Switched off without signal, the phone asks again until the server has answered. The browser maker's push service
@@ -462,6 +462,9 @@ The group code is the only key to a group (#223, 2026-11-30):
   sends them only to members who show theirs too. Switching off or leaving deletes them; a member who only goes offline
   keeps them there, unseen after 3 hours, until the room is wiped. The phone remembers the choice as the group's code
   (`compare` in its settings). Members of a family group who are children cannot send any.
+  Only for 18 and over (Connor, 2026-12-30): the phone knows it from the store's age range, or from the year-of-birth question,
+  asked when comparing is switched on and nothing is known (`minor` in its settings: under 18 or not, and when; never the
+  year; asked again a year after "under 18"). For someone under 18 the card is not shown and nothing is sent.
 - Badges and the picture of the day (#1015) are worked out on the phone from the saved days and send us nothing. The
   picture goes only where the skier shares it.
 - The video of the day (#1026) is made on the phone too and sends us nothing. Like the picture it shows no speed, no names

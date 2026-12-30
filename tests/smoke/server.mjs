@@ -68,7 +68,7 @@ async function person(name, at, { link, birthYear } = {}) {
   await context.addInitScript((aged) => {
     const set = (k, v) => localStorage.setItem(`weski:${k}`, JSON.stringify(v));
     set('installSeen', true); set('contribAsked', true); set('trackNoteOff', true);
-    if (aged) set('ageGate', 'ok');
+    if (aged) { set('ageGate', 'ok'); set('minor', { minor: false, at: Date.now() }); }
   }, !birthYear);
   await context.exposeBinding('cspViolation', (src, v) => problems.push(`${name}: the security policy blocked ${v.directive}: ${v.blocked} (on ${v.page})`));
   await context.addInitScript(() => {
