@@ -47,7 +47,8 @@ free, the same run goes on by itself on a spare, `macos-26-intel` (#1076; what y
 **Why an Intel Mac:** `xcode-27` and `macos-26` both have Apple's own chip, and GitHub runs short of those together: on 2026-12-30
 one run got no `xcode-27` and the next no `macos-26`. The Intel Macs are a separate stock, also free for us. The app that comes out is the same kind of iPhone app.
 There is a report of `macos-26-intel` freezing in about 1 to 2 of 100 jobs
-([runner-images #15596](https://github.com/actions/runner-images/issues/15596)). A frozen build fails and is not tried again.
+([runner-images #15596](https://github.com/actions/runner-images/issues/15596)). A frozen build fails and is not tried again. It can hold up
+the next build for up to an hour before GitHub stops it: cancel the run by hand when nothing moves for a long time.
 
 **From April 2027 Apple only accepts uploads built with the iOS 27 SDK (#453).** Before then, either GitHub has put that SDK on
 `macos-26-intel` (the step "Launch on iPhone Simulator" prints the Xcode version), or the spare must go: it would build the app
