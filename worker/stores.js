@@ -21,7 +21,7 @@ import { FAMILY_NOTICE_V, CONFIRM_RETRY_MS, CONFIRM_TRIES, confirmDelay, confirm
 import { cleanRecord } from '../src/settingsync.js';
 import { SOURCE_RE } from './links.js';
 import { UNUSED_MS as STRAVA_UNUSED_MS } from './strava.js';
-import { powderTables, powderTidy, powderSame, powderSave, powderDaily, powderDelete, powderClaim, powderSent, powderEvening } from './powder.js';
+import { powderTables, powderTidy, powderSame, powderSave, powderDaily, powderDelete, powderClaim, powderSent, powderApns, powderEvening } from './powder.js';
 
 export const POWDER_SAVES_PER_HOUR = 30;   // changes to the powder alerts of one account
 export const LIVE_BUILD_TTL_MS = 3600e3;
@@ -67,8 +67,8 @@ export class ForecastHistory extends DurableObject {
     try { return await keepResort(this.env, id, now, { here: this }); } finally { flush(this.env, this.ctx, { force: true }); }
   }
   /** Powder alerts for this mountain this evening (worker/powder.js), here because sending has this object's own allowance. */
-  powderEvening(id, tz, now) {
-    return powderEvening(this, this.env.ACCOUNTS.get(this.env.ACCOUNTS.idFromName('main')), this.env, id, tz, now, { site: SITE });
+  powderEvening(id, tz, now, bearer) {
+    return powderEvening(this, this.env.ACCOUNTS.get(this.env.ACCOUNTS.idFromName('main')), this.env, id, tz, now, { site: SITE, bearer });
   }
 }
 
@@ -288,6 +288,7 @@ export class Accounts extends DurableObject {
   powderFollowed() { return this.rows('SELECT resort, done, tried, tz FROM powder_resorts').map((r) => ({ ...r })); }
   powderTried(ids, now) { for (const id of ids) this.sql.exec('UPDATE powder_resorts SET tried = ? WHERE resort = ?', now, id); }
   powderClaim(resort, morning, snow) { return powderClaim(this.sql, resort, morning, snow, (id) => this.powderPass(id)); }
+  powderApns(now) { return powderApns(this.sql, this.env, now); }
   powderSent(resort, r) { powderSent(this.sql, resort, r); }
 
   /** Keep the phone's record when it is newer than the account's (newest wins). Only known keys with valid values are

@@ -1366,5 +1366,6 @@ export default {
   3019: "Gezählt über 24 Stunden am Gipfel. Eine Vorhersage kann falsch sein und weiß nicht, ob die Lifte laufen: Frag beim Skigebiet nach.",
   3020: "Höchstens 10 Berge.",
   3021: "Pulverschnee-Alarm: eine Nachricht am Abend vor dem Neuschnee",
-  // one ski day to Strava or Apple Health (#1056)
+  3680: "{0}: etwa {1} Neuschnee bis {2}, 9 Uhr",
+  3681: "Solange sie an ist, speichert unser Server die Mitteilungsadresse dieses Telefons, deine Berge und ihre Namen, die Menge sowie Sprache und Einheiten der App. Schalte sie aus, dann werden sie gelöscht. {0} stellt die Nachricht zu und kann sie lesen.",
 };

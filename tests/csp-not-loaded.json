@@ -4,6 +4,8 @@
     "https://androidpublisher.googleapis.com": "Google Play purchase checks (worker/google.js)",
     "https://oauth2.googleapis.com": "Google Play sign-in for those checks (worker/google.js)",
     "https://www.googleapis.com": "Google Play purchase checks (worker/google.js)",
+    "https://api.push.apple.com": "notifications to the iPhone app (worker/apppush.js, issue #1057)",
+    "https://fcm.googleapis.com": "notifications to the Android app (worker/apppush.js, issue #1057)",
     "https://api.github.com": "Map Studio opens pull requests (worker/studio.js)",
     "https://api.met.no": "weather and alerts (worker/sources/)",
     "https://api.paddle.com": "Paddle's server API (worker/paddleapi.js)",

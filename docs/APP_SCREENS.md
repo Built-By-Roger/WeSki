@@ -209,7 +209,8 @@ Forecast → "Powder alerts" (pass holders). A switch that starts off, an amount
 mountain on the Forecast list (none ticked), and, where the server has its key and the browser can do it, a second switch
 for the evening notification. Without the notification a line at the top of the start screen says it when the app is opened
 (`#powder-bar`): one tap opens the Forecast, ✕ closes it. It is part of the start screen, so it
-never covers the map. Rules, storage and the owner's steps:
+never covers the map. In the phone apps the second switch appears only when the app was built with notifications and the server has
+that app's key (#1057); a tapped notification opens that mountain's day. Rules, storage and the owner's steps:
 `docs/POWDER_ALERTS.md`.
 
 ## Store rating pop-up (2026-12-15, issue #537)

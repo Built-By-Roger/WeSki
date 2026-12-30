@@ -1,7 +1,7 @@
 // Powder alerts on the phone (issue #1020, docs/POWDER_ALERTS.md). The choices stay on this phone (prefs "powder"). With the
 // evening notification off, the phone checks the picked mountains when the app is opened (check); with it on, the server
 // gets this browser's notification address, the mountains and the amount (worker/powder.js) and does the checking.
-import { t } from './i18n.js';
+import { getLang, t } from './i18n.js';
 import { localTime } from './badges.js';
 import { amountFor, decide, nextMorning, snowByMorning, MAX_MOUNTAINS } from './powder.js';
 
@@ -17,11 +17,12 @@ const sameKey = (buf, bytes) => !!buf && buf.byteLength === bytes.length && new 
 
 /**
  * ctx: {prefs, units(), pass(), signedIn(), known(): has the server answered about the account, pushKey(): the server's
- * public key or null, supported(): can this browser get notifications here, post(url, body), list(): the Forecast's mountains
+ * public key or null (in a phone app: true when it has that app's key), supported(): can this browser or app get notifications here,
+ * native: the phone app's own notifications (window.SkiWithMePush in ios-beta/native.js), none in a browser, post(url, body), list(): the Forecast's mountains
  * that can be followed, load(resort): {weather, history}, free(): is the start screen clear for a line, show(alerts), changed()}.
  */
 export function createPowder(ctx) {
-  const { prefs } = ctx;
+  const { prefs, native } = ctx;
   let checkedAt = 0, checking = false, timer = 0, busy = false, sends = 0;
   const raw = () => ({ on: false, ids: [], last: {}, push: false, ...prefs.get('powder', {}) });
   // srv in there: the server may hold a record of this phone. It stays true until the server has answered that it is gone.
@@ -33,8 +34,21 @@ export function createPowder(ctx) {
     return { on: !!s.on, push: !!s.push, cm: amountFor(s.cm, ctx.units()), ids: s.ids.filter((id) => listed.has(id)).slice(0, MAX_MOUNTAINS) };
   }
 
-  /** Is the evening notification possible here? Without the server's key, or in a phone app, its switch is not shown. */
+  /** Is the evening notification possible here? Without the server's key, or in an app built without it, its switch is not shown. */
   const offered = () => !!ctx.pushKey() && ctx.supported();
+
+  const ask = () => (native ? native.ask() : Notification.requestPermission());
+  const permission = async () => (native ? native.permission() : Notification.permission);
+
+  const mine = (s) => ctx.list().filter((r) => s.ids.includes(r.id));
+  const namesOf = (s) => Object.fromEntries(mine(s).map((r) => [r.id, r.name]));
+
+  /** What the server needs to reach this phone app. The phone shows the message without starting the app, so the server
+   *  writes it, from this text in the app's language; it adds the snow and the day. */
+  async function appAddress(s) {
+    const token = await native.token(t('Powder alerts'));
+    return token && { app: { platform: native.platform, token, words: { title: t('Powder alert'), line: t('{0}: about {1} of new snow by 9 am on {2}', '{0}', '{1}', '{2}'), lang: getLang(), units: ctx.units(), names: namesOf(s) } } };
+  }
 
   async function subscription(make) {
     const reg = await navigator.serviceWorker.ready;
@@ -47,9 +61,8 @@ export function createPowder(ctx) {
   /** The text a notification is put together from, kept where the service worker can read it: in the app's language. */
   async function keepWords() {
     const s = state();
-    const mine = ctx.list().filter((r) => s.ids.includes(r.id));
     const words = { title: t('Powder alert'), line: t('{0}: about {1} of new snow by tomorrow morning', '{0}', '{1}'), today: t('{0}: about {1} of new snow by this morning', '{0}', '{1}'), other: t('A mountain you follow'), units: ctx.units(),
-      names: Object.fromEntries(mine.map((r) => [r.id, r.name])), zones: Object.fromEntries(mine.map((r) => [r.id, r.tz])) };
+      names: namesOf(s), zones: Object.fromEntries(mine(s).map((r) => [r.id, r.tz])) };
     await (await caches.open(WORDS_CACHE)).put(WORDS_KEY, new Response(JSON.stringify(words), { headers: { 'content-type': 'application/json' } }));
   }
 
@@ -64,12 +77,14 @@ export function createPowder(ctx) {
   async function send(make = false) {
     const s = state();
     if (!s.on || !s.ids.length) return takeBack();
-    const sub = await subscription(make);
-    if (!sub) return { ok: false, error: 'no_subscription' };
-    await keepWords();
+    let to;
+    if (native) to = await appAddress(s);
+    else { const sub = await subscription(make); to = sub && { sub: sub.toJSON() }; }
+    if (!to) return { ok: false, error: 'no_subscription' };
+    if (!native) await keepWords();
     sends++;
     save({ srv: true });
-    return ctx.post('/api/powder', { sub: sub.toJSON(), ids: s.ids, cm: s.cm });
+    return ctx.post('/api/powder', { ...to, ids: s.ids, cm: s.cm });
   }
   function sendSoon() {
     if (!raw().push) return;
@@ -81,7 +96,7 @@ export function createPowder(ctx) {
   async function stopPush() {
     clearTimeout(timer);
     save({ push: false });
-    await Promise.allSettled([
+    await Promise.allSettled(native ? [takeBack(), native.stop()] : [
       takeBack(),
       (async () => { const reg = await navigator.serviceWorker?.getRegistration?.(); await (await reg?.pushManager?.getSubscription())?.unsubscribe(); })(),
       (async () => { await caches.delete(WORDS_CACHE); })(),
@@ -96,7 +111,7 @@ export function createPowder(ctx) {
     if (!state().ids.length) return 'no_mountain';
     busy = true;
     try {
-      if ((await Notification.requestPermission()) !== 'granted') return 'denied';
+      if ((await ask()) !== 'granted') return 'denied';
       const r = await send(true);
       if (!r.ok) return r.error === 'signed_out' ? 'sign_in' : 'failed';
       save({ push: true });
@@ -110,7 +125,7 @@ export function createPowder(ctx) {
   async function sync() {
     if (!ctx.known()) return;
     const s = raw();
-    if (s.push && (!ctx.signedIn() || !offered() || Notification.permission !== 'granted')) { await stopPush(); ctx.changed(); return; }
+    if (s.push && (!ctx.signedIn() || !offered() || (await permission()) !== 'granted')) { await stopPush(); ctx.changed(); return; }
     if (!s.push || !ctx.pass()) { if (s.srv ?? s.push) await takeBack(); return; }
     const r = await send(true).catch(() => null);
     if (r?.error === 'signed_out') { await stopPush(); ctx.changed(); }
@@ -144,6 +159,8 @@ export function createPowder(ctx) {
   }
 
   return {
+    /** 'ios' or 'android' inside a phone app that can be sent notifications. */
+    app: native?.platform,
     state, offered, setPush, sync, check,
     setOn(on) {
       checkedAt = 0;
