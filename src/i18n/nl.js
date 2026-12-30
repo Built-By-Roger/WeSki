@@ -1300,6 +1300,8 @@ export default {
   3504: "Minder tonen",
   3505: "Vergelijken is voor mensen van 18 jaar en ouder.",
   3506: "Weer op de top. Dagen zonder score zijn een ruwe verwachting.",
+  3507: "Bronnen en informatie",
+  3508: "Borden bij de liften en de pistewacht gaan altijd voor.",
   2968: "Op deze telefoon gemaakt. Je ziet alleen je afdalingen en liftritten op de berg: geen snelheid, geen namen en niets van de weg ernaartoe.",
   2969: "Jouw skidag in {0}: {1} hoogteverschil, {2} afdalingen.",
   3000: "Poedersneeuwmeldingen",
