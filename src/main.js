@@ -568,7 +568,7 @@ async function boot() {
   if (inPhoneApp()) noteLaunch();   // the first app start never asks for a rating (src/rateprompt.js)
   prefs.set('simFree', false);   // older versions kept the simulation on between launches
   acct.setSimFree(S.simFree);
-  const acctReady = acct.loadConfig().then(() => acct.refreshMe()).then(() => { acct.syncConsent(TERMS_V).catch(() => {}); settingSync.sync().catch(() => {}); tidyMaps(); watchPassEnd(); renderAcctChip(); if (S.sheet === 'more' || S.sheet === 'pass') renderSheet(); powder.sync().catch(() => {}); });
+  const acctReady = S.acctReady = acct.loadConfig().then(() => acct.refreshMe()).then(() => { acct.syncConsent(TERMS_V).catch(() => {}); settingSync.sync().catch(() => {}); tidyMaps(); watchPassEnd(); renderAcctChip(); if (S.sheet === 'more' || S.sheet === 'pass') renderSheet(); powder.sync().catch(() => {}); });
   {
     const q = new URLSearchParams(location.search);
     if (q.has('signedin') || q.has('signin')) {
@@ -592,7 +592,7 @@ async function boot() {
   // opened from a powder notification (public/sw.js): the Forecast, over the start screen or the map
   const q = new URLSearchParams(location.search), alertTap = q.get('open') === 'forecast';
   if (alertTap) history.replaceState(null, '', location.pathname);
-  const showAlert = () => { if (alertTap) acctReady.catch(() => {}).then(openForecastFromAlert); };
+  const showAlert = () => { if (alertTap) acctReady.catch(() => {}).then(() => openForecastFromAlert()); };
   // Straight to the map when rejoining a group (you're mid-ski-day) or when asked to skip.
   const back = takeReopen(), saved = reopened(prefs.get('group', null), !!back);
   if (saved) prefs.set('group', saved);
@@ -1388,8 +1388,9 @@ const fcHost = {
 };
 // powder alerts (#1020): src/powderalerts.js. The line at the top of the start screen, and the evening notification.
 const powder = createPowder({
-  prefs, units: () => S.units, pass: () => acct.hasPass(), signedIn: () => acct.signedIn(), known: () => acct.accountKnown(), pushKey: () => acct.config().push || null,
-  supported: () => !IN_APP && !!updates && 'PushManager' in window && 'Notification' in window,
+  prefs, units: () => S.units, pass: () => acct.hasPass(), signedIn: () => acct.signedIn(), known: () => acct.accountKnown(), native: window.SkiWithMePush,
+  pushKey: () => (IN_APP ? !!acct.config().pushApps?.[window.SkiWithMePush?.platform] : acct.config().push || null),
+  supported: () => (IN_APP ? !!window.SkiWithMePush : !!updates && 'PushManager' in window && 'Notification' in window),
   post: (url, body) => acct.postJson(url, body),
   list: () => loadList(prefs).filter((r) => !r.pin && canForecast(r)),
   load: async (r) => { const place = forecastPoints(r), weather = await loadWeather(place, false, { allowStale: true }); return { weather, history: await loadSnowHistory(place) }; },
@@ -1408,10 +1409,12 @@ function showPowderBar(alerts) {
     <button class="up-go" data-act="powder-open">${esc(t('Forecast'))}</button><button class="up-x" data-act="powder-close" aria-label="${esc(t('Close'))}">✕</button>`;
   $('#start').appendChild(el);   // goes away with the start screen: never over the map
 }
-function openForecastFromAlert() {
+/** at: {id, day} of the mountain and morning a phone app's notification was about; its day view opens, or the calendar once that day is over. */
+function openForecastFromAlert(at) {
   $('#powder-bar')?.remove();
   if (!isHidden('#start')) { $('#sheet').classList.add('over-start'); forecastHere(null); }
-  openSheet('forecast');
+  if (at?.id && at.day >= new Date(Date.now() - 864e5).toISOString().slice(0, 10)) openSheet('fcday', { id: at.id, date: at.day });
+  else openSheet('forecast');
 }
 // a tapped notification while the app is open (public/sw.js); not over directions or a pop-up
 if (updates) navigator.serviceWorker.addEventListener('message', (e) => { if (e.data === 'weski:forecast' && isHidden('#modal') && !S.nav) openForecastFromAlert(); });
@@ -1683,7 +1686,10 @@ document.addEventListener('click', (e) => {
 }, true);
 
 catchJoinLink();
-boot().then(openJoinLink);
+const booted = boot();
+booted.then(openJoinLink);
+// a tapped notification in the phone apps (#1057, ios-beta/native.js), also the one that started the app
+window.SkiWithMePush?.onTap((at) => booted.then(() => S.acctReady).catch(() => {}).then(() => { if (isHidden('#modal') && !S.nav) openForecastFromAlert(at); }));
 
 /** Shown when tracking starts on the website (unless switched off): the screen has to stay on, pocket mode helps. */
 function trackNotice() {

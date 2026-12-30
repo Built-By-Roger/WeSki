@@ -1362,4 +1362,6 @@ export default {
   3019: "Contata su 24 ore in vetta. Una previsione può sbagliare e non sa se gli impianti girano: verifica con la stazione.",
   3020: "Al massimo 10 montagne.",
   3021: "Avvisi neve fresca: un messaggio la sera prima della neve",
+  3680: "{0}: circa {1} di neve fresca entro le 9 di {2}",
+  3681: "Finché è attiva, il nostro server conserva l’indirizzo di notifica di questo telefono, le tue montagne e i loro nomi, la quantità, e la lingua e le unità dell’app. Disattivala e vengono cancellati. {0} consegna il messaggio e può leggerlo.",
 };

@@ -1362,4 +1362,6 @@ export default {
   3019: "Compté sur 24 heures au sommet. Une prévision peut se tromper et ne sait pas si les remontées tournent : vérifiez auprès de la station.",
   3020: "10 montagnes au maximum.",
   3021: "Alertes poudreuse : un message la veille au soir avant la neige fraîche",
+  3680: "{0} : environ {1} de neige fraîche d’ici {2} à 9 h",
+  3681: "Tant qu’elle est activée, notre serveur garde l’adresse de notification de ce téléphone, vos montagnes et leurs noms, la quantité, ainsi que la langue et les unités de l’app. Désactivez-la et tout est supprimé. {0} transmet le message et peut le lire.",
 };

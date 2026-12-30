@@ -2,9 +2,11 @@
 // check, and the message itself against the standard's own example.
 import { describe, it, expect, vi } from 'vitest';
 import { createRequire } from 'node:module';
-import { webcrypto } from 'node:crypto';
+import { createPublicKey, createVerify, generateKeyPairSync, webcrypto } from 'node:crypto';
 import { cleanFollow, dueMountains, powderEvening, powderRun, powderTables, MESSAGES_PER_CALL } from '../worker/powder.js';
 import { cleanSub, encrypt, pushHost, pushKeys, sendPush, usableKey, vapid } from '../worker/webpush.js';
+import { apnsJwt, appAuth, appKeys, appText, APNS_TOKEN_MS } from '../worker/apppush.js';
+import { forgetToken, serviceJwt } from '../worker/google.js';
 import { makeKeys } from '../tools/push_key.mjs';
 
 vi.mock('cloudflare:workers', () => ({ DurableObject: class { constructor(ctx, env) { this.ctx = ctx; this.env = env; } } }));
@@ -294,7 +296,7 @@ describe('the message', () => {
 describe('the request from the phone', () => {
   const body = (p = {}) => ({ sub: { endpoint: sub(1).endpoint, keys: { p256dh: sub(1).p256dh, auth: sub(1).auth } }, ids: ['jay-peak'], cm: 15, ...p });
   it('takes only what it needs, checked', () => {
-    expect(cleanFollow(body())).toEqual({ sub: sub(1), ids: ['jay-peak'], cm: 15, cms: {} });
+    expect(cleanFollow(body())).toEqual({ kind: 'web', sub: sub(1), ids: ['jay-peak'], cm: 15, cms: {} });
     expect(cleanFollow(body({ cms: { 'jay-peak': 30 } })).cms).toEqual({ 'jay-peak': 30 });
     for (const cms of [{ 'jay-peak': 3 }, { stowe: 30 }]) expect(cleanFollow(body({ cms })), JSON.stringify(cms)).toBeNull();
     expect(cleanSub({ endpoint: 'https://example.com', keys: {} })).toBeNull();
@@ -324,5 +326,161 @@ describe('the request from the phone', () => {
     expect((await ask('/api/powder', body({ cm: 30 }), s.session))[0]).toBe(429);
     expect((await ask('/api/powder/off', {}, s.session))[0]).toBe(200);
     expect(a.count('powder')).toBe(0);
+  });
+});
+
+// The iPhone and Android apps (#1057, worker/apppush.js). The keys are made here; nothing is ever sent.
+describe('the phone apps', () => {
+  const pem = (type, o) => generateKeyPairSync(type, { ...o, privateKeyEncoding: { type: 'pkcs8', format: 'pem' }, publicKeyEncoding: { type: 'spki', format: 'pem' } });
+  const p8 = pem('ec', { namedCurve: 'P-256' }), rsa = pem('rsa', { modulusLength: 2048 });
+  const apple = { APNS_KEY: p8.privateKey, APNS_KEY_ID: 'KEY4567890', APNS_TEAM_ID: 'TEAM567890' };
+  const google = { FCM_KEY: JSON.stringify({ project_id: 'ski-test', client_email: 'x@ski-test.iam.gserviceaccount.com', private_key: rsa.privateKey }) };
+  const both = { ...apple, ...google, PAYWALL: 'on' };
+  const IOS = 'ab'.repeat(32), DROID = `fcm-token:${'A'.repeat(130)}`;
+  const words = (ids = ['jay-peak'], over = {}) => ({ title: 'Powder alert', line: '{0}: about {1} of new snow by 9 am on {2}', lang: 'en', units: 'metric', names: Object.fromEntries(ids.map((id) => [id, 'Jay $& Peak'])), ...over });
+  const app = (platform = 'ios', ids = ['jay-peak'], over = {}) => ({ app: { platform, token: platform === 'ios' ? IOS : DROID, words: words(ids), ...over }, ids, cm: 15 });
+  const kept = (platform, ids) => ({ ...cleanFollow(app(platform, ids)), zones: Object.fromEntries((ids ?? ['jay-peak']).map((id) => [id, 'America/New_York'])) });
+  const weather = { fetchedAt: new Date(NOW - 3600e3).toISOString(), summit: { hourly: { time: Array.from({ length: 48 }, (_, i) => new Date(Date.UTC(2027, 0, 10, i)).toISOString().slice(0, 16)), snowfall: Array(48).fill(1) } } };
+  const here = { lastGood: async () => weather, history: async () => null };
+  /** One evening run with the services' answers given; returns the result and what was asked of them. */
+  async function evening(a, e, answers = {}, now = NOW) {
+    forgetToken();
+    const calls = [];
+    vi.stubGlobal('fetch', async (url, init) => {
+      calls.push({ url, ...init });
+      if (url.includes('oauth2')) return Response.json({ access_token: 'g-token', expires_in: 3600 });
+      const [status, body] = (url.includes('push.apple') ? answers.apns : answers.fcm) ?? [200, null];
+      return new Response(body && JSON.stringify(body), { status });
+    });
+    try { return { out: await powderEvening(here, a, e, 'jay-peak', 'America/New_York', now, { site: 'https://x.example', bearer: await a.powderApns(now) }), calls }; } finally { vi.unstubAllGlobals(); }
+  }
+
+  it('Apple’s token is signed with the .p8 key (ES256) and names key, team and time', async () => {
+    const [head, body, sig] = (await apnsJwt(appKeys(apple).apns, NOW)).split('.');
+    const part = (s) => JSON.parse(Buffer.from(s, 'base64url'));
+    expect([part(head), part(body)]).toEqual([{ alg: 'ES256', kid: 'KEY4567890' }, { iss: 'TEAM567890', iat: NOW / 1000 }]);
+    expect(createVerify('SHA256').update(`${head}.${body}`).verify({ key: createPublicKey(p8.publicKey), dsaEncoding: 'ieee-p1363' }, Buffer.from(sig, 'base64url'))).toBe(true);
+  });
+
+  it('keeps one Apple token for all runs of 40 minutes, and makes another for a new key', async () => {
+    const a = store(both), first = await a.powderApns(NOW);
+    expect(await a.powderApns(NOW + APNS_TOKEN_MS - 1)).toBe(first);
+    const second = await a.powderApns(NOW + APNS_TOKEN_MS);
+    expect(second).not.toBe(first);
+    a.env = { ...both, APNS_KEY_ID: 'OTHER67890' };
+    expect(await a.powderApns(NOW + APNS_TOKEN_MS + 1)).not.toBe(second);
+    expect(await store({}).powderApns(NOW)).toBeNull();
+  });
+
+  it('Google’s token request asks only for messaging', async () => {
+    const body = JSON.parse(Buffer.from((await serviceJwt(JSON.parse(google.FCM_KEY), NOW, 'scope-x')).split('.')[1], 'base64url'));
+    expect(body).toMatchObject({ scope: 'scope-x' });
+    let form = '';
+    forgetToken();
+    const auth = await appAuth(both, [{ endpoint: 'fcm:x' }], { now: NOW, fetchFn: async (_, init) => { form = init.body; return Response.json({ access_token: 'g' }); } });
+    forgetToken();
+    expect(auth).toMatchObject({ fcm: 'g', project: 'ski-test' });
+    expect(JSON.parse(Buffer.from(new URLSearchParams(form).get('assertion').split('.')[1], 'base64url')).scope).toBe('https://www.googleapis.com/auth/firebase.messaging');
+  });
+
+  it('missing or malformed keys count as none', () => {
+    expect(appKeys({})).toEqual({ apns: null, fcm: null });
+    for (const k of Object.keys(apple)) expect(appKeys({ ...apple, [k]: 'x' }).apns, k).toBeNull();
+    for (const v of ['x', '{}', '{"client_email":"a","private_key":"b"}', '{"client_email":"a","private_key":"b","project_id":"../x"}']) expect(appKeys({ FCM_KEY: v }).fcm, v).toBeNull();
+  });
+
+  it('takes an app’s address and words only when they look right', () => {
+    expect(cleanFollow({ ...app(), app: { ...app().app, token: IOS.toUpperCase() } })).toEqual({ kind: 'ios', sub: { endpoint: `apns:${IOS}`, p256dh: '', auth: '' }, ids: ['jay-peak'], cm: 15, cms: {}, words: words() });
+    expect(cleanFollow(app('android')).sub.endpoint).toBe(`fcm:${DROID}`);
+    for (const over of [{ platform: 'web' }, { platform: 'constructor' }, { token: '../../x' }, { token: 7 }, { words: null }, { words: words([]) }, { words: words(undefined, { lang: 'x' }) }, { words: words(undefined, { units: 'x' }) }, { words: words(undefined, { line: 'x'.repeat(201) }) }]) expect(cleanFollow(app('ios', undefined, over)), JSON.stringify(over).slice(0, 60)).toBeNull();
+  });
+
+  it('words the message with the day, in the app’s language and units', () => {
+    expect(appText(words(), 'jay-peak', 22.4, M)).toEqual({ title: 'Powder alert', body: 'Jay $& Peak: about 22 cm of new snow by 9 am on Monday' });
+    expect(appText({ ...words(), lang: 'de', units: 'imperial', line: '{0}: {1} bis {2}, 9 Uhr' }, 'jay-peak', 25.4, M).body).toBe('Jay $& Peak: 10 in bis Montag, 9 Uhr');
+  });
+
+  it('sends each app its message once per snowfall, with an end time and the mountain to open', async () => {
+    const a = store(both);
+    await a.powderSet((await skier(a, 'one')).session, kept('ios'), true);
+    await a.powderSet((await skier(a, 'two')).session, kept('android'), true);
+    const { out, calls } = await evening(a, both);
+    expect(out).toMatchObject({ sent: 2 });
+    expect(calls).toHaveLength(3);   // Google's token, then one message each
+    const ios = calls.find((c) => c.url.includes('apple')), droid = calls.find((c) => c.url.includes('/messages:send'));
+    expect(ios.url).toBe(`https://api.push.apple.com/3/device/${IOS}`);
+    expect(ios.headers).toMatchObject({ authorization: `bearer ${await a.powderApns(NOW)}`, 'apns-topic': 'app.builtbyroger.skiwithme', 'apns-push-type': 'alert', 'apns-expiration': String(Math.floor(NOW / 1000) + 15 * 3600), 'apns-collapse-id': 'powder-jay-peak' });
+    expect(JSON.parse(ios.body)).toEqual({ aps: { alert: { title: 'Powder alert', body: 'Jay $& Peak: about 24 cm of new snow by 9 am on Monday' }, sound: 'default' }, resort: 'jay-peak', day: M });
+    expect(droid.url).toBe('https://fcm.googleapis.com/v1/projects/ski-test/messages:send');
+    expect(droid.headers.authorization).toBe('Bearer g-token');
+    expect(JSON.parse(droid.body).message).toMatchObject({ token: DROID, data: { resort: 'jay-peak', day: M }, android: { ttl: '54000s', notification: { tag: 'powder-jay-peak', channel_id: 'powder' } } });
+    expect((await evening(a, both)).calls).toEqual([]);
+    expect((await evening(a, both, {}, NOW + 864e5 / 2)).calls).toEqual([]);
+  });
+
+  it('addresses that are gone are deleted; busy ones are tried again; anything else is left', async () => {
+    const fcm = (status, errorCode) => ({ fcm: [status, { error: { details: [{ errorCode }] } }] });
+    for (const [platform, answers, result, left] of [
+      ['ios', { apns: [410, { reason: 'Unregistered' }] }, 'gone', 0], ['ios', { apns: [400, { reason: 'BadDeviceToken' }] }, 'gone', 0],
+      ['ios', { apns: [503, { reason: 'Shutdown' }] }, 'later', 1], ['ios', { apns: [403, { reason: 'InvalidProviderToken' }] }, 'refused', 1],
+      ['android', fcm(404, 'UNREGISTERED'), 'gone', 0], ['android', fcm(503, 'UNAVAILABLE'), 'later', 1], ['android', fcm(400, 'INVALID_ARGUMENT'), 'refused', 1],
+    ]) {
+      const a = store(both), err = vi.spyOn(console, 'error').mockImplementation(() => {});
+      await a.powderSet((await skier(a, 'one')).session, kept(platform), true);
+      expect((await evening(a, both, answers)).out, JSON.stringify(answers)).toMatchObject({ [result]: 1 });
+      err.mockRestore();
+      expect(a.count('powder')).toBe(left);
+      expect(a.count('powder_follow')).toBe(left);
+    }
+  });
+
+  it('goes with the switch, the sign-out and the account, words and all', async () => {
+    for (const end of [(a, s) => a.powderOff(s.session), (a, s) => a.signOut(s.session), (a, s) => a.deleteAccount(s.session)]) {
+      const a = store(both), s = await skier(a, 'one');
+      await a.powderSet(s.session, kept('ios'), true);
+      expect(a.sql.exec('SELECT words FROM powder')[0].words).toContain('Powder alert');
+      await end(a, s);
+      expect(['powder', 'powder_follow', 'powder_resorts'].map((t) => a.count(t)), String(end)).toEqual([0, 0, 0]);
+    }
+  });
+
+  it('the same again writes nothing; another language does', async () => {
+    const a = store(both), s = await skier(a, 'one');
+    await a.powderSet(s.session, kept('ios'), true);
+    const before = a.writes();
+    await a.powderSet(s.session, kept('ios'), true);
+    expect(a.writes()).toBe(before);
+    await a.powderSet(s.session, { ...kept('ios'), words: words(undefined, { lang: 'de' }) }, true);
+    expect(JSON.parse(a.sql.exec('SELECT words FROM powder')[0].words).lang).toBe('de');
+  });
+
+  it('the job hands every mountain the same Apple token, and one bad key does not stop the others', async () => {
+    const a = store(both), log = vi.spyOn(console, 'log').mockImplementation(() => {}), err = vi.spyOn(console, 'error').mockImplementation(() => {}), got = [];
+    await a.powderSet((await skier(a, 'one')).session, kept('ios', ['jay-peak', 'stowe']), true);
+    const run = (e) => powderRun(e, NOW, { accounts: a, store: () => ({ powderEvening: async (id, tz, now, bearer) => { got.push(bearer); return { id }; } }) });
+    await run(both);
+    expect(got).toEqual([got[0], got[0]]);
+    expect(got[0].split('.')).toHaveLength(3);
+    a.env = { ...both, APNS_KEY: '-----BEGIN PRIVATE KEY-----\nAAAA\n-----END PRIVATE KEY-----', APNS_KEY_ID: 'BROKEN7890' };
+    await run(a.env);
+    expect(got.slice(2)).toEqual([null, null]);
+    log.mockRestore(); err.mockRestore();
+  });
+
+  it('the routes: each app hears only of its own key, and is refused without it', async () => {
+    const catalog = { fields: ['id', 'lat', 'lon', 'baseLat', 'baseLon', 'top', 'base', 'tz'], rows: [['jay-peak', 44.9, -72.5, 44.9, -72.5, 1200, 550, 0]], tz: ['America/New_York'] };
+    const a = store(both), s = await skier(a, 'one');
+    const ask = async (path, b, e) => {
+      const r = await worker.fetch(new Request(`https://x.example${path}`, b ? { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://x.example', cookie: `sw_session=${s.session}` }, body: JSON.stringify(b) } : {}),
+        { ...e, ACCOUNTS: { idFromName: (n) => n, get: () => a }, ASSETS: { fetch: async () => new Response(JSON.stringify(catalog)) } }, { waitUntil: () => {} });
+      return [r.status, await r.json()];
+    };
+    expect((await ask('/api/config', null, {}))[1].pushApps).toEqual({ ios: false, android: false });
+    expect((await ask('/api/config', null, apple))[1]).toMatchObject({ push: null, pushApps: { ios: true, android: false } });
+    expect((await ask('/api/powder', app(), {}))[0]).toBe(503);
+    expect((await ask('/api/powder', app('android'), apple))[0]).toBe(503);
+    expect(a.count('powder')).toBe(0);
+    expect(await ask('/api/powder', app('ios'), apple)).toEqual([200, { ok: true }]);
+    expect(JSON.parse(a.sql.exec('SELECT words FROM powder')[0].words)).toEqual(words());
   });
 });

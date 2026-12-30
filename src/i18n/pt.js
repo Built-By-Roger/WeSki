@@ -1362,4 +1362,6 @@ export default {
   3019: "Contada em 24 horas no cume. Uma previsão pode falhar e não sabe se os teleféricos funcionam: confirma com a estância.",
   3020: "10 montanhas no máximo.",
   3021: "Alertas de neve fresca: uma mensagem na noite anterior à neve",
+  3680: "{0}: cerca de {1} de neve nova até às 9h de {2}",
+  3681: "Enquanto está ligada, o nosso servidor guarda o endereço de notificações deste telemóvel, as tuas montanhas e os seus nomes, a quantidade, e o idioma e as unidades da app. Desliga-a e são apagados. {0} entrega a mensagem e pode lê-la.",
 };

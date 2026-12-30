@@ -1362,4 +1362,6 @@ export default {
   3019: "Geteld over 24 uur op de top. Een verwachting kan fout zijn en weet niet of de liften draaien: vraag het na bij het skigebied.",
   3020: "Maximaal 10 bergen.",
   3021: "Poedersneeuwmeldingen: een bericht de avond voor verse sneeuw",
+  3680: "{0}: ongeveer {1} verse sneeuw tot {2} 9 uur",
+  3681: "Zolang dit aan staat, bewaart onze server het meldingsadres van deze telefoon, je bergen en hun namen, de hoeveelheid, en de taal en eenheden van de app. Zet het uit en ze worden verwijderd. {0} bezorgt het bericht en kan het lezen.",
 };

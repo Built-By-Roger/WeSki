@@ -31,7 +31,7 @@ import { runDigest, DIGEST_INDEX, DIGEST_CRON, SITE, isKnownResort } from './dig
 import { clientErrorResponse, CLIENT_ERRORS } from './clienterrors.js';
 import { cspReportResponse } from './cspreports.js';
 import { linkResponse } from './links.js';
-import { cleanFollow, powderRun } from './powder.js';
+import { anyPush, cleanFollow, powderRun, pushReady } from './powder.js';
 import { pushKeys, usableKey } from './webpush.js';
 import { resortPlace } from './catalog.js';
 import mappedPlaces from '../public/data/index.json';
@@ -348,6 +348,8 @@ async function api(request, env, url, ctx) {
       googlePlay: !!env.GOOGLE_PLAY_KEY,
       // powder alerts as notifications (#1020): the public half of our push key; null hides the switch
       push: pushKeys(env)?.pub ?? null,
+      // and in the phone apps (#1057, worker/apppush.js): which of them this server has a key for
+      pushApps: { ios: pushReady(env).ios, android: pushReady(env).android },
     });
   }
   if (path === '/api/auth/start' && method === 'POST') {
@@ -478,11 +480,13 @@ async function api(request, env, url, ctx) {
     return r ? json(r, r.error ? 400 : 200) : json({ error: 'signed_out' }, 401);
   }
   if (path === '/api/powder' && method === 'POST') {
-    // powder alerts (#1020): this browser's notification address, the mountains and the amount; replaces what was kept
-    if (!pushKeys(env)) return json({ error: 'not_set_up' }, 503);
-    const follow = cleanFollow(await readJson(request, 3000));
+    // powder alerts (#1020): this browser's or app's notification address, the mountains and the amount; replaces what was kept
+    if (!anyPush(env)) return json({ error: 'not_set_up' }, 503);
+    const follow = cleanFollow(await readJson(request, 6000));
+    if (follow && !pushReady(env)[follow.kind]) return json({ error: 'not_set_up' }, 503);
     const places = follow ? await Promise.all(follow.ids.map((id) => resortPlace(env, id))) : [];
-    if (!follow || places.some((p) => !p) || !(await usableKey(follow.sub))) return json({ error: 'invalid' }, 400);
+    if (!follow || places.some((p) => !p) || (follow.kind === 'web' && !(await usableKey(follow.sub)))) return json({ error: 'invalid' }, 400);
+    if (follow.words) follow.words.names = Object.fromEntries(places.map((p, i) => [p.id, follow.words.names[follow.ids[i]]]));
     const r = await accounts(env).powderSet(session(request), { ...follow, ids: [...new Set(places.map((p) => p.id))], cms: Object.fromEntries(follow.ids.flatMap((id, i) => (id in follow.cms ? [[places[i].id, follow.cms[id]]] : []))), zones: Object.fromEntries(places.map((p) => [p.id, p.place.tz])) }, paywallOn(env));
     return r ? json(r, r.error === 'too_many' ? 429 : r.error ? 402 : 200) : json({ error: 'signed_out' }, 401);
   }
@@ -692,7 +696,7 @@ export default {
           .then((n) => n && console.log('renewal reminders sent', n))
           .catch((e) => console.error('renewal reminders failed', e?.message || e)),
         // powder alerts (#1020): the records of accounts whose pass ended
-        pushKeys(env) && accounts(env).powderDaily(now).then((n) => n && console.log('powder alerts ended', n))
+        anyPush(env) && accounts(env).powderDaily(now).then((n) => n && console.log('powder alerts ended', n))
           .catch((e) => console.error('powder alerts: the daily clean-up failed', e?.message || e)),
       ]).then(() => flush(env, ctx, { force: true })));
       return;

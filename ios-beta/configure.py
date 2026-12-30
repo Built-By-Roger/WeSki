@@ -106,8 +106,12 @@ register_plugin(app / "capacitor.config.json")
 # still builds and the year-of-birth question decides alone.
 # Sign in with Apple (#625) needs its own entitlement, which the profile carries once the App ID has the Sign in with
 # Apple capability. The signing step keeps only the entitlements the profile carries, so a build never fails for one.
-(app / "App.entitlements").write_bytes(plistlib.dumps({"com.apple.developer.declared-age-range": True,
-                                                       "com.apple.developer.applesignin": ["Default"]}))
+entitlements = {"com.apple.developer.declared-age-range": True, "com.apple.developer.applesignin": ["Default"]}
+# Powder alerts as notifications (#1057): only when an owner has switched PHONE_PUSH on (ios-beta/prepare.mjs).
+PUSH = os.environ.get("PHONE_PUSH") == "on"
+if PUSH:
+    entitlements["aps-environment"] = "production"
+(app / "App.entitlements").write_bytes(plistlib.dumps(entitlements))
 
 # Google's sign-in on the iPhone (#625) returns to the app by the iPhone client's reversed id, an address scheme that has
 # to be in Info.plist when the app is built. It comes from GOOGLE_IOS_CLIENT_ID in wrangler.assets.jsonc; while that is
@@ -152,4 +156,29 @@ def exclude_cookies_from_backup(delegate):
 
 
 exclude_cookies_from_backup(app / "AppDelegate.swift")
+
+# Apple hands the phone's address for notifications to the app delegate; the push plugin waits for it there (#1057).
+PUSH_ADDRESS = """
+    func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
+        NotificationCenter.default.post(name: .capacitorDidRegisterForRemoteNotifications, object: deviceToken)
+    }
+
+    func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {
+        NotificationCenter.default.post(name: .capacitorDidFailToRegisterForRemoteNotifications, object: error)
+    }
+"""
+
+
+def hand_over_push_address(delegate):
+    text = Path(delegate).read_text()
+    if "didRegisterForRemoteNotificationsWithDeviceToken" in text:
+        return
+    text, n = re.subn(r"(class AppDelegate: [^{]*\{\n)", lambda m: m.group(1) + PUSH_ADDRESS.lstrip("\n") + "\n", text, count=1)
+    if n != 1:
+        raise SystemExit("Review the notifications step: AppDelegate.swift has changed shape")
+    Path(delegate).write_text(text)
+
+
+if PUSH:
+    hand_over_push_address(app / "AppDelegate.swift")
 print("iPhone app configured: version", version, "build", info["CFBundleVersion"])
