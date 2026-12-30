@@ -561,6 +561,8 @@ body.flying #infobar, body.flying #searchbtn { opacity: 0; pointer-events: none;
 .modal-box { position: relative; }
 .modal-box .x { top: 12px; right: 12px; }
 .modal-box h2 { padding-right: 40px; }
+.modal-box.agegate { max-height: calc(var(--app-h) - 40px); overflow-y: auto; }
+.agegate h2 { overflow-wrap: anywhere; hyphens: auto; }   /* "Erziehungsberechtigten" is wider than the box on a 320 px phone */
 .modal-box.install { text-align: left; max-height: calc(var(--app-h) - 40px); overflow-y: auto; }
 .modal-box.install img { border-radius: 15px; display: block; margin: 0 0 10px; }
 .modal-box .seg { margin: 12px 0 6px; }

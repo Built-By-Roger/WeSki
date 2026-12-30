@@ -2,6 +2,8 @@ import { readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ageFromRange, mergeAge, minorFromRange, minorFromYear, isMinor, AGE_GATES } from '../src/agesignal.js';
 import * as acct from '../src/account.js';
+import EN from '../src/i18n/en.js';
+import { LANGS, t, useTable } from '../src/i18n.js';
 
 describe('store age signals', () => {
   it('reads Apple and Google answers', () => {
@@ -46,10 +48,27 @@ describe('under 18 (comparing totals)', () => {
   });
 });
 
+const main = readFileSync('src/main.js', 'utf8');
+const cut = (from, to) => { const i = main.indexOf(from), j = main.indexOf(to, i); if (i < 0 || j < 0) throw new Error(`not in src/main.js: ${from}`); return main.slice(i, j); };
+
+describe('"Ask a parent or guardian" (src/main.js)', () => {
+  afterEach(() => useTable('en', null));
+  it.each(LANGS.map(([code]) => code))('%s: says how a parent adds the child, with the names the switch and the button have', async (code) => {
+    const table = (await import(`../src/i18n/${code}.js`)).default;
+    useTable(code, code === 'en' ? null : table);
+    let html = '';
+    new Function('t', 'showModal', `${cut('function ageRefused(', 'function askMapHelp(')} ageRefused();`)(t, (h) => { html = h; });
+    const id = (text) => Object.keys(EN).find((k) => EN[k] === text);
+    const hint = html.match(/<p>(.*?)<\/p>/g)[1];
+    expect(hint).toContain(table[id('This group includes a child under 13')]);
+    expect(hint).toContain(table[id('Join Group')]);
+    expect(hint).not.toMatch(/undefined|[{}]/);
+    if (code !== 'en') expect(hint).not.toContain('family group');
+  });
+});
+
 describe('an answer under 13 given without a signal (src/main.js)', () => {
   afterEach(() => vi.unstubAllGlobals());
-  const main = readFileSync('src/main.js', 'utf8');
-  const cut = (from, to) => { const i = main.indexOf(from), j = main.indexOf(to, i); if (i < 0 || j < 0) throw new Error(`not in src/main.js: ${from}`); return main.slice(i, j); };
   /** main.js's own stopUnder13 and the start of the app that waits for the account, on the real src/account.js and a made-up server. */
   function phone(kept) {
     const server = { online: true, signedIn: true, strava: true, down: false }, store = new Map(Object.entries(kept));
@@ -61,22 +80,23 @@ describe('an answer under 13 given without a signal (src/main.js)', () => {
       return new Response(JSON.stringify(url === '/api/me' ? { signedIn: server.signedIn } : {}));
     });
     const prefs = { get: (k, d) => store.get(k) ?? d, set: (k, v) => store.set(k, v) };
-    const none = () => {}, soon = async () => {};
+    const none = () => {}, soon = async () => {}, screen = {}, draw = () => { screen.signedIn = acct.signedIn(); };
     const { stop, start } = new Function('prefs', 'acct', 'S', 'leaveGroup', 'afterPassChange', 'TERMS_V', 'settingSync', 'tidyMaps', 'watchPassEnd', 'renderAcctChip', 'renderSheet', 'powder',
       `${cut('async function stopUnder13(', '/** True when the person may go on')}
       return { stop: stopUnder13, start() { ${cut('const acctReady =', '\n')} return ${cut('acctReady.then(finishUnder13)', ';')}; } };`)(
-      prefs, { ...acct, syncConsent: soon }, {}, async () => {}, () => acct.refreshMe(), 'v', { sync: soon }, none, none, none, none, { sync: soon });
-    return { server, store, stop, start };
+      prefs, { ...acct, syncConsent: soon }, {}, async () => {}, () => acct.refreshMe(), 'v', { sync: soon }, none, none, draw, draw, { sync: soon });
+    return { server, store, screen, stop, start };
   }
   it('signs the account out at the next start with a signal', async () => {
-    const { server, stop, start } = phone({ ageGate: 'under' });
+    const { server, screen, stop, start } = phone({ ageGate: 'under' });
     await acct.refreshMe();
     server.online = false;
     await stop(); await start();
-    expect(acct.signedIn()).toBe(true);
+    expect([acct.signedIn(), screen.signedIn]).toEqual([true, true]);
     server.online = true;
     await start();
     expect([server.signedIn, acct.signedIn()]).toEqual([false, false]);
+    expect(screen.signedIn, 'the account button and an open panel are drawn again').toBe(false);
   });
   it('deletes the Strava key before signing out, also when that works only at the next start', async () => {
     const now = phone({ ageGate: 'under' });
@@ -98,6 +118,7 @@ describe('an answer under 13 given without a signal (src/main.js)', () => {
     const group = { code: 'ABC', kid: true }, child = phone({ ageGate: 'under', group });
     await child.start();
     expect(child.store.get('group')).toEqual(group);
+    expect([child.server.signedIn, acct.signedIn()], 'the account on the child\'s phone is signed out').toEqual([false, false]);
     for (const ageGate of ['ok', null]) {
       const { server, start } = phone({ ageGate });
       await start();

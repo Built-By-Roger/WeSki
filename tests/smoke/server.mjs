@@ -385,6 +385,7 @@ try {
   // the child's phone types the code and picks a nickname: no account, no name
   const kid = await person('Kid', BEN);
   await tab(kid, 'group');
+  await kid.evaluate(() => globalThis.localStorage.setItem('weski:ageGate', '"under"'));   // answered under 13 before: the way in that screen names still works (#1065)
   await join(kid, childCode);
   await kid.locator('#f-nick').fill('Sparrow', { timeout: 15000 });
   await kid.locator('#modal [data-act="kid-go"]').click();

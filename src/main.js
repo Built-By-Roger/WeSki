@@ -1844,7 +1844,7 @@ async function stopUnder13() {
   // only a signed-in account can delete its Strava key (#1056): when that did not get through, stay signed in for the next try
   const r = await acct.postJson('/api/strava/disconnect').catch(() => null);
   if (r && r.status < 500) await acct.signOut().catch(() => {});
-  await afterPassChange().catch(() => {});
+  await afterPassChange().catch(() => {}); renderSheet();
 }
 /** Both need a signal: an "under 13" given without one is finished at the next start, once the account is known. */
 async function finishUnder13() { if (prefs.get('ageGate', null) === 'under' && acct.signedIn()) await stopUnder13(); }
@@ -1876,6 +1876,7 @@ function askBirthYear(then) {
 function ageRefused() {
   showModal(`<div class="modal-box agegate"><button class="x" data-act="modal-cancel" aria-label="Close">✕</button>
     <h2>${t('Ask a parent or guardian')}</h2><p>${t('Accounts, groups and sending things to SkiWithMe are for people 13 and over. You can still look at the map with a parent or guardian.')}</p>
+    <p>${t('A parent or guardian can add you to a family group: they create a group in SkiWithMe with “{0}” switched on. Then scan the QR code on their phone with your camera, or tap “{1}” and type their code.', t('This group includes a child under 13'), t('Join Group'))}</p>
     <button class="btn" data-act="modal-cancel">OK</button></div>`);
 }
 

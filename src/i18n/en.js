@@ -1437,6 +1437,7 @@ export default {
   1823: "OK",
   1824: "Ask a parent or guardian",
   1825: "Accounts, groups and sending things to SkiWithMe are for people 13 and over. You can still look at the map with a parent or guardian.",
+  3700: "A parent or guardian can add you to a family group: they create a group in SkiWithMe with “{0}” switched on. Then scan the QR code on their phone with your camera, or tap “{1}” and type their code.",
   1826: "Why are you reporting this person?",
   1827: "Offensive name or meeting point",
   1828: "Unwanted tracking or following",
