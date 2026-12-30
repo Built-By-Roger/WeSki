@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { createPowder } from '../src/powderalerts.js';
 
-vi.mock('@capacitor/core', () => ({ Capacitor: { getPlatform: () => 'ios' }, CapacitorHttp: {}, registerPlugin: () => ({}) }));
+vi.mock('@capacitor/core', () => ({ Capacitor: { getPlatform: () => 'ios', isPluginAvailable: () => false }, CapacitorHttp: {}, registerPlugin: () => ({}) }));
 vi.mock('@capgo/native-purchases', () => ({ NativePurchases: { addListener: async () => {} } }));
 vi.mock('@capawesome/capacitor-age-signals', () => ({ AgeSignals: {} }));
 vi.mock('@capawesome/capacitor-app-review', () => ({ AppReview: { requestReview: async () => {} } }));

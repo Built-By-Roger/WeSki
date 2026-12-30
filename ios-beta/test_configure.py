@@ -115,7 +115,7 @@ class SensorsStep(unittest.TestCase):
 class HealthStep(unittest.TestCase):
     """Save to Apple Health (#1056): nothing of it in the build unless the switch APPLE_HEALTH is on."""
     STEP = SOURCE[SOURCE.index("HEALTH_ON = "):SOURCE.index("\n# Age signals")]
-    ENTITLEMENTS = SOURCE[SOURCE.index('(app / "App.entitlements").write_bytes'):SOURCE.index("\n# Google's sign-in")]
+    ENTITLEMENTS = SOURCE[SOURCE.index('entitlements = {"com.apple'):SOURCE.index("\n# Google's sign-in")]
 
     def build(self, switch):
         with tempfile.TemporaryDirectory() as d:
