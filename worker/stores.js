@@ -439,7 +439,7 @@ export class Accounts extends DurableObject {
     const session = randomToken();
     this.sql.exec('INSERT INTO sessions (hash, account, created, seen, device, way) VALUES (?, ?, ?, ?, ?, ?)', await sha256(session), acc.id, now, now, String(device || '').slice(0, 80), way);
     // the new session counts as the most recently used, whatever the clock says about the others
-    const all = this.rows('SELECT hash FROM sessions WHERE account = ? ORDER BY created = ? DESC, seen DESC', acc.id, now);
+    const all = this.rows('SELECT hash FROM sessions WHERE account = ? ORDER BY created = ? DESC, seen DESC, rowid DESC', acc.id, now);
     for (const s of all.slice(MAX_SESSIONS)) this.sql.exec('DELETE FROM sessions WHERE hash = ?', s.hash);
     powderTidy(this.sql, acc.id);
     if (isNew) return { session, account: acc.id, notice: null };
