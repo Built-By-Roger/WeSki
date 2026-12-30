@@ -1515,6 +1515,24 @@ writes down name, colour or symbol and how sure they are; then it is compared wi
 | Chantecler (`chantecler`) | 2023, still the one on the own site | 25 | all agree |
 | Rothwald (`rothwald`) | own site | 8 | all agree; the blue 4 Jochtwald is not on ours |
 | Numajiri (`numajiri`) | 2026-27 map and typed course list, own site | 7 | all agree or are harder on ours |
+| Tignes – Val d'Isère (`tignes-val-disere`) | 2026-27, own site | about 140 | all agree |
+| Courchevel – Méribel (`courchevel-meribel`), Courchevel side | own map, and the live list of les3vallees.com, which now has Courchevel too | 87, and 120 on the list | all agree; Freeride Lab is red on the list and black on ours |
+| Kaprun (`kaprun-kitzsteinhorn-maiskogel`) | 2026-27, own site | 33 numbers | all agree |
+| Perfect North (`perfect-north-slopes`) | 2026-27, own site | 23 | all agree |
+| Wachusett (`wachusett`) | 2025, own site | 26 | all agree |
+| Mt. Holly (`mt-holly-snowboard`) | December 2025, own site | 21 | all agree; North Face is easier there, the harder stays |
+| Otis Ridge (`otis-ridge`) | October 2026, own site | 15 | all agree; John's Cliff has one diamond there, two on ours |
+| Lakeridge (`lakeridge`) | 2025, own site | 17 | all agree; Upper Chute is easier there, the harder stays |
+| Royal Mountain (`royal-mountain`) | November 2025 with a typed key, own site | 26 | all agree |
+| Powder Ridge, Minnesota (`powder-ridge-minnesota`) | 2023, still the one on the own site | 13 | all agree |
+| Coffee Mill (`coffee-mill`) | two maps, own site | 12 | all agree |
+
+The last eleven are of 2026-12-30. That day the `source` texts of all live mountains with no second reading, no comparison with a list and no full check
+that covers them were read (1,346 live mountains, 360 texts). Most rest on a typed list, a feed or two readers. One reader by eye and nothing else, most
+green and blue runs first: the eleven above, and these, whose map we could not open: Serre Chevalier (75 runs; the full-size map lies on a closed host,
+the open copy is too small to read), Tänndalen (40), Hochkar (21), Steeplechase (15), Holiday Mountain (13), Bousquet (12): robots.txt of the place where
+the map lies refuses us or cannot be read. Not looked at yet: Mitterdorf (3 runs) and Marbachegg. The Epic resorts and the resorts whose site is closed
+to us also rest on one reader; they are named below or in `full-checks-*.md` as far as they were tried.
 
 Not read, because the resort's site or the place where its map lies is closed to us (2026-12-25): Kimberley (www.skikimberley.com
 names us in its robots.txt; the same resort's address without www does not, but a no from the resort counts for both), Titus and

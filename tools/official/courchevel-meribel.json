@@ -367,5 +367,6 @@
  "unconfirmed": {
   "1592814867": "not drawn on the resort's map, read 2026-12-24",
   "108006192": "Stade Emile Allais: red on the 3 Vallées live list, drawn as a closed race stadium on the map; black is kept (one source for easier), read 2026-12-24"
- }
+ },
+ "second_reading": "2026-12-30 (#836), read again without our levels in view, then compared by script with this list and the live map: the Courchevel map (les3vallees.com/media/download/plan-courchevel.pdf), 87 names, all as we show them; its Renard is OpenStreetMap's Renards, green (the red Renard is at Méribel). The live page (les3vallees.com/fr/live/ouverture-des-pistes-et-remontees, read 2026-12-30) now also lists the Courchevel valley, 120 lines with a colour: every one whose name is on our map agrees, Ariondaz and Grandes Combes (blue) included, but Freeride Lab, red there and black here (the harder stays)"
 }

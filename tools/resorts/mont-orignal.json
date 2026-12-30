@@ -66,5 +66,11 @@
    "Érablière",
    "Les Pionniers"
   ]
- }
+ },
+ "way_tags": {
+  "258771796": {
+   "aerialway:detachable": "yes"
+  }
+ },
+ "way_tags_note": "\"un télésiège sextuple débrayable\" (https://www.montorignal.com/, read 2026-12-30). (#841)"
 }

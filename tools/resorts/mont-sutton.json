@@ -82,5 +82,14 @@
    "Bou-Bou"
   ]
  },
- "split_ways_note": "874460842 Bou-Bou: the first 69 m are a link from Intrépide that the map does not draw; from where 54 comes in it is a single diamond; cut 26 m below that place. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built mont-sutton\" after the rebuild."
+ "split_ways_note": "874460842 Bou-Bou: the first 69 m are a link from Intrépide that the map does not draw; from where 54 comes in it is a single diamond; cut 26 m below that place. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built mont-sutton\" after the rebuild.",
+ "way_tags": {
+  "332022024": {
+   "aerialway:detachable": "yes"
+  },
+  "332022019": {
+   "aerialway:detachable": "no"
+  }
+ },
+ "way_tags_note": "Its lift table says \"II quadruple détachable\" and \"IV quadruple\"; the figures page says 4 quads, \"Incluant 1 détachable\" (https://montsutton.com/conditions/, https://montsutton.com/fiche-technique/, read 2026-12-30). (#841)"
 }

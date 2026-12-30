@@ -545,5 +545,11 @@
  "poi_names": {
   "Top of the Sierra": "Eleven53 Interpretive Center & Café",
   "Outpost 14": "The Outpost"
- }
+ },
+ "way_tags": {
+  "32921879": {
+   "aerialway:detachable": "no"
+  }
+ },
+ "way_tags_note": "\"25 (includes 8 express quads, 4 express six-packs, 2 gondolas)\": Chair 25 is not named Express and is not one of them (https://www.mammothmountain.com/on-the-mountain/winter-trail-map, read 2026-12-30). The page does not itself say \"fixed-grip\". (#841)"
 }
