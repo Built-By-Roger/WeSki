@@ -1303,7 +1303,7 @@ body:not(.flying) #fabs button { pointer-events: auto; }
 #layer-panel { position: absolute; left: 12px; right: 12px; bottom: calc(var(--tabs) + 10px); z-index: 5; max-width: 520px; padding: 7px 12px; border-radius: 18px; color: #eef4fa; background: linear-gradient(180deg, rgba(30, 58, 86, .95), rgba(12, 30, 48, .97)); border: 1px solid var(--edge2); box-shadow: 0 4px 18px rgba(0, 0, 0, .4); }
 .ly-head { display: flex; align-items: center; gap: 8px; min-height: 30px; font-size: 16px; }
 .ly-head em { font-style: normal; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 9px; background: rgba(255, 255, 255, .16); }
-.ly-head .ly-more { margin-left: auto; width: 44px; height: 40px; margin-block: -5px; display: grid; place-items: center; color: inherit; } .ly-more svg { transition: transform .2s; } .ly-more.on svg { transform: rotate(180deg); }
+.ly-head .ly-more { position: relative; margin-left: auto; width: 46px; height: 30px; display: grid; place-items: center; border-radius: 10px; color: var(--teal-ink); background: var(--teal); } .ly-more::after { content: ''; position: absolute; inset: -5px 0; } .ly-more svg { transition: transform .2s; } .ly-more.on svg { transform: rotate(180deg); }
 .ly-head .x { width: 40px; height: 40px; margin-block: -6px; margin-right: -8px; font-size: 17px; color: inherit; background: none; position: relative; top: auto; right: auto; }   /* relative, not static: its wider tap area (.x::after) must stay around it, not cover the panel */
 .ly-nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 6px 0; text-align: center; }
 .ly-nums div { display: grid; padding: 5px 2px; border-radius: 10px; background: rgba(255, 255, 255, .07); }
