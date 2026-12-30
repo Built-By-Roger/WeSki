@@ -928,7 +928,7 @@ export default {
   1823: "OK",
   1824: "Peça a um responsável",
   1825: "Contas, grupos e envio de dados ao SkiWithMe são para maiores de 13 anos. Você ainda pode ver o mapa com um responsável.",
-  3700: "É possível entrar num grupo de família: um responsável cria um grupo no SkiWithMe com «{0}» ativado. Depois, leia com a câmara o código QR no telemóvel do responsável, ou toque em «{1}» e escreva o código.",
+  3700: "É possível entrar num grupo de família: um responsável cria um grupo com «{0}» ativado e toca em «{1}». Depois, leia o código QR que aparece ou escreva esse código em «{2}».",
   1826: "Por que você está denunciando esta pessoa?",
   1827: "Nome ou ponto de encontro ofensivo",
   1828: "Rastreamento ou perseguição indesejados",

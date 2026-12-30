@@ -928,7 +928,7 @@ export default {
   1823: "OK",
   1824: "Frag einen Elternteil oder Erziehungsberechtigten",
   1825: "Konten, Gruppen und das Senden an SkiWithMe sind ab 13 Jahren. Die Karte kannst du mit einem Elternteil oder Erziehungsberechtigten weiter ansehen.",
-  3700: "Deine Eltern können dich zu einer Familiengruppe hinzufügen: Sie erstellen in SkiWithMe eine Gruppe und schalten „{0}“ ein. Scanne dann mit der Kamera den QR-Code auf ihrem Handy oder tippe auf „{1}“ und gib ihren Code ein.",
+  3700: "Deine Eltern können dich zu einer Familiengruppe hinzufügen: Sie erstellen eine Gruppe, bei der „{0}“ eingeschaltet ist, und tippen auf „{1}“. Scanne dann den QR-Code dort oder gib den Code unter „{2}“ ein.",
   1826: "Warum meldest du diese Person?",
   1827: "Beleidigender Name oder Treffpunkt",
   1828: "Unerwünschtes Verfolgen oder Orten",

@@ -928,7 +928,7 @@ export default {
   1823: "OK",
   1824: "Pregunta a tu madre, padre o tutor",
   1825: "Las cuentas, los grupos y el envío de datos a SkiWithMe son para mayores de 13 años. Puedes seguir viendo el mapa con tu madre, padre o tutor.",
-  3700: "Tu madre, padre o tutor puede añadirte a un grupo familiar creando un grupo en SkiWithMe con «{0}» activado. Después, escanea con tu cámara el código QR de su teléfono, o toca «{1}» y escribe su código.",
+  3700: "Tu madre, padre o tutor puede añadirte a un grupo familiar: solo tiene que crear un grupo con «{0}» activado y tocar «{1}». Después, escanea el código QR que aparece o escribe ese código en «{2}».",
   1826: "¿Por qué denuncias a esta persona?",
   1827: "Nombre o punto de encuentro ofensivo",
   1828: "Seguimiento o rastreo no deseado",

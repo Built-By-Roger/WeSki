@@ -1876,7 +1876,7 @@ function askBirthYear(then) {
 function ageRefused() {
   showModal(`<div class="modal-box agegate"><button class="x" data-act="modal-cancel" aria-label="Close">✕</button>
     <h2>${t('Ask a parent or guardian')}</h2><p>${t('Accounts, groups and sending things to SkiWithMe are for people 13 and over. You can still look at the map with a parent or guardian.')}</p>
-    <p>${t('A parent or guardian can add you to a family group: they create a group in SkiWithMe with “{0}” switched on. Then scan the QR code on their phone with your camera, or tap “{1}” and type their code.', t('This group includes a child under 13'), t('Join Group'))}</p>
+    <p>${t('A parent or guardian can add you to a family group: they create a group with “{0}” switched on and tap “{1}”. Then scan the QR code it shows, or type that code under “{2}”.', t('This group includes a child under 13'), t('Add a child'), t('Join Group'))}</p>
     <button class="btn" data-act="modal-cancel">OK</button></div>`);
 }
 
@@ -4271,6 +4271,8 @@ async function onClick(e) {
   if (!b) return;
   const act = b.dataset.act, d = b.dataset;
   S.navFromSheet = !!b.closest('#sheet-body');
+  // still signed in after an "under 13" when the sign-out failed: nothing goes to Strava, disconnecting stays allowed
+  if (act.startsWith('send-strava') && act !== 'send-strava-off' && prefs.get('ageGate', null) === 'under') { ageRefused(); return; }
   if (dayFiles.act(act, d) || sendDay.act(act, d)) return;
   if (act.startsWith('fc-')) { fcUi?.onClick(b); return; }
   // a child joining with the parent's code needs no age question: the parent agreed for them (#534)
