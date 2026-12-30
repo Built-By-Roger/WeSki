@@ -2,7 +2,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 const background = vi.hoisted(() => ({ addWatcher: null, removeWatcher: null }));
-vi.mock('@capacitor/core', () => ({ Capacitor: { getPlatform: () => 'ios' }, CapacitorHttp: {}, registerPlugin: () => background }));
+vi.mock('@capacitor/core', () => ({ Capacitor: { getPlatform: () => 'ios', isPluginAvailable: () => false }, CapacitorHttp: {}, registerPlugin: () => background }));
 vi.mock('@capgo/native-purchases', () => ({ NativePurchases: { addListener: async () => {} } }));
 vi.mock('@capawesome/capacitor-age-signals', () => ({ AgeSignals: {} }));
 vi.mock('@capawesome/capacitor-app-review', () => ({ AppReview: { requestReview: async () => {} } }));

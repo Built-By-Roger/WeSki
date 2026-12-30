@@ -4,7 +4,7 @@
 //   data/<id>/<file>, so every mountain opens and the ones rebuilt for the branch show the new data.
 // - Sign-in, groups and purchases run the branch's own server code (worker/) with the preview's own stores, Paddle's
 //   test account and email to testers only: tools/preview/testsite.js (#426).
-// - GET /api/weather and /api/history/<id> run this branch's code with no stores and the test site's model files (#555).
+// - GET /api/weather, /api/history/<id> and /api/avalanche/<id> run this branch's code with no stores and the test site's model files (#555).
 // - Other GET /api/* (forecast, resort status) is passed to the live site, without the visitor's sign-in; other
 //   changes (map help, reports, the Map Studio) answer with an empty reply.
 // - Pages and files carry the live site's security headers, with the full content policy enforced (docs/SECURITY_HEADERS.md).

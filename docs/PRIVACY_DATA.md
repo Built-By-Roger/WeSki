@@ -130,6 +130,21 @@ the map of the mountain the day was skied on, the same files as opening that mou
   has no group code, no names of people and no account. It goes only where the skier sends it. In the Android app a copy
   waits in the app's cache folder until the next export with the same name or until the phone clears the cache.
 
+## One ski day to Strava or Apple Health (#1056, 2026-12-30)
+
+**Applies once switched on** (`docs/STRAVA_AND_HEALTH.md`); until then no button shows and nothing is sent.
+- **Strava:** after a tap on one saved day, its positions, heights, times, sport and the mountain's name go through our
+  server to Strava. Our server does not store or log the day. With the account it keeps only Strava's key (`strava` table:
+  access and refresh token, when the key runs out, when it was last used). Strava also sends the skier's name and picture address when connecting: not kept.
+  The permission (`activity:write`) cannot read the skier's activities. To refuse a double tap, a one-way code of the day's number is
+  kept in `limits` for two minutes.
+- **Deleted:** on "Disconnect Strava" and with the account (both also end it at Strava), when Strava refuses the key, and after 29 days
+  without use. An "under 13" answer disconnects too, before the account is signed out. The app says the key is deleted when the
+  skier disconnects, not after a refusal or 29 unused days. A day already sent is deleted by the skier in Strava.
+- **Apple Health** (iPhone app): a workout with start, end, downhill distance and route is written on the phone. Nothing comes
+  to us, and no health data is read, used for advertising or shared.
+- On the phone the saved day remembers when it was sent.
+
 ## Ski-day feedback ("How was it?", added for #9)
 
 Optional, never pre-filled, and not tied to the map-help switch: each answer is the person's own choice.
@@ -367,7 +382,7 @@ App functionality; Name and Other User Content cover the display name and the lo
 The terms (dated 2026-12-13, `TERMS_V`) say that directions in a group follow its creator's pass. For groups, store answers and `ios-beta/PrivacyInfo.xcprivacy` stayed
 as they were: email, name, location, user ID and other user content were already declared as linked.
 
-## Powder alerts (#1020, 2026-12-29)
+## Powder alerts (#1020, 2026-12-29; phone apps #1057)
 
 Opt-in, for pass holders, never pre-ticked. The choices (mountains, amount of snow, what was already told) stay on the
 phone, and so does the check when the app is opened. Only while the second switch, "Notification the evening before", is on
@@ -378,11 +393,15 @@ account, when the address stops working, and when the pass has ended (at the nex
 Switched off without signal, the phone asks again until the server has answered. The browser maker's push service
 (Google, Apple, Mozilla or Microsoft) delivers the message: it sees the address, time and size, not the encrypted content.
 
-**To do before the release with #1020:** the privacy policy must list this record and those four services
-(`public/legal/privacy.html`: the "Account" row, "Who else receives data", the choices list; it now also says the forecast
-watchlist stays on the phone, which is not so for mountains picked for a notification). `docs/DATA_PROTECTION_ASSESSMENT.md` says "no notifications to come back"
-under Minors: reword it. The phone apps send none of this, so the store answers and the iPhone's manifest stay as they are
-until notifications are built there.
+**In the phone apps (#1057, 2026-12-30): applies once an owner has switched it on** (`docs/POWDER_ALERTS.md`, "The phone apps");
+until then the apps send none of this. The same record, with Apple's or Google's device token as the address, plus the text
+the message is made from: title and sentence in the app's language, language, units and the picked mountains' names. Same
+switch, same deletion; the token also goes when Apple or Google says it is dead. Apple (APNs) or Google (Firebase Cloud
+Messaging) delivers the message and can read it: mountain, snow, day. No position. On Android, Google's messaging library is in
+the app only then; it makes its address when the skier switches the notification on, not before. Google Analytics is not in it.
+
+The privacy policy lists all of this, website and apps, as applying from the day it is switched on. The store answers change on
+that day: `docs/STORE_RELEASE.md`, "When notifications are switched on".
 
 ## Groups
 
@@ -514,6 +533,7 @@ An audit of iPhone build 721 checked every data flow against Apple's definitions
   request URLs, including a forecast pin's position, for a few days.
 - **To do before the release with #1015:** the totals shown to a group are ski stats that leave the phone. The privacy
   policy, the terms ("Your ski days, their tracks, stats and replays … stay on your phone"), the store answers (Apple: Fitness; Google: Physical activity) and the manifest still say they never do. (The "Your data" card in the app, text 710, already says it.)
+- **To do before Strava is switched on (#1056):** the same terms line and store answers (`docs/STORE_RELEASE.md`, "Strava").
 - Any new data the app sends must update the privacy policy, this file, the store answers and the manifest together.
 - The terms carry Apple's required route-guidance notice (Developer Program License Agreement 3.3.3) and Apple's minimum
   licence terms (section 4a). `docs/APP_STORE_EULA.txt` is the same text for App Store Connect's custom licence box;

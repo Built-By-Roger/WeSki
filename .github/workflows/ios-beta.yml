@@ -33,6 +33,9 @@ jobs:
     # The signing secrets are only given to runs on main and v* tags; a hand run on another branch builds without them (#324).
     environment: ${{ (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && 'production' || '' }}
     timeout-minutes: 35
+    env:
+      # powder alerts as notifications (#1057): the repository variable an owner sets to "on" (docs/POWDER_ALERTS.md)
+      PHONE_PUSH: ${{ vars.PHONE_PUSH }}
     # One build and upload at a time. Only this job is serialised here, so a new release's build does not wait behind
     # the previous run's distribute job (which can poll Apple for up to 40 minutes); that job has its own group.
     concurrency:
@@ -51,6 +54,8 @@ jobs:
       - name: Package the free beta and configure Xcode
         env:
           APP_VERSION: ${{ needs.version.outputs.version }}
+          # "on" puts "Save to Apple Health" in the app (#1056): only after the steps in docs/STRAVA_AND_HEALTH.md
+          APPLE_HEALTH: ${{ vars.APPLE_HEALTH }}
         run: |
           npm ci --prefix ios-beta --no-audit --no-fund
           node ios-beta/prepare.mjs
@@ -154,6 +159,9 @@ jobs:
                   carried = plistlib.loads(Path(os.environ['PROFILE_PLIST']).read_bytes()).get('Entitlements', {})
                   wanted = plistlib.loads(Path('ios/App/App/App.entitlements').read_bytes())
                   kept = {k: v for k, v in wanted.items() if k in carried}
+                  # asked for on purpose (the switch APPLE_HEALTH, #1056), so a button that cannot work is not shipped
+                  if 'com.apple.developer.healthkit' in wanted and 'com.apple.developer.healthkit' not in carried:
+                      raise SystemExit('APPLE_HEALTH is on, but the provisioning profile has no HealthKit capability: see docs/STRAVA_AND_HEALTH.md, or remove the variable APPLE_HEALTH')
                   for k in wanted:
                       if k not in carried:
                           print(f'::warning::The provisioning profile has no {k} capability: it is off in this build')

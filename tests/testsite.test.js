@@ -216,6 +216,7 @@ describe('which server answers', () => {
     expect(weatherRoute('POST', '/api/weather')).toBe(false);
     expect(weatherRoute('GET', '/api/resort-status')).toBe(false);
     expect(weatherRoute('GET', '/api/lift-status/stratton')).toBe(true);   // #656: the resort's public feed only
+    expect(weatherRoute('GET', '/api/avalanche/zermatt')).toBe(true);   // #1055
     expect((await setup().call('/api/weather?lat=1')).status).toBe(400);
     expect(asked(f).some((u) => new URL(u).hostname === 'skiwithme.builtbyroger.app')).toBe(false);
     const env = weatherEnv({ MAPS: 1, ASSETS: 2, RESORTLOG: 3, IP_SALT: 'x', FORECASTHIST: 4, ACCOUNTS: 5 });

@@ -157,7 +157,7 @@ describe('going live only with a release', () => {
     for (const [f, script] of [['ios-beta.yml', 'configure.py'], ['android-beta.yml', 'configure_android.py']]) {
       const { jobs } = read(f);
       expect(jobs.version).toContain('    outputs:\n      version: ${{ steps.version.outputs.version }}\n');
-      expect(jobs.build).toContain(`        env:\n          APP_VERSION: \${{ needs.version.outputs.version }}\n        run: |\n`);
+      expect(jobs.build).toMatch(/ {8}env:\n {10}APP_VERSION: \$\{\{ needs\.version\.outputs\.version \}\}\n(?: {10}.*\n)* {8}run: \|\n/);
       const code = readFileSync(`ios-beta/${script}`, 'utf8');
       expect(code).toContain('os.environ["APP_VERSION"]');
       expect(code).not.toMatch(/(?:VERSION_NAME = |ShortVersionString": )["']/);

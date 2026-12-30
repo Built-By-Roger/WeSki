@@ -4,14 +4,15 @@ A pass holder picks mountains from their Forecast list and an amount of new snow
 mountain gets at least that much by the next morning, they are told once, the evening before.
 
 Code: the rule `src/powder.js` (shared by the phone and the server), the screen `src/forecast/powderscreen.js`, the
-phone's side `src/powderalerts.js`, the server's side `worker/powder.js`, the message sender `worker/webpush.js`.
+phone's side `src/powderalerts.js`, the server's side `worker/powder.js`, the message senders `worker/webpush.js` (browsers) and
+`worker/apppush.js` (the phone apps, issue #1057), the apps' own part `phonePush` in `ios-beta/native.js`.
 
 ## Two steps, both off until switched on
 
 1. **Alerts in the app** (works today, no outside account, no sign-in needed beyond the pass). When SkiWithMe is opened
    on the start screen, the phone checks the picked mountains and shows one line at the top. The choices stay on the
    phone; nothing about them is sent or stored on the server.
-2. **A notification in the evening** (web push). A second switch, shown only when the server has its key and the
+2. **A notification in the evening** (web push; in the phone apps, their own notifications). A second switch, shown only when the server has its key and the
    browser can do it. Only switching it on asks for the phone's notification permission. It needs a signed-in account.
    While it is on, the line in the app is not shown, so nobody hears the same thing twice.
 
@@ -22,12 +23,44 @@ With no key the second switch is not there, and the rest works.
 | Website in Chrome, Edge, Firefox (computer or Android) | yes | yes, once the key is set |
 | Website on an iPhone, added to the home screen (iOS 16.4 or later) | yes | yes, once the key is set |
 | Website on an iPhone in Safari, not added | yes | no: the screen says to add it to the home screen |
-| iPhone app, Android app | yes | no: see "The phone apps" |
+| iPhone app, Android app | yes | yes, once built with it and its key is set: see "The phone apps" |
 
 Nothing here was tried on a real phone.
 
 **The bell** on every listed mountain in the Forecast, and in its day view, does the same as ticking it: red with a slash
 is off, filled is on. With the alerts off, tapping one switches them on for that mountain only.
+
+## How the phone apps are told, and why this way (issue #1057)
+
+Two ways were compared:
+
+- **(a) The server sends** (built): the same evening job hands the message to Apple (APNs) or Google (FCM). It is as fresh as the
+  forecast on the server, whether or not the app was opened. It needs keys only an owner can make and an address of the phone
+  on the server while it is on.
+- **(b) The app plans a message itself** from the forecast it has: no keys and nothing stored, but only as fresh as the last time
+  the app was opened. Phones run apps in the background when they like, not at 18:00. Someone who has not opened the app for
+  three days, the very person a powder alert is for, would hear nothing, or something from an old forecast. Not built, not even
+  as a stand-in until the keys exist: the line at the start of the app already says the same to someone who opens it.
+
+**Can a Cloudflare Worker reach Apple?** Apple only takes HTTP/2. Cloudflare's documents do not say which version a Worker's
+`fetch` uses. Cloudflare's lead engineer of the Workers runtime says that requests of a deployed Worker go out through
+Cloudflare's own proxies, which apparently change to HTTP/2 ([workerd #4841](https://github.com/cloudflare/workerd/issues/4841),
+August 2025), and Cloudflare speaks HTTP/2 to servers that offer it
+([HTTP/2 to origin](https://developers.cloudflare.com/speed/optimization/protocol/http2-to-origin/)). Other projects report it
+working. On a developer's own computer (`wrangler dev`) it does **not** work. So the first real message to an iPhone is the
+real proof; if it fails, the log line "powder alerts" shows `later` for every iPhone, and nothing else is affected. A key
+Apple or Google does not accept also gives `later`, and a log line "does not accept our key" with the reason. Google's
+service takes ordinary requests.
+
+**Apple's sign-in token** may be renewed at most every 20 minutes and is good for an hour, so `Accounts` keeps one for 40 minutes
+and every mountain of the evening uses it (`powder_apns`).
+
+**The build switch.** `PHONE_PUSH` = `on` (a GitHub repository variable) makes `ios-beta/prepare.mjs` add the Capacitor plugin,
+`configure.py` the entitlement and the hand-over of the phone's address, `configure_android.py` the icon. Without it the plugin is
+not in the app at all. For Android the variable counts only when the secret `GOOGLE_SERVICES_JSON` is there too. For the iPhone
+the signing step leaves the entitlement out, with a warning, when the profile does not carry it; the app then works, but
+switching notifications on would say "That did not work". The switch also needs the server's key for that app (`pushApps` in
+`/api/config`).
 
 ## The rule
 
@@ -60,14 +93,15 @@ that are not done yet, and handles at most 8 (`MOUNTAINS_PER_RUN`), those waitin
    keeper does) and the mountain waits for the next run.
 2. It works out the snow and asks `Accounts` who is to be told. Accounts whose pass has ended are not told, and their
    record is deleted (the app registers again when it is opened with a pass).
-3. It sends at most 40 messages (`MESSAGES_PER_CALL`), then the mountain waits for the next run if more people are left.
+3. It sends at most 40 messages (`MESSAGES_PER_CALL`), to browsers and apps together, plus one request for Google's access token, then the mountain waits for the next run if more people are left.
 
 That is room for about 288 mountains in one time zone and 1,440 followers of one mountain each evening. With nobody
 following anything, a run costs one small question to `Accounts`; without the key it costs nothing.
 
 A follower is marked as told before the message goes out. If the push service is busy or does not answer, the mark is
 taken back and it is tried again until 21:00, after everyone who has not had a turn. If it says the address no longer
-exists, or the browser's key cannot be used, the record is deleted.
+exists, or the browser's key cannot be used, the record is deleted: for the apps, Apple's 410, `BadDeviceToken`,
+`DeviceTokenNotForTopic` and Google's `UNREGISTERED`, `SENDER_ID_MISMATCH`.
 
 A phone that was off gets the message until 9:00. On the day itself, by the mountain's date, it says "by this morning".
 
@@ -76,7 +110,11 @@ A phone that was off gets the message until 9:00. On the day itself, by the moun
 On the server, only while the evening notification is on, one record per signed-in device (`powder` and `powder_follow`
 in `Accounts`): the address and two keys the browser gave for its notifications, the amount, the ids of the picked
 mountains (each with its own amount where one was set), and for each the last morning that reached the amount. `powder_resorts` holds mountain ids only, no person.
-No position, no language, no time zone, no log of messages.
+No position, no time zone, no log of messages, and for a browser no language.
+
+For a phone app the address is Apple's or Google's device token, without keys, and the record also has the text the message is
+made from: title and sentence in the app's language, the language, the units and the picked mountains' names as the app shows
+them (`words`). The phone shows such a message without starting the app, so the server has to write it.
 
 Deleted when the switch or the alerts are turned off, the device is signed out (by anyone or by the two-device limit), the account is
 deleted, the browser's address stops working, or the pass has ended: at the next start of the app, on an evening with
@@ -93,6 +131,11 @@ The browser maker's push service (Google, Apple, Mozilla or Microsoft, whichever
 the device's push address, the time and the size. The server only sends to those four (`pushHost` in `worker/webpush.js`),
 so a made-up address cannot make it call another site.
 
+To the phone apps the message goes through Apple or Google as readable text: the mountain's name, the snow and the day ("by 9 am
+on Monday", never "tomorrow", because a phone that was off may show it after midnight), and the mountain's id and the date for
+the tap, which opens that mountain's day in the Forecast. The screen says that Apple or Google can read it. Each mountain is its own
+message; Apple keeps only one for a phone that is off.
+
 ## What the owner must do
 
 **Website:** make the key once. On a computer signed in to Cloudflare with wrangler, in this repository:
@@ -100,30 +143,46 @@ so a made-up address cannot make it call another site.
 No account and no payment. Do not make it again later: every notification switched on before would stop working. The
 option shows from the next start of the app.
 
-**Before the release that carries this:** the privacy policy must say what is stored and who delivers the messages (see
-`docs/PRIVACY_DATA.md`, "Powder alerts").
+**Privacy policy:** it says what is stored and who delivers the messages, as applying from the day it is switched on.
 
-### The phone apps
+### The phone apps (issue #1057)
 
-They show the line in the app. Evening notifications inside them are not built, because they need keys only the
-owners can make. For each, once the owners want it:
+Built, and off. Nothing below can break a release: a step left out only keeps the switch hidden. Order: privacy first, the
+keys, the build switch, a release. The iPhone and Android parts do not need each other.
+
+**First, once:** publish nothing with this on before the privacy texts are read (`public/legal/privacy.html`, marked "from the
+day they are switched on"; the store answers in `docs/STORE_RELEASE.md`, "When notifications are switched on").
 
 **iPhone app**
-1. Apple Developer → Certificates, Identifiers & Profiles → Identifiers → the app: switch on "Push Notifications", then
-   renew the provisioning profile the build uses.
-2. Keys → "+" → Apple Push Notifications service (APNs): download the `.p8` file (possible once). Add it as a Worker
-   secret with its key id. Never put it in the repository.
-3. Then to build: the Capacitor push plugin and the push entitlement in `ios-beta/`, a sender for Apple's service beside
-   `worker/webpush.js`, and "Device ID" in the App Store privacy answers.
+1. developer.apple.com → Account → Certificates, Identifiers & Profiles → **Identifiers** → `app.builtbyroger.skiwithme` →
+   tick **Push Notifications** → Save.
+2. **Profiles** → the App Store profile the build uses → Edit → Save → Download. Replace the GitHub secret
+   `IOS_PROFILE_BASE64` with it, the same way as before.
+3. **Keys** → "+" → any name → tick **Apple Push Notifications service (APNs)** → Configure: Production (or Sandbox &
+   Production), team-scoped → Register → **Download** the `.p8` file (possible only once; keep it somewhere safe). Note the
+   Key ID there, and the Team ID (top right, or Membership details).
+4. Cloudflare → Workers & Pages → skiwithme → Settings → Variables and Secrets → Add, type **Secret**, three times:
+   `APNS_KEY` (the whole text of the `.p8` file, opened in a text editor), `APNS_KEY_ID`, `APNS_TEAM_ID`.
 
 **Android app**
-1. Firebase console (free): make a project, add an Android app with the app's package name, download
-   `google-services.json`.
-2. Project settings → Service accounts → generate a key. Add it as a Worker secret. Never put it in the repository.
-3. Then to build: the same plugin with that file in `ios-beta/`'s Android build, a sender for Firebase, the Android 13
-   notification permission, Google on the list of who receives data, and the Data safety answers.
+1. console.firebase.google.com (free) → Create a project (Google Analytics: **off**) → Add app → Android → package name
+   `app.builtbyroger.skiwithme` → Register → download `google-services.json`.
+2. GitHub → the repository → Settings → Environments → production → Add environment secret `GOOGLE_SERVICES_JSON`: the whole
+   text of that file.
+3. Firebase → Project settings → **Service accounts** → Generate new private key. The whole text of that file goes into
+   Cloudflare as the secret `FCM_KEY` (as in step 4 above). It is a real secret: delete the downloaded file afterwards.
+
+**Both:** GitHub → Settings → Secrets and variables → Actions → **Variables** → New repository variable `PHONE_PUSH` with the
+value `on`. The next release builds the apps with notifications. Then look on a real phone: Forecast → Powder alerts shows
+"Notification the evening before".
+
+**Switching it off again:** delete the Cloudflare secrets of that app: its switch disappears at the next start of the app and the
+phone asks the server to delete its record. A build without it: delete `PHONE_PUSH`, then a release.
 
 ## Trying it
+
+Apple's and Google's sending has only been tested against made-up answers (`tests/powder-server.test.js`,
+`tests/phone-push.test.js`): no message was ever sent, and no phone app was built or tried with it.
 
 The line in the app can be tried on the test site. The evening notification cannot: the test site has no scheduled jobs
 and no forecast stores (`docs/DEVELOPMENT_PROCESS.md`), so it never offers the switch. `tests/powder*.test.js` run the

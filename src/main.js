@@ -12,6 +12,7 @@ import { liftWaits, waitRows, currentWaits, waitJustNow, liftKey } from './waits
 import { Router, suggestMeetingPoint, DIFF_NAMES, TOLERANCE, GRADE_NAMES } from './routing.js';
 import { loadLiveStatus, matchLive, shutIds, counts as liveCounts, STATE_LABEL, STATES, liveLocalTime } from './livestatus.js';
 import { getOff, Guide, Speaker } from './voice.js';
+import { speedScale, speedColour } from './speedcolour.js';
 import { Tracker, LiftSense, computeStats, smoothSpeed, ST } from './tracker.js';
 import { MotionLock } from './motionlock.js';
 import { TEST_TOOLS, savedTestMode, savedSimFree, savedFullLandscape } from './testtools.js';
@@ -22,6 +23,7 @@ import { pocketOffered, removePocket } from './pocket.js';
 import { inPhoneApp } from './platform.js';
 import { createDayVideo, dayPath } from './dayvideo.js';
 import { createDayFiles } from './dayfilesui.js';
+import { createSendDay } from './sendday.js';
 import { ticksDue } from './ticks.js';
 import { closeDay } from './dayend.js';
 import { goodDay, markAsked, noteLaunch, readRate, shouldAsk, writeRate } from './rateprompt.js';
@@ -37,6 +39,8 @@ import { regionChoices, groupsOf, stateOn, toggleRegion, regionSummary, placeMat
 import PASSES from './passes.json';
 import { foldInfo } from './infofold.js';
 import { radarCard, paintRadar, toggleRadar } from './radarview.js';
+import { avalancheSlot, onAvalancheDrawn } from './avalanche.js';
+import { webcamLink } from './webcams.js';
 import { GroupClient, createGroup, createFamilyGroup, childCode } from './group.js';
 import { qrSvg } from './qr.js';
 import { FAMILY_NOTICE, FAMILY_NOTICE_V } from './familynotice.js';
@@ -205,7 +209,7 @@ function settingsArrived(keys) {
   for (const [k, f] of [['units', 'units'], ['maxDiff', 'maxDiff'], ['uphill', 'uphill'], ['voice', 'voice'], ['unofficial', 'unofficial'], ['showFps', 'showFps'], ['fps120', 'fps120'], ['smoothEdges', 'smooth'], ['landscape', 'landscape']]) {
     if (has(k)) S[f] = prefs.get(k, S[f]);
   }
-  if (has('units')) S.map?.setUnits(S.units);
+  if (has('units')) showUnits();
   if (has('fps120') && S.map) S.map.maxFps = S.fps120 ? 120 : 60;
   if (has('showFps')) fpsReadout();
   if (has('theme')) applyTheme(prefs.get('theme', 'dark'));
@@ -296,6 +300,13 @@ const dayFiles = createDayFiles({
   sessions, places: () => PLACES, here: () => (S.place && S.resort && S.geo ? { id: S.place.id, geo: S.geo, resort: S.resort } : null), inApp: inPhoneApp(),
   saved: () => { S.allDays = null; return loadHistory(); }, redraw: () => { if (S.sheet === 'history' || S.sheet === 'session') renderSheet(); },
   toast: (m) => toast(m, 5000), modal: (html) => showModal(/* safe: made in src/dayfilesui.js */ html), closeModal: () => hideModal(), fmtDate: (x) => fmtDay(x),
+});
+// One saved day to Strava or Apple Health (#1056)
+const sendDay = createSendDay({
+  sessions, place: (s) => dayFiles.place(s), acct, saved: () => { S.allDays = null; return loadHistory(); },
+  redraw: () => { if (S.sheet === 'history' || S.sheet === 'session') renderSheet(); }, toast: (m) => toast(m, 6000),
+  modal: (html) => showModal(/* safe: made in src/sendday.js */ html), closeModal: () => hideModal(), signIn: () => openSheet('pass'),
+  rides: () => parseLook(S.profile.avatar).ride, native: () => window.SkiWithMeStrava || null, health: () => window.SkiWithMeHealth || null,
 });
 /** Settings that belong to one mountain (closures, saved routes, tracks...) are stored per resort. */
 const pkey = (k) => `${k}:${S.place.id}`;
@@ -567,7 +578,7 @@ async function boot() {
   if (inPhoneApp()) noteLaunch();   // the first app start never asks for a rating (src/rateprompt.js)
   prefs.set('simFree', false);   // older versions kept the simulation on between launches
   acct.setSimFree(S.simFree);
-  const acctReady = acct.loadConfig().then(() => acct.refreshMe()).then(() => { acct.syncConsent(TERMS_V).catch(() => {}); settingSync.sync().catch(() => {}); tidyMaps(); watchPassEnd(); renderAcctChip(); if (S.sheet === 'more' || S.sheet === 'pass') renderSheet(); powder.sync().catch(() => {}); });
+  const acctReady = S.acctReady = acct.loadConfig().then(() => acct.refreshMe()).then(() => { acct.syncConsent(TERMS_V).catch(() => {}); settingSync.sync().catch(() => {}); tidyMaps(); watchPassEnd(); renderAcctChip(); if (S.sheet === 'more' || S.sheet === 'pass') renderSheet(); powder.sync().catch(() => {}); });
   {
     const q = new URLSearchParams(location.search);
     if (q.has('signedin') || q.has('signin')) {
@@ -583,6 +594,15 @@ async function boot() {
       acctReady.then(() => acct.finishHandoff(auth)).then((r) => { if (r.ok && acct.account()?.linkOffer) openSheet('pass'); return afterProvider(r, r.ways ? 'add' : 'in'); }).catch(() => toast('Check your connection and try again.'));
     }
   }
+  // back from Strava on the website (#1056)
+  {
+    const q = new URLSearchParams(location.search), code = q.get('strava'), state = q.get('st');
+    if (code) {
+      q.delete('strava'); q.delete('st');
+      history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : ''));
+      acctReady.then(() => sendDay.finish(code, state)).catch(() => toast(t('Check your connection and try again.')));
+    }
+  }
   // the child code from a parent's QR code, scanned with the phone's camera (#534)
   const kidLink = childCode(new URLSearchParams(location.search).get('child'));
   if (kidLink) history.replaceState(null, '', location.pathname);
@@ -591,7 +611,7 @@ async function boot() {
   // opened from a powder notification (public/sw.js): the Forecast, over the start screen or the map
   const q = new URLSearchParams(location.search), alertTap = q.get('open') === 'forecast';
   if (alertTap) history.replaceState(null, '', location.pathname);
-  const showAlert = () => { if (alertTap) acctReady.catch(() => {}).then(openForecastFromAlert); };
+  const showAlert = () => { if (alertTap) acctReady.catch(() => {}).then(() => openForecastFromAlert()); };
   // Straight to the map when rejoining a group (you're mid-ski-day) or when asked to skip.
   const back = takeReopen(), saved = reopened(prefs.get('group', null), !!back);
   if (saved) prefs.set('group', saved);
@@ -1387,8 +1407,9 @@ const fcHost = {
 };
 // powder alerts (#1020): src/powderalerts.js. The line at the top of the start screen, and the evening notification.
 const powder = createPowder({
-  prefs, units: () => S.units, pass: () => acct.hasPass(), signedIn: () => acct.signedIn(), known: () => acct.accountKnown(), pushKey: () => acct.config().push || null,
-  supported: () => !IN_APP && !!updates && 'PushManager' in window && 'Notification' in window,
+  prefs, units: () => S.units, pass: () => acct.hasPass(), signedIn: () => acct.signedIn(), known: () => acct.accountKnown(), native: window.SkiWithMePush,
+  pushKey: () => (IN_APP ? !!acct.config().pushApps?.[window.SkiWithMePush?.platform] : acct.config().push || null),
+  supported: () => (IN_APP ? !!window.SkiWithMePush : !!updates && 'PushManager' in window && 'Notification' in window),
   post: (url, body) => acct.postJson(url, body),
   list: () => loadList(prefs).filter((r) => !r.pin && canForecast(r)),
   load: async (r) => { const place = forecastPoints(r), weather = await loadWeather(place, false, { allowStale: true }); return { weather, history: await loadSnowHistory(place) }; },
@@ -1407,10 +1428,12 @@ function showPowderBar(alerts) {
     <button class="up-go" data-act="powder-open">${esc(t('Forecast'))}</button><button class="up-x" data-act="powder-close" aria-label="${esc(t('Close'))}">✕</button>`;
   $('#start').appendChild(el);   // goes away with the start screen: never over the map
 }
-function openForecastFromAlert() {
+/** at: {id, day} of the mountain and morning a phone app's notification was about; its day view opens, or the calendar once that day is over. */
+function openForecastFromAlert(at) {
   $('#powder-bar')?.remove();
   if (!isHidden('#start')) { $('#sheet').classList.add('over-start'); forecastHere(null); }
-  openSheet('forecast');
+  if (at?.id && at.day >= new Date(Date.now() - 864e5).toISOString().slice(0, 10)) openSheet('fcday', { id: at.id, date: at.day });
+  else openSheet('forecast');
 }
 // a tapped notification while the app is open (public/sw.js); not over directions or a pop-up
 if (updates) navigator.serviceWorker.addEventListener('message', (e) => { if (e.data === 'weski:forecast' && isHidden('#modal') && !S.nav) openForecastFromAlert(); });
@@ -1682,7 +1705,10 @@ document.addEventListener('click', (e) => {
 }, true);
 
 catchJoinLink();
-boot().then(openJoinLink);
+const booted = boot();
+booted.then(openJoinLink);
+// a tapped notification in the phone apps (#1057, ios-beta/native.js), also the one that started the app
+window.SkiWithMePush?.onTap((at) => booted.then(() => S.acctReady).catch(() => {}).then(() => { if (isHidden('#modal') && !S.nav) openForecastFromAlert(at); }));
 
 /** Shown when tracking starts on the website (unless switched off): the screen has to stay on, pocket mode helps. */
 function trackNotice() {
@@ -1814,9 +1840,13 @@ async function stopUnder13() {
   prefs.set('contrib', null); prefs.set('contribW', false);
   // a child in their parent's family group stays in it: the parent agreed to that (#534)
   if (!prefs.get('group', null)?.kid) { prefs.set('group', null); if (S.group) await leaveGroup(false).catch(() => {}); }
-  if (acct.signedIn()) { await acct.signOut().catch(() => {}); await afterPassChange().catch(() => {}); }
+  if (!acct.signedIn()) return;
+  // only a signed-in account can delete its Strava key (#1056): when that did not get through, stay signed in for the next try
+  const r = await acct.postJson('/api/strava/disconnect').catch(() => null);
+  if (r && r.status < 500) await acct.signOut().catch(() => {});
+  await afterPassChange().catch(() => {}); renderSheet();
 }
-/** Signing out needs a signal: an "under 13" given without one is finished at the next start, once the account is known. */
+/** Both need a signal: an "under 13" given without one is finished at the next start, once the account is known. */
 async function finishUnder13() { if (prefs.get('ageGate', null) === 'under' && acct.signedIn()) await stopUnder13(); }
 /** True when the person may go on; otherwise asks (then calls `then` if 13 or over) or explains, and returns false. */
 function ageOk(then) {
@@ -1846,6 +1876,7 @@ function askBirthYear(then) {
 function ageRefused() {
   showModal(`<div class="modal-box agegate"><button class="x" data-act="modal-cancel" aria-label="Close">✕</button>
     <h2>${t('Ask a parent or guardian')}</h2><p>${t('Accounts, groups and sending things to SkiWithMe are for people 13 and over. You can still look at the map with a parent or guardian.')}</p>
+    <p>${t('A parent or guardian can add you to a family group: they create a group with “{0}” switched on and tap “{1}”. Then scan the QR code it shows, or type that code under “{2}”.', t('This group includes a child under 13'), t('Add a child'), t('Join Group'))}</p>
     <button class="btn" data-act="modal-cancel">OK</button></div>`);
 }
 
@@ -2779,6 +2810,7 @@ function renderAcctChip() {
   }
 }
 
+onAvalancheDrawn(() => foldInfo($('#sheet-body')));
 function renderSheet() {
   renderAcctChip();
   if (!S.sheet) return;
@@ -3062,7 +3094,7 @@ function sheetHistory() {
   if (!S.historyLoaded) { loadHistory(); return ['Your ski days', '<p class="sub">Loading…</p>']; }
   const loose = prefs.get(pkey('routes'), []);
   const looseHtml = loose.length ? `<div class="card"><h3>Recent directions</h3>${loose.slice().reverse().map((r, k) => routeRow(r, 'loose', loose.length - 1 - k)).join('')}</div>` : '';
-  const elsewhere = /* safe: made in src/dayfilesui.js */ dayFiles.card(list.length + S.historyElsewhere > 0) + (S.historyElsewhere ? `<p class="note">${+S.historyElsewhere} saved day${S.historyElsewhere > 1 ? 's' : ''} at other resorts: open that resort to see ${S.historyElsewhere > 1 ? 'them' : 'it'}.</p>` : '');
+  const elsewhere = /* safe: made in src/dayfilesui.js */ dayFiles.card(list.length + S.historyElsewhere > 0) + /* safe: made in src/sendday.js */ sendDay.card() + (S.historyElsewhere ? `<p class="note">${+S.historyElsewhere} saved day${S.historyElsewhere > 1 ? 's' : ''} at other resorts: open that resort to see ${S.historyElsewhere > 1 ? 'them' : 'it'}.</p>` : '');
   // The welcome screen, with its own Start tracking button, only shows before the first saved day at this mountain.
   if (!list.length) {
     return ['Your ski days', `<div class="empty">${FIRST_DAY}<h3>Your first ski day<br>starts here</h3><p>Finish a tracking session to save your runs and replay them.</p>
@@ -3115,6 +3147,7 @@ function sheetSession(id) {
     ${liftLines(s)}
     <div class="card"><h3>Runs</h3>${runs || '<p class="sub">No complete runs in this session.</p>'}</div>
     ${routes ? `<div class="card"><h3>Routes</h3>${routes}</div>` : ''}
+    ${/* safe: made in src/sendday.js */ sendDay.buttons(s)}
     ${/* safe: made in src/dayfilesui.js */ dayFiles.exportButton(s.id)}
     <button class="btn alt" data-act="tab" data-tab="history">Back to history</button>
     <button class="btn danger" data-act="delete-session" data-id="${esc(s.id)}">Delete session</button>`];
@@ -3918,8 +3951,10 @@ function radarCold(hours) {
 function sheetWeather() {
   const T = 'Mountain weather';
   const wx = S.wx || {};
-  if (wx.error) return [T, `<div class="card"><p class="sub">${esc(wx.error)}</p><button class="btn alt" data-act="wx-refresh">Try again</button></div>`];
-  if (!wx.data) return [T, '<div class="card"><p class="sub">Loading the forecast…</p></div>'];
+  // free for everyone and there even when the weather service is not (#1055)
+  const avalanche = /* safe: escapes every value (src/avalanche.js) */ avalancheSlot(S.place, { height: fmtVert, locale: locale() }), cams = /* safe: escapes the address (src/webcams.js) */ webcamLink(S.place?.id);
+  if (wx.error) return [T, `<div class="card"><p class="sub">${esc(wx.error)}</p><button class="btn alt" data-act="wx-refresh">Try again</button></div>${avalanche}${cams}`];
+  if (!wx.data) return [T, `<div class="card"><p class="sub">Loading the forecast…</p></div>${avalanche}${cams}`];
   const { summit, base, at, stale } = wx.data;
   const atBase = S.wxSite === 'base', week = S.wxView === 'week';
   const s = atBase ? base : summit, other = atBase ? summit : base, where = atBase ? 'base' : 'summit';
@@ -3937,7 +3972,7 @@ function sheetWeather() {
       const n = skiNotes(day(i), null, fmtSnow)[0];
       return `<div class="wx-day"><b class="dn">${dayLabel(t, i)}</b><i>${emo(describeCode(d.weather_code[i])[1])}</i><span class="tt">${fmtTemp(d.temperature_2m_min[i])} / ${fmtTemp(d.temperature_2m_max[i])}</span><span class="sn ${d.snowfall_sum[i] >= 5 ? 'pow' : ''}">❄ ${fmtSnow(d.snowfall_sum[i] || 0)}</span><span class="wd">${fmtWind(d.wind_gusts_10m_max[i])} ${speedUnit()}</span><small class="${esc(n[0])}">${esc(describeCode(d.weather_code[i])[0])}${d.rain_sum[i] >= 1 ? ' · rain' : ''}${d.precipitation_probability_max[i] != null ? ` · ${+d.precipitation_probability_max[i]}% precip` : ''} · feels ${fmtTemp(d.apparent_temperature_min[i])} at coldest${n[0] !== 'good' || d.snowfall_sum[i] >= 5 ? ' · ' + esc(n[1].split(':')[0].split(' — ')[0]) : ''}</small></div>`;
     }).join('');
-    return [T, `${segs}<div class="card"><h3>7-day ski forecast (${where})</h3><div class="wx-head"><span>Day</span><span>Low / High</span><span>Snow</span><span>Gust</span></div>${rows}</div>${foot}`];
+    return [T, `${segs}<div class="card"><h3>7-day ski forecast (${where})</h3><div class="wx-head"><span>Day</span><span>Low / High</span><span>Snow</span><span>Gust</span></div>${rows}</div>${avalanche}${cams}${foot}`];
   }
   const hours = h.time.slice(hi, hi + 12).map((t, k) => {
     const i = hi + k;
@@ -3959,7 +3994,7 @@ function sheetWeather() {
       <div><b>${frz != null ? unitSplit(fmtVert(frz)) : '–'}</b><span>Freezing level</span></div>
       <div><b>${esc(c.cloud_cover)}<small>%</small></b><span>Cloud cover</span></div></div>` : ''}</div>
     <p class="wx-sun">Sunrise ${hourLabelFull(d.sunrise[0])} · Sunset ${hourLabelFull(d.sunset[0])}</p>
-    ${foot}`];
+    ${avalanche}${cams}${foot}`];
 }
 const hourLabelFull = (iso) => { const h = +iso.slice(11, 13); return `${h % 12 || 12}:${esc(iso.slice(14, 16))} ${h < 12 ? 'am' : 'pm'}`; };
 
@@ -3972,15 +4007,29 @@ function startReplay(s, runIdx) {
   closeSheet();
   S.player = { pts, i: 0, t: pts[0][0], playing: true, rate: 20, label: runIdx != null ? `Run ${runIdx + 1}` : fmtDate(s.start), sid: s.id };
   document.body.classList.add('playing');
-  S.map.setTrack(pts);
+  S.map.setTrack(pts, imp() ? 'mph' : 'kmh');
   const flat = [];
   for (const p of pts) if (S.geo.inBounds(p[1], p[2])) flat.push(p[1], p[2]);
   if (flat.length >= 4) S.map.fit(flat);
   $('#player').classList.remove('hidden');
-  $('#player').innerHTML = `<div class="row"><button data-act="play-toggle" id="pl-play">❚❚</button><input type="range" id="pl-seek" min="0" max="1000" value="0" /><button data-act="play-rate" id="pl-rate">20×</button><button data-act="play-close">✕</button></div><div class="info"><span id="pl-a"></span><span id="pl-b"></span></div>`;
+  $('#player').innerHTML = `<div class="row"><button data-act="play-toggle" id="pl-play">❚❚</button><input type="range" id="pl-seek" min="0" max="1000" value="0" /><button data-act="play-rate" id="pl-rate">20×</button><button data-act="play-close">✕</button></div><div class="info"><span id="pl-a"></span><span id="pl-b"></span></div>${speedBar()}`;
   S.player.last = performance.now();
   requestAnimationFrame(playFrame);
   renderChrome();
+}
+
+/** What the line's colours mean, under the replay's slider. */
+function speedBar() {
+  const { css, marks } = speedScale(imp() ? 'mph' : 'kmh');
+  return `<div class="pl-scale" aria-hidden="true"><div><i style="background:${/* safe: our own colours */ css}"></i>${marks.map((m) => `<b style="left:${+m.left}%">${esc(m.text)}</b>`).join('')}</div><span>${speedUnit()}</span></div>`;
+}
+
+/** The skier's units on the map, and in the colours and scale of a replay that is running. */
+function showUnits() {
+  S.map?.setUnits(S.units);
+  if (!S.player) return;
+  S.map.setTrack(S.player.pts, imp() ? 'mph' : 'kmh');
+  $('#player .pl-scale').outerHTML = speedBar();
 }
 
 function playFrame(now) {
@@ -4009,7 +4058,8 @@ function playFrame(now) {
   if (!P.seeking) $('#pl-seek').value = String(Math.round(((P.t - t0) / (t1 - t0 || 1)) * 1000));
   const st = b[4];
   $('#pl-a').textContent = `${P.label} · ${fmtClock(P.t)} · ${['stopped', 'skiing', 'on lift'][st]}`;
-  $('#pl-b').textContent = `${fmtSpeed(smoothSpeed(P.pts, Math.min(P.i + 1, P.pts.length - 1)))} ${speedUnit()} · ${fmtVert(b[3])}`;
+  $('#pl-b').textContent = `${fmtSpeed(sp)} ${speedUnit()} · ${fmtVert(b[3])}`;
+  $('#pl-b').style.setProperty('--sp', st === ST.SKI ? `rgb(${speedColour(sp, imp() ? 'mph' : 'kmh').map(Math.round).join(',')})` : 'transparent');
   requestAnimationFrame(playFrame);
 }
 
@@ -4221,7 +4271,9 @@ async function onClick(e) {
   if (!b) return;
   const act = b.dataset.act, d = b.dataset;
   S.navFromSheet = !!b.closest('#sheet-body');
-  if (dayFiles.act(act, d)) return;
+  // still signed in after an "under 13" when the sign-out failed: nothing goes to Strava, disconnecting stays allowed
+  if (act.startsWith('send-strava') && act !== 'send-strava-off' && prefs.get('ageGate', null) === 'under') { ageRefused(); return; }
+  if (dayFiles.act(act, d) || sendDay.act(act, d)) return;
   if (act.startsWith('fc-')) { fcUi?.onClick(b); return; }
   // a child joining with the parent's code needs no age question: the parent agreed for them (#534)
   const kidJoin = (act === 'join-group' && childCode($('#f-code')?.value)) || (act === 'start-join-go' && childCode($('#f-join')?.value));
@@ -4639,7 +4691,7 @@ async function onClick(e) {
     case 'voice': setVoice(!S.voice); break;
     case 'pocket': setPocket(true); break;
     case 'max-diff': S.maxDiff = +d.v; prefs.set('maxDiff', S.maxDiff); if (S.nav) recalcNav(true); renderSheet(); break;
-    case 'units': S.units = d.v; prefs.set('units', S.units); powder.refresh(); S.map.setUnits(S.units); renderSheet(); renderChrome(); break;
+    case 'units': S.units = d.v; prefs.set('units', S.units); powder.refresh(); showUnits(); renderSheet(); renderChrome(); break;
     case 'open-closures': S.closureQ = ''; openSheet('closures'); break;
     case 'clear-closures': setClosures(new Set()); renderSheet(); break;
     case 'download': {

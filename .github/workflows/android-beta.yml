@@ -39,6 +39,8 @@ jobs:
     timeout-minutes: 40
     env:
       HAVE_PLAY_KEY: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON != '' }}
+      # powder alerts as notifications (#1057): on once the owner has set the variable and added Firebase's file (docs/POWDER_ALERTS.md)
+      PHONE_PUSH: ${{ vars.PHONE_PUSH == 'on' && secrets.GOOGLE_SERVICES_JSON != '' && 'on' || '' }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -64,6 +66,14 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/icon-tools"
           "$RUNNER_TEMP/icon-tools/bin/pip" install Pillow
           "$RUNNER_TEMP/icon-tools/bin/python" configure_android.py
+      - name: Add Firebase's file for notifications (only once an owner has switched them on)
+        if: env.PHONE_PUSH == 'on'
+        working-directory: ios-beta/android/app
+        env:
+          SERVICES: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          printf '%s' "$SERVICES" > google-services.json
+          grep -q '"app.builtbyroger.skiwithme"' google-services.json || { echo '::error::GOOGLE_SERVICES_JSON is not the file of the app app.builtbyroger.skiwithme'; exit 1; }
       - name: Build for Android (test version anyone can install)
         working-directory: ios-beta/android
         run: |

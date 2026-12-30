@@ -87,6 +87,8 @@ input, select { font: inherit; color: inherit; }
 .btn.alt { background: var(--chip); color: var(--ink); } .btn.danger { background: var(--danger-bg); color: var(--danger-ink); } .btn.go { background: var(--green); }
 .btn.sm { display: inline-block; width: auto; padding: 7px 12px; font-size: 14px; margin: 0; border-radius: 10px; }
 .btn:disabled { opacity: .45; }
+/* Strava's own button (its brand rules: 48 px high, unchanged) */
+.strava-connect { display: block; margin: 14px auto 8px; padding: 0; border: 0; background: none; } .strava-connect img { display: block; }
 .rowf { display: flex; gap: 8px; align-items: center; } .rowf > .grow { flex: 1; min-width: 0; }
 .field { width: 100%; border: 1.5px solid var(--line2); background: var(--field); color: var(--ink); border-radius: 11px; padding: 11px 12px; font-size: 16px; -webkit-user-select: text; user-select: text; }
 .field.code { text-transform: uppercase; letter-spacing: 4px; font-weight: 700; text-align: center; }
@@ -151,8 +153,10 @@ label.lbl { display: block; font-size: 13px; font-weight: 600; color: var(--mute
 #player .row { display: flex; align-items: center; gap: 10px; }
 #player button { background: rgba(255,255,255,.16); border-radius: 10px; min-width: 42px; height: 38px; padding: 0 10px; font-weight: 700; }
 #player input[type=range] { flex: 1; accent-color: var(--amber); height: 30px; }
+#pl-b::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 50%; background: var(--sp, transparent); }
+.pl-scale { display: flex; align-items: flex-start; gap: 10px; margin-top: 6px; font-size: 12px; } .pl-scale div { position: relative; flex: 1; height: 24px; } .pl-scale i { display: block; height: 8px; border-radius: 4px; } .pl-scale b { position: absolute; top: 9px; transform: translateX(-50%); font-weight: 600; opacity: .9; } .pl-scale span { line-height: 1; opacity: .9; }
 #player .info { font-size: 13px; opacity: .9; display: flex; justify-content: space-between; margin-top: 4px; font-variant-numeric: tabular-nums; }
-body.playing #fabs { bottom: calc(var(--tabs) + 110px); }
+body.playing #fabs { bottom: calc(var(--tabs) + 142px); }
 
 #toast { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(var(--tabs) + 18px); z-index: 40; max-width: 88vw; background: rgba(20,32,44,.94); color: #fff; padding: 10px 15px; border-radius: 12px; font-size: 14px; font-weight: 500; text-align: center; box-shadow: 0 4px 18px rgba(0,0,0,.3); }
 .note { font-size: 12.5px; color: var(--muted); margin: 6px 2px; }
@@ -206,7 +210,7 @@ progress { width: 100%; height: 8px; accent-color: var(--blue); }
 .wx-day .sn { font-weight: 700; color: var(--muted); } .wx-day .sn.pow { color: var(--blue); } .wx-day .wd { color: var(--muted); font-size: 13px; min-width: 54px; text-align: right; }
 .wx-day small { grid-column: 1 / -1; color: var(--muted); font-size: 12px; } .wx-day small.warn { color: var(--warn-ink); } .wx-day small.bad { color: var(--bad-ink); }
 #navbar .warnbox.over { background: #fde3e1; color: #7a1c14; }
-#sheet-body a { color: var(--blue); }
+#sheet-body a, #modal .note a { color: var(--blue); }
 
 /* ---------- flying between globe and mountain: app chrome waits off-stage */
 #topbar, #fabs, #tabs, #navbar { transition: opacity .45s; }
@@ -425,6 +429,15 @@ body.navigating #fabs { bottom: calc(var(--tabs) + 14px); }
 .wx-foot .grow { flex: 1; min-width: 0; font-size: 13.5px; color: var(--muted); padding-right: 12px; border-right: 1px solid var(--edge2); }
 .wx-foot .grow b { display: block; color: var(--ink); font-size: 15.5px; }
 .wx-foot .btn { width: auto; margin: 0; padding: 12px 16px; font-size: 16px; }
+/* official avalanche level: the colours of the European danger scale, always with the number */
+.av-card p { margin: 6px 0; font-size: 14px; color: var(--muted); line-height: 1.4; } .av-card .av-area, .av-card .av-rule, .av-card .av-early, .av-card .av-missing p { color: var(--ink); }
+.av-one + .av-one { border-top: 1px solid var(--edge); margin-top: 10px; padding-top: 6px; }
+.av-rows { list-style: none; margin: 8px 0; padding: 0; } .av-rows li { display: flex; gap: 12px; align-items: center; margin: 8px 0; }
+.av-rows span b { display: block; font-size: 16px; } .av-rows small { font-size: 13.5px; color: var(--muted); }
+.av-lv { flex: none; width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; font-size: 20px; font-weight: 800; background: #dfe5ec; color: #14202c; border: 1px solid rgba(0, 0, 0, .35); }
+.av-lv.l1 { background: #ccff66; } .av-lv.l2 { background: #ffff00; } .av-lv.l3 { background: #ff9900; } .av-lv.l4 { background: #e00000; color: #fff; } .av-lv.l5 { background: #3a0000; color: #fff; border-color: #ff4040; }
+.av-card p a { color: inherit; } .av-card p .av-link { color: var(--teal); font-weight: 700; display: inline-block; padding: 6px 0; }
+.webcams { margin: 10px 0; } .webcams a { display: block; text-align: center; text-decoration: none; }
 .wx-sun { color: var(--ink); font-size: 15px; margin: 10px 4px; }
 label.lbl { color: var(--ink); font-size: 15px; font-weight: 700; margin: 12px 0 7px; }
 .boxes.b4 .box b { font-size: 20px; white-space: normal; line-height: 1.15; }
@@ -548,6 +561,8 @@ body.flying #infobar, body.flying #searchbtn { opacity: 0; pointer-events: none;
 .modal-box { position: relative; }
 .modal-box .x { top: 12px; right: 12px; }
 .modal-box h2 { padding-right: 40px; }
+.modal-box.agegate { max-height: calc(var(--app-h) - 40px); overflow-y: auto; }
+.agegate h2 { overflow-wrap: anywhere; hyphens: auto; }   /* "Erziehungsberechtigten" is wider than the box on a 320 px phone */
 .modal-box.install { text-align: left; max-height: calc(var(--app-h) - 40px); overflow-y: auto; }
 .modal-box.install img { border-radius: 15px; display: block; margin: 0 0 10px; }
 .modal-box .seg { margin: 12px 0 6px; }

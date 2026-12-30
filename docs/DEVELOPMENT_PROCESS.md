@@ -234,7 +234,7 @@ needed. When one is merged it is part of `main`, and after the merge the others 
   "test-site" until it is merged (the test site then keeps its previous version).
 
 It holds the newest `main` and the features being tried, so it is ahead of the live site until the next release: a mountain that is merged but not
-released shows there. Weather (`/api/weather`) and history (`/api/history/<id>`) run the test site's own code since #555,
+released shows there. Weather (`/api/weather`), history (`/api/history/<id>`) and the avalanche level (`/api/avalanche/<id>`) run the test site's own code since #555,
 with no stores (so no recording, and no MeteoSwiss ranges there), the second models from R2 `preview/forecast/models/` and
 the SNODAS snow estimate from `preview/forecast/snow/` (#562).
 Still passed on to the live site, read-only: forecasts and resort status, so a change to that server code, and the resort
@@ -266,6 +266,7 @@ put one in a chat or an issue.
 6. Sign in with Apple and Google (#625): `APPLE_SIGNIN_KEY` and, optionally, `BREVO_API_KEY` (steps and the ids in
    `docs/SIGN_IN_SETUP.md`). Only a confirmed email on `TEST_EMAILS` gets in that way; to try Hide My Email and "Link an
    existing account", add that Apple forwarding address (Apple Account → Sign in with Apple → SkiWithMe) to the list.
+7. Strava (#1056, optional): `STRAVA_CLIENT_ID` and `STRAVA_CLIENT_SECRET` (steps in `docs/STRAVA_AND_HEALTH.md`).
 
 With a live Paddle token or API key the test site offers no checkout at all (`tools/preview/testsite.js`), and
 `tests/testsite.test.js` fails if its settings point at a live store or at the live Paddle account.

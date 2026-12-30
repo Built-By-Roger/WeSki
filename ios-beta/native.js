@@ -57,6 +57,7 @@ function mapResponse(bytes, json) {
   return new Response(bytes, {headers: {'content-type': json ? 'application/json' : 'application/octet-stream'}});
 }
 const requestTimeout = 10000;
+const stravaTimeout = 40000;   // a whole ski day goes up, and our server waits for Strava's answer (worker/strava.js)
 const revalidateTimeout = 2500;
 function requestBody(body) {
   if (!body) return undefined;
@@ -79,10 +80,10 @@ window.fetch = async function(input, options = {}) {
       return new Response(ok ? Uint8Array.from(atob(result.data), c => c.charCodeAt(0)) : null,
         {status: ok ? 200 : (result.status === 200 ? 502 : result.status), headers: {'content-type': type}});
     }
-    const method = options.method || 'GET';
+    const method = options.method || 'GET', timeout = url.pathname.startsWith('/api/strava/') ? stravaTimeout : requestTimeout;
     const result = await CapacitorHttp.request({url: server + url.pathname + url.search, method,
       headers: options.headers || {}, data: requestBody(options.body), responseType: 'json',
-      connectTimeout: requestTimeout, readTimeout: requestTimeout});
+      connectTimeout: requestTimeout, readTimeout: timeout});
     return new Response(result.status === 204 ? null : JSON.stringify(result.data), {status: result.status, headers:{'content-type':'application/json'}});
   }
   const [, prefix, id, name] = url.pathname.split('/');
@@ -330,6 +331,47 @@ window.SkiWithMeSensors = {
   },
 };
 
+// Powder alerts as notifications (#1057, docs/POWDER_ALERTS.md), through @capacitor/push-notifications. Off until an owner
+// switches PHONE_PUSH on for the build (ios-beta/prepare.mjs): without it the plugin is not in the app and nothing here exists.
+// src/powderalerts.js uses it; the permission is asked only by ask(), when the skier turns the switch on.
+const pushBuilt = 'written by prepare.mjs';
+export function phonePush(plugin, platform) {
+  let asking = null;
+  const register = async () => {
+    const got = [];
+    let timer;
+    try {
+      return await new Promise((resolve, reject) => {
+        timer = setTimeout(() => reject(new Error('no answer from the notification service')), 15000);
+        got.push(plugin.addListener('registration', ({value}) => resolve(value)), plugin.addListener('registrationError', ({error}) => reject(new Error(error))));
+        Promise.all(got).then(() => plugin.register()).catch(reject);
+      });
+    } finally {
+      clearTimeout(timer);
+      for (const handle of got) handle.then(h => h.remove()).catch(() => {});
+    }
+  };
+  return {
+    platform,
+    permission: async () => (await plugin.checkPermissions()).receive,
+    ask: async () => (await plugin.requestPermissions()).receive,
+    /** This phone's address for notifications. channel: the name Android shows for them in its settings. */
+    async token(channel) {
+      if (platform === 'android') await plugin.createChannel({id: 'powder', name: channel, importance: 3});
+      return (asking ??= register().finally(() => { asking = null; }));
+    },
+    stop: () => plugin.unregister(),
+    /** cb({id, day}) for each tapped notification; one that started the app arrives here too. */
+    onTap(cb) {
+      plugin.addListener('pushNotificationActionPerformed', ({notification}) => {
+        const {resort, day} = notification?.data || {};
+        cb({id: String(resort || ''), day: String(day || '')});
+      }).catch(console.warn);
+    },
+  };
+}
+if (pushBuilt === 'on') window.SkiWithMePush = phonePush(registerPlugin('PushNotifications'), ANDROID ? 'android' : 'ios');
+
 // Ski days saved as files (#1024, src/dayfilesui.js). Android's web view has no share sheet and cannot save a download, so our
 // own small plugin (ios-beta/ShareFilePlugin.java, added by configure_android.py) does; the file crosses in 1 MB pieces.
 // The iPhone's web view has navigator.share, which src/dayfilesui.js uses by itself.
@@ -351,6 +393,13 @@ if (ANDROID) {
   };
 }
 
+// One ski day to Apple Health (#1056, src/sendday.js), through our own small plugin (ios-beta/HealthPlugin.swift). It is in the
+// app only when it was built with the switch APPLE_HEALTH (ios-beta/configure.py); without it the button does not show.
+if (!ANDROID && Capacitor.isPluginAvailable('SkiHealth')) {
+  const health = registerPlugin('SkiHealth');
+  window.SkiWithMeHealth = { save: day => health.save(day) };
+}
+
 // Sign in with Apple and Google (#625), through @capgo/capacitor-social-login. src/account.js asks our server for a
 // single-use nonce, then calls signIn here; the ID token goes back to our server (worker/signin.js), which checks it.
 // iPhone: Apple's own sheet and Google's own sign-in. Android: Google through the phone's Credential Manager; Apple has
@@ -369,6 +418,14 @@ function socialInit(ids) {
   })).catch(error => { socialReady = undefined; throw error; });
   return socialReady;
 }
+// Connecting Strava (#1056, src/sendday.js, worker/strava.js): its page opens in the phone's own browser sheet and comes back to
+// skiwithme://signin. Resolves what came back, or null when the sheet was closed.
+window.SkiWithMeStrava = {
+  async open(url) {
+    try { return new URL((await (await social()).openAuthSession({url, callbackURLScheme: 'skiwithme'})).callbackURL).searchParams; }
+    catch (error) { if (cancelled(error)) return null; throw error; }
+  },
+};
 window.SkiWithMeSignIn = {
   /** Whether this app can offer the provider with the server's ids (src/account.js providerWays). */
   can(provider, ids = {}) {
