@@ -730,10 +730,6 @@ textarea.field { resize: vertical; font: inherit; }
   --b5-bar: #3ee6c4; --b4-bar: #2b9c88; --b3-bar: #3b6d96; --b2-bar: #8c7b3c; --b1-bar: #34465a; --conf-hi: #3ee6c4; --conf-md: #e9d27a; --conf-lo: #ff9b7a; }
 :root[data-theme="light"] { --b5-bg: rgba(0, 113, 92, .13); --b5-ink: #00715c; --b4-bg: #e1eef0; --b4-ink: #15505b; --b3-bg: #e4eefa; --b3-ink: #164a80; --b2-bg: #faf0d0; --b2-ink: #6b5100; --b1-bg: #eceff3; --b1-ink: #4b5866;
   --b5-bar: #00715c; --b4-bar: #3e9988; --b3-bar: #7ba4cc; --b2-bar: #d6bd6c; --b1-bar: #c3ccd6; --conf-hi: #0a8f6f; --conf-md: #b08800; --conf-lo: #d9541e; }
-.fc-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--cap); }
-.fc-dot.hi { background: var(--conf-hi); } .fc-dot.md { background: var(--conf-md); } .fc-dot.lo { background: var(--conf-lo); }
-.fc-dots { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
-.fc-dots span { display: inline-flex; align-items: center; gap: 4px; }
 /* no left padding: the mountain column is pinned at the very edge, so a date sliding under it cannot reappear to its left */
 .fc-scroll { overflow: auto; max-height: 56vh; margin: 8px -14px; padding: 0 14px 0 0; border-top: 1px solid var(--edge2); -webkit-overflow-scrolling: touch; }
 .fc-grid { border-collapse: separate; border-spacing: 0; min-width: 100%; }
@@ -778,11 +774,23 @@ textarea.field { resize: vertical; font: inherit; }
 .fc-grid .fc-cell .chip .st { font-size: 15px; }
 .fc-grid .fc-cell.skeleton .chip { background: transparent; } .fc-grid .fc-cell .sk { width: 26px; }
 .fc-grid .fc-failed { font-size: 13px; }
-/* days 8 to 15 further to the right: wide enough that the next day always peeks in, as a hint to scroll */
-.fc-grid.more .fc-cell, .fc-grid.more .fc-datehead { min-width: 40px; }
-.fc-grid .fc-datehead.far { box-sizing: border-box; }
-.fc-grid .fc-cell.far .chip { background: transparent; box-shadow: inset 0 0 0 1px var(--edge2); padding: 0 4px; } .fc-grid .fc-cell.far .chip b { font-size: 14px; white-space: nowrap; }
-@media (max-width: 379px) { .fc-grid .fc-rowhead { min-width: 88px; max-width: 88px; padding-left: 10px; } .fc-grid .fc-rowhead b { font-size: 13px; } .fc-grid .fc-cell, .fc-grid .fc-datehead { min-width: 35px; } }
+/* a day's box: picture, score, high and low, snow, wind. Wide enough that the next day always peeks in, as a hint to scroll */
+.fc-grid .fc-cell, .fc-grid .fc-datehead { width: 61px; box-sizing: border-box; }
+.fc-grid .fc-cell .chip { height: auto; gap: 2px; padding: 7px 2px 8px; border-radius: 13px; line-height: 1.15; font-size: 12px; font-variant-numeric: tabular-nums; }
+.fc-grid .fc-cell .chip .sc { font-size: 21px; line-height: 1.05; white-space: nowrap; } .fc-grid .fc-cell .chip .lb { font-size: 11px; min-height: 13px; }
+.fc-grid .fc-cell.far .chip { background: transparent; box-shadow: inset 0 0 0 1px var(--edge2); } .fc-grid .fc-cell.far .chip .sc { font-size: 17px; line-height: 22px; }
+.wx-ic { display: block; width: 32px; height: 32px; }
+.wx-cloud { fill: #dbe6f2; } .wx-cloud.back { fill: #93a8bf; } .wx-flake, .wx-drop, .wx-fog { stroke-width: 1.700; stroke-linecap: round; } .wx-flake { stroke: #fff; } .wx-drop { stroke: #5db4ff; stroke-width: 2.200; } .wx-fog { stroke: #b4c3d3; stroke-width: 2.200; }
+:root[data-theme="light"] .wx-cloud { fill: #a3b4c6; } :root[data-theme="light"] .wx-cloud.back { fill: #7d90a5; } :root[data-theme="light"] .wx-flake { stroke: #2f7fd0; } :root[data-theme="light"] .wx-drop { stroke: #1668c4; } :root[data-theme="light"] .wx-fog { stroke: #7d90a5; }
+.fc-cell .wx-t, .fc-cell .wx-snow, .fc-cell .wx-rain, .fc-cell .wx-w, .fc-cell .wx-none { white-space: nowrap; font-size: 11.5px; color: var(--ink); }
+.fc-cell .wx-t { margin-top: 4px; font-size: 12.5px; } .fc-grid .fc-cell .chip .wx-t b, .fc-taste-wx .wx-t b { font-size: inherit; font-weight: 800; }
+.fc-cell .wx-snow { font-weight: 700; } .fc-cell .wx-w, .fc-cell .wx-none { color: var(--muted); }
+.fc-taste-top, .fc-taste-wx { display: flex; align-items: center; justify-content: center; gap: 8px; } .fc-taste-wx { flex-wrap: wrap; gap: 0 8px; } .fc-taste-wx .wx-t { margin: 0; } .fc-taste .wx-ic { width: 36px; height: 36px; }
+.fc-top { display: flex; align-items: flex-start; gap: 8px; } .fc-top .btn { padding: 8px 12px; font-size: 15px; } .fc-top .fc-actions { flex: 1; }
+.fc-fresh { flex: none; width: 74px; display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 2px; text-align: center; } .fc-fresh small { font-size: 11.5px; line-height: 1.2; color: var(--muted); } .fc-fresh small.old { color: var(--warn-ink); font-weight: 700; }
+.fc-reload { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--teal); background: var(--card); border: 1px solid var(--edge2); } .fc-reload svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.fc-reload.on svg { animation: fcturn 1s linear infinite; } @keyframes fcturn { to { transform: rotate(360deg); } } @media (prefers-reduced-motion: reduce) { .fc-reload.on svg { animation: none; } }
+@media (max-width: 379px) { .fc-grid .fc-rowhead { min-width: 88px; max-width: 88px; padding-left: 10px; } .fc-grid .fc-rowhead b { font-size: 13px; } }
 .fc-cell:focus-visible, .fc-datehead:focus-visible, .fc-back:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
 .fc-cell .sk, .sk { display: block; height: 16px; width: 44px; border-radius: 6px; background: var(--chip); animation: fcpulse 1.4s ease-in-out infinite; }
 .sk.short { width: 28px; height: 10px; } .sk.big { height: 44px; width: 90px; margin-bottom: 8px; }

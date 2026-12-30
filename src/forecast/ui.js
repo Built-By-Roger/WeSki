@@ -1,7 +1,6 @@
 import { t } from '../i18n.js';
 import { prefs } from '../store.js';
 import { roundHalfUp } from './score/index.js';
-import { SNOW_HISTORY_MIN_HOURS } from './score/explain.js';
 import { loadCatalog, searchResorts, sameName, resortFor, canForecast, hasHeights } from './resorts.js';
 import { VIEW_KEY, loadList, saveList, syncList, add, insertAt, sortRows, topPickId, closeCallIds } from './watchlist.js';
 import { loadHistory, loadWeather } from '../weather.js';
@@ -14,6 +13,7 @@ import { MATCH_KM } from './pin.js';
 import { loadForecast, withHistory, sourceAgeHours, columnDates, bandOf, timeBlocks, windowSummary, blockOfHour, ageHoursOf, isStale, rescored, localToday, statusAgeHours } from './data.js';
 import { outlookCard } from './outlookcard.js';
 import { laterDates, outlookDays } from './outlook.js';
+import { ICON_WORDS, dayWeather, farWeather, weatherIcon } from './dayweather.js';
 import { FREE_FORECAST_DAYS, forecastActionPaid, tasteResort, tasteDates, forecastDayOpen } from '../passrules.js';
 import { dayStats } from './daystats.js';
 import { FC_SHEETS } from './sheets.js';
@@ -207,9 +207,6 @@ export function onClose() {
 const clock = (ms) => new Date(ms).toLocaleTimeString(locale(), { hour: 'numeric', minute: '2-digit' });
 
 // ---------- small pieces
-// confidence as a coloured dot (green High, yellow Medium, orange Low); the word is always said or written beside it
-const CONF_DOT = { High: 'hi', Medium: 'md', Low: 'lo' };
-const dot = (level) => `<i class="fc-dot ${CONF_DOT[level] ?? ''}" aria-hidden="true"></i>`;
 const tag = (text) => `<span class="tag">${t(text)}</span>`;
 
 function credits(forecasts) {
@@ -230,42 +227,47 @@ function windowText(w) {
   return w.kind === 'hidden' ? '' : t('Under 3 h of data');
 }
 
-const historyShort = (f) => f.scored.inputs.historyHours < SNOW_HISTORY_MIN_HOURS;
 
 const ageLine = (forecast) => (forecast.serverStale
   ? t('Forecast is {0} h old: the weather service isn’t answering', Math.round(sourceAgeHours(forecast.weather, forecast.at) ?? ageHoursOf(forecast.at)))
   : ageText(ageHoursOf(forecast.at)));
 
 // ---------- S1 calendar
+const degrees = (c) => (c == null ? '–' : `${Math.round(imperial() ? c * 1.8 + 32 : c)}°`);
+
+/** The weather lines of a day's box, below its score: high and low, new snow (or rain), wind. */
+function weatherLines(w) {
+  if (!w) return '';
+  const wet = w.snow >= 0.5 ? `<span class="wx-snow">❄ ${esc(fmtSnow(w.snow))}</span>` : w.rain >= 0.5 ? `<span class="wx-rain">${esc(fmtRain(w.rain))}</span>` : `<span class="wx-none">❄ 0 ${imperial() ? 'in' : 'cm'}</span>`;
+  return `<span class="wx-t"><b>${degrees(w.hi)}</b> ${degrees(w.lo)}</span>${w.snow == null && w.rain == null ? '' : wet}<span class="wx-w">${esc(fmtSpeed(w.wind))}</span>`;
+}
+
+/** The same in words, for screen readers. */
+const weatherWords = (w) => (w ? [w.icon ? t(ICON_WORDS[w.icon]) : '', `${fmtTemp(w.hi)} / ${fmtTemp(w.lo)}`, w.snow >= 0.5 ? `${t('New snow')} ${fmtSnow(w.snow)}` : w.rain >= 0.5 ? `${t('Rain')} ${fmtRain(w.rain)}` : '', w.wind == null ? '' : `${t('Wind')} ${fmtSpeed(w.wind)}`].filter(Boolean) : []);
+
 function cellHtml(row, date) {
   const { resort, entry: e } = row;
   const label = nameOf(resort);
   const long = fmtLongDate(date);
   const open = `data-act="fc-day" data-r="${esc(resort.id)}" data-d="${esc(date)}"`;
   if (e.state === 'loading') return `<td><button class="fc-cell skeleton" ${open} aria-label="${esc(t('{0}, {1}: {2}.', label, long, t('Loading forecasts…')))}"><span class="chip"><span class="sk"></span></span></button></td>`;
-  const day = dayOf(row.forecast, date);
-  const plain = (cls, top, line) => `<td><button class="fc-cell ${cls}" ${open} aria-label="${esc(t('{0}, {1}: {2}.', label, long, line))}"><span class="chip"><b class="st">${top}</b></span></button></td>`;
+  const day = dayOf(row.forecast, date), w = dayWeather(row.forecast, date);
+  const box = (cls, act, wx, top, words) => `<td><button class="fc-cell ${cls}" ${act} aria-label="${esc(t('{0}, {1}: {2}.', label, long, [...words, ...weatherWords(wx)].join(', ')))}"><span class="chip">${/* safe: fixed drawings (src/forecast/dayweather.js) */ weatherIcon(wx?.icon) || '<span class="wx-ic"></span>'}${top}${weatherLines(wx)}</span></button></td>`;
   if (!day || day.status === 'insufficient') {
     // after the last day with a score: the rough outlook (issue #1014), which opens the last scored day with the whole table
     const later = outlookDays(row.forecast?.weather?.outlook).find((d) => d.date === date), snow = later?.summit.snow;
     const last = row.forecast?.scored.days.filter((d) => d.status !== 'insufficient').at(-1)?.date;
     if (snow && last && date > last) {
       const inch = imperial(), [lo, hi] = snow.map((v) => Math.round(inch ? v / 2.54 : v)), range = lo === hi ? `${lo}` : `${lo}–${hi}`, unit = inch ? 'in' : 'cm';
-      return `<td><button class="fc-cell far" data-act="fc-day" data-r="${esc(resort.id)}" data-d="${esc(last)}" aria-label="${esc(t('{0}, {1}: {2}.', label, long, `${t('New snow')} ${range} ${unit}`))}"><span class="chip"><b>${range}</b><span class="lb">${unit}</span></span></button></td>`;
+      return box('far', `data-act="fc-day" data-r="${esc(resort.id)}" data-d="${esc(last)}"`, farWeather(later), `<b class="sc">${range}</b><span class="lb">❄ ${unit}</span>`, [`${t('New snow')} ${range} ${unit}`]);
     }
   }
+  const plain = (cls, top, line) => box(cls, open, w, `<b class="sc st">${top}</b><span class="lb">${line === t('Closed') ? line : ''}</span>`, [line]);
   if (!day) return plain('none', '–', t('No forecast'));
   if (day.status === 'closed') return plain('closed', '⊘', t('Closed'));
   if (day.status === 'insufficient') return plain('insuff', '–', t('Insufficient data'));
   const { shown, band, label: word } = bandOf(day.score);
-  const w = windowSummary(day);
-  const range = day.range ? [roundHalfUp(day.range.low), roundHalfUp(day.range.high)] : null;
-  const aria = range
-    ? t('{0}, {1}: ski score {2}, {3}. Likely range {4} to {5}. Confidence {6}.', label, long, shown, t(word), range[0], range[1], t(day.confidence.level))
-    : w.kind === 'hidden'
-    ? t('{0}, {1}: ski score {2}, {3}. Confidence {4}.', label, long, shown, t(word), t(day.confidence.level))
-    : t('{0}, {1}: ski score {2}, {3}. Best window {4}. Confidence {5}.', label, long, shown, t(word), windowText(w), t(day.confidence.level));
-  return `<td><button class="fc-cell b${band}" ${open} aria-label="${esc(aria)}"><span class="chip"><b>${shown}</b><span class="lb">${t(word)}</span></span>${dot(day.confidence.level)}</button></td>`;
+  return box(`b${band}`, open, w, `<b class="sc">${shown}</b><span class="lb">${t(word)}</span>`, [`${shown} ${t(word)}`]);
 }
 
 function rowHtml(row, dates, topId, closeIds = null) {
@@ -301,8 +303,8 @@ function tasteDayCard(resort, forecast, date, i) {
     return `<button class="fc-cell none fc-taste-day" ${open}><span class="win">${esc(when)}</span><b class="st">${esc(word)}</b></button>`;
   }
   const { shown, band, label: word } = bandOf(day.score);
-  const w = windowSummary(day);
-  return `<button class="fc-cell b${band} fc-taste-day" ${open} aria-label="${esc(t('{0}, {1}: ski score {2}, {3}. Confidence {4}.', resort.name, fmtLongDate(date), shown, t(word), t(day.confidence.level)))}"><span class="win">${esc(when)}</span><span class="sc"><b>${shown}</b><span class="lb">${t(word)}</span></span>${w.kind === 'hidden' ? '' : `<span class="win" aria-hidden="true">${esc(windowText(w))}</span>`}</button>`;
+  const w = dayWeather(forecast, date);
+  return `<button class="fc-cell b${band} fc-taste-day" ${open} aria-label="${esc(t('{0}, {1}: {2}.', resort.name, fmtLongDate(date), [`${shown} ${t(word)}`, ...weatherWords(w)].join(', ')))}"><span class="win">${esc(when)}</span><span class="fc-taste-top">${/* safe: fixed drawings (src/forecast/dayweather.js) */ weatherIcon(w?.icon)}<span class="sc"><b>${shown}</b><span class="lb">${t(word)}</span></span></span><span class="fc-taste-wx">${weatherLines(w)}</span></button>`;
 }
 
 function sheetTaste() {
@@ -320,7 +322,7 @@ function sheetTaste() {
   else {
     const dates = tasteDates(forecast.scored.days.map((d) => d.date), todayOf(resort));
     body = dates.length
-      ? `<div class="fc-taste">${dates.map((d, i) => tasteDayCard(resort, forecast, d, i)).join('')}</div><p class="fc-legend">${t('Score out of 100')} · ${t('Tap a score for hourly detail')}</p>`
+      ? `<div class="fc-taste">${dates.map((d, i) => tasteDayCard(resort, forecast, d, i)).join('')}</div>`
       : `<div class="card"><p class="sub">${t('No forecast')}</p><button class="btn alt" data-act="fc-retry" data-r="${esc(resort.id)}">${t('Try again')}</button></div>`;
   }
   const here = fc.hereId === resort.id ? `<span class="tag fc-here">${t('You’re here')}</span>` : '';
@@ -356,26 +358,20 @@ export function sheetCalendar() {
     : `<div class="fc-scroll"><table class="fc-grid"><tbody>${shown.map((r) => rowHtml(r, ['·'], null)).join('')}</tbody></table></div>`;
   const sortLine = sortDate
     ? `<p class="fc-sortline">${t('Sorted by {0}', fmtShortDate(sortDate))} <button class="btn sm alt" data-act="fc-unsort">${t('Show your order')}</button></p>`
-    : `<p class="fc-sortline">${t('Your order · tap a date to sort by it')}</p>`;
+    : '';
   const ages = forecasts.map((f) => f.at);
   const updated = ages.length ? ageText(ageHoursOf(Math.min(...ages))) : '';
   const stale = forecasts.some((f) => isStale(ageHoursOf(f.at)));
-  const noSeason = forecasts.some(seasonUnknown);
   const refreshLabel = fc.updating ? t('Updating…') : online() ? t('Refresh') : t('Refresh when online');
   return [t('Forecast'), `
     ${offlineBanner()}
     ${failedAll && online() ? `<div class="card"><p class="sub">${t('Couldn’t load any forecasts. Your mountains are saved. Check your connection and try again.')}</p><button class="btn alt" data-act="fc-refresh">${t('Try again')}</button></div>` : ''}
-    <div class="fc-actions" role="group" aria-label="${esc(t('Forecast actions'))}"><button class="btn sm alt" data-act="fc-add">${t('Add a mountain')}</button><button class="btn sm alt" data-act="fc-edit">${t('Edit list')}</button><button class="btn sm alt" data-act="fc-today">${t('Back to today')}</button><button class="btn sm alt" data-act="fc-trip">${t('Plan a trip')}</button>${host.powder ? `<button class="btn sm alt" data-act="fc-powder">${t('Powder alerts')}</button>` : ''}</div>
-    ${sortDate ? sortLine : ''}
+    <div class="fc-top"><div class="fc-actions" role="group" aria-label="${esc(t('Forecast actions'))}"><button class="btn sm alt" data-act="fc-add">${t('Add a mountain')}</button><button class="btn sm alt" data-act="fc-edit">${t('Edit list')}</button><button class="btn sm alt" data-act="fc-today">${t('Back to today')}</button><button class="btn sm alt" data-act="fc-trip">${t('Plan a trip')}</button>${host.powder ? `<button class="btn sm alt" data-act="fc-powder">${t('Powder alerts')}</button>` : ''}</div>
+    <div class="fc-fresh"><small${stale ? ' class="old"' : ''}>${esc(fc.updating ? t('Updating…') : updated)}</small><button class="fc-reload${fc.updating ? ' on' : ''}" data-act="fc-refresh" aria-label="${esc(refreshLabel)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.500-5.800M20 3v4.500h-4.500"/></svg></button></div></div>
+    ${fc.footer ? `<p class="fc-line">${esc(fc.footer)}</p>` : ''}
+    ${sortLine}
     ${table}
-    <div class="wx-foot fc-foot"><div class="grow"><b>${esc(updated)}</b>${stale ? `<br>${t('Some forecasts are older than usual.')}` : ''}<br>${t('All times are each mountain’s local time.')}${noSeason ? `<br>${t('Season dates are unknown for some mountains: their scores assume the lifts are running.')}` : ''}${fc.footer ? `<br><span class="fc-line">${esc(fc.footer)}</span>` : ''}</div><button class="btn" data-act="fc-refresh">${esc(refreshLabel)}</button></div>
-    <div class="fc-notes">
-    ${far.length ? `<p class="fc-legend">${t('Days without a score are a rough outlook: new snow at the summit, lowest to highest. Tap one for more.')}</p>` : ''}
-    <p class="fc-legend">${t('Score out of 100')} · ${t('Tap a score for hourly detail')} · ${t('Green outline only at 90+')}</p>
-    <p class="fc-legend fc-dots">${t('Dot under each day: how sure the forecast is')} <span>${dot('High')}${t('High')}</span> <span>${dot('Medium')}${t('Medium')}</span> <span>${dot('Low')}${t('Low')}</span></p>
-    ${!forecasts.length || forecasts.some(historyShort) ? `<p class="fc-legend">${t('Snow history is limited for now, so confidence is Medium at best.')}</p>` : ''}
-    ${sortDate ? '' : sortLine}
-    </div>
+    <p class="fc-legend">${t('Weather at the summit. Days without a score are a rough outlook.')}</p>
     ${credits(forecasts)}`, false];
 }
 
@@ -498,31 +494,36 @@ function dayBody(resort, forecast, day) {
   const blockList = () => `<p class="sub">${t('Hourly detail is less reliable this far ahead, so scores are shown in time blocks.')}</p><ul class="fc-blocks" role="list">${blocks.map((b) => { const s = bandOf(b.score); return `<li><b>${esc(t(b.label))}</b><span>${esc(fmtHourRange(b.from, b.to))}</span><span>${s.shown} ${t(s.label)}</span>${day.broadWindow?.part === b.id ? tag('Best window') : ''}</li>`; }).join('')}</ul>`;
   const hourly = () => `<div class="card"><h3>${t('Hourly scores')}</h3>${chartSvg(day)}<p class="fc-legend"><span aria-hidden="true">▲</span> ${t('Peak hour')} · <span aria-hidden="true">▬</span> ${t('Best window')}</p>${hourList(day)}</div>`;
   const hidden = w.kind === 'hidden';
-  const statusOld = forecast.status && !forecast.status.assumed && isStale(statusAgeHours(forecast.status, Date.now()));
-  const noSeason = seasonUnknown(forecast);
   const winLine = w.kind === 'exact' && day.window
     ? `<p class="fc-winline">${t('Best window {0}, score {1}', `<b>${esc(fmtHourRange(w.start, w.end))}</b>`, roundHalfUp(day.window.mean))}${day.peakHour ? ` · ${t('Peak hour')} ${esc(fmtHour(day.peakHour.hour))}` : ''}</p>`
     : hidden ? '' : `<p class="fc-winline">${t('Best window')}: <b>${esc(windowText(w))}</b></p>`;
   const best = `<h3 class="fc-subhead">${t('Best time')}</h3>
     ${day.detail === 'hourly' ? bestStrip(day) : day.detail === 'windows' && blocks.length ? blockList() : ''}
     ${winLine}
-    <p class="fc-note">${t('Ski hours')}: ${esc(assumed ? t('Assumed {0}', range) : range)}</p>
-    ${hidden ? '' : `<p class="fc-note">${esc(t('Window timing confidence: {0}.', t(day.windowConfidence.level)))} ${esc(codeText(day.windowConfidence.reason))}</p>`}`;
+    <p class="fc-note">${t('Ski hours')}: ${esc(assumed ? t('Assumed {0}', range) : range)}</p>`;
   const foldable = day.detail === 'hourly' || day.detail === 'windows';
   const fold = foldable
     ? `<button class="fc-fold" data-act="fc-fold" aria-expanded="${fc.fold ? 'true' : 'false'}" aria-controls="fc-folded"><span>${t('Base and summit, hour by hour')}</span><span class="chev" aria-hidden="true">${fc.fold ? '⌃' : '›'}</span></button>
     <div id="fc-folded"${fc.fold ? '' : ' hidden'}>${fc.fold ? `${day.detail === 'hourly' ? hourly() : ''}${siteCard(resort, f, day)}` : ''}</div>`
     : '';
   return `
-    <div class="fc-hero b${band}">${ringHtml(shown, band)}<div class="meta"><b class="word">${t(label)}</b><span class="conf">${dot(day.confidence.level)}${esc(t('Confidence: {0}', t(day.confidence.level)))}</span><span class="why">${esc(codeText(day.confidence.reason))}</span>${day.range ? `<span>${t('Likely range: {0}–{1}', roundHalfUp(day.range.low), roundHalfUp(day.range.high))}</span>` : ''}</div></div>
-    ${day.range ? `<p class="fc-note">${t('The range shows how the score moves if the temperature, snow or wind ends up at the low or high end of the MeteoSwiss ensemble forecast.')}</p>` : ''}
-    ${(day.notes ?? []).map((n) => `<p class="fc-notice">${esc(codeText(noteShown(n)))}</p>`).join('')}
-    ${statusOld ? `<p class="fc-notice">${t('Opening hours and closures are from an older check, so they are treated as assumed.')}</p>` : ''}
-    ${noSeason ? `<p class="fc-note">${t('Season dates unknown. This score assumes the lifts are running.')}</p>` : ''}
+    <div class="fc-hero b${band}">${ringHtml(shown, band)}<div class="meta"><b class="word">${t(label)}</b>${day.range ? `<span>${t('Likely range: {0}–{1}', roundHalfUp(day.range.low), roundHalfUp(day.range.high))}</span>` : ''}</div></div>
     ${statTiles(f, day)}
     ${best}
     ${whyPoints(day)}
     ${fold}`;
+}
+
+/** What is good to know about a day, at the very end so that the forecast comes first (Connor, 2026-12-30). An official weather alert is the first of them. */
+function dayNotes(resort, forecast, day) {
+  const status = forecast?.status, scored = day && day.status !== 'closed' && day.status !== 'insufficient';
+  const old = scored && status && !status.assumed && isStale(statusAgeHours(status, Date.now()));
+  const notes = scored ? [...(day.notes ?? [])].sort((a, b) => (b.code === 'NT_WEATHER_ALERT') - (a.code === 'NT_WEATHER_ALERT')) : [];
+  return `${notes.map((n) => `<p class="fc-notice">${esc(codeText(noteShown(n)))}</p>`).join('')}
+    ${old ? `<p class="fc-notice">${t('Opening hours and closures are from an older check, so they are treated as assumed.')}</p>` : ''}
+    ${scored && day.range ? `<p class="fc-note">${t('The range shows how the score moves if the temperature, snow or wind ends up at the low or high end of the MeteoSwiss ensemble forecast.')}</p>` : ''}
+    ${scored && seasonUnknown(forecast) ? `<p class="fc-note">${t('Season dates unknown. This score assumes the lifts are running.')}</p>` : ''}
+    ${missingNotes(resort).map((n) => `<p class="fc-note">${esc(n)}</p>`).join('')}`;
 }
 
 export function sheetDay(arg) {
@@ -539,7 +540,7 @@ export function sheetDay(arg) {
   const locked = (d) => free && !forecastDayOpen(false, dates, d, todayOf(resort));
   const step = (dir, d) => (d && locked(d) ? `<button class="btn sm alt" data-act="fc-upsell">${esc(fmtWeekday(d))} › <span class="pass-badge">${t('Pass')}</span></button>` : d ? `<button class="btn sm alt" data-act="fc-step" data-dir="${dir}" data-r="${esc(resort.id)}" data-d="${esc(d)}" aria-label="${esc(t(dir === 'prev' ? 'Previous day, {0}' : 'Next day, {0}', fmtLongDate(d)))}">${dir === 'prev' ? `‹ ${esc(fmtWeekday(d))}` : `${esc(fmtWeekday(d))} ›`}</button>` : '<span></span>');
   const stepper = i >= 0 || forecast ? `<div class="fc-stepper" role="group" aria-label="${esc(t('Change day'))}">${step('prev', dates[i - 1])}${step('next', dates[i + 1])}</div>` : '';
-  let body;
+  let body, notes = '';
   if (e.state === 'nodata') body = `<div class="card"><p class="sub">${esc(unavailableText(resort))}</p></div>`;
   else if (e.state === 'loading' && !forecast) body = `<div class="card"><span class="sk big"></span><span class="sk"></span><p class="sub">${t('Loading forecasts…')}</p></div>`;
   else if (!forecast) body = `<div class="card"><p class="sub">${online() ? t('Couldn’t load this day. Check your connection and try again.') : t('This day isn’t saved on this device. It will load when you’re back online.')}</p><button class="btn alt" data-act="fc-retry" data-r="${esc(resort.id)}">${t('Try again')}</button></div>`;
@@ -550,12 +551,13 @@ export function sheetDay(arg) {
     const lastDay = forecast.scored.days.filter((x) => x.status !== 'insufficient').at(-1)?.date ?? dates.at(-1);
     body = dayBody(resort, forecast, day) + /* safe: the card escapes every value (src/forecast/snowdepth.js) */ snowDepthCard(forecast.history?.snowDepth, day, imperial(), forecast.weather?.snowpack)
       + (free ? '' : /* safe: the card escapes every value (src/forecast/outlookcard.js) */ outlookCard(forecast.weather?.outlook, lastDay, { snow: fmtSnow, rain: fmtRain, temp: fmtTemp, day: fmtShortDate }));
+    notes = dayNotes(resort, forecast, day);
   }
   const hours = forecast ? ageHoursOf(forecast.at) : 0;
   const foot = forecast ? `<div class="wx-foot fc-foot"><div class="grow"><b>${ageLine(forecast)}</b>${isStale(hours) || forecast.serverStale ? `<br>${t('Some forecasts are older than usual.')}` : ''}</div><button class="btn" data-act="fc-refresh">${esc(fc.updating ? t('Updating…') : online() ? t('Refresh') : t('Refresh when online'))}</button></div>${credits([forecast])}` : '';
   return [resort.name, `${fc.dayFrom === 'trip' ? back('fc-trip-back', 'Plan a trip') : back('fc-home', 'Forecast')}${offlineBanner()}
     <p class="fc-dateline"><b>${esc(fmtLongDate(arg.date))}</b><br><span class="sub">${esc(t('Times are local to the mountain ({0}).', resort.tz))}</span></p>
-    ${missingNotes(resort).map((n) => `<p class="fc-note">${esc(n)}</p>`).join('')}${stepper}${body}${foot}`, false];
+    ${stepper}${body}${notes || dayNotes(resort)}${foot}`, false];
 }
 
 // ---------- S3 add a mountain
