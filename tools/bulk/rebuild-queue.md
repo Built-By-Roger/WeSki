@@ -4,7 +4,7 @@ Compared with the live maps of 2026-12-28 (`queue-copies.md`, "Cleaning the queu
 
 | Word | Waits for | Open rows | of these high |
 | --- | --- | --- | --- |
-| copy | can be done now on a corrected copy of the live map: the place and the level are known | 65 | 1 |
+| copy | can be done now on a corrected copy of the live map: the place and the level are known | 77 | 1 |
 | rebuild | right on the live map, changed there by hand: repeat it, or check that it held, after a rebuild (cut points stay in the row) | 135 | 1 |
 | extract | a new OpenStreetMap extract | 489 | 333 |
 | resort | the resort: its map, its list or its word | 419 | 122 |
@@ -12,7 +12,7 @@ Compared with the live maps of 2026-12-28 (`queue-copies.md`, "Cleaning the queu
 | release | a change to the app or the build, or its next release | 99 | 5 |
 | season | a date: look again when the season or the page changes | 8 | 1 |
 | owner | a decision of the owner | 3 | 0 |
-| **all** | | **1297** | **480** |
+| **all** | | **1309** | **480** |
 
 **High** means: the resort shows a run or lift that we lack, a level may be too easy, or directions lead wrong or find no way.
 Every other row is closed; its State says why. When you change a word, change the count above too (`grep -c` on the word).
@@ -1840,3 +1840,15 @@ Read on the resorts' own maps and lift lists. All need the extract; effects on d
 | 1561 | Galibier-Thabor (`galibier-thabor`) and Arêches (`areches-beaufort`) | the walks over the road bridges are in the configs (`walks`) | after the next rebuild: is each walk there, and the straight one through the river gone | resort maps read 2026-12-28; water from IGN, USGS and ESA land cover | `links-over-water.md`, 2026-12-28 | **rebuild**: right on the live map f9ea8b8ba7af |
 | 1562 | Zadní Telnice (`zadni-telnice`) | 259573808 (165 m, from the ridge to the top of the Slalomák slope) is green; the resort's PDF map draws it black, as run 1, the picture on its page blue. 206535387 and 470372538 are green; blue for part of their length. 259533601, 206536060 and 327757431 are green, as in the PDF; blue in the picture | 259573808 black, the other five blue (same level in directions): the harder of the two maps. Entries written | the resort's own PDF of 2014 and the picture on its page, signed 2013, read 2026-12-29 | `own-site-opened.md`, 2026-12-29 | **copy, high**: Zach approved the push of all six pieces on 2026-12-29. It could not be done from this computer (no Cloudflare access). Any further piece needs an owner's word |
 | 1563 | Lutsen Mountains (`lutsen-mountains`) | Huff and Puff (double black), the catwalk back to Eagle Ridge (green) and the lift Timberjack Tow are on the resort's list and not on ours. Timberjack (blue) is drawn only as a terrain park, not as a run | draw the two runs, the lift and the run line of Timberjack | the resort's own list, 2026-12-29 | `full-checks-b.md`, 2026-12-29 | **extract, high** |
+| 1564 | Tignes - Val d'Isère (`tignes-val-disere`) | eight runs that are on neither the resort's map nor its list: Leisse, Col Pers, both Balme couloirs, Vallons de la Sache, Les Grands Vallons, Couloir de la Table d'orientation, Pylônes | hide the 11 ways in `drop_ways`; then cut the end of 89751998 past its junction with 1390576819 (about 85 m, `tools/cut_ends.py`); check the directions round the Grande Motte | the resort's map 2026-27 and run list, two readers; an owner, 2026-12-30 | `unlisted-runs-2.md`, 2026-12-30 | **copy** |
+| 1565 | Canaan Valley (`canaan-valley-west-virginia-231b2f`) | Upper and Lower Prophecy Glades are on neither the resort's map nor its list | hide 1237430318 and 1154483625 together (`drop_ways`) | the resort's map 2026 and run list, two readers; an owner, 2026-12-30 | `unlisted-runs-2.md`, 2026-12-30 | **copy** |
+| 1566 | Mt. Rose (`mount-rose-tahoe`) | Comstock Glade is on neither the resort's map nor its list | hide 662529033 (`drop_ways`) | the resort's map and run list, two readers; an owner, 2026-12-30 | `unlisted-runs-2.md`, 2026-12-30 | **copy** |
+| 1567 | Mt. Baker (`mt-baker`) | Inside Cliff Boundary Run (double black, 965 m) lies in the "extreme danger zone", where the resort's map draws no run | hide 386883616, 386883683 and 386883712 (`drop_ways`) | the owner's decision, 2026-12-30; the resort's map 2026-27 | `unlisted-runs-2.md`, 2026-12-30 | **copy** |
+| 1568 | Mont Ste. Marie (`mont-ste-marie`) | Rue Radar is called Chemin du Radar | the name of 1026263249 | the resort's trail map, 2026-12-30 | `unlisted-runs-2.md`, 2026-12-30 | **copy** |
+| 1569 | Marmot Basin (`marmot-basin`) | two chairs have a guessed ride time | Paradise Quad 4.6 min, Knob Quad 7.9 min (`way_tags`); compare trips | the resort's pages, 2026-12-30 | `slow-chairs-na.md`, 2026-12-30 | **copy** |
+| 1570 | Snow Valley (`snow-valley-mountain`) | Chair 1 is shown as a slow chair, 9.7 min | a fast chair, about 4.7 min (`way_tags`); compare trips | the operator's page, 2026-12-30 | `slow-chairs-na.md`, 2026-12-30 | **copy** |
+| 1571 | Mont Sutton (`mont-sutton`) | lift II is shown as a slow chair, 8.1 min | a fast chair, about 3.9 min (`way_tags`); compare trips | the resort's lift table, 2026-12-30 | `slow-chairs-na.md`, 2026-12-30 | **copy** |
+| 1572 | Mont Orignal (`mont-orignal`) | lift A is shown as a slow chair, 6.9 min | a fast chair, about 3.3 min (`way_tags`); trips compared on the map of 2026-12-13: none lost | the resort's page, 2026-12-30 | `slow-chairs-na.md`, 2026-12-30 | **copy** |
+| 1573 | Mont Orford (`mont-orford`) | the Alfred-Desrochers quad takes 9.3 min | 8.8 min (`way_tags`); compare trips | the resort's page, 2026-12-30 | `slow-chairs-na.md`, 2026-12-30 | **copy** |
+| 1574 | Lookout Pass (`lookout-pass`) | Eagle Peak takes 11.3 min | 12.3 min (`way_tags`); compare trips | the resort's speed, 2026-12-30 | `slow-chairs-na.md`, 2026-12-30 | **copy** |
+| 1575 | Saas-Fee (`saas-fee`) | the Längfluh cable car carries skiers up only | both ways (26316092, `two_way_lifts`); check the directions | the resort's price list 2026-27, 2026-12-30 | the config's note, 2026-12-30 (#801) | **copy** |
