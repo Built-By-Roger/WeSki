@@ -483,6 +483,7 @@ export class SkiMap {
       if (!data) return null;
       const p = new THREE.DataTexture(data, Math.sqrt(data.length / 4), Math.sqrt(data.length / 4), THREE.RGBAFormat, THREE.UnsignedByteType);
       p.wrapS = p.wrapT = THREE.RepeatWrapping; p.minFilter = THREE.LinearMipmapLinearFilter; p.magFilter = THREE.LinearFilter; p.generateMipmaps = true;
+      p.anisotropy = Math.min(4, this.renderer.capabilities.getMaxAnisotropy());   // or slopes seen at an angle look smeared
       p.needsUpdate = true;
       return p;
     };

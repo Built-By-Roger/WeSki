@@ -252,7 +252,7 @@ vec3 fullLand(vec3 p, vec3 n, float forest, float water, float bare, vec3 relief
   // metres a pixel covers: the finest patterns fade out before they are small enough to repeat visibly. The slopes of p
   // are taken here, outside the branches below, where the graphics chip cannot work them out itself.
   vec3 dx = dFdx(p), dy = dFdy(p);
-  float px = length(abs(dx.xz) + abs(dy.xz)), close = 1.0 - smoothstep(0.3, 1.6, px);
+  float px = length(abs(dx.xz) + abs(dy.xz)), close = 1.0 - smoothstep(0.3, 1.6, px), near = 1.0 - smoothstep(0.8, 3.0, px);
   float wob = big.r * 0.55 + mid.r * 0.45 - 0.5;
   float slope = sqrt(max(0.0, 1.0 - n.y * n.y)) / max(n.y, 0.05);
   float cold = smoothstep(uLandTl - 520.0, uLandTl - 40.0, p.y + wob * 160.0);
@@ -301,10 +301,10 @@ vec3 fullLand(vec3 p, vec3 n, float forest, float water, float bare, vec3 relief
     vec4 face = rockAt(r, 0.0, vec2(610.0, 370.0), side, dx, dy), part = rockAt(r, 0.35, vec2(173.0, 118.0), side, dx, dy);
     float grain = part.r;
     vec4 lean = face * 0.7 + part;
-    if (uDetail > 1.5 && close > 0.0) {
+    if (uDetail > 1.5 && near > 0.0) {
       vec4 fine = rockAt(r, -0.2, vec2(47.0, 36.0), side, dx, dy);
-      grain = mix(grain, fine.r, 0.4 * close);
-      lean = mix(lean, lean * 0.75 + fine * 0.425, close);
+      grain = mix(grain, fine.r, 0.45 * near);
+      lean = mix(lean, lean * 0.75 + fine * 0.425, near);
     }
     // a block leans up or down and to one side, along the slope
     vec2 tilt = lean.ba - 0.85;
@@ -312,9 +312,14 @@ vec3 fullLand(vec3 p, vec3 n, float forest, float water, float bare, vec3 relief
     // the steeper the likelier: above the treeline from about 30 degrees, so that a slope steep enough for avalanches
     // does not look like easy open snow; lower down from about 37. More so where the land cover says bare rock and less so under trees
     float high = smoothstep(uLandTl, uLandTl + 60.0, p.y);
-    float steep = slope + high * 0.22 + (face.g - 0.5) * 0.65 + (part.g - 0.5) * 0.4 + wob * 0.5 + bare * 0.16 - forest * 0.3 + gOpen * 0.12;
+    float steep = slope + high * 0.22 + (face.g - 0.5) * 0.65 + (part.g - 0.5) * 0.4 + wob * 0.5 + bare * 0.16 - forest * 0.3 + gOpen * 0.12 + (grain - 0.4) * 0.6 * near;
     float ledge = smoothstep(0.10, 0.34, tilt.y * 0.8 + (face.g - 0.5) * 0.5 + wob * 0.5 - max(0.0, slope - 0.9) * 0.14);
     rock = smoothstep(0.76, 0.88, steep) * smoothstep(mix(0.42, 0.40, high), mix(0.60, 0.52, high), slope) * rough * (1.0 - ledge * 0.92);
+    // The three soft limits above make a wide grey seam close up. There the edge is drawn about a pixel wide; from further
+    // away, where a pixel covers more than the seam, it stays soft, so nothing flickers. Next to pixels outside this
+    // branch fwidth is not defined, but there the slope has already taken rock to 0, and the width is held in bounds.
+    float seam = mix(0.5, clamp(fwidth(rock), 0.08, 0.5), near);
+    rock = mix(rock, smoothstep(0.5 - seam, 0.5 + seam, rock), near);
     c = mix(c, mix(vec3(0.115, 0.118, 0.130), vec3(0.440, 0.415, 0.385), smoothstep(0.12, 0.62, face.r * 0.35 + grain * 0.65)), rock);
   }
 

@@ -198,6 +198,15 @@ Rules it keeps:
 Rock is still a judgement from steepness, helped by 140 m land cover: a face can be drawn where the real slope is snowed
 over, and a cliff smaller than the terrain grid (14 to 26 m) is missing. It is a picture, not hazard information.
 
+### Crisp snow and rock edges close up (2026-12-30, issue #1069)
+
+Close up the edge between snow and rock was a wide grey smear on every mountain, whatever its heights: three soft limits
+multiplied. Nearer than about 3 m a pixel the edge is now drawn about a pixel wide (`seam` in `fullLand`) and broken up by the
+finest rock pattern, which used to have faded out by then; the patterns are read with anisotropy 4, so slopes seen at an angle
+are not smeared. Nothing to download. Measured with a turn of a third of a pixel a frame: edge contrast close up 2.81 to 3.53,
+flicker 0.83 to 1.23, against 4.1 to 4.4 for the whole mountain in view; frame time the same within the noise. What stays soft
+close up: the rock's own blocks (`rockTile`, 2.4 m a point in its largest layer) and outlines that follow a smooth slope.
+
 ### Finer ground: `shape.z8` (2026-12-30, issue #1069)
 
 A map given better heights (`tools/reheight.py`, "Better heights under a built map" in `docs/ADDING_MOUNTAINS.md`) also gets a
