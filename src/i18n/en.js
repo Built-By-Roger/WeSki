@@ -1822,6 +1822,8 @@ export default {
   2965: "Picture saved.",
   2966: "The picture could not be made.",
   2967: "Sharing did not work. Press and hold the picture to save it.",
+  3350: "Real landscape",
+  3351: "Rock, snow, forest and ice as they look in winter. Turn it off if the map feels slow. Applies the next time you open a mountain.",
   3440: "Sharing did not work. Try again.",
   3441: "Powder alerts: see when fresh snow is coming as you open the app",
   3500: "Show the map buttons",

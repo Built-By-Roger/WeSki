@@ -1313,6 +1313,8 @@ export default {
   2965: "Imagen guardada.",
   2966: "No se pudo crear la imagen.",
   2967: "No se pudo compartir. Mantén pulsada la imagen para guardarla.",
+  3350: "Paisaje real",
+  3351: "Roca, nieve, bosque y hielo como se ven en invierno. Desactívalo si el mapa va lento. Se aplica la próxima vez que abras una montaña.",
   3440: "No se pudo compartir. Inténtalo de nuevo.",
   3441: "Avisos de nieve polvo: al abrir la app ves cuándo llega nieve nueva",
   3500: "Mostrar los botones del mapa",

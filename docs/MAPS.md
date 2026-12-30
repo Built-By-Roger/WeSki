@@ -44,7 +44,8 @@ Breckenridge (Peaks 7 and 8).
 
 Ratings follow local convention (`src/rating.js`): green circle / blue square / black diamond in North America; green,
 blue, red and black pistes plus yellow freeride routes in Europe and Japan, where lifts are drawn in slate because red is
-a piste colour. Each resort has a treeline, above which open ground is drawn as snow and rock instead of forest.
+a piste colour. Each resort has a treeline, above which open ground is drawn as snow and rock instead of forest. How the ground
+is painted (snow, rock, forest, lakes): "The landscape" in `docs/VISUALS_PLAN.md`.
 
 Ratings are checked against each resort's own published list: `python3 tools/official_ratings.py check <id>` compares
 the map with `tools/official/<id>.json`, and the zones step applies that file on every build, so the resort's rating
