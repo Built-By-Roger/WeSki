@@ -21,7 +21,8 @@ Not tried with a real Strava app, and not built or tried on a real iPhone.
   it on without keeping it. The skier picks skiing or snowboarding with the button that sends.
 - **No second copy:** the day is marked on the phone, the server takes a day once in two minutes, and Strava refuses a file it has.
 - **The key is deleted** on "Disconnect Strava" (History, or the box on a day), with the account, when Strava refuses it, and
-  after 29 days without use. On the first two Strava is also told.
+  after 29 days without use. On the first two Strava is also told. The app says it is deleted when the skier disconnects; after a
+  refusal or 29 unused days it only asks to connect again. An "under 13" answer disconnects before it signs the account out.
 - **By hand, no account link, working today:** "Export this day" and Strava's upload page, linked in the export box.
 - **Apple Health** gets a workout: start, end, downhill distance, route. It asks only to write. No calories. Saving the same day again replaces it.
 - **Health Connect (Android) is left out:** it needs a Kotlin client library, a screen explaining the permissions and a declaration
@@ -38,7 +39,8 @@ option to upload activities or information to the Strava Platform"). What can be
 - **Number of skiers:** a new app works for its owner's own Strava account only, then for 10 people, and for more only after Strava's
   review, which can say no. **So the secrets go on the live site only after that review**; before it other skiers would get an error.
 - **Policy 5.8:** no charge "in any manner, for access to or use of the Strava API Materials". Sending must stay free, never part of a pass.
-- **Policy 7.4 and 2.5:** the key goes within 30 days of a request or of the connection ending, and the skier is told. Done as above.
+- **Policy 7.4 and 2.5:** the key goes within 30 days of a request or of the connection ending, and the skier is told. The key goes as above; after
+  a refusal the app asks to connect again, after 29 unused days nothing is said until the next send.
 - **Policy 8.3:** a data breach that touches Strava keys is reported to legal@strava.com within 24 hours.
 - Strava can end the access at any time (agreement 2.2) and may charge for it later (3.2).
 - Their button (`public/icons/strava-connect.svg`) is used unchanged, 48 px high. "Strava" never goes in our name or looks like an endorsement.

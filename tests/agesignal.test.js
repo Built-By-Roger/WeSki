@@ -52,10 +52,11 @@ describe('an answer under 13 given without a signal (src/main.js)', () => {
   const cut = (from, to) => { const i = main.indexOf(from), j = main.indexOf(to, i); if (i < 0 || j < 0) throw new Error(`not in src/main.js: ${from}`); return main.slice(i, j); };
   /** main.js's own stopUnder13 and the start of the app that waits for the account, on the real src/account.js and a made-up server. */
   function phone(kept) {
-    const server = { online: true, signedIn: true }, store = new Map(Object.entries(kept));
+    const server = { online: true, signedIn: true, strava: true, down: false }, store = new Map(Object.entries(kept));
     vi.stubGlobal('localStorage', { getItem: () => null, setItem() {}, removeItem() {} });
     vi.stubGlobal('fetch', async (url) => {
       if (!server.online) throw new TypeError('Failed to fetch');
+      if (url === '/api/strava/disconnect') { if (server.down) return new Response('', { status: 503 }); if (server.signedIn) server.strava = false; }
       if (url === '/api/auth/signout') server.signedIn = false;
       return new Response(JSON.stringify(url === '/api/me' ? { signedIn: server.signedIn } : {}));
     });
@@ -76,6 +77,22 @@ describe('an answer under 13 given without a signal (src/main.js)', () => {
     server.online = true;
     await start();
     expect([server.signedIn, acct.signedIn()]).toEqual([false, false]);
+  });
+  it('deletes the Strava key before signing out, also when that works only at the next start', async () => {
+    const now = phone({ ageGate: 'under' });
+    await acct.refreshMe(); await now.stop();
+    expect([now.server.strava, now.server.signedIn]).toEqual([false, false]);
+    for (const fault of [{ online: false }, { down: true }]) {
+      const { server, store, stop, start } = phone({ ageGate: 'under', group: { code: 'ABC' }, contrib: true, contribW: true });
+      await acct.refreshMe();
+      Object.assign(server, fault);
+      await stop();
+      expect([store.get('group'), store.get('contrib'), store.get('contribW')]).toEqual([null, null, false]);
+      expect([server.strava, server.signedIn]).toEqual([true, true]);
+      Object.assign(server, { online: true, down: false });
+      await start();
+      expect([server.strava, server.signedIn, acct.signedIn()], JSON.stringify(fault)).toEqual([false, false, false]);
+    }
   });
   it('leaves a child in the parent\'s family group, and everyone 13 or over signed in', async () => {
     const group = { code: 'ABC', kid: true }, child = phone({ ageGate: 'under', group });

@@ -1840,9 +1840,13 @@ async function stopUnder13() {
   prefs.set('contrib', null); prefs.set('contribW', false);
   // a child in their parent's family group stays in it: the parent agreed to that (#534)
   if (!prefs.get('group', null)?.kid) { prefs.set('group', null); if (S.group) await leaveGroup(false).catch(() => {}); }
-  if (acct.signedIn()) { await acct.signOut().catch(() => {}); await afterPassChange().catch(() => {}); }
+  if (!acct.signedIn()) return;
+  // only a signed-in account can delete its Strava key (#1056): when that did not get through, stay signed in for the next try
+  const r = await acct.postJson('/api/strava/disconnect').catch(() => null);
+  if (r && r.status < 500) await acct.signOut().catch(() => {});
+  await afterPassChange().catch(() => {});
 }
-/** Signing out needs a signal: an "under 13" given without one is finished at the next start, once the account is known. */
+/** Both need a signal: an "under 13" given without one is finished at the next start, once the account is known. */
 async function finishUnder13() { if (prefs.get('ageGate', null) === 'under' && acct.signedIn()) await stopUnder13(); }
 /** True when the person may go on; otherwise asks (then calls `then` if 13 or over) or explains, and returns false. */
 function ageOk(then) {

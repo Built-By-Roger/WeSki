@@ -139,7 +139,8 @@ the map of the mountain the day was skied on, the same files as opening that mou
   The permission (`activity:write`) cannot read the skier's activities. To refuse a double tap, a one-way code of the day's number is
   kept in `limits` for two minutes.
 - **Deleted:** on "Disconnect Strava" and with the account (both also end it at Strava), when Strava refuses the key, and after 29 days
-  without use. A day already sent is deleted by the skier in Strava.
+  without use. An "under 13" answer disconnects too, before the account is signed out. The app says the key is deleted when the
+  skier disconnects, not after a refusal or 29 unused days. A day already sent is deleted by the skier in Strava.
 - **Apple Health** (iPhone app): a workout with start, end, downhill distance and route is written on the phone. Nothing comes
   to us, and no health data is read, used for advertising or shared.
 - On the phone the saved day remembers when it was sent.
