@@ -40,11 +40,15 @@ number to edit, except on an urgent fix branched from `v.1.3.0` (below). The bui
 
 ## The Mac that builds the iPhone app
 
-A release builds on GitHub's `xcode-27` Mac, which has the iOS 27 SDK. When none is free, a run by hand can choose `macos-26`
-instead (#1048; steps under "Publishing a release" in `docs/DEVELOPMENT_PROCESS.md`). **From April 2027 Apple only accepts uploads
-built with the iOS 27 SDK (#453)**, so from then on `macos-26` is no use for TestFlight or the App Store, unless GitHub has put
-that SDK on it by then: the step "Launch on iPhone Simulator" prints the Xcode version. The larger Macs (`-large`, `-xlarge`)
-cost money and are not offered.
+A release builds on GitHub's `xcode-27` Mac, which has the iOS 27 SDK (Apple's building kit for that iOS version). When none is
+free, the same run goes on by itself on a spare, `macos-26` (#1076; what you see then is under "Publishing a release" in
+`docs/DEVELOPMENT_PROCESS.md`). A run by hand can also choose `macos-26` from the start (#1048).
+
+**From April 2027 Apple only accepts uploads built with the iOS 27 SDK (#453).** Before then, either GitHub has put that SDK on
+`macos-26` (the step "Launch on iPhone Simulator" prints the Xcode version), or the spare must go: it would build the app and
+Apple would refuse it. The spare is set in `tools/ios_mac.mjs` (`SPARE`) and used by the job "spare" in
+`.github/workflows/ios-beta.yml`, where the choice for a run by hand is too. The larger Macs (`-large`, `-xlarge`) cost money
+and are not used.
 
 ## What's New text (both stores)
 

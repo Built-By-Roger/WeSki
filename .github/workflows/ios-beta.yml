@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       mac:
-        description: The Mac to build on. Choose macos-26 only when GitHub has no free xcode-27 one.
+        description: The Mac to build on. When no xcode-27 one is free, the run goes on by itself on macos-26.
         type: choice
         options: [xcode-27, macos-26]
         default: xcode-27
@@ -28,7 +28,7 @@ jobs:
     # not for a pre-release, nor for a release whose tag is not a version
     if: github.event_name != 'release' || (startsWith(github.ref, 'refs/tags/v') && !github.event.release.prerelease)
     # Xcode 27 image (iOS 27 SDK) for Apple's ITMS-90725 rule from April 2027 (#453); its default Xcode is /Applications/Xcode.app.
-    # A hand run may choose macos-26 when no such Mac is free (#1048): an older SDK, so not for uploads once that rule applies.
+    # A hand run may choose macos-26 itself (#1048), under the same April 2027 limit as the spare below.
     runs-on: ${{ inputs.mac || 'xcode-27' }}
     # The signing secrets are only given to runs on main and v* tags; a hand run on another branch builds without them (#324).
     environment: ${{ (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && 'production' || '' }}
@@ -36,6 +36,7 @@ jobs:
     env:
       # powder alerts as notifications (#1057): the repository variable an owner sets to "on" (docs/POWDER_ALERTS.md)
       PHONE_PUSH: ${{ vars.PHONE_PUSH }}
+      MAC: ${{ inputs.mac || 'xcode-27' }}
     # One build and upload at a time. Only this job is serialised here, so a new release's build does not wait behind
     # the previous run's distribute job (which can poll Apple for up to 40 minutes); that job has its own group.
     concurrency:
@@ -43,7 +44,8 @@ jobs:
       cancel-in-progress: false
     outputs:
       build_number: ${{ steps.number.outputs.number }}
-    steps:
+    # the job "spare" runs these same steps
+    steps: &build-steps
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
@@ -182,9 +184,60 @@ jobs:
             -authenticationKeyPath "$signing/AuthKey_$KEY_ID.p8" -authenticationKeyID "$KEY_ID" \
             -authenticationKeyIssuerID "$ISSUER"
           rm -f "$signing/AuthKey_$KEY_ID.p8"
-  distribute:
+      - name: Say which Mac built it
+        env:
+          NUMBER: ${{ steps.number.outputs.number }}
+        run: echo "Build $NUMBER was made on the Mac $MAC." >> "$GITHUB_STEP_SUMMARY"
+  # Did the build fail, or was there no Mac for it? Only the second gives the spare a turn (#1076). A run cancelled by hand stops here.
+  check-mac:
     needs: build
-    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+    if: ${{ !cancelled() && (needs.build.result == 'cancelled' || needs.build.result == 'failure') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: &read-jobs
+      contents: read
+      actions: read
+      checks: read
+    outputs:
+      spare: ${{ steps.mac.outputs.spare }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: mac
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node tools/ios_mac.mjs build
+  # The Mac is SPARE in tools/ios_mac.mjs. Before April 2027 it must have the iOS 27 SDK, or this job must go (#453).
+  # Everything but the Mac and the conditions is as in "build" (tests/deploy-config.test.js compares them).
+  spare:
+    needs: [version, check-mac]
+    if: ${{ !cancelled() && needs.check-mac.result == 'success' && needs.check-mac.outputs.spare != '' }}
+    runs-on: ${{ needs.check-mac.outputs.spare }}
+    environment: ${{ (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && 'production' || '' }}
+    timeout-minutes: 35
+    env:
+      PHONE_PUSH: ${{ vars.PHONE_PUSH }}
+      MAC: ${{ needs.check-mac.outputs.spare }}
+    concurrency:
+      group: skiwithme-ios-beta
+      cancel-in-progress: false
+    outputs:
+      build_number: ${{ steps.number.outputs.number }}
+    steps: *build-steps
+  # Fails with a plain message when the spare found no Mac either.
+  check-spare:
+    needs: spare
+    if: ${{ !cancelled() && (needs.spare.result == 'cancelled' || needs.spare.result == 'failure') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: *read-jobs
+    steps:
+      - uses: actions/checkout@v7
+      - env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node tools/ios_mac.mjs spare
+  distribute:
+    needs: [build, spare]
+    if: ${{ !cancelled() && (needs.build.result == 'success' || needs.spare.result == 'success') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) }}
     runs-on: ubuntu-latest
     environment: production
     timeout-minutes: 50
@@ -204,7 +257,7 @@ jobs:
           API_KEY: ${{ secrets.ASC_API_KEY_BASE64 }}
           ASC_KEY_ID: P23JUVP933
           ASC_ISSUER_ID: 310f2b16-3524-41de-a797-be8b331d6f1f
-          BUILD_NUMBER: ${{ needs.build.outputs.build_number }}
+          BUILD_NUMBER: ${{ needs.build.result == 'success' && needs.build.outputs.build_number || needs.spare.outputs.build_number }}
           RELEASE_TITLE: ${{ github.event.release.name || github.event.release.tag_name }}
           TESTFLIGHT_GROUPS: dev
         run: |

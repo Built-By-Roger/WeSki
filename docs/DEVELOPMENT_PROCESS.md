@@ -133,11 +133,19 @@ right tag: a tag left behind can count as the newest version, and "Waiting for r
    but only if no newer release has been published since: it would put this older version over the newer one.
 2. Open https://skiwithme.builtbyroger.app, close it and open it again, and look at what changed.
 3. "iPhone beta" and "Android beta" are green. They run on their own: one can fail while the website is fine.
-4. **"iPhone beta" found no Mac?** Its job "build" stays "queued", or fails after about 15 minutes with "The job was not
-   acquired by Runner": GitHub had no free `xcode-27` Mac, and nothing was built (#1048). Cancel the run if it is still
-   waiting, because the next one waits behind it. Then Actions → iPhone beta → Run workflow → under "Use workflow from" open
-   **Tags** and choose this release → set the Mac to `macos-26` → Run workflow. It goes to TestFlight as the release's own build
-   would. This spare builds with an older iOS SDK: see "The Mac that builds the iPhone app" in `docs/STORE_RELEASE.md`.
+4. **"iPhone beta" found no Mac?** Nothing to do at first: when GitHub has no free `xcode-27` Mac, the job "build" gives up
+   after about 15 minutes and the same run builds on the spare Mac, `macos-26`, in its job "spare" (#1076). Look at the jobs,
+   not only at the colour of the run: **it may still be marked as failed** because "build" found no Mac. When "spare" and
+   "distribute" are green, testers have the app. The run's summary page says which Mac built it.
+   - **Only a build that never started goes to the spare.** One that started and failed, ran out of time or was cancelled is
+     not tried again, because it may already have sent the app to TestFlight. Cancelling the run stops everything.
+   - **"No free Mac" in red:** the spare was not free either. Nothing was built. Open the run later and press "Re-run failed jobs".
+   - **"The spare Mac was not tried" in red:** GitHub did not say why "build" ended. If "build" never started, go to Actions →
+     iPhone beta → Run workflow → under "Use workflow from" open **Tags** and choose this release → set the Mac to `macos-26` →
+     Run workflow. It goes to TestFlight as the release's own build would.
+   - **"spare" is green and only "distribute" failed?** Run "distribute" again by itself (the arrows beside its name). "Re-run
+     failed jobs" would build the app a second time.
+   - The spare has an older iOS SDK: see "The Mac that builds the iPhone app" in `docs/STORE_RELEASE.md`.
 
 **Good to know:**
 
