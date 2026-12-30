@@ -9,7 +9,7 @@ import { forgetModels, shardOf } from '../worker/sources/models.js';
 import { nearPlace, weatherResponse } from '../worker/capture.js';
 import { hourGrid, hourLabel } from '../worker/weather-util.js';
 import { loadWeather } from '../src/weather.js';
-import { outlookDays, outlookSnowAt, rangeText } from '../src/forecast/outlook.js';
+import { laterDates, outlookDays, outlookSnowAt, rangeText } from '../src/forecast/outlook.js';
 import { outlookCard } from '../src/forecast/outlookcard.js';
 import { SCALES, outlookRamp, scaleAt } from '../src/maplayers.js';
 
@@ -46,9 +46,15 @@ describe('the outlook field', () => {
   it('leaves a day the run does not reach unknown, never 0 or a partial total', async () => {
     const o = await outlookFor({}, VAIL, NOW, reader(files()));
     const last = o.days.at(-1); // ECMWF's run ends at 17:00 on this day in Vail
-    expect(last.models.ecmwf.summit).toEqual({ snowCm: null, rainMm: null, tMin: null, tMax: null, windMax: null, frzMin: null, frzMax: null });
+    expect(last.models.ecmwf.summit).toEqual({ snowCm: null, rainMm: null, tMin: null, tMax: null, windMax: null, frzMin: null, frzMax: null, cloud: null });
     expect(last.models.gfs.summit.snowCm).not.toBeNull();
     expect(Object.values(last.spread.summit).every((v) => v === null)).toBe(true);
+  });
+
+  it('takes the average cloud of the ski hours when the files have it, and says nothing when they do not', async () => {
+    const at = async (map) => (await outlookFor({}, VAIL, NOW, reader(map))).days[0].models.gfs.summit.cloud;
+    expect(await at(files(['gfs-long'], (sh) => { for (const c of Object.values(sh.cells)) c.c = c.p.map(() => 40); return sh; }))).toBe(40);
+    expect(await at(files(['gfs-long']))).toBeNull();
   });
 
   it('one missing 6 hours makes that day\'s snow and temperatures unknown, and no other day\'s', async () => {
@@ -189,7 +195,7 @@ describe('outlookDays', () => {
     const day = (date, summit) => ({ date, models: { gfs: { summit, base: none } } });
     const [d, ...more] = outlookDays({ v: 1, days: [day('2027-01-05', { ...none, snowCm: 0 }), day('2027-01-06', none), { date: 'x', models: {} }, null] });
     expect(more).toEqual([]);
-    expect(d.summit).toEqual({ snow: [0, 0], rain: null, tMin: null, tMax: null, wind: null, frz: null });
+    expect(d.summit).toEqual({ snow: [0, 0], rain: null, tMin: null, tMax: null, wind: null, frz: null, cloud: null });
     for (const bad of [null, undefined, {}, { v: 2, days: [] }, { v: 1, days: 'x' }]) expect(outlookDays(bad)).toEqual([]);
   });
 });
@@ -251,7 +257,7 @@ print(json.dumps([[x.MODELS[m]['every'], x.MODELS[m]['steps'][0], x.MODELS[m]['s
     const cell = py(`
 rows = {144: {'t': 263.15, 'u': 3, 'v10': 4, 'tp': 10.0, 'sf': 8.0}, 150: {'t': 262.15, 'u': 0, 'v10': 1, 'tp': 14.0, 'sf': 10.0, 'x': 264.15, 'n': 261.15}, 156: {'t': 262.15}}
 print(json.dumps(x.long_cell(rows, [144, 150, 156], None, 1000.4, 'ecmwf-long')))`);
-    expect(cell).toEqual({ z: 1000, t: [-100, -110, -110], p: [null, 40, null], f: [null, 5, null], w: [50, 10, null], x: [null, -90, null], n: [null, -120, null] });
+    expect(cell).toEqual({ z: 1000, t: [-100, -110, -110], p: [null, 40, null], f: [null, 5, null], w: [50, 10, null], x: [null, -90, null], n: [null, -120, null], c: [null, null, null] });
   });
 });
 
@@ -272,6 +278,11 @@ describe('the outlook on screen', () => {
     expect(rangeText([-9, 1], (v) => `${v}°C`)).toBe('-9 – 1°C');
     expect(rangeText([0.2, 5], (v) => (v < 1 ? '<1 cm' : '5 cm'))).toBe('<1 – 5 cm');
     expect(rangeText(null, cm)).toBe('–');
+  });
+  it('the calendar goes on with the days after its own, up to 15 in all', () => {
+    expect(laterDates(['2027-01-04', '2027-01-05'], [outlook, null, undefined])).toEqual(['2027-01-06']);
+    expect(laterDates(['2027-01-03'], [outlook], 2)).toEqual(['2027-01-05']);
+    expect(laterDates([], [outlook])).toEqual([]);
   });
   it('shows only the days after the scored forecast, and marks a day only one model knows', () => {
     const fmt = { snow: (v) => `${v} cm`, rain: (v) => `${v} mm`, temp: (v) => `${v}°`, day: (d) => d };

@@ -546,14 +546,16 @@ The engine would then get ranges past day 6 outside Switzerland, the way the Met
 ## Days 8 to 15 (#1014)
 
 A rough outlook for the days after the 7 day forecast, from GFS and ECMWF. It is a field of its own: the 7 day forecast,
-its scores, the confidence, the history and the archive never read it.
+its scores, the confidence, the history and the archive never read it. The app makes its own estimated scores from it
+(`docs/FORECAST_SCORING.md`, "Estimated scores for days 8 to 15").
 
 **The job.** The same workflow, as two more jobs with their own files, `gfs-long` and `ecmwf-long`, beside `gfs` and `ecmwf`
 in R2. A failure there never touches the 7 day files, and the newest long run stays until a newer one replaces it.
 - Only the 00 and 12 UTC runs, which go to 360 h. ECMWF's 06 and 18 UTC runs stop at 144 h and are never taken.
 - Steps: every 6 h from 144 to 360 h. It starts at 144 h because a run can be up to 20 hours younger than the local
   midnight that day 1 starts at.
-- Fields: 2 m temperature, the model's own highest and lowest of each 6 hours, 10 m wind, precipitation and its snow part;
+- Fields: 2 m temperature, the model's own highest and lowest of each 6 hours, 10 m wind, total cloud (since 2026-12-30, only for the picture
+  of a dry day; null when missing), precipitation and its snow part;
   for GFS also the height of the 0 °C level (`HGT:0C isotherm`) every 6 h from 6 to 360 h. ECMWF's open data has no such
   field at the surface, so ECMWF's is always null; it is not worked out from other fields.
 - Measured on 2026-12-29: 221 MB for GFS and 129 MB for ECMWF per run, shards of 1.8 and 1.3 MB for all resorts. With two
@@ -573,7 +575,7 @@ hours old:
         spread: { summit: VALUES, base: VALUES } }],   // highest minus lowest model, null unless two models know it
       freezing: { source: 'gfs', days: [{ date, summit: { frzMin, frzMax }, base: { ... } }] } | null   // days 1 to 7
     }
-    VALUES: { snowCm, rainMm, tMin, tMax, windMax, frzMin, frzMax }   // cm, mm, °C, °C, m/s, m above the sea
+    VALUES: { snowCm, rainMm, tMin, tMax, windMax, frzMin, frzMax, cloud }   // cm, mm, °C, °C, m/s, m above the sea, % (average of 8:00 to 17:00)
 
 - **Unknown is null, never 0.** Snow, rain and wind need every hour of the local day, temperatures every 6 hour block (a
   block counts for the day that holds its middle), the 0 °C level every 6-hourly time.
@@ -588,7 +590,7 @@ hours old:
   agree it does not make the day sure.
 
 **In the app:** `outlookDays` in `src/forecast/outlook.js` (pure) turns the field into `[{ date, summit, base, models, rough:
-true }]`, with `{ snow, rain, tMin, tMax, wind, frz }` per site, each `[lowest, highest]` over the models or null, and `models`,
+true }]`, with `{ snow, rain, tMin, tMax, wind, frz, cloud }` per site, each `[lowest, highest]` over the models or null, and `models`,
 how many models know that day's snow. With one model both ends are equal because there is nothing to compare.
 
 **Cost per call:** four R2 reads at most (Stowe's cold call goes from 38 to 42 of 50 subrequests, worked out, not counted

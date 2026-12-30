@@ -12,11 +12,13 @@ export const MESSAGES_PER_CALL = 40;   // under the 50 outside requests one call
 const REFRESH_HOURS = 6;
 const HOUR = 3600e3;
 
-/** One phone's request, checked: {sub, ids, cm}, or null. */
+/** One phone's request, checked: {sub, ids, cm, cms}, or null. cms: {id: amount} of the mountains with one of their own. */
 export function cleanFollow(b) {
   const sub = cleanSub(b?.sub), ids = [...new Set(Array.isArray(b?.ids) ? b.ids : [])];
   if (!sub || !validAmount(b.cm) || !ids.length || ids.length > MAX_MOUNTAINS || !ids.every((id) => typeof id === 'string' && RESORT_RE.test(id))) return null;
-  return { sub, ids, cm: b.cm };
+  const own = Object.entries(b.cms && typeof b.cms === 'object' ? b.cms : {});
+  if (!own.every(([id, cm]) => ids.includes(id) && validAmount(cm))) return null;
+  return { sub, ids, cm: b.cm, cms: Object.fromEntries(own) };
 }
 
 // ---------- the records, in the Accounts store's database
@@ -32,7 +34,7 @@ export function powderTables(sql) {
     CREATE TABLE IF NOT EXISTS powder_resorts (resort TEXT PRIMARY KEY, done TEXT, tried INTEGER DEFAULT 0);
   `);
   // the test site made these tables without them
-  for (const [table, col] of [['powder_follow', 'tries INTEGER DEFAULT 0'], ['powder_resorts', 'tz TEXT']]) {
+  for (const [table, col] of [['powder_follow', 'tries INTEGER DEFAULT 0'], ['powder_follow', 'cm REAL'], ['powder_resorts', 'tz TEXT']]) {
     if (!rows(sql, `PRAGMA table_info(${table})`).some((c) => c.name === col.split(' ')[0])) sql.exec(`ALTER TABLE ${table} ADD COLUMN ${col}`);
   }
 }
@@ -60,22 +62,22 @@ export function powderTidy(sql, account) {
 }
 
 /** Is this exactly what is kept for the device? Then nothing needs writing. */
-export function powderSame(sql, session, account, { sub, ids, cm }) {
+export function powderSame(sql, session, account, { sub, ids, cm, cms = {} }) {
   const [r] = rows(sql, 'SELECT * FROM powder WHERE session = ?', session);
   if (!r || r.account !== account || r.endpoint !== sub.endpoint || r.p256dh !== sub.p256dh || r.auth !== sub.auth || r.cm !== cm) return false;
-  const kept = new Set(rows(sql, 'SELECT resort FROM powder_follow WHERE session = ?', session).map((f) => f.resort));
-  return kept.size === ids.length && ids.every((id) => kept.has(id));
+  const kept = new Map(rows(sql, 'SELECT resort, cm FROM powder_follow WHERE session = ?', session).map((f) => [f.resort, f.cm]));
+  return kept.size === ids.length && ids.every((id) => kept.has(id) && (kept.get(id) ?? null) === (cms[id] ?? null));
 }
 
 /** Keep one device's choices, replacing its earlier ones and those of an earlier sign-in in the same browser. What was
  *  already told about a mountain stays known. zones: {id: time zone}. */
-export function powderSave(sql, session, account, { sub, ids, cm, zones }) {
+export function powderSave(sql, session, account, { sub, ids, cm, cms = {}, zones }) {
   const old = rows(sql, 'SELECT session FROM powder WHERE session = ? OR endpoint = ?', session, sub.endpoint).map((r) => r.session), told = new Map();
   for (const s of old) for (const r of rows(sql, 'SELECT resort, last FROM powder_follow WHERE session = ? AND last IS NOT NULL', s)) if (!(told.get(r.resort) > r.last)) told.set(r.resort, r.last);
   const before = drop(sql, old);
   sql.exec('INSERT INTO powder VALUES (?, ?, ?, ?, ?, ?)', session, account, sub.endpoint, sub.p256dh, sub.auth, cm);
   for (const id of ids) {
-    sql.exec('INSERT INTO powder_follow (resort, session, last) VALUES (?, ?, ?)', id, session, told.get(id) ?? null);
+    sql.exec('INSERT INTO powder_follow (resort, session, last, cm) VALUES (?, ?, ?, ?)', id, session, told.get(id) ?? null, cms[id] ?? null);
     sql.exec('INSERT INTO powder_resorts (resort, tz) VALUES (?, ?) ON CONFLICT (resort) DO UPDATE SET done = NULL, tz = excluded.tz', id, zones[id]);
   }
   prune(sql, before);
@@ -104,7 +106,7 @@ export function powderDaily(sql, hasPass, now) {
 export function powderClaim(sql, resort, morning, snow, hasPass, limit = MESSAGES_PER_CALL) {
   const out = [], ended = [];
   let unknown = !snow, more = false;
-  for (const r of unknown ? [] : rows(sql, 'SELECT f.session, f.last, p.account, p.endpoint, p.p256dh, p.auth, p.cm FROM powder_follow f JOIN powder p ON p.session = f.session WHERE f.resort = ? ORDER BY f.tries, f.rowid', resort)) {
+  for (const r of unknown ? [] : rows(sql, 'SELECT f.session, f.last, p.account, p.endpoint, p.p256dh, p.auth, COALESCE(f.cm, p.cm) AS cm FROM powder_follow f JOIN powder p ON p.session = f.session WHERE f.resort = ? ORDER BY f.tries, f.rowid', resort)) {
     if (r.last === morning) continue;
     const d = decide(snow, r.cm, morning, r.last);
     if (reaches(snow, r.cm) === 'unknown') { unknown = true; continue; }

@@ -107,14 +107,16 @@ and "sécurité des pistes" only as the whole name.
 
 ## Emergency button (2026-11-23, issue #92)
 
-A red SOS button at the top of the map's right-hand column (and "Emergency" at the top of More) opens a sheet with the
+A red SOS button at the bottom of the map's right-hand column (and "Emergency" at the top of More) opens a sheet with the
 mountain's ski patrol number (tel: link), the country's general numbers (US 911; France 112; Switzerland 144, Rega 1414,
 112; Austria 140, 144, 112; Japan 119), the rule "if unsure, call the general number", the skier's coordinates, the run
 and lift they are on or near, and the source and check date. Free, never behind the paywall, bundled into the app
 (`src/emergency.json`, `src/emergency.js`), so it works offline.
 Adding a mountain's number: "Emergency number" in `docs/ADDING_MOUNTAINS.md`.
 Calling has not been tried on a real phone or in the TestFlight app.
-On screens up to 660 px high the map buttons stand in two columns, SOS top right, so the top labels never cover it (#443).
+**Folding map buttons** (Connor, 2026-12-30): SOS always shows. The small arrow above it unfolds the other
+buttons upward (2D, location, pocket mode, report, legend) and folds them again; the app starts folded, the phone remembers
+the choice (`fabsOpen`), and picking a map layer folds them. On screens up to 660 px high they stand in two rows (#443).
 
 ## Lift waits, group seats, ski pass filter (2026-11-29, #185, #187)
 
@@ -287,3 +289,10 @@ a real phone.
 - European mountains get the same screen from LiftRadar (274 on 2026-12-29): the time is the report's in the
   mountain's time zone, or "Read by LiftRadar at …" when the list gives none (string 3380), each lift and run names its LiftRadar resort, and the note under the list says it is read a few
   times a day and links LiftRadar and the resort's source (string 2747).
+
+## Credits and information
+
+Credits, sources and how a number was made are folded away at the very bottom of a panel (Connor, 2026-12-30), closed, never
+between two pieces of information. Mark such a line with `data-info="<what it is about>"`; `foldInfo` (`src/infofold.js`)
+moves it down after each drawing. Warnings about safety stay where they are, and the credit on a map picture stays on the
+picture, because OpenStreetMap asks for that.

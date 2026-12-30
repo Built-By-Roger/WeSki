@@ -30,10 +30,11 @@ import { COLORS, ZONES, fmtAge, DEFAULT_ANTIALIAS } from './mapstyle.js';
 let mapCodeP = null;
 const mapCode = () => (mapCodeP ||= import('./map.js'));
 import { Locator } from './location.js';
-import { mergeAge } from './agesignal.js';
+import { mergeAge, minorFromYear, isMinor } from './agesignal.js';
 import { scheme, cls, runColor, runSym, runCss, runName, levelName, classesUsed } from './rating.js';
 import { regionChoices, groupsOf, stateOn, toggleRegion, regionSummary, placeMatches, panelCount, sortPlaces, START_FILTERS, cleanStartFilters, PLACE_CHIPS, liftGroup, isGroomed, itemMatches, orderItems } from './filters.js';
 import PASSES from './passes.json';
+import { foldInfo } from './infofold.js';
 import { radarCard, paintRadar, toggleRadar } from './radarview.js';
 import { GroupClient, createGroup, createFamilyGroup, childCode } from './group.js';
 import { qrSvg } from './qr.js';
@@ -161,6 +162,7 @@ const S = {
 
 // the weather and ground layers on the 3D map: the button that unfolds the icons, and the panel (src/layersui.js)
 const layersUi = createLayersUi({
+  prefs,
   map: () => S.map, place: () => S.place, weather: () => S.wx, refresh: () => refreshWeather(false).catch(() => {}),
   pass: () => acct.hasPass(), upsell: (why) => upsell(why), busy: () => !!(S.nav || S.player), changed: () => {},
   fmt: { temp: (c) => fmtTemp(c), wind: (ms) => `${fmtWind(ms)} ${imp() ? 'mph' : 'km/h'}`, snow: (cm) => fmtSnow(cm), height: (m) => fmtVert(m), time: (h, m) => `${h % 12 || 12}:${String(m).padStart(2, '0')}${h < 12 ? 'a' : 'p'}`, day: (iso, i, far) => dayLabel(iso, i, far) },
@@ -172,6 +174,7 @@ const badges = createBadges({
   changed: () => { if (['history', 'session', 'badges'].includes(S.sheet)) renderSheet(); compare.sync(); },
 });
 const compare = createCompare({
+  minor: () => isMinor(prefs.get('minor', null)) === true,
   prefs, group: () => S.group, myId: () => myId(), place: () => S.place, days: () => badges.days(), fmtVert: (m) => fmtVert(m),
   live: () => (S.session && S.tracker ? sessionSummary({ ...S.session, stats: S.tracker.stats }, S.place) : null),
 });
@@ -1790,6 +1793,8 @@ const AGE_MIN = 13;
  *  the account signed out on this phone. The website has no store signal and keeps the question alone. */
 async function storeAgeCheck() {
   const store = await window.SkiWithMeAge?.check().catch(() => null);
+  const minor = window.SkiWithMeAge?.minor;
+  if (minor === true || minor === false) prefs.set('minor', { minor, at: Date.now() });
   if (!store) return;
   prefs.set('ageGate', mergeAge(prefs.get('ageGate', null), store));
   if (store !== 'under') return;
@@ -1803,6 +1808,18 @@ function ageOk(then) {
   const a = prefs.get('ageGate', null);
   if (a === 'ok') return true;
   if (a === 'under') { ageRefused(); return false; }
+  askBirthYear(then);
+  return false;
+}
+/** Comparing totals is for people 18 and over (Connor, 2026-12-30): asked once here when the app does not know yet. */
+function setCompare(on) {
+  if (!on || isMinor(prefs.get('minor', null)) === false) { compare.set(on); return; }
+  askBirthYear(() => {
+    if (isMinor(prefs.get('minor', null)) === false) compare.set(true); else toast('Comparing totals is for people 18 and over.', 5000);
+    renderSheet();
+  });
+}
+function askBirthYear(then) {
   S.ageThen = then;
   const now = new Date().getFullYear();
   const years = Array.from({ length: 100 }, (_, i) => now - i);
@@ -1810,7 +1827,6 @@ function ageOk(then) {
     <h2>${t('What year were you born?')}</h2>
     <select class="field" id="f-birthyear"><option value="">${t('Year')}</option>${years.map((y) => `<option value="${y}">${y}</option>`).join('')}</select>
     <button class="btn" data-act="age-go">${t('Continue')}</button></div>`);
-  return false;
 }
 function ageRefused() {
   showModal(`<div class="modal-box agegate"><button class="x" data-act="modal-cancel" aria-label="Close">✕</button>
@@ -2533,7 +2549,7 @@ function zonesCard() {
   const lit = R.trails.some((t) => t.lit) ? '<p class="note">☾ Tap a run to see whether it is lit for night skiing.</p>' : '';
   const src = R.sources.zones ? `Zones come from: ${esc(R.sources.zones)}.${R.parks.some((p) => p.approx) ? ' Positions marked approximate on the map are estimates.' : ''} Slow and family zones are only shown where they have been checked against the resort’s own trail map.`
     : `No zones are recorded for ${esc(S.place.name)} yet.`;
-  return `<div class="card"><h3>Zones (painted on the snow)</h3>${rows.join('')}${lit}<p class="note">${src} Signs and ropes on the mountain always win.</p></div>`;
+  return `<div class="card"><h3>Zones (painted on the snow)</h3>${rows.join('')}${lit}<p class="note">${R.sources.zones ? '' : `${src} `}Signs and ropes on the mountain always win.</p>${R.sources.zones ? `<p data-info="zones">${src}</p>` : ''}</div>`;
 }
 
 function describeSpot(x, y, acc) {
@@ -2623,6 +2639,7 @@ function renderChrome() {
   }
   document.body.classList.toggle('navigating', !!S.nav && !S.player);
   layersUi.render();
+  $('#fab-fold').setAttribute('aria-label', t($('#fabs').classList.contains('folded') ? 'Show the map buttons' : 'Hide the map buttons'));
   $('#mode-btn').textContent = S.map?.mode === '3d' ? '2D' : '3D';
   document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === S.tab));
 
@@ -2726,6 +2743,14 @@ function closeSheet() {
 }
 
 /** Sign-in button at the top right of the start panel: "Sign in", or the account's initial (teal ring with a pass). */
+/** The buttons at the right of the map: SOS always stands there, the others fold away behind the small arrow above it. */
+function showFabs(open) {
+  $('#fabs').classList.toggle('folded', !open);
+  $('#fab-fold').setAttribute('aria-expanded', String(open));
+  $('#fab-fold').setAttribute('aria-label', t(open ? 'Hide the map buttons' : 'Show the map buttons'));
+}
+showFabs(prefs.get('fabsOpen', false));
+
 function renderAcctChip() {
   const el = $('#acct-chip'); if (!el) return;
   const me = acct.account();
@@ -2747,7 +2772,7 @@ function renderSheet() {
   if (!S.sheet) return;
   const fn = { group: sheetGroup, track: sheetTrack, history: () => badges.onHistory(sheetHistory()), session: sheetSession, badges: () => badges.sheet(), daypic: () => dayPicture.sheet(), more: sheetMore, legend: sheetLegend, place: sheetPlace, steps: sheetSteps, closures: sheetClosures, livestatus: sheetLiveStatus, weather: sheetWeather, routeprefs: sheetRoutePrefs, advanced: sheetAdvanced, search: sheetSearch, customize: sheetCustomize, pass: sheetPass, privacy: sheetPrivacy, report: sheetReport, safety: sheetSafety, sos: sheetSos, ...fcUi?.sheets }[S.sheet];
   const [title, html, small] = fn(S.sheetArg);
-  const body = $('#sheet-body'), keep = body.scrollTop, same = S.sheetTitle === title && S.sheetLang === getLang();
+  const body = $('#sheet-body'), keep = body.scrollTop, same = S.sheetTitle === title && S.sheetLang === getLang(), infoOpen = same && !!body.querySelector('.info-fold')?.open;
   S.sheetTitle = title; S.sheetLang = getLang();
   // size first, before any early return, so a panel never keeps the short size of the one before it
   $('#sheet').classList.toggle('small', !!small);
@@ -2766,6 +2791,7 @@ function renderSheet() {
   // a sideways row of choices stays where it was slid to (the costume rows): picking one must not send it back to the start
   const slid = same ? new Map([...body.querySelectorAll('[data-keep-x]')].map((el) => [el.dataset.keepX, el.scrollLeft])) : null;
   body.innerHTML = /* safe: each sheet builds its own HTML and is checked there */ html;
+  foldInfo(body, infoOpen);
   addClearButtons(body);   // before anything focuses a field: wrapping a focused field would drop its focus
   if (same) body.scrollTop = keep;
   if (slid) for (const el of body.querySelectorAll('[data-keep-x]')) if (slid.has(el.dataset.keepX)) el.scrollLeft = slid.get(el.dataset.keepX);
@@ -3140,7 +3166,7 @@ function sheetMore() {
     <div class="card"><button class="row-link" data-act="open-sheet" data-s="privacy">${ICON.lock}<div class="grow">Privacy &amp; map help<small>${prefs.get('contrib', null) ? 'Helping improve the maps' : 'Help improve the maps, report a mistake'}</small></div><span class="chev">›</span></button></div>
     <button class="btn outline" data-act="change-resort">${ICON.mtn}Change mountain</button>
     ${IN_APP ? '' : `<div class="card"><h4>Install SkiWithMe</h4><div class="icon-row">${ICON.share}<div class="txt">In Safari tap Share → Add to Home Screen. Open SkiWithMe from the icon for full screen and offline use.</div></div></div>`}
-    <div class="card"><h4>Map credits</h4><div class="icon-row">${ICON.layers}<div class="txt">Terrain: ${esc(src.terrain)}.<br>Trails, lifts, buildings, places: ${esc(src.map)}.${src.zones ? `<br>Zones: ${esc(src.zones)}.` : ''}<br><a href="/legal/credits" target="_blank" rel="noopener noreferrer">All credits and licences</a></div></div></div>
+    <div data-info="map"><b>Map credits</b><br>Terrain: ${esc(src.terrain)}.<br>Trails, lifts, buildings, places: ${esc(src.map)}.${src.zones ? `<br>Zones: ${esc(src.zones)}.` : ''}<br><a href="/legal/credits" target="_blank" rel="noopener noreferrer">All credits and licences</a></div>
     <div class="card"><div class="icon-row">${ICON.shield}<div class="txt">Not an official ${esc(S.place.name)} product. Closures you mark are your own; a live status, where shown, is the resort’s own feed and can lag. Follow mountain signs, ropes and ski patrol.</div></div></div>`];
 }
 
@@ -3149,7 +3175,7 @@ const PLAN_TEXT = { day: '24 hours', week: '7 days in a row', season: 'A full ye
 /** How many friends a Crew Pass covers besides its buyer (seats in PLANS, worker/accounts.js); 0 until the plans are in. */
 const crewFriends = () => (acct.config().plans?.crew?.seats || 1) - 1;
 const freeList = () => ['3D map of every mountain', 'The map you open stays on your phone that day, even without signal', 'Where you are and which run you are on', 'Search, mountain weather, map legend', t('Ski forecast for {0} days starting today, at any mountain, one at a time', FREE_FORECAST_DAYS), 'Today’s snow, rain, freezing level, temperature and wind on the 3D map', 'Create or join a group and share locations', 'Group meeting points; directions there or to friends while the group’s creator has a pass', 'Track and save every ski day, with stats and replays', 'Emergency numbers, offline'];
-const passList = () => ['Turn-by-turn and spoken directions anywhere on the mountain', 'The full ski forecast: all your mountains in one calendar, the later days and the trip planner', 'A rough outlook for up to 15 days', 'Every map layer: the days ahead, steepness, sun and shade', 'Download mountains for offline use', 'Costumes any time, also skiing on your own',
+const passList = () => ['Turn-by-turn and spoken directions anywhere on the mountain', 'The full ski forecast: all your mountains in one calendar and the later days', '15 days of forecast, with an estimated score for the later days', 'Every map layer: the days ahead, steepness, sun and shade', 'Download mountains for offline use', 'Costumes any time, also skiing on your own',
   // the evening message only where this browser and the server can do it (docs/POWDER_ALERTS.md)
   powder.offered() ? t('Powder alerts: a message the evening before fresh snow') : t('Powder alerts: see when fresh snow is coming as you open the app')];
 const fmtDay = (x) => new Date(x).toLocaleDateString(locale(), { month: 'short', day: 'numeric', year: 'numeric' });
@@ -3170,7 +3196,7 @@ const UPSELL = {
   layers: ['Every map layer, every day', 'See snow, rain, freezing level, temperature and wind on the mountain for the days ahead, plus steepness and sun and shade.'],
   directions: ['Directions anywhere on the mountain', 'Turn-by-turn and spoken directions to any run, lift, lodge or dropped pin, along runs at your level.'],
   friend: ['Directions anywhere on the mountain', 'Directions to friends and meeting points work while the group’s creator has a pass.'],
-  forecast: ['The full ski forecast', 'With a pass you see all your mountains in one calendar, with the later days, sorting by day and the trip planner.'],
+  forecast: ['The full ski forecast', 'With a pass you see all your mountains in one calendar, with the later days and sorting by day.'],
   offline: ['Download mountains for offline', 'Save whole mountains on your phone ahead of time, so the map opens with no signal on any day.'],
   costume: ['Costumes any time', 'In a group everyone can wear costumes. With a pass you wear yours any time, also skiing on your own.'],
 };
@@ -3485,7 +3511,7 @@ function sheetSos() {
       ${P.hours ? `<p class="sub">${t('Hours: {0}', esc(P.hours))}. ${t('Outside them, call {0}.', esc(main.phone))}</p>` : ''}
       ${(P.more || []).map((m) => `<p class="sos-label" translate="no">${esc(m.label)}</p>${callBtn(m, 'alt')}`).join('')}
       ${E.note ? `<p class="sub" translate="no">${esc(E.note)}</p>` : ''}
-      <p class="note">${t('Source: {0}, checked {1}.', `<a href="${esc(P.source)}" target="_blank" rel="noopener noreferrer" translate="no">${esc(sourceHost(P.source))}</a>`, esc(fmtDay(P.checked + 'T12:00:00')))} ${t('Numbers can change: check the trail map or signs at the resort.')}</p></div>`
+      <p data-info="patrol">${t('Source: {0}, checked {1}.', `<a href="${esc(P.source)}" target="_blank" rel="noopener noreferrer" translate="no">${esc(sourceHost(P.source))}</a>`, esc(fmtDay(P.checked + 'T12:00:00')))}</p><p class="note">${t('Numbers can change: check the trail map or signs at the resort.')}</p></div>`
     : `<div class="card sos-card"><h4>Ski patrol at this mountain</h4><p class="sub">No ski patrol number found for this mountain. Use the general emergency number, or tell any lift attendant or resort staff member.</p>${E.note ? `<p class="sub" translate="no">${esc(E.note)}</p>` : ''}</div>`;
   const gen = `<div class="card sos-card"><h4>General emergency number</h4>${general.map((g) => `<p class="sos-label">${esc(g.label)}</p>${callBtn(g, g === main ? 'red' : 'alt')}`).join('')}</div>`;
   let pos;
@@ -3653,7 +3679,7 @@ function sheetLiveStatus() {
       <div class="divide"></div>
       <div class="rowf"><div class="grow"><h4>Plan directions around the resort’s closures</h4><div class="sub">Off by default: a lift or run the resort reports closed is drawn grey, but directions still use it unless you switch this on. Your own closures always count.</div></div><label class="switch"><input type="checkbox" id="f-live-route" ${liveInRoutes() ? 'checked' : ''} /><i></i></label></div></div>
     <div class="card"><h3>Lifts</h3>${list(st.lifts, 'lift')}<h3 style="margin-top:14px">Runs</h3>${list(st.trails, 'trail')}</div>
-    <p class="note">${liveSource(st)}</p>${back}`];
+    <p class="note">${t('Signs at the lifts and ski patrol always win.')}</p><p data-info="live">${liveSource(st)}</p>${back}`];
 }
 
 function sheetLegend() {
@@ -3876,7 +3902,7 @@ function sheetWeather() {
   const cbox = (v, l) => `<div class="box cap"><b>${v}</b><span>${l}</span></div>`;
   const segs = `<div class="seg solid"><button data-act="wx-site" data-v="summit" class="${atBase ? '' : 'on'}">Summit</button><button data-act="wx-site" data-v="base" class="${atBase ? 'on' : ''}">Base</button></div>
     <div class="seg solid" style="margin-top:8px"><button data-act="wx-view" data-v="today" class="${week ? '' : 'on'}">Today</button><button data-act="wx-view" data-v="week" class="${week ? 'on' : ''}">7 days</button></div>`;
-  const foot = `<div class="wx-foot"><div class="grow"><b>${stale ? 'Saved ' : 'Updated '}${fmtClock(at)}${wx.loading ? ' · refreshing…' : ''}</b>Summit ${fmtVert(S.place.top)} / Base ${fmtVert(S.place.base)}<br>${wx.data.source === 'met' || wx.data.fillSource === 'met' ? `${t('gusts estimated')} · ` : ''}<a href="/legal/credits#wx" target="_blank" rel="noopener noreferrer">${t('Credits')}</a></div><button class="btn" data-act="wx-refresh">${ICON.refresh} Refresh</button></div>`;
+  const foot = `<div class="wx-foot"><div class="grow"><b>${stale ? 'Saved ' : 'Updated '}${fmtClock(at)}${wx.loading ? ' · refreshing…' : ''}</b>Summit ${fmtVert(S.place.top)} / Base ${fmtVert(S.place.base)}</div><button class="btn" data-act="wx-refresh">${ICON.refresh} Refresh</button></div><p data-info="forecast"><b>${t('Forecast')}:</b> <a href="/legal/credits#wx" target="_blank" rel="noopener noreferrer">${t('Credits')}</a>${wx.data.source === 'met' || wx.data.fillSource === 'met' ? ` · ${t('gusts estimated')}` : ''}</p>`;
   if (week) {
     const rows = d.time.map((t, i) => {
       const n = skiNotes(day(i), null, fmtSnow)[0];
@@ -4121,7 +4147,7 @@ function onInput(e) {
   else if (t.id === 'f-compass' && e.type === 'change') setCompass(t.checked);
   else if (t.id === 'f-motion' && e.type === 'change') setMotion(t.checked);
   else if (t.id === 'f-saver' && e.type === 'change') { prefs.set('saver', t.checked); applySaver(); }
-  else if (t.id === 'f-compare' && e.type === 'change') { compare.set(t.checked); renderSheet(); }
+  else if (t.id === 'f-compare' && e.type === 'change') { setCompare(t.checked); renderSheet(); }
   else if (t.id === 'f-batwarn' && e.type === 'change') { prefs.set('batWarn', t.checked); tellGroupBattery(); }
   else if (t.id === 'f-smooth' && e.type === 'change') { S.smooth = t.checked; prefs.set('smoothEdges', S.smooth); toast('Applies the next time you open a mountain.'); }
   else if (t.id === 'f-fps120' && e.type === 'change') { S.fps120 = t.checked; prefs.set('fps120', S.fps120); if (S.map) S.map.maxFps = S.fps120 ? 120 : 60; }
@@ -4183,7 +4209,9 @@ async function onClick(e) {
     }
     case 'mode': S.map.setMode(S.map.mode === '3d' ? '2d' : '3d'); renderChrome(); break;
     case 'legend': openSheet('legend'); break;
-    case 'layers': case 'layer-pick': case 'layer-day': case 'layer-off': case 'layer-play': case 'layer-retry': layersUi.act(act, d); break;
+    case 'layer-pick': case 'layer-off': layersUi.act(act, d); showFabs(!document.body.classList.contains('layer-on') && prefs.get('fabsOpen', false)); break;   // an open layer has the screen to itself
+    case 'layers': case 'layer-day': case 'layer-play': case 'layer-more': case 'layer-retry': layersUi.act(act, d); break;
+    case 'fab-fold': { const open = $('#fabs').classList.contains('folded'); prefs.set('fabsOpen', open); showFabs(open); break; }
     case 'sos': openSheet('sos'); break;
     case 'sos-locate':      // straight to GPS: no map-help question in an emergency (it is asked another time)
       if (S.testMode) { toast('Test mode: tap the map, then “Put me here”.'); break; }
@@ -4244,6 +4272,7 @@ async function onClick(e) {
       // born in the year that makes 13 this year counts as 13: a year alone cannot tell, and asking the day is more than needed
       const ok = new Date().getFullYear() - y >= AGE_MIN;
       prefs.set('ageGate', ok ? 'ok' : 'under');
+      prefs.set('minor', minorFromYear(y));
       hideModal();
       const then = S.ageThen; S.ageThen = null;
       if (ok) then?.(); else ageRefused();
