@@ -928,6 +928,7 @@ export default {
   1823: "OK",
   1824: "Vraag het een ouder of voogd",
   1825: "Accounts, groepen en dingen naar SkiWithMe sturen zijn voor mensen van 13 jaar en ouder. Je kunt de kaart nog steeds bekijken met een ouder of voogd.",
+  3700: "Een ouder of voogd kan je aan een gezinsgroep toevoegen door in SkiWithMe een groep te maken met “{0}” aan. Scan daarna met je camera de QR-code op hun telefoon, of tik op “{1}” en typ hun code.",
   1826: "Waarom meld je deze persoon?",
   1827: "Beledigende naam of ontmoetingspunt",
   1828: "Ongewenst volgen of opsporen",

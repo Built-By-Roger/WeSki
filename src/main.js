@@ -1814,7 +1814,7 @@ async function stopUnder13() {
   prefs.set('contrib', null); prefs.set('contribW', false);
   // a child in their parent's family group stays in it: the parent agreed to that (#534)
   if (!prefs.get('group', null)?.kid) { prefs.set('group', null); if (S.group) await leaveGroup(false).catch(() => {}); }
-  if (acct.signedIn()) { await acct.signOut().catch(() => {}); await afterPassChange().catch(() => {}); }
+  if (acct.signedIn()) { await acct.signOut().catch(() => {}); await afterPassChange().catch(() => {}); renderSheet(); }
 }
 /** Signing out needs a signal: an "under 13" given without one is finished at the next start, once the account is known. */
 async function finishUnder13() { if (prefs.get('ageGate', null) === 'under' && acct.signedIn()) await stopUnder13(); }
@@ -1846,6 +1846,7 @@ function askBirthYear(then) {
 function ageRefused() {
   showModal(`<div class="modal-box agegate"><button class="x" data-act="modal-cancel" aria-label="Close">✕</button>
     <h2>${t('Ask a parent or guardian')}</h2><p>${t('Accounts, groups and sending things to SkiWithMe are for people 13 and over. You can still look at the map with a parent or guardian.')}</p>
+    <p>${t('A parent or guardian can add you to a family group: they create a group in SkiWithMe with “{0}” switched on. Then scan the QR code on their phone with your camera, or tap “{1}” and type their code.', t('This group includes a child under 13'), t('Join Group'))}</p>
     <button class="btn" data-act="modal-cancel">OK</button></div>`);
 }
 

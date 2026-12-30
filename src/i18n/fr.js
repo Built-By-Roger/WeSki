@@ -928,6 +928,7 @@ export default {
   1823: "OK",
   1824: "Demande à un parent ou tuteur",
   1825: "Les comptes, les groupes et l’envoi d’informations à SkiWithMe sont réservés aux 13 ans et plus. Tu peux toujours regarder la carte avec un parent ou tuteur.",
+  3700: "Un parent ou tuteur peut t’ajouter à un groupe familial : il crée un groupe dans SkiWithMe en activant « {0} ». Scanne ensuite avec ton appareil photo le code QR sur son téléphone, ou touche « {1} » et tape son code.",
   1826: "Pourquoi signales-tu cette personne ?",
   1827: "Nom ou point de rendez-vous offensant",
   1828: "Suivi ou pistage non désiré",
