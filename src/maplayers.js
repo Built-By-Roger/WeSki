@@ -260,14 +260,24 @@ export function shadowMap(height, W, H, sun, n = 160, reach = 6000) {
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
     const x = ((i + 0.5) / n) * W, y = ((j + 0.5) / n) * H, z = h[j * n + i] + 4;
     let lit = 255;
-    for (let d = step0 * 1.5; d < reach; d += step0) {
-      const line = z + d * rise;
-      if (line > max) break;
-      const px = x + dx * d, py = y + dy * d;
-      if (px < 0 || py < 0 || px > W || py > H) break;
-      if (h[Math.min(n - 1, Math.floor((py / H) * n)) * n + Math.min(n - 1, Math.floor((px / W) * n))] > line) { lit = 0; break; }
-    }
+    if (higherGround((px, py) => h[Math.min(n - 1, Math.floor((py / H) * n)) * n + Math.min(n - 1, Math.floor((px / W) * n))], W, H, dx, dy, rise, x, y, z, max, step0, reach)) lit = 0;
     out[j * n + i] = lit;
   }
   return out;
 }
+
+/** Is there ground above the line from (x, y, z) towards the sun? dx, dy: the way to it; rise: metres up per metre. */
+function higherGround(height, W, H, dx, dy, rise, x, y, z, max, step, reach) {
+  for (let d = step * 1.5; d < reach; d += step) {
+    const line = z + d * rise;
+    if (line > max) return false;
+    const px = x + dx * d, py = y + dy * d;
+    if (px < 0 || py < 0 || px > W || py > H) return false;
+    if (height(px, py) > line) return true;
+  }
+  return false;
+}
+
+/** The same test as shadowMap for one point on the ground at height z, from the full terrain (the run card's sun hours). */
+export const shadedAt = (height, W, H, sun, x, y, z, max, step, reach = 6000) => sun.alt <= 0
+  || higherGround(height, W, H, Math.sin(sun.az), Math.cos(sun.az), Math.tan(sun.alt), x, y, z + 4, max, step, reach);

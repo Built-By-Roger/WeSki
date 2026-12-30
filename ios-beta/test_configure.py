@@ -95,8 +95,8 @@ class SensorsStep(unittest.TestCase):
         self.assertIn("android.permission.ACTIVITY_RECOGNITION", android)
         self.assertIn("registerPlugin(PhoneSensorsPlugin.class)", android)
 
-    def test_iphone_may_save_the_picture_of_a_day_but_never_reads_photos(self):
-        self.assertRegex(SOURCE, r'"NSPhotoLibraryAddUsageDescription": "[^"]+"')
+    def test_iphone_may_save_the_picture_or_video_of_a_day_but_never_reads_photos(self):
+        self.assertRegex(SOURCE, r'"NSPhotoLibraryAddUsageDescription": "[^"]*picture or video of your ski day[^"]*"')
         self.assertNotIn("NSPhotoLibraryUsageDescription", SOURCE)
 
     def test_android_shares_the_picture_of_a_day_with_our_own_plugin(self):
@@ -104,7 +104,8 @@ class SensorsStep(unittest.TestCase):
         android = (HERE / "configure_android.py").read_text()
         self.assertIn("registerPlugin('SharePicture')", (HERE / "native.js").read_text())
         self.assertIn('@CapacitorPlugin(name = "SharePicture")', java)
-        self.assertRegex(java, r"@PluginMethod\s+public void share\(")
+        for method in ("add", "share"):   # a video goes over in pieces (#1026)
+            self.assertRegex(java, r"@PluginMethod\s+public void " + method + r"\(")
         self.assertEqual(android.count("registerPlugin(SharePicturePlugin.class)"), 2)   # both shapes of MainActivity
         self.assertIn('shutil.copyfile("SharePicturePlugin.java"', android)
 

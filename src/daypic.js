@@ -81,7 +81,7 @@ export function wrap(text, width, measure, max = 2) {
  *  ("(30 m 100%)") are left out: no licence asks for them. */
 export const creditLines = (credit, measure) => wrap(credit.replace(/\s*\((?:[^()]|\([^()]*\))*\d%\)$/, ''), 960, measure);
 
-const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif';
+export const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif';
 const poly = (c, pts, fill) => { c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.closePath(); c.fillStyle = fill; c.fill(); };
 
 const mix = (a, b, k) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * k)).join(',')})`;
@@ -179,12 +179,12 @@ export function drawDay(canvas, d, logo) {
 const toBase64 = (blob) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(blob); });
 
 /**
- * Hand the picture on: the Android app's own share sheet (window.SkiWithMeShare, ios-beta/native.js), else the browser's
+ * Hand the picture (or the video, src/dayvideo.js) on: the Android app's own share sheet (window.SkiWithMeShare, ios-beta/native.js), else the browser's
  * where it takes files (iPhone Safari, the iPhone app's web view, Chrome on Android), else a download.
  * Returns 'shared', 'cancelled', 'saved' or 'failed'. Call it straight from a tap: share sheets need one.
  */
 export async function sharePicture(blob, name, { nav = globalThis.navigator, native = globalThis.SkiWithMeShare, inApp = false } = {}) {
-  if (native) { try { await native.picture(await toBase64(blob)); return 'shared'; } catch { return 'failed'; } }
+  if (native) { try { await native.picture(await toBase64(blob), blob.type); return 'shared'; } catch { return 'failed'; } }
   const files = [new File([blob], name, { type: blob.type })];
   if (nav?.share && nav.canShare?.({ files })) {
     try { await nav.share({ files }); return 'shared'; } catch (e) { if (e?.name === 'AbortError' || e?.name === 'InvalidStateError') return 'cancelled'; }

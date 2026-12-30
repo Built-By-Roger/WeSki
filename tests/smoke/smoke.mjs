@@ -53,7 +53,7 @@ try {
   page.on('requestfailed', (r) => { if (!isIgnorable(r.url())) problems.push(`request failed: ${r.url()} ${r.failure()?.errorText}`); });
   page.on('response', (r) => { if (r.status() >= 400 && !isIgnorable(r.url())) problems.push(`HTTP ${r.status()}: ${r.url()}`); });
 
-  await context.addInitScript(() => { localStorage.setItem('weski:installSeen', 'true'); localStorage.setItem('weski:ageGate', '"ok"'); });
+  await context.addInitScript(() => { localStorage.setItem('weski:installSeen', 'true'); localStorage.setItem('weski:ageGate', '"ok"'); localStorage.setItem('weski:fullLandscape', 'true'); });
   await page.addLocatorHandler(page.locator('#modal:not(.hidden) .modal-box'), async () => {
     await page.locator('#modal:not(.hidden) [data-act="modal-cancel"]').first().click();
   });
@@ -75,6 +75,13 @@ try {
 
   await page.locator('#map canvas').first().waitFor({ state: 'visible', timeout: 60000 });
   await landed(page);
+  // The full landscape, which a browser without a graphics chip leaves out unless asked (src/testtools.js): its shaders
+  // compiled and the plain ground did not take over. A shader error is also written to the console, which fails the test.
+  const land = await page.evaluate(() => {
+    const m = globalThis.window.skiwithme.map, made = m.renderer.info.programs.map((p) => p.cacheKey);
+    return { on: m.landscape, detail: m.detail(), ground: made.some((k) => k.includes('groundtrue')), around: made.some((k) => k.includes('landtrue')) };
+  });
+  if (!land.on || !(land.detail > 0) || !land.ground || !land.around) throw new Error(`the full landscape was not drawn: ${JSON.stringify(land)} (the app must be built with VITE_TEST_TOOLS=1)`);
 
   // Emergency: the red SOS button opens the numbers sheet: Jay Peak's patrol line and 911, both as tel: links
   await page.locator('#sos-btn').click();

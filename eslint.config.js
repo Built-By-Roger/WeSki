@@ -20,6 +20,7 @@ export default [
     // numbers, dates and links built from digits
     'cellColour', 'telHref', 'fmtCoords', 'fmtDayNumber', 'fmtShortDate', 'fmtWeekday', 'fmtLongDate', 'fmtHour', 'roundHalfUp', 'bandOf', 'describeCode', 'ageText',
     // finished HTML, checked in the file that makes it
+    'LANDSCAPE_GLSL',   // graphics chip code, not HTML
     'radarCard', 'avatarSvg', 'ctx.back', 'ctx.offlineBanner', 'ctx.pinTags', 'pin.matchHtml',
   ] }] } },
   // the mountains' public pages: texts and colours of src/rating.js

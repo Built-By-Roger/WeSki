@@ -3,6 +3,8 @@
 // background worker (src/terrain.worker.js, while the map opens) and on the main thread (tests, or no worker).
 // Everything it returns is a typed array, so the worker hands it over without copying.
 
+import { patterns, reliefMap } from './landscape.js';
+
 export const CHUNK = 64;              // cells per ground piece side
 export const LOD_STEPS = [1, 2, 4, 8]; // every 1st, 2nd, 4th or 8th height in a piece
 
@@ -45,11 +47,12 @@ export function edgeDist(P, x, y) {
   return best;
 }
 
-/** The parts of resort.json this module reads (a worker gets only these, not the whole resort). */
-export function prepInput(resort, h) {
+/** The parts of resort.json this module reads (a worker gets only these, not the whole
+ * resort). plain: the landscape is switched off; tiled: its patterns are still there from the last mountain. */
+export function prepInput(resort, h, { plain = false, tiled = false } = {}) {
   const T = (t) => ({ pts: t.pts, glade: t.glade, hide: t.hide, w: t.w, d: t.d, z: t.z, slow: t.slow, name: t.name });
   return {
-    grid: resort.grid, h,
+    grid: resort.grid, h, plain, tiled,
     trails: resort.trails.map(T), areas: resort.areas || [], zones: resort.zones || [], parks: resort.parks || [],
     buildings: resort.buildings.map((b) => ({ pts: b.pts.slice(0, 2) })),
     lifts: resort.lifts.map((l) => ({ pts: l.pts, hide: l.hide, len: l.len })),
@@ -337,10 +340,10 @@ export function prepTerrain(R) {
   }
   const surface = chunkSurface(pos, nx, ny);
   const fields = groundFields(R);
-  return { mask, surface, fields };
+  return { mask, surface, fields, relief: R.plain ? null : reliefMap(h, nx, ny, cell), patterns: R.plain || R.tiled ? null : patterns() };
 }
 
 /** The typed arrays in a prepTerrain result, to hand over from a worker without copying. */
 export function prepBuffers(p) {
-  return [p.mask.buffer, p.surface.pos.buffer, p.surface.nrm.buffer, p.surface.index.buffer, p.surface.skirtSrc.buffer, p.fields.field.buffer, p.fields.zc.buffer];
+  return [p.mask.buffer, p.surface.pos.buffer, p.surface.nrm.buffer, p.surface.index.buffer, p.surface.skirtSrc.buffer, p.fields.field.buffer, p.fields.zc.buffer, ...[p.relief, ...Object.values(p.patterns || {})].filter(Boolean).map((a) => a.buffer)];
 }
