@@ -415,8 +415,10 @@ after that. The room stores the time of that last thing (`active`) and of the la
 
 Since 2026-12-11 (#318) the room keeps positions in memory and writes them to storage at most once a minute (joining,
 leaving, the meeting point, closures and every other change are still written at once), and sends phones the group at
-most once a second. If Cloudflare restarts the room, the newest positions (under a minute) are lost until the phones
-send again. The 12 hours are still counted from the last activity: the room's alarm checks its time, stored or not. A member whose phone has sent nothing for 3 hours (`AWAY_MS` in `worker/room.js`) is no longer
+most once a second. Between two writes the newest position of each phone is kept with that phone's own connection
+(Cloudflare's WebSocket attachment), so it survives the room's sleep; it is dropped there at the next write, and when the
+person leaves, pauses or removes their location. If Cloudflare restarts the room and the connections break, positions
+under a minute old are lost until the phones send again. The 12 hours are still counted from the last activity: the room's alarm checks its time, stored or not. A member whose phone has sent nothing for 3 hours (`AWAY_MS` in `worker/room.js`) is no longer
 shown or counted (group size, the 20-person limit) until their phone reconnects; their last position stays in the room
 until the room is wiped, as before, or a newcomer takes their place: when the room already holds 20 members, a new
 member joining deletes one away member (never the group's creator) with their position and details. Shared closures carry the stamp of the map build they were marked on, and a phone
