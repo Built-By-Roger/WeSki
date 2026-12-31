@@ -130,6 +130,13 @@ the map of the mountain the day was skied on, the same files as opening that mou
   has no group code, no names of people and no account. It goes only where the skier sends it. In the Android app a copy
   waits in the app's cache folder until the next export with the same name or until the phone clears the cache.
 
+## The card on the lock screen (#1083, 2026-12-31)
+
+While a day is recorded the phone apps show it on the phone's own lock screen: mountain, run or lift, runs, vertical, distance,
+and in a group the closest friends' names, what they do and their distance (`docs/LOCK_SCREEN.md`). Nothing new is stored
+or sent, to us or to Apple or Google: the app hands it to the phone. Whoever sees the phone can read it, so there is a switch for
+friends and one for the whole card. Children in a family group are never on it. No store answer changes.
+
 ## One ski day to Strava or Apple Health (#1056, 2026-12-30)
 
 **Applies once switched on** (`docs/STRAVA_AND_HEALTH.md`); until then no button shows and nothing is sent.

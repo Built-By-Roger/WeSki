@@ -48,6 +48,9 @@ jobs:
       # powder alerts as notifications (#1057): the repository variable an owner sets to "on" (docs/POWDER_ALERTS.md)
       PHONE_PUSH: ${{ vars.PHONE_PUSH }}
       MAC: ${{ inputs.mac || 'xcode-27' }}
+      # the card on the lock screen (#1083): the variable an owner sets to "on" after the steps in docs/LOCK_SCREEN.md. A hand
+      # run on another branch signs nothing and needs none of them, so it always builds the card, to try it.
+      LOCK_CARD: ${{ (github.ref != 'refs/heads/main' && !startsWith(github.ref, 'refs/tags/v')) && 'on' || vars.LOCK_CARD }}
     # One build and upload at a time. Only this job is serialised here, so a new release's build does not wait behind
     # the previous run's distribute job (which can poll Apple for up to 40 minutes); that job has its own group.
     # Only one more can wait: a third takes its place (what to do then: "Publishing a release" in docs/DEVELOPMENT_PROCESS.md).
@@ -112,12 +115,27 @@ jobs:
           xcrun simctl launch "$device" app.builtbyroger.skiwithme
           sleep 10
           xcrun simctl io "$device" screenshot "$RUNNER_TEMP/SkiWithMe-launch.png"
+          if [ "$LOCK_CARD" = on ]; then
+            # the lock screen card with sample days: drawn in the app, then for real at the top of the screen beside another app
+            xcrun simctl terminate "$device" app.builtbyroger.skiwithme || true
+            SIMCTL_CHILD_CARD_DEMO="$(node livecard/samples.mjs)" xcrun simctl launch --stdout="$RUNNER_TEMP/card.log" "$device" app.builtbyroger.skiwithme
+            sleep 15
+            xcrun simctl io "$device" screenshot "$RUNNER_TEMP/SkiWithMe-card.png"
+            xcrun simctl launch "$device" com.apple.Preferences
+            sleep 5
+            xcrun simctl io "$device" screenshot "$RUNNER_TEMP/SkiWithMe-card-top.png"
+            grep -E 'CARD_DEMO|lock screen card' "$RUNNER_TEMP/card.log" || true
+            awk '/CARD_DEMO height/ && $NF > 160 { print "::warning::A lock screen card is higher than 160 points: " $0 }' "$RUNNER_TEMP/card.log"
+            grep -q 'CARD_DEMO shown: true' "$RUNNER_TEMP/card.log" || echo '::warning::The lock screen card did not start on the simulator'
+          fi
       - uses: actions/upload-artifact@v7
         with:
           name: SkiWithMe-beta
           path: |
             ${{ runner.temp }}/SkiWithMe-unsigned.zip
             ${{ runner.temp }}/SkiWithMe-launch.png
+            ${{ runner.temp }}/SkiWithMe-card*.png
+            ${{ runner.temp }}/card.log
       - name: Sign and upload to TestFlight
         if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
         working-directory: ios-beta
@@ -126,6 +144,7 @@ jobs:
           CERT: ${{ secrets.IOS_CERTIFICATE_BASE64 }}
           CERT_PASSWORD: ${{ secrets.IOS_CERTIFICATE_PASSWORD }}
           PROFILE: ${{ secrets.IOS_PROFILE_BASE64 }}
+          CARD_PROFILE: ${{ secrets.IOS_CARD_PROFILE_BASE64 }}
           API_KEY: ${{ secrets.ASC_API_KEY_BASE64 }}
           KEY_ID: P23JUVP933
           ISSUER: 310f2b16-3524-41de-a797-be8b331d6f1f
@@ -148,6 +167,17 @@ jobs:
           profiles="$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"
           mkdir -p "$profiles"
           cp "$signing/profile.mobileprovision" "$profiles/$uuid.mobileprovision"
+          # the lock screen card is a second small program inside the app, with its own profile (#1083)
+          card_uuid=
+          if [ "$LOCK_CARD" = on ]; then
+            : "${CARD_PROFILE:?LOCK_CARD is on, but IOS_CARD_PROFILE_BASE64 is missing: see docs/LOCK_SCREEN.md, or remove the variable LOCK_CARD}"
+            printf '%s' "$CARD_PROFILE" | base64 -D > "$signing/card.mobileprovision"
+            security cms -D -i "$signing/card.mobileprovision" > "$signing/card.plist"
+            card_uuid=$(/usr/libexec/PlistBuddy -c 'Print UUID' "$signing/card.plist")
+            appid=$(/usr/libexec/PlistBuddy -c 'Print Entitlements:application-identifier' "$signing/card.plist")
+            test "$appid" = "$team.app.builtbyroger.skiwithme.card" || { echo 'The card profile does not match app.builtbyroger.skiwithme.card'; exit 1; }
+            cp "$signing/card.mobileprovision" "$profiles/$card_uuid.mobileprovision"
+          fi
           security create-keychain -p "$keypass" "$keychain"
           security set-keychain-settings -lut 21600 "$keychain"
           security unlock-keychain -p "$keypass" "$keychain"
@@ -157,11 +187,11 @@ jobs:
           "$ssl" pkcs12 -export -legacy -in "$signing/identity.pem" -out "$signing/import.p12" -passout env:CERT_PASSWORD
           security import "$signing/import.p12" -P "$CERT_PASSWORD" -T /usr/bin/codesign -t cert -f pkcs12 -k "$keychain"
           api_key_b64="$API_KEY"
-          unset CERT CERT_PASSWORD PROFILE API_KEY
+          unset CERT CERT_PASSWORD PROFILE CARD_PROFILE API_KEY
           security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$keypass" "$keychain" >/dev/null
           security list-keychains -d user -s "$keychain" "$HOME/Library/Keychains/login.keychain-db"
           # Scope signing to the application target so Swift package resources use their own settings.
-          export TEAM_ID="$team" PROFILE_UUID="$uuid" PROFILE_PLIST="$signing/profile.plist"
+          export TEAM_ID="$team" PROFILE_UUID="$uuid" PROFILE_PLIST="$signing/profile.plist" CARD_UUID="$card_uuid"
           python3 - <<'PY'
           from pathlib import Path
           import os, plistlib, subprocess
@@ -188,10 +218,18 @@ jobs:
                   if kept:
                       Path('ios/App/App/App.entitlements').write_bytes(plistlib.dumps(kept))
                       config['buildSettings']['CODE_SIGN_ENTITLEMENTS'] = 'App/App.entitlements'
+          profiles = {'app.builtbyroger.skiwithme': os.environ['PROFILE_UUID']}
+          if os.environ['CARD_UUID']:
+              profiles['app.builtbyroger.skiwithme.card'] = os.environ['CARD_UUID']
+              card = next(x for x in objects.values() if x.get('isa') == 'PBXNativeTarget' and x.get('name') == 'LiveCard')
+              for cid in objects[card['buildConfigurationList']]['buildConfigurations']:
+                  if objects[cid]['name'] == 'Release':
+                      objects[cid]['buildSettings'].update(CODE_SIGN_STYLE='Manual', DEVELOPMENT_TEAM=os.environ['TEAM_ID'],
+                          CODE_SIGN_IDENTITY='Apple Distribution', PROVISIONING_PROFILE_SPECIFIER=os.environ['CARD_UUID'])
           path.write_bytes(plistlib.dumps(project))
           options = dict(method='app-store-connect', destination='upload', signingStyle='manual',
               teamID=os.environ['TEAM_ID'], signingCertificate='Apple Distribution', manageAppVersionAndBuildNumber=False,
-              provisioningProfiles={'app.builtbyroger.skiwithme':os.environ['PROFILE_UUID']})
+              provisioningProfiles=profiles)
           Path(os.environ['RUNNER_TEMP'],'export.plist').write_bytes(plistlib.dumps(options))
           PY
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \

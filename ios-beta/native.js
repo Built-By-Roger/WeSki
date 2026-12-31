@@ -400,6 +400,22 @@ if (!ANDROID && Capacitor.isPluginAvailable('SkiHealth')) {
   window.SkiWithMeHealth = { save: day => health.save(day) };
 }
 
+// The card on the lock screen (#1083, src/livecard.js), through our own small plugin. iPhone: a Live Activity
+// (ios-beta/LiveCardPlugin.swift), only in an app built with the switch LOCK_CARD (docs/LOCK_SCREEN.md). Android: the
+// notification the app already shows while it records (ios-beta/LiveCardPlugin.java).
+if (Capacitor.isPluginAvailable('LiveCard')) {
+  const card = registerPlugin('LiveCard');
+  // the page was loaded anew: the card of the day before goes, unless nobody is looking (a phone in a pocket cannot start another)
+  if (globalThis.document?.visibilityState === 'visible') card.end().catch(console.warn);
+  window.SkiWithMeCard = {
+    /** Resolves to false when the phone does not show it now; then it is worth trying again. */
+    update: async content => (await card.update(content)).shown,
+    end: () => card.end().catch(console.warn),
+    /** cb('sos' | 'map') for a tapped button; one that started the app arrives here too. */
+    onOpen: cb => { card.addListener('open', ({what}) => cb(what)).catch(console.warn); },
+  };
+}
+
 // Sign in with Apple and Google (#625), through @capgo/capacitor-social-login. src/account.js asks our server for a
 // single-use nonce, then calls signIn here; the ID token goes back to our server (worker/signin.js), which checks it.
 // iPhone: Apple's own sheet and Google's own sign-in. Android: Google through the phone's Credential Manager; Apple has

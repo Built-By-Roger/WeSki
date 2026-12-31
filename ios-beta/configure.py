@@ -116,6 +116,96 @@ if HEALTH_ON:
     info.update(HEALTH_TEXTS)
     plist.write_bytes(plistlib.dumps(info))
 
+# The card on the lock screen (#1083, ios-beta/LiveCardPlugin.swift and ios-beta/livecard/, docs/LOCK_SCREEN.md): off until an
+# owner sets the repository variable LOCK_CARD to "on". Apple draws the card in a small extension of its own, which needs
+# its own App ID and provisioning profile, so without the switch nothing of it is in the build. A hand run on another
+# branch than main builds it unsigned, to try it (.github/workflows/ios-beta.yml).
+CARD_ON = os.environ.get("LOCK_CARD", "").strip().lower() == "on"
+CARD_ID = "app.builtbyroger.skiwithme.card"
+CARD_INFO = {
+    "CFBundleDevelopmentRegion": "en", "CFBundleDisplayName": "SkiWithMe", "CFBundleExecutable": "$(EXECUTABLE_NAME)",
+    "CFBundleIdentifier": "$(PRODUCT_BUNDLE_IDENTIFIER)", "CFBundleInfoDictionaryVersion": "6.0", "CFBundleName": "$(PRODUCT_NAME)",
+    "CFBundlePackageType": "XPC!", "NSExtension": {"NSExtensionPointIdentifier": "com.apple.widgetkit-extension"},
+}
+
+
+def imageset(folder, name, image):
+    target = Path(folder) / f"{name}.imageset"
+    target.mkdir(parents=True, exist_ok=True)
+    image.save(target / f"{name}.png")
+    (target / "Contents.json").write_text(json.dumps({"images": [{"filename": f"{name}.png", "idiom": "universal"}], "info": {"author": "xcode", "version": 1}}))
+
+
+def add_card_extension(project, folder, info):
+    """The target LiveCard in ios/App/LiveCard, built into the app. info: the app's Info.plist, for the version numbers."""
+    folder = Path(folder)
+    folder.mkdir(exist_ok=True)
+    for name in ("LiveCardViews.swift", "LiveCardWidget.swift", "LiveCardAttributes.swift"):
+        shutil.copyfile(Path("livecard") / name, folder / name)
+    (folder / "Info.plist").write_bytes(plistlib.dumps({**CARD_INFO, **{k: info[k] for k in ("CFBundleShortVersionString", "CFBundleVersion")}}))
+    assets = folder / "Assets.xcassets"
+    assets.mkdir(exist_ok=True)
+    (assets / "Contents.json").write_text(json.dumps({"info": {"author": "xcode", "version": 1}}))
+    imageset(assets, "CardIcon", Image.open(iconset / "SkiWithMe.png").resize((96, 96), Image.Resampling.LANCZOS))
+    for rider in sorted(Path("livecard/riders").glob("*.png")):
+        imageset(assets, rider.stem, Image.open(rider))
+    text = Path(project).read_text()
+    if "LiveCard.appex" in text:
+        return
+    n = lambda i: f"5A1F000000000000000001{i:02X}"
+    PRODUCT, INFO, ASSETS, GROUP, TARGET, SOURCES, RESOURCES, FRAMEWORKS, EMBED, PROXY, DEPENDS, CONFIGS, DEBUG, RELEASE, IN_APP, IN_RES = map(n, range(16))
+    files = [("LiveCardViews.swift", n(32), n(48)), ("LiveCardWidget.swift", n(33), n(49)), ("LiveCardAttributes.swift", n(34), n(50))]
+    settings = f"""CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 1.0; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = LiveCard/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2; APPLICATION_EXTENSION_API_ONLY = YES; SKIP_INSTALL = YES; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks");
+				PRODUCT_BUNDLE_IDENTIFIER = {CARD_ID}; PRODUCT_NAME = "$(TARGET_NAME)"; ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = NO;"""
+    phase = lambda i, isa, members: f"\t\t{i} = {{isa = {isa}; buildActionMask = 2147483647; files = ({''.join(m + ', ' for m in members)}); runOnlyForDeploymentPostprocessing = 0; }};\n"
+    config = lambda i, name: f"\t\t{i} = {{isa = XCBuildConfiguration; buildSettings = {{{settings}}}; name = {name}; }};\n"
+    root = re.search(r"rootObject = (\w+)", text).group(1)
+    objects = (
+        "".join(f'\t\t{ref} = {{isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = {name}; sourceTree = "<group>"; }};\n\t\t{build} = {{isa = PBXBuildFile; fileRef = {ref}; }};\n' for name, ref, build in files)
+        + f'\t\t{INFO} = {{isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; }};\n'
+        + f'\t\t{ASSETS} = {{isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; }};\n'
+        + f"\t\t{IN_RES} = {{isa = PBXBuildFile; fileRef = {ASSETS}; }};\n"
+        + f'\t\t{PRODUCT} = {{isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = LiveCard.appex; sourceTree = BUILT_PRODUCTS_DIR; }};\n'
+        + f"\t\t{IN_APP} = {{isa = PBXBuildFile; fileRef = {PRODUCT}; settings = {{ATTRIBUTES = (RemoveHeadersOnCopy, ); }}; }};\n"
+        + f"""\t\t{GROUP} = {{isa = PBXGroup; children = ({', '.join([ref for _, ref, _ in files] + [INFO, ASSETS])}, ); path = LiveCard; sourceTree = "<group>"; }};\n"""
+        + phase(SOURCES, "PBXSourcesBuildPhase", [build for _, _, build in files]) + phase(FRAMEWORKS, "PBXFrameworksBuildPhase", []) + phase(RESOURCES, "PBXResourcesBuildPhase", [IN_RES])
+        + f'\t\t{EMBED} = {{isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; dstPath = ""; dstSubfolderSpec = 13; files = ({IN_APP}, ); name = "Embed App Extensions"; runOnlyForDeploymentPostprocessing = 0; }};\n'
+        + f"\t\t{PROXY} = {{isa = PBXContainerItemProxy; containerPortal = {root}; proxyType = 1; remoteGlobalIDString = {TARGET}; remoteInfo = LiveCard; }};\n"
+        + f"\t\t{DEPENDS} = {{isa = PBXTargetDependency; target = {TARGET}; targetProxy = {PROXY}; }};\n"
+        + config(DEBUG, "Debug") + config(RELEASE, "Release")
+        + f"\t\t{CONFIGS} = {{isa = XCConfigurationList; buildConfigurations = ({DEBUG}, {RELEASE}, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; }};\n"
+        + f'\t\t{TARGET} = {{isa = PBXNativeTarget; buildConfigurationList = {CONFIGS}; buildPhases = ({SOURCES}, {FRAMEWORKS}, {RESOURCES}, ); buildRules = (); dependencies = (); name = LiveCard; productName = LiveCard; productReference = {PRODUCT}; productType = "com.apple.product-type.app-extension"; }};\n'
+    )
+    edits = [
+        (r"(\n\tobjects = \{\n)", lambda m: m.group(1) + "\n/* The card on the lock screen, ios-beta/configure.py */\n" + objects),
+        (r"(/\* App \*/ = \{\s*isa = PBXNativeTarget;.*?buildPhases = \([^)]*?)(\t\t\t\);)", lambda m: m.group(1) + f"\t\t\t\t{EMBED},\n" + m.group(2)),
+        (r"(/\* App \*/ = \{\s*isa = PBXNativeTarget;.*?dependencies = \(\n)", lambda m: m.group(1) + f"\t\t\t\t{DEPENDS},\n"),
+        (r"(/\* Products \*/ = \{\s*isa = PBXGroup;\s*children = \(\n)", lambda m: m.group(1) + f"\t\t\t\t{PRODUCT},\n"),
+        (r"(/\* Products \*/,\n)", lambda m: m.group(1) + f"\t\t\t\t{GROUP},\n"),
+        (r"(\n\t\t\ttargets = \(\n)", lambda m: m.group(1).rstrip("\n") + "\n" + f"\t\t\t\t{TARGET},\n"),
+    ]
+    for pattern, change in edits:
+        text, count = re.subn(pattern, change, text, count=1, flags=re.S)
+        if count != 1:
+            raise SystemExit("Review the lock screen card step: the Xcode project no longer matches " + pattern)
+    Path(project).write_text(text)
+
+
+if CARD_ON:
+    XCODE = "ios/App/App.xcodeproj/project.pbxproj"
+    add_swift_source(XCODE, app, "LiveCardPlugin.swift", ("5A1F00000000000000000007", "5A1F00000000000000000008"))
+    # the app hands the card over and draws it for the build's own pictures, so it shares these two with the extension
+    add_swift_source(XCODE, app, "livecard/LiveCardAttributes.swift", ("5A1F00000000000000000009", "5A1F0000000000000000000A"))
+    add_swift_source(XCODE, app, "livecard/LiveCardViews.swift", ("5A1F0000000000000000000B", "5A1F0000000000000000000C"))
+    add_card_extension(XCODE, app.parent / "LiveCard", info)
+    register_plugin(app / "capacitor.config.json", "LiveCardPlugin")
+    info["NSSupportsLiveActivities"] = True
+    # a tap on the card opens skiwithme://sos or skiwithme://map
+    info.setdefault("CFBundleURLTypes", []).append({"CFBundleURLName": "card", "CFBundleURLSchemes": ["skiwithme"]})
+    plist.write_bytes(plistlib.dumps(info))
+
 # Age signals (Texas SB 2420; src/agesignal.js): Apple's Declared Age Range needs this entitlement. The signing step in
 # .github/workflows/ios-beta.yml uses the file only when the provisioning profile carries the capability (Apple
 # Developer -> Identifiers -> app.builtbyroger.skiwithme -> Declared Age Range, then a new profile); without it the app

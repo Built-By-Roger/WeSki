@@ -29,6 +29,7 @@ import { closeDay } from './dayend.js';
 import { goodDay, markAsked, noteLaunch, readRate, shouldAsk, writeRate } from './rateprompt.js';
 import { reopened } from './resume.js';
 import { COLORS, ZONES, fmtAge, DEFAULT_ANTIALIAS } from './mapstyle.js';
+import { LiveCard, cardContent } from './livecard.js';
 // The 3D map (three.js) loads when the first mountain opens, not with the start screen.
 let mapCodeP = null;
 const mapCode = () => (mapCodeP ||= import('./map.js'));
@@ -1705,6 +1706,11 @@ document.addEventListener('click', (e) => {
 }, true);
 
 catchJoinLink();
+// ---------- the card on the phone's lock screen (#1083, src/livecard.js); ready before the first drawing. Only the phone apps have window.SkiWithMeCard
+const lockCard = window.SkiWithMeCard ? new LiveCard(window.SkiWithMeCard) : null;
+const lockCardOn = () => prefs.get('lockCard', true) !== false;
+const lockFriendsOn = () => prefs.get('lockFriends', true) !== false;
+let lockStats = null;   // the stats run through every point of the day: worked out again after 5 s at the earliest
 const booted = boot();
 booted.then(openJoinLink);
 // a tapped notification in the phone apps (#1057, ios-beta/native.js), also the one that started the app
@@ -2214,6 +2220,24 @@ function friends() {
   });
 }
 
+// ---------- the card on the phone's lock screen (#1083, src/livecard.js)
+function showLockCard(here) {
+  if (!lockCard) return;
+  const ses = S.session, st = S.group?.state, now = Date.now();
+  if (!ses || !S.tracker || !S.place || S.testMode || !lockCardOn()) { lockStats = null; lockCard.show(null); return; }
+  if (lockStats?.id !== ses.id || lockStats.state !== S.tracker.state || now - lockStats.at > 5000) lockStats = { id: ses.id, at: now, state: S.tracker.state, stats: S.tracker.stats };
+  let meet = null;
+  if (st?.meet) {
+    const [x, y] = S.geo.toLocal(st.meet.lat, st.meet.lon), by = st.members.find((m) => m.id === st.meet.byId);
+    meet = { name: st.meet.name, by: st.meet.by, at: st.meet.at + (S.group.skew || 0), x, y, mine: st.meet.byId === myId() || !!by?.kid };
+  }
+  lockCard.show(cardContent({ now, start: ses.start, mountain: S.place.name, stats: lockStats.stats, here, ride: S.lift, resort: S.resort,
+    me: S.me?.inBounds && now - S.me.t < 120000 ? S.me : null, kidPhone: !!st?.kid, showFriends: lockFriendsOn(), friends: friends(), meet, toMeet: S.nav?.target?.type === 'meet' },
+  { vert: vertParts, dist: distParts, distText: fmtDist, age: fmtAge }), now);
+}
+// a tap on the card's SOS button opens the emergency page
+window.SkiWithMeCard?.onOpen((what) => booted.then(() => { if (what === 'sos') openSheet('sos'); }));
+
 function syncFriends() {
   const g = S.group;
   S.map.setFriends(friends().filter((f) => f.has && f.inBounds));
@@ -2664,6 +2688,7 @@ function renderChrome() {
   // bottom bar: the run or lift you are on while skiing, the mountain's name otherwise (owner, 2026-11-29)
   const here = fresh && S.me.inBounds && S.resort ? hereNow(S.resort, S.me, S.lift, S.hereRun) : null;
   S.hereRun = here?.run || null;
+  showLockCard(here);
   const nm = $('#info-name');
   const hereHtml = !here ? esc(S.place?.name || '')
     : here.lift ? t('On {0}', `<span translate="no">${esc(here.lift.name)}</span>`)
@@ -3659,6 +3684,10 @@ function sheetAdvanced() {
       ${S.battery.known ? `<div class="divide"></div>
       <div class="rowf"><div class="grow"><h4>${t('Warn my group when my battery is low')}</h4><div class="sub">${t('Your group sees “battery low” on your card when your battery is at 20% or less. Only that flag is shared, never the level.')}</div></div><label class="switch"><input type="checkbox" id="f-batwarn" ${batWarnOn() ? 'checked' : ''} /><i></i></label></div>` : ''}
       <p class="note">${t('All on from the start, to make your tracking more accurate. The readings stay on this phone, and your group sees only “battery low”. Turn off any you do not want.')}</p></div>
+    ${lockCard ? `<div class="card"><h3>${t('Lock screen')}</h3>
+      <div class="rowf"><div class="grow"><h4>${t('Your day on the lock screen')}</h4><div class="sub">${t('While you track: your run or lift, your runs and vertical, and an SOS button. An iPhone needs iOS 16.2 or newer.')}</div></div><label class="switch"><input type="checkbox" id="f-lockcard" ${lockCardOn() ? 'checked' : ''} /><i></i></label></div>
+      <div class="divide"></div>
+      <div class="rowf"><div class="grow"><h4>${t('Friends on the lock screen')}</h4><div class="sub">${t('Names and distances of your group. Anyone who sees your phone can read them. Children in a family group are never shown.')}</div></div><label class="switch"><input type="checkbox" id="f-lockfriends" ${lockFriendsOn() ? 'checked' : ''} /><i></i></label></div></div>` : ''}
     <div class="card"><h3>Advanced</h3>
       <div class="rowf"><div class="grow"><h4>Show frame rate</h4><div class="sub">Show frames per second while you move the map.</div></div><label class="switch"><input type="checkbox" id="f-fps" ${S.showFps ? 'checked' : ''} /><i></i></label></div>
       ${L('fps', 'A small readout on the map: frames per second while you move it, and the automatic quality step (Q0 best to Q3 lightest). The app lowers quality by itself when the phone can’t keep up. “Slowed by phone” means the phone is holding the app back (usually heat), which lower quality cannot fix.')}
@@ -4234,6 +4263,8 @@ function onInput(e) {
   else if (t.id === 'f-batwarn' && e.type === 'change') { prefs.set('batWarn', t.checked); tellGroupBattery(); }
   else if (t.id === 'f-landscape' && e.type === 'change') { S.landscape = t.checked; prefs.set('landscape', S.landscape); toast('Applies the next time you open a mountain.'); }
   else if (t.id === 'f-smooth' && e.type === 'change') { S.smooth = t.checked; prefs.set('smoothEdges', S.smooth); toast('Applies the next time you open a mountain.'); }
+  else if (t.id === 'f-lockcard' && e.type === 'change') { prefs.set('lockCard', t.checked); renderChrome(); }
+  else if (t.id === 'f-lockfriends' && e.type === 'change') { prefs.set('lockFriends', t.checked); renderChrome(); }
   else if (t.id === 'f-fps120' && e.type === 'change') { S.fps120 = t.checked; prefs.set('fps120', S.fps120); if (S.map) S.map.maxFps = S.fps120 ? 120 : 60; }
   else if (t.id === 'f-simfree' && e.type === 'change') {
     setSimFree(t.checked);
