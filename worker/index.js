@@ -803,28 +803,48 @@ const RETRY_MS = 60 * 60 * 1000;
 
 export class GroupRoom extends DurableObject {
   async load() {
-    if (this.room === undefined) { this.room = (await this.ctx.storage.get('room')) || null; this.savedHeard = heard(this.room); }
+    if (this.room === undefined) {
+      this.room = (await this.ctx.storage.get('room')) || null;
+      this.savedHeard = heard(this.room);
+      for (const ws of this.ctx.getWebSockets()) this.takeBack(ws);
+    }
     return this.room;
   }
 
+  /** The newest position this connection holds goes back into the room (after sleep the room is read from storage). */
+  takeBack(ws) {
+    const { id, pos } = ws.deserializeAttachment() || {};
+    const m = pos && this.room && Object.hasOwn(this.room.members, id) ? this.room.members[id] : null;
+    if (!m?.sharing || pos.at < m.joined || pos.at <= (m.pos?.at ?? 0)) return;   // before `joined`: an earlier stay
+    m.pos = pos;
+    m.seen = Math.max(m.seen ?? 0, pos.at);
+    // a shared position is something the person did, as in keep() (worker/room.js): the 12 hours count from it
+    for (const k of ['touched', 'active', 'heard']) this.room[k] = Math.max(this.room[k] ?? 0, pos.at);
+  }
+
   async save() {
-    clearTimeout(this.saveTimer); this.saveTimer = null;
-    this.savedAt = Date.now();
+    // everything is in the room now; let go of first, so a location someone deletes here can never come back
+    for (const ws of this.ctx.getWebSockets()) {
+      const a = ws.deserializeAttachment();
+      if (a?.pos) ws.serializeAttachment({ id: a.id });
+    }
+    this.room.savedAt = Date.now();
     await this.ctx.storage.put('room', this.room);
     this.savedHeard = heard(this.room);
     await this.ctx.storage.setAlarm(Math.min(this.room.touched + IDLE_MS, this.room.heldDue ?? Infinity));
   }
 
-  /** A position arrived: stored now if nothing was stored in the last SAVE_MS, otherwise once that time is up.
-   *  (A pending timer also keeps the room in memory, so the positions waiting to be stored are not dropped by sleep.) */
-  saveSoon() {
-    const wait = (this.savedAt ?? -SAVE_MS) + SAVE_MS - Date.now();
-    if (wait <= 0) return this.save();
-    this.saveTimer ||= setTimeout(() => {
-      this.saveTimer = null;
-      if (this.room) this.save().catch((e) => console.error('group save failed', { message: e.message }));
-    }, wait);
+  /** A position arrived: stored now if nothing was stored in the last SAVE_MS, otherwise kept with the phone's own
+   *  connection, which outlives the room's sleep, until the next save. Never a timer: while one is pending Cloudflare
+   *  cannot let the room sleep, and bills every second of it ("What a group costs" in docs/USAGE_ALERTS.md). */
+  saveSoon(ws, id) {
+    if (this.saveDue()) return this.save();
+    ws.serializeAttachment({ id, pos: this.room.members[id].pos });
   }
+
+  saveDue() { return Date.now() - (this.room.savedAt ?? 0) >= SAVE_MS; }
+  /** Are there positions that are not in storage yet? */
+  unsaved() { return this.ctx.getWebSockets().some((s) => s.deserializeAttachment()?.pos); }
 
   /** The group is over (closed by its creator, idle for IDLE_MS, or empty): tell everyone, wipe all stored locations. */
   async wipe(reason) {
@@ -834,8 +854,8 @@ export class GroupRoom extends DurableObject {
     for (const s of this.ctx.getWebSockets()) {
       try { s.send(bye); s.close(4001, reason); } catch { /* ignore */ }
     }
-    clearTimeout(this.saveTimer); clearTimeout(this.sendTimer);
-    this.saveTimer = this.sendTimer = null;
+    clearTimeout(this.sendTimer);
+    this.sendTimer = null;
     this.room = null;
     await (sent ? this.ctx.storage.deleteAll() : this.ctx.storage.delete('room'));
     if (extra) await this.ctx.storage.put('heldExtra', extra);
@@ -1006,7 +1026,7 @@ export class GroupRoom extends DurableObject {
       }
       ws.send(JSON.stringify({ t: 'reported', id: res.report.target.id }));
     }
-    if (res.left) ws.close(1000, 'left');
+    if (res.left) { ws.serializeAttachment({ id: att.id }); ws.close(1000, 'left'); }
     if (res.kick) {
       // the removed member's phone is told and disconnected
       const out = JSON.stringify(res.refused ? { t: 'error', code: 'removed', message: 'The group creator did not let you in.' }
@@ -1017,19 +1037,29 @@ export class GroupRoom extends DurableObject {
       }
     }
     if (res.changed) {
-      await (res.pos ? this.saveSoon() : this.save());
+      await (res.pos ? this.saveSoon(ws, att.id) : this.save());
       this.broadcast();
-    } else if (touchDue(room, this.savedHeard)) await this.save();   // keep the activity times
+    } else if (touchDue(room, this.savedHeard) || (this.saveDue() && this.unsaved())) await this.save();   // keep the activity times, and positions nothing has stored since
     if (res.gone) { ws.send(JSON.stringify({ t: 'gone' })); ws.close(1000, 'left'); }
   }
 
   async webSocketClose(ws) {
+    await this.hungUp(ws);
     try { ws.close(); } catch { /* already closed */ }
-    if (await this.load()) this.broadcast();
+    if (this.room) this.broadcast();
   }
 
-  async webSocketError() {
-    if (await this.load()) this.broadcast();
+  async webSocketError(ws) {
+    await this.hungUp(ws);
+    if (this.room) this.broadcast();
+  }
+
+  /** The connection goes, and the position kept with it: that one is stored first. */
+  async hungUp(ws) {
+    if (!(await this.load()) || !ws.deserializeAttachment()?.pos) return;
+    this.takeBack(ws);
+    ws.serializeAttachment({ id: ws.deserializeAttachment().id });
+    await this.save();
   }
 
   /** Rooms with no activity for IDLE_MS are deleted along with every stored location. The alarm is set from the

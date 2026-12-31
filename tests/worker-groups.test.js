@@ -240,7 +240,8 @@ describe('group room: saving and sending positions (#318)', () => {
     for (let i = 0; i < 30; i++) { await vi.advanceTimersByTimeAsync(4000); await a.say({ t: 'pos', lat: 44 + i / 1000, lon: -72 }); }
     expect(f.log.puts - before).toBeLessThanOrEqual(3);                            // two minutes of positions
     expect(room.room.members['member-0001'].pos.lat).toBeCloseTo(44.029);          // memory has the newest
-    await vi.advanceTimersByTimeAsync(SAVE_MS);                                    // no more messages: the timer stores it
+    await vi.advanceTimersByTimeAsync(SAVE_MS);
+    await a.say({ t: 'ping' });                                                    // no more positions: the next ping stores it
     expect(f.stored.get('room').members['member-0001'].pos.lat).toBeCloseTo(44.029);
     const n = f.log.puts;
     await a.say({ t: 'meet', point: { lat: 44, lon: -72, name: 'Lodge' } });
@@ -248,18 +249,57 @@ describe('group room: saving and sending positions (#318)', () => {
     expect(f.stored.get('room').meet.name).toBe('Lodge');
   });
 
-  it('a restarted room has lost at most a minute of positions', async () => {
+  it('nothing keeps the room awake between messages, and sleep loses no position', async () => {
+    const f = fakeRoom(), room = f.wake();
+    await room.create('ABCDEF');
+    const a = await f.join(room, 1), b = await f.join(room, 2);
+    await a.say({ t: 'pos', lat: 44, lon: -72 });
+    await vi.advanceTimersByTimeAsync(5000);
+    await a.say({ t: 'pos', lat: 45, lon: -72 });                                  // not stored yet
+    await vi.advanceTimersByTimeAsync(SEND_MS);
+    expect(vi.getTimerCount()).toBe(0);                                            // a pending timer is billed until it ends
+    const at = Date.now();
+    await vi.advanceTimersByTimeAsync(12000);
+    const woken = f.wake();                                                        // asleep, and woken by the other phone
+    await woken.webSocketMessage(b, JSON.stringify({ t: 'pos', lat: 46, lon: -72 }));
+    const seen = states(b).at(-1).members.find((m) => m.id === 'member-0001');
+    expect(seen).toMatchObject({ online: true, pos: { lat: 45 } });
+    expect(at - seen.pos.at).toBeLessThanOrEqual(SEND_MS);
+  });
+
+  it('a restarted room whose connections are gone has lost at most a minute of positions', async () => {
     const f = fakeRoom(), room = f.wake();
     await room.create('ABCDEF');
     const a = await f.join(room, 1);
-    await a.say({ t: 'pos', lat: 44, lon: -72 });
-    await vi.advanceTimersByTimeAsync(SAVE_MS);                                    // stored by now
-    const stored = Date.now();
-    await vi.advanceTimersByTimeAsync(SAVE_MS - 1000);
-    await a.say({ t: 'pos', lat: 45, lon: -72 });                                  // waiting to be stored when the room restarts
+    for (let i = 0; i < 40; i++) { await vi.advanceTimersByTimeAsync(4000); await a.say({ t: 'pos', lat: 44 + i / 1000, lon: -72 }); }
+    a.closed = true;
     const pos = (await f.wake().load()).members['member-0001'].pos;
-    expect(pos.lat).toBe(44);
-    expect(Date.now() - stored).toBeLessThan(SAVE_MS);                             // what was lost is under a minute old
+    expect(Date.now() - pos.at).toBeLessThan(SAVE_MS + 4000);
+  });
+
+  it('a phone that hangs up has its last position stored, also when the room was asleep', async () => {
+    for (const asleep of [false, true]) {
+      const f = fakeRoom(), room = f.wake();
+      await room.create('ABCDEF');
+      const a = await f.join(room, 1);
+      await a.say({ t: 'pos', lat: 45, lon: -72 });
+      a.closed = true;                                                             // no longer listed when the room hears of it
+      await (asleep ? f.wake() : room).webSocketClose(a);
+      expect(f.stored.get('room').members['member-0001'].pos.lat).toBe(45);
+    }
+  });
+
+  it('a location someone removes, or leaves behind does not come back after sleep', async () => {
+    for (const msg of [{ t: 'share', on: false, clear: true }, { t: 'leave' }]) {
+      const f = fakeRoom(), room = f.wake();
+      await room.create('ABCDEF');
+      const a = await f.join(room, 1);
+      await f.join(room, 2);
+      await a.say({ t: 'pos', lat: 45, lon: -72 });
+      await a.say(msg);
+      expect((await f.wake().load()).members['member-0001']?.pos ?? null).toBe(null);
+      expect(a.deserializeAttachment()?.pos).toBeUndefined();
+    }
   });
 
   it('phones are sent the group at most once a second, with the newest of everything', async () => {
@@ -299,10 +339,8 @@ describe('group room: saving and sending positions (#318)', () => {
     await vi.advanceTimersByTimeAsync(30_000);
     await a.say({ t: 'pos', lat: 45, lon: -72 });                                  // in memory only for now
     const last = Date.now();
-    await vi.advanceTimersByTimeAsync(SAVE_MS);
-    expect(f.log.alarm).toBe(last + IDLE_MS);
     vi.setSystemTime(firstAlarm);                                                  // an alarm from the earlier save fires early
-    await room.alarm();
+    await f.wake().alarm();                                                        // also when it woke the room
     expect(f.stored.has('room')).toBe(true);
     expect(f.log.alarm).toBe(last + IDLE_MS);
     vi.setSystemTime(last + IDLE_MS);

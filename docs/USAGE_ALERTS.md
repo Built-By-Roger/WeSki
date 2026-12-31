@@ -84,6 +84,15 @@ R2 has no plan to upgrade: past the free amount it keeps working and bills the c
 - The app's Worker used up to 60-96 ms of CPU at the 99th percentile on 21-23 November, above the free plan's 10 ms,
   yet no request was stopped for CPU. The account has since moved to Workers Paid (up to 30 s per request).
 
+### What a group costs (first full day, 2026-12-30)
+
+One group with up to five phones, out from about 8 AM to 8 PM Eastern, kept its Durable Object awake 33,000 seconds:
+4,246 GB-s, about 5 cents beyond the included 400,000 GB-s a month. Cloudflare does not bill an object that is idle and
+able to sleep, but a pending `setTimeout` prevents that, and the room had one pending almost all day (the write of
+positions, up to 60 seconds away). Since then positions between two writes are kept with each phone's connection and no
+such timer is set (`GroupRoom.saveSoon` in `worker/index.js`). **Never add a long timer to a Durable Object.** After the
+next release compare the active time of the namespace GroupRoom (`durableObjectsPeriodicGroups`) with that day.
+
 ## Reading an alert
 
 Each limit gets one sentence, for example:
