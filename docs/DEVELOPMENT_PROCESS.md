@@ -261,6 +261,8 @@ and reports, and App Store or Google Play purchases.
 
 **Good to know:**
 
+- A group can be created there without signing in, until someone taps "Sign out" on the pass screen: then that phone is
+  without the tester pass for a day.
 - Accounts, groups and passes made there stay for the next branch. A branch that changes the stores' tables or adds a
   `migrations` step leaves them changed: only put it there shortly before merging it, and undo nothing by hand.
 - A failed job "test-site" in a Deploy run means the test site may still show older code. The live site is not affected.

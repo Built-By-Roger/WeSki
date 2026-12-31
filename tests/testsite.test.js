@@ -198,7 +198,7 @@ describe('which server answers', () => {
 
   it('creating a group needs an account, not a pass', async () => {
     const out = setup({}, { signedIn: false }), free = setup({}, { signedIn: true, hasPass: false, netAllow: true, groupStart: { at: 1, until: 0 }, create: true });
-    expect((await out.post('/api/groups', {})).status).toBe(401);
+    expect((await out.call('/api/groups', { method: 'POST', body: '{}', headers: { origin: ORIGIN, cookie: 'sw_preview_buy=1' } })).status).toBe(401);   // after Sign out
     expect((await free.post('/api/groups', {})).status).toBe(200);
   });
 
@@ -263,6 +263,12 @@ describe('everyone on the test site is a tester with a pass (owner, 2026-12-13 a
     expect(await (await setup({}, { hasPass: false }).call('/data/stowe/graph.json', SIGNED)).text()).toBe('map');
     const buying = await (await setup({}, { me: { signedIn: true, email: 'tester@example.com', pass: null } }).call('/api/me', BUYING)).json();
     expect(buying.pass).toBe(null);
+  });
+
+  it('a group can be created without a sign-in', async () => {
+    const res = await setup({}, { netAllow: true, signedIn: false, groupStart: { at: 1, until: 0 }, create: true }).post('/api/groups', {});
+    expect(res.status).toBe(200);
+    expect((await res.json()).code).toMatch(/^[A-Z0-9]{6}$/);
   });
 
   it('directions open without a sign-in', async () => {
