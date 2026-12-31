@@ -36,7 +36,10 @@ Figures from memory of the providers' pricing pages. On 2026-11-23 those pages (
 could not be opened from the build container, so **check them before spending money** and correct
 `tools/usage/limits.mjs` (and its `CHECKED` date) if anything moved.
 
-### On the Workers Free plan (assumed until the variable `CF_WORKERS_PLAN` is set to `paid`)
+The account is on **Workers Paid** ($5 a month, confirmed by the owner in December 2026), so the check uses the paid
+allowances. Paid allowances are counted by the month and going over them is billed, not refused.
+
+### On the Workers Free plan (used only when the variable `CF_WORKERS_PLAN` is `free`)
 
 | What | Free allowance | What happens over it | Next step and cost | Source |
 | --- | --- | --- | --- | --- |
@@ -79,9 +82,7 @@ R2 has no plan to upgrade: past the free amount it keeps working and bills the c
   pulling all maps (probably: the app's Worker served only about 2,600 requests a day), not from phones. 61,700 so far this month against 10 million.
 - R2 storage: 0.27 GB of 10 GB.
 - The app's Worker used up to 60-96 ms of CPU at the 99th percentile on 21-23 November, above the free plan's 10 ms,
-  yet no request was stopped for CPU. Either the account is already on Workers Paid or Cloudflare's free-plan
-  allowance absorbed it. **Check the plan** (Cloudflare dashboard → Workers & Pages → Plans) and set
-  `CF_WORKERS_PLAN` to match. The check watches the share of requests stopped for CPU and alerts at 1%.
+  yet no request was stopped for CPU. The account has since moved to Workers Paid (up to 30 s per request).
 
 ## Reading an alert
 
@@ -103,9 +104,8 @@ The table under it lists every limit with the amount used, the change per day ov
    2. Find the token used by GitHub (the one the Deploy workflow uses) → **⋯** → **Edit**.
    3. Under **Permissions**, **+ Add more**: choose **Account**, then **Account Analytics**, then **Read**.
    4. **Continue to summary** → **Update token**. The token's value does not change, so nothing in GitHub changes.
-2. **Which Workers plan (recommended).** Check Workers & Pages → Plans. If it says Paid, add the repository variable
-   `CF_WORKERS_PLAN` = `paid` (GitHub → Settings → Secrets and variables → Actions → **Variables** → New repository
-   variable). After any upgrade, do the same.
+2. **Which Workers plan.** Nothing to do: the check assumes Workers Paid. If the account ever goes back to the free plan, set
+   the repository variable `CF_WORKERS_PLAN` = `free` (GitHub → Settings → Secrets and variables → Actions → **Variables**).
 3. **The Worker's own count (optional).** Needed for the Resend email figures and the app's own daily counts. Choose a
    long random password yourself (a password manager can make one; never paste it in a chat), then:
    - on the Worker: `npx wrangler secret put USAGE_SECRET -c wrangler.assets.jsonc` (it asks for the value), or
@@ -193,4 +193,4 @@ Cloudflare datasets used: `workersInvocationsAdaptive` (requests, CPU, status), 
 - The GitHub issue steps ran only against a stand-in for GitHub in the tests, not the real repository.
 - The email path ran only in tests with a stand-in for Resend.
 - The failure counts (#316) ran only in tests with stand-ins for Paddle, Resend and Google, not against the real services.
-- The account's actual Workers plan (the token cannot read billing).
+- The account's Workers plan: the token cannot read billing, so this rests on the owner's word.
