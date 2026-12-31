@@ -11,8 +11,8 @@ export const THRESHOLDS = { notice: 60, warning: 80, urgent: 90 };
 export const URGENT_DAYS = 14;
 
 const WORKERS_PAID = 'Move the Cloudflare account to the Workers Paid plan: $5 a month for the whole account. '
-  + 'Cloudflare dashboard > Workers & Pages > Plans (Overview > "Upgrade"), then set the repository variable '
-  + 'CF_WORKERS_PLAN to "paid" (GitHub > Settings > Secrets and variables > Actions > Variables) so these alerts use the paid allowances.';
+  + 'Cloudflare dashboard > Workers & Pages > Plans (Overview > "Upgrade"), then remove the repository variable '
+  + 'CF_WORKERS_PLAN (GitHub > Settings > Secrets and variables > Actions > Variables) so these alerts use the paid allowances.';
 
 const perMillion = (price) => (extra) => (extra / 1e6) * price;
 
@@ -103,7 +103,7 @@ export const PLANS = {
 /** Things that need no alert, listed in every report so the owner knows they were considered. */
 export const NOT_LIMITED = [
   ['Static files (the app itself)', 'Requests for the app\'s own files are served without running the Worker and are free and unlimited. Only /api/*, /data/*, /get/*, /mountains/* and /sitemap.xml run the Worker and count as Worker requests.'],
-  ['Outside requests (weather, resort status)', 'Not billed. The free plan allows 50 outside requests per incoming request; the app makes one or two. The self-count shows how many are made a day.'],
+  ['Outside requests (weather, resort status)', 'Not billed. The app makes one or two per incoming request. The self-count shows how many are made a day.'],
   ['GitHub Actions minutes', 'The repository is public, so GitHub-hosted runners (Linux and macOS) cost nothing.'],
   ['Paddle', 'No plan limits: Paddle takes 5% + 50 cents per sale.'],
   ['KV', 'Not used by the app.'],
