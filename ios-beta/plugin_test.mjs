@@ -20,7 +20,7 @@ export const CALLS = [
   ['PhoneSensors', 'startBattery', {}],
   ['PhoneSensors', 'stopBattery', {}],
   ['SharePicture', 'add', { data: 'AAAA', first: true }],
-  ['ShareFile', 'add', { data: 'AAAA', first: true, name: 'plugin-test.gpx' }],
+  ['ShareFile', 'add', { data: 'AAAA', first: true, name: 'skiwithme-plugin-test.gpx' }],
   ['LiveCard', 'update', {}],
   ['LiveCard', 'end', {}],
   ['NativePurchases', 'getPluginVersion', {}],
@@ -32,15 +32,15 @@ export const CALLS = [
   ['SocialLogin', 'isLoggedIn', { provider: 'google' }],
   ['AgeSignals', 'isAvailable', {}],
   ['CapacitorCookies', 'getCookies', { url: 'https://localhost' }],
-  ['CapacitorHttp', 'request', { url: 'https://localhost/', method: 'GET' }],
+  ['CapacitorHttp', 'request', { url: 'https://skiwithme.builtbyroger.app/robots.txt', method: 'GET' }],
   ['SystemBars', 'show', {}],
 ];
 
 /** Runs inside the app's page. An answer is kept as its shape (names and types), so a time or a number in it cannot differ. */
-/* v8 ignore next */
+
 async function ask(calls) {
   const shape = (v) => Array.isArray(v) ? 'list' : v && typeof v === 'object'
-    ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, shape(v[k])])) : typeof v;
+    ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, k === 'headers' ? 'headers' : shape(v[k])])) : typeof v;
   const late = (ms) => new Promise((ok) => { setTimeout(() => ok({ late: true }), ms); });
   const cap = window.Capacitor, answers = {};
   for (const [plugin, method, options] of calls) {
