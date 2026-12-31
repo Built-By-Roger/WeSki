@@ -50,6 +50,9 @@ public class LiveCardPlugin: CAPPlugin, CAPBridgedPlugin {
 
     @objc func end(_ call: CAPPluginCall) {
         guard #available(iOS 16.2, *) else { call.resolve(); return }
+        #if DEBUG
+        if ProcessInfo.processInfo.environment["CARD_DEMO"] != nil { call.resolve(); return }   // the web page's clean-up at the start would take the sample card away
+        #endif
         Task { @MainActor in
             let card = self.current as? Activity<LiveCardAttributes>
             self.current = nil
@@ -76,8 +79,10 @@ public class LiveCardPlugin: CAPPlugin, CAPBridgedPlugin {
         }
         // the phone lets a card start only while the app is open on the screen
         guard ActivityAuthorizationInfo().areActivitiesEnabled, UIApplication.shared.applicationState == .active, current == nil else { return false }
-        guard let card = try? Activity.request(attributes: LiveCardAttributes(), content: content, pushType: nil) else { return false }
-        current = card
+        do { current = try Activity.request(attributes: LiveCardAttributes(), content: content, pushType: nil) } catch {
+            CAPLog.print("The lock screen card did not start:", error)
+            return false
+        }
         began = Date()
         day = state.start
         return true
@@ -103,6 +108,8 @@ public class LiveCardPlugin: CAPPlugin, CAPBridgedPlugin {
     /// and starts the first one for real. Never in a build for skiers.
     private func demo() {
         guard #available(iOS 16.2, *), let json = ProcessInfo.processInfo.environment["CARD_DEMO"], !json.isEmpty else { return }
+        setvbuf(stdout, nil, _IONBF, 0)     // into the log file at once
+        print("CARD_DEMO allowed: \(ActivityAuthorizationInfo().areActivitiesEnabled), app state: \(UIApplication.shared.applicationState.rawValue)")
         do {
             let states = try JSONDecoder().decode([LiveCardAttributes.ContentState].self, from: Data(json.utf8))
             let page = ScrollView {
@@ -120,7 +127,7 @@ public class LiveCardPlugin: CAPPlugin, CAPBridgedPlugin {
             Task { @MainActor in
                 guard let first = states.first else { return }
                 let shown = await self.show(first)
-                print("CARD_DEMO shown: \(shown)")
+                print("CARD_DEMO shown: \(shown), running: \(Activity<LiveCardAttributes>.activities.count)")
             }
         } catch { print("CARD_DEMO failed: \(error)") }
     }

@@ -124,7 +124,8 @@ jobs:
             xcrun simctl launch "$device" com.apple.Preferences
             sleep 5
             xcrun simctl io "$device" screenshot "$RUNNER_TEMP/SkiWithMe-card-top.png"
-            grep CARD_DEMO "$RUNNER_TEMP/card.log" || true
+            grep -E 'CARD_DEMO|lock screen card' "$RUNNER_TEMP/card.log" || true
+            awk '/CARD_DEMO height/ && $NF > 160 { print "::warning::A lock screen card is higher than 160 points: " $0 }' "$RUNNER_TEMP/card.log"
             grep -q 'CARD_DEMO shown: true' "$RUNNER_TEMP/card.log" || echo '::warning::The lock screen card did not start on the simulator'
           fi
       - uses: actions/upload-artifact@v7

@@ -54,7 +54,7 @@ struct SosButton: View {
 @available(iOS 16.2, *)
 struct RiderPicture: View {
     let friend: LiveCardAttributes.ContentState.Friend
-    var size: CGFloat = 32
+    var size: CGFloat = 30
     var body: some View {
         let color = Color(card: friend.color)
         ZStack {
@@ -124,7 +124,7 @@ struct CardFriends: View {
             }
             if let more = state.more {
                 column(more.l, more.s, "", Color.cardGrey) {
-                    Text(more.n).font(.system(size: 12, weight: .bold)).frame(width: 32, height: 32).background(Circle().fill(.white.opacity(0.12))).overlay(Circle().strokeBorder(.white.opacity(0.35), lineWidth: 2))
+                    Text(more.n).font(.system(size: 12, weight: .bold)).frame(width: 30, height: 30).background(Circle().fill(.white.opacity(0.12))).overlay(Circle().strokeBorder(.white.opacity(0.35), lineWidth: 2))
                 }
             }
         }
@@ -169,14 +169,14 @@ struct LiveCardView: View {
                     SosButton(state: state, small: true)
                 }.padding(.top, 7)
             } else if state.kind == "group" {
-                CardFriends(state: state).padding(.top, 5).padding(.bottom, 5)
+                CardFriends(state: state).padding(.vertical, 4)
                 line
                 HStack(spacing: 14) {
                     Text(state.runs).font(.system(size: 13, weight: .semibold))
                     if state.stats.count > 1 { value(state.stats[1], 13) }
                     Spacer(minLength: 6)
                     SosButton(state: state, small: true)
-                }.lineLimit(1).padding(.top, 6)
+                }.lineLimit(1).padding(.top, 5)
             } else {
                 HStack(spacing: 14) {
                     CardNow(state: state)
@@ -194,7 +194,7 @@ struct LiveCardView: View {
                 }.padding(.top, 7)
             }
         }
-        .foregroundStyle(.white).padding(.horizontal, 16).padding(.top, 11).padding(.bottom, 10)
+        .foregroundStyle(.white).padding(.horizontal, 16).padding(.top, 10).padding(.bottom, 9)
         .dynamicTypeSize(.large)
     }
     private var line: some View { Rectangle().fill(.white.opacity(0.12)).frame(height: 1) }
