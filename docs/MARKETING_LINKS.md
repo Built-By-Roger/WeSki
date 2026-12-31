@@ -36,23 +36,18 @@ count as `get:other` (`MAX_LINK_KEYS` in `worker/usage.js`, `MAX_LINK_SOURCES` i
   is open. Both need `USAGE_SECRET` (step 3 of "One-time steps for the owner" in `docs/USAGE_ALERTS.md`).
 - **Any day:** `GET /api/admin/usage?days=60` with the header `x-admin-key: <USAGE_SECRET>` lists every counter per day;
   the `get:` ones are the links.
-- **Downloads per source**, which our count cannot see: App Store Connect → Analytics → Acquisition → Campaigns (after the
-  provider token is set, below), and Play Console → Statistics, grouped by UTM source. Our count says how many people
+- **Downloads per source**, which our count cannot see: App Store Connect → Analytics → Acquisition → Campaigns (from
+  the first release with the provider token, below), and Play Console → Statistics, grouped by UTM source. Our count says how many people
   tapped; the stores say how many of them installed. Apple Ads (Search Ads) needs no link from us: it reports its own
   installs in the Apple Ads dashboard.
 
-## One-time step for the owner: Apple's provider token
+## Apple's provider token
 
 Apple counts a campaign only when the link carries the developer account's **provider token** (`pt`). It is not a
-secret (it is in every campaign link anyone shares), but it is not in the repository yet. Until it is set the links
-work, and Apple simply does not split the App Store figures by source.
-
-1. App Store Connect → **Analytics** (or **Apps** → SkiWithMe → **Analytics**) → **Acquisition** → **Campaigns** →
-   **Generate a campaign link** (the wording moves now and then; it is near the campaign list).
-2. Type any campaign name. The link it makes ends in `?pt=123456&ct=...&mt=8`: the number after `pt=` is the token.
-3. Give that number to a Claude session (it is safe in a chat): it goes in `APPLE_PROVIDER_TOKEN` under `vars` in
-   `wrangler.assets.jsonc` (and the same key, empty, stays in `wrangler.jsonc`), through a normal pull request. It takes
-   effect with the next release. A value set only in the Cloudflare dashboard would be lost at the next deploy.
+secret (it is in every campaign link anyone shares). It is `APPLE_PROVIDER_TOKEN` under `vars` in `wrangler.assets.jsonc`
+(the same key stays empty in `wrangler.jsonc`), and a change takes effect with the next release. A value set only in the
+Cloudflare dashboard would be lost at the next deploy. To read it again: App Store Connect → **Apps** → SkiWithMe →
+**Analytics** → **Acquisition** → **Campaigns** → make a link; it is the number after `pt=`.
 
 ## Ready-made links
 
