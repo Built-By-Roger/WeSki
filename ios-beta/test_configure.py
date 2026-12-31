@@ -9,6 +9,7 @@ import tarfile
 import tempfile
 import unittest
 import unittest.mock
+from xml.etree import ElementTree
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -140,7 +141,7 @@ class HealthStep(unittest.TestCase):
             with self.subTest(switch):
                 added, plugins, info, entitlements = self.build(switch)
                 self.assertEqual((added, plugins, info), ([], ["PhoneSensorsPlugin"], {"A": "b"}))
-                self.assertEqual(sorted(entitlements), ["com.apple.developer.applesignin", "com.apple.developer.declared-age-range"])
+                self.assertEqual(sorted(entitlements), ["com.apple.developer.applesignin", "com.apple.developer.associated-domains", "com.apple.developer.declared-age-range"])
 
     def test_on_adds_the_plugin_its_texts_and_the_entitlement(self):
         added, plugins, info, entitlements = self.build("on")
@@ -198,6 +199,61 @@ class BackupStep(unittest.TestCase):
             self.assertIn(path, text)
         self.assertNotRegex(text, r'exclude domain="(file|database|sharedpref|external)"')
 
+
+
+# Invite links open the installed app (#1089): what the apps claim must be what the site's two files give them.
+class InviteLinks(unittest.TestCase):
+    SITE = json.loads(re.sub(r"(?m)(^|\s)//.*$", "", (HERE / "../wrangler.assets.jsonc").read_text()).split('"routes":')[1].split("]")[0] + "]")[0]["pattern"]
+    APP = json.loads((HERE / "capacitor.config.json").read_text())["appId"]
+    FILES = HERE / "../public/.well-known"
+
+    def test_iphone_claims_the_site_and_the_site_names_the_app(self):
+        step = SOURCE[SOURCE.index('entitlements["com.apple.developer.associated-domains"]'):SOURCE.index("# Powder alerts as notifications (#1057)")]
+        scope = {"re": re, "entitlements": {}, "Path": lambda p: HERE / p}
+        exec(step, scope)
+        self.assertEqual(scope["entitlements"], {"com.apple.developer.associated-domains": ["applinks:" + self.SITE]})
+        details = json.loads((self.FILES / "apple-app-site-association").read_text())["applinks"]["details"]
+        self.assertEqual(len(details), 1)
+        self.assertRegex(details[0]["appIDs"][0], r"^[A-Z0-9]{10}\." + re.escape(self.APP) + "$")
+        self.assertEqual([c["/"] for c in details[0]["components"]], ["/join"])
+
+    def test_signing_step_keeps_our_own_list_and_only_when_the_profile_has_the_capability(self):
+        workflow = (HERE / "../.github/workflows/ios-beta.yml").read_text()
+        line = re.search(r"^ *(kept = \{.*\})$", workflow, re.M).group(1)
+        key, ours = "com.apple.developer.associated-domains", ["applinks:" + self.SITE]
+        # a profile lists this capability as "*", which must not end up in the app
+        for carried, kept in (({key: "*"}, {key: ours}), ({key: ["*"]}, {key: ours}), ({}, {})):
+            scope = {"carried": carried, "wanted": {key: ours}}
+            exec(line, scope)
+            self.assertEqual(scope["kept"], kept)
+
+    def test_android_claims_only_the_invite_link(self):
+        android = (HERE / "configure_android.py").read_text()
+        start = 'text = text.replace(\'android:name=".MainActivity"\''
+        step = android[android.index(start):android.index("# Backups (#323")]
+        text = """<activity android:name=".MainActivity" android:launchMode="singleTask">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>"""
+        scope = {"re": re, "Path": lambda p: HERE / p, "text": text}
+        exec(step, scope)
+        root = ElementTree.fromstring('<manifest xmlns:android="http://schemas.android.com/apk/res/android">' + scope["text"] + "</manifest>")
+        name = "{http://schemas.android.com/apk/res/android}"
+        checked = [f for f in root.iter("intent-filter") if f.get(name + "autoVerify") == "true"]
+        self.assertEqual([[d.attrib for d in f.iter("data")] for f in checked],
+                         [[{name + "scheme": "https", name + "host": self.SITE, name + "path": "/join"}]])
+        self.assertEqual({c.get(name + "name").split(".")[-1] for c in checked[0].iter("category")}, {"DEFAULT", "BROWSABLE"})
+        self.assertEqual([d.get(name + "host") for d in root.iter("data")].count("signin"), 1)   # Apple's sign-in still comes back
+        target = json.loads((self.FILES / "assetlinks.json").read_text())[0]["target"]
+        self.assertEqual(target["package_name"], self.APP)
+        for print_ in target["sha256_cert_fingerprints"]:
+            self.assertRegex(print_, r"^([0-9A-F]{2}:){31}[0-9A-F]{2}$")
+
+    def test_the_link_plugin_leaves_androids_back_button_alone(self):
+        config = json.loads((HERE / "capacitor.config.json").read_text())
+        self.assertIs(config["plugins"]["App"]["disableBackButtonHandler"], True)
 
 
 # Powder alerts as notifications (#1057): everything native waits for the build switch PHONE_PUSH.

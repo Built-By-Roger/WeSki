@@ -5,6 +5,8 @@ import { AppReview } from '@capawesome/capacitor-app-review';
 import { AGE_GATES, ageFromRange, minorFromRange } from '../src/agesignal.js';
 import { Locator } from '../src/location.js';
 import { gpsStep } from '../src/battery.js';
+import { App } from '@capacitor/app';
+import { catchPhoneLink } from '../src/joinlink.js';
 
 const background = registerPlugin('BackgroundGeolocation');
 /** The same file runs in the iPhone app and the Android app (ios-beta/prepare.mjs --android). */
@@ -371,6 +373,21 @@ export function phonePush(plugin, platform) {
   };
 }
 if (pushBuilt === 'on') window.SkiWithMePush = phonePush(registerPlugin('PushNotifications'), ANDROID ? 'android' : 'ios');
+
+// Invite links open the installed app (#1089, docs/STORE_RELEASE.md). The phone hands over the whole address; src/joinlink.js
+// keeps the group code, and the app shows the "Join a group" box. The address is never logged: its code is the group's key.
+const LAUNCH_LINK_READ = 'weski:launchlink';
+export const phoneLinks = (app, site, store) => ({
+  /** cb() for each invite link: the one that started the app, and those tapped while it is open. */
+  onJoin(cb) {
+    const open = address => { if (catchPhoneLink(address, site, store)) cb(); };
+    app.addListener('appUrlOpen', ({url}) => open(url)).catch(console.warn);
+    // the phone keeps answering with the launch link, so a page that loads again in the same app start does not ask
+    try { if (store.getItem(LAUNCH_LINK_READ)) return; store.setItem(LAUNCH_LINK_READ, '1'); } catch { /* storage off */ }
+    app.getLaunchUrl().then(launch => open(launch?.url)).catch(console.warn);
+  },
+});
+window.SkiWithMeLinks = phoneLinks(App, server, globalThis.sessionStorage);
 
 // Ski days saved as files (#1024, src/dayfilesui.js). Android's web view has no share sheet and cannot save a download, so our
 // own small plugin (ios-beta/ShareFilePlugin.java, added by configure_android.py) does; the file crosses in 1 MB pieces.

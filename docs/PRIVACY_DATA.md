@@ -451,6 +451,7 @@ The group code is the only key to a group (#223, 2026-11-30):
   the link tells our server, a link preview or another site nothing about the group. The code leaves the address bar at
   once and stays in the tab's own storage (`weski:joinlink`) only until the join box is shown. Nothing is looked up, joined
   or shared before "Join Group" is tapped; from there on it is the same as a typed code. It is not counted anywhere.
+  In the phone apps (#1089) the phone hands the link to the app directly, and the same rules hold.
 - One connection can be only one member, and one connection may send at most 20 messages in 10 seconds (the app sends
   a position at most every 4 seconds); more are dropped.
 - Member keys (2026-12-11): on joining, the server gives each member a random key, kept in the group's room (wiped with

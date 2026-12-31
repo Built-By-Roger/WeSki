@@ -58,6 +58,16 @@ text = text[:end] + """
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="skiwithme" android:host="signin" />
             </intent-filter>""" + text[end:]
+# Invite links open the app (#1089): Android asks the site for public/.well-known/assetlinks.json when the app is installed.
+# Only /join, so every other page of the site stays in the browser.
+SITE = re.search(r'"routes":\s*\[\{\s*"pattern":\s*"([a-z0-9.-]+)"', Path("../wrangler.assets.jsonc").read_text()).group(1)
+text = text[:end] + f"""
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="{SITE}" android:path="/join" />
+            </intent-filter>""" + text[end:]
 # Backups (#323, owner 2026-12-15): Android's backup and phone-to-phone transfer keep the app's data (saved ski days,
 # rider look, settings), as iCloud does on the iPhone, but never the sign-in. The sign-in is a cookie: the app's server
 # calls go through CapacitorHttp, whose cookie handler (CapacitorCookies) keeps them in the WebView's cookie store, the

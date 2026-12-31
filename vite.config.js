@@ -38,8 +38,8 @@ function swManifest() {
             const url = '/' + relative(dist, p).replace(/\\/g, '/');
             // each resort's map (data/<id>/...) is fetched and cached when that resort is opened,
             // not up front: only the app shell, globe and resort list are precached
-            // the owners' Map Studio (/studio/) is not part of the app and never goes on phones
-            if (!/^\/(data\/[^/]+|forecast|studio)\//.test(url)) files.push(url);
+            // the owners' Map Studio (/studio/) is not part of the app and never goes on phones; /.well-known/ is for Apple and Google
+            if (!/^\/(data\/[^/]+|forecast|studio|\.well-known)\//.test(url)) files.push(url);
           }
         }
       };
