@@ -5,25 +5,24 @@
 // `w` is one site of the weather answer (summit or base): `w.hourly.time[]`, `temperature_2m[]`, `snowfall[]` (cm),
 // `rain[]` (mm), `wind_speed_10m[]` (m/s). Unknown hours are null and stay unknown.
 
-import { outlookSnowAt } from './forecast/outlook.js';
+import { outlookRainAt, outlookSnowAt } from './forecast/outlook.js';
 
 /** Every layer: `time` is what the panel lets you choose ('day' a whole day, 'hour' an hour of a day, null nothing). */
 export const LAYERS = [
   { id: 'snow', time: 'day', free: 'today' },
-  { id: 'rain', time: 'hour', free: 'today' },
   { id: 'freeze', time: 'hour', free: 'today' },
   { id: 'temp', time: 'hour', free: 'today' },
   { id: 'wind', time: 'hour', free: 'today' },
   { id: 'steep', time: null, free: null },
   { id: 'sun', time: 'hour', free: null },
 ];
-/** Colour strip for the snow of one outlook day (days 8 to 15): the middle of the models' range at each height. */
+/** Colour strip for the snow and rain of one outlook day (days 8 to 15): the middle of the models' range at each height. */
 export function outlookRamp(day, top, bot, lo, hi, n = 256) {
   const out = new Uint8Array(n * 4);
   for (let i = 0; i < n; i++) {
-    const r = outlookSnowAt(day, lo + ((hi - lo) * (i + 0.5)) / n, top, bot);
-    if (!r) return null;
-    scaleAt(SCALES.snow, (r[0] + r[1]) / 2).forEach((v, c) => { out[i * 4 + c] = c === 3 ? v * 255 : v; });
+    const z = lo + ((hi - lo) * (i + 0.5)) / n, s = outlookSnowAt(day, z, top, bot), r = outlookRainAt(day, z, top, bot);
+    if (!s || !r) return null;
+    precipColour({ snow: (s[0] + s[1]) / 2, rain: (r[0] + r[1]) / 2 }).forEach((v, c) => { out[i * 4 + c] = c === 3 ? v * 255 : v; });
   }
   return out;
 }
@@ -131,7 +130,7 @@ export function siteAt(w, x) {
   return { hourly: Object.fromEntries(['temperature_2m', 'snowfall', 'rain', 'wind_speed_10m'].map((f) => [f, [at(w.hourly[f])]])) };
 }
 
-export const DRY_HOUR = 0.05;   // cm of snow and mm of rain together: less than this in an hour is shown as dry
+export const DRY_HOUR = 0.05, DRY_DAY = 0.1;   // cm of snow and mm of rain together: less than this in an hour, or in a day, is shown as dry
 
 /** What falls at a height in the hour with index i: { snow, rain }, null when unknown. */
 export const hourPrecipAt = (z, summit, base, i, top, bot) => precipAt(z, hourAt(summit, i), hourAt(base, i), top, bot);
@@ -158,13 +157,23 @@ export function freezingAt(summit, base, i, top, bot) {
 
 // ---------- colours: [value, red, green, blue, strength 0..1]. None is a trail colour on its own meaning: runs keep
 // their own lines on top.
+// Snow is cold colours, rain warm ones, and a mix of the two pink, as on radar pictures: straight from blue to orange would
+// pass through the grey that means dry.
+const SNOW = [[206, 232, 252, 0.8], [150, 208, 248, 0.84], [78, 160, 240, 0.86], [44, 98, 220, 0.88], [92, 60, 200, 0.9], [128, 24, 160, 0.92]];
+const RAIN = [[255, 244, 190, 0.8], [255, 222, 110, 0.84], [250, 174, 60, 0.86], [238, 116, 40, 0.88], [206, 50, 40, 0.9], [120, 20, 40, 0.92]];
+const MIX = [[250, 206, 230, 0.8], [246, 174, 216, 0.84], [240, 140, 202, 0.86], [228, 104, 184, 0.88], [210, 72, 164, 0.9], [184, 44, 140, 0.92]];
+const steps = (values, colours) => values.map((v, i) => [v, ...colours[i]]);
 export const SCALES = {
-  snow: [[0, 176, 190, 202, 0.55], [1, 196, 224, 246, 0.8], [5, 112, 184, 240, 0.85], [15, 40, 118, 224, 0.88], [30, 92, 66, 206, 0.9], [60, 214, 70, 190, 0.92]],
+  snow: steps([0, 1, 5, 15, 30, 60], SNOW),              // cm in a day
+  rain: steps([0, 2, 8, 20, 40, 75], RAIN),              // mm in a day
+  snowHour: steps([0, 0.3, 1, 2, 3.5, 6], SNOW),         // cm in an hour
+  rainHour: steps([0, 0.5, 2, 5, 10, 20], RAIN),         // mm in an hour
   temp: [[-25, 92, 60, 170, 0.88], [-15, 48, 96, 214, 0.86], [-7, 88, 176, 236, 0.84], [-1, 206, 232, 246, 0.8], [1, 252, 232, 170, 0.8], [6, 246, 160, 70, 0.86], [14, 214, 60, 48, 0.88]],
   wind: [[0, 206, 226, 226, 0.6], [5, 130, 206, 196, 0.8], [11, 244, 214, 96, 0.86], [18, 240, 130, 50, 0.88], [28, 190, 30, 70, 0.9]],
-  steep: [[0, 0, 0, 0, 0], [20, 255, 240, 160, 0], [25, 255, 232, 120, 0.72], [30, 252, 182, 60, 0.82], [35, 236, 96, 44, 0.86], [40, 196, 34, 74, 0.88], [45, 110, 24, 120, 0.9]],
+  steep: [[0, 84, 178, 112, 0.66], [10, 122, 200, 92, 0.7], [15, 180, 216, 80, 0.74], [20, 242, 228, 84, 0.78], [25, 252, 190, 60, 0.82], [30, 246, 140, 46, 0.84], [35, 230, 80, 44, 0.86], [40, 196, 34, 74, 0.88], [45, 110, 24, 120, 0.9]],
 };
-const DRY = [150, 162, 174, 0.5], SNOW = [70, 150, 240, 0.86], RAIN = [226, 140, 44, 0.88];
+const mixDay = steps([0, 2, 8, 20, 40, 75], MIX), mixHour = steps([0, 0.5, 2, 5, 10, 20], MIX);
+export const DRY = [152, 156, 162, 0.6], MIXED = [...MIX[3]];
 const COLD = [96, 168, 238, 0.8], WARM = [244, 150, 66, 0.84];
 const NONE = [0, 0, 0, 0];
 
@@ -178,19 +187,25 @@ export function scaleAt(stops, v) {
   return stops.at(-1).slice(1);
 }
 
+/** The colour of an amount of snow (cm) and rain (mm), of a day or (hourly) of an hour: which of the two, and how much. */
+export function precipColour({ snow, rain }, hourly = false) {
+  const all = snow + rain;
+  if (all < (hourly ? DRY_HOUR : DRY_DAY)) return DRY;
+  const f = snow / all, mix = scaleAt(hourly ? mixHour : mixDay, all);
+  const pure = f >= 0.5 ? scaleAt(hourly ? SCALES.snowHour : SCALES.snow, snow) : scaleAt(hourly ? SCALES.rainHour : SCALES.rain, rain);
+  return mix.map((c, i) => lerp(c, pure[i], smooth(0.5, 0.85, Math.max(f, 1 - f))));
+}
+
 /**
  * The colour of one height for a layer. o: { summit, base, top, bot, date, hour } (hour: index into the hourly lists).
+ * Snow and rain are the day's sum up to o.upTo, or with o.hourly what falls in that hour.
  * null when the forecast does not know it.
  */
 export function colourAt(id, z, o) {
   const { summit, base, top, bot, date, hour, upTo } = o;
-  if (id === 'snow' || id === 'rain') {
-    const p = id === 'snow' ? dayPrecipAt(z, summit, base, date, top, bot, upTo) : hourPrecipAt(z, summit, base, hour, top, bot);
-    if (!p) return null;
-    if (id === 'snow') return p.snow < 0.1 ? SCALES.snow[0].slice(1) : scaleAt(SCALES.snow, p.snow);
-    if (p.snow + p.rain < DRY_HOUR) return DRY;
-    const f = p.snow / (p.snow + p.rain);
-    return SNOW.map((c, i) => lerp(RAIN[i], c, smooth(0.15, 0.85, f)));
+  if (id === 'snow') {
+    const p = o.hourly ? hourPrecipAt(z, summit, base, hour, top, bot) : dayPrecipAt(z, summit, base, date, top, bot, upTo);
+    return p && precipColour(p, o.hourly);
   }
   if (id === 'wind') { const v = windAt(z, summit, base, hour, top, bot); return v == null ? null : scaleAt(SCALES.wind, v); }
   if (id === 'temp' || id === 'freeze') {

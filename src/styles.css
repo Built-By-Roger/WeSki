@@ -1362,6 +1362,10 @@ html.tablet #layers, html.tablet #layer-panel { left: calc(var(--side) + 12px); 
 /* on a short screen the icons are smaller, still in one column, so they never reach the buttons at the right or SOS */
 @media (max-height: 760px) { #layers-tray { gap: 5px; } #layers-tray button { min-height: 40px; font-size: 14px; } #layers-tray button i { width: 32px; height: 32px; } }
 .ly-nums b.r { font-size: 15px; }
+.ly-p { white-space: nowrap; } .ly-nums .ly-p, .ly-nums .ly-p span { font-size: 15px; opacity: 1; } .ly-nums .ly-p { display: block; }
+.ly-two { display: flex; align-items: flex-start; gap: 4px; font-size: 12px; } .ly-two > b { flex: none; width: 52px; margin-top: 4px; overflow-wrap: anywhere; } .ly-two .ly-scale { flex: 1; }
+.ly-head > b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ly-by { flex: none; display: flex; border-radius: 10px; background: rgba(255, 255, 255, .1); } .ly-by button { position: relative; min-height: 30px; padding: 0 9px; border-radius: 10px; font-size: 13px; font-weight: 700; color: inherit; background: none; } .ly-by button::after { content: ''; position: absolute; inset: -5px 0; } .ly-by button[aria-pressed="true"] { color: var(--teal-ink); background: var(--teal); }
 .fc-outlook table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
 .fc-outlook th, .fc-outlook td { padding: 7px 4px; text-align: right; border-top: 1px solid rgba(255, 255, 255, .1); font-variant-numeric: tabular-nums; }
 .fc-outlook th:first-child { text-align: left; font-weight: 600; } .fc-outlook thead th { border-top: 0; font-size: 12px; font-weight: 600; color: var(--muted); }

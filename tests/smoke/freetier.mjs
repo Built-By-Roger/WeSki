@@ -214,6 +214,11 @@ try {
   await page.locator('#layer-panel [data-act="layer-play"]').click();
   await until(page, 'the slider to go along while the day is played', (v) => +globalThis.document.querySelector('#ly-hour').value > v + 20, stood, 10000);
   await page.locator('#layer-panel [data-act="layer-play"]').click();
+  await pick('snow');
+  await page.locator('#layer-panel [data-act="layer-by"][data-i="1"]').click();
+  if ((await page.locator('#layer-panel [data-act="layer-by"][data-i="1"]').getAttribute('aria-pressed')) !== 'true') throw new Error('tapping Hourly did not change the snow and rain layer');
+  if ((await painted()).mode !== 1 || !(await page.locator('#layer-panel .ly-line').innerText()).includes('❄')) throw new Error('hourly snow and rain did not colour the mountain');
+  await shot('layers-snow-hourly');
   await pick('wind');
   if (!(await page.locator('#fabs.folded').count())) throw new Error('the map buttons should be folded behind the arrow above SOS while a layer is open');
   for (const [width, height] of [[320, 568], [375, 667], [390, 740], [390, 844], [390, 870]]) {

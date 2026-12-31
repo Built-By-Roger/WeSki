@@ -173,7 +173,7 @@ const layersUi = createLayersUi({
   prefs,
   map: () => S.map, place: () => S.place, weather: () => S.wx, refresh: () => refreshWeather(false).catch(() => {}),
   pass: () => acct.hasPass(), upsell: (why) => upsell(why), busy: () => !!(S.nav || S.player), changed: () => {},
-  fmt: { temp: (c) => fmtTemp(c), wind: (ms) => `${fmtWind(ms)} ${imp() ? 'mph' : 'km/h'}`, snow: (cm) => fmtSnow(cm), height: (m) => fmtVert(m), time: (h, m) => `${h % 12 || 12}:${String(m).padStart(2, '0')}${h < 12 ? 'a' : 'p'}`, day: (iso, i, far) => dayLabel(iso, i, far) },
+  fmt: { temp: (c) => fmtTemp(c), wind: (ms) => `${fmtWind(ms)} ${imp() ? 'mph' : 'km/h'}`, snow: (cm) => fmtSnow(cm), snowHour: (cm) => (imp() ? `${+(cm / 2.54).toFixed(1)} in` : `${+cm.toFixed(1)} cm`), rain: (mm) => (imp() ? `${+(mm / 25.4).toFixed(mm < 10 ? 2 : 1)} in` : `${+mm.toFixed(mm < 10 ? 1 : 0)} mm`), height: (m) => fmtVert(m), time: (h, m) => `${h % 12 || 12}:${String(m).padStart(2, '0')}${h < 12 ? 'a' : 'p'}`, day: (iso, i, far) => dayLabel(iso, i, far) },
 });
 // badges, comparing totals in a group and the picture of a day (#1015): src/badgesui.js, src/compare.js, src/daypic.js
 const badges = createBadges({
@@ -4327,7 +4327,7 @@ async function onClick(e) {
     case 'mode': S.map.setMode(S.map.mode === '3d' ? '2d' : '3d'); renderChrome(); break;
     case 'legend': openSheet('legend'); break;
     case 'layer-pick': case 'layer-off': layersUi.act(act, d); showFabs(!document.body.classList.contains('layer-on') && prefs.get('fabsOpen', false)); break;   // an open layer has the screen to itself
-    case 'layers': case 'layer-day': case 'layer-play': case 'layer-more': case 'layer-retry': layersUi.act(act, d); break;
+    case 'layers': case 'layer-by': case 'layer-day': case 'layer-play': case 'layer-more': case 'layer-retry': layersUi.act(act, d); break;
     case 'fab-fold': { const open = $('#fabs').classList.contains('folded'); prefs.set('fabsOpen', open); showFabs(open); break; }
     case 'sos': openSheet('sos'); break;
     case 'sos-locate':      // straight to GPS: no map-help question in an emergency (it is asked another time)

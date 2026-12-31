@@ -3,17 +3,16 @@
 // src/maplayers.js, the painting in SkiMap.setLayer. Text goes through the translator like every other screen.
 import { t, getLang } from './i18n.js';
 import { esc } from './safetext.js';
-import { outlookDays, outlookSnowAt, rangeText } from './forecast/outlook.js';
-import { outlookRamp, siteAt, hourPrecipAt, DRY_HOUR, LAYERS, SCALES, layerOf, layerOpen, layerDays, hoursOf, rampFor, scaleAt, colourAt, dayPrecipAt, tempAt, windAt, freezingAt, sunAt, zonedMs, siteNow } from './maplayers.js';
+import { outlookDays, outlookRainAt, outlookSnowAt, rangeText } from './forecast/outlook.js';
+import { outlookRamp, siteAt, hourPrecipAt, DRY, DRY_DAY, DRY_HOUR, MIXED, LAYERS, SCALES, layerOf, layerOpen, layerDays, hoursOf, rampFor, scaleAt, colourAt, dayPrecipAt, tempAt, windAt, freezingAt, sunAt, zonedMs, siteNow } from './maplayers.js';
 
 const svg = (d) => `<svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const LOOK = {
-  snow: ['New snow', svg('<path d="M12 2.500v19M3.800 7.250l16.400 9.500M20.200 7.250 3.800 16.750"/><path d="m9.500 4.500 2.500 2 2.500-2M9.500 19.500l2.500-2 2.500 2"/>'), 'Forecast by height, not run by run: wind moves snow around.'],
-  rain: ['Snow or rain', svg('<path d="M7 13.500a4 4 0 0 1 .4-8A5.200 5.200 0 0 1 17.300 7a3.300 3.300 0 0 1-.3 6.500z"/><path d="M8 17l-1 3M13 17l-1 3"/><path d="M17.500 16.500v4M15.800 17.500l3.400 2M19.200 17.500l-3.400 2"/>'), 'Forecast by height. The change from rain to snow can be higher or lower than shown.'],
+  snow: ['Snow and rain', svg('<path d="M12 2.500v19M3.800 7.250l16.400 9.500M20.200 7.250 3.800 16.750"/><path d="m9.500 4.500 2.500 2 2.500-2M9.500 19.500l2.500-2 2.500 2"/>'), 'Forecast by height, not run by run: wind moves snow around.', 'The change from rain to snow can be higher or lower than shown.'],
   freeze: ['Freezing level', svg('<path d="M2.500 20 9 8l4 6 2.500-3.500L21.500 20z"/><path d="M2 5h2.500M7 5h2.500M12 5h2.500M17 5h2.500" /><path d="M5 15.500h13.500"/>'), 'The dark line is where the air is forecast to be at freezing.'],
   temp: ['Temperature', svg('<path d="M14 13.800V5a2.500 2.500 0 0 0-5 0v8.800a4.500 4.500 0 1 0 5 0z"/><path d="M11.500 9v8"/>'), 'Air temperature by height, without wind chill.'],
   wind: ['Wind', svg('<path d="M3 9h11a2.700 2.700 0 1 0-2.600-3.500M3 13h15.500a2.500 2.500 0 1 1-2.400 3.300M3 17h8a2.200 2.200 0 1 1-2.100 2.900"/>'), 'Average wind by height. Gusts on ridges are stronger.'],
-  steep: ['Steepness', svg('<path d="M3 20h18L6.500 4z"/><path d="M14.500 20a6.500 6.500 0 0 0-1.800-5"/>'), 'Steepness of the ground, from the terrain model. Short cliffs can be steeper than shown. Not avalanche information.'],
+  steep: ['Steepness', svg('<path d="M3 20h18L6.500 4z"/><path d="M14.500 20a6.500 6.500 0 0 0-1.800-5"/>'), 'Steepness of the ground, from the terrain model. Short cliffs can be steeper than shown. Not avalanche information.', 'Colours show how steep the ground is, not how a run is rated.'],
   sun: ['Sun and shade', svg('<circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300 7 7M17 17l1.700 1.700M18.700 5.300 17 7M7 17l-1.700 1.700"/>'), 'Where the sun reaches at this hour if the sky is clear.'],
 };
 const PLAY = svg('<path d="M8 5.500v13l10.500-6.500z" fill="currentColor"/>'), PAUSE = svg('<path d="M9 6v12M15 6v12" stroke-width="3.200"/>');
@@ -24,12 +23,13 @@ const LOCK = svg('<rect x="5" y="10.500" width="14" height="10" rx="2"/><path d=
 const css = (c) => `rgba(${c.slice(0, 3).map(Math.round).join(',')},1)`;
 
 /**
- * d: { prefs, map(), place(), weather(), refresh(), pass(), upsell(why), fmt: { temp, wind, snow, height, hour, day }, busy(), changed() }
+ * d: { prefs, map(), place(), weather(), refresh(), pass(), upsell(why), fmt: { temp, wind, snow, snowHour, rain, height, time, day }, busy(), changed() }
  * Returns { act(name, data), render(), reset() }.
  */
 export function createLayersUi(d) {
-  const st = { open: false, id: null, day: 0, date: null, hour: null, painted: '', playing: false, more: d.prefs.get('layerMore', false) === true };   // date: the day picked, whose place in the list (day) moves with the forecast; null for today. hour: the time of day chosen, 14.5 is half past two; null the usual one
+  const st = { open: false, id: null, hourly: false, day: 0, date: null, hour: null, painted: '', playing: false, more: d.prefs.get('layerMore', false) === true };   // date: the day picked, whose place in the list (day) moves with the forecast; null for today. hour: the time of day chosen, 14.5 is half past two; null the usual one
   const $ = (s) => document.querySelector(s);
+  const adds = () => st.id === 'snow' && !st.hourly;   // snow and rain add up over the day, or are shown hour by hour
   const failed = () => { const w = d.weather(); return !!w && !w.loading && (!!w.error || !wx()); };
   /** The forecast with its present hour by the clock, not by when it was loaded; worked out once an hour. */
   let seen = {};
@@ -40,8 +40,8 @@ export function createLayersUi(d) {
     return seen.now;
   };
 
-  /** The days after the forecast's own, up to day 15: snow only, as a range from two models (issue #1014). */
-  const later = () => { const w = wx(); if (!w || st.id !== 'snow') return []; const last = layerDays(w.summit).at(-1); return outlookDays(w.outlook).filter((x) => x.date > last && x.summit.snow && x.base.snow); };
+  /** The days after the forecast's own, up to day 15: snow and rain, as a range from two models (issue #1014). */
+  const later = () => { const w = wx(); if (!w || !adds()) return []; const last = layerDays(w.summit).at(-1); return outlookDays(w.outlook).filter((x) => x.date > last && x.summit.snow && x.base.snow && x.summit.rain && x.base.rain); };
   const laterDay = (date) => later().find((x) => x.date === date) || null;
 
   const days = () => { const w = wx(), list = w ? [...layerDays(w.summit), ...later().map((x) => x.date)] : []; return list.length ? list : [new Intl.DateTimeFormat('en-CA', { timeZone: d.place()?.tz }).format(new Date())]; };
@@ -60,16 +60,16 @@ export function createLayersUi(d) {
     if (!idx.length) return null;
     const { time } = w.summit.hourly, end = idx.at(-1), last = +time[end].slice(11, 13), at = (h) => end + h - last;
     const mins = (h) => { const x = Math.round(at(h) * 6), i = Math.min(end, Math.floor(x / 6)); return time[i].slice(11, 13) * 60 + +time[i].slice(14, 16) + (x - i * 6) * 10; };
-    return { lo: last - (end - idx[0]), hi: last + (st.id === 'snow' || time.length > end + 1 ? 1 : 0), at, mins };
+    return { lo: last - (end - idx[0]), hi: last + (adds() || time.length > end + 1 ? 1 : 0), at, mins };
   }
-  /** The chosen time: the one picked, else the whole day for snow, now for today, noon for another day. */
+  /** The chosen time: the one picked, else the whole day for a sum, now for today, noon for another day. */
   function chosen(date) {
     const s = span(date);
     if (!s) return null;
     const cur = wx()?.summit.current?.time;
-    let h = st.hour ?? (st.id === 'snow' ? s.hi : st.day === 0 && cur ? (st.id === 'sun' ? +cur.slice(11, 13) : s.lo) : 12);
+    let h = st.hour ?? (adds() ? s.hi : st.day === 0 && cur ? (st.id === 'sun' ? +cur.slice(11, 13) : s.lo) : 12);
     h = Math.min(s.hi, Math.max(s.lo, h));
-    if (st.hour == null && st.id === 'rain') {   // dry at that time: the next time something falls that day, else the first
+    if (st.hour == null && st.id === 'snow' && st.hourly) {   // dry at that time: the next time something falls that day, else the first
       const w = wx(), wet = (i) => ['summit', 'base'].some((k) => (w[k].hourly.snowfall?.[i] || 0) + (w[k].hourly.rain?.[i] || 0) >= DRY_HOUR);
       const list = Array.from({ length: Math.ceil(s.hi - s.lo) }, (_, k) => s.lo + k).filter((x) => wet(s.at(x)));
       if (list.length && !wet(Math.floor(s.at(h)))) h = list.find((x) => x > h) ?? list[0];
@@ -78,12 +78,12 @@ export function createLayersUi(d) {
   }
   /** "9:40a", to the nearest ten minutes. */
   const clock = (c) => { const m = c.mins(c.h); return d.fmt.time(Math.floor(m / 60) % 24, m % 60); };
-  /** The forecast at the chosen time: snow needs the whole day's hours, the others the one moment between two of them. */
+  /** The forecast at the chosen time: a sum needs the whole day's hours, the others the one moment between two of them. */
   function inputs(date) {
     const w = wx(), p = d.place(), c = chosen(date);
     if (!w) return null;
-    const day = st.id === 'snow' || !c;
-    return { summit: day ? w.summit : siteAt(w.summit, c.x), base: day ? w.base : siteAt(w.base, c.x), top: p.top, bot: p.base, date, hour: c ? 0 : undefined, upTo: c?.x };   // no time to choose: unknown
+    const day = adds() || !c;
+    return { summit: day ? w.summit : siteAt(w.summit, c.x), base: day ? w.base : siteAt(w.base, c.x), top: p.top, bot: p.base, date, hourly: st.hourly, hour: c ? 0 : undefined, upTo: c?.x };   // no time to choose: unknown
   }
 
   /** Paint the mountain for the chosen layer, day and hour. false: the forecast does not know it (the mountain keeps its own look). */
@@ -104,7 +104,7 @@ export function createLayersUi(d) {
       ok = !!ramp;
       if (ramp) l = { ramp, line: st.id === 'freeze' ? freezingAt(o.summit, o.base, o.hour, o.top, o.bot) : null };
     }
-    const key = l ? [d.place().id, st.id, date, st.id === 'steep' ? '' : chosen(date)?.h, d.weather()?.data?.at, wx()?.summit.current?.time, map.mode].join('|') : '';
+    const key = l ? [d.place().id, st.id, st.hourly, date, st.id === 'steep' ? '' : chosen(date)?.h, d.weather()?.data?.at, wx()?.summit.current?.time, map.mode].join('|') : '';
     if (key !== st.painted || st.map !== map) { map.setLayer(l); st.painted = key; st.map = map; }
     return ok;
   }
@@ -113,18 +113,25 @@ export function createLayersUi(d) {
   const at = (stops, i) => ((i / (stops.length - 1)) * 100).toFixed(1);
   const bar = (stops) => `linear-gradient(90deg, ${stops.map((s, i) => `${css(s.slice(1))} ${at(stops, i)}%`).join(', ')})`;
   const scale = (stops, label) => `<div class="ly-scale"><i style="background:${/* safe: colours and numbers of our own scales */ bar(stops)}"></i><span>${stops.map((s, i) => `<b style="left:${/* safe: a number */ at(stops, i)}%">${esc(label(s[0]))}</b>`).join('')}</span></div>`;
-  const keys = (list) => `<div class="ly-keys">${list.map(([c, text]) => `<span><i style="background:rgb(${c})"></i>${esc(t(text))}</span>`).join('')}</div>`;
+  const keys = (list) => `<div class="ly-keys">${list.map(([c, text]) => `<span><i style="background:rgb(${/* safe: colours of our own scales */ c})"></i>${esc(t(text))}</span>`).join('')}</div>`;
 
   function legend() {
     const f = d.fmt;
-    if (st.id === 'snow') return scale(SCALES.snow, f.snow);
+    if (st.id === 'snow') return [['Snow', st.hourly ? SCALES.snowHour : SCALES.snow, st.hourly ? f.snowHour : f.snow], ['Rain', st.hourly ? SCALES.rainHour : SCALES.rain, f.rain]]
+      .map(([name, s, say]) => `<div class="ly-two"><b>${esc(t(name))}</b>${scale(s, say)}</div>`).join('') + keys([[MIXED.slice(0, 3), 'Mixed'], [DRY.slice(0, 3), 'Dry']]);
     if (st.id === 'temp') return scale(SCALES.temp.filter((s) => s[0] !== -1), f.temp);
     if (st.id === 'wind') return scale(SCALES.wind, f.wind);
-    if (st.id === 'steep') return scale(SCALES.steep.slice(2), (v) => (v === 45 ? '45°+' : `${v}°`));
-    if (st.id === 'rain') return keys([['70,150,240', 'Snow'], ['226,140,44', 'Rain'], ['150,162,174', 'Dry']]);
+    if (st.id === 'steep') return scale(SCALES.steep, (v) => (v === 45 ? '45°+' : `${v}°`));
     if (st.id === 'freeze') return keys([['96,168,238', 'Below freezing'], ['244,150,66', 'Above freezing']]);
     return keys([['250,210,90', 'In the sun'], ['62,78,148', 'In the shade']]);
   }
+
+  /** "❄ 4 in", "💧 0.3 in" or both; a trace of the one beside the other is left out. snow and rain: { say, much } */
+  const both = (snow, rain, dry) => {
+    const all = snow.much + rain.much, one = (sign, name, x) => `<span class="ly-p"><span role="img" aria-label="${t(name)}">${sign}</span> ${esc(x.say)}</span>`;
+    if (all < dry) return esc(t('Dry'));
+    return [snow.much / all >= 0.15 && one('❄', 'Snow', snow), rain.much / all >= 0.15 && one('💧', 'Rain', rain)].filter(Boolean).join(' ');
+  };
 
   /** The numbers at the summit, half way and the base. */
   function numbers(date, full) {
@@ -140,17 +147,17 @@ export function createLayersUi(d) {
     const cell = ([name, z]) => {
       let v = '–';
       if (far) {
-        const r = outlookSnowAt(far, z, o.top, o.bot);
-        return full ? `<div><span>${esc(t(name))}</span><b class="r">${esc(rangeText(r, f.snow))}</b><small>${esc(f.height(z))}</small></div>` : `<span>${esc(t(name))} <b>${esc(rangeText(r, f.snow))}</b></span>`;
+        const s = outlookSnowAt(far, z, o.top, o.bot), r = outlookRainAt(far, z, o.top, o.bot);
+        const x = both({ say: rangeText(s, f.snow), much: s[1] }, { say: rangeText(r, f.rain), much: r[1] }, DRY_DAY);
+        return full ? `<div><span>${esc(t(name))}</span><b class="r">${/* safe: escaped where made */ x}</b><small>${esc(f.height(z))}</small></div>` : `<span>${esc(t(name))} <b>${/* safe: escaped where made */ x}</b></span>`;
       }
       if (st.id === 'temp') { const x = tempAt(z, o.summit.hourly.temperature_2m[o.hour], o.base.hourly.temperature_2m[o.hour], o.top, o.bot); if (x != null) v = esc(f.temp(x)); }
       else if (st.id === 'wind') { const x = windAt(z, o.summit, o.base, o.hour, o.top, o.bot); if (x != null) v = esc(f.wind(x)); }
       else {
-        const p = st.id === 'snow' ? dayPrecipAt(z, o.summit, o.base, date, o.top, o.bot, o.upTo) : hourPrecipAt(z, o.summit, o.base, o.hour, o.top, o.bot);
-        if (p && st.id === 'snow') v = esc(f.snow(p.snow));
-        else if (p) { const all = p.snow + p.rain; v = esc(t(all < DRY_HOUR ? 'Dry' : p.snow / all > 0.85 ? 'Snow' : p.snow / all < 0.15 ? 'Rain' : 'Mixed')); }
+        const p = st.hourly ? hourPrecipAt(z, o.summit, o.base, o.hour, o.top, o.bot) : dayPrecipAt(z, o.summit, o.base, date, o.top, o.bot, o.upTo);
+        if (p) v = both({ say: (st.hourly ? f.snowHour : f.snow)(p.snow), much: p.snow }, { say: f.rain(p.rain), much: p.rain }, st.hourly ? DRY_HOUR : DRY_DAY);
       }
-      if (full) return `<div><span>${esc(t(name))}</span><b>${/* safe: escaped where made */ v}</b><small>${esc(f.height(z))}</small></div>`;
+      if (full) return `<div><span>${esc(t(name))}</span><b${st.id === 'snow' ? ' class="r"' : ''}>${/* safe: escaped where made */ v}</b><small>${esc(f.height(z))}</small></div>`;
       const c = colourAt(st.id, z, o);   // the dot is the mountain's colour at that height: the small panel's colour key
       return `<span>${c ? `<i style="background:${/* safe: a colour of our own scales */ `rgba(${c.map((v, i) => (i === 3 ? v : Math.round(v))).join(',')})`}"></i>` : ''}${esc(t(name))} <b>${/* safe: escaped where made */ v}</b></span>`;
     };
@@ -175,10 +182,10 @@ export function createLayersUi(d) {
     const far = laterDay(date);
     const rough = far && (far.models === 1 ? 'Rough outlook from one weather model, so there is nothing to compare it with.' : 'Rough outlook from two weather models, lowest to highest. The colour shows the middle.');
     // the small panel keeps only what must never be missed; how each layer is worked out is in the large one
-    const notes = rough ? [rough] : !st.more ? (st.id === 'steep' ? ['Not avalanche information.'] : []) : [...(st.id === 'snow' ? ['Adds up to the chosen time.'] : []), LOOK[st.id][2], ...(needs ? ['Hourly forecast, filled in between the hours.'] : [])];
+    const notes = rough ? [rough] : !st.more ? (st.id === 'steep' ? ['Not avalanche information.', LOOK.steep[3]] : []) : [...(adds() ? ['Adds up to the chosen time.'] : []), ...LOOK[st.id].slice(2), ...(needs ? ['Hourly forecast, filled in between the hours.'] : [])];
     const saved = needs && w?.stale ? `${esc(t('This is a saved forecast, from {0}.', new Date(w.at).toLocaleString(getLang(), { timeZone: d.place()?.tz, weekday: 'long', hour: 'numeric', minute: '2-digit' })))} ` : '';
     const said = saved + notes.map((x) => t(x)).join(' ');
-    return { head: `<div class="ly-head"><b>${esc(t(LOOK[st.id][0]))}</b><em>${t('Beta')}</em><button class="ly-more${st.more ? ' on' : ''}" data-act="layer-more" aria-expanded="${/* safe: true or false */ st.more}" aria-label="${t(st.more ? 'Show less' : 'Show more')}">${MORE}</button><button class="x" data-act="layer-off" aria-label="${t('Take the layer off the map')}">✕</button></div>`, body, slider, chips, note: said && `<p class="ly-note">${/* safe: escaped where made */ said}</p>` };
+    return { head: `<div class="ly-head"><b>${esc(t(LOOK[st.id][0]))}</b>${st.id === 'snow' ? `<span class="ly-by" role="group" aria-label="${t('Amounts')}">${[[false, 'Total'], [true, 'Hourly']].map(([h, name]) => `<button data-act="layer-by" data-i="${h ? 1 : 0}" aria-pressed="${/* safe: true or false */ st.hourly === h}">${t(name)}</button>`).join('')}</span>` : `<em>${t('Beta')}</em>`}<button class="ly-more${st.more ? ' on' : ''}" data-act="layer-more" aria-expanded="${/* safe: true or false */ st.more}" aria-label="${t(st.more ? 'Show less' : 'Show more')}">${MORE}</button><button class="x" data-act="layer-off" aria-label="${t('Take the layer off the map')}">✕</button></div>`, body, slider, chips, note: said && `<p class="ly-note">${/* safe: escaped where made */ said}</p>` };
   }
 
   /** The buttons stand above the panel, however tall it is. */
@@ -283,7 +290,7 @@ export function createLayersUi(d) {
       if (!layerOf(data.id)) return;
       if (!layerOpen(data.id, 0, d.pass())) { d.upsell('layers'); return; }
       pause(); sliding = false;
-      if ([st.id, data.id].includes('snow')) st.hour = null;   // snow adds up over the day: its time means something else
+      if ([st.id, data.id].includes('snow')) { st.hour = null; st.hourly = false; }   // a sum over the day: its time means something else
       if (st.id === data.id) st.id = null;
       else { st.id = data.id; if (st.day >= days().length || !layerOpen(data.id, st.day, d.pass())) { st.day = 0; st.date = null; } if (!d.weather()?.loading) d.refresh(); }
       st.open = false;
@@ -293,7 +300,8 @@ export function createLayersUi(d) {
       const on = st.playing;
       pause(); sliding = false; st.day = i; st.date = days()[i]; st.hour = null;
       if (on) { const s = span(days()[i]); if (s) { st.hour = s.lo; play(); } }
-    } else if (name === 'layer-play') { sliding = false; if (st.playing) pause(); else play(); }
+    } else if (name === 'layer-by') { pause(); sliding = false; st.hour = null; st.hourly = data.i === '1'; if (!days().includes(st.date)) { st.date = null; st.day = 0; } }
+    else if (name === 'layer-play') { sliding = false; if (st.playing) pause(); else play(); }
     else if (name === 'layer-more') { st.more = !st.more; d.prefs.set('layerMore', st.more); }
     else if (name === 'layer-retry') d.refresh();
     else if (name === 'layer-off') { pause(); st.id = null; st.open = false; }
@@ -301,5 +309,5 @@ export function createLayersUi(d) {
     if (name === 'layer-pick' && st.id) $('#layer-panel .x')?.focus({ preventScroll: true });
     if (name === 'layer-off') $('#layers-btn')?.focus({ preventScroll: true });
   }
-  return { act, render, reset() { pause(); sliding = false; if (st.painted) d.map()?.setLayer(null); st.id = null; st.open = false; st.day = 0; st.date = null; st.hour = null; st.painted = ''; st.map = null; }, isOpen: () => st.open, close() { st.open = false; render(); }, layer: () => st.id };
+  return { act, render, reset() { pause(); sliding = false; if (st.painted) d.map()?.setLayer(null); st.id = null; st.hourly = false; st.open = false; st.day = 0; st.date = null; st.hour = null; st.painted = ''; st.map = null; }, isOpen: () => st.open, close() { st.open = false; render(); }, layer: () => st.id };
 }
