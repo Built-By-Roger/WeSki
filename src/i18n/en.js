@@ -2,7 +2,7 @@
 // {0}, {1}… are filled in by the app (a name, a number). Keep the numbers stable: change the
 // English text of a number only together with every language file.
 // Used only through t() in code (spoken directions, step text): never matched against page text.
-export const CODE_ONLY = [[135, 138], [177, 188], [567, 598], [804, 999], [2764, 2765], [2900, 2999], [3000, 3099], [3600, 3639]];
+export const CODE_ONLY = [[135, 138], [177, 188], [567, 598], [804, 999], [2764, 2765], [2900, 2999], [3000, 3099], [3600, 3639], [3720, 3759]];
 // Names of badges, which a run or a lift may have too ("Explorer"): translated only through t().
 export const CODE_NAMES = [[2911, 2938]];
 export default {
@@ -1944,4 +1944,27 @@ export default {
   3021: "Powder alerts: a message the evening before fresh snow",
   3680: "{0}: about {1} of new snow by 9 am on {2}",
   3681: "While it is on, our server keeps this phone’s notification address, your mountains and their names, the amount, and the app’s language and units. Switch it off and they are deleted. {0} delivers the message and can read it.",
+  // the card on the lock screen (#1083)
+  3720: "Lock screen",
+  3721: "Your day on the lock screen",
+  3722: "While you track: your run or lift, your runs and vertical, and an SOS button. An iPhone needs iOS 16.2 or newer.",
+  3723: "Friends on the lock screen",
+  3724: "Names and distances of your group. Anyone who sees your phone can read them. Children in a family group are never shown.",
+  3725: "Skiing now",
+  3726: "You are on",
+  3727: "Recording your day",
+  3728: "about {0} min left",
+  3729: "{0} min",
+  3730: "On a lift",
+  3731: "Standing",
+  3732: "Seen {0}",
+  3733: "in the app",
+  3734: "{0} in group",
+  3735: "{0} set a meeting point",
+  3736: "{0} from you",
+  3737: "{0} of {1} are there",
+  3738: "Open map",
+  3739: "Open SkiWithMe to update",
+  3740: "SOS: open the emergency page",
+  3741: "1 run",
 };
