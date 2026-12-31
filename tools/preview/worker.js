@@ -48,6 +48,8 @@ async function answer(req, env, ctx) {
     if (!me.signedIn) return new Response(JSON.stringify(PREVIEW_TESTER), { headers: res.headers });   // the session has ended
     return new Response(JSON.stringify(me.pass?.active ? me : { ...me, pass: PREVIEW_TESTER.pass }), { headers: res.headers });
   }
+  // a tester who is not signed in counts as someone with an account, so may create a group too (as while the paywall is off)
+  if (req.method === 'POST' && url.pathname === '/api/groups' && previewTester(req)) return live.fetch(req, { ...testEnv(env), PAYWALL: 'off' }, ctx);
   if (ownRoute(url.pathname)) {
     const refused = url.pathname === '/api/auth/start' && req.method === 'POST' && await refuseSignIn(req, env);
     const res = refused || await live.fetch(req, testEnv(env), ctx);

@@ -176,6 +176,95 @@ class HealthStep(unittest.TestCase):
         self.assertIn("APPLE_HEALTH: ${{ vars.APPLE_HEALTH }}", workflow)
 
 
+class CardStep(unittest.TestCase):
+    """The card on the lock screen (#1083): its own small target, and nothing of it unless the switch LOCK_CARD is on."""
+    STEP = SOURCE[SOURCE.index("CARD_ON = "):SOURCE.index("\n# Age signals")]
+
+    def build(self, switch, text):
+        here = os.getcwd()
+        with tempfile.TemporaryDirectory() as d:
+            work = Path(d) / "ios-beta"
+            app = work / "ios/App/App"
+            (app / "Assets.xcassets/AppIcon.appiconset").mkdir(parents=True)
+            (work / "ios/App/App.xcodeproj").mkdir()
+            project = work / "ios/App/App.xcodeproj/project.pbxproj"
+            project.write_text(text)
+            (app / "capacitor.config.json").write_text("{}")
+            (app / "Assets.xcassets/AppIcon.appiconset/SkiWithMe.png").write_bytes(b"")
+            shutil.copytree(HERE / "livecard", work / "livecard")
+            shutil.copyfile(HERE / "LiveCardPlugin.swift", work / "LiveCardPlugin.swift")
+            info = {"CFBundleShortVersionString": "1.4.0", "CFBundleVersion": "4711"}
+            plist = app / "Info.plist"
+            plist.write_bytes(plistlib.dumps(info))
+            app = Path("ios/App/App")
+            scope = {"os": os, "re": re, "Path": Path, "json": json, "shutil": shutil, "plistlib": plistlib, "app": app, "plist": app / "Info.plist",
+                     "info": info, "iconset": app / "Assets.xcassets/AppIcon.appiconset", "Image": unittest.mock.MagicMock()}
+            exec(SENSORS, scope)
+            with unittest.mock.patch.dict(os.environ, {"LOCK_CARD": switch}):
+                os.chdir(work)
+                try:
+                    exec(self.STEP, scope)
+                finally:
+                    os.chdir(here)
+            card = work / "ios/App/LiveCard/Info.plist"
+            return (project.read_text(), plistlib.loads(plist.read_bytes()), json.loads((work / app / "capacitor.config.json").read_text()),
+                    plistlib.loads(card.read_bytes()) if card.exists() else None)
+
+    def test_off_leaves_the_build_as_it_was(self):
+        for name, text in projects():
+            for switch in ("", "off"):
+                with self.subTest(name, switch=switch):
+                    out, info, config, card = self.build(switch, text)
+                    self.assertEqual((out, config, card), (text, {}, None))
+                    self.assertNotIn("NSSupportsLiveActivities", info)
+
+    def test_on_builds_the_card_into_the_app(self):
+        for name, text in projects():
+            with self.subTest(name):
+                out, info, config, card = self.build("on", text)
+                self.assertIs(info["NSSupportsLiveActivities"], True)
+                self.assertEqual(info["CFBundleURLTypes"], [{"CFBundleURLName": "card", "CFBundleURLSchemes": ["skiwithme"]}])
+                self.assertEqual(config["packageClassList"], ["LiveCardPlugin"])
+                # Apple refuses an extension whose version is not the app's
+                self.assertEqual((card["CFBundleShortVersionString"], card["CFBundleVersion"]), ("1.4.0", "4711"))
+                self.assertEqual(out.count("{"), out.count("}"))
+                self.assertEqual(out.count("("), out.count(")"))
+                target = re.search(r"(\w+) = \{isa = PBXNativeTarget;[^\n]*name = LiveCard;", out).group(1)
+                self.assertRegex(out, r"targets = \(\s*" + target)
+                self.assertRegex(out, r"target = " + target)
+                defined = set(re.findall(r"\n\t\t(5A1F\w{20})\b[^\n]*? = \{", out))
+                self.assertEqual(set(re.findall(r"5A1F\w{20}", out)) - defined, set())
+                app = out[out.index("/* App */ = {\n\t\t\tisa = PBXNativeTarget"):]
+                embed = re.search(r"(\w+) = \{isa = PBXCopyFilesBuildPhase", out).group(1)
+                self.assertIn(embed, app[:app.index(");")])
+
+    def test_the_names_agree_everywhere(self):
+        native = (HERE / "native.js").read_text()
+        swift, java = (HERE / "LiveCardPlugin.swift").read_text(), (HERE / "LiveCardPlugin.java").read_text()
+        android = (HERE / "configure_android.py").read_text()
+        self.assertIn("registerPlugin('LiveCard')", native)
+        self.assertIn('jsName = "LiveCard"', swift)
+        self.assertIn("@objc(LiveCardPlugin)", swift)
+        self.assertIn('@CapacitorPlugin(name = "LiveCard")', java)
+        for method in ("update", "end"):
+            self.assertIn(f'CAPPluginMethod(name: "{method}"', swift)
+            self.assertRegex(java, r"@PluginMethod\s+public void " + method + r"\(")
+        self.assertIn("registerPlugin(LiveCardPlugin.class)", android)
+        self.assertIn("POST_PROMOTED_NOTIFICATIONS", android)
+        workflow = (HERE / "../.github/workflows/ios-beta.yml").read_text()
+        self.assertIn("&& 'on' || vars.LOCK_CARD }}", workflow)
+        self.assertIn("app.builtbyroger.skiwithme.card", workflow)
+
+    def test_android_writes_into_the_tracking_plugins_own_notification(self):
+        java = (HERE / "LiveCardPlugin.java").read_text()
+        service = HERE / "node_modules/@capacitor-community/background-geolocation/android/src/main/java/com/equimaps/capacitor_background_geolocation/BackgroundGeolocationService.java"
+        self.assertIn("TRACKING = 28351;", java)
+        self.assertIn('CHANNEL = "com.equimaps.capacitor_background_geolocation";', java)
+        if service.exists():
+            self.assertIn("NOTIFICATION_ID = 28351;", service.read_text())
+            self.assertIn("package com.equimaps.capacitor_background_geolocation;", service.read_text())
+
+
 class BackupStep(unittest.TestCase):
     def test_cookies_folder_marked_once_at_launch(self):
         scope = {"re": re, "Path": Path}

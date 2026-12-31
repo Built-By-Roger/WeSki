@@ -145,6 +145,7 @@ document for that subject, and dated notes in the log. Where a note and the code
 | The owners' map editor | `docs/MAP_STUDIO.md` |
 | Skiers' map reports and the daily email | `docs/MAP_REPORTS.md` |
 | Start screen, globe, languages, SOS button, lift waits, ski pass filter, motion lock | `docs/APP_SCREENS.md` |
+| The card on the phone's lock screen | `docs/LOCK_SCREEN.md` |
 | How the 3D map looks (trees, buildings, lifts), and its speed | `docs/VISUALS_PLAN.md`, `docs/PERFORMANCE_PLAN.md` |
 | The pass, sign-in, accounts, checkout, terms screen | `docs/PAID_TIER.md`, `docs/PAYMENTS_SETUP.md`; Apple, Google and backup email setup: `docs/SIGN_IN_SETUP.md` |
 | What is stored about skiers, privacy labels | `docs/PRIVACY_DATA.md`, `docs/DATA_PROTECTION_ASSESSMENT.md` |

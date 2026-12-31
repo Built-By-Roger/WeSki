@@ -97,7 +97,9 @@ NOTIFICATIONS = '<uses-permission android:name="android.permission.POST_NOTIFICA
 # Motion activity (#552, ios-beta/PhoneSensorsPlugin.java): "Physical activity" is asked at run time from Android 10,
 # the first time the map tracks the skier (on by default); older Android versions use Google's own permission, granted at install.
 PERMISSIONS = [NOTIFICATIONS, '<uses-permission android:name="android.permission.ACTIVITY_RECOGNITION"/>',
-               '<uses-permission android:name="com.google.android.gms.permission.ACTIVITY_RECOGNITION"/>']
+               '<uses-permission android:name="com.google.android.gms.permission.ACTIVITY_RECOGNITION"/>',
+               # the day on the lock screen (#1083): newer Android may show it at the top of the screen too; granted at install
+               '<uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS"/>']
 assert text.count("</manifest>") == 1
 for line in PERMISSIONS:
     if '"' + line.split('"')[1] + '"' not in text:
@@ -206,6 +208,24 @@ shutil.copyfile("ShareFilePlugin.java", java / "ShareFilePlugin.java")
 text = activity.read_text()
 assert text.count("super.onCreate(savedInstanceState);") == 1, "MainActivity has changed shape"
 activity.write_text(text.replace("super.onCreate(savedInstanceState);", "registerPlugin(ShareFilePlugin.class);\n        super.onCreate(savedInstanceState);"))
+
+# The lock screen plugin needs the notification calls of the androidx.core version Capacitor itself builds with.
+text = gradle.read_text()
+CORE = 'implementation "androidx.core:core:$androidxCoreVersion"'
+if CORE not in text:
+    assert text.count("dependencies {\n") == 1, "dependencies block not found in app/build.gradle"
+    gradle.write_text(text.replace("dependencies {\n", "dependencies {\n    " + CORE + "\n"))
+# The day on the lock screen (#1083): our own plugin writes it into the tracking plugin's notification. A one-colour icon,
+# as Android asks: with the full-colour one some phones show a white square.
+shutil.copyfile("LiveCardPlugin.java", java / "LiveCardPlugin.java")
+(res / "drawable").mkdir(exist_ok=True)
+(res / "drawable/ic_card.xml").write_text("""<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M1,20 L9,5 L13,12.5 L15.5,8.5 L23,20 Z" />
+</vector>
+""")
+text = activity.read_text()
+activity.write_text(text.replace("super.onCreate(savedInstanceState);", "registerPlugin(LiveCardPlugin.class);\n        super.onCreate(savedInstanceState);"))
 
 background = res / "values/ic_launcher_background.xml"
 text, n = re.subn(r"#[0-9A-Fa-f]{6,8}", NAVY, background.read_text())
