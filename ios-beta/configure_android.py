@@ -199,6 +199,12 @@ text = activity.read_text()
 assert text.count("super.onCreate(savedInstanceState);") == 1, "MainActivity has changed shape"
 activity.write_text(text.replace("super.onCreate(savedInstanceState);", "registerPlugin(ShareFilePlugin.class);\n        super.onCreate(savedInstanceState);"))
 
+# The lock screen plugin needs the notification calls of the androidx.core version Capacitor itself builds with.
+text = gradle.read_text()
+CORE = 'implementation "androidx.core:core:$androidxCoreVersion"'
+if CORE not in text:
+    assert text.count("dependencies {\n") == 1, "dependencies block not found in app/build.gradle"
+    gradle.write_text(text.replace("dependencies {\n", "dependencies {\n    " + CORE + "\n"))
 # The day on the lock screen (#1083): our own plugin writes it into the tracking plugin's notification. A one-colour icon,
 # as Android asks: with the full-colour one some phones show a white square.
 shutil.copyfile("LiveCardPlugin.java", java / "LiveCardPlugin.java")
