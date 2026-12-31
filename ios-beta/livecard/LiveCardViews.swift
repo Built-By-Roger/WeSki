@@ -173,10 +173,10 @@ struct LiveCardView: View {
                 line
                 HStack(spacing: 14) {
                     Text(state.runs).font(.system(size: 13, weight: .semibold))
-                    if state.stats.count > 1 { value(state.stats[1], 13) }
-                    Spacer(minLength: 6)
-                    SosButton(state: state, small: true)
-                }.lineLimit(1).padding(.top, 5)
+                    ForEach(Array(state.stats.dropFirst().enumerated()), id: \.offset) { _, s in value(s, 13) }   // vertical, distance
+                    Spacer(minLength: 0)
+                    SosButton(state: state, small: true).fixedSize()
+                }.lineLimit(1).minimumScaleFactor(0.7).padding(.top, 5)
             } else {
                 HStack(spacing: 14) {
                     CardNow(state: state)

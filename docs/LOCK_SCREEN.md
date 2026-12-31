@@ -17,7 +17,7 @@ web app and the test site have neither the card nor its switches.
 - **On your own:** the run you are on, or the lift with about how long it still takes (from the lift's own ride time);
   runs, vertical, distance; the time since the day began.
 - **In a group:** the three closest friends (four when there are exactly four), what they do and how far away they are in a
-  straight line. An old position is grey and says when it was seen.
+  straight line. An old position is grey and says when it was seen. Below them your runs, vertical and distance.
 - **A meeting point:** for 30 minutes after it was set, and as long as directions lead to it: the place, how far, and how
   many are within 75 m of it.
 - **SOS** on every card opens the emergency page. The phone has to be unlocked first; the card does not call anybody.
