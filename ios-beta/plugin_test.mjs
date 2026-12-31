@@ -8,6 +8,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 const APP = 'app.builtbyroger.skiwithme', PORT = 9333;
+const SITE = readFileSync(new URL('../wrangler.assets.jsonc', import.meta.url), 'utf8').match(/"routes":\s*\[\{\s*"pattern":\s*"([a-z0-9.-]+)"/)[1];
 const adb = (...args) => execFileSync('adb', args, { encoding: 'utf8' }).trim();
 
 /** [plugin, method, options]: nothing here opens a box, buys, signs in or shares. */
@@ -32,7 +33,7 @@ export const CALLS = [
   ['SocialLogin', 'isLoggedIn', { provider: 'google' }],
   ['AgeSignals', 'isAvailable', {}],
   ['CapacitorCookies', 'getCookies', { url: 'https://localhost' }],
-  ['CapacitorHttp', 'request', { url: 'https://skiwithme.builtbyroger.app/robots.txt', method: 'GET' }],
+  ['CapacitorHttp', 'request', { url: `https://${SITE}/robots.txt`, method: 'GET' }],
   ['SystemBars', 'show', {}],
 ];
 

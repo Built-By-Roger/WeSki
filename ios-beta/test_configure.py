@@ -9,7 +9,6 @@ import tarfile
 import tempfile
 import unittest
 import unittest.mock
-import zipfile
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -328,6 +327,7 @@ class SmallerAndroidCode(unittest.TestCase):
         self.assertIn("initWith release", android)   # the version the emulated phone starts is the released one
 
     def test_check_dex(self):
+        import zipfile
         import check_dex
         def file(stats, folder):
             path = Path(folder) / "app.aab"
