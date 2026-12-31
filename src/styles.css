@@ -701,6 +701,9 @@ textarea.field { resize: vertical; font: inherit; }
 /* paid features: a small badge on the button, and the pop-up when tapped without a pass */
 .pass-badge { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(255,255,255,.18); vertical-align: middle; }
 .pass-badge .ico { width: 13px; height: 13px; }
+/* in the directions banner the place name needs the room */
+#navbar .voice .pass-badge { margin-left: 4px; padding: 2px 7px; }
+#navbar .voice .pass-badge .ico { display: none; }
 .upsell .kicker { display: flex; align-items: center; gap: 6px; margin: 0 0 4px; color: var(--teal, #2fd3b0); font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
 .upsell .kicker .ico { width: 16px; height: 16px; }
 .upsell h2 { margin: 2px 32px 8px 0; }

@@ -15,8 +15,8 @@ function swManifest() {
     apply: 'build',
     closeBundle() {
       const dist = 'dist';
-      // Directions data is part of the paid pass: move each resort's routing graph out of resort.json into
-      // graph.json, which the Worker serves only to a signed-in phone with a pass (when the paywall is on).
+      // Directions data: move each resort's routing graph out of resort.json into graph.json, a file of its own, so
+      // the map opens without waiting for it.
       for (const id of readdirSync(join(dist, 'data'))) {
         const f = join(dist, 'data', id, 'resort.json');
         let R;

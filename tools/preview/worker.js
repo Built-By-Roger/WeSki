@@ -27,7 +27,6 @@ const testerPass = (req) => !new RegExp(`(?:^|;\\s*)${REAL}=1`).test(req.headers
 const previewTester = (req) => testerPass(req) && !sessionFromCookie(req.headers.get('cookie') || '');
 const LIVE = 'https://skiwithme.builtbyroger.app';
 const TYPES = { json: 'application/json', bin: 'application/octet-stream', z16: 'application/octet-stream', z8: 'application/octet-stream' };
-const allowed = { fetch: () => new Response(null, { status: 204 }) };
 
 async function answer(req, env, ctx) {
   const url = new URL(req.url);
@@ -77,12 +76,6 @@ async function answer(req, env, ctx) {
     const out = new Response(r.body, r);
     out.headers.set('cache-control', 'no-cache');
     return out;
-  }
-  // directions need a pass here too; the live code decides, the file itself comes from below
-  // everyone with the tester pass may load directions
-  if (/^\/data\/[a-z0-9-]+\/graph\.json$/.test(url.pathname) && !testerPass(req)) {
-    const res = await live.fetch(req, { ...testEnv(env), ASSETS: allowed }, ctx);
-    if (res.status !== 204) return res;
   }
   const m = url.pathname.match(/^\/data\/([a-z0-9-]{2,40})\/([a-z]+\.(json|bin|z16|z8))$/);
   if (m && env.MAPS) {

@@ -28,7 +28,7 @@ export const AWAY_MS = 3 * 60 * 60 * 1000;
 export const PINGS_KEEP_MS = 24 * 60 * 60 * 1000;
 // How often a group asks whether its creator still has a pass, at the latest (a renewal, a refund or a deleted account)
 export const PASS_CHECK_MS = 24 * 60 * 60 * 1000;
-// A group with no record of its creator's pass has directions this long from the first request: a week's trip can finish.
+// A group with no record of its creator's pass has spoken directions this long from the first request: a week's trip can finish.
 export const OLD_GROUP_PASS_MS = 7 * 24 * 60 * 60 * 1000;
 // A group with nobody in it for this long gives up its place when its creator needs it for a new one
 export const EMPTY_MS = 10 * 60 * 1000;

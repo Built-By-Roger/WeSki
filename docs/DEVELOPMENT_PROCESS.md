@@ -27,7 +27,7 @@ reaches the live site, the live site changes only when an owner publishes a rele
    `esc()`, see `tools/escape_rule.mjs`), a syntax check of the Python tools, a dry run of the
    Worker deploy, and a browser smoke test (`npm run smoke`: opens Jay Peak in headless Chrome). Its last part
    (`tests/smoke/server.mjs`) starts the real server on the same machine with the pass needed, and tries in the browser
-   what needs a server: the "pass needed" answers, signing in with a code, directions and a group with a pass, two people
+   what needs a server: what is free and what needs a pass, signing in with a code, directions and a group with a pass, two people
    seeing each other in a group, and the weather figures. It uses a made-up account, weather answers of its own
    (`tests/smoke/server-worker.js`) and an empty store, sends no email and needs no Cloudflare login. Build first
    (`VITE_TEST_TOOLS=1 npm run build:assets`), then run it alone with `node tests/smoke/server.mjs`. Run `npm run lint` and

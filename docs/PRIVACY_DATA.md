@@ -357,7 +357,7 @@ address cannot start a second free day. Deleted after 2 years (`TRIAL_GONE_DAYS`
 next), checked whenever a free day starts. Accounts that never used the free day leave nothing. Changing `IP_SALT`
 makes the kept codes stop matching (a second free day becomes possible again for those addresses, nothing else).
 Groups (#328): the codes of the groups an account created and when (`made_groups` in `Accounts`), so it can have at most
-3 going and a group's directions follow its creator's pass. A code is removed when its group ends (if that message
+3 going and a group's spoken directions follow its creator's pass. A code is removed when its group ends (if that message
 fails, the group's room sends it again every hour) and with the account. The group's room does not store the account, only a
 time up to which the pass is known to run (`passUntil`). While a group runs, its code in `Accounts` does connect the
 account to that group's room, and so to who is in it. Counts of groups created, per account and per network (the
@@ -386,7 +386,7 @@ switched on there by another device; nothing is pre-ticked. Signed out, nothing 
 out leaves the phone's own settings as they are. Store answers: "Other Data" (Apple) and "Other actions" (Google), linked,
 App functionality; Name and Other User Content cover the display name and the look (`docs/STORE_RELEASE.md`,
 `ios-beta/PrivacyInfo.xcprivacy`). `public/legal/privacy.html` ("Account") says the same.
-The terms (dated 2026-12-13, `TERMS_V`) say that directions in a group follow its creator's pass. For groups, store answers and `ios-beta/PrivacyInfo.xcprivacy` stayed
+The terms (dated 2026-12-13, `TERMS_V`) say that directions in a group follow its creator's pass (since 2026-12-31 only their voice does). For groups, store answers and `ios-beta/PrivacyInfo.xcprivacy` stayed
 as they were: email, name, location, user ID and other user content were already declared as linked.
 
 ## Powder alerts (#1020, 2026-12-29; phone apps #1057)

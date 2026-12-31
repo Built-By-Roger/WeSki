@@ -154,7 +154,7 @@ try {
   await page.locator('#sheet [data-act="fun-locked"]').first().waitFor({ state: 'visible', timeout: 10000 });
   await shot('customize-costumes');
   await page.locator('#sheet [data-act="fun-locked"]').first().click();
-  await expectUpsell('Costumes any time', 'customize-upsell');
+  await expectUpsell('Costumes for your rider', 'customize-upsell');
 
   // More: offline card, download needs the pass, weather stays free
   await page.locator('[data-act="tab"][data-tab="more"]').click();
@@ -178,6 +178,8 @@ try {
   await page.locator('[data-act="tab"][data-tab="more"]').click();
   await page.locator('#sheet [data-act="open-sheet"][data-s="pass"]').click();
   await page.locator('#sheet', { hasText: 'Download mountains for offline use' }).waitFor({ state: 'visible', timeout: 10000 });
+  const lists = await page.locator('#sheet').innerText();
+  for (const line of ['Directions to any run, lift, place, friend or meeting point', 'Spoken directions, turn by turn']) if (!lists.includes(line)) throw new Error(`the pass screen lacks "${line}"`);
   await shot('pass-sheet');
 
   // the simulation is never silent: a marker in the header and a Turn off button in the pass sheet, which end it
@@ -251,6 +253,36 @@ try {
   await page.evaluate(() => sessionStorage.setItem('weski:reopen', JSON.stringify({ resort: 'jay-peak', at: Date.now() - 5 * 60e3, pin: null, group: true })));
   await page.goto(ORIGIN);
   await page.locator('#sheet [data-act="create-group"]').waitFor({ state: 'visible', timeout: 60000 });
+
+  // directions (owner, 2026-12-31): the route, its steps and the time are free; the voice opens the pass pop-up
+  if (!(await page.locator('#free-pill.sim').count())) throw new Error('the free tier should be simulated again after opening the app anew');
+  await context.grantPermissions(['geolocation']);
+  const gps = setInterval(() => context.setGeolocation({ latitude: 44.93885, longitude: -72.50741, accuracy: 5 }).catch(() => {}), 1000);
+  await page.locator('#sheet [data-act="close-sheet"]').click();
+  await page.locator('#searchbtn').click();
+  await page.locator('#f-search').fill('Aerial Tram (top)');
+  await page.locator('#sheet [data-act="search-go"]', { hasText: 'Aerial Tram (top)' }).first().click();
+  await page.locator('#sheet [data-act="nav-poi"]').waitFor({ state: 'visible', timeout: 15000 });
+  if (await page.locator('#sheet [data-act="nav-poi"] .pass-badge').count()) throw new Error('the Directions button should not ask for a pass');
+  await page.locator('#sheet [data-act="nav-poi"]').click();
+  await page.locator('#modal', { hasText: 'Turning on your location' }).getByText('No thanks').click({ timeout: 15000 });   // asked once, the first time the phone's position is needed
+  await until(page, 'a free route to the tram', () => globalThis.window.skiwithme.nav?.route?.pts.length > 1 && /min/.test(globalThis.document.querySelector('#navbar:not(.hidden) .meta')?.textContent), null, 30000);
+  if (await page.locator('#modal:not(.hidden) .upsell').count()) throw new Error('starting directions should not open the pass pop-up');
+  await page.waitForTimeout(1500);   // the map moves to show the whole route
+  await shot('directions-free');
+  await page.locator('#navbar [data-act="steps"]').click();
+  await page.locator('#sheet', { hasText: 'Aerial Tram' }).waitFor({ state: 'visible', timeout: 5000 });
+  await shot('directions-steps');
+  await page.locator('#sheet [data-act="close-sheet"]').click();
+  await page.locator('#navbar [data-act="voice"]').click();
+  await expectUpsell('Spoken directions', 'voice-upsell');
+  if (!(await page.evaluate(() => !!globalThis.window.skiwithme.nav?.route))) throw new Error('the route should stay after the pass pop-up');
+  // the switch in More goes back to off and opens the same pop-up
+  await page.locator('[data-act="tab"][data-tab="more"]').click();
+  await page.locator('#sheet label.switch:has(#f-voice)').click();
+  await expectUpsell('Spoken directions', 'voice-switch-upsell');
+  if (await page.locator('#f-voice').isChecked()) throw new Error('the voice switch should stay off without a pass');
+  clearInterval(gps);
 } catch (e) {
   problems.push(`free-tier smoke test stopped: ${e.message}`);
   if (page) await page.screenshot({ path: `${SHOT_DIR}/failure.png` }).catch(() => {});
@@ -261,5 +293,5 @@ if (problems.length) {
   console.error('Free-tier smoke test FAILED:\n' + problems.map((p) => ' - ' + p).join('\n'));
   process.exit(1);
 }
-console.log('Free-tier smoke test passed: every saved day open, free forecast, offline download and their pass pop-ups, emergency free.');
+console.log('Free-tier smoke test passed: every saved day open, free forecast, free directions, offline download, voice and their pass pop-ups, emergency free.');
 process.exit(0);

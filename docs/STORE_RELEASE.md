@@ -159,7 +159,7 @@ THE MOUNTAIN IN 3D
 SKI WITH YOUR CREW
 • Create a group and share a short code
 • See everyone live on the map
-• Set a meeting point and get directions to it, or to a friend, while the group's creator has a pass
+• Set a meeting point and get directions to it, or to a friend
 • Dress your rider: costumes, hats, goggles and colours your friends see on the map
 
 DIRECTIONS THAT FIT YOU
@@ -181,7 +181,7 @@ SAFETY
 • SkiWithMe is a guide. Always follow the resort's signs, closures and ski patrol.
 
 FREE AND PASS
-The map, your position, groups, all your saved ski days with replays, a 6-day ski forecast for any mountain, the weather and the emergency button are free, and so are directions to your group's meeting point and friends while the group's creator has a pass. A SkiWithMe Pass adds directions anywhere on the mountain, the full forecast and offline downloads: Day, Week, Season or Crew Season (six people). Season and Crew Season renew every year until cancelled.
+The map, your position, groups, all your saved ski days with replays, a 6-day ski forecast for any mountain, the weather, directions anywhere on the mountain and the emergency button are free. A SkiWithMe Pass adds spoken directions, costumes, the full forecast and offline downloads: Day, Week, Season or Crew Season (six people). Season and Crew Season renew every year until cancelled.
 
 Terms: https://skiwithme.builtbyroger.app/legal/terms
 Privacy: https://skiwithme.builtbyroger.app/legal/privacy

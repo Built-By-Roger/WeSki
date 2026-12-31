@@ -1,6 +1,6 @@
 // Smoke test with the real server (#327): starts the Worker on this computer (`wrangler dev`, no Cloudflare account, a
 // fresh empty store) with the pass needed, and checks in a browser what the other smoke tests cannot, as they have no
-// server: the "pass needed" answers, signing in with a code, directions and a group with a pass, two people in one group
+// server: what is free and what needs a pass, signing in with a code, directions and a group with a pass, two people in one group
 // seeing each other, and the weather figures. Needs `npm run build:assets` first, like the others.
 // Every page here is served with the live site's security headers (public/_headers, worker/headers.js), so the full
 // Content-Security-Policy is enforced: anything it blocks fails the run (#323), on the 3D map, the weather sheet and its
@@ -85,7 +85,7 @@ async function person(name, at, { link, birthYear } = {}) {
   const gps = setInterval(() => context.setGeolocation({ ...places[name], accuracy: 5 }).catch(() => {}), 1000);
   context.on('close', () => clearInterval(gps));
   page.on('pageerror', (e) => problems.push(`${name}: page error: ${e.message}`));
-  // an answer of 402 and an outside address that cannot be reached are expected here
+  // an answer of 401 and an outside address that cannot be reached are expected here
   page.on('console', (m) => {
     if (/content security policy/i.test(m.text())) problems.push(`${name}: ${m.text()}`);
     else if (m.type() === 'error' && !/^Failed to load resource/.test(m.text())) problems.push(`${name}: console.error: ${m.text()}`);
@@ -121,6 +121,7 @@ async function askDirections(page) {
   await page.locator('#sheet [data-act="search-go"]', { hasText: 'Aerial Tram (top)' }).first().click();
   await page.locator('#sheet [data-act="nav-poi"]').click({ timeout: 15000 });
 }
+const toTram = (page) => until(page, 'directions to the tram to show', () => /To Aerial Tram \(top\)/.test(globalThis.document.querySelector('#navbar:not(.hidden)')?.textContent) && globalThis.window.skiwithme.nav?.route?.pts.length > 1);
 /** The server's answer to a request the page itself makes, with the page's sign-in. */
 const ask = (page, path, method = 'GET') => page.evaluate(async ([p, m]) => {
   const r = await fetch(p, { method: m });
@@ -177,9 +178,14 @@ try {
   const anna = await person('Anna', ANNA);
 
   step = 'without a pass';
+  // directions are free, signed out too; only their voice needs a pass (owner, 2026-12-31)
+  await expectStatus(anna, 'directions data without a pass', 200, '/data/jay-peak/graph.json');
   await askDirections(anna);
-  await expectUpsell(anna, 'Directions anywhere on the mountain');
-  await expectStatus(anna, 'directions data without a pass', 402, '/data/jay-peak/graph.json');
+  await toTram(anna);
+  await anna.locator('#navbar [data-act="voice"] .pass-badge').waitFor({ timeout: 5000 });
+  await anna.locator('#navbar [data-act="voice"]').click();
+  await expectUpsell(anna, 'Spoken directions');
+  await anna.locator('#navbar [data-act="end-nav"]').click();
   await tab(anna, 'group');
   await anna.locator('#f-name').fill('Anna');
   await anna.locator('#sheet [data-act="create-group"]').click();
@@ -237,7 +243,12 @@ try {
   await expectStatus(anna, 'directions data with a pass', 200, '/data/jay-peak/graph.json');
   await closeSheet(anna);
   await askDirections(anna);
-  await until(anna, 'directions to the tram to show', () => /To Aerial Tram \(top\)/.test(globalThis.document.querySelector('#navbar:not(.hidden)')?.textContent) && globalThis.window.skiwithme.nav?.route?.pts.length > 1);
+  await toTram(anna);
+  if (await anna.locator('#navbar .pass-badge').count()) throw new Error('the voice asks for a pass the account has');
+  for (const now of ['on', 'off']) {
+    await anna.locator('#navbar [data-act="voice"]').click();
+    await until(anna, `the voice to be ${now}`, (now) => globalThis.document.querySelector('#navbar [data-act="voice"]')?.textContent.includes(`Voice ${now}`), now);
+  }
   await anna.locator('#navbar [data-act="end-nav"]').click();
 
   step = 'creating a group';
@@ -300,9 +311,44 @@ try {
   await compareOn(ben, false);
   await names(anna, 1);
 
-  step = 'directions to a friend';                 // free in a group
+  step = 'costumes in a group';                    // they need a pass of one's own, in a group too (owner, 2026-12-31)
+  const avatarOf = (page, name) => page.evaluate((name) => globalThis.window.skiwithme.group.state.members.find((m) => m.name === name)?.avatar, name);
+  const wears = (page, name, on) => until(page, `${name} ${on ? 'in' : 'without'} a costume`, ([name, on]) => {
+    const avatar = globalThis.window.skiwithme.group?.state?.members.find((m) => m.name === name)?.avatar;
+    return !!avatar && /o1x/.test(avatar) === on;
+  }, [name, on]);
+  const costumes = async (page) => {
+    await groupOpen(page);
+    if (!(await page.locator('#sheet [data-s="customize"]').count())) await page.locator('#sheet [data-act="edit-profile"]').click();
+    await page.locator('#sheet [data-s="customize"]').click();
+    await page.locator('#sheet [data-act="cust-tab"][data-v="outfit"]').click();
+  };
+  await costumes(ben);
+  await ben.locator('#sheet [data-act="fun-locked"][data-v="1"]').click({ timeout: 15000 });
+  await expectUpsell(ben, 'Costumes for your rider');
+  await costumes(anna);
+  await anna.locator('#sheet [data-act="look"][data-k="outfit"][data-v="1"]').click({ timeout: 15000 });
+  await wears(ben, 'Anna', true);
+  // a costume saved while a pass ran: kept on the phone, never sent without one
+  await ben.evaluate(() => { const p = globalThis.window.skiwithme.profile; p.avatar = globalThis.window.skiwithme.group.state.members.find((m) => m.name === 'Anna').avatar; });
+  await ben.locator('#sheet [data-act="cust-tab"][data-v="rider"]').click();
+  await ben.locator('#sheet [data-act="look"][data-k="ride"][data-v="board"]').click();
+  await until(anna, "Ben's snowboard to show", () => /board/.test(globalThis.window.skiwithme.group.state.members.find((m) => m.name === 'Ben').avatar));
+  if (/o1x/.test(await avatarOf(anna, 'Ben'))) throw new Error("Anna sees Ben's costume, and he has no pass");
+  if (!/o1x/.test(await ben.evaluate(() => globalThis.window.skiwithme.profile.avatar))) throw new Error("Ben's saved costume was lost");
+  for (const p of [anna, ben]) await p.locator('#sheet [data-act="tab"][data-tab="group"]').click();
+
+  step = 'directions to a friend';                 // the voice too, as Anna, who made the group, has a pass
   await ben.locator('#sheet [data-act="nav-friend"]').click();
   await until(ben, 'directions to Anna to show without a pass', () => /To Anna/.test(globalThis.document.querySelector('#navbar:not(.hidden)')?.textContent) && !!globalThis.window.skiwithme.nav?.route);
+  await until(ben, 'the voice to be open to Ben on the way to Anna', () => /Voice off/.test(globalThis.document.querySelector('#navbar [data-act="voice"]')?.textContent));
+  await ben.locator('#navbar [data-act="voice"]').click();
+  await until(ben, 'the voice to be on', () => /Voice on/.test(globalThis.document.querySelector('#navbar [data-act="voice"]')?.textContent));
+  await ben.locator('#navbar [data-act="end-nav"]').click();
+  await askDirections(ben);
+  await toTram(ben);                               // anywhere else: the route is free, its voice is not
+  await ben.locator('#navbar [data-act="voice"] .pass-badge').waitFor({ timeout: 5000 });
+  await ben.locator('#navbar [data-act="end-nav"]').click();
 
   step = 'leaving and closing the group';
   await tab(ben, 'group');
@@ -435,5 +481,5 @@ if (problems.length) {
   console.error(`\nThe server's last lines, without the plain successes:\n${serverLog().split('\n').filter((l) => !/ (200 OK|304 Not Modified) /.test(l)).slice(-25).join('\n')}`);
   process.exit(1);
 }
-console.log('Server smoke test passed, under the enforced security policy: pass needed (402), sign-in with a code, settings kept with the account, checkout script asked for, directions and a group with a pass, two people seeing each other, leaving and closing, joining through the invite link, a family group with a child seen by the parent only, weather figures and radar.');
+console.log('Server smoke test passed, under the enforced security policy: free directions, the voice and costumes with a pass, sign-in with a code, settings kept with the account, checkout script asked for, directions and a group with a pass, two people seeing each other, leaving and closing, joining through the invite link, a family group with a child seen by the parent only, weather figures and radar.');
 process.exit(0);
