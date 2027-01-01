@@ -590,6 +590,18 @@ On both copies: 0 trips lost, no shown run lost; tests/resorts, tests/connection
 - **Mount Ashland (map of 2024 and the mountain report):** Circe is black to its end, and the two boundary lines that leave it are not on the map. Every level agrees with ours or is the harder of the two sources.
 - **Belleayre:** the site refuses us. Nothing could be compared.
 
+## Pieces the resort's map draws harder than ours, outside Europe (2027-01-01)
+
+Which maps were read, and the count behind the list: `docs/TWO_COLOUR_CHECK_WORLD.md`.
+
+| Mountain | Live before | Copy | Place | New node on a run | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- | --- |
+| Revelstoke (`revelstoke-mountain`) | 3754c3d8aff3 | 1faff97013e1 | 335 m **harder** | none | 364, no change |
+
+On the copy: 0 trips lost, no shown run lost (99); tests/resorts, tests/connections and tests/run-ends pass. Card: 73 runs and 7 lifts, as before.
+
+- **Revelstoke (27-map.pdf, made 2026-11-24):** the map prints Critical Path in black at the top, blue from Greenhorn down, and black again from The Last Spike - Upper to The Last Spike - Mid. Ours had everything below Greenhorn blue. The last 335 m are black now (steepest 30 m 24.7 degrees). The cut is in the config (`split_ways`, key 20373396434) and the level in the ratings file.
+
 ## Eight European mountains from the open rows (2027-01-01)
 
 | Mountain | Live before | Copy | Rows | New node on a run | Trips, both kinds of directions |
