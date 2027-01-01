@@ -54,7 +54,7 @@ def address(layer, x, y):
 def fetch(url):
     """One tile as an array, or None. A refusal ends the program."""
     for _ in range(3):
-        r = subprocess.run(["curl", "-s", "-m", "60", "-A", "weski-build", "-w", "%{stderr}%{http_code}", url], capture_output=True)
+        r = subprocess.run(["curl", "-s", "-m", "170", "-A", "weski-build", "-w", "%{stderr}%{http_code}", url], capture_output=True)
         code = r.stderr.decode(errors="replace")[-3:]
         if code in ("401", "403", "429"):
             sys.exit(f"{url.split('/')[2]} refused ({code}) at {time.strftime('%H:%M UTC', time.gmtime())}: stop")

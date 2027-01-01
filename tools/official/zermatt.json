@@ -57,7 +57,8 @@
   "Howette": 2,
   "Hörnli": 3,
   "Iglupiste": 1,
-  "Kelle": 3,
+  "Kelle": 2,
+  "Kelle Schwarz": 3,
   "Kilometro Lanciato": 3,
   "Kuhbodmen": 1,
   "Kumme": 2,
@@ -344,6 +345,22 @@
    "source": "Cervino Ski Paradise piste map 2026-27 (https://cervinia-api.devtherocks.it/wp-content/uploads/2026/11/Ski-Map-Cervino-Ski-Paradise-26-27.pdf, linked from www.cervinia.it), read 2027-01-01; typed run list on https://www.cervinia.it/skirama, read 2027-01-01",
    "date": "2027-01-01",
    "method": "number 1, listed in three parts (Alta, Media, Bassa), all red; was in this file as Reine Bianche. OpenStreetMap calls its lower part Gran Pista di Valtournenche"
+  },
+  {
+   "run": "Kelle",
+   "from": 3,
+   "to": 2,
+   "source": "Cervino Ski Paradise piste map 2026-27 (https://cervinia-api.devtherocks.it/wp-content/uploads/2026/11/Ski-Map-Cervino-Ski-Paradise-26-27.pdf, linked from www.cervinia.it), read 2027-01-01; the operator's live piste map, read 2027-01-01 (docs/TWO_COLOUR_CHECK.md)",
+   "date": "2027-01-01",
+   "method": "drawn red from Gifthittli to the fork above the name Kelle; a second reader who did not know our level read the same crop the same way. Easier than before"
+  },
+  {
+   "run": "Kelle Schwarz",
+   "from": null,
+   "to": 3,
+   "source": "Cervino Ski Paradise piste map 2026-27 (https://cervinia-api.devtherocks.it/wp-content/uploads/2026/11/Ski-Map-Cervino-Ski-Paradise-26-27.pdf, linked from www.cervinia.it), read 2027-01-01; the operator's live piste map, read 2027-01-01 (docs/TWO_COLOUR_CHECK.md)",
+   "date": "2027-01-01",
+   "method": "only the piece between the fork and the meeting with the red way round it is black (number 29 on the printed map); way 53764523, called Kelle until now"
   }
  ],
  "map_names": {
