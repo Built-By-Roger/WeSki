@@ -11,6 +11,14 @@
   -71.66,
   44.19
  ],
+ "split_ways": {
+  "463133944": [
+   [-71.708159, 44.175976],
+   "Baron's Run",
+   "Baron's Run"
+  ]
+ },
+ "split_ways_note": "2027-01-01: the resort's map draws Baron's Run black down to the Access Trail and blue below it; its report lists Upper and Lower apart.",
  "way_names": {
   "253264527": "Upper Gremlin",
   "253651239": "Lower Gremlin",

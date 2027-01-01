@@ -16,7 +16,7 @@
   "야마가": 2,
   "왈츠": 3,
   "웨스턴": 1,
-  "이스턴 상단": 0,
+  "이스턴 상단": 1,
   "이스턴 하단": 0,
   "커넥션": 1,
   "터보": 1,
@@ -84,6 +84,14 @@
    "source": "on neither resort source; it leads only into Mozart (expert)",
    "date": "2026-12-22",
    "method": "made harder"
+  },
+  {
+   "run": "이스턴 상단 (Eastern, upper)",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's Slope Map download (www.mdysresort.com/images/contents/ski/map.jpg, read 2027-01-01): a blue line with a blue square from the top of the Yacht lift down to the top of the Boat lift, and green with a green circle below it",
+   "date": "2027-01-01",
+   "method": "made harder; the typed list counts the whole Eastern (374 m) as beginner, so the resort disagrees with itself and the harder level holds"
   }
  ]
 }

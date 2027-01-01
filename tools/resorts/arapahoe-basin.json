@@ -68,6 +68,37 @@
    "Beavers (base)"
   ],
   [
+   "Zuma Lift (top)",
+   "trail:North Pole",
+   "hike gate",
+   [
+    [
+     -105.872587,
+     39.622979
+    ],
+    [
+     -105.871191,
+     39.623151
+    ],
+    [
+     -105.870843,
+     39.623262
+    ],
+    [
+     -105.86938,
+     39.623705
+    ],
+    [
+     -105.868543,
+     39.623874
+    ],
+    [
+     -105.868126,
+     39.624039
+    ]
+   ]
+  ],
+  [
    "trail:East Wall Traverse",
    "trail:Snorkel Nose",
    "hike"
@@ -89,6 +120,7 @@
   ]
  ],
  "links_notes": {
+  "Zuma Lift (top) -> trail:North Pole (hike gate)": "2027-01-01: the resort's 2025-26 trail map prints \"North Pole Hiking Gate\" near the top of the Zuma lift, with walking arrows along the ridge to above North Pole (read twice, the second time blind, 2026-12-23): about 670 m along the crest, 71 to 77 m up. The made-up ski join from the hidden Jet Chute (184 m, climbs 18 m) must be gone after a rebuild",
   "trail:East Wall Traverse -> trail:Snorkel Nose (hike)": "2026-12-20: the resort's 2025-26 trail map draws East Wall hikes from the East Wall Traverse: up beside Willy's Wide to the tops of Snorkel Nose and Corner Chute, and up past the Tree Chutes to the Y chutes; the OpenStreetMap-only chutes that used to lead there are hidden",
   "trail:Snorkel Nose -> trail:Corner Chute (hike)": "2026-12-20: the resort's 2025-26 trail map draws East Wall hikes from the East Wall Traverse: up beside Willy's Wide to the tops of Snorkel Nose and Corner Chute, and up past the Tree Chutes to the Y chutes; the OpenStreetMap-only chutes that used to lead there are hidden",
   "trail:East Wall Traverse -> trail:North Y Chute (hike)": "2026-12-20: the resort's 2025-26 trail map draws East Wall hikes from the East Wall Traverse: up beside Willy's Wide to the tops of Snorkel Nose and Corner Chute, and up past the Tree Chutes to the Y chutes; the OpenStreetMap-only chutes that used to lead there are hidden",
