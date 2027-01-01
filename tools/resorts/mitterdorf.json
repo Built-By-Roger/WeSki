@@ -46,5 +46,8 @@
  ],
  "isolated_notes": {
   "Kißlingerlift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "drop_ways": {
+  "444872463": "Abfahrt beim Förderband: the resort's toboggan run (6 Rodelbahn), not a ski run: drawn as such on its map of March 2026 (mitterdorf.info/uebersichtsplan, read 2027-01-01), and its toboggan page and lift list (mitterdorf.info/rodeln-3, /oeffnungszeiten, read 2026-12-26) say the conveyor carries to its start. Hidden on the live map already. Read twice, the second time by an independent reader. Approved by an owner 2027-01-01. (#736)"
  }
 }
