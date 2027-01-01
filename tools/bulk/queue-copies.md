@@ -247,7 +247,7 @@ On every copy: 0 trips lost, 0 on harder ground, 0 more than 5 minutes longer, n
 
 On every copy, with both kinds of directions: 0 trips lost, 0 more than 5 minutes longer; tests/resorts, tests/connections and tests/run-ends pass. No trip has more ground above the level, except at Snow Valley.
 
-- **Snow Valley:** Chair 1 is a fast chair, 9.7 to 4.7 minutes. Because the true time is shorter, today's directions send 19 green trips over it, with 235 m of blue instead of 151 m (84 m more). With v.1.3.0 no trip has more, and 26 have less.
+- **Snow Valley, NOT live:** the copy is held back (2027-01-01) until directions stop trading minutes for ground above the level; row 1570 says "release". Chair 1 is a fast chair, 9.7 to 4.7 minutes. Because the true time is shorter, today's directions send 19 green trips over it, with 235 m of blue instead of 151 m (84 m more). With v.1.3.0 no trip has more, and 26 have less.
 - **Alpental:** High Traverse ends at Hoadleys (39 m shorter), Homework at Debbie's Gold (30 m shorter). The walk that led to the old end of Homework now leads to Debbie's Gold, on the same ground.
 - **Lookout Pass:** Eagle Peak 11.3 to 12.3 minutes.
 - **Canaan Valley:** Upper and Lower Prophecy Glades are hidden, 35 runs on the card instead of 37. Lower Prosperity used to end on them and would have had no way out. It now leads to B Slope: 72 m, 4 degrees, no climb (new node 184, at -79.441665, 39.007613). The resort's map 2026, opened again today, draws Prosperity coming out on open ground beside B Slope.
@@ -255,3 +255,33 @@ On every copy, with both kinds of directions: 0 trips lost, 0 more than 5 minute
 **Not done:** ノース at Hakuba Iwatake (1521) stays red. The resort's map draws it green, but its list gives it 2 of 5 where its green run East has 1, and two levels easier needs a second source that says so.
 
 **Not checked:** the pages with the ride times were not opened again, they were read on 2026-12-30. Nothing was tried on a real phone.
+
+## The copy list, outside Europe, groups 8 and 9 (2027-01-01)
+
+| Mountain | Live before | Copy | Rows | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- |
+| Giants Ridge (`giants-ridge`) | 5339b878268c | 08d6f71604c4 | 149 | 480 |
+| Snow King (`snow-king-mountain`) | 2bf9f9f62841 | b3650138d167 | 154 | 480 |
+| Owl's Head (`owl-s-head`) | 692bcb4c0321 | fe5d505f35f8 | 299 | 264 |
+| Mont Ste. Marie (`mont-ste-marie`) | 8ef6daee1901 | 10881cefc48c | 1568 | 60 |
+| Mont Orignal (`mont-orignal`) | ece2ca9d0403 | ae35f40d0785 | 1572 | 60 |
+| Diamond Peak (`diamond-peak`) | 6442a2b7e276 | 311333d91aba | 999 | 264 |
+| Charmant Hiuchi (`charmant-hiuchi-snow`) | 93f5d2caa5d4 | 3f8e3c741c91 | 142 | 24 |
+| Gorny Vozdukh (`gorny-vozdukh-mountain-air`) | 7959416facfd | 1aabf7c6efbd | 97 | 264 |
+| 羌人谷 (`resort-sichuan-4bed4a`) | bb1fbd9a3efc | 9a612accef30 | 614 | 24 |
+
+On every copy: 0 trips lost, 0 on harder ground, 0 more than 5 minutes longer, no run lost; tests/resorts, tests/connections and tests/run-ends pass.
+
+- **Names:** Innsbruck and Innsbruck Race (Giants Ridge), Wolverine (Snow King, 35 runs on the card instead of 34), Rue Radar (Mont Ste. Marie, 23 instead of 24, because two pieces now share the name), Ridge Chair and Corkscrew (Diamond Peak).
+- **Owl's Head:** Panorama ends at Link, 89 m shorter. **Mont Orignal:** lift A 6.9 to 3.3 minutes.
+- **Charmant Hiuchi:** メール is black for 648 m, then red (new node 37). Read today on the resort's course map by two AI readers, the second with only the picture. Steepest 30 m of the red part: 19 degrees.
+- **Gorny Vozdukh:** Динамо is black for 667 m, then red (new node 501). The resort's typed list has the whole run red, and its schematic draws it as its own line, both read on 2026-12-23. Its page did not answer today. Steepest 30 m of the red part: 19 degrees.
+- **羌人谷:** the join between the two unnamed runs starts further down: 54 m at 11 degrees instead of 42 m at 25 (new node 43).
+
+**Not done:**
+- Snow Ridge (419): no resort source shows the top of South Park as blue, so it stays black.
+- Osorakan (651): every gentler join starts at least 125 m down the red 立山平コース, so green skiers would get red ground.
+- Gala Yuzawa (654): without the two steep joins, v.1.3.0 sends 3 trips of blue skiers over 113 m of red. Today's directions change nothing.
+- Bluewood (176): nothing to do, the planned lift line has been off the live map since the rebuild of 2026-12-22.
+
+**Not checked:** except for Charmant Hiuchi, no resort page was opened again. Nothing was tried on a real phone.

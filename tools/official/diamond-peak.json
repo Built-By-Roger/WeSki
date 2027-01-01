@@ -4,7 +4,7 @@
  "runs": {
   "Battleborn": 2,
   "Chute": 2,
-  "Corkshrew": 2,
+  "Corkscrew": 2,
   "Crystal Ridge": 1,
   "Diamondback": 2,
   "Dusty's": 1,
@@ -41,7 +41,7 @@
   "Ridge",
   "School House"
  ],
- "runs_note": "The resort has one black diamond level. Solitude Canyon has a black diamond on the map, but the report lists it among the off-piste tree runs, so it keeps the live map's double black. The 13 glade zones (advanced or expert) are only letters on the map and are not traced. Battleborn, Corkshrew, O. God are Battle Born, Corkscrew, O God on the report.",
+ "runs_note": "The resort has one black diamond level. Solitude Canyon has a black diamond on the map, but the report lists it among the off-piste tree runs, so it keeps the live map's double black. The 13 glade zones (advanced or expert) are only letters on the map and are not traced. Battleborn and O. God are Battle Born and O God on the report; OpenStreetMap's Corkshrew is Corkscrew (way_names in the config).",
  "changes": [
   {
    "run": "Golden Eagle Bowl",
