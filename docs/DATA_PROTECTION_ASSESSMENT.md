@@ -1,7 +1,7 @@
 # Data protection assessment: location data in SkiWithMe
 
 Built By Roger LLC, controller of SkiWithMe. First written 11 December 2026 (version 1), from the code at PR #334. Version 2,
-30 December 2026, a draft until an owner signs it: adds family groups (#534), ski totals shown to a group (#1015), powder alert
+1 January 2027, a draft until an owner signs it: adds family groups (#534), ski totals shown to a group (#1015), powder alert
 notifications (#1020) and the picture, import and export of ski days (#1015, #1024).
 **Review it every year and whenever a feature starts collecting or sharing location differently.** This document is the record
 the Connecticut Data Privacy Act asks for (Conn. Gen. Stat. 42-522: a documented assessment for each activity that processes
@@ -135,24 +135,25 @@ plans to ski. They are kept with the account, but not with any position or date 
 - Where we do know a user is a minor (the store signal), we do not sell their data, do not use it for targeted advertising
   and do not profile them; we do none of these for anyone.
 - Minors' location is collected only for features they turn on themselves, and only for as long as the feature needs it.
-- Nothing in the app is designed to make people use it longer: no streaks, no infinite feed, no notifications meant to bring them
-  back. The one notification (powder alerts, #1020 and #1057; applies once an owner switches it on) is off until the skier picks
+- Nothing in the app is designed to make people use it longer: no infinite feed, no notifications meant to bring them back. Two
+  badges are for skiing 3 or 5 days in a row. They are worked out on the phone, nothing reminds anyone of them and nothing is lost
+  by stopping; an owner judged them fine for ages 13 to 17 (2026-12-30). The one notification (powder alerts, #1020 and #1057; applies once an owner switches it on) is off until the skier picks
   mountains and an amount of snow, comes at most once per snowfall, and carries nothing about the person.
 - **Open point.** The 2023 amendments may also require a visible signal to a minor while their precise location is being
   collected. The app shows the group's sharing state, and the phone shows its own location indicator while location is in
   use. We judge that enough for now. Recheck when the store signal is in wide use.
-- **Added in version 2:** two things to weigh against "no streaks" and what is said about notifications above.
+- **Added in version 2:** two things to weigh against the point about longer use above.
   - **Powder alerts** send a notification only about fresh snow at mountains the skier picked, one for each snowfall, after two
     switches and a permission question. They need a pass.
   - **Badges** are earned by ski days, not by using the app. Two of the 28 count days in a row (3 and 5 ski days).
-- **Open point (version 2), for the owners:** whether badges for days in a row and the powder alert notification are acceptable
-  for 13 to 17 year olds under 42-529a, or should be closed to phones known to belong to a minor, as comparing totals is.
+- **Decided by the owners (version 2):** badges for days in a row and the powder alert notification are acceptable for 13 to 17
+  year olds (an owner's answer of 2026-12-30 on pull request #1051, confirmed by the other owner). Comparing totals stays closed
+  to them.
 
 ## Conclusion
 
 The benefits outweigh the remaining risks, given the safeguards. Remaining risk is low and mostly about misuse by people who
-were given a group code. **Decision:** proceed (version 1). Version 2 waits for an owner's decision on its open point above and
-a signature.
+were given a group code. **Decision:** proceed (version 1). Version 2 waits for a signature.
 
 **Actions:**
 
