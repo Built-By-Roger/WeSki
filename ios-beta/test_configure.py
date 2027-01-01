@@ -1,5 +1,6 @@
 # The iPhone build's backup step (ios-beta/configure.py, #323) against the AppDelegate of Capacitor's own iOS templates,
 # when ios-beta's packages are installed (the "Checks" python job does not install them: it tests a copy kept here).
+import contextlib
 import json
 import os
 import plistlib
@@ -9,6 +10,7 @@ import tarfile
 import tempfile
 import unittest
 import unittest.mock
+from xml.etree import ElementTree
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -119,7 +121,7 @@ class HealthStep(unittest.TestCase):
     ENTITLEMENTS = SOURCE[SOURCE.index('entitlements = {"com.apple'):SOURCE.index("\n# Google's sign-in")]
 
     def build(self, switch):
-        with tempfile.TemporaryDirectory() as d:
+        with tempfile.TemporaryDirectory() as d, contextlib.chdir(HERE):   # configure.py runs in ios-beta
             app, added = Path(d), []
             (app / "capacitor.config.json").write_text(json.dumps({"packageClassList": ["PhoneSensorsPlugin"]}))
             plist = app / "Info.plist"
@@ -140,7 +142,7 @@ class HealthStep(unittest.TestCase):
             with self.subTest(switch):
                 added, plugins, info, entitlements = self.build(switch)
                 self.assertEqual((added, plugins, info), ([], ["PhoneSensorsPlugin"], {"A": "b"}))
-                self.assertEqual(sorted(entitlements), ["com.apple.developer.applesignin", "com.apple.developer.declared-age-range"])
+                self.assertEqual(sorted(entitlements), ["com.apple.developer.applesignin", "com.apple.developer.associated-domains", "com.apple.developer.declared-age-range"])
 
     def test_on_adds_the_plugin_its_texts_and_the_entitlement(self):
         added, plugins, info, entitlements = self.build("on")
@@ -289,6 +291,61 @@ class BackupStep(unittest.TestCase):
 
 
 
+# Invite links open the installed app (#1089): what the apps claim must be what the site's two files give them.
+class InviteLinks(unittest.TestCase):
+    SITE = json.loads(re.sub(r"(?m)(^|\s)//.*$", "", (HERE / "../wrangler.assets.jsonc").read_text()).split('"routes":')[1].split("]")[0] + "]")[0]["pattern"]
+    APP = json.loads((HERE / "capacitor.config.json").read_text())["appId"]
+    FILES = HERE / "../public/.well-known"
+
+    def test_iphone_claims_the_site_and_the_site_names_the_app(self):
+        step = SOURCE[SOURCE.index('entitlements["com.apple.developer.associated-domains"]'):SOURCE.index("# Powder alerts as notifications (#1057)")]
+        scope = {"re": re, "entitlements": {}, "Path": lambda p: HERE / p}
+        exec(step, scope)
+        self.assertEqual(scope["entitlements"], {"com.apple.developer.associated-domains": ["applinks:" + self.SITE]})
+        details = json.loads((self.FILES / "apple-app-site-association").read_text())["applinks"]["details"]
+        self.assertEqual(len(details), 1)
+        self.assertRegex(details[0]["appIDs"][0], r"^[A-Z0-9]{10}\." + re.escape(self.APP) + "$")
+        self.assertEqual([c["/"] for c in details[0]["components"]], ["/join"])
+
+    def test_signing_step_keeps_our_own_list_and_only_when_the_profile_has_the_capability(self):
+        workflow = (HERE / "../.github/workflows/ios-beta.yml").read_text()
+        line = re.search(r"^ *(kept = \{.*\})$", workflow, re.M).group(1)
+        key, ours = "com.apple.developer.associated-domains", ["applinks:" + self.SITE]
+        # a profile lists this capability as "*", which must not end up in the app
+        for carried, kept in (({key: "*"}, {key: ours}), ({key: ["*"]}, {key: ours}), ({}, {})):
+            scope = {"carried": carried, "wanted": {key: ours}}
+            exec(line, scope)
+            self.assertEqual(scope["kept"], kept)
+
+    def test_android_claims_only_the_invite_link(self):
+        android = (HERE / "configure_android.py").read_text()
+        start = 'text = text.replace(\'android:name=".MainActivity"\''
+        step = android[android.index(start):android.index("# Backups (#323")]
+        text = """<activity android:name=".MainActivity" android:launchMode="singleTask">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>"""
+        scope = {"re": re, "Path": lambda p: HERE / p, "text": text}
+        exec(step, scope)
+        root = ElementTree.fromstring('<manifest xmlns:android="http://schemas.android.com/apk/res/android">' + scope["text"] + "</manifest>")
+        name = "{http://schemas.android.com/apk/res/android}"
+        checked = [f for f in root.iter("intent-filter") if f.get(name + "autoVerify") == "true"]
+        self.assertEqual([[d.attrib for d in f.iter("data")] for f in checked],
+                         [[{name + "scheme": "https", name + "host": self.SITE, name + "path": "/join"}]])
+        self.assertEqual({c.get(name + "name").split(".")[-1] for c in checked[0].iter("category")}, {"DEFAULT", "BROWSABLE"})
+        self.assertEqual([d.get(name + "host") for d in root.iter("data")].count("signin"), 1)   # Apple's sign-in still comes back
+        target = json.loads((self.FILES / "assetlinks.json").read_text())[0]["target"]
+        self.assertEqual(target["package_name"], self.APP)
+        for print_ in target["sha256_cert_fingerprints"]:
+            self.assertRegex(print_, r"^([0-9A-F]{2}:){31}[0-9A-F]{2}$")
+
+    def test_the_link_plugin_leaves_androids_back_button_alone(self):
+        config = json.loads((HERE / "capacitor.config.json").read_text())
+        self.assertIs(config["plugins"]["App"]["disableBackButtonHandler"], True)
+
+
 # Powder alerts as notifications (#1057): everything native waits for the build switch PHONE_PUSH.
 class PushStep(unittest.TestCase):
     def test_app_delegate_hands_over_the_address_once(self):
@@ -316,6 +373,30 @@ class PushStep(unittest.TestCase):
         # Capacitor builds in what "dependencies" lists; prepare.mjs moves the plugin there when the switch is on
         self.assertNotIn("@capacitor/push-notifications", package["dependencies"])
         self.assertRegex(package["optionalDependencies"]["@capacitor/push-notifications"], r"^\d+\.\d+\.\d+$")
+
+
+# Google Play's rule of February 15, 2027 (#1090): the Play Store file is shrunk, and check_dex.py stops one that is not enough.
+class SmallerAndroidCode(unittest.TestCase):
+    def test_the_template_shrinks_and_we_leave_it_on(self):
+        android = (HERE / "configure_android.py").read_text()
+        self.assertNotIn("minifyEnabled false", android)
+        self.assertIn('text.count("minifyEnabled true") == 1', android)
+        self.assertIn("initWith release", android)   # the version the emulated phone starts is the released one
+
+    def test_check_dex(self):
+        import zipfile
+        import check_dex
+        def file(stats, folder):
+            path = Path(folder) / "app.aab"
+            with zipfile.ZipFile(path, "w") as z:
+                z.writestr("base/dex/classes.dex", b"dex")
+                if stats is not None:
+                    z.writestr(check_dex.METADATA, json.dumps({"stats": dict(zip(("noOptimizationPercentage", "noShrinkingPercentage", "noObfuscationPercentage"), stats))}))
+            return path
+        with tempfile.TemporaryDirectory() as d, unittest.mock.patch("builtins.print"):
+            self.assertEqual(check_dex.check(file((75, 40, 10), d)), [])
+            self.assertEqual(check_dex.check(file((76, 40, 10), d)), ["Optimization covers 24.0% of the code, Google asks for 25%"])
+            self.assertEqual(len(check_dex.check(file(None, d))), 1)
 
 
 if __name__ == "__main__":

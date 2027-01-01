@@ -95,6 +95,30 @@ async function fetchPoint(lat, lon, alt, tz, grid) {
   return { hours, issued: Number.isFinite(issued) ? issued : Date.parse(g.generatedAt || ''), gridElevation: g.elevation?.value ?? null };
 }
 
+/** The service's own grid cell at a place: its office and the cell's column and row. */
+export async function gridCellOf(lat, lon) {
+  const { gridId, gridX, gridY } = (await cachedJson(`https://api.weather.gov/points/${lat.toFixed(4)},${lon.toFixed(4)}`, 86400, {}, { notFoundTtl: 86400 })).properties;
+  if (!gridId || !Number.isInteger(gridX) || !Number.isInteger(gridY)) throw new Error('weather source gave no grid cell');
+  return { office: gridId, x: gridX, y: gridY };
+}
+
+/**
+ * What falls in one grid cell, hour by hour (worker/snowmap.js): `cold` cm of snow where it is snow, `wet` mm of water where
+ * it is rain. Both are the cell's own amounts, as fetchPoint and phaseAtSite read them: where the cell itself has no snow, its
+ * water counts 10:1. null past the last amount, and for a cell the service has no amounts for.
+ */
+export async function cellAmounts(office, x, y, grid, timeoutMs) {
+  const d = await cachedJson(`https://api.weather.gov/gridpoints/${office}/${x},${y}`, 3600, {}, { timeoutMs, share: false });
+  const g = d.properties, ring = d.geometry?.coordinates?.[0]?.slice(0, 4);
+  const qpf = nwsSeries(g.quantitativePrecipitation, grid, true), snow = nwsSeries(g.snowfallAmount, grid, true).map((mm) => (mm == null ? null : mm / 10));
+  const mid = (k) => (ring?.length === 4 ? ring.reduce((s, c) => s + c[k], 0) / 4 : null);
+  return {
+    lat: mid(1), lon: mid(0),
+    cold: snow.map((s, i) => (s == null ? null : s > 0.05 ? s : Math.max(s, qpf[i] ?? 0))),
+    wet: snow.map((s, i) => (s == null ? null : qpf[i] > 0 ? qpf[i] : s > 0.05 ? s : 0)),
+  };
+}
+
 export const nws = {
   id: 'nws',
   model: 'nws_ndfd',

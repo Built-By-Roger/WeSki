@@ -252,7 +252,6 @@ describe('everyone on the test site is a tester with a pass (owner, 2026-12-13 a
     expect(res.headers.get('set-cookie')).toContain('sw_preview_buy=1');
     const me = await (await s.call('/api/me', { headers: { cookie: 'sw_preview_buy=1' } })).json();
     expect(me.signedIn).toBe(false);
-    expect((await s.call('/data/stowe/graph.json', { headers: { cookie: 'sw_preview_buy=1' } })).status).toBe(402);
   });
 
   it('signed in without a pass, or with a session that ended, still has the tester pass; a real pass is shown as it is', async () => {
@@ -284,13 +283,10 @@ describe('maps on the test site', () => {
     expect(s.keys).toEqual(['preview/data/stowe/resort.json', 'data/stowe/resort.json']);
   });
 
-  it('directions need a pass for a tester who is trying purchases', async () => {
-    const none = setup({}, { hasPass: false });
-    expect((await none.call('/data/stowe/graph.json', BUYING)).status).toBe(402);
-    expect(none.keys).toEqual([]);
-    const some = setup({}, { hasPass: true });
-    expect(await (await some.call('/data/stowe/graph.json', BUYING)).text()).toBe('map');
-    expect(some.keys).toEqual(['preview/data/stowe/graph.json', 'data/stowe/graph.json']);
+  it('directions data comes the same way, also for a tester without a pass who is trying purchases', async () => {
+    const s = setup({}, { hasPass: false });
+    expect(await (await s.call('/data/stowe/graph.json', BUYING)).text()).toBe('map');
+    expect(s.keys).toEqual(['preview/data/stowe/graph.json', 'data/stowe/graph.json']);
   });
 });
 
@@ -326,10 +322,10 @@ describe('security headers (#323): the live site\'s, with the full policy enforc
     for (const path of ['/', '/stowe', '/photos/stowe.jpg', '/icons/icon-192.png', '/data/stowe/resort.json', '/missing.js']) expectHeaders(await setup().call(path), path);
   });
 
-  it('on directions refused without a pass, and on a file the browser already has', async () => {
-    const refused = await setup({}, { hasPass: false }).call('/data/stowe/graph.json', BUYING);
-    expect(refused.status).toBe(402);
-    expectHeaders(refused, '402');
+  it('on directions data without a pass, and on a file the browser already has', async () => {
+    const graph = await setup({}, { hasPass: false }).call('/data/stowe/graph.json', BUYING);
+    expect(graph.status).toBe(200);
+    expectHeaders(graph, 'directions data');
     const kept = await setup({ ASSETS: { fetch: async () => new Response(null, { status: 304 }) } }).call('/photos/stowe.jpg');
     expect(kept.status).toBe(304);
     expectHeaders(kept, '304');

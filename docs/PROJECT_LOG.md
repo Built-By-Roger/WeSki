@@ -4,6 +4,13 @@
 then. Some of it has been replaced since. For what holds now read `CLAUDE.md` and the document for the job.
 Newest first. Day-to-day changes are in the git history and the merged pull requests.
 
+## 2026-12-31: directions free for everyone, costumes only with a pass
+
+Owner decision: directions anywhere on the mountain are free, with no account; the pass keeps their voice (in a group
+whose creator has a pass, everyone also hears them to friends and to the meeting point). Costumes always need the
+skier's own pass; the "free while in a group" exception went. The terms (section 5) still describe the older split; they
+change at the next change of the terms. Details: `docs/PAID_TIER.md`. Not tried on a real phone.
+
 ## 2026-12-29: new prices and a wider free tier (#1012)
 
 Both owners: Day $1.99, Week $3.99, Season $15.99, Crew Season $29.99 for 6 people (were $2.99, $5.99, $24.99, and $44.99

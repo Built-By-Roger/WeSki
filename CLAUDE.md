@@ -116,7 +116,9 @@ document for that subject, and dated notes in the log. Where a note and the code
   `worker/accounts.js`; a change goes there first, then Paddle ("Changing a price" in `docs/PAID_TIER.md`).
 - **Never locked:** emergency numbers, the weather sheet, creating a group (needs an account), group meeting points, saved
   days with their replays, and a 6-day forecast of any mountain, one at a time. Saved days are never deleted.
-- **Directions in a group:** to a meeting point or a friend, free for every member while the group's creator has a pass.
+- **Directions (owner, 2026-12-31):** free for everyone, anywhere on the mountain, in a group or not, no account needed. Only
+  the voice needs a pass: the skier's own, or the group creator's on the way to a friend or the meeting point.
+- **Costumes (owner, 2026-12-31):** always need the skier's own pass, in a group too.
 - **Skier data:** map help and lift waits are opt-in, never pre-ticked (`docs/PRIVACY_DATA.md`).
 - **A child under 13** joins only a parent's family group, and the server sends the child's location to that parent only
   (consent by "email plus" depends on it; `docs/FAMILY_SHARING_PLAN.md`).

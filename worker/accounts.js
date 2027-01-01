@@ -6,8 +6,8 @@
 // - What an account may use is decided only on the server, from payments reported by Paddle's webhook, whose
 //   signature (HMAC-SHA256 with a secret only Paddle and the server know) is checked. Nothing the phone sends can
 //   grant a pass.
-// - Paid features that live on the server (directions data) check the pass on every request.
-//   Features that run only on the phone (saved history, the full Forecast, downloading mountains ahead of time) can
+// - Paid features that live on the server (the later forecast days, powder alerts) check the pass there.
+//   Features that run only on the phone (spoken directions, costumes, the full Forecast, downloading mountains ahead of time) can
 //   be unlocked by someone who edits the app's code; see "How the pass is enforced" in docs/PAID_TIER.md.
 
 // THE ONE PLACE FOR PRICES (set 2026-11-23; may still change). The app's pass sheet and pop-up read them from

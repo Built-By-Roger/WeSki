@@ -1,4 +1,4 @@
-// What a phone without a SkiWithMe Pass may see (owners' decision, 2026-12-29; see docs/PAID_TIER.md).
+// What a phone without a SkiWithMe Pass may see (owners' decisions, 2026-12-29 and 2026-12-31; see docs/PAID_TIER.md).
 // Pure rules, no page or storage access, so they can be unit tested (tests/passrules.test.js).
 // `pass` is acct.hasPass(): true while PAYWALL is off, false with "Simulate free tier" on.
 
@@ -52,14 +52,21 @@ export function forecastDayOpen(pass, dates, date, today) {
   return pass || tasteDates(dates, today).includes(date);
 }
 
+/** A mountain's directions data: free for everyone, no account needed (owner, 2026-12-31). */
+export const graphUrl = (id) => `/data/${id}/graph.json`;
+
+/** Do these directions lead to a friend in the group or to its meeting point? target: S.nav.target */
+export const groupRoute = (target, inGroup) => !!inGroup && ['meet', 'friend'].includes(target?.type);
+
 /**
- * The request for a mountain's directions data. A group member without a pass gets it through the group, for meeting
- * points: the group code and member id go in headers, never the address, so server logs do not hold them.
+ * May directions be spoken? With a pass: always. Without: only to a friend or the meeting point, in a group whose
+ * creator has a pass (`groupVoice`, the server's answer to voiceRequest). What the screen shows is never locked.
  */
-export const graphRequest = (id, { pass, group, member }) => ({
-  url: `/data/${id}/graph.json`,
-  headers: group && !pass ? { 'x-group': group, 'x-member': member } : {},
-});
+export const voiceOpen = (pass, { target = null, inGroup = false, groupVoice = false } = {}) => !!pass || (groupVoice === true && groupRoute(target, inGroup));
+
+/** Asks the server whether the group's creator has a pass. The group code and member id go in headers, never the
+ *  address, so server logs do not hold them. */
+export const voiceRequest = (id, { group, member }) => ({ url: `/api/groups/voice/${id}`, headers: { 'x-group': group, 'x-member': member } });
 
 // ---------- offline maps
 
@@ -68,14 +75,14 @@ export const canDownload = (pass) => !!pass;
 
 /**
  * The files of one mountain, for a download ahead of time. `required` must all arrive; `optional` may be missing
- * (older maps have no canopy; graph.json only with a pass, and the server answers 402 without one).
+ * (older maps have no canopy). graphInline: the map file still holds its directions data (local preview).
  */
-export function mountainFiles(id, { z16 = true, pass = false, graphInline = false } = {}) {
+export function mountainFiles(id, { z16 = true, graphInline = false } = {}) {
   const heights = z16 ? ['terrain.z16', 'surround.z16'] : ['terrain.bin', 'surround.bin'];
   const at = (f) => `/data/${id}/${f}`;
   return {
     required: ['resort.json', heights[0]].map(at),
-    optional: [heights[1], 'canopy.z8', 'landcover.z8', ...(pass && !graphInline ? ['graph.json'] : [])].map(at),
+    optional: [heights[1], 'canopy.z8', 'landcover.z8', ...(graphInline ? [] : ['graph.json'])].map(at),
   };
 }
 

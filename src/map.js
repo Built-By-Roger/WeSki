@@ -21,6 +21,7 @@ import { prepInput, prepTerrain, runRadius, shownAreas, chunkSurface, skirtLayou
 import { runSpeeds, speedColour } from './speedcolour.js';
 import { simplifyRun, simplifyPath3 } from './simplify.js';
 import { heightGrid, shadowMap } from './maplayers.js';
+import { PLACES, LEVELS } from './fallmap.js';
 import { borderLoop, borderOffsets, coarseAt, holeBox, surroundZ, seamStrip } from './seam.js';
 import { clearance, nextSeen, fade, stale, HIDE_DEPTH } from './sightline.js';
 import { COLORS, ZONES, fmtAge, DEFAULT_ANTIALIAS } from './mapstyle.js';
@@ -78,16 +79,37 @@ const landLit = (sh) => {
  * The weather and ground layers (setLayer, src/maplayers.js): the ground's own colour mixed with the layer's, the same
  * way on the map, the land round it and the trees. uOvMode 0 off; 1 by height, from a strip of colours (uOvRamp) that
  * runs from uOvLo to uOvHi metres above the map's lowest point; 2 steepness of the ground, the strip runs from 0 to 60
- * degrees; 3 sun and shade: the slope against the sun's direction, and uOvShade where higher ground is in the way.
+ * degrees; 3 sun and shade: the slope against the sun's direction, and uOvShade where higher ground is in the way; 4 snow and
+ * rain from place to place: uOvFall holds how much of each falls (src/fallmap.js) across the land (uOvFx, uOvFy: map metres
+ * to the picture) and by height, and uOvScales the colours of snow, rain and a mix (fallStrip). fallColour does what
+ * precipColour in src/maplayers.js does: change both.
  */
+const FALL_GLSL = `
+uniform highp sampler3D uOvFall;
+uniform sampler2D uOvScales;
+uniform vec3 uOvFx, uOvFy, uOvDry;
+uniform vec3 uOvKnee;   // knee and span of the scales, and what counts as dry
+vec3 fallScale(float amount, float row) { return texture2D(uOvScales, vec2((log2(1.0 + amount / uOvKnee.x) / uOvKnee.y * 255.0 + 0.5) / 256.0, (row + 0.5) / 3.0)).rgb; }
+vec3 fallColour(vec3 p) {
+  vec3 at = vec3(p.x + uOvO.x, uOvO.y - p.z, 1.0);
+  vec2 uv = (clamp(vec2(dot(uOvFx, at), dot(uOvFy, at)), 0.0, 1.0) * ${(PLACES - 1).toFixed(1)} + 0.5) / ${PLACES.toFixed(1)};
+  vec2 a = texture(uOvFall, vec3(uv, clamp((p.y - uOvLo) / (uOvHi - uOvLo), 0.0, 1.0))).rg;
+  float all = a.r + a.g, f = all > 0.0 ? a.r / all : 1.0;
+  vec3 pure = f >= 0.5 ? fallScale(a.r, 0.0) : fallScale(a.g, 1.0);
+  vec3 c = mix(fallScale(all, 2.0), pure, smoothstep(0.5, 1.0, max(f, 1.0 - f)));
+  return mix(uOvDry, c, smoothstep(uOvKnee.z, 2.0 * uOvKnee.z, all));
+}`;
 const LAYER_GLSL = `
 uniform int uOvMode;
 uniform sampler2D uOvRamp, uOvShade;
 uniform float uOvLo, uOvHi, uOvLine;
 uniform vec3 uOvSun;
 uniform vec2 uOvO, uOvS;
+${FALL_GLSL}
 vec3 layerColour(vec3 c, vec3 p, vec3 n) {
   if (uOvMode == 0) return c;
+  // one even colour over snow and forest alike, or their patches would read as more and less snow: a trace of them stays
+  if (uOvMode == 4) return fallColour(p) * (0.9 + 0.16 * clamp(dot(c, vec3(0.2126, 0.7152, 0.0722)), 0.0, 1.0));
   if (uOvMode == 3) {
     vec2 uv = vec2((p.x + uOvO.x) / uOvS.x, (uOvO.y - p.z) / uOvS.y);
     float lit = all(greaterThan(uv, vec2(0.0))) && all(lessThan(uv, vec2(1.0))) ? texture2D(uOvShade, uv).r : 1.0;
@@ -522,7 +544,12 @@ export class SkiMap {
     ramp.colorSpace = THREE.SRGBColorSpace; ramp.minFilter = ramp.magFilter = THREE.LinearFilter; ramp.needsUpdate = true;
     const shade = new THREE.DataTexture(new Uint8Array([255]), 1, 1, THREE.RedFormat, THREE.UnsignedByteType);
     shade.internalFormat = 'R8'; shade.minFilter = shade.magFilter = THREE.LinearFilter; shade.unpackAlignment = 1; shade.needsUpdate = true;
+    const fall = new THREE.Data3DTexture(new Uint16Array(2), 1, 1, 1);
+    fall.format = THREE.RGFormat; fall.type = THREE.HalfFloatType; fall.minFilter = fall.magFilter = THREE.LinearFilter; fall.needsUpdate = true;
+    const scales = new THREE.DataTexture(new Uint8Array(256 * 3 * 4), 256, 3, THREE.RGBAFormat, THREE.UnsignedByteType);
+    scales.colorSpace = THREE.SRGBColorSpace; scales.minFilter = scales.magFilter = THREE.LinearFilter; scales.needsUpdate = true;
     this._layerU = {
+      uOvFall: { value: fall }, uOvScales: { value: scales }, uOvFx: { value: new THREE.Vector3() }, uOvFy: { value: new THREE.Vector3() }, uOvDry: { value: new THREE.Color() }, uOvKnee: { value: new THREE.Vector3(1, 1, 1) },
       uOvMode: { value: 0 }, uOvRamp: { value: ramp }, uOvShade: { value: shade }, uOvLo: { value: 0 }, uOvHi: { value: 1 }, uOvLine: { value: -1e6 },
       uOvSun: { value: new THREE.Vector3(0, 1, 0) }, uOvO: { value: new THREE.Vector2(this.geo.W / 2, this.geo.H / 2) }, uOvS: { value: new THREE.Vector2(this.geo.W, this.geo.H) },
     };
@@ -533,19 +560,20 @@ export class SkiMap {
   layerRange() { const z = this.resort.grid.zmin; return [z - 300, z + Math.max(600, this.groundTop() + 300)]; }
 
   /** Trees stand in the 3D view, except on the steepness and sun layers, where they would hide the ground being shown. */
-  treesShown() { const m = this._layerU?.uOvMode.value || 0; return this.mode === '3d' && m < 2; }
+  treesShown() { const m = this._layerU?.uOvMode.value || 0; return this.mode === '3d' && m !== 2 && m !== 3; }
 
   /**
    * Paint a layer over the mountain (src/maplayers.js, src/layersui.js), or take it off with null. l: { ramp } colours by
    * height over layerRange(), with { line } a height (m above the sea) to mark; { steep } colours from 0 to 60 degrees;
-   * or { sun: { alt, az } }.
+   * { sun: { alt, az } }; or { fall, scales }: snow and rain from place to place (fallOver in src/fallmap.js, fallStrip).
    */
   setLayer(l) {
     const U = this.layerUniforms(), z = this.resort.grid.zmin;
-    U.uOvMode.value = !l ? 0 : l.ramp ? 1 : l.steep ? 2 : 3;
+    U.uOvMode.value = !l ? 0 : l.ramp ? 1 : l.steep ? 2 : l.fall ? 4 : 3;
     const strip = l?.ramp || l?.steep;
     if (strip) { U.uOvRamp.value.image.data.set(strip); U.uOvRamp.value.needsUpdate = true; }
     if (l?.ramp) { const [lo, hi] = this.layerRange(); U.uOvLo.value = lo - z; U.uOvHi.value = hi - z; U.uOvLine.value = l.line == null ? -1e6 : l.line - z; }
+    if (l?.fall) this.setFall(l.fall, l.scales);
     if (l?.sun) {
       const { alt, az } = l.sun, n = 160;
       U.uOvSun.value.set(Math.sin(az) * Math.cos(alt), Math.sin(alt), -Math.cos(az) * Math.cos(alt));
@@ -561,6 +589,38 @@ export class SkiMap {
     if (this.trees) this.trees.visible = this.treesShown();
     this.hideNearTrees();
     this.needsRender = true;
+  }
+
+  setFall({ data, lo, hi, place }, scales) {
+    const U = this.layerUniforms(), z = this.resort.grid.zmin, half = THREE.DataUtils.toHalfFloat;
+    if (U.uOvFall.value.image.width !== PLACES) {
+      const old = U.uOvFall.value, tex = new THREE.Data3DTexture(new Uint16Array(data.length), PLACES, PLACES, LEVELS);
+      tex.format = old.format; tex.type = old.type; tex.minFilter = tex.magFilter = THREE.LinearFilter;
+      U.uOvFall.value = tex; old.dispose();
+    }
+    const tex = U.uOvFall.value, to = tex.image.data;
+    for (let i = 0; i < to.length; i++) to[i] = half(data[i]);
+    tex.needsUpdate = true;
+    U.uOvLo.value = lo - z; U.uOvHi.value = hi - z;
+    U.uOvFx.value.set(...place.u); U.uOvFy.value.set(...place.v);
+    if (this.fallScales === scales) return;
+    this.fallScales = scales;
+    U.uOvScales.value.image.data.set(scales.data); U.uOvScales.value.needsUpdate = true;
+    U.uOvKnee.value.set(scales.knee, scales.span, scales.dry);
+    U.uOvDry.value.setRGB(...scales.dryColour.slice(0, 3).map((v) => v / 255), THREE.SRGBColorSpace);
+  }
+
+  /** Spots of the detailed map, evenly spread, with the ground's height: [[x, y, z]]. For the lowest and highest amount on it. */
+  layerSpots(n = 24) {
+    const { W, H } = this.geo;
+    return (this._spots ||= Array.from({ length: n * n }, (_, k) => { const x = ((k % n) + 0.5) / n * W, y = (Math.floor(k / n) + 0.5) / n * H; return [x, y, this.geo.elev(x, y)]; }));
+  }
+
+  /** A small label at a spot of the ground (the amount read there), or null. Tapping it answers { type: 'probe', x, y }. */
+  setProbe(p) {
+    if (!p && !this.probe) return;
+    this.probe = p && { ...p, at: p.x === this.probe?.x && p.y === this.probe?.y ? this.probe.at : this.world(p.x, p.y, 0) };
+    this.overlayDirty = true;
   }
 
   /**
@@ -865,7 +925,8 @@ if (uOvMode == 0 && uDetail > 0.5) {   // branches in layers, snow lying on top 
   diffuseColor.rgb *= (0.50 + 0.85 * layer) * (0.55 + 0.6 * vTAt.x);
   diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.52, 0.68, 0.82), smoothstep(0.35, 0.95, 1.0 - layer + (own - 0.5) * 0.5) * 0.34);
 }
-if (uOvMode == 1) { vec4 o = texture2D(uOvRamp, vec2(clamp((vTFoot.y - uOvLo) / (uOvHi - uOvLo), 0.002, 0.998), 0.5)); diffuseColor.rgb = mix(diffuseColor.rgb, o.rgb * 0.82, o.a * 0.85); }`);
+if (uOvMode == 1) { vec4 o = texture2D(uOvRamp, vec2(clamp((vTFoot.y - uOvLo) / (uOvHi - uOvLo), 0.002, 0.998), 0.5)); diffuseColor.rgb = mix(diffuseColor.rgb, o.rgb * 0.82, o.a * 0.85); }
+if (uOvMode == 4) diffuseColor.rgb = mix(diffuseColor.rgb, fallColour(vTFoot) * 0.92, 0.94);`);
     };
     treeMat.customProgramCacheKey = () => 'tree';
     const geo = M.treeGeometry();
@@ -2390,6 +2451,18 @@ if (uOvMode == 1) { vec4 o = texture2D(uOvRamp, vec2(clamp((vTFoot.y - uOvLo) / 
     if (this.pin) marker(this.pin, this.pinObj, '#d92d20', t('Pin'), { type: 'pin' });
     if (this.navPinShown) marker(this.navPin, this.navPinObj, '#d92d20', t('Pin'), { type: 'navpin' });
     if (this.meet) marker(this.meet, this.meetObj, '#c96f00', this.meet.name || t('Meet here'), { type: 'meet' });
+    if (this.probe) {   // the amount read at a tapped spot: a dark label above a dot
+      const p = this.project(this.probe.at);
+      if (p) {
+        ctx.font = '700 14px "Nunito Sans Variable", -apple-system, system-ui, sans-serif';
+        const tw = ctx.measureText(this.probe.text).width + 20, ly = p.y - 26;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 5, 0, 7); ctx.fillStyle = '#10202f'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#fff'; ctx.stroke();
+        roundRect(ctx, p.x - tw / 2, ly - 13, tw, 26, 13); ctx.fillStyle = '#10202f'; ctx.fill(); ctx.stroke();
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff'; ctx.fillText(this.probe.text, p.x, ly + 1);
+        boxes.push([p.x - tw / 2, ly - 13, tw, 26]);
+        this.hits.push({ x: p.x, y: ly, r: 22, ev: { type: 'probe', x: this.probe.x, y: this.probe.y } });
+      }
+    }
     if (this.play && !is3) {
       const p = this.project(this.playObj.position);
       if (p) { ctx.beginPath(); ctx.arc(p.x, p.y, 9, 0, 7); ctx.fillStyle = this.play?.color || COLORS.track; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.stroke(); }

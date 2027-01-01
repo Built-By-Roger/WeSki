@@ -357,7 +357,7 @@ address cannot start a second free day. Deleted after 2 years (`TRIAL_GONE_DAYS`
 next), checked whenever a free day starts. Accounts that never used the free day leave nothing. Changing `IP_SALT`
 makes the kept codes stop matching (a second free day becomes possible again for those addresses, nothing else).
 Groups (#328): the codes of the groups an account created and when (`made_groups` in `Accounts`), so it can have at most
-3 going and a group's directions follow its creator's pass. A code is removed when its group ends (if that message
+3 going and a group's spoken directions follow its creator's pass. A code is removed when its group ends (if that message
 fails, the group's room sends it again every hour) and with the account. The group's room does not store the account, only a
 time up to which the pass is known to run (`passUntil`). While a group runs, its code in `Accounts` does connect the
 account to that group's room, and so to who is in it. Counts of groups created, per account and per network (the
@@ -386,7 +386,7 @@ switched on there by another device; nothing is pre-ticked. Signed out, nothing 
 out leaves the phone's own settings as they are. Store answers: "Other Data" (Apple) and "Other actions" (Google), linked,
 App functionality; Name and Other User Content cover the display name and the look (`docs/STORE_RELEASE.md`,
 `ios-beta/PrivacyInfo.xcprivacy`). `public/legal/privacy.html` ("Account") says the same.
-The terms (dated 2026-12-13, `TERMS_V`) say that directions in a group follow its creator's pass. For groups, store answers and `ios-beta/PrivacyInfo.xcprivacy` stayed
+The terms (dated 2026-12-13, `TERMS_V`) say that directions in a group follow its creator's pass (since 2026-12-31 only their voice does). For groups, store answers and `ios-beta/PrivacyInfo.xcprivacy` stayed
 as they were: email, name, location, user ID and other user content were already declared as linked.
 
 ## Powder alerts (#1020, 2026-12-29; phone apps #1057)
@@ -458,6 +458,7 @@ The group code is the only key to a group (#223, 2026-11-30):
   the link tells our server, a link preview or another site nothing about the group. The code leaves the address bar at
   once and stays in the tab's own storage (`weski:joinlink`) only until the join box is shown. Nothing is looked up, joined
   or shared before "Join Group" is tapped; from there on it is the same as a typed code. It is not counted anywhere.
+  In the phone apps (#1089) the phone hands the link to the app directly, and the same rules hold.
 - One connection can be only one member, and one connection may send at most 20 messages in 10 seconds (the app sends
   a position at most every 4 seconds); more are dropped.
 - Member keys (2026-12-11): on joining, the server gives each member a random key, kept in the group's room (wiped with

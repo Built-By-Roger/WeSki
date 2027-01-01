@@ -100,16 +100,12 @@ self.addEventListener('fetch', (event) => {
   if (page) event.waitUntil(tidy().catch(() => {}));   // a reload or new window: maybe the last old window just went
   event.respondWith((async () => {
     if (/\/graph\.json$/.test(url.pathname)) {
-      // Directions data (part of the pass): ask the server first, so an ended pass ends here too;
-      // use the saved copy only with no signal.
+      // Directions data (free for everyone): ask the server first, so it matches the newest map; the saved copy only
+      // with no signal.
       const cache = await caches.open(DATA);
       try {
         const res = await fetch(req);
-        // a group member's copy (x-group header, or ?g=…&m=… from older app versions) is not kept under the plain
-        // name, where it would answer later plain requests
-        const group = url.searchParams.has('g') || req.headers?.has?.('x-group');
-        if (res.ok && !group) event.waitUntil(save(cache, url.pathname, res.clone()));
-        else if (res.status === 402) await cache.delete(url.pathname);
+        if (res.ok) event.waitUntil(save(cache, url.pathname, res.clone()));
         return res;
       } catch (e) {
         const hit = await cache.match(url.pathname);

@@ -38,7 +38,7 @@ export function routeKey(path, method) {
   if (path.startsWith('/data/')) return 'req:map';
   if (path.startsWith('/api/admin/') || path.startsWith('/get/')) return null;
   if (path.startsWith('/mountains/') || path === '/sitemap.xml') return 'req:page';
-  if (path === '/api/weather') return 'req:weather';
+  if (path === '/api/weather' || path.startsWith('/api/snowmap/')) return 'req:weather';
   if (path.startsWith('/api/resort-status/') || path.startsWith('/api/lift-status/')) return 'req:status';
   if (path === '/api/groups' && method === 'POST') return 'req:group-create';
   if (/^\/api\/groups\/[A-Za-z0-9]{6}\/ws$/.test(path)) return 'req:group-ws';

@@ -4,6 +4,7 @@
 import { groupCode } from './safetext.js';
 
 const KEPT = 'weski:joinlink';
+const JOIN_PATH = /^\/join\/?$/;
 let kept = null;                                  // for a browser that stores nothing
 
 const GROUP_MAX = 20;                             // MAX_MEMBERS in worker/room.js
@@ -20,9 +21,19 @@ export function keepJoinLink(code, store = globalThis.sessionStorage) {
 
 /** Called first thing at start: read the link this page was opened with, and take the code out of the address bar and history. */
 export function catchJoinLink(loc = globalThis.location, hist = globalThis.history, store = globalThis.sessionStorage) {
-  if (!/^\/join\/?$/.test(loc.pathname)) return;
+  if (!JOIN_PATH.test(loc.pathname)) return;
   keepJoinLink(groupCode(loc.hash.toUpperCase().replace(/[^A-Z0-9]/g, '')) || '', store);
   hist.replaceState(null, '', '/');
+}
+
+/** The address an installed phone app was opened with (ios-beta/native.js): keeps the code of an invite link to `site`. False
+ *  for every other address, such as the way back from a sign-in page. */
+export function catchPhoneLink(address, site, store = globalThis.sessionStorage) {
+  let url;
+  try { url = new URL(address); } catch { return false; }
+  if (url.origin !== site || !JOIN_PATH.test(url.pathname)) return false;
+  catchJoinLink(url, { replaceState() {} }, store);
+  return true;
 }
 
 /** The link waiting to be shown, once: {code} or null. */

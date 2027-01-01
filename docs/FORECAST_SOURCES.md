@@ -256,6 +256,24 @@ Every row here is called by the Worker today. Each can be removed on its own by 
 
 NWS observations (`worker/observations.js`, for the history) and the NWS raw grid are the same service as the first row: the "raw grid" is exactly what the adapter reads (`forecastGridData`).
 
+### The grid round one mountain (#1091)
+
+`GET /api/snowmap/<id>` (`worker/snowmap.js`) is for the map layer "Snow and rain" and asked only when it is opened. It uses the two sources above, no new one:
+
+| | USA | Elsewhere, and where the NWS fails |
+| --- | --- | --- |
+| Points | 5 x 5 cells of the NWS grid, -3, -1, 0, 1 and 3 cells from the middle of summit and base (2.5 km a cell) | 3 x 3 points, 7.5 km apart |
+| Requests, nothing cached | 1 `points` + 25 `gridpoints` (about 250 kB each), plus 9 to MET Norway when the amounts end before 7 days | 9 to MET Norway |
+| Measured 2027-01-01 from this machine | 2.1 to 3.0 s | 0.4 s |
+| Answer | 1 to 33 kB (0.2 to 1.6 kB compressed) | 9 kB |
+
+- At most 6 requests at a time, each tried twice and given 6 seconds; after 12 seconds (MET Norway 7) the answer goes out with what arrived. When the first six all fail it stops asking.
+- Each cell is kept in Cloudflare's cache for an hour, and the finished answer too, so all viewers of a mountain share one. An answer with gaps is kept for 5 minutes. Nothing runs on a schedule and nothing is stored.
+- `cold` is cm of snow if it falls as snow and `wet` mm of water if it falls as rain, because the phone decides which from the ground's height; the NWS's own snow depth is kept, rain turned to snow counts 10:1 (as in `phaseAtSite`). null is unknown, never 0.
+- An hour comes from the NWS when more than half of the cells know it, else whole from MET Norway.
+- Cells past an office's border are asked of the same office. At Mammoth, Steamboat and Jay Peak all 25 had amounts; where one has none it stays unknown.
+- Limits: 120 answers an hour per network that are not in the cache (`NET_PER_HOUR`). Counted as `req:weather` and `out:weather` (`docs/USAGE_ALERTS.md`).
+
 ### Candidates and rejected sources
 
 Not called. The verdict says why, and what would be needed.
