@@ -20,7 +20,7 @@ describe('main.js is wired to the tested modules', () => {
   });
   it('directions never ask for a pass; only their voice does (owner, 2026-12-31)', () => {
     for (const f of ['async function needRouter(', 'async function startNav(', 'function recalcNav(', 'async function proposeMeet(']) expect(part(f), f).not.toMatch(/hasPass|upsell\(/);
-    expect(part('function speakNav(')).toMatch(/if\(voiceOn\(\)\)for\(constlineofguide\.update\(/);
+    expect(part('function speakNav(')).toMatch(/if\(voiceOn\(\)\)speaker\.sayAll\(guide\.update\(/);
     expect(main).toContain('voiceOn=()=>S.voice&&voiceAllowed()');
     expect(part('async function switchVoice(')).toContain("if(on&&!voiceAllowed()){upsell('voice');return;}");
     expect(part('async function askGroupVoice(')).toMatch(/\{url,headers\}=voiceRequest\(S\.place\.id,\{.*fetch\(url,\{headers/);
