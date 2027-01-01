@@ -180,12 +180,14 @@ tapped, as with a typed code.
   own storage only until the box is shown.
 - **Already in a group:** the box says so and asks; the old group is left only after the new one is found and has room.
 - **A child in a parent's family group:** the link is refused in the browser where the child joined. Another browser, or the
-  website when the child joined in the app, cannot tell: the year-of-birth question guards there, as with a typed code. A family group's own code works as when typed: the
+  website when the child joined in the app (a link that did not open the app), cannot tell: the year-of-birth question guards there, as with a typed code. A family group's own code works as when typed: the
   person waits until the parent lets them in. The child code (`?child=`) is a different code and is not accepted here.
 - **Ended group, wrong or incomplete code:** the box says so. Tries count towards the same hourly limit as typed codes.
-- **Phone apps:** the link opens the website, also where the app is installed; the box says how to get the app and to enter
-  the code there. Opening the app itself needs the owners' accounts: "Invite links that open the apps" in
-  `docs/STORE_RELEASE.md`.
+- **Phone apps (#1089):** where the app is installed the link opens it on the same box, also while it is already open; there it
+  waits until no other box is open and no mountain is loading. On a child's phone in a parent's group the app refuses the
+  link, as the browser does. The code is never written to a log. Without the app, or where the phone or a chat app keeps the
+  link in a browser, the website opens and its box says how to get the app and to enter the code there. Set-up, and what the
+  iPhone still needs: "Invite links that open the apps" in `docs/STORE_RELEASE.md`. Not tried on a real phone.
 
 ## Video of the day (2026-12-29, issue #1026)
 

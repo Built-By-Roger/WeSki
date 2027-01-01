@@ -368,6 +368,12 @@ Purchases: the SkiWithMe Pass (Day, Week, Season, Crew Season) is sold with In-A
    "Environments: Read and write"), then Actions → "Android upload key (one time)" → Run workflow. Afterwards the token can be deleted.
 3. **Get the Play Store file:** Actions → "Android beta" → Run workflow → when it finishes, download "SkiWithMe-android"
    and unzip it: `SkiWithMe-play.aab` is the file for Google.
+   The file is shrunk by R8 (#1090): Google Play asks for it from February 15, 2027 of apps with more than 10 MB of code
+   (ours had 11.4 MB, about 2.6 MB shrunk). `ios-beta/check_dex.py` stops a build with less than Google's 25% optimized, shrunk
+   and obfuscated. The emulated phone starts the shrunk app too, signed with the test key, and `ios-beta/plugin_test.mjs`
+   compares every native plugin's answers with the unshrunk one's: add a new plugin to its list. Buying, signing in and
+   the share sheet need a person, so try those from Internal testing. `SkiWithMe-mapping.txt` in the same download turns the names
+   in a crash report back; Google gets it inside the `.aab`.
 4. **Internal testing:** Play Console → Testing → Internal testing → Create new release → let Google manage the app
    signing key (the default) → upload the `.aab` → add testers' Google emails → share the opt-in link and install from
    the Play Store on an Android phone. Internal testing needs no review.
@@ -406,32 +412,31 @@ Purchases: the SkiWithMe Pass (Day, Week, Season, Crew Season) is sold with In-A
 9. **Production:** create the release from the tested file and send it for review. A new account's first review usually
    takes several days.
 
-## Invite links that open the apps (#1027, not built)
+## Invite links that open the apps (#1089)
 
-An invite link (`https://skiwithme.builtbyroger.app/join#<CODE>`) opens the website today, also on a phone with the app.
-For the installed app to open instead, Apple and Google each read a file on our site that names the app. Those files need
-values only the owners can read, so do this first:
+An invite link (`https://skiwithme.builtbyroger.app/join#<CODE>`) opens the installed app on the "Join a group" box with the
+code filled in; without the app it opens the website. Built 2026-12-31. **Not tried on a real phone.**
 
-1. **Apple Team ID:** developer.apple.com → Account → Membership details → Team ID (10 characters; not a secret).
-2. **Apple, the app's id:** Certificates, Identifiers & Profiles → Identifiers → `app.builtbyroger.skiwithme` → tick
-   **Associated Domains** → Save. Then Profiles → the app's App Store profile → Edit → Save → download it, and replace the
-   profile that the iPhone build uses (the same GitHub secret in the `production` environment as before).
-3. **Google's signing fingerprint:** Play Console → SkiWithMe → the app signing page → "App signing key certificate" → copy
-   the **SHA-256** fingerprint (not a secret; not the upload key's).
-4. Put the Team ID and the fingerprint in a GitHub issue, and say that step 2 is done.
+**Still to do by the owner, for the iPhone:** Apple Developer → Certificates, Identifiers & Profiles → Identifiers →
+`app.builtbyroger.skiwithme` → tick **Associated Domains** → Save. Then Profiles → the app's App Store profile → Edit → Save →
+download it, and put it, as base64, in the secret `IOS_PROFILE_BASE64` in the GitHub environment `production`. Until then the iPhone
+build prints a warning, leaves this out, and the link opens the website as before. Android needs nothing more.
 
-Then a session builds the rest:
-- `/.well-known/apple-app-site-association` (served as `application/json`, no redirect; app id `<Team ID>.app.builtbyroger.skiwithme`,
-  only the path `/join`) and `/.well-known/assetlinks.json` (package `app.builtbyroger.skiwithme` with the fingerprint).
-  Today both addresses answer with the app's own page.
-- `com.apple.developer.associated-domains` = `applinks:skiwithme.builtbyroger.app` in `ios-beta/configure.py` (the signing
-  step drops it while the profile lacks it), and an `autoVerify` intent filter for `https`, that host and `/join` in
-  `ios-beta/configure_android.py`.
-- The app reading the link it was opened with: `ios-beta/` has no plugin for that yet (`@capacitor/app`, its `appUrlOpen`
-  event and `getLaunchUrl`), handing the code to the same join box, also while the app is already open. The app
-  must refuse a link to another group on a child's phone in a parent's group, as the website does (`startJoinAsk` in
-  `src/main.js`): on such a phone the app, not the browser, knows about the family group.
-- A try on a real iPhone and Android phone, from Messages and from a chat app.
+**What is built:**
+- **The site's two files**, in `public/.well-known/`: `apple-app-site-association` (Apple Team ID `7AL3D49RJ5`, only the path
+  `/join`; its name has no ending, so `public/_headers` gives its type) and `assetlinks.json` (the SHA-256 fingerprint of the
+  **app signing key** in Play Console, not the upload key's). Neither value is a secret. They are live from the next release.
+  Apple and Google read them when the app is installed or updated: publish the release first, then hand out the apps.
+- **iPhone:** Associated Domains in `ios-beta/configure.py`. **Android:** a verified (`autoVerify`) link filter for `/join` only in
+  `ios-beta/configure_android.py`. An app signed with another key (a build put on a phone by hand) is not verified, and
+  the link opens the website there.
+- **The app** reads the link that started it and links tapped while it is open (`@capacitor/app`, `phoneLinks` in
+  `ios-beta/native.js`). What the box does: "The invite link" in `docs/APP_SCREENS.md`. That plugin would also take over
+  Android's Back button; `disableBackButtonHandler` in `ios-beta/capacitor.config.json` keeps Back as it was.
+
+**After the release, check:** `https://skiwithme.builtbyroger.app/.well-known/apple-app-site-association` answers with
+`application/json`, not the app's page. Then try a link from Messages and from a chat app on a real iPhone and a real Android
+phone, with the app closed and with it open. Some chat apps open links in their own browser; the website opens there.
 
 ## Not done yet (2026-12-01)
 

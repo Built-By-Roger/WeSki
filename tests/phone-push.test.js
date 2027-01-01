@@ -11,6 +11,7 @@ vi.mock('@capacitor/core', () => ({ Capacitor: { getPlatform: () => 'ios', isPlu
 vi.mock('@capgo/native-purchases', () => ({ NativePurchases: { addListener: async () => {} } }));
 vi.mock('@capawesome/capacitor-age-signals', () => ({ AgeSignals: {} }));
 vi.mock('@capawesome/capacitor-app-review', () => ({ AppReview: { requestReview: async () => {} } }));
+vi.mock('@capacitor/app', () => ({ App: {} }));
 vi.stubGlobal('window', { fetch: async () => new Response('{"ids":[]}') });
 const { phonePush } = await import('../ios-beta/native.js');
 
