@@ -1208,6 +1208,7 @@ export default {
   2806: "terreno ripido, nessun passaggio sicuro noto",
   2807: "Attenzione: una parte del percorso è fuori dalle piste, su terreno ripido. L’app non conosce un passaggio sicuro.",
   2808: "Attenzione: terreno ripido, nessun passaggio sicuro noto.",
+  2809: "In fondo, {0}.",
   2850: "Neve e pioggia",
   2851: "Pendenza",
   2852: "Sole e ombra",

@@ -1208,6 +1208,7 @@ export default {
   2806: "terrain raide, aucun passage sûr connu",
   2807: "Attention : une partie du trajet est hors des pistes, sur un terrain raide. L’application ne connaît pas de passage sûr.",
   2808: "Attention : terrain raide, aucun passage sûr connu.",
+  2809: "En bas, {0}.",
   2850: "Neige et pluie",
   2851: "Inclinaison",
   2852: "Soleil et ombre",

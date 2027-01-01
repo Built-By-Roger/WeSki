@@ -88,10 +88,10 @@ export class Guide {
       return out;
     }
     if (cur.kind === 'lift') {
-      // riding: say what to do at the top (or the middle station) shortly before unloading
+      // riding: say what to do at the top (riding down: at the bottom; or at the middle station) shortly before unloading
       if (left <= 150 && once('now:' + id(1))) {
         const then = phrase(next, this.fmt, true);
-        out.push((cur.off ? t('At the middle station, {0}.', then) : t('At the top, {0}.', then)) + caution(next));
+        out.push((cur.off ? t('At the middle station, {0}.', then) : cur.down ? t('At the bottom, {0}.', then) : t('At the top, {0}.', then)) + caution(next));
       }
       return out;
     }

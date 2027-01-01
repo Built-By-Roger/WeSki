@@ -2798,7 +2798,7 @@ function renderChrome() {
 }
 
 function stepIcon(s) {
-  return `<span class="ico step-ico" style="background:${s.kind === 'ski' ? runColor(S.resort, s) : stepColor(s.kind)};width:26px;height:26px;border-radius:8px;display:inline-grid;place-items:center;color:#fff;font-weight:800;flex:none">${s.kind === 'ski' ? runSym(S.resort, s)[0] : s.kind === 'lift' ? '↑' : s.kind === 'up' ? '⇡' : s.kind === 'cross' || s.kind === 'join' ? '⇢' : 'W'}</span>`;
+  return `<span class="ico step-ico" style="background:${s.kind === 'ski' ? runColor(S.resort, s) : stepColor(s.kind)};width:26px;height:26px;border-radius:8px;display:inline-grid;place-items:center;color:#fff;font-weight:800;flex:none">${s.kind === 'ski' ? runSym(S.resort, s)[0] : s.kind === 'lift' ? (s.down ? '↓' : '↑') : s.kind === 'up' ? '⇡' : s.kind === 'cross' || s.kind === 'join' ? '⇢' : 'W'}</span>`;
 }
 /** A step in the skier's language: put it on the page in an element with translate="no", so a run called "Summit …" keeps
  *  its name. */

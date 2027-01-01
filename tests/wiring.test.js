@@ -71,6 +71,7 @@ describe('main.js is wired to the tested modules', () => {
     expect(state).toContain('testMode:savedTestMode(prefs)');
     expect(state).toContain('simFree:savedSimFree()');
     expect(part('function stepIcon(')).toContain('stepColor(s.kind)');
+    expect(part('function stepIcon(')).toContain("s.kind==='lift'?(s.down?'↓':'↑')");
     expect(main).toContain('nav.over=overWarning(S.resort,r,S.maxDiff,fmtDist)');
     expect(part('function sheetSteps(')).toContain('stepLevel(S.resort,s)');
   });

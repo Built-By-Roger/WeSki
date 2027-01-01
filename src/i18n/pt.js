@@ -1208,6 +1208,7 @@ export default {
   2806: "terreno íngreme, sem passagem segura conhecida",
   2807: "Atenção: parte do caminho fica fora das pistas, em terreno íngreme. A app não conhece uma passagem segura.",
   2808: "Atenção: terreno íngreme, sem passagem segura conhecida.",
+  2809: "Em baixo, {0}.",
   2850: "Neve e chuva",
   2851: "Inclinação",
   2852: "Sol e sombra",

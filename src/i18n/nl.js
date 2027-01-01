@@ -1208,6 +1208,7 @@ export default {
   2806: "steil terrein, geen veilige weg bekend",
   2807: "Let op: een deel van de route ligt buiten de pistes, over steil terrein. De app kent geen veilige weg.",
   2808: "Let op: steil terrein, geen veilige weg bekend.",
+  2809: "Beneden, {0}.",
   2850: "Sneeuw en regen",
   2851: "Steilheid",
   2852: "Zon en schaduw",

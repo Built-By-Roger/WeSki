@@ -1208,6 +1208,7 @@ export default {
   2806: "terreno empinado, sin paso seguro conocido",
   2807: "Atención: parte del camino va fuera de las pistas, por terreno empinado. La app no conoce un paso seguro.",
   2808: "Atención: terreno empinado, sin paso seguro conocido.",
+  2809: "Abajo, {0}.",
   2850: "Nieve y lluvia",
   2851: "Inclinación",
   2852: "Sol y sombra",

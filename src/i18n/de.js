@@ -1208,6 +1208,7 @@ export default {
   2806: "steiles Gelände, kein sicherer Weg bekannt",
   2807: "Achtung: Ein Teil des Wegs liegt abseits der Pisten in steilem Gelände. Die App kennt keinen sicheren Weg.",
   2808: "Achtung: steiles Gelände, kein sicherer Weg bekannt.",
+  2809: "Unten angekommen: {0}.",
   2850: "Schnee und Regen",
   2851: "Steilheit",
   2852: "Sonne und Schatten",
