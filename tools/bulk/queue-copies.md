@@ -418,7 +418,7 @@ Thorens (Boulevard de la Lance). No map could be read: Serre Chevalier (Col du V
 | mountain | change | copy | build | trips with less hard ground, today / v.1.3.0 |
 | --- | --- | --- | --- | --- |
 | Le Melette (`lemelette`) | the old black "7 Nera 3 Pali" (755636800) is gone: its first 224 m (12.8°) are red 2, its last 340 m (21.2°) blue 5, the 280 m between are hidden. The chair Busa Fonda - Meletta also carries people down (price list 2026-27: "risalita pedoni, andata e ritorno") | `-chk` | 7ced3bdc122f | 31 / 30 |
-| Courchevel - Méribel (`courchevel-meribel`) | see the note in its config (`rebuild_note`); Chandon is hidden as well (#1118) | `-chk5` | 3170b4644d31 | being compared |
+| Courchevel - Méribel (`courchevel-meribel`) | see the note in its config (`rebuild_note`); Chandon is hidden as well (#1118) | `-chk5` | 3170b4644d31 | 2,217 / 2,165 (v.1.3.0 counted before Chandon was hidden) |
 
 Le Melette: of 264 trips none is lost. 18 trips of green skiers ride down instead: 821 to 1,069 m less red each, 7 to 14 minutes
 longer, at most 205 m more on foot. With v.1.3.0 one green trip gets 60 m more red (997 to 1,057 m); with today's
