@@ -285,3 +285,18 @@ On every copy: 0 trips lost, 0 on harder ground, 0 more than 5 minutes longer, n
 - Bluewood (176): nothing to do, the planned lift line has been off the live map since the rebuild of 2026-12-22.
 
 **Not checked:** except for Charmant Hiuchi, no resort page was opened again. Nothing was tried on a real phone.
+
+## Rows that waited for the resort, outside Europe, group 1 (2027-01-01)
+
+| Mountain | Live before | Copy | Rows | Trips, today's directions |
+| --- | --- | --- | --- | --- |
+| Deer Valley (`deer-valley`) | 5e079352f1b6 | 4d204d17f91c | 264 | 8580 |
+| Palisades Tahoe (`palisades-tahoe`) | 57f9ea712bea | 575285ac8c4d | 467, 469, 560 | 13944 |
+
+On every copy, with today's directions and those of v.1.3.0: 0 trips lost, 0 on harder ground, 0 more than 5 minutes longer, no run lost; tests/resorts, tests/connections and tests/run-ends pass. At Deer Valley 33 trips have less hard ground.
+
+- **Deer Valley:** an unnamed green line through Empire Bowl (10160059) is hidden: the resort's 2026-27 map draws none there. Three short links to Pearl turn from green to blue, as on the map. Both read by two AI readers, the second with only the picture.
+- **Palisades Tahoe:** three joins follow the ground instead of a straight line: Alpine Bowl to Sun Bowl, The Keyhole to Terry's Return, Granite Chief Peak to Granite Glades. The exact lines of the last two come from our terrain only, and Granite Glades is not printed on the resort's map.
+- **No copy needed:** Mammoth (267), St. Moritz is green from end to end on the resort's beginner map. Telluride (471) and Palisades Tahoe (466) are right on the live map.
+
+**Not checked:** The map PDFs of Sunday River (942) are closed to us. Nothing was tried on a real phone.
