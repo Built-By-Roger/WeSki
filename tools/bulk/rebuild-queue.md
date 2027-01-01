@@ -6,13 +6,13 @@ Compared with the live maps of 2026-12-28 (`queue-copies.md`, "Cleaning the queu
 | --- | --- | --- | --- |
 | copy | can be done now on a corrected copy of the live map: the place and the level are known | 1 | 0 |
 | rebuild | right on the live map, changed there by hand: repeat it, or check that it held, after a rebuild (cut points stay in the row) | 184 | 1 |
-| extract | a new OpenStreetMap extract | 507 | 340 |
-| resort | the resort: its map, its list or its word | 428 | 106 |
+| extract | a new OpenStreetMap extract | 508 | 341 |
+| resort | the resort: its map, its list or its word | 429 | 106 |
 | photo | an aerial photo or laser picture we may use | 58 | 14 |
 | release | a change to the app or the build, or its next release | 104 | 5 |
 | season | a date: look again when the season or the page changes | 8 | 1 |
 | owner | a decision of the owner | 3 | 0 |
-| **all** | | **1293** | **467** |
+| **all** | | **1295** | **468** |
 
 **High** means: the resort shows a run or lift that we lack, a level may be too easy, or directions lead wrong or find no way.
 Every other row is closed; its State says why. When you change a word, change the count above too (`grep -c` on the word).
@@ -1141,6 +1141,8 @@ Read on the resorts' own maps and lift lists. All need the extract; effects on d
 | 951 | Funäsdalen (`funasdalen`) | 260297662 (Lilltrôt) is cut on the corrected copy: the top 139 m are black Knölpisten, the rest is green Novan; 260297663 is Lillparken | entries written (`split_ways`, `way_names`); check after a rebuild that the black part is the upper one | the resort's 2026 map, two readings, the second blind, 2027-01-01 | **rebuild** |
 | 952 | Funäsdalen (`funasdalen`) | on the resort's map and not on ours: 7 Brännan (black), 14 Funäsparken (red, a black line beside it), the lower part of 1 Gamla backen (red) | look for them in a new extract | the resort's 2026 map, two readings, the second blind, 2027-01-01 | **extract, high** |
 | 953 | Lackenhof (`lackenhof-otscher`) | on the resort's map and not on ours: the red side arm of 2 Riffelabfahrt, which zigzags over to the black 1 and back | look for it in a new extract | the resort's map on www.oetscher.at, 2027-01-01 | **extract, high** |
+| 954 | Nassfeld (`nassfeld-mokrine`) | on the resort's lift list and not on ours: 28 Übungslift Sonnleitn (240 m) and 29 Skischullift Sonnleitn (100 m) | look for them in a new extract; our Rossalmlift (29430686) is probably its 35, Übungslift Tressdorfer Alm I | www.nassfeld.at, 2027-01-01 | **extract, high** |
+| 955 | Idre Fjäll (`idre-fjall`) | four practice lifts carry other names than on the resort's map: our Askeliften 1 and 2 (29385491, 29385493) are its Parkliften 1 and 2, our Skicenter Syd 1 and 2 its Knatteknappen and Sydknappen | read the names on a map of this winter, then `way_names` | the resort's map of 2025-26, 2027-01-01 | **resort** |
 | 924 | Three Summits (`three-summits`) | West to Central Lower Crossover (1293287938, 585 m) is blue here; the resort's list says advanced (black), its 2026 West and Central maps draw it blue, and it is at most 10 degrees steep. It is the only lower crossover on both maps. Raised to black, directions send blue skiers down Parachute (black, up to 33 degrees) instead | ask the resort which level is right; do not raise it before the directions avoid Parachute for blue skiers | the resort's trail list and 2026 maps, 2026-12-24 | **resort** |
 | 925 | Cannon Mountain (`cannon-mountain`) | Baron's Run is one black line of 1,450 m; the resort's list has Baron's Run, Upper (black) and Baron's Run, Lower (blue) | cut it where the resort's map or a photo shows the change; the lower part then becomes blue | www.cannonmt.com/mountain-report, 2026-12-24 | **resort** |
 | 926 | Red Mountain (`red-mountain`) | on the resort's list and not found by name here: Magic Carpet Slope and Huckleberry Flats (green), Chipotle's (blue), Dr Feel Good, Free as a Bird and Search and Destroy (black), Pale Face (double black) | add them where OpenStreetMap or a permitted photo gives the line | the snow report on www.redresort.com, 2026-12-24 | **extract** |
