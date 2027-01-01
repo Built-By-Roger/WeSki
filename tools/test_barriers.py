@@ -178,6 +178,14 @@ class Built(Invented or unittest.TestCase):
         self.assertNotIn("LOOK: a link of the config", said)
         self.assertTrue([e for e in R["graph"]["edges"] if e["k"] == "w" and e["len"] > 1500 and len(e["pts"]) == 8])
 
+    def test_a_hike_is_marked_for_the_directions_and_its_gate_too(self):
+        tow = next(p["name"] for p in self.build()[0]["pois"] if p["kind"] == "lift" and "Tow" in p["name"])
+        marks = lambda how: [(e.get("hike"), e.get("gate")) for e in self.build(links=[[tow, "trail:Front Side", how]])[0]["graph"]["edges"]
+                             if e.get("hike") or e.get("gate")]
+        self.assertEqual(marks("hike"), [(1, None)])
+        self.assertEqual(marks("hike gate"), [(1, 1)])
+        self.assertFalse([e for e in self.build()[0]["graph"]["edges"] if "hike" in e])
+
     def test_a_walk_the_config_draws_replaces_the_one_through_the_lake(self):
         """`walks`: over a bridge the source does not have. Its ends are tied by place: two lifts can carry one name."""
         text = open(f"{self.tmp.name}/map.osm").read()
