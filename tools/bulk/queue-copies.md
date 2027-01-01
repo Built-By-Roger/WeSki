@@ -327,12 +327,12 @@ On every copy: 0 trips lost, no run lost, and 0 trips on harder ground but one; 
 | The Remarkables (`the-remarkables`) | 493a7e1476f7 | 915344ec3549 | 1067 in part | none | 364, nothing changed |
 | Mount Hutt (`mount-hutt`) | 569b7f6e71db | 3115c54ff0ec | 1068 in part | none | 180: 6 with less hard ground today, 0 with v.1.3.0 |
 | Las Leñas (`las-lenas`) | 9215e1114f87 | e597049eebe2 | 1072 in part | none | 1300: 13 with less hard ground today, 0 with v.1.3.0 |
-| White Pine (`white-pine`) | 41260bc3f1ea | 70c9dbb100c7 | 1009 in part | none | 60, nothing changed |
+| White Pine (`white-pine`) | 41260bc3f1ea | none, dropped | 1009 | | |
 
 On every copy, with both kinds of directions: 0 trips lost, 0 on harder ground, 0 more than 5 minutes longer, no run lost; tests/resorts, tests/connections and tests/run-ends pass.
 
 - **Whiteface, The Remarkables, Mount Hutt, Las Leñas:** nine made-up links go round on the ground instead of straight over it, at most 18 degrees instead of up to 30. Where they run rests on our terrain only.
-- **White Pine:** Lower Freemont and Upper Freemont, as the resort spells them. The spelling was read on the resort's site, whose robots.txt names us among others; by the stricter reading of 2027-01-01 that site is closed to us, so the copy waits for a word.
+- **White Pine:** the copy only changed a spelling (Lower and Upper Freemont), read on a site whose robots.txt names us. Dropped on 2027-01-01 by the stricter reading; the live map stays.
 - Rows 1005, 1006, 1007 and 1013 only wait for new map data: their word is "extract" now.
 
 **Not checked:** no resort page was opened for this group; the sites of The Remarkables and Mount Hutt are closed to us. Nothing was tried on a real phone.
@@ -513,6 +513,22 @@ On the Nakiska copy: 0 trips lost, no run lost; tests/resorts, tests/connections
 - **Lost Trail (map file of 2023-10, still the one on the site):** Lower Oreo has a blue line down to the slow zone, so its first 69 m stay blue. None of ours is easier than the map.
 - **Waterville Valley:** two pages were opened, no map was read; then the site answered 429 (about 16:33 UTC). The place stays.
 - **Whiteface:** whiteface.com answers 403 to a request for robots.txt. The place stays.
+
+## Easy runs that begin on a harder one, outside Europe, group 8 (2027-01-01)
+
+| Mountain | Live before | Copy | Place | New node on a run | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- | --- |
+| The Summit at Snoqualmie (`three-summits`) | d317195f5d11 | none | one, stays; new row 1894 | | |
+| Saddleback (`saddleback`) | 16b27e867728 | none | one, stays | | |
+| Black Mountain (`black-mountain`) | 69797a370970 | none | two, both stay | | |
+| Bridger Bowl (`bridger-bowl`) | 6f5ab7fb33fb | none | three, all stay | | |
+| Mont Sutton (`mont-sutton`) | 147f7792702c | none | one, stays | | |
+
+- **Snoqualmie (West, Central and East maps of 2026):** the map draws Creek Run (green) as one line from the end of Milwaukee Ridge, past Cutoff and over the feet of Kendall, Chikamin and Sarrah's. Its middle is missing on ours, so a green skier from Cutoff is led over the last 106 m of Kendall (14.7 degrees) and the last 103 m of Central to East (7.3 degrees), both blue. These pieces may be Creek Run itself, but without its line our fork cannot be compared with the map's: they stay blue (row 1894). No level of ours is easier than on the three maps.
+- **Saddleback (map 2026-27 with its printed list):** the last 29 m of Supervisor lie beside The Pass at the foot of the Kennebago Quad; the map draws no blue line there. None of ours is easier than the list.
+- **Black Mountain (trail list on the conditions page, 2027-01-01):** the map picture lies on static.wixstatic.com, whose robots.txt answers 403, so the two places could not be looked at. None of ours is easier than the list.
+- **Bridger Bowl:** both map files are PDFs on cdn.sanity.io, closed by its robots.txt. Nothing could be compared.
+- **Mont Sutton (map 2026-27 with its printed list):** Entonnoir is black from its top, and the map has no easier way from there to the blue part of Attraction. None of ours is easier than the list.
 
 ## Eight European mountains from the open rows (2027-01-01)
 
