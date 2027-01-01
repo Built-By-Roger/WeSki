@@ -247,7 +247,7 @@ On every copy: 0 trips lost, 0 on harder ground, 0 more than 5 minutes longer, n
 
 On every copy, with both kinds of directions: 0 trips lost, 0 more than 5 minutes longer; tests/resorts, tests/connections and tests/run-ends pass. No trip has more ground above the level, except at Snow Valley.
 
-- **Snow Valley:** Chair 1 is a fast chair, 9.7 to 4.7 minutes. Because the true time is shorter, today's directions send 19 green trips over it, with 235 m of blue instead of 151 m (84 m more). With v.1.3.0 no trip has more, and 26 have less.
+- **Snow Valley, NOT live:** the copy is held back (2027-01-01) until directions stop trading minutes for ground above the level; row 1570 says "release". Chair 1 is a fast chair, 9.7 to 4.7 minutes. Because the true time is shorter, today's directions send 19 green trips over it, with 235 m of blue instead of 151 m (84 m more). With v.1.3.0 no trip has more, and 26 have less.
 - **Alpental:** High Traverse ends at Hoadleys (39 m shorter), Homework at Debbie's Gold (30 m shorter). The walk that led to the old end of Homework now leads to Debbie's Gold, on the same ground.
 - **Lookout Pass:** Eagle Peak 11.3 to 12.3 minutes.
 - **Canaan Valley:** Upper and Lower Prophecy Glades are hidden, 35 runs on the card instead of 37. Lower Prosperity used to end on them and would have had no way out. It now leads to B Slope: 72 m, 4 degrees, no climb (new node 184, at -79.441665, 39.007613). The resort's map 2026, opened again today, draws Prosperity coming out on open ground beside B Slope.
@@ -255,3 +255,81 @@ On every copy, with both kinds of directions: 0 trips lost, 0 more than 5 minute
 **Not done:** ノース at Hakuba Iwatake (1521) stays red. The resort's map draws it green, but its list gives it 2 of 5 where its green run East has 1, and two levels easier needs a second source that says so.
 
 **Not checked:** the pages with the ride times were not opened again, they were read on 2026-12-30. Nothing was tried on a real phone.
+
+## The copy list, outside Europe, groups 8 and 9 (2027-01-01)
+
+| Mountain | Live before | Copy | Rows | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- |
+| Giants Ridge (`giants-ridge`) | 5339b878268c | 08d6f71604c4 | 149 | 480 |
+| Snow King (`snow-king-mountain`) | 2bf9f9f62841 | b3650138d167 | 154 | 480 |
+| Owl's Head (`owl-s-head`) | 692bcb4c0321 | fe5d505f35f8 | 299 | 264 |
+| Mont Ste. Marie (`mont-ste-marie`) | 8ef6daee1901 | 10881cefc48c | 1568 | 60 |
+| Mont Orignal (`mont-orignal`) | ece2ca9d0403 | ae35f40d0785 | 1572 | 60 |
+| Diamond Peak (`diamond-peak`) | 6442a2b7e276 | 311333d91aba | 999 | 264 |
+| Charmant Hiuchi (`charmant-hiuchi-snow`) | 93f5d2caa5d4 | 3f8e3c741c91 | 142 | 24 |
+| Gorny Vozdukh (`gorny-vozdukh-mountain-air`) | 7959416facfd | 1aabf7c6efbd | 97 | 264 |
+| 羌人谷 (`resort-sichuan-4bed4a`) | bb1fbd9a3efc | 9a612accef30 | 614 | 24 |
+
+On every copy: 0 trips lost, 0 on harder ground, 0 more than 5 minutes longer, no run lost; tests/resorts, tests/connections and tests/run-ends pass.
+
+- **Names:** Innsbruck and Innsbruck Race (Giants Ridge), Wolverine (Snow King, 35 runs on the card instead of 34), Rue Radar (Mont Ste. Marie, 23 instead of 24, because two pieces now share the name), Ridge Chair and Corkscrew (Diamond Peak).
+- **Owl's Head:** Panorama ends at Link, 89 m shorter. **Mont Orignal:** lift A 6.9 to 3.3 minutes.
+- **Charmant Hiuchi:** メール is black for 648 m, then red (new node 37). Read today on the resort's course map by two AI readers, the second with only the picture. Steepest 30 m of the red part: 19 degrees.
+- **Gorny Vozdukh:** Динамо is black for 667 m, then red (new node 501). The resort's typed list has the whole run red, and its schematic draws it as its own line, both read on 2026-12-23. Its page did not answer today. Steepest 30 m of the red part: 19 degrees.
+- **羌人谷:** the join between the two unnamed runs starts further down: 54 m at 11 degrees instead of 42 m at 25 (new node 43).
+
+**Not done:**
+- Snow Ridge (419): no resort source shows the top of South Park as blue, so it stays black.
+- Osorakan (651): every gentler join starts at least 125 m down the red 立山平コース, so green skiers would get red ground.
+- Gala Yuzawa (654): without the two steep joins, v.1.3.0 sends 3 trips of blue skiers over 113 m of red. Today's directions change nothing.
+- Bluewood (176): nothing to do, the planned lift line has been off the live map since the rebuild of 2026-12-22.
+
+**Not checked:** except for Charmant Hiuchi, no resort page was opened again. Nothing was tried on a real phone.
+
+## Rows that waited for the resort, outside Europe, group 1 (2027-01-01)
+
+| Mountain | Live before | Copy | Rows | Trips, today's directions |
+| --- | --- | --- | --- | --- |
+| Deer Valley (`deer-valley`) | 5e079352f1b6 | 4d204d17f91c | 264 | 8580 |
+| Palisades Tahoe (`palisades-tahoe`) | 57f9ea712bea | 575285ac8c4d | 467, 469, 560 | 13944 |
+
+On every copy, with today's directions and those of v.1.3.0: 0 trips lost, 0 on harder ground, 0 more than 5 minutes longer, no run lost; tests/resorts, tests/connections and tests/run-ends pass. At Deer Valley 33 trips have less hard ground.
+
+- **Deer Valley:** an unnamed green line through Empire Bowl (10160059) is hidden: the resort's 2026-27 map draws none there. Three short links to Pearl turn from green to blue, as on the map. Both read by two AI readers, the second with only the picture.
+- **Palisades Tahoe:** three joins follow the ground instead of a straight line: Alpine Bowl to Sun Bowl, The Keyhole to Terry's Return, Granite Chief Peak to Granite Glades. The exact lines of the last two come from our terrain only, and Granite Glades is not printed on the resort's map.
+- **No copy needed:** Mammoth (267), St. Moritz is green from end to end on the resort's beginner map. Telluride (471) and Palisades Tahoe (466) are right on the live map.
+
+**Not checked:** The map PDFs of Sunday River (942) are closed to us. Nothing was tried on a real phone.
+
+## Eight European mountains from the open rows (2027-01-01)
+
+| Mountain | Live before | Copy | Rows | New node on a run | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- | --- |
+| Tignes - Val d'Isère (`tignes-val-disere`) | 85c50b7b6da0 | e2b67cd307c7 (`-chk3`) | 1564 | none | 47,124: 48 with less hard ground, 183 with a little more (see below), none over 5 minutes longer |
+| Saas-Fee (`saas-fee`) | b7e78666d3ca | 8370088681a7 (`-chk2`) | 1575 | none | 5,724: 25 with less red (23 with v.1.3.0), 22 over 5 minutes longer |
+| Ratschings-Jaufen (`ratschings-jaufen`) | 8bc5772d7943 | 8cf29b56f9e1 (`-chk`) | 64 | 299, where Enzian I is cut | 924: 10 with less red, the same 10 over 5 minutes longer |
+| Lélex (`lelex`) | a8dad9814fa3 | f145f1d76eb7 (`-chk`) | 251 | none | 760, nothing changed |
+| Bolshoy Vudyavr (`resort-murmansk`) | ca6305421ee9 | dca318fbc2f6 (`-chk`) | 156 | none | 924, nothing changed |
+| Makov (`makov`) | a140e1e0d133 | d4abd8eff82d (`-chk`) | 861 in part | 61, where run 1 is cut | 60, nothing changed |
+| Zadní Telnice (`zadni-telnice`) | e504858c5dd9 | dba9fa2ef40b (`-chk`) | 1562 | none | 264: 12 with more black, see below |
+| Javorový Vrch (`javorovy-vrch`) | 7e9ab999976d | 2a3924bb151b (`-chk`) | 260 | none | 60, nothing changed |
+
+On every copy: 0 trips lost, no shown run lost but the ones hidden on purpose; tests/resorts, tests/connections and tests/run-ends pass. Cards: Tignes 179 to 171 runs, Lélex 21 to 20, Ratschings 19 to 20; the others stay the same.
+Live since 2027-01-01: Saas-Fee, Bolshoy Vudyavr, Javorový Vrch and Zadní Telnice. The other four follow after this record is merged.
+
+- **Tignes:** the eight runs that an owner approved on 2026-12-30 are hidden (11 lines). The last 84 m of 89751998 ended nowhere after that and are cut off; a walking link of 117 m along the same line replaces them. Without the link, 231 trips from the top of the Grande Motte would get up to 1,471 m more red.
+  The little more, all for green skiers: 154 trips from the tops of Signal 1 and 2 ski the black Signal for 556 instead of 527 m, because the directions used to step across the hidden Col Pers near its end; 29 from the top of the Grande Motte ski 41 m more of a red connector instead of leaving it over the cut piece. Trips down to Val Claret have 84 m less red and 84 m more on foot.
+  Accepted on 2027-01-01: it is the same run to its true end, and it follows from the hiding that an owner approved.
+- **Ratschings:** the lower 288 m of Enzian I are the blue Enzian III (12b), steepest 30 m 15.3 degrees. The longer trips have up to 311 m less red, with up to 497 m more on foot. The blue part ends on the red Enzian II, so a green or blue skier still has red below it or walks.
+- **Saas-Fee:** the Längfluh cable car takes skiers down as well. The longer trips have up to 268 m less red and 200 m less on foot, and take up to about 10 minutes more.
+- **Makov:** run 1 is blue for its last 221 m, steepest 30 m 7.5 degrees. Run 2 stays red.
+- **Zadní Telnice:** the link from the ridge to the top of the Slalomák slope (165 m) is black, five others blue. Twelve trips from the top of that lift now count up to 478 m of black. Before, the directions led them on foot up that link; the lifts at that top serve only the black slope.
+- **Lélex, Javorový:** one line of two drawn on the same ground is hidden.
+
+**Tried, not used:** Sudelfeld (747), Wildhaus (754) and Heutal (755): where skiers let go of the lifts is known from our own lines only, and a resort's map or page has to show it. Abriès (1389): hiding 837 m of Drayette needs a second source of the resort. Their copies in `preview/saved/` are not for the live map.
+
+**Looked at, no copy:** Kals-Matrei (58), L'Audibergue (84), Champorcher (92), Filzmoos (96), Iso-Syöte (122), Ravna Planina (137), Amden (862), Storklinten (870) and Zuoz (1400) keep the harder sign: by today's rules the source is not enough to make a run easier. Kittelfjäll (302) stays, La Fouly (247) was done already, Røldal (753) waits for the directions.
+
+**Sources read again on 2027-01-01, 14:30 UTC:** https://www.ratschings-jaufen.it/media/cc4e171e-9cc9-40f0-aa94-df8a6064c3da/pistenplan-ratschings-jaufen-2026-27.pdf and https://www.skimakov.sk/app_userfiles/mapa-2021-full.jpg. Lélex: aerial photo of the IGN (data.geopf.fr).
+
+**Not checked:** no other map was opened again; those copies rest on the readings of December. Nothing was tried on a real phone.

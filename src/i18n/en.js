@@ -2021,4 +2021,7 @@ export default {
   3820: "Run colors",
   3821: "By difficulty",
   3822: "One color",
+  // wrist taps on the Apple Watch (#1115)
+  3840: "Allow notifications so your Apple Watch taps your wrist before each turn.",
+  3841: "Lock your iPhone before you put it away, so your Apple Watch can tap your wrist.",
 };
