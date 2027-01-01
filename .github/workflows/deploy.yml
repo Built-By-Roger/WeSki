@@ -197,7 +197,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           name: test-site
       # only plain files, and only where the list above put them: nothing else of main's checkout is replaced
