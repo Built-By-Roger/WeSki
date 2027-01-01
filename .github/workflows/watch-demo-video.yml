@@ -39,6 +39,7 @@ jobs:
           path: ${{ runner.temp }}/built
           key: ${{ steps.built.outputs.cache-primary-key }}
       - name: Film
+        timeout-minutes: 25
         run: |
           command -v xcodegen >/dev/null || HOMEBREW_NO_AUTO_UPDATE=1 brew install -q xcodegen
           (cd tools/watch-video/uitest && xcodegen generate)
@@ -49,9 +50,13 @@ jobs:
           node "tools/watch-video/$(cat tools/watch-video/run.txt).mjs" "$RUNNER_TEMP/built" "$RUNNER_TEMP/out" 2>&1 | tee "$RUNNER_TEMP/out/run.log"
       - name: Leave out what is large
         if: always()
-        run: rm -rf "$RUNNER_TEMP"/out/*.xcresult; ls -la "$RUNNER_TEMP/out" || true
+        run: |
+          rm -rf "$RUNNER_TEMP"/out/*.xcresult
+          ls -la "$RUNNER_TEMP/out"; df -h /; ps aux -r | head -8
+          find "$RUNNER_TEMP/out" -size +150M -delete
       - uses: actions/upload-artifact@v7
         if: always()
+        timeout-minutes: 8
         with:
           name: watch-and-phone
           path: ${{ runner.temp }}/out/

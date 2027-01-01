@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { length, latLon, part, wait } from './world.mjs';
 
 export const PHONE_APP = 'app.builtbyroger.skiwithme', WATCH_APP = `${PHONE_APP}.watchkitapp`;
-export const simctl = (...a) => execFileSync('xcrun', ['simctl', ...a], { encoding: 'utf8', maxBuffer: 1 << 28 });
+export const simctl = (...a) => execFileSync('xcrun', ['simctl', ...a], { encoding: 'utf8', maxBuffer: 1 << 28, timeout: 90000, killSignal: 'SIGKILL' });
 const quiet = (...a) => { try { return simctl(...a); } catch (e) { console.log(`simctl ${a.join(' ')}: ${String(e.stderr || e.message).slice(0, 300)}`); return ''; } };
 const LINK = '/tmp/watch-video';
 export const t0 = Date.now();
@@ -20,15 +20,15 @@ export function devices() {
   const phone = simctl('create', 'Video phone', p.identifier, ios.identifier).trim(), watch = simctl('create', 'Video watch', w.identifier, watchos.identifier).trim();
   say(`${p.name} on ${ios.name}, ${w.name} on ${watchos.name}`);
   simctl('pair', watch, phone);
-  for (const d of [phone, watch]) simctl('boot', d);
+  say('paired'); for (const d of [phone, watch]) { simctl('boot', d); say('booting'); }
   for (const d of [phone, watch]) { execFileSync('xcrun', ['simctl', 'bootstatus', d, '-b'], { stdio: 'ignore', timeout: 600000 }); say(`${d === phone ? 'phone' : 'watch'} is up`); }
   say(simctl('list', 'pairs').trim());
   return { phone, watch };
 }
 
 export function install({ phone, watch }, built) {
-  simctl('install', phone, join(built, 'App.app'));
-  simctl('install', watch, join(built, 'SkiWithMeWatch.app'));
+  simctl('install', phone, join(built, 'App.app')); say('phone app installed');
+  simctl('install', watch, join(built, 'SkiWithMeWatch.app')); say('watch app installed');
   for (const what of ['location-always', 'location', 'motion']) quiet('privacy', phone, 'grant', what, PHONE_APP);
   quiet('status_bar', phone, 'override', '--time', '9:41', '--batteryState', 'charged', '--batteryLevel', '100', '--cellularBars', '4', '--wifiBars', '3');
 }
@@ -104,4 +104,10 @@ export async function film({ phone, watch }, out) {
 }
 
 export const shot = (udid, file) => quiet('io', udid, 'screenshot', file);
-export const linkLog = (udid, mins = 30) => quiet('spawn', udid, 'log', 'show', '--last', `${mins}m`, '--style', 'compact', '--predicate', 'eventMessage CONTAINS "SWMLINK" OR (process == "App" AND eventMessage CONTAINS "⚡️") OR (process == "SkiWithMeWatch" AND subsystem == "com.apple.watchconnectivity")');
+/** Notes the link's own lines (SWMLINK) and the phone page's messages while everything runs. */
+export function listen(udid, file) {
+  const fd = openSync(file, 'w');
+  return spawn('xcrun', ['simctl', 'spawn', udid, 'log', 'stream', '--style', 'compact', '--level', 'info', '--predicate', 'eventMessage CONTAINS "SWMLINK" OR (process == "App" AND eventMessage CONTAINS "⚡️") OR (process == "SkiWithMeWatch" AND messageType >= 16)'], { stdio: ['ignore', fd, fd] });
+}
+/** Nothing may hold the Mac for long: ends everything after `mins` minutes. */
+export function deadline(mins) { setTimeout(() => { say(`out of time after ${mins} minutes`); process.exit(3); }, mins * 60000).unref(); }

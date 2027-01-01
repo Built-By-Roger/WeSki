@@ -3,14 +3,16 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { Friend, CAST, lift, newGroup, run, startServer, wait } from './world.mjs';
-import { Gps, Hand, devices, film, install, linkLog, say, shot, simctl } from './mac.mjs';
+import { Gps, Hand, devices, film, install, deadline, listen, say, shot, simctl } from './mac.mjs';
 
 const built = resolve(process.argv[2]), out = resolve(process.argv[3]);
 mkdirSync(out, { recursive: true });
+deadline(18);
 const server = await startServer(), code = await newGroup(server.origin);
 say(`server up, group ${code}`);
 const d = devices();
 install(d, built);
+const logs = ['phone', 'watch'].map((w) => listen(d[w], join(out, `log-${w}.txt`)));
 const gps = new Gps(d.phone);
 gps.stand(lift('Jet Triple Chair').at(-1));
 const phone = new Hand('phone', d.phone, built, out), watch = new Hand('watch', d.watch, built, out);
@@ -55,7 +57,7 @@ try {
   });
 } finally {
   if (filming) { const end = await filming.stop(); writeFileSync(join(out, 'film.json'), JSON.stringify({ ...filming.starts, end, taps: [...phone.log, ...watch.log] }, null, 1)); }
-  for (const w of ['phone', 'watch']) writeFileSync(join(out, `log-${w}.txt`), linkLog(d[w]));
+  for (const l of logs) l.kill();
   say(simctl('list', 'pairs'));
   for (const h of [phone, watch]) if (!h.gone) await h.do('quit').catch(() => {});
   await wait(5000);
