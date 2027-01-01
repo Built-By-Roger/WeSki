@@ -1,0 +1,34 @@
+{
+ "id": "elm",
+ "name": "Elm",
+ "trail_map": {
+  "season": "2026-27",
+  "year": null,
+  "source": "Sportbahnen Elm piste map 2026-27 (sportbahnenelm.ch/de/winter/pistenplan.html; the same picture is skimap 44999)",
+  "url": "https://sportbahnenelm.ch/files/sportbahnenelm.ch/media/PDFs/Winter/2026_27/SPE_Pistenplan_mit_Legenden_2026-27.jpg",
+  "skimap_area": "4392",
+  "skimap_map": null,
+  "read_on": "2026-12-26"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Sportbahnen Elm piste map 2026-27 (sportbahnenelm.ch/de/winter/pistenplan.html; the same picture is skimap 44999)",
+  "fetched": "2026-12-22"
+ },
+ "osm": {
+  "built": "2026-12-22"
+ },
+ "terrain": {
+  "source": "swisstopo swissALTI3D 2 m (other 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "swiss"
+ },
+ "hand_check": {
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zm.md."
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

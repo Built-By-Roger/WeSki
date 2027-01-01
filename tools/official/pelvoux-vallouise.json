@@ -1,6 +1,6 @@
 {
- "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "Pelvoux-Vallouise 2026-27 piste map (ski-pelvoux.com), compared run by run 2026-12-23: line colours read again; all agree. First read from: resort's own piste map (skimap.org), read by hand, 2026-12-15",
+ "fetched": "2026-12-23",
  "runs": {
   "Champira": 2,
   "Chemin de L'Alp": 1,
@@ -21,5 +21,8 @@
   "Mur du Château d'eau": 1,
   "Stade": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "unconfirmed": {
+  "1342452487": "the boardercross is an orange line on the resort's 2026-27 map; orange is not in the legend, so it has no level (2026-12-24)"
+ }
 }

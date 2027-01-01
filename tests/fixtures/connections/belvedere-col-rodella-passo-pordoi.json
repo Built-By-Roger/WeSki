@@ -1,11 +1,11 @@
 {
- "checked": "2026-12-13",
+ "checked": "2026-12-22",
  "note": "problems tools/check_connections.py lists for this mountain that are known and left, with the reason; tests/connections.test.js fails on any other",
  "unreachable": {},
  "dead_end": {
-  "Mortic": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "Canazei": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "Rodella 3 / Tre": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"
+  "Mortic": "looked at by hand 2026-12-22 (#617): a ski-home run into Canazei village; it ends in the village about 200 m from the Canazei - Pecol gondola bottom, as the resort's 2026-27 piste map draws it",
+  "Canazei": "looked at by hand 2026-12-22 (#617): a ski-home run into Canazei village; it ends in the village about 200 m from the Canazei - Pecol gondola bottom, as the resort's 2026-27 piste map draws it",
+  "Rodella 3 / Tre": "looked at by hand 2026-12-22 (#617): the 35 m last piece of Mortic into Canazei village; ends in the village like Mortic"
  },
  "outside_core": {},
  "lift_end": {},

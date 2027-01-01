@@ -1,6 +1,6 @@
 {
- "source": "Lookout Pass trail map (skimap.org map 37853, the resort's own map)",
- "fetched": "2026-12-14",
+ "source": "the resort's own snow report, skilookout.com/snow-report/ (typed list with the level of each run), read 2026-12-23; 51 of 54 runs agree with it. The rest from: Lookout Pass trail map (skimap.org map 37853, the resort's own map)",
+ "fetched": "2026-12-23",
  "runs": {
   "Badger": 2,
   "Big Dipper": 2,
@@ -8,6 +8,7 @@
   "Bigfoot Skiway": 1,
   "Black Bear": 1,
   "Bonanza": 1,
+  "Buffalo Gulch Glades": 3,
   "Cloud 9": 1,
   "Copper": 2,
   "Copper Spur": 1,
@@ -31,7 +32,7 @@
   "K2C2": 0,
   "Keystone": 1,
   "Last Chance Glades": 2,
-  "Lucky Friday Glades": 2,
+  "Lucky Friday Glades": 3,
   "Marmot": 1,
   "Meadows Glades": 2,
   "Montana Face": 2,
@@ -67,5 +68,36 @@
  ],
  "confirm": {
   "Rolling Thunder": "terrain park on the resort's trail map (skimap.org map 37853), no rating symbol"
- }
+ },
+ "lifts_explained": {
+  "Success (Chair 4)": "drawn as Chair 4 in OpenStreetMap: the same chair",
+  "Future Chair 6 (dashed, future; digit uncertain)": "drawn dashed as a future lift on the resort's map; not built, so not shown"
+ },
+ "runs_note": "Hand check 2026-12-22: the resort's trail map page (skilookout.com/trail-map) still links the 2024 brochure (PDF made 2024-11-14, the same map as skimap 37853). Buffalo Gulch Glades added as double black (two diamonds on the map, as drawn); Meadow is Meadows Glades. Rolling Thunder is a terrain park. Cimarron (blue, from Eagle's Flight and Skadi) and Midway (blue, between Copper and Huckleberry Ridge) match unlabeled blue lines on the map, kept. Listed glades and short runs with no OpenStreetMap line stay unshown.",
+ "map_names": {
+  "Buffalo Gulch": "Buffalo Gulch Glades",
+  "Meadow": "Meadows Glades"
+ },
+ "changes": [
+  {
+   "run": "Lucky Friday Glades",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own snow report, skilookout.com/snow-report/ (typed list with the level of each run), read 2026-12-23",
+   "date": "2026-12-23"
+  },
+  {
+   "run": "Exit 0",
+   "way": "1281052589",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's trail map (skilookout.com) and its snow report list, read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour): between Bonanza and Golden Eagle, all three blue on the map and on the typed list; shown as a guess before"
+  }
+ ],
+ "way_ratings": {
+  "1281052589": 1
+ },
+ "way_ratings_note": "1281052589: Exit 0 by its place; the second reader was sure of the blue square but not of the name (Exit 0 or Golden Eagle, both blue)."
 }

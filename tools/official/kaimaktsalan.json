@@ -1,0 +1,39 @@
+{
+ "source": "the resort's table and map (XKB-Map-2025.jpg) on kaimaktsalan.gr/genikes-plirofories/pistes/, read 2026-12-23; robots.txt open",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "pist 7": 1,
+  "pist 8": 2,
+  "2": 2,
+  "4": 2,
+  "9": 2,
+  "K2": 1,
+  "10": 1,
+  "5": 1,
+  "6": 2,
+  "K1": 1,
+  "R1": 2,
+  "M1": 1
+ },
+ "way_ratings": {
+  "294873848": 2,
+  "294873852": 1,
+  "294873841": 2,
+  "294873842": 1,
+  "294873844": 1,
+  "294873845": 1,
+  "294873846": 2,
+  "294873847": 2,
+  "294873849": 2,
+  "294873850": 1,
+  "294873851": 1,
+  "20294873841": 2,
+  "20294873842": 1
+ },
+ "way_ratings_note": "294873848 is 2, 294873841 is 4 and below it 9, 294873842 is K2 and below it 5, 294873844 is K1, 294873845 is 5, 294873846 is 6, 294873847 is R1, 294873849 is 8, 294873850 is M1, 294873851 is 7 and 294873852 is 10 (read again 2026-12-26; before, 2 and 4, and K1 and K2, were the wrong way round). 2 and 9 have a blue number beside a red line on the map: red, the harder. All as on live.",
+ "not_on_map_note": "3 (red) and the two baby lift areas are not on our map.",
+ "changes": [],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every number as named here, all sure",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own map and table (kaimaktsalan.gr, XKB-Map-2025.jpg and genikes-plirofories/pistes, read 2026-12-26); every level is the same or harder on ours. Not on ours: 3 and B1. No rescue number found"
+}

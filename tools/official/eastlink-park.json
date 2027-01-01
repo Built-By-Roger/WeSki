@@ -1,9 +1,9 @@
 {
- "source": "Eastlink Park trail map 2020 (skimap 20040)",
- "fetched": "2026-12-14",
+ "source": "the resort's own trail map (eastlinkpark.com/park-rules/, file EastlinkPark-Map-2020-2021.pdf, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
-  "46 Dodge": 0,
-  "Alley-ooo": 2,
+  "46 Dodge Trail": 0,
+  "Alley-oop": 2,
   "Boomerang": 1,
   "Far Out": 1,
   "Lower Leaps": 1,
@@ -18,5 +18,23 @@
   "SemCam Motion": 0,
   "Slide & Glide": 0
  },
- "blue_black": []
+ "blue_black": [],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every line placed the same way and every level the same, except that the first 117 m of our 46 Dodge are Pembina Trail (blue)",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the map. The green Slide & Glide is drawn beside the last 30 m of the traverse; the harder is shown there. Printed there and not on ours: Pizza & Fries (green), JAGway and Over The Edge (black)",
+ "changes": [
+  {
+   "run": "Pembina Trail (the first 117 m of the line 46 Dodge)",
+   "way": 1248272044,
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own trail map (eastlinkpark.com/park-rules/, file EastlinkPark-Map-2020-2021.pdf, read 2026-12-26)",
+   "date": "2026-12-26",
+   "method": "map, by place; cut where Pembina Trail turns down; made harder",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ]
 }

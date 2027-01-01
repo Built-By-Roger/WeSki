@@ -1,6 +1,6 @@
 {
- "source": "Timber Ridge trail map 2023 (skimap 26977)",
- "fetched": "2026-12-14",
+ "source": "Timber Ridge's own trail report (timberridgeski.com/snow-report, difficulty mark per trail) and its trail map of 2022, read 2026-12-22",
+ "fetched": "2026-12-22",
  "runs": {
   "Burt's Road": 0,
   "Crossover": 0,
@@ -15,13 +15,16 @@
   "North Pine": 0,
   "North Twig": 0,
   "Oak": 1,
+  "Pumpkin Terrain Park": 1,
   "Sequoia": 1,
   "South Butternut": 0,
   "South Pine": 0,
   "Sycamore": 1,
   "Tamarack": 0,
   "Upper Burt's Road": 1,
+  "Walnut Terrain Park": 2,
   "Willow": 0
  },
- "blue_black": []
+ "blue_black": [],
+ "runs_note": "All 20 trails have the same mark in the trail report as on the map. The report lists North Twig as 'North/South Twigg' and Dean's Pass as 'Deans Pass'. The two terrain parks have no level on the map, only in the report: Pumpkin intermediate, Walnut expert."
 }

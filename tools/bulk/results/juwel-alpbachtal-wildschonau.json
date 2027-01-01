@@ -1,25 +1,27 @@
 {
  "id": "juwel-alpbachtal-wildschonau",
  "reachable": [
-  149,
-  150
+  150,
+  151
  ],
- "auto_joins": 8,
+ "auto_joins": 10,
  "rule_joins": [],
  "stuck_lift_ends": [],
  "climbing_runs": 2,
  "raised": 0,
- "official": null,
+ "official": [
+  140,
+  37,
+  0
+ ],
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
  },
  "notes": [
-  "the resort's outline relation/14300493 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
-  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [11.9201, 47.3554, 12.0412, 47.4128] to [11.9099, 47.3447, 12.0478, 47.4299]",
-  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Böglerlift"
+  "the resort's outline relation/14300493 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)"
  ],
- "seconds": 228,
+ "seconds": 82,
  "failed": null,
- "built": "2026-12-13"
+ "built": "2026-12-22"
 }

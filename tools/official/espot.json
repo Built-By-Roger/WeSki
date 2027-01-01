@@ -1,6 +1,6 @@
 {
- "source": "resort trail map (skimap.org)",
- "fetched": "2026-12-15",
+ "source": "the resort's own piste map 2027 with its numbered list, https://pirineu365.cat/wp-content/uploads/2026/12/planol_hivern_Espot_2027_AAFF.pdf, read by eye 2026-12-23; 22 of 22 runs agree with it. The rest from: resort trail map (skimap.org)",
+ "fetched": "2026-12-23",
  "runs": {
   "Accés Camí del Llop": 1,
   "Accés Cota 2000": 1,
@@ -25,5 +25,7 @@
   "la Rampa": 2,
   "la Solana": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: the chairlift la Bassa is not on the map; the five other lifts, Bruseres, La Solana and Estadi placed the same way",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own winter map 2027 (pirineu365.cat, planol_hivern_Espot_2027_AAFF.pdf, read 2026-12-26); every level is the same. Hidden: the chairlift la Bassa. The map prints the rescue number, see src/emergency.json"
 }

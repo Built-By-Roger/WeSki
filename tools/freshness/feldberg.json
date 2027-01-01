@@ -1,0 +1,34 @@
+{
+ "id": "feldberg",
+ "name": "Feldberg",
+ "trail_map": {
+  "season": null,
+  "year": 2023,
+  "source": "the resort's own piste map (Pistenplan Feldberg, Panorama-Atelier Königs, July 2023; copy at skimap.org/skimaps/view/46248, the same picture as on https://www.feldberg-erlebnis.de), numbered runs in blue, red and black, read by eye 2026-12-22 with a blind second reading",
+  "url": "https://www.feldberg-erlebnis.de/en/winter",
+  "skimap_area": "976",
+  "skimap_map": "46248",
+  "read_on": "2026-12-27"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "the resort's own piste map (Pistenplan Feldberg, Panorama-Atelier Königs, July 2023; copy at skimap.org/skimaps/view/46248, the same picture as on https://www.feldberg-erlebnis.de), numbered runs in blue, red and black, read by eye 2026-12-22 with a blind second reading",
+  "fetched": "2026-12-22"
+ },
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": null
+ },
+ "hand_check": {
+  "date": "2026-12-27",
+  "note": "Partly checked (#837): levels, names and lifts against the resort's own list; its map could not be read. See tools/bulk/full-checks-zza.md."
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

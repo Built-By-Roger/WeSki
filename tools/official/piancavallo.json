@@ -1,6 +1,6 @@
 {
- "source": "resort trail map (skimap.org)",
- "fetched": "2026-12-15",
+ "source": "the ski area operator's own ski map PDF (turismofvg.it/mountain365/piancavallo, 'ski-map-pdf', made 2026-11-03), whose printed list gives each run's number, name and colour, and the run list on the same page (names and lengths, no colours); both read 2026-12-22. Earlier: resort trail map (skimap.org)",
+ "fetched": "2026-12-22",
  "runs": {
   "Busa Grande": 2,
   "Campo Scuola Daini": 1,
@@ -22,7 +22,33 @@
   "Sole": 2,
   "Tublat": 2,
   "Variante Salomon": 2,
-  "Variante Sole": 2
+  "Variante Sole": 2,
+  "Skiweg Sauc": 1,
+  "Collalto 1": 1,
+  "Collalto 2": 1,
+  "Collalto baby": 1,
+  "Skiweg Collalto": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "lifts": [
+  "Daini",
+  "Genzianella",
+  "Casere",
+  "Sauc",
+  "Busa Grande",
+  "Sole",
+  "Tremol 2",
+  "Tremol 1",
+  "Caprioli",
+  "Bambi",
+  "Busa",
+  "Tremol",
+  "Collalto (113)",
+  "Collalto (114)"
+ ],
+ "notes": [
+  "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract): all 22 runs on our map have the same colour on the November 2026 map; nothing changes.",
+  "The Collalto beginner area (drag lift 113, carpet 114, runs 15a Collalto 1, 15b Collalto 2, 16 Collalto baby and the Skiweg Collalto, all blue) is on the resort's map, south of the village, and not on ours; the resort's web list leaves it out. Look for it at the rebuild.",
+  "Caprioli 3 is marked on the resort's list as only the way back to the Tremol 1 lift."
+ ]
 }

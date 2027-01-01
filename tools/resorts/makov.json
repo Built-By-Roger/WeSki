@@ -34,5 +34,24 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "lift_unloading": {
+  "217900705": {
+   "at": [
+    18.477413,
+    49.337219
+   ],
+   "end": true,
+   "why": "its onward runs (run 1244219055, run 1244219056) all start on the lift's line 21 m before the end wheel; read from the lines only, not from the resort's map"
+  }
+ },
+ "way_names": {
+  "1244219053": "1",
+  "1244219054": "1",
+  "1244219056": "2",
+  "1244219057": "3",
+  "1244219059": "5",
+  "1244219060": "6"
+ },
+ "way_names_note": "on the resort's own piste map (www.skimakov.sk, mapa-2021-full.jpg, read 2026-12-26), which gives numbers and no names; two readings, the second blind, agree"
 }

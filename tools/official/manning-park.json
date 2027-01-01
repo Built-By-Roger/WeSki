@@ -1,6 +1,6 @@
 {
- "source": "Manning Park Alpine Area map 2025 (skimap 40966), numbered key",
- "fetched": "2026-12-14",
+ "source": "the resort's own run report (manningpark.mtnmanager.net, shown on manningpark.com), which types a sign for each of the 36 numbered runs, 2026-12-22; the same as the numbered key of the Manning Park Alpine Area map 2025 (skimap 40966)",
+ "fetched": "2026-12-22",
  "runs": {
   "Apple Bowl": 2,
   "Back Bowl": 2,
@@ -36,7 +36,14 @@
   "Tower Six": 1,
   "Tree Well": 2,
   "Wagon Trail": 0,
-  "Whiskey Jack Carpet": 0
+  "Whiskey Jack Carpet": 0,
+  "Apple Bowl Hike": 2
  },
- "blue_black": []
+ "blue_black": [],
+ "map_names": {
+  "Tower 6": "Tower Six",
+  "Outer Apple Bowl": "Out Apple Bowl"
+ },
+ "not_on_list_note": "Six-Inch (a short piece off Snag, black on our map) and Novice Area (the green slope of 34 Handle Tow, 35 T-Bar and 36 Whiskey Jack Carpet) are OpenStreetMap names the resort does not use.",
+ "missing_note": "Not drawn: 29 Sun Step Traverse and 33 Apple Bowl Hike (both black)."
 }

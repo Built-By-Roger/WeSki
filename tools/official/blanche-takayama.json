@@ -1,6 +1,6 @@
 {
- "source": "Blanche Takayama 2025 trail map (skimap.org map 39360), course colours read by hand; Japanese scheme: green beginner, red intermediate, black advanced",
- "fetched": "2026-12-15",
+ "source": "the resort's own course list with levels, https://blanche-ski.com/winter/course/, read 2026-12-23; 8 of 8 runs agree with it. The rest from: Blanche Takayama 2025 trail map (skimap.org map 39360), course colours read by hand; Japanese scheme: green beginner, red intermediate, black advanced",
+ "fetched": "2026-12-23",
  "runs": {
   "エキスパートコース": 3,
   "キッズファンコース": 0,
@@ -9,7 +9,9 @@
   "パノラマコース": 3,
   "ファンタジーコース": 2,
   "モミの木樹氷コース": 0,
-  "ロマンチックコース": 2
+  "ロマンチックコース": 2,
+  "フェアリーコース": 0
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "source_check": "2026-12-27: compared again with the course list and the 2025 course map PDF (blanche-ski.com/winter/course/): all nine levels agree"
 }

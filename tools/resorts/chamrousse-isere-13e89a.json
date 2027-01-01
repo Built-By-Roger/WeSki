@@ -57,5 +57,25 @@
  ],
  "isolated_notes": {
   "Surface lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "drop_ways": {
+  "1256730818": "a water-ski cable over the Grenouillère pond, not a ski lift: the resort's page 'Water cableway' (https://en.chamrousse.com/water-cableway-1.html, read 2026-12-27) and the IGN aerial photo; it is not on the resort's piste map"
+ },
+ "extra_trails": [
+  {
+   "name": "La Traversée du Rat",
+   "pts": [
+    [5.881134, 45.119381],
+    [5.881302, 45.119606]
+   ],
+   "why": "28 m between ways 210617648 and 1374698195: the resort's 2026-27 plan draws the run without a break (read 2026-12-23). Leave out if OpenStreetMap has the piece"
+  }
+ ],
+ "keep_traced": ["La Traversée du Rat"],
+ "way_names": {
+  "675669939": "Mur du Téléski"
+ },
+ "way_names_note": {
+  "675669939": "in OpenStreetMap a backcountry line without a name; Mur du Téléski, printed black on the resort's 2026-27 map, read 2026-12-26, two readings agree"
  }
 }

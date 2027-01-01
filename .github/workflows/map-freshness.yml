@@ -1,0 +1,114 @@
+# Map freshness: once a day, looks for mountains whose sources changed since their map was made (OpenStreetMap
+# pistes and lifts, a newer trail map on skimap.org, the resort's feed, skier map reports, the season) and keeps the
+# ranked re-check queue in one GitHub issue labelled map-recheck. See docs/MAP_FRESHNESS.md.
+#
+# Read-only: it changes no map, file or release, and uses no deploy secret (no environment). Each day it looks at one
+# seventh of the mountains (all of them once a week) and every resort feed. What it saw is kept between runs in the
+# Actions cache; if the cache is lost, a week of runs fills it again.
+# On a pull request that changes the detectors it makes a dry run on a few mountains and writes no issue.
+name: Map freshness
+
+on:
+  schedule:
+    - cron: '43 4 * * *' # 04:43 UTC daily
+  workflow_dispatch:
+    inputs:
+      only:
+        description: Only these mountains (ids, comma separated); empty = today's slice
+        type: string
+        default: ''
+      slice:
+        description: K/N, for example 3/7 (ignored with "only")
+        type: string
+        default: ''
+  pull_request:
+    paths:
+      - tools/freshness.py
+      - tools/freshness_detect.py
+      - tools/skimap.py
+      - .github/workflows/map-freshness.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: map-freshness-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: false
+
+jobs:
+  queue:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions:
+      contents: read
+      issues: write          # the one queue issue
+      pull-requests: read    # which mountains an open pull request is already re-checking
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/cache/restore@v6
+        with:
+          path: freshness-state.json
+          key: freshness-state-${{ github.run_id }}
+          restore-keys: freshness-state-
+      - name: Look for changes and update the queue issue
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ONLY: ${{ inputs.only }}
+          SLICE: ${{ inputs.slice }}
+        run: |
+          args=""
+          if [ -n "$ONLY" ]; then args="--only $ONLY"; elif [ -n "$SLICE" ]; then args="--slice $SLICE"; fi
+          python3 -I tools/freshness_detect.py run $args --state freshness-state.json --md recheck-queue.md --json recheck-queue.json --issue
+          head -c 900000 recheck-queue.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/cache/save@v6
+        if: always()
+        with:
+          path: freshness-state.json
+          key: freshness-state-${{ github.run_id }}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: recheck-queue
+          path: |
+            recheck-queue.md
+            recheck-queue.json
+            freshness-state.json
+          retention-days: 30
+
+  dry-run:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Dry run on a few mountains (no issue written)
+        run: |
+          python3 -I tools/freshness.py check
+          python3 -I tools/freshness_detect.py run --only vail,sugarbush,palisades-tahoe,jay-peak,zermatt --pause 2 --state dry-state.json --md recheck-queue.md
+          python3 -I - <<'EOF'
+          import json
+          s = json.load(open("dry-state.json"))
+          for rid, v in sorted(s.items()):
+              o, k = v.get("osm") or {}, v.get("skimap") or {}
+              print(rid, "osm:", o.get("error") or f"{o.get('count')} ways, {o.get('n_changed')} edited since {o.get('since')}",
+                    "| skimap:", k.get("error") or k.get("newest"), "| feed:", (v.get("feed") or {}).get("runs"))
+          bad = [r for r, v in s.items() if (v.get("osm") or {}).get("count") is None]
+          if bad:
+              raise SystemExit(f"OpenStreetMap was not read for {bad}")
+          EOF
+          head -c 200000 recheck-queue.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: recheck-dry-run
+          path: |
+            recheck-queue.md
+            dry-state.json
+          retention-days: 7

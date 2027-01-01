@@ -1,0 +1,22 @@
+{
+ "source": "Forni di Sopra piste map by the resort operator (PromoTurismoFVG), 2023-26 edition, skimap 30606: all 14 pistes with number, name and colour",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
+ "runs": {
+  "Varmost 1": 2,
+  "Varmost 2": 2,
+  "Variante Varmost 2": 3,
+  "Varmost 3": 2,
+  "Skiweg Alto Varmost 3 - Varmost 2": 2,
+  "Fienili": 2,
+  "Senas": 2,
+  "Plan Dai Pos": 2,
+  "Davost Sud": 1,
+  "Davost": 1,
+  "Cimacuta": 2,
+  "Cimacuta Bis": 2,
+  "Campo Scuola Davost": 1,
+  "Primi Passi": 1
+ },
+ "runs_note": "The resort calls 3a Skiweg Alto. The lines were compared by eye as well: the same courses and colours. turismofvg.it could not be reached, so there is no second source."
+}

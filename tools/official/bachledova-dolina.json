@@ -1,15 +1,37 @@
 {
- "source": "skimap.org trail map",
- "fetched": "2026-12-15",
+ "source": "the resort's own run list, https://bachledka.sk/zjazdovky-a-trate, read 2026-12-23; 5 of 8 runs agree with it. The rest from: skimap.org trail map",
+ "fetched": "2026-12-23",
  "runs": {
-  "7 - TC Krajňačka (len pre tréningové účely)": 3,
+  "TC Krajňačka": 3,
   "Bachledka I": 1,
   "Bachledka II": 1,
   "Furmanec I": 2,
-  "Furmanec II": 2,
+  "Furmanec Freeride": 2,
   "Hrebeň": 1,
-  "Majstrák": 2,
-  "Slalomák": 3
+  "Majstrák I": 2,
+  "Slalomák": 3,
+  "Majstrák II": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "400788146": 2
+ },
+ "changes": [
+  {
+   "run": "Majstrák II",
+   "way": "400788146",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own winter map 2026-27 and its list of runs and lifts (bachledka.sk, read 2026-12-26): 7, red",
+   "date": "2026-12-26",
+   "method": "by place, the only line from the foot of the Hrebeň lift to the Majstrák slope; read twice, the second time blind; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 856021841 is 12 Furmanec Freeride, 400788145 is 6 Majstrák I and 1360545560 is 8 TC Krajňačka, sure; 400788146 is probably the middle of 7 Majstrák II, red. 400788147 may be 10 or 11, both red, and keeps its name. Only one lift is printed at Franková; the runs lie on the side that fits the six-seater",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own winter map 2026-27 and its list of runs and lifts (bachledka.sk, read 2026-12-26); every level is the same or harder on ours. The old Franková lift is hidden. The resort's page says of its new freeride run that it is not groomed (\"neupraveného, voľného terénu\"); it says this of Bachledka Freeride, not of Furmanec Freeride, which stays red. Not on ours: 3 Fun Slope and 4 Bachledka Freeride (blue), one of Furmanec I and II, and the lower half of Majstrák II. No rescue number found"
 }

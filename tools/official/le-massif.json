@@ -1,6 +1,6 @@
 {
- "source": "Le Massif de Charlevoix 2024 trail map (skimap.org map 44350, the resort's own map)",
- "fetched": "2026-12-14",
+ "source": "the resort's own trail list with four levels (www.lemassif.com, remontees-pistes-et-damage), robots.txt open, read 2026-12-23: 44 runs agree by name; earlier the Le Massif de Charlevoix 2024 trail map (the resort's own map, a copy on skimap.org, 44350)",
+ "fetched": "2026-12-23",
  "runs": {
   "L'Abattis": 2,
   "L'Ancienne": 0,
@@ -51,7 +51,58 @@
   "La Tourelle": 2,
   "La Tremblay": 2,
   "La Vieille-Côte": 2,
-  "Le Mur": 3
+  "Le Mur": 3,
+  "La Crique": 1
  },
- "blue_black": []
+ "blue_black": [],
+ "lifts": [
+  "Massif Express",
+  "Grande-Pointe Express",
+  "Maillard Express",
+  "Camp-Boule Express",
+  "Tapis magique base",
+  "Tapis magique sommet",
+  "Téléski secteur débutant base",
+  "Téléski secteur débutant sommet"
+ ],
+ "lifts_source": "lemassif.com/fr/montagne/hiver/remontees-pistes-et-damage, read 2026-12-20 (the 2024 trail map shows the lifts by letter only)",
+ "notes": [
+  "2026-12-23 no rating changed. Easier in the resort's list than here, kept: La Goélette (list easy, here blue), La Racine (list easy, live blue), the upper half of La Combe and the lower half of La Desjardins (list easy, our lines keep blue), La Misaine (Haut) (list blue, our line keeps black). La Charlevoix is not in the list and keeps the map's double black.",
+  "2026-12-24: La Crique (17 in the resort's list, blue on its map) added. La Lavoie, a name neither of them has, is La Pellerin (way_names in the settings)."
+ ],
+ "way_ratings": {
+  "198707290": 2
+ },
+ "way_ratings_note": "Unnamed on OpenStreetMap, read by place: 198707290 lies beside the top of La Misaine and ends on it; everything the map draws there is a single black diamond.",
+ "changes": [
+  {
+   "run": "unnamed, beside the top of La Misaine",
+   "from": 1,
+   "to": 2,
+   "way": "198707290",
+   "source": "Le Massif's own trail map 2024 (lemassif.com, P-7856-LeMassif-Carte des pistes 2024-WEB.pdf)",
+   "date": "2026-12-23",
+   "method": "by place between La Misaine and L'Anguille",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 2,
+    "by": "a helper given only the map and a plan without levels, not told the first reading",
+    "date": "2026-12-23",
+    "read": "black diamond, the top of La Misaine (fairly sure)"
+   }
+  }
+ ],
+ "unconfirmed": {
+  "198651518": "a dotted access way on the resort's map (letter, no level given), read 2026-12-24",
+  "198707358": "a dotted access way on the resort's map (letter, no level given), read 2026-12-24",
+  "198707359": "a dotted access way on the resort's map (letter, no level given), read 2026-12-24",
+  "198707360": "a dotted access way on the resort's map (letter, no level given), read 2026-12-24",
+  "198707287": "a dotted access way on the resort's map (letter, no level given), read 2026-12-24",
+  "198707282": "not drawn as a run of its own on the resort's map, read 2026-12-24",
+  "198707288": "not drawn as a run of its own on the resort's map, read 2026-12-24",
+  "198707293": "not drawn as a run of its own on the resort's map, read 2026-12-24",
+  "198869401": "not drawn as a run of its own on the resort's map, read 2026-12-24",
+  "198869405": "not drawn as a run of its own on the resort's map, read 2026-12-24",
+  "1070421244": "not drawn as a run of its own on the resort's map, read 2026-12-24"
+ }
 }

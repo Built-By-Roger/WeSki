@@ -53,5 +53,8 @@
  ],
  "isolated_notes": {
   "Valtorta": "rule: not joined to the rest of the lifts on the map"
+ },
+ "drop_ways": {
+  "277247834": "Area Bob e Slittino 1: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released"
  }
 }

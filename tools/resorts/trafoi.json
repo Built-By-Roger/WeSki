@@ -34,5 +34,36 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "lift_unloading": {
+  "131324638": {
+   "at": [
+    10.496008,
+    46.571368
+   ],
+   "end": true,
+   "why": "its only onward run (5) starts on the lift's line 47 m before the end wheel; read from the lines only, not from the resort's map"
+  }
+ },
+ "way_names": {
+  "180184886": "6 Schölmental",
+  "244924204": "7",
+  "244924334": "8 Schönblickpiste",
+  "244924028": "5 Panada Abfahrt",
+  "180184887": "4 Steilhang",
+  "180184885": "3 Talabfahrt bis Mitte",
+  "244923529": "2 Talabfahrt"
+ },
+ "way_names_note": "on the tourist office's piste plan of 31 December 2024 (www.vinschgau.net, trafoi.pdf, read 2026-12-26); two readings, the second blind, agree, 4 is probable in both. The numbers in OpenStreetMap are partly wrong",
+ "split_ways_note": "244924533: 9 Panorama is blue; from where it comes nearest to run 8 its end is a red branch down to run 3; two readings, the second blind, agree",
+ "split_ways": {
+  "244924533": [
+   [
+    10.505258,
+    46.571553
+   ],
+   "9 Panorama",
+   ""
+  ]
  }
 }

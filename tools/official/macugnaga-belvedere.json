@@ -1,0 +1,52 @@
+{
+ "source": "the resort's typed list (macugnagamonterosaski.com/impianti/) and its winter map (macugnagamonterosaski.com/mappa-inverno/), read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {
+  "Fontanone": 1,
+  "Belvedere": 2,
+  "Rifugio": 2,
+  "Ruonograbe": 2,
+  "Muro Ruonograbe": 3,
+  "Raccordo Ruonograbe": 2,
+  "Fillar": 1,
+  "Burki": 2,
+  "Gare": 2,
+  "Scoiattoli": 1
+ },
+ "way_ratings": {
+  "907284530": 0
+ },
+ "way_ratings_note": "typed list by name, and read by place on a true plan by two readers, the second blind, 2026-12-24",
+ "runs_note": "Rifugio is the upper part of B, red. Raccordo Ruonograbe is mostly hidden behind a label; only red lines go in and out. Gare is E Prato. 907284529 is drawn green (the practice slope A) or blue (the end of G): blue. 907284530 is the last 14 m of the practice slope, green",
+ "changes": [
+  {
+   "run": "Fillar",
+   "way": "1032916389",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's typed list (macugnagamonterosaski.com/impianti/) and its winter map (macugnagamonterosaski.com/mappa-inverno/), read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "read by place on a true plan by two readers, the second blind, 2026-12-24: the inner line of D, blue"
+  },
+  {
+   "run": "Fontanone",
+   "way": "260484351",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's typed list (macugnagamonterosaski.com/impianti/) and its winter map (macugnagamonterosaski.com/mappa-inverno/), read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "typed list, by name, and the map: Facile, blue"
+  },
+  {
+   "run": "Scoiattoli",
+   "way": "261274622",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's typed list (macugnagamonterosaski.com/impianti/) and its winter map (macugnagamonterosaski.com/mappa-inverno/), read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "typed list, by name, and the map: G, Facile, blue"
+  }
+ ],
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own winter map (macugnagamonterosaski.com, read 2026-12-26; every level is the same or harder on ours. No rescue number found"
+}

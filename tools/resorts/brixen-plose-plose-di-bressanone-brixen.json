@@ -39,5 +39,20 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "split_ways": {
+  "678145046": [
+   [
+    11.7367076,
+    46.6810566
+   ],
+   "Pfannspitze",
+   "Familienabfahrt"
+  ]
+ },
+ "two_way_lifts": ["1082102040", "1082102039"],
+ "two_way_lifts_note": "plose.org, prices for hiking and tobogganing in winter: 'Berg- und Talfahrt / Ride up and down'; read 2026-12-24",
+ "drop_ways": {
+  "48468607": "Trainingspiste - CAI, black, under the CAI chairlift: neither drawn on nor in the list of pistes of the resort's own winter map (plose.org, winterkarte_de.pdf, read 2026-12-26), found so by two readers. The resort's own 9 Trainingspiste is another run, blue, by the Rossalm lift"
  }
 }

@@ -1,13 +1,55 @@
 {
- "source": "asarigawa-onsen trail map (skimap.org), symbols read by hand; Japanese scheme",
- "fetched": "2026-12-15",
+ "source": "Asari's own site (asari-ski.com/slopes: typed course list by level, 9 courses, and the slope map PDF, read by eye 2026-12-23); 6 of 7 names agree. The rest from: asarigawa-onsen trail map (skimap.org), symbols read by hand; Japanese scheme",
+ "fetched": "2026-12-23",
  "runs": {
   "Green A": 3,
   "Green B": 2,
   "Orange": 3,
   "RED A": 2,
   "Red B": 3,
-  "Yellow B": 0
+  "Yellow B": 0,
+  "Blue": 3,
+  "Purple": 2,
+  "Yellow A": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "506717456": 3,
+  "506717450": 2,
+  "506717452": 2,
+  "20506717452": 0
+ },
+ "way_ratings_note": "506717456 (1,120 m, no name on OpenStreetMap) is the resort's Blue Course (ブルーコース, 1,500 m, up to 29 degrees): on its slope map it leaves the bend of Green B and runs down the far side of Red A to the base. Listed as advanced. Purple 506717450 is red on the map and intermediate on the list. Green B is beginner on the list; the map draws green and red side by side on its first 190 m (506717452, kept intermediate) and only green below (20506717452).",
+ "changes": [
+  {
+   "run": "Blue (way 506717456)",
+   "from": null,
+   "to": 3,
+   "source": "Asari's own site (asari-ski.com/slopes: typed course list by level, 9 courses, and the slope map PDF, read by eye 2026-12-23)",
+   "date": "2026-12-23"
+  },
+  {
+   "run": "Purple",
+   "way": "506717450",
+   "from": 3,
+   "to": 2,
+   "source": "the resort's own course map (slope_map.pdf, made 2026-11-16) and course list (asari-ski.com/slopes/)",
+   "date": "2026-12-27",
+   "method": "by name and place, two readings; steepest 30 m 24 degrees"
+  },
+  {
+   "run": "Green B (lower part)",
+   "way": "20506717452",
+   "from": 2,
+   "to": 0,
+   "source": "the resort's own course map (slope_map.pdf, made 2026-11-16) and course list (asari-ski.com/slopes/)",
+   "date": "2026-12-27",
+   "method": "by name and place, two readings; steepest 30 m 18 degrees"
+  }
+ ],
+ "unconfirmed": {
+  "1080156926": "the resort's slope map (asari-ski.com) gives this line no level (2026-12-24)",
+  "1080156922": "the resort's slope map (asari-ski.com) gives this line no level (2026-12-24)"
+ },
+ "second_reading": "2026-12-27: a second AI reader who saw the map and a plain plan of our lines: Purple red, Green B green and red side by side above, only green below, all sure"
 }

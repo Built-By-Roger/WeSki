@@ -1,6 +1,6 @@
 {
- "source": "Plattekill trail map 2024",
- "fetched": "2026-12-14",
+ "source": "Plattekill's 2025 trail map (plattekill.com/on-the-trail, the resort's own and the newest) and its trail report (same page, read 2026-12-22: 41 trails in four levels, Experts Only read as 3)",
+ "fetched": "2026-12-22",
  "runs": {
   "Backdraft": 1,
   "Bail Out": 1,
@@ -9,10 +9,13 @@
   "Bumps": 2,
   "Cat Track": 1,
   "Crossover": 0,
+  "Drop In": 1,
+  "Express Lane": 0,
   "Freefall": 3,
   "Gateway": 1,
   "Giant Slalom": 3,
   "Home Run": 1,
+  "Horseshoe": 1,
   "I think I can": 1,
   "Just do it": 1,
   "Lower Face": 1,
@@ -20,19 +23,47 @@
   "Lower Plunge": 2,
   "Lower Ridge Run": 1,
   "Lower Twist": 1,
+  "Northface": 3,
   "Overlook": 0,
   "Pipeline": 3,
   "Plunge": 3,
   "Powder Puff": 0,
+  "Rascal's Flats": 0,
   "Ridge Run": 2,
-  "Shredded Mozzeralla": 1,
+  "Rocket": 3,
+  "Shredded Mozzarella": 1,
   "Sundown": 1,
   "Switchback": 1,
   "The Chute": 2,
   "The Cliffs": 2,
   "Twist": 2,
   "Upper Face": 2,
+  "Whiskey's Way": 1,
   "Wing it": 1
  },
- "blue_black": []
+ "blue_black": [],
+ "same_as": {
+  "Express Lane": "Overlook",
+  "Lower Powder Puff": "Powder Puff",
+  "Powder Puff (Lower)": "Powder Puff",
+  "Powder Puff (Upper)": "Powder Puff",
+  "Upper Northface": "Northface",
+  "Upper Plunge": "Plunge",
+  "Upper Twist": "Twist",
+  "Upper Ridge Run": "Ridge Run",
+  "Cliffs": "The Cliffs",
+  "Horse Shoe": "Horseshoe"
+ },
+ "not_runs": {
+  "Beginner Learning Center": "the learning area at the base (yellow on the map), not a trail",
+  "Terrain Park": "terrain park (orange on the map, no trail rating)"
+ },
+ "lifts": [
+  "Northface Double Chair",
+  "Sunshine Triple Chair",
+  "Bunny Hop Carpet"
+ ],
+ "lifts_explained": {
+  "Bunny Hop Carpet": "the beginner carpet in the learning center at the base (2025 trail map, trail report lift list); not in OpenStreetMap and not drawn (checked 2026-12-22). The Tubing Carpet serves the tubing park only"
+ }
 }

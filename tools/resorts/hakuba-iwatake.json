@@ -40,5 +40,22 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "drop_ways": {
+  "454682865": "runs through an area the resort marks as closed (閉鎖区域) on its course map 2025-26 (iwatake-mountain-resort.com, 2025_JAP_A4_ol_t_s.pdf) and leaves without a course inside the same closed outline on its 2026-27 web course map (iwatake-mountain-resort.com/winter/course_lift), both read 2026-12-23",
+  "454682854": "a 69 m spur that starts in the middle of 454682865, inside the same closed area (閉鎖区域) of the resort's course map 2025-26 and 2026-27 web course map (iwatake-mountain-resort.com), read 2026-12-23"
+ },
+ "two_way_lifts": ["309728747"],
+ "two_way_lifts_note": "iwatake-mountain-resort.com/winter/whitepark, 18 Dec 2026 to 28 Mar 2027: the sightseeing ticket holds the gondola there and back (ゴンドラリフト往復); read 2026-12-24",
+ "way_names": {
+  "309728747": "ゴンドラリフト",
+  "454682862": "サニーバレー",
+  "454682867": "サニーバレー",
+  "454682866": "サニーバレー",
+  "454682841": "Sonezawa",
+  "454682842": "DANGAN",
+  "454682861": "こめつが",
+  "454682856": "かもしか"
+ },
+ "way_names_note": "by place on the resort's own course map (iwatake-mountain-resort.com/wp-content/uploads/2026/02/2025_JAP_A4_ol_t_s.pdf, read 2026-12-27); a second reader, without knowing our names, agrees"
 }

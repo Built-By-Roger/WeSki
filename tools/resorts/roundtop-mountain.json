@@ -49,5 +49,8 @@
   "Upper Lafeyette Leap": "Upper Lafayette's Leap",
   "Palisade": "Palisade Glade",
   "Fife and Drum": "Fife & Drum"
+ },
+ "drop_ways": {
+  "256717306": "Snow Tubing Lift: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released"
  }
 }

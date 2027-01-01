@@ -1,6 +1,6 @@
 {
- "source": "Buttermilk trail map (skimap.org map 49177, the resort's own map)",
- "fetched": "2026-12-14",
+ "source": "Buttermilk 2026-27 trail map (skimap.org map 49177, the resort's own map, PDF made 2026-11-18), the newest on 2026-12-22",
+ "fetched": "2026-12-22",
  "runs": {
   "Alex's Alley": 2,
   "Baby Doe": 1,
@@ -54,5 +54,30 @@
   "Summit Express",
   "Tiehack Express",
   "West Buttermilk Express"
- ]
+ ],
+ "map_names": {
+  "Big Face Hallow": "Big Face Hollow",
+  "Midway Ave": "Midway Avenue",
+  "Red Rover": "Red's Rover",
+  "Under My Thumb": "Tom's Thumb",
+  "Savo": "Savio"
+ },
+ "runs_note": "Hand check 2026-12-22 on the 2026-27 map: five OpenStreetMap spellings matched to the map's names (same rating on both sides, placed by where they run). Teaser left unlisted: OpenStreetMap has a black 'Teaser' (way 99961339, where the map draws the black Little Teaser) and a blue one (1049113755, the map's blue Teaser), so listing 'Teaser' would make the black piece easier; both keep their OpenStreetMap colours, which match the map. Jacob's Ladder (black, way 99961337) lies where the map draws Alex's Alley (black); not renamed on position alone. Tiehack Parkway (black) is not a name on the map; it keeps black.",
+ "way_ratings": {
+  "1049113755": 1,
+  "99961339": 2,
+  "99961337": 2
+ },
+ "changes": [
+  {
+   "run": "Homestead Road",
+   "way": "99957805",
+   "from": 1,
+   "to": 0,
+   "source": "green on the resort's grooming list (www.aspensnowmass.com, 2026-12-24) and on its 2026-27 trail map; at most 13 degrees over 30 m",
+   "date": "2026-12-24",
+   "method": "the resort's typed list, matched by name and by the resort's map"
+  }
+ ],
+ "list_check": "2026-12-24: every shown run compared with the resort's grooming list (www.aspensnowmass.com, 52 entries with levels); nothing here is easier than the list. Homestead Road made green: list and trail map agree. Kept harder than the list: Ptarmigan Glade, Spruce, Ridge Trail (listed both green and blue)."
 }

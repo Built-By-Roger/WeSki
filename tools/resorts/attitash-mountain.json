@@ -47,5 +47,54 @@
   "Stoney Brook By Pass": "Stony Brook Bypass",
   "Upper Myth Maker": "Upper Mythmaker",
   "Barksville Glad": "Barksville Glade"
- }
+ },
+ "skip_pois": [
+  "#1",
+  "#2",
+  "#3",
+  "#4",
+  "#5",
+  "#6",
+  "#7",
+  "#8",
+  "#9",
+  "#10",
+  "Chocorua",
+  "Carrigan",
+  "Willey",
+  "Passaconaway",
+  "Zealand",
+  "Sawyer",
+  "Stony",
+  "Bemis",
+  "Parker",
+  "Hancock",
+  "Langdon",
+  "Pickering",
+  "Stanton",
+  "Cabana"
+ ],
+ "shift_note": "no shift_m: the [15, 0] metres east and north set in 2026-11 or 2026-12 were wrong (the test only compared light with dark ground). OpenStreetMap's own place fits the 1 m laser ground and the stored tree cover (tools/tree_offset.py), 2026-12-27, tools/bulk/us-map-shifts.md. Moved back with the map, because they were placed beside its lines: Snowbelt, Bumper",
+ "extra_trails": [
+  {
+   "name": "Snowbelt",
+   "pts": [
+    [-71.233547, 44.082096],
+    [-71.233247, 44.082226],
+    [-71.232947, 44.082356]
+   ],
+   "note": "approximate (hand check 2026-12-20, #487): green learning slope the resort's 2025 trail map (skimap.org/skimaps/view/41913) shows beside the Snowbelt carpet at the Attitash base; drawn on the open grass about 12 m north of the carpet on the NAIP aerial photo"
+  },
+  {
+   "name": "Bumper",
+   "pts": [
+    [-71.237987, 44.072396],
+    [-71.238787, 44.072796],
+    [-71.239587, 44.073096],
+    [-71.240287, 44.073296],
+    [-71.240857, 44.073456]
+   ],
+   "note": "approximate (2026-12-21, #487): short blue link the resort's 2023 and 2025 trail maps (skimap.org 25217, 41913) draw from Lower Snow Dancer, below where Cub's Cut leaves it, down to the junction of Cub's Cut, Lower Mythmaker and Pinball Alley, on the Lower Snow Dancer side of Cub's Cut. Not in OpenStreetMap, and no cut shows on the NAIP aerial photo (it runs under the trees), and the 1 m lidar (USGS NH Umbagog 2016) shows only a smooth strip near this line with no clear cut edges (Cub's Cut beside it shows none either), so it is placed from the map: it starts on Lower Snow Dancer's line and ends at the junction, descending about 14 m on the built terrain"
+  }
+ ]
 }

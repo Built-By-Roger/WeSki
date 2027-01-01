@@ -1,0 +1,34 @@
+{
+ "id": "boyne-highlands",
+ "name": "The Highlands",
+ "trail_map": {
+  "season": "2024-25",
+  "year": null,
+  "source": "The Highlands' own winter trail map image on its Resort Maps page, https://www.highlandsharborsprings.com/resort-maps (image cdn.sanity.io/images/ud45da4u/the-highlands/f8dacd44ca62cd525807f9eea21a612c3d4eb0cf-2500x1485.jpg, read 2026-12-22 from enlarged crops; the resort says its paper map was last",
+  "url": null,
+  "skimap_area": "407",
+  "skimap_map": "30770",
+  "read_on": "2026-12-22"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "The Highlands' own winter trail map image on its Resort Maps page, https://www.highlandsharborsprings.com/resort-maps (image cdn.sanity.io/images/ud45da4u/the-highlands/f8dacd44ca62cd525807f9eea21a612c3d4eb0cf-2500x1485.jpg, read 2026-12-22 from enlarged crops; the resort says its paper map was last",
+  "fetched": "2026-12-22"
+ },
+ "osm": {
+  "built": "2026-12-22"
+ },
+ "terrain": {
+  "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "naip"
+ },
+ "hand_check": {
+  "date": "2026-12-25",
+  "note": "#837: levels against the stored list, joins, lifts; the resort's current map read by a second reader; Camelot 6 rides 3 minutes, as the resort prints; patrol number confirmed on the resort's page"
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

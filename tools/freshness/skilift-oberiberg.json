@@ -1,0 +1,34 @@
+{
+ "id": "skilift-oberiberg",
+ "name": "Skilift Oberiberg",
+ "trail_map": {
+  "season": null,
+  "year": 2025,
+  "source": "Hoch-Ybrig winter panorama map (hoch-ybrig.ch, Winterpanoramakarte.pdf, drawing 9/2025): the run right of the Roggen lift is red from where it crosses under the lift down to the bottom station, every other Oberiberg run is blue. Read twice, the second time by a reader given only the picture",
+  "url": "https://www.hoch-ybrig.ch/fileadmin/Dateien/Winter/Panoramakarte/Winterpanoramakarte.pdf",
+  "skimap_area": null,
+  "skimap_map": null,
+  "read_on": "2026-12-26"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Hoch-Ybrig winter panorama map (hoch-ybrig.ch, Winterpanoramakarte.pdf, drawing 9/2025): the run right of the Roggen lift is red from where it crosses under the lift down to the bottom station, every other Oberiberg run is blue. Read twice, the second time by a reader given only the picture",
+  "fetched": "2026-12-22"
+ },
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "swisstopo swissALTI3D 2 m (other 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "swiss"
+ },
+ "hand_check": {
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zy.md."
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

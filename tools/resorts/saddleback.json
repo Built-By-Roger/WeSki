@@ -29,7 +29,8 @@
   "Wheeler": "Wheeler Slope",
   "Wooly Bugger": "Woolly Bugger Glades",
   "Smelt": "Smelt Streamer",
-  "Streamer": "Smelt Streamer"
+  "Streamer": "Smelt Streamer",
+  "Casablanca Glades and Chutes": "Casablanca Glades"
  },
  "way_names": {
   "255267827": "Green Hornet - upper",
@@ -46,5 +47,8 @@
   "255232467": "Royal Coachman - lower",
   "255092319": "Tight Line - upper",
   "255267684": "Tight Line - lower"
- }
+ },
+ "skip_pois": [
+  "Saddleback Maine"
+ ]
 }

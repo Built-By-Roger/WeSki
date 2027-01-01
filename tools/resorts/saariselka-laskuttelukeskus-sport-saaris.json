@@ -38,9 +38,29 @@
   "30m": 100.0
  },
  "isolated_lifts": [
-  "Surface lift"
+  "1360886113"
  ],
  "isolated_notes": {
-  "Surface lift": "rule: not joined to the rest of the lifts on the map"
- }
+  "1360886113": "rule: not joined to the rest of the lifts on the map"
+ },
+ "split_ways": {
+  "18642793": [
+   [
+    27.448459,
+    68.428691
+   ],
+   "6 - 1100 m – KaamosPark – keskivaikea",
+   "6 - 1100 m – KaamosPark – keskivaikea"
+  ]
+ },
+ "split_ways_note": "18642793 6: blue down to where run 7 turns off, red below; the resort's own slope map 2025 and its slope list (skisaariselka.com/slopes/, read 2026-12-26): a blue 6 stands on the upper line and a red 6 on the lower one",
+ "way_names": {
+  "104106190": "K1",
+  "1360886113": "i2",
+  "237491015": "22 – 1300 m – helppo",
+  "1117496254": "17* – 300 m – helppo",
+  "237491016": "16* – 350 m – MINI SkiCross – helppo"
+ },
+ "lift_names_source": "the lift codes on the resort's 2025 slope map (skisaariselka.com), read 2026-12-24",
+ "way_names_note": "by the numbers on the resort's own slope map 2025 and its slope list (skisaariselka.com/slopes/, read 2026-12-26), two readings agree (the second says 'probably' for 17 and 16). OpenStreetMap has older numbers: Naali, 20 and 19; today 19 and 20 are the two 100 m green runs at the foot"
 }

@@ -1,16 +1,53 @@
 {
- "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "the hill's own trail map of 2024 (www.hilltopskiarea.org, file hilltop_trailmap_final_2024_web-1.jpg, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Bald Eagle": 2,
   "Brown Bear": 0,
-  "Caribou": 2,
   "Goat Trail": 2,
   "King Salmon": 0,
   "Lynx": 0,
-  "Moose": 2,
   "Turkey Trench": 0,
   "Wolverine": 1
  },
- "blue_black": []
+ "blue_black": [],
+ "way_ratings": {
+  "938218292": 1,
+  "938218291": 2,
+  "938218288": 0,
+  "938218287": 2
+ },
+ "way_ratings_note": "The map draws Caribou blue above and black below, and Moose green above and black below, so neither name has one level. Our lower Moose (938218287) is green on the map for about its first two thirds; all of it stays black, because the change has no clear place on the ground",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way; upper Caribou blue, lower Caribou black, upper Moose green, as here",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the map. Porcupine, Ptarmigan and Ram's Head are terrain parks without a level there. Printed there and not on ours: the lift Spirit",
+ "changes": [
+  {
+   "run": "Caribou (upper part)",
+   "way": 938218292,
+   "from": 2,
+   "to": 1,
+   "source": "the hill's own trail map of 2024 (www.hilltopskiarea.org, file hilltop_trailmap_final_2024_web-1.jpg, read 2026-12-26): blue as far as the fork, black below it",
+   "date": "2026-12-26",
+   "method": "map, by name and place; easier",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "Moose (upper part, was Hilltop Terrain Park)",
+   "way": 938218288,
+   "from": 1,
+   "to": 0,
+   "source": "the hill's own trail map of 2024 (www.hilltopskiarea.org, file hilltop_trailmap_final_2024_web-1.jpg, read 2026-12-26): Moose, green",
+   "date": "2026-12-26",
+   "method": "map, by name and place; easier",
+   "second_read": {
+    "to": 0,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ]
 }

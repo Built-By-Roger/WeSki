@@ -1,0 +1,34 @@
+{
+ "id": "les-monts-d-olmes",
+ "name": "Les Monts d'Olmes",
+ "trail_map": {
+  "season": null,
+  "year": 2024,
+  "source": "Les Monts d'Olmes' own trail map of 2024 (looked up on skimap.org as map 30692); the resort's own site did not answer on 2026-12-22",
+  "url": "https://www.montsdolmes.ski/",
+  "skimap_area": "869",
+  "skimap_map": null,
+  "read_on": "2026-12-26"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Les Monts d'Olmes' own trail map of 2024 (looked up on skimap.org as map 30692); the resort's own site did not answer on 2026-12-22",
+  "fetched": "2026-12-22"
+ },
+ "osm": {
+  "built": "2026-12-22"
+ },
+ "terrain": {
+  "source": "IGN RGE ALTI 1 m (other 100%)"
+ },
+ "aerial": {
+  "date": "2026-12-27",
+  "source": "ign"
+ },
+ "hand_check": {
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zo.md."
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

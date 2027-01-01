@@ -1,6 +1,6 @@
 {
- "source": "Intermaps piste map data (winter.intermaps.com/malbun/data?lang=de, the interactive map on the resort's website): every slope with number, name and colour (ski routes stored as ski route)",
- "fetched": "2026-12-15",
+ "source": "Malbun winter map 2024/25 with its typed run list (skimap.org 33331): 1, 2, 15 blue, 3 and 4 black above and red below (the harder is kept), 5 to 12 red",
+ "fetched": "2026-12-22",
  "scheme": "colour",
  "runs": {
   "Büela": 2,
@@ -18,5 +18,6 @@
   "Windegga": 2
  },
  "blue_black": [],
- "numbers": {}
+ "numbers": {},
+ "second_source": "Malbun winter map 2025 (skimap.org 43021): the same. Both read twice, the second time by a reader given only the pictures"
 }

@@ -138,7 +138,7 @@ def fetch(url, permission=None, get=http_get):
 
 
 # ------------------------------------------------------------------ the kinds
-MTN_ICON = {"GreenCircle": 0, "BlueSquare": 1, "BlueBlackSquare": 1, "BlackDiamond": 2, "DoubleBlackDiamond": 3, "ExtremeTerrain": 3}
+MTN_ICON = {"GreenCircle": 0, "BlueSquare": 1, "BlueBlackSquare": 1, "BlueBlueSquare": 1, "BlackDiamond": 2, "DoubleBlackDiamond": 3, "ExtremeTerrain": 3}
 
 
 def status_word(s):
@@ -163,7 +163,7 @@ def parse_mtnpowder(j):
                 continue
             r = {"name": name, "rating": MTN_ICON.get(t.get("TrailIcon")), "status": status_word(t.get("StatusEnglish") or t.get("Status")),
                  "area": (a.get("Name") or "").strip()}
-            if t.get("TrailIcon") == "BlueBlackSquare":
+            if t.get("TrailIcon") in ("BlueBlackSquare", "BlueBlueSquare"):
                 r["bb"] = True
             if t.get("Glades") == "Yes":
                 r["glade"] = True

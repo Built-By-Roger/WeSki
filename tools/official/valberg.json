@@ -1,8 +1,9 @@
 {
- "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station valberg), 2026-12-17",
- "fetched": "2026-12-17",
+ "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station valberg), 2026-12-17, read again 2026-12-22",
+ "fetched": "2026-12-22",
  "runs": {
   "Aigles": 2,
+  "Alouettes": 0,
   "Anémones": 2,
   "Bartavelles": 2,
   "Biches": 2,
@@ -90,5 +91,22 @@
   "TSD Eguilles",
   "Tapis Garibeuil",
   "Télécorde liaison Saint Jean-Eguilles"
- ]
+ ],
+ "lifts_explained": {
+  "TK Olympic": "OpenStreetMap's Olympique tow (way 279003823)",
+  "TSD Eguilles": "OpenStreetMap's Éguilles chair (way 229923772)",
+  "Télécorde liaison Saint Jean-Eguilles": "OpenStreetMap's Éguilles - Saint Jean tow (way 279003852)"
+ },
+ "same_as": {
+  "Débutants Beuil": "Débutant",
+  "Débutants Launes": "Débutant",
+  "Pinsons Beuil": "Pinsons",
+  "Pinsons Launes": "Pinsons",
+  "Géants Noire": "Géants",
+  "Géants Rouge": "Géants",
+  "KL": "Stade KL",
+  "Liaison Dreccia-Tête": "Liaison Dreccia-Tete",
+  "Tony": "La Tony",
+  "X-Tony": "La X-Tony"
+ }
 }

@@ -43,5 +43,15 @@
   "666343995": "Trainerhang",
   "666343989": "Kinderland",
   "666343996": "Talabfahrt nach Wald"
+ },
+ "lift_unloading": {
+  "49579754": {
+   "at": [
+    8.955128,
+    47.283779
+   ],
+   "end": true,
+   "why": "its onward runs (run 666343999, Farnerschuss) all start on the lift's line 36 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

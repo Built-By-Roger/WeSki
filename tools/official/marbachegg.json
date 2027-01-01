@@ -1,0 +1,28 @@
+{
+ "source": "the resort's piste map 2026-27 on www.marbachegg.ch, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "131884197": 2,
+  "519139291": 1,
+  "548908743": 1,
+  "548908746": 1,
+  "548908747": 2,
+  "1299192926": 2,
+  "1299192927": 2,
+  "1460753925": 2,
+  "1460753926": 2,
+  "1460753927": 2,
+  "1460753928": 2,
+  "1460753929": 2,
+  "1460756494": 2,
+  "1460756495": 2,
+  "548909308": 0,
+  "548909309": 0,
+  "548908745": 1
+ },
+ "way_ratings_note": "E Schafport red 548908747, F Mittelpiste blue 548908746, G Burehof blue 548908745. A Talabfahrt has a red and a blue sign in the legend and is drawn blue with one short red piece: our red upper part keeps the harder. The short links at the lifts stay guesses.",
+ "not_on_map_note": "B Obersidenmoos and C Sidenmoos, yellow on the map and in the resort's list, are hidden on ours as backcountry (548908742, 662318163).",
+ "changes": []
+}

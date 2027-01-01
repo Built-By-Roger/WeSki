@@ -1,6 +1,6 @@
 {
- "source": "Peek'n Peak resort map 2023 (skimap 26768)",
- "fetched": "2026-12-14",
+ "source": "Peek'n Peak conditions report, trail list with ratings (www.pknpk.com/conditions-report/), read 2026-12-22; positions from the resort map 2023 (skimap.org 26768)",
+ "fetched": "2026-12-22",
  "runs": {
   "Alan-A-Dale": 0,
   "Arden Wood": 1,
@@ -8,7 +8,7 @@
   "Castle Lea": 1,
   "Catapult": 2,
   "Cross Bow": 2,
-  "Doncaster Trail2": 1,
+  "Doncaster Trail": 1,
   "Finsbury Field": 1,
   "Friar Tuck's Trek": 0,
   "Greenwood Forest Trail": 1,
@@ -19,7 +19,7 @@
   "Maid Marian's": 1,
   "Nottingham's Notch": 1,
   "Ox Bow": 2,
-  "Oxford Way2": 1,
+  "Oxford Way": 1,
   "Quarterstaff": 2,
   "Race Arena": 1,
   "Robin Hood's Retreat": 1,
@@ -28,5 +28,10 @@
   "Will O' The Wisp": 2,
   "Willie Wynkin Woodlands": 1
  },
- "blue_black": []
+ "map_names": {
+  "Doncaster Trail2": "Doncaster Trail",
+  "Oxford Way2": "Oxford Way"
+ },
+ "map_names_note": "OpenStreetMap adds a 2 to these two names; the config renames them at the next build.",
+ "missing_note": "The Snow Sports School area (green) and the 180, 360 and 540 terrain parks are on the resort's list but not drawn here; the parks lie on or beside runs that are."
 }

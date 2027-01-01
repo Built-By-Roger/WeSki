@@ -1,0 +1,37 @@
+{
+ "source": "the resort's own trail map (https://hakuba47.co.jp/ja/trail-map/, Map_JA.pdf of October 2026), read 2026-12-23. Double diamond expert, black advanced, red intermediate, green beginner. robots.txt leaves it open. Compared 2026-12-24 with the joint map of Hakuba Goryu and Hakuba 47 for 2025-26 (25-26_47.pdf on www.hakubavalley.com, made October 2025): the same colours, read twice, the second time blind",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "454570729": 2,
+  "454570726": 2,
+  "454570727": 2,
+  "454570723": 3,
+  "454570722": 3,
+  "454570742": 0,
+  "454570740": 0,
+  "454570721": 0,
+  "454570741": 0,
+  "154250577": 0,
+  "384123113": 0
+ },
+ "runs_note": "For the rebuild: the red Route 4 beside the pair lifts is not on our map. 1453341585 (134 m between lifts E and C) has no line on the resort's map and stays green as on live.",
+ "changes": [
+  {
+   "run": "Route 3",
+   "way": "454570722",
+   "from": 3,
+   "to": 3,
+   "source": "the resort's own trail map (Map_JA.pdf, October 2026): two black diamonds",
+   "date": "2026-12-26",
+   "method": "Read again with a second reader, blind: the level stays 3 as on live. The note of 2026-12-24 (no double diamond, 2 at a rebuild) was wrong"
+  }
+ ],
+ "way_ratings_note": "Matched by place on the resort's map: Route 1 with its links red, Route 2 black, Route 3 black. Added 2026-12-24: Route 8 with the upper part of Route 7 454570742, Route 5 454570740, Route 6 454570741 with 454570721, Route 7 154250577 and 384123113, all green, as on live. Read again 2026-12-26 with a plan that is not mirrored, two lifts matched first, a second reader blind: lifts C and D. Every run holds. The stretch above the top of lift C (454570742, 454570734) is the green Panorama course on the full map. Route 3 454570722 does carry the double diamond, so it keeps level 3; the note of 2026-12-24 that a rebuild may make it easier was wrong. Route 4 is missing on ours.",
+ "way_levels": {
+  "454570722": 3
+ },
+ "way_levels_note": "454570722 is Route 3, two black diamonds (超上級者コース) on the resort's own map (Map_JA.pdf, October 2026), read 2026-12-26, two readers",
+ "full_check": "2026-12-27: names, levels, lines and lifts compared with the resort's own trail map (hakuba47.co.jp/ja/trail-map/, Map_JA.pdf of October 2026): every level agrees. Not on ours: ルート4. The map prints only the resort's general telephone number"
+}

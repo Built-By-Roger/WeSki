@@ -1,6 +1,6 @@
 {
- "source": "Meiho 2025 trail map (skimap.org map 41102), course colours read by hand; Japanese scheme: green beginner, red intermediate, black advanced",
- "fetched": "2026-12-15",
+ "source": "Meiho course list (meihoski.co.jp/winter/gelande/), compared run by run 2026-12-23: courses with a level in words; all agree. First read from: Meiho 2025 trail map (skimap.org map 41102), course colours read by hand; Japanese scheme: green beginner, red intermediate, black advanced",
+ "fetched": "2026-12-23",
  "runs": {
   "α1100": 0,
   "α1400": 0,
@@ -15,5 +15,12 @@
   "γ800": 3,
   "γ900": 3
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "unconfirmed": {
+  "1473261987": "not drawn on the resort's own map (2026, www.meihoski.co.jp) (2026-12-24)",
+  "1473261983": "not drawn on the resort's own map (2026, www.meihoski.co.jp) (2026-12-24)",
+  "1473261985": "not drawn on the resort's own map (2026, www.meihoski.co.jp) (2026-12-24)",
+  "1473261986": "not drawn on the resort's own map (2026, www.meihoski.co.jp) (2026-12-24)"
+ },
+ "source_check": "2026-12-27: every level compared again with the course list (www.meihoski.co.jp/winter/gelande/) and the 2026 course map: all agree"
 }

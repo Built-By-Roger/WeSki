@@ -1,0 +1,31 @@
+{
+ "id": "yuzawa-park-yuzawa-paku-suki-ba",
+ "name": "Yuzawa Park Ski Resort",
+ "trail_map": {
+  "season": null,
+  "year": null,
+  "source": "course map 2026/12 and list",
+  "url": "https://www.park-resort.com/ski/course/",
+  "skimap_area": "1550",
+  "skimap_map": null,
+  "read_on": "2026-12-27"
+ },
+ "feed": [],
+ "ratings": null,
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "GSI Japan 5 m DEM (other 100%)"
+ },
+ "aerial": {
+  "date": "2026-12-27",
+  "source": "gsi"
+ },
+ "hand_check": {
+  "date": "2026-12-27",
+  "note": "Full check (#837): names, seats. See tools/bulk/full-checks-world-9.md."
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

@@ -37,5 +37,12 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "296776821": "El Tub de l'Olla",
+  "296776838": "Planells de l'Olla",
+  "296776832": "Prat dels Clots",
+  "422631129": ""
+ },
+ "way_names_note": "by the names on the resort's own winter map 2027 (pirineu365.cat, planol_hivern_port-aine2027_AAFF.pdf, read 2026-12-26), two readings agree; 422631129 is the red ridge between L'Estadi and 17/18, drawn there without a name (10B Enllaç Estadi II is 422489229)"
 }

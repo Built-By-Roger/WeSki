@@ -14,56 +14,66 @@ usage: dem_from_built.py <public/data/<id> dir> <out.tif> [epsg]
 import json
 import sys
 
-import numpy as np
-import rasterio
-from pyproj import Transformer
-from rasterio.transform import from_origin
 
-d, out = sys.argv[1], sys.argv[2]
-R = json.load(open(f"{d}/resort.json"))
-P, G = R["proj"], R["grid"]
-nx, ny, cell = G["nx"], G["ny"], G["cell"]
-h = np.fromfile(f"{d}/terrain.bin", dtype="<u2").reshape(ny, nx) / 10.0 + G["zmin"]
-
-
-def lonlat(x, y):
-    a, b = x - P["xm"], y - P["ym"]
-    v = [1, a, b, a * a, a * b, b * b, a ** 3, a * a * b, a * b * b, b ** 3]
-    return P["lon0"] + sum(c * q for c, q in zip(P["clon"], v)), P["lat0"] + sum(c * q for c, q in zip(P["clat"], v))
+def candidates(lon0):
+    """EPSG codes to try for a map whose projection centre is at longitude lon0."""
+    zone = int((lon0 + 180) // 6) % 60 + 1
+    # a resort near a zone edge can have been built in the next zone (Telluride: USGS tiles in zone 12);
+    # zones wrap at the antimeridian (60 is next to 1)
+    zones = [zone, (zone - 2) % 60 + 1, zone % 60 + 1]
+    # NAD83 / UTM (USGS), WGS 84 / UTM north, WGS 84 / UTM south (New Zealand, Australia, South America: what
+    # tools/fetch_dem.py picks below the equator), ETRS89 / UTM, then national grids
+    return ([26900 + z for z in zones if z <= 23] + [32600 + z for z in zones] + [32700 + z for z in zones]
+            + [25800 + z for z in zones] + [2154, 2056, 3035, 31287])
 
 
-# the grid origin is a whole number of cells in the projection, so rounding recovers it exactly
-def corner(code):
-    return Transformer.from_crs("EPSG:4326", code, always_xy=True).transform(*lonlat(0, 0))
+def main():
+    import numpy as np
+    import rasterio
+    from pyproj import Transformer
+    from rasterio.transform import from_origin
+
+    d, out = sys.argv[1], sys.argv[2]
+    R = json.load(open(f"{d}/resort.json"))
+    P, G = R["proj"], R["grid"]
+    nx, ny, cell = G["nx"], G["ny"], G["cell"]
+    h = np.fromfile(f"{d}/terrain.bin", dtype="<u2").reshape(ny, nx) / 10.0 + G["zmin"]
+
+    def lonlat(x, y):
+        a, b = x - P["xm"], y - P["ym"]
+        v = [1, a, b, a * a, a * b, b * b, a ** 3, a * a * b, a * b * b, b ** 3]
+        return P["lon0"] + sum(c * q for c, q in zip(P["clon"], v)), P["lat0"] + sum(c * q for c, q in zip(P["clat"], v))
+
+    # the grid origin is a whole number of cells in the projection, so rounding recovers it exactly
+    def corner(code):
+        return Transformer.from_crs("EPSG:4326", code, always_xy=True).transform(*lonlat(0, 0))
+
+    def residual(code):
+        try:
+            e, n = corner(code)
+        except Exception:
+            return 1e9
+        if not (abs(e) < 1e8 and abs(n) < 1e8):
+            return 1e9
+        return max(abs(e - round(e / cell) * cell), abs(n - round(n / cell) * cell))
+
+    if len(sys.argv) > 3:
+        epsg = int(sys.argv[3])
+    else:
+        cands = candidates(P["lon0"])
+        res = sorted((residual(c), c) for c in cands)
+        epsg = res[0][1]
+        if res[0][0] > 0.5:
+            raise SystemExit(f"cannot tell which projection the map was built in (best EPSG:{epsg}, {res[0][0]:.2f} m off): "
+                             "pass the EPSG code as the third argument")
+    e, n = corner(epsg)
+    x0, y0 = round(e / cell) * cell, round(n / cell) * cell
+    print(f"origin {e:.2f},{n:.2f} -> {x0:.0f},{y0:.0f}  EPSG:{epsg}  {nx}x{ny} @ {cell} m")
+    with rasterio.open(out, "w", driver="GTiff", width=nx, height=ny, count=1, dtype="float32", crs=f"EPSG:{epsg}",
+                       transform=from_origin(x0 - cell / 2, y0 + (ny - 0.5) * cell, cell, cell), nodata=-999999.0,
+                       compress="deflate") as dst:
+        dst.write(h[::-1].astype("float32"), 1)
 
 
-def residual(code):
-    try:
-        e, n = corner(code)
-    except Exception:
-        return 1e9
-    if not (abs(e) < 1e8 and abs(n) < 1e8):
-        return 1e9
-    return max(abs(e - round(e / cell) * cell), abs(n - round(n / cell) * cell))
-
-
-if len(sys.argv) > 3:
-    epsg = int(sys.argv[3])
-else:
-    zone = int((P["lon0"] + 180) // 6) + 1
-    # a resort near a zone edge can have been built in the next zone (Telluride: USGS tiles in zone 12)
-    zones = [zone, zone - 1, zone + 1]
-    cands = ([26900 + z for z in zones if z <= 23] + [32600 + z for z in zones] + [25800 + z for z in zones]
-             + [2154, 2056, 3035, 31287])
-    res = sorted((residual(c), c) for c in cands)
-    epsg = res[0][1]
-    if res[0][0] > 0.5:
-        raise SystemExit(f"cannot tell which projection the map was built in (best EPSG:{epsg}, {res[0][0]:.2f} m off): "
-                         "pass the EPSG code as the third argument")
-e, n = corner(epsg)
-x0, y0 = round(e / cell) * cell, round(n / cell) * cell
-print(f"origin {e:.2f},{n:.2f} -> {x0:.0f},{y0:.0f}  EPSG:{epsg}  {nx}x{ny} @ {cell} m")
-with rasterio.open(out, "w", driver="GTiff", width=nx, height=ny, count=1, dtype="float32", crs=f"EPSG:{epsg}",
-                   transform=from_origin(x0 - cell / 2, y0 + (ny - 0.5) * cell, cell, cell), nodata=-999999.0,
-                   compress="deflate") as dst:
-    dst.write(h[::-1].astype("float32"), 1)
+if __name__ == "__main__":
+    main()

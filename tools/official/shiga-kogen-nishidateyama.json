@@ -8,12 +8,13 @@
   "西館山中級下部コース": 2,
   "西館山初級上部コース": 0,
   "西館山初級下部コース": 0,
-  "西館山高天ヶ原側ゲレンデ": 0
+  "西館山高天ヶ原側ゲレンデ": 2
  },
  "scheme": "colour",
  "map_names": {
   "ワールドカップコース(上部)": "ワールドカップ上部コース",
   "西館山初級コース(上部)": "西館山初級上部コース"
  },
- "notes": "Nishitateyama Gelende on our map (red) may be the green 西館山高天ヶ原側ゲレンデ: not paired, so it keeps the map's rating."
+ "notes": "西館山高天ヶ原側ゲレンデ (456207446) is red on the map of 2026-27 and beginner in the lift association's data: the harder level is taken.",
+ "source_check": "2026-12-27: every line compared with https://shigakogen.co.jp/winter/ (image_map.pdf, the map of 2026-27, made 2026-10-25): all levels agree"
 }

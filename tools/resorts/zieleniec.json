@@ -68,5 +68,7 @@
  ],
  "isolated_notes": {
   "Šerlich": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "way_tags": {"242898279": {"aerialway:detachable": "no"}},
+ "way_tags_note": "Winterpol Pomarańczowa Trójka: OpenStreetMap calls it detachable; it keeps the slow time on purpose (\"no\"): with the fast time some skiers are led over more ground above their level (trip count of 2026-12-25)"
 }

@@ -34,5 +34,37 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "drop_ways": {
+  "257209484": "not on the resort's course map and not in its typed lists of lifts and courses (inawashiro-minowa.com, read 24 Dec 2026)",
+  "257209488": "not on the resort's course map and not in its typed lists of lifts and courses (inawashiro-minowa.com, read 24 Dec 2026)",
+  "257209491": "not on the resort's course map and not in its typed lists of lifts and courses (inawashiro-minowa.com, read 24 Dec 2026)",
+  "257209493": "not on the resort's course map and not in its typed lists of lifts and courses (inawashiro-minowa.com, read 24 Dec 2026)",
+  "257209492": "not on the resort's course map and not in its typed lists of lifts and courses (inawashiro-minowa.com, read 24 Dec 2026)",
+  "257209496": "not on the resort's course map and not in its typed lists of lifts and courses (inawashiro-minowa.com, read 24 Dec 2026)",
+  "257209487": "the 450 m above the junction with マイウェイ, 1258 to 1164 m: the resort's own course page (www.inawashiro-minowa.com/gelande/, read 2026-12-27: 'リフト数 クワッド2基', lifts B and C; eight courses, 6 ＥＴ 640 m) gives E.T 640 m, the length of the part below the junction (617 m); its map shows only a clearing above, and the only ways into it came from the closed A lift",
+  "257209498": "the first 122 m, above the point where one joins from the C lift: its only way in came from F.W, which the closed A lift served; it begins 7 m above the top of the C lift and 142 m from it (2026-12-27)",
+  "257209515": "an unnamed 261 m link from the same point: its only way in came from F.W, which the closed A lift served; it begins 7 m above the top of the C lift and 142 m from it. It is not course 3 林間コース, which the resort gives as 150 m, 8 degrees on average and 15 at the steepest (www.inawashiro-minowa.com/gelande/, read 2026-12-27); this one is 261 m and 11 degrees on average"
+ },
+ "way_tags": {"257209486": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "C lift: 高速4人乗り (high-speed quad with hood) in the resort's own lift table (https://www.inawashiro-minowa.com/gelande/, read 2026-12-25); no ride time given",
+ "split_ways_note": "257209487 (E.T) is cut at its junction with マイウェイ, 2026-12-27; only the lower part is on the resort's own course page (www.inawashiro-minowa.com/gelande/, read 2026-12-27: 'リフト数 クワッド2基', lifts B and C; eight courses, 6 ＥＴ 640 m). 257209498 (メイプルストリート) is cut where one joins it from the C lift, 2026-12-27; the lower part, 597 m, is shown",
+ "split_ways": {
+  "257209487": [
+   [
+    140.262099,
+    37.650101
+   ],
+   "E.T",
+   "E.T"
+  ],
+  "257209498": [
+   [
+    140.268081,
+    37.653548
+   ],
+   "メイプルストリート",
+   "メイプルストリート"
+  ]
  }
 }

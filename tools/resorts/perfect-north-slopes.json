@@ -42,5 +42,6 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
- }
+ },
+ "align_note": "Whole-map shift tried and not used, 2026-12-22 (tools/align_trails.py, NAIP photos): on the lines OpenStreetMap redrew on 2026-12-10, 0.479 of the run points lie on open ground with no shift and 0.572 at 12 m west and 12 m south, but run by run 10 lines score better and 12 worse, so the two signals disagree and the lines stay as OpenStreetMap has them."
 }

@@ -1,9 +1,10 @@
 {
- "source": "Mount St. Louis Moonstone 2025 trail guide, skimap.org/skimaps/view/36396: the printed TRAILS list with its symbols",
- "fetched": "2026-11-24",
+ "source": "Mount St. Louis Moonstone 2026-27 trail guide from the resort's site (mountstlouis.com/pdf/MSLM-Trail-Guide-26-27.pdf): the printed TRAILS list (1 to 37) with its symbols; earlier read from the 2025 guide (skimap.org 36396)",
+ "fetched": "2026-12-22",
  "runs": {
   "Adventure Run": 2,
   "Big Lonely": 0,
+  "Butternut Slope": 0,
   "Crescent Run": 0,
   "Drifter": 0,
   "East Peak Run": 2,
@@ -49,6 +50,7 @@
  },
  "lifts": [
   "Adventure 8 Express",
+  "Butternut Carpet Lift",
   "Elfriede Huter 6 Express",
   "Gentle Ben Triple",
   "Josl Huter 6 Express",
@@ -58,5 +60,8 @@
   "Promenade 6 Express",
   "Summit6 Express",
   "Sundance Quad"
+ ],
+ "notes": [
+  "2026-12-22: the 2026-27 guide gives the same symbol for every run listed before, and adds 37 Butternut Slope (green) with the Butternut Carpet Lift (J), in a new beginner area between the two bases. 'Yodler Mountain' is not in the new list (kept from the 2025 guide, blue like Yodler)."
  ]
 }

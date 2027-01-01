@@ -1,0 +1,34 @@
+{
+ "id": "areal-kycerka",
+ "name": "Ski areál Kyčerka",
+ "trail_map": {
+  "season": null,
+  "year": null,
+  "source": "the resort's own page (https://www.resortkycerka.cz/ski-areal-kycerka/, read 2026-12-23): 2480 m of runs, of which 1385 m blue and 1095 m red. robots.txt leaves it open. The run map on www.skiarealkycerka.cz is a picture on a host whose robots.txt answers 403, so it was not opened",
+  "url": null,
+  "skimap_area": "14142",
+  "skimap_map": null,
+  "read_on": "2026-12-23"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "the resort's own page (https://www.resortkycerka.cz/ski-areal-kycerka/, read 2026-12-23): 2480 m of runs, of which 1385 m blue and 1095 m red. robots.txt leaves it open. The run map on www.skiarealkycerka.cz is a picture on a host whose robots.txt answers 403, so it was not opened",
+  "fetched": "2026-12-23"
+ },
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": null
+ },
+ "hand_check": {
+  "date": "2026-12-26",
+  "note": "Partly checked (#837): the lengths per level against the resort's own totals; its map could not be read. See tools/bulk/full-checks-zb.md."
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

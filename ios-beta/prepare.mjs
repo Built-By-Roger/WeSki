@@ -13,6 +13,19 @@ const main = 'src/main.js';
 const host = readFileSync('wrangler.assets.jsonc', 'utf8').match(/"routes":\s*\[\{\s*"pattern":\s*"([^"]+)"/)?.[1];
 if (!host || !/^[a-z0-9.-]+$/i.test(host)) throw Error('Review the live address in wrangler.assets.jsonc "routes": a bare host name is needed');
 replace('ios-beta/native.js',"export const server = 'written by prepare.mjs';",`export const server = 'https://${host}';`);
+// the Google client the iPhone app is built for (its address scheme goes into Info.plist, ios-beta/configure.py)
+const googleIos = readFileSync('wrangler.assets.jsonc', 'utf8').match(/"GOOGLE_IOS_CLIENT_ID":\s*"([^"]*)"/)?.[1] ?? '';
+if (!/^[a-z0-9.-]*$/i.test(googleIos)) throw Error('Review GOOGLE_IOS_CLIENT_ID in wrangler.assets.jsonc');
+replace('ios-beta/native.js', "const googleIosBuilt = 'written by prepare.mjs';", `const googleIosBuilt = '${googleIos}';`);
+// Powder alerts as notifications (#1057, docs/POWDER_ALERTS.md): only when an owner has switched PHONE_PUSH on. The plugin is an
+// optional dependency, which Capacitor leaves out of the app; here it joins the ones it builds in.
+if (process.env.PHONE_PUSH === 'on') {
+  replace('ios-beta/native.js', "const pushBuilt = 'written by prepare.mjs';", "const pushBuilt = 'on';");
+  const edit = (path, change) => { const data = JSON.parse(readFileSync(path, 'utf8')); change(data); writeFileSync(path, JSON.stringify(data, null, 2) + '\n'); };
+  edit('ios-beta/package.json', (p) => { Object.assign(p.dependencies, p.optionalDependencies); delete p.optionalDependencies; });
+  // a message that arrives while the app is open shows as well
+  edit('ios-beta/capacitor.config.json', (c) => { c.plugins.PushNotifications = { presentationOptions: ['banner', 'list', 'sound'] }; });
+}
 replace(main,"import { Locator } from './location.js';","import { PhoneLocator as Locator } from '../ios-beta/native.js';");
 replace(main,'function renderChrome() {','function renderChrome() {\n  S.loc?.setBackground(Boolean(S.session || S.sharing || S.nav));');
 replace(main,'if (S.testMode) S.loc.setSim(true);','S.loc.onNotice = (m) => toast(m, 9000);\n    if (S.testMode) S.loc.setSim(true);');

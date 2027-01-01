@@ -36,5 +36,9 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "drop_ways": {
+  "158025467": "not on the resort's plan and not in its typed list of lifts (laskowa-ski.pl, both read 24 Dec 2026)",
+  "158025302": "not on the resort's plan and not in its typed list of lifts (laskowa-ski.pl, both read 24 Dec 2026)"
  }
 }

@@ -44,7 +44,8 @@ Breckenridge (Peaks 7 and 8).
 
 Ratings follow local convention (`src/rating.js`): green circle / blue square / black diamond in North America; green,
 blue, red and black pistes plus yellow freeride routes in Europe and Japan, where lifts are drawn in slate because red is
-a piste colour. Each resort has a treeline, above which open ground is drawn as snow and rock instead of forest.
+a piste colour. Each resort has a treeline, above which open ground is drawn as snow and rock instead of forest. How the ground
+is painted (snow, rock, forest, lakes): "The landscape" in `docs/VISUALS_PLAN.md`.
 
 Ratings are checked against each resort's own published list: `python3 tools/official_ratings.py check <id>` compares
 the map with `tools/official/<id>.json`, and the zones step applies that file on every build, so the resort's rating
@@ -95,6 +96,10 @@ penalty. A cut-across is at most 70 m, is scaled by the side slope, and is dropp
 5 m from an even grade or falls away steeper than 25%. A step or two (2 m of climb) steeper than the cut-off is always
 allowed to reach a junction. The app knows terrain only, not trees, ropes or signs.
 
+A `Router` keeps what a move costs for each limit and uphill setting (`_costs`), because a loaded map does not change: a
+change to a run's level, a height or the graph needs a new `Router`. A search stops once nothing still open can beat an
+arrival it has, and with a climb limit it drops ways that can no longer keep it (`_left`). None of this changes an answer.
+
 Walking links and hikes count too: a walk uphill takes 6 seconds more per metre climbed, its climb is part of the
 route's total, and it counts toward the "Total climb per route" limit. The search takes the quickest route when that is
 within the limit, and otherwise looks for the quickest one that is, even where a quicker way to a junction along it
@@ -102,9 +107,59 @@ climbs more. When no route keeps within the limit (hike-to terrain, a lodge up a
 the routes that climb least, so one unavoidable walk never opens the way to more climbing elsewhere; the steps show
 the climb.
 
+**Riding down or skiing (#803).** A route that rides a gondola or cable car down (one the config or OpenStreetMap
+marks as also carrying people down, #801) is swapped for a way on snow when that way is at most five minutes slower
+(`RIDE_DOWN_SAVE`), has no more ground above the skier's limit, nothing of a harder kind and no more climbing
+(`Router._onSnow`). A skier who can ski down at their level skis; a beginner with no way down at their level keeps the
+ride. Someone already riding the lift down is not sent off it. Lift steps ridden down carry `down`.
+
 In the steps list, pieces in a row with the same name are one step only while they have the same colour and count as
 the same level; a harder piece is its own step, so its "above your limit" warning and colour are never folded into an
-easier one, and a step above the limit is never dropped as too short.
+easier one, and a step above the limit is never dropped as too short. A route that ends on a place whose easiest way on
+to a lift (with the same limit, closures and uphill setting, `Router.wayOn`) is above the limit says so before the start,
+with the metres and the runs, and the voice says it once (#665). Before it warns, it asks once more for a way that stays
+inside the limit, however long, but with at most 10 m of climbing and 100 m on foot. Less than 10 m above the limit is no warning, riding a two-way chair down is no way on (unless it is nearly level; the runs to one are still named when nothing else is left), and
+the warning stays on screen at the destination; it is asked again only when the destination, the limit
+or the closures change. When no lift can be reached at all (a run that ends in a valley, say) it says that instead, with
+the reason `Router.whyNoWayOn` finds: closures alone, the skier's settings (perhaps with closures), or the map itself.
+
+**Steep walks.** A walk inside a route is measured along its line (`Router._steepOn`, steepest 30 m, up or down, walks of
+20 m and more). From 30 degrees on, or 25 with a green limit, the step says so in the list and aloud: "steep walk" when
+the steep part lies on a straight link the build made up, "may be steep in places" when it lies on a mapped path only,
+because the heights beside a building or a road cut can deceive. No way is refused or changed for it.
+
+**Ski joins (#657).** Where a run stops short of the next run or lift, the build adds a straight "ski join" (graph
+edge `k: 'x'`). Directions measure each join on the terrain along its whole line (`Router._joinProfile`: height every
+5 m, climb each way, steepest 30 m as `tools/steepness.py` measures a run) and never treat it as a listed run:
+
+- A join that climbs more than 5 m the way it is travelled is walked (a walk step, drawn as walking, 6 s per metre
+  climbed); one that climbs more than 40 m is not used. How it falls the way it is travelled still counts like any
+  other join's steepness below (`joinLevelOf`); a steep climb on foot does not make it harder.
+- A join no steeper (steepest 30 m) than a run at either end, or one filling a gap in a single run's line (the same
+  run at both ends), counts as that run's level, the easiest such run.
+  One steeper than every run it links is rated by its own steepness: up to 25° the easiest level (green, or blue on
+  a European map), 35° the next, 45° the third, steeper the hardest (`JOIN_DEG`; 20/30/38 cut off a green run at La
+  Clusaz in the comparison). Such a join longer than 100 m above the skier's limit is left out for that skier. Any other
+  join above the limit (a short one where a lift ends beside its run, or one rated like its runs) is used only when
+  nothing else works, costed like a run above the limit, and the route's "above your limit" warning names it "a link
+  off the marked runs". The comparison showed why: at Telluride a 72 m join as steep as the blue runs at both ends was
+  the only way on for a green skier already sent down those blues; at Sölden a 53 m join of 21° on green run 50
+  is no steeper than run 50 itself; and at SkiWelt the 79 m join from the top of Tellerlift Salvista to its practice
+  slope reads 28° on the terrain but is the only way down from that practice lift (hence 100 m, not 50 m).
+- The warning about a join comes sooner than its cost: it is told as the easiest level only up to 18°, the next up to 25°,
+  the third up to 35° (`JOIN_TELL_DEG`). These limits change no way: used for choosing the way, they took it from 28 of
+  about 199,000 trips. The warning keeps the name of the level by `JOIN_DEG`; when that is inside the limit it says
+  "a steep link off the marked runs", without a level.
+- The join a skier, a friend or a pin is on is never left out, whatever its length or climb: the route uses it with the
+  "above your limit" warning (`here` in `leg`).
+- A run above the limit that a route only touches (under 1 m) is no step and gives no warning.
+- Comparison on the 120 busiest mountains (`tools/bulk/hand-check-priority.md`), every lift top to every lift bottom
+  at all four limits, 658,471 routes: see the PR for #657.
+- A join of 50 m or more, or one above the limit, is its own step: "Link 200 m off the marked runs", spoken the same
+  way. Shorter ones are folded into the step before, as they were.
+- Without terrain (some tests) joins behave as before.
+- The map build measures its joins by the same rule (`tools/ski_joins.py`): it leaves out those directions never use, and the
+  score card lists the long, steep and climbing ones. A wrong one is taken out with `drop_links` (`docs/MAP_CONFIG.md`).
 
 ## Building a resort by hand
 
@@ -113,11 +168,12 @@ easier one, and a step above the limit is never dropped as too short.
 1. Write `tools/resorts/<id>.json`: `id`, `name`, `region`, `tz`, `area_name` (the name of the resort's
    `landuse=winter_sports` area in OpenStreetMap, used to keep neighbouring ski areas out), optional
    `slow_zone_trails`, `parks`, `parks_between`, `two_way_lifts`, `skip_pois`, `poi_names` ({OpenStreetMap name: the resort's spelling}
-   for misspelled places; since 2026-12-15 a named building that carries a lift's name is left out as a place: it is
+   for misspelled places, `poi_kinds` ({name on our map: "food", ...}) for a restaurant OpenStreetMap has only as a named
+   building; since 2026-12-15 a named building that carries a lift's name is left out as a place: it is
    the lift's station), `zones_source`, `rename` (name
    corrections), `base_link` (how far apart two lift bases may be and still be one base area), `isolated_lifts` (a
    village tow that really is not connected), `building_range`, `poi_range` (keep only places this close to the skiing,
-   for resort towns), `dem_only` (drop what the elevation model does not cover), `extra_lifts` (railways and funiculars
+   for resort towns), `dem_only` (drop what the elevation model does not cover), `extra_lifts` (railways, and funiculars the resort's lift list does not bring in by itself,
    used as lifts: station `[lon, lat]` points, `kind` train/funicular and `rail: true` to follow the mapped track),
    `links` (hand-made joins: a summit tunnel between stations, a lift top to a trail, or `"trail:Name"` first for a run
    that stops short of a lift base), `cell` (terrain grid spacing; chosen automatically for very large resorts).

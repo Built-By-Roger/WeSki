@@ -2,7 +2,7 @@
  "checked": "2026-12-13",
  "note": "problems tools/check_connections.py lists for this mountain that are known and left, with the reason; tests/connections.test.js fails on any other",
  "unreachable": {
-  "Bøygen": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"
+  "Bøygen": "no way: its top is joined only to the unnamed way 93306390, which OpenStreetMap marks as backcountry, so it is hidden; at the next rebuild show that way with keep_ways (looked at 2026-12-23)"
  },
  "dead_end": {},
  "outside_core": {},

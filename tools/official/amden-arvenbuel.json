@@ -1,0 +1,33 @@
+{
+ "source": "the tourist office's own winter panorama of 11/2023 (www.amden-weesen.ch/en/winter/skiing-amden), read 2026-12-23 and again blind 2026-12-24; robots.txt leaves it open; www.arvenbuel.ch names Claude in robots.txt and was not opened",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "422718882": 1,
+  "422718876": 2,
+  "422718877": 2,
+  "422718878": 2,
+  "422718879": 1,
+  "422718880": 2,
+  "422718881": 2,
+  "422718883": 1,
+  "422718884": 1,
+  "422718885": 1,
+  "422718886": 1
+ },
+ "way_ratings_note": "read by place on a true plan by two readers, the second blind, 2026-12-24",
+ "runs_note": "Three runs at the Sell lift red, the runs of the Arven and Leistkamm lifts blue. 422718880 and 422718881 are red at the Sell end and blue from the junction to Arven; the lines are not cut there, so they stay red",
+ "changes": [
+  {
+   "run": "",
+   "way": "422718879",
+   "from": 2,
+   "to": 1,
+   "source": "the tourist office's own winter panorama of 11/2023 (www.amden-weesen.ch/en/winter/skiing-amden), read 2026-12-23 and again blind 2026-12-24; robots.txt leaves it open; www.arvenbuel.ch names Claude in robots.txt and was not opened",
+   "date": "2026-12-24",
+   "method": "read by place on a true plan by two readers, the second blind: the main run of the Arven lift is blue"
+  }
+ ],
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own panorama of 11/2023 (www.amden-weesen.ch, read 2026-12-26); every level is the same or harder on ours. No rescue number found"
+}

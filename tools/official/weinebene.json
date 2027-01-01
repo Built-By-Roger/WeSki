@@ -1,12 +1,36 @@
 {
- "source": "resort interactive piste map (winter.intermaps.com/weinebene), lift-named pistes matched to the map's names",
- "fetched": "2026-12-15",
+ "source": "Weinebene's own piste map (www.weinebene.at, images/weinebene/piste_karte.jpg, on its page Pistenzauber; undated, key: black difficult, red medium, blue easy), read 2026-12-22 by position on a true plan against the lifts. Replaces the Intermaps view used before",
+ "fetched": "2026-12-22",
  "runs": {
   "Babylift": 1,
   "Göslerlift II": 1,
   "Schneeloch I": 3,
   "Schneeloch II": 3,
-  "Weinofen": 1
+  "Weinofen": 1,
+  "Waldabfahrt": 2,
+  "Standardabf. I": 2,
+  "Standardabf. II": 2,
+  "Rennstrecke I": 2,
+  "Rennstrecke II": 2,
+  "Parkplatz": 1,
+  "Verbindung Göslerhütte": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "51379756": 2,
+  "51380759": 1
+ },
+ "runs_note": "The map prints no run names: the names are OpenStreetMap's, placed on the map by lift and order. Göslerlift I is red at the top (51379756) and blue below (51380759). The map draws the lower half of both Schneeloch runs red; they stay black throughout. It draws Pabstwiesn and Verbindung Göslerlift blue; they keep their red (harder, one undated source)",
+ "not_on_list": {
+  "51379334": "nothing in this file shows that the resort uses this name; the entry only carries the rating",
+  "51379396": "nothing in this file shows that the resort uses this name; the entry only carries the rating",
+  "51379411": "nothing in this file shows that the resort uses this name; the entry only carries the rating",
+  "51379737": "nothing in this file shows that the resort uses this name; the entry only carries the rating",
+  "319574920": "nothing in this file shows that the resort uses this name; the entry only carries the rating",
+  "51381012": "nothing in this file shows that the resort uses this name; the entry only carries the rating",
+  "319466147": "nothing in this file shows that the resort uses this name; the entry only carries the rating",
+  "51380402": "nothing in this file shows that the resort uses this name; the entry only carries the rating"
+ },
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 477261170 is not on the map; the upper part of 319574920 across the Göslerlift is not on it either, its lower part is blue",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map (www.weinebene.at, piste_karte.jpg, read 2026-12-26); every level is the same or harder on ours. Hidden: 477261170. The upper part of Verbindung Göslerhütte (319574920) is not drawn; it stays shown because its lower part is. Not on ours: the green Snowpark run and the blue links to the car park and the Hüttendorf. No rescue number found"
 }

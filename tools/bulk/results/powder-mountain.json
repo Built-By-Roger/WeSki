@@ -1,18 +1,18 @@
 {
  "id": "powder-mountain",
  "reachable": [
-  226,
-  229
+  234,
+  237
  ],
- "auto_joins": 18,
+ "auto_joins": 22,
  "rule_joins": [],
  "stuck_lift_ends": [],
- "climbing_runs": 3,
+ "climbing_runs": 2,
  "raised": 0,
  "official": [
-  133,
-  211,
-  0
+  147,
+  246,
+  2
  ],
  "terrain_res": 1,
  "terrain_shares": {
@@ -20,8 +20,8 @@
  },
  "notes": [],
  "failed": null,
- "built": "2026-11-24",
+ "built": "2026-12-20",
  "first_build_seconds": 206,
  "rebuild_seconds": 34,
- "seconds": 29
+ "seconds": 35
 }

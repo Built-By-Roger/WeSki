@@ -44,6 +44,16 @@
   "skimap": "1115",
   "web": "https://www.theremarkables.co.nz/"
  },
+ "way_tags": {
+  "297323779": {
+   "aerialway:detachable": "yes"
+  }
+ },
+ "way_tags_note": "by name only, no speed or ride time is published: the resort's 2026 trail map prints CURVEY BASIN EXPRESS (https://www.theremarkables.co.nz/mountain-info, read 2026-12-25)",
+ "way_names": {
+  "1300637875": "Upper White Water"
+ },
+ "way_names_note": "by place on the resort's 2026 trail map (https://www.theremarkables.co.nz/mountain-info, read 2026-12-25), the same reading as in tools/official/the-remarkables.json",
  "area_name": "The Remarkables Ski Area",
  "area_buffer": 300,
  "terrain_source": "cog (other 100%)",

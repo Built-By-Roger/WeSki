@@ -1,0 +1,40 @@
+{
+ "id": "schweitzer-mountain",
+ "name": "Schweitzer Mountain",
+ "trail_map": {
+  "season": "2025-26",
+  "year": 2025,
+  "source": "Schweitzer 2025-26 winter trail maps (front and Outback Bowl, James Niehues) and the resort's live status feed (mtnpowder 168); no 2026-27 map published",
+  "url": "https://www.schweitzer.com/mountain-info/maps",
+  "skimap_area": "476",
+  "skimap_map": null,
+  "read_on": "2026-12-22"
+ },
+ "feed": [
+  {
+   "kind": "mtnpowder",
+   "id": "168",
+   "read_on": "2026-12-22"
+  }
+ ],
+ "ratings": {
+  "source": "Schweitzer's own lift and trail status (schweitzer.com/mountain-info/mountain-report, fed by mtnpowder.com resortId 168; read 2026-12-22, feed updated 2026-12-21) and the resort's 2025-26 trail maps by James Niehues, front side (Schweitzer Bowl, schweitzer.com, letter size 3300 px) and back side (Ou",
+  "fetched": "2026-12-22"
+ },
+ "osm": {
+  "built": "2026-12-22"
+ },
+ "terrain": {
+  "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"
+ },
+ "aerial": {
+  "date": "2026-12-22",
+  "source": "naip"
+ },
+ "hand_check": {
+  "date": "2026-12-22",
+  "note": "0 ratings different between the feed, the printed maps and our map; D Chute kept double black; Misfortune and North Ridge drawn approximately; 9 more Outback Bowl runs explained (glades probably under OpenStreetMap names); aerial photos (NAIP): nothing off by more than 15 m"
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

@@ -1,6 +1,6 @@
 {
- "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15; and the resort's 2026-27 plan des pistes PDF (MICMAP, hmvt.download/VC_SEM/SEM-VC-Plan-des-pistes.pdf, dated 2026-11-09, linked from valcenis.com) read by eye 2026-12-22, harder colour where two differ",
+ "fetched": "2026-12-22",
  "runs": {
   "Alpages": 1,
   "Ancolie": 0,
@@ -51,7 +51,59 @@
   "Traverse": 1,
   "Vers le Mont Cenis": 3,
   "Villeneuve": 0,
-  "vers la berche": 2
+  "vers la berche": 2,
+  "Sanglier": 1,
+  "Cembros": 1,
+  "Cugne": 1,
+  "Lac": 1,
+  "Stade": 3,
+  "Aigle": 3,
+  "Marmotte": 1,
+  "Hermine": 0,
+  "Blanchot": 0,
+  "Aumone": 0,
+  "Pont Noir": 1,
+  "Marmottons": 0
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "map_names": {
+  "Sangliers": "Sanglier"
+ },
+ "changes": [
+  {
+   "run": "Sangliers",
+   "from": 2,
+   "to": 1,
+   "way": "243513853",
+   "source": "Val Cenis plan des pistes 2026-27 (MICMAP, hmvt.download/VC_SEM/SEM-VC-Plan-des-pistes.pdf, dated 2026-11-09, linked from valcenis.com): Sanglier drawn blue",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 1,
+    "by": "independent reader agent given only the map crop and legend (blue, about 95% sure)",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "La Forestière",
+   "from": 1,
+   "to": 2,
+   "way": "1419355002",
+   "source": "Val Cenis plan des pistes 2026-27: red Bois des coqs runs on this 182 m stretch of La Forestière; the shared stretch takes the harder of the two (build rule for a run drawn on another run)",
+   "date": "2026-12-22",
+   "method": "shared stretch"
+  }
+ ],
+ "hide": {
+  "Le lac": {
+   "reason": "ski route from the Met summit down to the Col du Mont Cenis: the resort's map draws no run there",
+   "sources": [
+    "Val Cenis plan des pistes 2026-27 (MICMAP, hmvt.download/VC_SEM/SEM-VC-Plan-des-pistes.pdf, dated 2026-11-09, linked from valcenis.com)",
+    "the resort's piste map on skimap.org, read 2026-12-15"
+   ],
+   "kind": "not_on_map"
+  }
+ },
+ "runs_note": "Grand Coin is red in OpenStreetMap; the 2026-27 map's small 'Grand coin' label sits on a blue line beside red Petite Combe, too unclear to make it easier (second reader 70%): kept red. Quebecoise kept blue (the map's label is between a blue and a green line)."
 }

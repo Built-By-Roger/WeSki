@@ -37,5 +37,10 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "28350413": "Sølv Ekspressen",
+  "377440326": "Familieheisen"
+ },
+ "lift_names_source": "the resort's status page (www.skimore.no, Kongsberg), read 2026-12-24; the two long T-bars, Ener and Tre'er, are not told apart"
 }

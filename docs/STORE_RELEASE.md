@@ -14,7 +14,7 @@ Cloudflare secrets, and into the stores' own review-notes boxes.
 | | iPhone | Android |
 | --- | --- | --- |
 | App builds on every published release | yes, to TestFlight | yes, a test file; the Play Store file once the upload key exists |
-| Version people see in the store | 1.2.1 (`CFBundleShortVersionString` in `ios-beta/configure.py`) | 1.2.1 (`VERSION_NAME` in `ios-beta/configure_android.py`) |
+| Version of a build | the release tag's number: `v1.4.0` gives 1.4.0 | the same |
 | Buying passes | Apple in-app purchases (not yet tried on a real iPhone) | Google Play billing, built 2026-12-01 (not yet tried on a real phone; needs step 7 below) |
 | Restore purchases, manage subscription | yes | yes |
 | Delete my account in the app | yes | yes (same screen) |
@@ -23,10 +23,43 @@ Cloudflare secrets, and into the stores' own review-notes boxes.
 
 ## Version numbers
 
-Both stores show the same version, 1.2.1 since 2026-12-17 (#548). Raise it in both files together, in a pull request,
-before the release that should carry it: `CFBundleShortVersionString` in `ios-beta/configure.py` and `VERSION_NAME` in
-`ios-beta/configure_android.py`. The build number underneath (`CFBundleVersion`, Android's `versionCode`) is set by
-the workflow from the run number and rises on every build by itself. The release tags (`v1.2.0` and so on) are numbered separately.
+Both apps take their version from the release tag (#1029): the release `v1.4.0` builds version 1.4.0 of each. There is no
+number to edit, except on an urgent fix branched from `v.1.3.0` (below). The build numbers go up by themselves.
+
+- **A hand run on `main`** (or on another branch) has no tag of its own and uses the highest version among the tags. The older tag
+  `v.1.3.0` counts as 1.3.0.
+- **Apple closes a version once it is approved.** After that not even a new build number gets another upload of it into
+  TestFlight ([the v1.2.3 run](https://github.com/Built-By-Roger/WeSki/actions/runs/50413490323) failed that way: it still
+  packaged 1.2.2). So once Apple has approved the newest release's version, a hand run of **iPhone beta** on `main` builds but its
+  upload is refused: publish the next release, with a higher number, to get a new build to testers. Rerunning a failed
+  job keeps the same version.
+- **A mistyped tag** stops both builds before they start ("Version numbers" in `docs/DEVELOPMENT_PROCESS.md`).
+- The apps of release `v.1.3.0` were built as 1.2.3, before this rule. The first release after it must be higher than 1.3.0.
+- **An urgent fix branched from `v.1.3.0`** still uses the old rules. Bring the change of #1029 into that branch first, or its
+  apps are built as 1.2.3 and a mistyped tag is not refused.
+
+## The Mac that builds the iPhone app
+
+A release builds on GitHub's `xcode-27` Mac, which has the iOS 27 SDK (Apple's building kit for that iOS version). When none is
+free, a second run starts by itself on a spare, `macos-26-intel` (#1076; what you see then is under "Publishing a release" in
+`docs/DEVELOPMENT_PROCESS.md`). A run by hand can also choose `macos-26` or `macos-26-intel` from the start (#1048).
+
+**Why an Intel Mac:** `xcode-27` and `macos-26` both have Apple's own chip, and GitHub runs short of those together: on 2026-12-30
+one run got no `xcode-27` and the next no `macos-26`. The Intel Macs are a separate stock, also free for us. The app that comes out is the same kind of iPhone app.
+There is a report of `macos-26-intel` freezing in about 1 to 2 of 100 jobs
+([runner-images #15596](https://github.com/actions/runner-images/issues/15596)). A frozen build fails and is not tried again. It can hold up
+the next build for up to an hour before GitHub stops it: cancel the run by hand when nothing moves for a long time.
+
+On `macos-26-intel` the test launch on the iPhone Simulator is skipped, because it is too slow there (still running after 18
+minutes, against 8 to 14 on `xcode-27`). So the first install from TestFlight is the first time that build is opened.
+
+**From April 2027 Apple only accepts uploads built with the iOS 27 SDK (#453).** Before then, either GitHub has put that SDK on
+`macos-26-intel` (the step "Build for iPhone" prints the Xcode version), or the spare must go: it would build the app
+and Apple would refuse it. Expect the second: GitHub has Xcode 27 only on Macs with Apple's chip (2026-12-30), and
+[has said](https://github.blog/changelog/2025-09-19-github-actions-macos-13-runner-image-is-closing-down/) that its Intel Macs end
+in autumn 2027. The same limit holds for `macos-26` in a run by hand. The spare is set in `tools/ios_mac.mjs` (`SPARE`), which the job "check-mac" in
+`.github/workflows/ios-beta.yml` runs; the choice for a run by hand is in that file too. The larger Macs (`-large`, `-xlarge`) cost money
+and are not used.
 
 ## What's New text (both stores)
 
@@ -126,7 +159,7 @@ THE MOUNTAIN IN 3D
 SKI WITH YOUR CREW
 • Create a group and share a short code
 • See everyone live on the map
-• Set a meeting point and get directions to it, or to a friend, while the group's creator has a pass
+• Set a meeting point and get directions to it, or to a friend
 • Dress your rider: costumes, hats, goggles and colours your friends see on the map
 
 DIRECTIONS THAT FIT YOU
@@ -148,7 +181,7 @@ SAFETY
 • SkiWithMe is a guide. Always follow the resort's signs, closures and ski patrol.
 
 FREE AND PASS
-The map, your position, groups you join, the weather and the emergency button are free, and so are directions to your group's meeting point and friends while the group's creator has a pass. A SkiWithMe Pass adds directions, creating groups, the full forecast, offline downloads and your earlier ski days: Day, Week, Season or Crew Season (four people). Season and Crew Season renew every year until cancelled.
+The map, your position, groups, all your saved ski days with replays, a 6-day ski forecast for any mountain, the weather, directions anywhere on the mountain and the emergency button are free. A SkiWithMe Pass adds spoken directions, costumes, the full forecast and offline downloads: Day, Week, Season or Crew Season (six people). Season and Crew Season renew every year until cancelled.
 
 Terms: https://skiwithme.builtbyroger.app/legal/terms
 Privacy: https://skiwithme.builtbyroger.app/legal/privacy
@@ -230,11 +263,11 @@ under privacy laws as linked. Apple asks one answer per data type, so a type is 
 | Data type | Linked | Purposes | Tracking | What it is |
 | --- | --- | --- | --- | --- |
 | Name | Yes | App Functionality | No | the optional group display name, held in the group's room with the member number, and with a signed-in account (#488) |
-| Email Address | Yes | App Functionality | No | the account; crew members' emails |
+| Email Address | Yes | App Functionality | No | the account (including the address Apple or Google confirms at sign-in, #625); crew members' emails |
 | Precise Location | Yes | App Functionality, Analytics | No | group positions and meeting points (linked: held with the display name); map-mistake report spots; map help and lift waits (anonymous counts) |
 | Other User Content | Yes | App Functionality, Analytics | No | meeting-point names (held with the setter's display name), map-mistake notes, "How was it?" answers, the rider look and colour kept with a signed-in account (#488) |
 | Other Data Types | Yes | App Functionality | No | the settings that follow a signed-in account (#488): language, units, display and route choices, the map-help and lift-wait switches; the "battery low" flag shown to the group (#552, held with the position; on by default, switchable off) |
-| User ID | Yes | App Functionality | No | account id, App Store account token, the group member number |
+| User ID | Yes | App Functionality | No | account id, App Store account token, the group member number, the Apple or Google account number from Sign in with Apple or Google (#625) |
 | Device ID | No | App Functionality | No | the random install id sent with map-mistake reports, hashed per mountain |
 | Purchase History | Yes | App Functionality | No | passes, dates, Apple and Google ids |
 | Crash Data | No | App Functionality | No | app error notes (#317): the error text and top stack lines, screen, app version and mountain, scrubbed, kept as counts for 30 days |
@@ -245,6 +278,10 @@ stays on the phone), Coarse Location, Contacts, Product Interaction, Performance
 and Advertising Data. The app has no analytics, crash, advertising or push SDK: the error notes are sent by the app's
 own code to our own server. `ios-beta/PrivacyInfo.xcprivacy` (the
 app's privacy manifest) says the same: change both together.
+
+**Strava (#1056), only once it is switched on** (`docs/STRAVA_AND_HEALTH.md`): Apple, tick Fitness (linked, App Functionality, no
+tracking) and add it to `ios-beta/PrivacyInfo.xcprivacy` and its test; Google, Health and fitness → Physical activity, collected, processed
+ephemerally, optional; sending it on to Strava is a transfer the user starts. **Apple Health** changes no answer: it stays on the phone.
 
 Phone backups (`docs/PRIVACY_DATA.md`, "Phone backups") are the skier's own iCloud or Google backup and are not data we collect: no answer changes for them.
 
@@ -261,6 +298,12 @@ Shared with third parties: none (a position shown to the group the skier chose t
 is a transfer the user starts and expects, which Google does not count as sharing). Optional for the user: Name, Location
 (only with a group, a report or map help) and Other user-generated content. Crash logs are not optional (there is no
 switch for the error notes).
+
+**When notifications are switched on** (#1057, `docs/POWDER_ALERTS.md`; not before): Apple: Device ID becomes **Linked: Yes** (the
+notification address is kept with the signed-in device), still App Functionality, no tracking; Other Data Types also covers the picked mountains and the
+amount of snow. Change `NSPrivacyCollectedDataTypeLinked` of DeviceID in `ios-beta/PrivacyInfo.xcprivacy` to true in the same
+release. Google: Device or other IDs and Other actions also cover it (optional); Apple and Google deliver as our service providers,
+so "shared" stays none. "No push SDK" above then no longer holds for Android (Firebase Cloud Messaging, without Analytics).
 
 - **Tracking (Apple) / data shared with third parties for advertising (Google):** No. No ads, nothing sold.
 - **Encrypted in transit:** Yes. **Can people ask for deletion:** Yes: in the app (More → account → Delete my account)
@@ -325,6 +368,12 @@ Purchases: the SkiWithMe Pass (Day, Week, Season, Crew Season) is sold with In-A
    "Environments: Read and write"), then Actions → "Android upload key (one time)" → Run workflow. Afterwards the token can be deleted.
 3. **Get the Play Store file:** Actions → "Android beta" → Run workflow → when it finishes, download "SkiWithMe-android"
    and unzip it: `SkiWithMe-play.aab` is the file for Google.
+   The file is shrunk by R8 (#1090): Google Play asks for it from February 15, 2027 of apps with more than 10 MB of code
+   (ours had 11.4 MB, about 2.6 MB shrunk). `ios-beta/check_dex.py` stops a build with less than Google's 25% optimized, shrunk
+   and obfuscated. The emulated phone starts the shrunk app too, signed with the test key, and `ios-beta/plugin_test.mjs`
+   compares every native plugin's answers with the unshrunk one's: add a new plugin to its list. Buying, signing in and
+   the share sheet need a person, so try those from Internal testing. `SkiWithMe-mapping.txt` in the same download turns the names
+   in a crash report back; Google gets it inside the `.aab`.
 4. **Internal testing:** Play Console → Testing → Internal testing → Create new release → let Google manage the app
    signing key (the default) → upload the `.aab` → add testers' Google emails → share the opt-in link and install from
    the Play Store on an Android phone. Internal testing needs no review.
@@ -335,10 +384,10 @@ Purchases: the SkiWithMe Pass (Day, Week, Season, Crew Season) is sold with In-A
 7. **Passes.** Google only lets products be created after a file with billing in it has been uploaded (step 4), and
    after a payments profile exists (Play Console → Setup → Payments profile).
    1. **Two one-time products** (Monetize → Products → One-time products). Product ids exactly `day_pass` and
-      `week_pass`; names "Day Pass" and "Week Pass"; prices $2.99 and $5.99; activate each.
+      `week_pass`; names "Day Pass" and "Week Pass"; prices $1.99 and $3.99; activate each.
    2. **Two subscriptions** (Monetize → Products → Subscriptions). Product ids exactly `season_pass` and
       `crew_season_pass`; names "Season Pass" and "Crew Season Pass". In each, add one base plan with the id exactly
-      `yearly`: auto-renewing, billing period 1 year, price $24.99 and $44.99; activate it.
+      `yearly`: auto-renewing, billing period 1 year, price $15.99 and $29.99; activate it.
    3. **Let the server ask Google about purchases.** In Google Cloud (console.cloud.google.com): create a project,
       enable the "Google Play Android Developer API", create a service account (IAM & Admin → Service accounts), and
       under its Keys tab add a JSON key: a file downloads. In the Play Console → Users and permissions → Invite new
@@ -362,6 +411,32 @@ Purchases: the SkiWithMe Pass (Day, Week, Season, Crew Season) is sold with In-A
    Variables) `PLAY_RELEASE_STATUS` = `completed` so releases go out without the extra tap. Remove the secret to stop.
 9. **Production:** create the release from the tested file and send it for review. A new account's first review usually
    takes several days.
+
+## Invite links that open the apps (#1089)
+
+An invite link (`https://skiwithme.builtbyroger.app/join#<CODE>`) opens the installed app on the "Join a group" box with the
+code filled in; without the app it opens the website. Built 2026-12-31. **Not tried on a real phone.**
+
+**Still to do by the owner, for the iPhone:** Apple Developer → Certificates, Identifiers & Profiles → Identifiers →
+`app.builtbyroger.skiwithme` → tick **Associated Domains** → Save. Then Profiles → the app's App Store profile → Edit → Save →
+download it, and put it, as base64, in the secret `IOS_PROFILE_BASE64` in the GitHub environment `production`. Until then the iPhone
+build prints a warning, leaves this out, and the link opens the website as before. Android needs nothing more.
+
+**What is built:**
+- **The site's two files**, in `public/.well-known/`: `apple-app-site-association` (Apple Team ID `7AL3D49RJ5`, only the path
+  `/join`; its name has no ending, so `public/_headers` gives its type) and `assetlinks.json` (the SHA-256 fingerprint of the
+  **app signing key** in Play Console, not the upload key's). Neither value is a secret. They are live from the next release.
+  Apple and Google read them when the app is installed or updated: publish the release first, then hand out the apps.
+- **iPhone:** Associated Domains in `ios-beta/configure.py`. **Android:** a verified (`autoVerify`) link filter for `/join` only in
+  `ios-beta/configure_android.py`. An app signed with another key (a build put on a phone by hand) is not verified, and
+  the link opens the website there.
+- **The app** reads the link that started it and links tapped while it is open (`@capacitor/app`, `phoneLinks` in
+  `ios-beta/native.js`). What the box does: "The invite link" in `docs/APP_SCREENS.md`. That plugin would also take over
+  Android's Back button; `disableBackButtonHandler` in `ios-beta/capacitor.config.json` keeps Back as it was.
+
+**After the release, check:** `https://skiwithme.builtbyroger.app/.well-known/apple-app-site-association` answers with
+`application/json`, not the app's page. Then try a link from Messages and from a chat app on a real iPhone and a real Android
+phone, with the app closed and with it open. Some chat apps open links in their own browser; the website opens there.
 
 ## Not done yet (2026-12-01)
 

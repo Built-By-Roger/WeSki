@@ -1,15 +1,15 @@
 {
- "checked": "2026-12-13",
+ "checked": "2026-12-22",
  "note": "problems tools/check_connections.py lists for this mountain that are known and left, with the reason; tests/connections.test.js fails on any other",
  "unreachable": {},
  "dead_end": {
-  "Skiroute 17 - Talabfahrt Aschau": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "Skiroute 17 blau": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"
+  "Skiroute 17 - Talabfahrt Aschau": "valley ski route down to Aschau village, which has no lift; the resort's map shows it ending there (the ski bus brings skiers back), looked at in the hand check of 2026-12-22",
+  "Skiroute Aschau": "the resort's valley ski route to Aschau (Talabfahrt Skiroute Aschau), ending in the village with no lift, as the resort's map shows; looked at in the hand check of 2026-12-22"
  },
  "outside_core": {},
  "lift_end": {},
  "uphill": {},
  "doubled": {
-  "(unnamed run 44) ~ 13": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"
+  "(unnamed run 37) ~ 13": "two real runs that come down side by side to the bottom of the 8er Jet: an unnamed red (OpenStreetMap ref 10) beside the blue 13, as on the resort's map; looked at in the hand check of 2026-12-22"
  }
 }

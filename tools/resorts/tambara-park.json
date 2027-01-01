@@ -37,5 +37,14 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "293704349": "第一リフトA",
+  "293704317": "第一リフトB",
+  "293704330": "第2高速リフト",
+  "293704345": "第3リフト",
+  "293704346": "第4リフト",
+  "293704347": "第5リフト"
+ },
+ "lift_names_source": "the resort's lift status page with its numbered map (www.tambara.co.jp/winter/gelande/), read 2026-12-24"
 }

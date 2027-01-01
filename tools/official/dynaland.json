@@ -1,6 +1,6 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-15",
+ "source": "the resort's own course list with levels, https://www.dynaland.co.jp/condition/, read 2026-12-23; 16 of 16 runs agree with it. The rest from: resort map (skimap.org)",
+ "fetched": "2026-12-23",
  "runs": {
   "βーα連絡コース": 0,
   "から松ゲレンデ": 0,
@@ -13,11 +13,16 @@
   "チャレンジツリーラン": 3,
   "パラダイスAコース": 0,
   "パラダイスBコース": 2,
-  "ラピッドコース": 0,
   "神中Aコース": 0,
   "神中Bコース": 3,
   "神中回転バーン": 3,
-  "第1ゲレンデ": 0
+  "第1ゲレンデ": 0,
+  "ラビットコース": 0,
+  "オトメツリーラン": 3
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "unconfirmed": {
+  "1140721092": "not drawn on the resort's own map (2026-27, www.dynaland.co.jp) (2026-12-24)"
+ },
+ "second_reading": "2026-12-27: every course compared again with the typed course list on www.dynaland.co.jp/gelande/ and the map of 2026-27 there; all levels are the same. オトメツリーラン is in that list as an advanced course (上級), so it is no guess any more. On the list but missing on ours: 乙女コース, 第6ゲレンデ, モーグルコース, パラダイスツリーラン, ウマノセツリーラン."
 }

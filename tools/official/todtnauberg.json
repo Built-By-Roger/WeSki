@@ -1,6 +1,6 @@
 {
- "source": "Skilifte Todtnauberg's own Pistenplan (skilifte-todtnauberg.de/pistenplan), legend read",
- "fetched": "2026-12-15",
+ "source": "the lift company's own Pistenplan 2026 (skilifte-todtnauberg.de, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Bergerhöh-Skiroute": 4,
   "Carvinghang": 2,
@@ -17,7 +17,10 @@
   "Scheuermatt-Abfahrt": 2,
   "Skischulhang": 2,
   "Tiefschnee-Abfahrt": 4,
-  "Trainingshang": 2
+  "Trainingshang": 2,
+  "Skiweg": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: the same names and levels by place; the ski route from the Scheuermatt lift is 12a, Kapellen-Skiroute; one line only for 9, Carvinghang",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the lift company's own Pistenplan 2026 (skilifte-todtnauberg.de, read 2026-12-26); every level is the same. The map draws Carvinghang once and ours has two lines. The first metres of Kapellen-Abfahrt are shared with the ski route 12 and keep red. Short links without a name (549011479, 898628548, 908658345, 908658347, 675380928) are not drawn there"
 }

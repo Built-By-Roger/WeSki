@@ -1,0 +1,34 @@
+{
+ "id": "sunburst",
+ "name": "Sunburst",
+ "trail_map": {
+  "season": null,
+  "year": 2025,
+  "source": "Sunburst's own descriptions of its hills on skisunburst.com/ski-snowboard (each with its level) and its 2025 trail map (the one its site shows; also skimap.org 45590), both read 2026-12-22; they agree on every run",
+  "url": "https://skisunburst.com/our-hills/",
+  "skimap_area": "173",
+  "skimap_map": "45590",
+  "read_on": "2026-12-26"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Sunburst's own descriptions of its hills on skisunburst.com/ski-snowboard (each with its level) and its 2025 trail map (the one its site shows; also skimap.org 45590), both read 2026-12-22; they agree on every run",
+  "fetched": "2026-12-22"
+ },
+ "osm": {
+  "built": "2026-12-22"
+ },
+ "terrain": {
+  "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "naip"
+ },
+ "hand_check": {
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-s.md."
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

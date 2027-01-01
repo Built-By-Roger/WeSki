@@ -1,0 +1,34 @@
+{
+ "id": "klovsjo-storhogna",
+ "name": "Klövsjö / Storhogna",
+ "trail_map": {
+  "season": "2026-27",
+  "year": null,
+  "source": "SkiStar AB's own site (skistar.com; Klövsjö/Storhogna is one of SkiStar's Vemdalen areas; footer 'SkiStar AB, Fjällvägen 25, 780 91 Sälen'): (1) the live slope and lift list 'Väder och backar, Klövsjö', https://www.skistar.com/sv/vara-skidorter/vemdalen/vinter-i-vemdalen/vader-och-backar/klovsjo/, 2",
+  "url": "https://www.skistar.com/globalassets/bilder-nya-skistar.com/kartor/pistkartor-2627/1920x1400/1920_1400px_vemdalen_klovsjo_storhogna_2627.jpg",
+  "skimap_area": "3973",
+  "skimap_map": null,
+  "read_on": "2026-12-26"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "SkiStar AB's own site (skistar.com; Klövsjö/Storhogna is one of SkiStar's Vemdalen areas; footer 'SkiStar AB, Fjällvägen 25, 780 91 Sälen'): (1) the live slope and lift list 'Väder och backar, Klövsjö', https://www.skistar.com/sv/vara-skidorter/vemdalen/vinter-i-vemdalen/vader-och-backar/klovsjo/, 2",
+  "fetched": "2026-12-22"
+ },
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": null
+ },
+ "hand_check": {
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zk.md."
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

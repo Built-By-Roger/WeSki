@@ -1,6 +1,6 @@
 {
- "source": "Crystal Mountain trail map 2026-27 (skimap.org map 48870, the resort's PDF; ratings by line colour), read by hand at 200 dpi",
- "fetched": "2026-11-24",
+ "source": "the resort's own mountain report, www.crystalmountain.com/ski/cams-conditions/mountain-report (typed list with the level of each run), read 2026-12-23; 53 of 58 runs agree with it. The rest from: Crystal Mountain trail map 2026-27 (skimap.org map 48870, the resort's PDF; ratings by line colour), read by hand at 200 dpi",
+ "fetched": "2026-12-23",
  "runs": {
   "Abbey Road": 1,
   "Abendroth's Trail": 1,
@@ -32,7 +32,7 @@
   "Kim's Korner": 0,
   "Lake View": 1,
   "Last Call Glades": 2,
-  "Last Chance": 0,
+  "Last Chance": 1,
   "Leo's Legacy": 0,
   "Little Vincent": 1,
   "Loki": 2,
@@ -75,11 +75,45 @@
   "J.T.'s Trail": "on the 2026-27 trail map; not in OpenStreetMap and not traced",
   "North Face Glades": "on the 2026-27 trail map; not in OpenStreetMap and not traced",
   "Ridge Glades": "on the 2026-27 trail map; not in OpenStreetMap and not traced",
-  "Shelburg's Chute": "on the 2026-27 trail map; not in OpenStreetMap and not traced",
   "Short Cut": "on the 2026-27 trail map; not in OpenStreetMap and not traced"
  },
  "confirm": {
   "The Learning Center": "beginner area at the base (the map's Mountain Adventure Zone / Crystal Carpets area); shown with OpenStreetMap's green"
  },
- "note": "The map rates runs by line colour; glades carry a diamond. Buck Glades and Gorge Glades carry a small dark square that is not in the legend: OpenStreetMap's black kept."
+ "note": "The map rates runs by line colour; glades carry a diamond. Buck Glades and Gorge Glades carry a small dark square that is not in the legend: OpenStreetMap's black kept.",
+ "changes": [
+  {
+   "run": "Last Chance",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own mountain report, www.crystalmountain.com/ski/cams-conditions/mountain-report (typed list with the level of each run), read 2026-12-23",
+   "date": "2026-12-23"
+  },
+  {
+   "run": "Shelburg's Chute",
+   "way": "1026565332",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's 2026-27 downhill map (www.crystalmountain.com), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
+  },
+  {
+   "run": "",
+   "way": "562088686",
+   "from": 0,
+   "to": 0,
+   "source": "the resort's 2026-27 downhill map (www.crystalmountain.com), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
+  }
+ ],
+ "way_ratings": {
+  "1026565332": 1,
+  "562088686": 0
+ },
+ "way_ratings_note": "1026565332 is Shelburg's Chute (blue), the outermost line outside Hoot Owl. 562088686 is the solid green line beside Megan's Way to the North Face Quad.",
+ "unconfirmed": {
+  "1340530560": "only its north part is Tammy's Turn (green); the rest along the ridge is not drawn on the 2026-27 map"
+ }
 }

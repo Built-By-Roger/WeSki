@@ -1,13 +1,102 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "Valfjället piste map (valfjallet.se/vinter/skidakning/pistkarta), compared run by run 2026-12-23: line colours read again; all agree. First read from: resort map (skimap.org)",
+ "fetched": "2026-12-23",
  "runs": {
   "Hackspetten": 1,
   "Huggormen": 3,
   "Mats Olsson Backen": 2,
   "Trollia": 0,
-  "Vita Älgen": 1,
-  "Älgstråket": 0
+  "Övre Vita Älgen": 1,
+  "Älgstråket": 0,
+  "Nedre Vita Älgen": 2,
+  "Vargsvansen": 1,
+  "Räven": 1,
+  "Björnsvingen": 2,
+  "Härfallet": 3,
+  "Skicrossbana": 3
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "543403957": 1,
+  "543403986": 1,
+  "20543403958": 2,
+  "543403982": 2,
+  "825982836": 3,
+  "20543403972": 1
+ },
+ "way_ratings_note": "two readings of the resort's own piste map and its list of runs (www.valfjallet.se, pistkartafullstor.jpg, read 2026-12-26): the lower half of 543403958 and the first 30 m of 543403982 are the red line beside the lift; 825982836 is the black top of Huggormen; the lower part of 543403972 is blue. 543403986, Danmark in OpenStreetMap, has no counterpart on the map, where nothing right of the lift is green",
+ "changes": [
+  {
+   "run": "the line beside the lift, below Vässlan",
+   "way": "20543403958",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own piste map and its list of runs (www.valfjallet.se, pistkartafullstor.jpg, read 2026-12-26): red",
+   "date": "2026-12-26",
+   "method": "read twice, the second time blind; made harder",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "the first 30 m of the link below it",
+   "way": "543403982",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own piste map and its list of runs (www.valfjallet.se, pistkartafullstor.jpg, read 2026-12-26): red",
+   "date": "2026-12-26",
+   "method": "read twice, the second time blind; made harder",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "Nedre Vita Älgen",
+   "way": "543403972",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own piste map and its list of runs (www.valfjallet.se, pistkartafullstor.jpg, read 2026-12-26): red down to the turn-off to the Knapplift",
+   "date": "2026-12-26",
+   "method": "read twice, the second time blind; made harder",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "Huggormen",
+   "way": "825982836",
+   "from": 0,
+   "to": 2,
+   "source": "the resort's own piste map and its list of runs (www.valfjallet.se, pistkartafullstor.jpg, read 2026-12-26): black at the top",
+   "date": "2026-12-26",
+   "method": "read twice, the second time blind; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "Skicrossbana",
+   "way": "543403975",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own piste map and its list of runs (www.valfjallet.se, pistkartafullstor.jpg, read 2026-12-26): black",
+   "date": "2026-12-26",
+   "method": "read twice, the second time blind; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: Charlottabacken, Spillkråka and the lower Räven are not on the map; the red line beside the lift, Skicrossbana, Björnsvingen, Räven, Vargsvansen and both parts of Vita Älgen placed the same way",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map and its list of runs (www.valfjallet.se, pistkartafullstor.jpg, read 2026-12-26); every level is the same or harder on ours. Hidden: Charlottabacken, Spillkråka and the lower Räven. Danmark was not found on the map and stays shown, because the blue lines there could be told only by their place. Not on ours: Åsvägen, Lobacken and Ekorren (green), and the small children's lifts. No rescue number found"
 }

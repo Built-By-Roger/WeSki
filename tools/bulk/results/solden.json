@@ -1,14 +1,17 @@
 {
  "id": "solden",
- "reachable": null,
- "auto_joins": 0,
+ "reachable": [
+  183,
+  183
+ ],
+ "auto_joins": 4,
  "rule_joins": [],
  "stuck_lift_ends": [],
  "climbing_runs": 0,
  "raised": 0,
  "official": [
   59,
-  61,
+  63,
   0
  ],
  "terrain_res": 30,
@@ -18,7 +21,7 @@
  "notes": [
   "the resort's outline relation/15961562 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)"
  ],
- "seconds": 9,
+ "seconds": 54,
  "failed": null,
- "built": "2026-11-24"
+ "built": "2026-12-20"
 }

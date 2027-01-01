@@ -1,12 +1,12 @@
 {
- "source": "Purgatory Resort 2026 trail map and Colorado Couloir Lift & Terrain Expansion map (skimap.org maps 48835 and 48836), read by hand from 300 dpi tiles; line colour and symbols (EX extreme terrain stored as double black)",
- "fetched": "2026-11-23",
+ "source": "Purgatory conditions page, trail list (www.purgatory.ski/mountain/weather-conditions-webcams/), compared run by run 2026-12-23: 114 names; every run both name agrees but five; the 2026-27 map and the list differ on them and the harder is used. First read from: Purgatory Resort 2026 trail map and Colorado Couloir Lift & Terrain Expansion map (skimap.org maps 48835 and 48836), read by hand from 300 dpi tiles; line colour and symbols (EX extreme terrain stored as double black); checked again 2026-12-22 against the resort's own 2026-27 PDF (Purgatory_Winter26-27_TrailMap_Website.pdf, made 2026-11-17), byte for byte the same file as skimap.org map 48835",
+ "fetched": "2026-12-23",
  "runs": {
-  "666": 2,
+  "666": 3,
   "777": 2,
   "Abandon Hope": 3,
   "Airmail": 1,
-  "Ambassadors' Glade": 2,
+  "Ambassadors' Glade": 3,
   "Angels Tread": 0,
   "Apprentice": 0,
   "BC": 1,
@@ -44,7 +44,6 @@
   "Gunsight": 2,
   "Gutless": 2,
   "Harris Hill Run": 1,
-  "Harris Park": 1,
   "Hermosa Parkway": 0,
   "Hoody's": 2,
   "James' Gang": 2,
@@ -85,7 +84,7 @@
   "Redemption": 3,
   "Sa's Psyche": 0,
   "Sally's Run": 1,
-  "Salvation": 0,
+  "Salvation": 1,
   "Sheol": 2,
   "Sicklicious": 3,
   "Siegele Street": 2,
@@ -101,7 +100,7 @@
   "Upper BD&M": 1,
   "Upper Bank": 1,
   "Upper Bull Run": 2,
-  "Upper Catharsis": 2,
+  "Upper Catharsis": 3,
   "Upper Demon": 1,
   "Upper Hades": 1,
   "Upper Pandemonium": 3,
@@ -117,8 +116,7 @@
   "YBR": 0,
   "Yellow Brick Road": 0,
   "Yote's Chute": 2,
-  "Zinfandel": 1,
-  "BD&M Expressway": 1
+  "Zinfandel": 1
  },
  "blue_black": [
   "Major Fun"
@@ -130,7 +128,8 @@
   "Pitchfork": "terrain park (half-pipe)",
   "Halo": "terrain park",
   "Horns": "terrain park",
-  "Animas City": "terrain park area"
+  "Animas City": "terrain park area",
+  "Harris Park": "printed on the 2026-27 map only as a small blue label beside Harris Hill Run and Peace, with no line of its own (checked 2026-12-22)"
  },
  "lifts": [
   "Colorado Couloir",
@@ -143,17 +142,64 @@
   "Needles Lift",
   "Purgatory Village Express Lift",
   "Ski School Magic Carpet",
-  "Twilight Lift"
+  "Twilight Lift",
+  "Columbine Carpet"
  ],
  "same_as": {
   "Upper Bull Run": "Bull Run",
   "YBR": "Yellow Brick Road"
  },
  "lifts_explained": {
-  "Magic carpet": "surface lift in the Columbine beginner area",
-  "Colorado Couloir": "the 2026 maps name this new lift Colorado Couloir; OpenStreetMap still calls it Gelande"
+  "Colorado Couloir": "the 2026 maps name this new lift Colorado Couloir; OpenStreetMap still calls it Gelande",
+  "Columbine Carpet": "the map's carpet 11 in the Columbine beginner area (OpenStreetMap called it Ski School Magic Carpet #10; renamed 2026-12-22)"
  },
- "notes": {
-  "BD&M Expressway": "OpenStreetMap draws Upper BD&M (blue) and Lower BD&M (green) as one run; the whole run takes the harder rating"
- }
+ "way_ratings": {
+  "52174208": 2,
+  "20052174208": 2
+ },
+ "changes": [
+  {
+   "run": "Deadspike",
+   "way": "52174208",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own 2026-27 trail map (Purgatory_Winter26-27_TrailMap_Website.pdf): Deadspike blue square, Lower Deadspike black diamond",
+   "date": "2026-12-23",
+   "method": "position on the map, read by two readers, one blind; harder"
+  },
+  {
+   "run": "666",
+   "from": 2,
+   "to": 3,
+   "source": "Purgatory conditions page, trail list (www.purgatory.ski/mountain/weather-conditions-webcams/): listed as '666 (formerly No Mercy)', double black",
+   "date": "2026-12-23",
+   "method": "list"
+  },
+  {
+   "run": "Ambassadors' Glade",
+   "from": 2,
+   "to": 3,
+   "source": "Purgatory conditions page, trail list (www.purgatory.ski/mountain/weather-conditions-webcams/): listed as double black",
+   "date": "2026-12-23",
+   "method": "list"
+  },
+  {
+   "run": "Upper Catharsis",
+   "from": 2,
+   "to": 3,
+   "source": "Purgatory conditions page, trail list (www.purgatory.ski/mountain/weather-conditions-webcams/): listed as double black",
+   "date": "2026-12-23",
+   "method": "list"
+  },
+  {
+   "run": "Salvation",
+   "from": 0,
+   "to": 1,
+   "source": "Purgatory conditions page, trail list (www.purgatory.ski/mountain/weather-conditions-webcams/): listed as blue",
+   "date": "2026-12-23",
+   "method": "list"
+  }
+ ],
+ "way_ratings_note": "2026-12-23: on the live map 52174208 is Deadspike (blue) and Lower Deadspike (black) in one line, so all of it is black, the harder. The config now cuts it (split_ways) at the next rebuild: then take 52174208 out here, so that the upper part gets the resort's blue, and keep 20052174208 (the lower part) black.",
+ "kept_note": "2026-12-23: the list has Lil' Toot as black, the map as double black; the harder stays."
 }

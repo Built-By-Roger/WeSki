@@ -1,0 +1,34 @@
+{
+ "id": "charmant-hiuchi-snow",
+ "name": "Charmant Hiuchi Snow",
+ "trail_map": {
+  "season": null,
+  "year": null,
+  "source": "the resort's own course map (https://charmant-hiuchi.jp/gelande/, picture gelande02.jpg), read 2026-12-23. Black advanced (上級), red intermediate (中級), green beginner (初級); dotted lines are ungroomed. robots.txt leaves it open",
+  "url": "https://charmant-hiuchi.jp/",
+  "skimap_area": "1475",
+  "skimap_map": null,
+  "read_on": "2026-12-27"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "the resort's own course map (https://charmant-hiuchi.jp/gelande/, picture gelande02.jpg), read 2026-12-23. Black advanced (上級), red intermediate (中級), green beginner (初級); dotted lines are ungroomed. robots.txt leaves it open",
+  "fetched": "2026-12-23"
+ },
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "GSI Japan 5 m DEM (other 100%)"
+ },
+ "aerial": {
+  "date": "2026-12-28",
+  "source": "gsi"
+ },
+ "hand_check": {
+  "date": "2026-12-27",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-world-8.md."
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

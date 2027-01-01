@@ -8,6 +8,10 @@ Each batch: pick by the owner's score (docs/ADDING_MOUNTAINS.md "Choosing which 
 tools/bulk/run_batch.py, gate, full tests, PR, merge once checks pass (owners' approval for score-picked batches),
 confirm the deploy, then the next batch. Stop and report if a usage limit passes 60% or the queue runs dry.
 
+After the gate and before the tests: `node tools/run_ends.mjs <the batch's ids>`. The test `run-ends` fails on every run it
+lists until someone has looked at the place; the gate does not write that list. Look at each one, then correct the run or
+add it with a judgement ("Run ends" in docs/ADDING_MOUNTAINS.md). If it cannot be judged, `unclear` is a fair answer.
+
 ## Batches
 - batch-3 (approved list, 2026-12-13): butternut, greek-peak-mountain, pleasant-mountain, shawnee-mountain,
   bear-creek-mountain-slopes, montage-mountain, west-mountain, buttermilk, boreal-mountain, hidden-valley-missouri,

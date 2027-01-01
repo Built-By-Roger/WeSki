@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-13",
+ "checked": "2026-12-22",
  "note": "problems tools/check_connections.py lists for this mountain that are known and left, with the reason; tests/connections.test.js fails on any other",
  "unreachable": {},
  "dead_end": {},
@@ -7,8 +7,9 @@
  "lift_end": {},
  "uphill": {},
  "doubled": {
-  "(unnamed run 11) ~ Rabadá BIS;Rabadá baby": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "Arríu dera Serra ~ Barlongueta": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "Arríu dera Serra ~ Blanhiblar": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"
+  "(unnamed run 11) ~ Rabadá BIS;Rabadá baby": "the unnamed beginner piece (OpenStreetMap way 330202531) runs beside Rabadá BIS;Rabadá baby at the Rabadà carpet area, as the resort's 2026-27 map draws the beginner slope there; looked at in the hand check 2026-12-22",
+  "(unnamed run 37) ~ Rabadá BIS;Rabadá baby": "the unnamed beginner piece (OpenStreetMap way 330202531) runs beside Rabadá BIS;Rabadá baby at the Rabadà carpet area, as the resort's 2026-27 map draws the beginner slope there; looked at in the hand check 2026-12-22",
+  "Arríu dera Serra ~ Barlongueta": "a 32 m bridge (way 1021735681) that Arríu dera Serra shares with the Barlongueta itinerary; the runs meet there on the resort's 2026-27 map; looked at 2026-12-22",
+  "Arríu dera Serra ~ Blanhiblar": "the same 32 m bridge, also used by Blanhiblar; looked at 2026-12-22"
  }
 }

@@ -42,5 +42,26 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "849308405": "Teufelsegg 1",
+  "245191314": "Teufelsegg 2",
+  "1321681979": "Teufelsegg 2",
+  "245191315": "Teufelsegg 3",
+  "245191944": "Teufelsegg 2",
+  "1321681981": "",
+  "245195685": "Hintereis 1",
+  "32962920": "Hintereis 2"
+ },
+ "drop_ways": {
+  "849308407": "Teufelsegg 2 Variante, along the lift: not on the resort's own winter flyer 2026/27, map and list (www.schnalstal.com, read 2026-12-26), found so by two readers",
+  "1321681979": "a third way down in the west of the Teufelsegg lift, called Teufelsegg R1 in OpenStreetMap: not on the resort's own winter flyer 2026/27, map and list (www.schnalstal.com, read 2026-12-26), found so by two readers (the resort's R1 is 849308405)"
+ },
+ "way_names_note": "by the letters on the lines on the resort's own winter flyer 2026/27, map and list (www.schnalstal.com, read 2026-12-26), two readings agree; OpenStreetMap numbers the Teufelsegg runs differently and has Hintereis 1 and 2 the other way round",
+ "two_way_lifts": [
+  "180421588",
+  "27077317",
+  "189033633"
+ ],
+ "two_way_lifts_note": "Gletscherbahn, Lazaun and Roter Kofel: the resort's own winter flyer 2026/27, map and list (www.schnalstal.com, read 2026-12-26), 'Fußgänger | Ticket per pedoni | Ticket for pedestrians': 'Berg- & Talfahrt', 'Round trip' for the Gletscherbahn, the Lazaun cable car and the chairlift"
 }

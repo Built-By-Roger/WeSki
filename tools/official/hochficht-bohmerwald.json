@@ -16,5 +16,42 @@
   "8 Zwieselbergabfahrt (Familienabfahrt)": 2,
   "9 Schwarzenbergabfahrt": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "307129248": 4,
+  "1371048320": 4,
+  "307129394": 4
+ },
+ "way_ratings_note": "2026-12-22, Hochficht piste map 2025 (skimap.org 41527): 10 Krumauer and 11 Zwieselberg are dashed ski routes on the map.",
+ "changes": [
+  {
+   "run": "10 Krumauer-Skiroute",
+   "way": 307129248,
+   "from": 2,
+   "to": 4,
+   "source": "Hochficht piste map 2025 (skimap.org 41527)",
+   "date": "2026-12-22",
+   "method": "number on the map; harder"
+  },
+  {
+   "run": "10 Krumauer-Skiroute",
+   "way": 1371048320,
+   "from": 2,
+   "to": 4,
+   "source": "Hochficht piste map 2025 (skimap.org 41527)",
+   "date": "2026-12-22",
+   "method": "number on the map; harder"
+  },
+  {
+   "run": "11 Zwieselberg-Skiroute",
+   "way": 307129394,
+   "from": 2,
+   "to": 4,
+   "source": "Hochficht piste map 2025 (skimap.org 41527)",
+   "date": "2026-12-22",
+   "method": "number on the map; harder"
+  }
+ ],
+ "second_source": "Hochficht piste maps 2025 (skimap.org 41527) and 2022 (skimap.org 28962): every numbered run read again on 2026-12-22, all colours agree",
+ "runs_note": "The lower half of red 4 Reischlbergabfahrt, from its join with ski route 10 to the base beside blue 5, is on both maps but not in OpenStreetMap; our 4 leads onto the blue piece 464083573, which is the blue link from the top of the Rehberg lifts to 5. On the 2025 map the number discs of blue runs are red too: the line colour counts."
 }

@@ -1,0 +1,34 @@
+{
+ "id": "vercorin",
+ "name": "Vercorin",
+ "trail_map": {
+  "season": null,
+  "year": null,
+  "source": "the resort's piste map as published in its snow report at Switzerland Tourism (snow.myswitzerland.com/snow_reports/vercorin-7, image picture-221), read 2026-12-22. The plan carries no year; the resort's own site refuses automated visitors, so its newest edition was not seen",
+  "url": "https://static.stnet.ch/wispo/images/7/picture-221/221-o.jpg",
+  "skimap_area": null,
+  "skimap_map": null,
+  "read_on": "2026-12-27"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "the resort's piste map as published in its snow report at Switzerland Tourism (snow.myswitzerland.com/snow_reports/vercorin-7, image picture-221), read 2026-12-22. The plan carries no year; the resort's own site refuses automated visitors, so its newest edition was not seen",
+  "fetched": "2026-12-22"
+ },
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "swisstopo swissALTI3D 2 m (other 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "swiss"
+ },
+ "hand_check": {
+  "date": "2026-12-27",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zzb.md."
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

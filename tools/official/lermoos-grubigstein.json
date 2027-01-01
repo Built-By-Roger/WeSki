@@ -1,11 +1,11 @@
 {
- "source": "https://winter.intermaps.com/zugspitz_arena/data (fetched 2026-12-15) interactive map data: piste number, name and difficulty (easy blue, medium red, difficult black, ski routes); one name over runs of two colours takes the harder",
- "fetched": "2026-12-15",
+ "source": "the resort's own piste list (bergbahnen-langes.at, winter, lifts and pistes: number, name, level) and its own map",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
  "runs": {
   "Almabfahrt": 2,
   "Familienabfahrt": 1,
   "Familientalabfahrt": 1,
-  "Hochmoostalabfahrt": 2,
   "Nordhangabfahrt - Buckelpiste": 3,
   "Obere Sportabfahrt - Buckelpiste": 3,
   "Panoramaabfahrt": 2,
@@ -16,8 +16,76 @@
   "Standardtalabfahrt": 2,
   "Waldabfahrt": 1
  },
- "scheme": "colour",
+ "runs_note": "Two runs are called Hochmoostalabfahrt, 7 (medium) and 10 (easy); they are rated by way.",
+ "blue_black": [],
+ "way_ratings": {
+  "405875838": 4,
+  "1235869470": 4,
+  "33760204": 2,
+  "1235869473": 1,
+  "100652863": 1,
+  "33759668": 1,
+  "151643474": 4,
+  "204049920": 1,
+  "204049928": 2,
+  "151643525": 2
+ },
+ "way_ratings_note": "Liftle, number 11, runs down both sides of the Family Jet lift. The list says easy; the map draws the east side (33760204) red and the other side blue. The two disagree on the east side, so it is red, the harder. The two pieces of 'Ausfahrt Kessel Skiroute' lie on the inner strand of ski route 12, which the map draws as a ski route (dashed red) without this name. The two unnamed or link pieces are matched by position. 2026-12-27: 151643474 (Untere Sportabfahrt in OpenStreetMap) is ski route 13 Brotzeitbodenroute. Two runs are called Hochmoostalabfahrt: 10, easy, is 204049920; 7, medium, is 204049928. 151643525 was only probably blue and stays red.",
+ "second_read": "A second reader, given only the resort's map and a plain plan without names or colours, is sure of blue on 33759668 and thinks 100652863 blue and the two pieces of 'Ausfahrt Kessel Skiroute' ski route 12. On Liftle the reader is not sure how much of the east side is red (the upper half, probably) and reads the other side as blue without being sure. The reader sees blue 8 in the lower part of our Almabfahrt; the list says medium, so it stays red.",
  "numbers": {
   "11": 1
- }
+ },
+ "unconfirmed": {
+  "1018770523": "21 m at the top of number 2: too short to read on the resort's map; kept black",
+  "100652859": "link: not drawn on the resort's map; kept blue",
+  "204049919": "link: not drawn on the resort's map; kept blue",
+  "204049921": "link: not drawn on the resort's map; kept blue",
+  "204049922": "link: not drawn on the resort's map; kept blue",
+  "204049925": "link: not drawn on the resort's map; kept blue",
+  "204049926": "link: not drawn on the resort's map; kept blue",
+  "204049929": "link: not drawn on the resort's map; kept blue"
+ },
+ "keep_live": {
+  "100652859": 1,
+  "1018770523": 3,
+  "204049919": 1,
+  "204049921": 1,
+  "204049922": 1,
+  "204049925": 1,
+  "204049926": 1,
+  "204049929": 1
+ },
+ "keep_live_note": "2026-12-23: pinned at the rating the live map has. A plain rebuild from OpenStreetMap could have shown them easier, and no source allows that (tools/bulk/easier_at_rebuild.py). Take a pin out only with a clear reading of the resort's own map or list.",
+ "changes": [
+  {
+   "run": "13 Brotzeitbodenroute",
+   "way": "151643474",
+   "from": 3,
+   "to": 4,
+   "source": "the resort's own map (www.bergbahnen-langes.at/media/pistenplan_hd_pdf_wi280x170.jpg, linked on its page of piste maps, read 2026-12-27) and typed list (www.bergbahnen-langes.at/winter/anlagen-pisten/, read 2026-12-27): dashed red with a diamond, 'Skiroute (unpräpariert)'",
+   "date": "2026-12-27",
+   "method": "read twice, the second time blind; made harder",
+   "second_read": {
+    "to": 4,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-27"
+   }
+  },
+  {
+   "run": "10 Hochmoostalabfahrt",
+   "way": "204049920",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's current piste list (www.bergbahnen-langes.at/winter/anlagen-pisten/, read 2026-12-27, snow report of 20.12.2026): \"10 Hochmoostalabfahrt (Piste leicht)\"; second, its own map (www.bergbahnen-langes.at/media/pistenplan_hd_pdf_wi280x170.jpg, no season printed, file made June 2024): the number 10 stands twice on this line, drawn blue",
+   "date": "2026-12-27",
+   "method": "read twice, the second time blind, both sure; steepest 30 m: 21 degrees",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-27"
+   }
+  }
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 151643474 is ski route 13, 204049920 the blue 10, 204049928 the red 7, all sure; the upper part of 33760204 is probably the red 11 (red on ours); 151643486 is not drawn",
+ "full_check": "2026-12-27: names, levels, lines and lifts compared with the resort's own map (www.bergbahnen-langes.at/media/pistenplan_hd_pdf_wi280x170.jpg, linked on its page of piste maps, read 2026-12-27) and typed list (www.bergbahnen-langes.at/winter/anlagen-pisten/, read 2026-12-27). 151643474 is a ski route now, 204049920 blue. 151643486, a red link of 99 m, is not drawn and stays. Not on ours: the western loop of the blue 11, the upper part of the red 5a. The emergency number is in src/emergency.json"
 }

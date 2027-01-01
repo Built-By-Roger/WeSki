@@ -36,5 +36,11 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "lift_boarding": {
+  "234938550": {
+   "at": [8.08796, 45.75787],
+   "why": "the green Rientro Capricorno ends at the middle station of the gondola; the resort's timetable gives the \"intermedia\" open every day, 8:45 to 17:15 (alpedimera.it, read 2026-12-24). No getting off here (lift_unloading): the resort calls the stop \"principalmente transito e imbarco in salita\", mainly for getting on uphill"
+  }
  }
 }

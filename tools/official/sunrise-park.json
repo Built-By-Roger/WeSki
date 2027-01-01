@@ -1,6 +1,6 @@
 {
-  "source": "Sunrise Park trail map (skimap.org 30558)",
-  "fetched": "2026-12-14",
+  "source": "Sunrise Park Resort 2024-25 trail map (VistaMap, updated 2024-11-15; sunrise.ski/winter/trails-and-camera, the same file as skimap.org 30558), the newest on 2026-12-22; compared 2026-12-24 with the trail list on Sunrise Park's own snow report (sunrise.ski/winter/snow-report/, 67 trails)",
+  "fetched": "2026-12-24",
   "runs": {
     "Apache Drum": 0,
     "Apache Pass": 0,
@@ -12,11 +12,13 @@
     "Chubasco": 0,
     "Clear Cut": 1,
     "Crown Dancer": 1,
+    "Cyclone Alley": 1,
     "Deer Valley": 1,
     "Denny's Way": 0,
     "Dez's": 0,
     "Eagle Feather": 1,
     "Easy Out": 0,
+    "Eclipse": 2,
     "El Khorn (Elk Horn)": 1,
     "Evergreen": 0,
     "Fairview (Fairway)": 0,
@@ -32,6 +34,7 @@
     "Lower Lupe": 2,
     "Lower Tempest": 2,
     "Lupe": 2,
+    "Lupe's Rainbow": 0,
     "Maverick": 1,
     "Midway Alley": 0,
     "Nastar": 1,
@@ -42,15 +45,21 @@
     "Quakie": 2,
     "Red Valley": 0,
     "Reggie's Run": 0,
+    "Ronnie's Dream": 3,
+    "Rooster Pass": 0,
     "Rustler": 1,
     "Shorty": 2,
     "Sidewinder": 0,
     "Sidewinder Glade": 2,
+    "Spruce Ridge": 0,
     "Sugar": 0,
+    "Suicide": 3,
     "Sunset Meadow": 0,
     "Sunshine": 1,
     "Superstition": 2,
     "Tempest": 2,
+    "Thunder": 3,
+    "Twilight": 2,
     "Twister": 1,
     "Typhoon": 1,
     "Wikieup": 0,
@@ -68,6 +77,7 @@
     "Sunrise Express"
   ],
   "left_untraced": [
+    "Apache Pass",
     "Cartwheel Hill",
     "Dez's",
     "Eagle Feather",
@@ -75,10 +85,55 @@
     "Going Home",
     "Midway Alley",
     "No Name",
-    "Power Line",
     "Reggie's Run",
+    "Rooster Pass",
     "Shorty",
     "Sidewinder Glade",
     "Sunshine"
-  ]
+  ],
+  "map_names": {
+    "Spruceridge": "Spruce Ridge"
+  },
+  "changes": [
+    {
+      "run": "Thunder",
+      "from": 2,
+      "to": 3,
+      "way": "380570804",
+      "source": "Sunrise Park 2024-25 trail map (sunrise.ski, the newest): a double black diamond (Expert) beside its name on Cyclone Circle",
+      "date": "2026-12-22",
+      "method": "eye",
+      "first_read_by": "hand check session, zoomed crop",
+      "second_read": {
+        "to": 3,
+        "by": "second reader given only the map and the legend, zoomed 4x",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "run": "Power Line",
+      "from": 0,
+      "to": 1,
+      "way": "151385166",
+      "source": "Sunrise Park 2024-25 trail map (sunrise.ski, the newest), and the resort's own list at sunrise.ski/winter/snow-report, updated 2026-12-22: Power Line, blue",
+      "date": "2026-12-23",
+      "method": "eye",
+      "first_read_by": "hand check session, zoomed crop",
+      "second_read": {
+        "to": 1,
+        "by": "second reader given only the map and our lines, sure",
+        "date": "2026-12-23"
+      }
+    }
+  ],
+  "way_ratings": {
+    "151177783": 1,
+    "151384997": 1
+  },
+  "way_ratings_note": "By place: the two ways OpenStreetMap calls Spirit Trail are the upper part of Spruce Ridge, printed blue on the resort's 2024-25 map.",
+  "runs_note": "Hand check 2026-12-22: added the runs the resort's map shows that the first list missed (Lupe's Rainbow, Cyclone Alley, Eclipse, Ronnie's Dream, Suicide, Twilight, Thunder, Rooster Pass, Spruce Ridge), each read by two readers. Spruce Ridge is blue on its upper label and green on its lower one; OpenStreetMap draws the green lower part as 'Spruceridge' (way 151384565, matched here) and the blue upper part as 'Spirit Trail' (ways 151177783, 151384997), a name the map does not print; that stays blue, unlisted, which matches the map's colour. Shorty: the map has a green circle at the label and a black diamond on the line next to it; kept black (never easier on an unclear reading); it is not drawn on our map (left_untraced). Sunshine: blue symbol, line partly green; kept blue. Hand check 2026-12-23: way 151385166, 'Apache Pass' in OpenStreetMap, is the resort's blue Power Line. Its part below Sidewinder is hatched 'Closed Area' on the map, so it is cut there (config split_ways) and the lower part left out (drop_ways); the resort's snow report of 2026-12-22 lists Power Line as closed too. At the next rebuild check that the part left out is the lower one: the order of the points in OpenStreetMap was not looked at. The resort's real Apache Pass, two short green links, is not drawn on our map (left_untraced).",
+  "lifts_explained": {
+    "Magic Carpet": "beginner carpet at Sunrise Day Lodge on the 2024-25 trail map; OpenStreetMap has no lift there (checked 2026-12-22 on the live map), so it is not drawn"
+  },
+  "list_check": "2026-12-24: every shown run compared with the trail list on Sunrise Park's own snow report (sunrise.ski/winter/snow-report/, 67 trails). Result: 67 trails; nothing to change."
 }

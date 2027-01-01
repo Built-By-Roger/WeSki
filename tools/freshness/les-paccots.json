@@ -1,0 +1,34 @@
+{
+ "id": "les-paccots",
+ "name": "Les Paccots",
+ "trail_map": {
+  "season": null,
+  "year": null,
+  "source": "the resort's own piste map (station-les-paccots.ch, Plan des pistes, Plan-pistes-2668x1100.jpg); it names the lifts and colours the runs beside them",
+  "url": "https://www.station-les-paccots.ch/wp-content/uploads/2015/10/Plan-pistes-2668x1100.jpg",
+  "skimap_area": "4835",
+  "skimap_map": null,
+  "read_on": "2026-12-26"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "the resort's own piste map (station-les-paccots.ch, Plan des pistes, Plan-pistes-2668x1100.jpg); it names the lifts and colours the runs beside them",
+  "fetched": "2026-12-23"
+ },
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "swisstopo swissALTI3D 2 m (other 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "swiss"
+ },
+ "hand_check": {
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zr.md."
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

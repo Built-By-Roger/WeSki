@@ -32,5 +32,15 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
- }
+ },
+ "way_names": {
+  "265536973": "Boneyard",
+  "1422354338": "Aug's Access",
+  "1422354340": "Lower Catwalk",
+  "265545879": "Applebottom Catwalk",
+  "207993087": "Bluff Runner",
+  "207993088": "Cobbie's Crossing",
+  "207993089": "Helke's Haul"
+ },
+ "way_names_note": "the resort's present names (www.mtlacrosse.com, trail status list and 2025 trail map, read 2026-12-26), by place, two readers. 265541539 (Mileaway here) is the resort's Summit Catwalk, also green; it keeps its old name because the app counts the gap below it as blue once the two ends have different names. The list calls the lift Cobbie's Crossing 'Cobbie's Ride'"
 }

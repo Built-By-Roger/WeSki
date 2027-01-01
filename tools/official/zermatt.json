@@ -180,5 +180,30 @@
   "Zermatt - Riffelalp": "the map's Gornergrat Bahn sections Zermatt – Findelbach and Findelbach – Riffelalp (the status page gives them as one)",
   "Leisee-Shuttle": "short inclined lift at Sunnegga down to the Leisee lake and the Wollipark children's area (OpenStreetMap ways 359525366 and 359525370, railway=funicular, half a minute). The build takes rail lifts only when listed under extra_lifts in the config; small lift, opens no terrain of its own, so it was not added",
   "Theodul Express": "on the 2026/27 timetable (Matterhorn Glacier Paradise - Schwarzsee area, open from 19.12.2026) but not in OpenStreetMap under this name and not placed on our map. Our map's Furgg - Sandiger Boden chair (OpenStreetMap way 22341536) is not on the timetable; whether the Theodul Express replaced or renamed it is not known. Check before adding or removing anything"
- }
+ },
+ "way_ratings": {
+  "1132496345": 4,
+  "1390349115": 4
+ },
+ "way_ratings_note": "2026-12-22, Zermatt piste map 2026-27 (skimap.org 49079): 43 Moos is yellow on the map, like the other ski routes; the rest of Moos already is one.",
+ "changes": [
+  {
+   "run": "Skiroute Moos",
+   "way": 1132496345,
+   "from": 2,
+   "to": 4,
+   "source": "Zermatt piste map 2026-27 (skimap.org 49079)",
+   "date": "2026-12-22",
+   "method": "number and position on the map; harder"
+  },
+  {
+   "run": "Moos",
+   "way": 1390349115,
+   "from": 1,
+   "to": 4,
+   "source": "Zermatt piste map 2026-27 (skimap.org 49079)",
+   "date": "2026-12-22",
+   "method": "number and position on the map; harder"
+  }
+ ]
 }

@@ -1,0 +1,34 @@
+{
+ "id": "mt-baker",
+ "name": "Mt. Baker",
+ "trail_map": {
+  "season": "2026-27",
+  "year": null,
+  "source": "Mt. Baker trail map 2026-27 (the resort's own PDF, www.mtbaker.us/wp-content/uploads/2026/11/Baker_Map_2026-27.pdf, made 2026-11-07, 'Main map v.26-27'; first read from the skimap.org copy), read by hand",
+  "url": null,
+  "skimap_area": "191",
+  "skimap_map": "49246",
+  "read_on": "2026-12-22"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Mt. Baker trail map 2026-27 (the resort's own PDF, www.mtbaker.us/wp-content/uploads/2026/11/Baker_Map_2026-27.pdf, made 2026-11-07, 'Main map v.26-27'; first read from the skimap.org copy), read by hand",
+  "fetched": "2026-12-22"
+ },
+ "osm": {
+  "built": "2026-12-22"
+ },
+ "terrain": {
+  "source": "USGS 3DEP elevation (public domain) (1 m lidar 89%, 10 m national model 11%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "naip"
+ },
+ "hand_check": {
+  "date": "2026-12-26",
+  "note": "#837: levels, joins, lifts; the resort's current map read by a second reader who did not know ours, nothing changed; patrol number confirmed on the resort's own trail map page"
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

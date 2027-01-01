@@ -29,11 +29,51 @@
   "skimap": "1716",
   "web": "https://winghills.net/"
  },
+ "way_pts": {
+  "257625752": {
+   "pts": [
+    [136.808433, 35.97059],
+    [136.808635, 35.970567],
+    [136.809361, 35.970808],
+    [136.809585, 35.970868],
+    [136.80974, 35.970866],
+    [136.809849, 35.970801],
+    [136.809936, 35.970727],
+    [136.810131, 35.970645],
+    [136.810154, 35.970362],
+    [136.809639, 35.969379],
+    [136.809234, 35.968921],
+    [136.808483, 35.968192],
+    [136.808149, 35.967623],
+    [136.807744, 35.967156],
+    [136.807532, 35.966831],
+    [136.80688, 35.966338],
+    [136.806255, 35.966016],
+    [136.805307, 35.965931],
+    [136.805254, 35.965935],
+    [136.804036, 35.966023],
+    [136.803515, 35.966192],
+    [136.803012, 35.966234]
+   ],
+   "len": 1094,
+   "why": "up to 15 m beside the service road that is its lane, in closed forest, moved onto the road; photo-cut score 0.33 -> 0.33, no rise: closed-forest rule of docs/LINE_ACCURACY.md, the road is seen as one continuous strip; climb 0.3 -> 0 m, steepest 30 m 12.2 degrees as before; GSI aerial photo 2021, looked at enlarged 2026-12-28"
+  }
+ },
  "area_name": "ウィングヒルズ白鳥リゾート",
  "area_buffer": 300,
  "terrain_source": "GSI Japan 5 m DEM (other 100%)",
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "way_names": {
+  "257625744": "ゴンドラ",
+  "257625745": "クワッドリフトA",
+  "257625746": "クワッドリフトB",
+  "452691964": "ペアリフト"
+ },
+ "lift_names_source": "the resort's 2025 course map (winghills.net/snow/, img_map_2025-pc.jpg) and lift list (winghills.net/snow/coursemap/), read 2026-12-24",
+ "drop_ways": {
+  "452691964": "winter 2026-27 only, bring it back afterwards: the resort says no operation of ペアリフト is planned this season (winghills.net, read 24 Dec 2026)"
  }
 }

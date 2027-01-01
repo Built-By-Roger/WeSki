@@ -9,7 +9,7 @@
     "build:assets": "vite build && node tools/embed.mjs --none",
     "test": "vitest run",
     "lint": "eslint . --max-warnings 0",
-    "smoke": "node tests/smoke/smoke.mjs && node tests/smoke/start.mjs && node tests/smoke/sheet.mjs && node tests/smoke/freetier.mjs && node tests/smoke/a11y.mjs && node tests/smoke/motionlock.mjs && node tests/smoke/csp.mjs && node tests/smoke/server.mjs",
+    "smoke": "node tests/smoke/smoke.mjs && node tests/smoke/start.mjs && node tests/smoke/sheet.mjs && node tests/smoke/freetier.mjs && node tests/smoke/a11y.mjs && node tests/smoke/motionlock.mjs && node tests/smoke/dayfiles.mjs && node tests/smoke/csp.mjs && node tests/smoke/server.mjs",
     "deploy": "npm run build && wrangler deploy -c wrangler.assets.jsonc",
     "worker:dev": "npm run build && wrangler dev"
   },
@@ -17,15 +17,16 @@
     "@fontsource-variable/montserrat": "^5.3.1",
     "@fontsource-variable/nunito-sans": "^5.3.1",
     "leaflet": "^1.9.4",
-    "three": "^0.187.0"
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
+    "@rapideditor/country-coder": "6.0.0",
     "eslint": "10.17.0",
-    "globals": "17.15.0",
-    "playwright": "1.66.0",
-    "vite": "^8.4.2",
+    "globals": "17.15.1",
+    "playwright": "1.66.1",
+    "vite": "^8.4.6",
     "vitest": "^5.1.2",
-    "wrangler": "^4.173.1"
+    "wrangler": "^4.177.0"
   }
 }

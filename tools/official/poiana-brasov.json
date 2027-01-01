@@ -1,6 +1,6 @@
 {
- "source": "Poiana Brasov piste map (skimap.org 23519, 2022): numbered legend",
- "fetched": "2026-12-15",
+ "source": "Poiana Brașov piste descriptions (schipoianabrasov.ro), compared run by run 2026-12-23: seven pistes with a level in words; all agree. First read from: Poiana Brasov piste map (skimap.org 23519, 2022): numbered legend",
+ "fetched": "2026-12-23",
  "runs": {
   "Bradul": 1,
   "Drumul Roșu": 1,
@@ -8,7 +8,8 @@
   "Lupului": 3,
   "Stadion": 1,
   "Subteleferic": 3,
-  "Sulinar": 2
+  "Sulinar": 2,
+  "Drumul Albastru": 3
  },
  "scheme": "colour",
  "lifts": [
@@ -22,5 +23,12 @@
   "Teleschi Ruia",
   "Teleschi Stadion",
   "Teleschi Subteleferic"
- ]
+ ],
+ "way_ratings": {
+  "361418354": 3,
+  "702431747": 3
+ },
+ "way_ratings_note": "Drumul Albastru is drawn in the shade of the easy runs on the resort's map, but its list gives it no level: it stays black as on the live map",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 361418354 and 702431747 are Drumul Albastru, sure, in the same shade as Drumul Roșu (3) and Bradul (6), the easy runs. The summit part of 2 Sulinar and the black Zidul Mare beside it cannot be told apart",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own ski map and its list of runs (www.schipoianabrasov.ro, read 2026-12-26); every level is the same or harder on ours. Not on ours: Zidul Mare (black), Pârtia Doamnei, several links and the drag lifts Kanzel and Subteleferic. Rescue number: Salvamont Poiana Brașov, on the resort's home page"
 }

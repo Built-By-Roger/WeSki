@@ -1,21 +1,25 @@
 {
  "id": "folgarida-marilleva",
  "reachable": [
-  94,
-  94
+  98,
+  98
  ],
  "auto_joins": 3,
  "rule_joins": [],
  "stuck_lift_ends": [],
  "climbing_runs": 0,
  "raised": 0,
- "official": null,
+ "official": [
+  34,
+  53,
+  0
+ ],
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
  },
  "notes": [],
- "seconds": 97,
+ "seconds": 123,
  "failed": null,
- "built": "2026-12-13"
+ "built": "2026-12-22"
 }

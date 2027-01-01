@@ -1,0 +1,34 @@
+{
+ "id": "silver-star-mountain",
+ "name": "Silver Star Mountain",
+ "trail_map": {
+  "season": "2025-26",
+  "year": 2025,
+  "source": "SilverStar 25-26 Web Map V2 (the resort's trail map PDF), front and back read by hand; checked against the resort's lift and trail feed (api.skisilverstar.com)",
+  "url": "https://www.skisilverstar.com/the-mountain/mountain-maps/winter-maps/",
+  "skimap_area": "44",
+  "skimap_map": "36748",
+  "read_on": "2026-12-22"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "SilverStar trail map by James Niehues, front side, back side and Alder Point inset (skimap.org map 36748, 2025), read by hand from 400 dpi tiles; symbols and line colour; checked 2026-12-22 against SilverStar 25-26 Web Map V2 (the resort's trail map PDF, skisilverstar.com winter maps page), front an",
+  "fetched": "2026-12-22"
+ },
+ "osm": {
+  "built": "2026-12-22"
+ },
+ "terrain": {
+  "source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (30 m 66%, 1 m lidar 34%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": null
+ },
+ "hand_check": {
+  "date": "2026-12-25",
+  "note": "#837, short pass"
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

@@ -1,0 +1,1249 @@
+[
+ {
+  "id": "big-sky",
+  "name": "Big Sky",
+  "build": "c5393bf9d081",
+  "before": "1beb1b97ff16",
+  "no_join": [
+   {
+    "from": "Lone Tree Face, Horseshoe, 1461440209",
+    "to": "Obsidian",
+    "len": 103,
+    "pts": [
+     [
+      -111.444601,
+      45.288637
+     ],
+     [
+      -111.443608,
+      45.288033
+     ]
+    ],
+    "ways": [
+     [
+      261280956,
+      261280959,
+      1461440209,
+      209633070
+     ],
+     [
+      261280958
+     ]
+    ]
+   },
+   {
+    "from": "Yeti Traverse, top of Lone Peak Tram",
+    "to": "Big Couloir",
+    "len": 97,
+    "pts": [
+     [
+      -111.45056,
+      45.278283
+     ],
+     [
+      -111.450624,
+      45.279151
+     ]
+    ],
+    "ways": [
+     [
+      261246284,
+      1208615972
+     ],
+     [
+      261246283
+     ]
+    ]
+   }
+  ],
+  "level": [
+   {
+    "from": "1366368874",
+    "to": "Zucchini Patch",
+    "len": 42,
+    "pts": [
+     [
+      -111.432144,
+      45.284345
+     ],
+     [
+      -111.4318,
+      45.28405
+     ]
+    ],
+    "ways": [
+     [
+      1366368874
+     ],
+     [
+      9000000006
+     ]
+    ],
+    "level": "black"
+   }
+  ]
+ },
+ {
+  "id": "mt-bachelor",
+  "name": "Mt. Bachelor",
+  "build": "f076290a3d36",
+  "before": "b77c2f827742",
+  "no_join": [],
+  "level": [
+   {
+    "from": "West Ridge",
+    "to": "Cirque Bowl",
+    "len": 93,
+    "pts": [
+     [
+      -121.688595,
+      43.981167
+     ],
+     [
+      -121.687433,
+      43.981215
+     ]
+    ],
+    "ways": [
+     [
+      1305493038
+     ],
+     [
+      1305503051
+     ]
+    ],
+    "level": "hardest (expert)"
+   }
+  ]
+ },
+ {
+  "id": "mt-baldy",
+  "name": "Mt. Baldy",
+  "build": "41440ce33d11",
+  "before": "e8d3005afc67",
+  "no_join": [
+   {
+    "from": "Snowball Point, top of Chair 2",
+    "to": "Bentley's Dream",
+    "len": 106,
+    "pts": [
+     [
+      -117.61076,
+      34.272391
+     ],
+     [
+      -117.611783,
+      34.272835
+     ]
+    ],
+    "ways": [
+     [
+      330997473,
+      258007924
+     ],
+     [
+      330997475
+     ]
+    ]
+   }
+  ],
+  "level": []
+ },
+ {
+  "id": "skiareal-klinovec",
+  "name": "Skiareál Klínovec",
+  "build": "893b335b0da4",
+  "before": "3144c70386b4",
+  "no_join": [
+   {
+    "from": "Jáchymovská, foot of Mapy.com Express",
+    "to": "Lázeňská",
+    "len": 73,
+    "pts": [
+     [
+      12.942926,
+      50.385089
+     ],
+     [
+      12.943889,
+      50.384851
+     ]
+    ],
+    "ways": [
+     [
+      1114975610,
+      186975104
+     ],
+     [
+      948792545
+     ]
+    ]
+   }
+  ],
+  "level": []
+ },
+ {
+  "id": "montgenevre",
+  "name": "Montgenèvre",
+  "build": "36b5e1df4168",
+  "before": "3e51a4457c55",
+  "no_join": [
+   {
+    "from": "top of Chalmettes",
+    "to": "La Treversée, 720944697",
+    "len": 88,
+    "pts": [
+     [
+      6.729065,
+      44.915176
+     ],
+     [
+      6.730144,
+      44.914984
+     ]
+    ],
+    "ways": [
+     [
+      39180558
+     ],
+     [
+      44398738,
+      720944697
+     ]
+    ]
+   }
+  ],
+  "level": [
+   {
+    "from": "100 alta bis",
+    "to": "Valle dei Mandarini",
+    "len": 214,
+    "pts": [
+     [
+      6.752056,
+      44.908524
+     ],
+     [
+      6.749947,
+      44.90974
+     ]
+    ],
+    "ways": [
+     [
+      665685407
+     ],
+     [
+      559118454
+     ]
+    ],
+    "level": "black"
+   }
+  ]
+ },
+ {
+  "id": "park-city",
+  "name": "Park City",
+  "build": "505daf6fc026",
+  "before": "889af0302807",
+  "no_join": [
+   {
+    "from": "top of Ninety-Nine 90 Express",
+    "to": "Moraine, Fantasy Ridge",
+    "len": 65,
+    "pts": [
+     [
+      -111.594011,
+      40.658146
+     ],
+     [
+      -111.593479,
+      40.658565
+     ]
+    ],
+    "ways": [
+     [
+      31770502
+     ],
+     [
+      260786239,
+      266249432
+     ]
+    ]
+   }
+  ],
+  "level": []
+ },
+ {
+  "id": "yuzawa-kogen",
+  "name": "湯沢高原スキー場, Yuzawa Kogen",
+  "build": "a7dc8459b131",
+  "before": "9c9e66de5b56",
+  "no_join": [
+   {
+    "from": "1238347548",
+    "to": "foot of Lift",
+    "len": 125,
+    "pts": [
+     [
+      138.787803,
+      36.936492
+     ],
+     [
+      138.786469,
+      36.936155
+     ]
+    ],
+    "ways": [
+     [
+      1238347548
+     ],
+     [
+      1238347536
+     ]
+    ]
+   }
+  ],
+  "level": []
+ },
+ {
+  "id": "ankogel-mallnitz",
+  "name": "Ankogel Mallnitz",
+  "build": "43415d2a379e",
+  "before": "21ace371042b",
+  "no_join": [
+   {
+    "from": "top of Ankogelbahn 1",
+    "to": "101865393",
+    "len": 85,
+    "pts": [
+     [
+      13.19393,
+      47.027809
+     ],
+     [
+      13.195004,
+      47.027598
+     ]
+    ],
+    "ways": [
+     [
+      33053106
+     ],
+     [
+      101865393
+     ]
+    ]
+   }
+  ],
+  "level": []
+ },
+ {
+  "id": "crested-butte-mountain",
+  "name": "Crested Butte Mountain",
+  "build": "6f2fe55827e2",
+  "before": "843166efda54",
+  "no_join": [
+   {
+    "from": "Schofield Road",
+    "to": "Jack in the Box Glades",
+    "len": 388,
+    "pts": [
+     [
+      -106.936244,
+      38.887592
+     ],
+     [
+      -106.935474,
+      38.884147
+     ]
+    ],
+    "ways": [
+     [
+      1046111385
+     ],
+     [
+      546204007
+     ]
+    ]
+   },
+   {
+    "from": "Schofield Road",
+    "to": "Schnoid's",
+    "len": 595,
+    "pts": [
+     [
+      -106.933692,
+      38.887604
+     ],
+     [
+      -106.934309,
+      38.882266
+     ]
+    ],
+    "ways": [
+     [
+      1046111385
+     ],
+     [
+      547150270
+     ]
+    ]
+   }
+  ],
+  "level": [
+   {
+    "from": "North Face Cliffs",
+    "to": "High Life",
+    "len": 187,
+    "pts": [
+     [
+      -106.933486,
+      38.889865
+     ],
+     [
+      -106.931376,
+      38.890188
+     ]
+    ],
+    "ways": [
+     [
+      546202641
+     ],
+     [
+      543550704
+     ]
+    ],
+    "level": "hardest (expert)"
+   }
+  ]
+ },
+ {
+  "id": "crystal-mountain",
+  "name": "Crystal Mountain",
+  "build": "4ce6236248b1",
+  "before": "86b03c9e6a0a",
+  "no_join": [],
+  "level": [
+   {
+    "from": "Otto Bahn",
+    "to": "O-Meadows",
+    "len": 190,
+    "pts": [
+     [
+      -121.4879,
+      46.947223
+     ],
+     [
+      -121.48671,
+      46.948723
+     ]
+    ],
+    "ways": [
+     [
+      129727067
+     ],
+     [
+      388926560
+     ]
+    ],
+    "level": "hardest (expert)"
+   },
+   {
+    "from": "Lower Field",
+    "to": "Divider Chute",
+    "len": 46,
+    "pts": [
+     [
+      -121.501822,
+      46.928303
+     ],
+     [
+      -121.502359,
+      46.928498
+     ]
+    ],
+    "ways": [
+     [
+      1170380962
+     ],
+     [
+      1170380961
+     ]
+    ],
+    "level": "hardest (expert)"
+   },
+   {
+    "from": "Upper Otto Bahn",
+    "to": "Bruce's Bowl",
+    "len": 90,
+    "pts": [
+     [
+      -121.497513,
+      46.944391
+     ],
+     [
+      -121.497085,
+      46.945145
+     ]
+    ],
+    "ways": [
+     [
+      1373900052
+     ],
+     [
+      1170413264
+     ]
+    ],
+    "level": "hardest (expert)"
+   },
+   {
+    "from": "Otto Bahn",
+    "to": "Left Angle Trees",
+    "len": 54,
+    "pts": [
+     [
+      -121.488162,
+      46.944467
+     ],
+     [
+      -121.487539,
+      46.944244
+     ]
+    ],
+    "ways": [
+     [
+      129727067
+     ],
+     [
+      1338124729
+     ]
+    ],
+    "level": "hardest (expert)"
+   },
+   {
+    "from": "top of Chair 6",
+    "to": "Upper Field",
+    "len": 101,
+    "pts": [
+     [
+      -121.50472,
+      46.92828
+     ],
+     [
+      -121.503391,
+      46.928305
+     ]
+    ],
+    "ways": [
+     [
+      127126800
+     ],
+     [
+      1170380960
+     ]
+    ],
+    "level": "black"
+   },
+   {
+    "from": "Upper Field",
+    "to": "Rabbit Ears",
+    "len": 67,
+    "pts": [
+     [
+      -121.503391,
+      46.928305
+     ],
+     [
+      -121.502834,
+      46.927839
+     ]
+    ],
+    "ways": [
+     [
+      1170380960
+     ],
+     [
+      1170356103
+     ]
+    ],
+    "level": "hardest (expert)"
+   }
+  ]
+ },
+ {
+  "id": "jackson-hole",
+  "name": "Jackson Hole",
+  "build": "b58f9aab4a64",
+  "before": "dc41c809ddf4",
+  "no_join": [
+   {
+    "from": "Horn's Hole Traverse, Expert Chutes",
+    "to": "Paint Brush",
+    "len": 210,
+    "pts": [
+     [
+      -110.860622,
+      43.597751
+     ],
+     [
+      -110.858632,
+      43.596537
+     ]
+    ],
+    "ways": [
+     [
+      1297464821,
+      445015236
+     ],
+     [
+      445012724
+     ]
+    ]
+   }
+  ],
+  "level": [
+   {
+    "from": "South Hoback",
+    "to": "1363957790",
+    "len": 190,
+    "pts": [
+     [
+      -110.853349,
+      43.579622
+     ],
+     [
+      -110.853215,
+      43.577915
+     ]
+    ],
+    "ways": [
+     [
+      318672183
+     ],
+     [
+      1363957790
+     ]
+    ],
+    "level": "black"
+   }
+  ]
+ },
+ {
+  "id": "kashimayari-snow",
+  "name": "鹿島槍スキー場, Kashimayari Snow",
+  "build": "eca0ad86bf2e",
+  "before": "9e01db3b52b2",
+  "no_join": [
+   {
+    "from": "丸山ゲレンデコース, top of 7th Pair Lift",
+    "to": "丸山バイパスAコース",
+    "len": 47,
+    "pts": [
+     [
+      137.827915,
+      36.5992
+     ],
+     [
+      137.828435,
+      36.59923
+     ]
+    ],
+    "ways": [
+     [
+      454518755,
+      454518765
+     ],
+     [
+      454518749
+     ]
+    ]
+   }
+  ],
+  "level": []
+ },
+ {
+  "id": "les-contamines",
+  "name": "Les Contamines",
+  "build": "69abbc40918c",
+  "before": "c57550213c9f",
+  "no_join": [
+   {
+    "from": "Retour Lay",
+    "to": "foot of Montjoie",
+    "len": 68,
+    "pts": [
+     [
+      6.722161,
+      45.811296
+     ],
+     [
+      6.722994,
+      45.811486
+     ]
+    ],
+    "ways": [
+     [
+      678512788
+     ],
+     [
+      142819885
+     ]
+    ]
+   }
+  ],
+  "level": []
+ },
+ {
+  "id": "mont-blanc",
+  "name": "Ski Mont Blanc",
+  "build": "cd7f0f599fd3",
+  "before": "1ed9b04ee6e0",
+  "no_join": [
+   {
+    "from": "top of Quad Nord",
+    "to": "Beaujolais",
+    "len": 73,
+    "pts": [
+     [
+      -74.49463,
+      46.099167
+     ],
+     [
+      -74.494853,
+      46.099801
+     ]
+    ],
+    "ways": [
+     [
+      150208736
+     ],
+     [
+      150215017
+     ]
+    ]
+   }
+  ],
+  "level": []
+ },
+ {
+  "id": "piancavallo",
+  "name": "Piancavallo",
+  "build": "4297334c196e",
+  "before": "4e4789e8370f",
+  "no_join": [
+   {
+    "from": "256589776, top of Seggiovia Tremol 1",
+    "to": "Variante Salomon",
+    "len": 66,
+    "pts": [
+     [
+      12.498434,
+      46.109546
+     ],
+     [
+      12.499213,
+      46.1093
+     ]
+    ],
+    "ways": [
+     [
+      256589776,
+      139964992
+     ],
+     [
+      256589780
+     ]
+    ]
+   }
+  ],
+  "level": []
+ },
+ {
+  "id": "sugar-bowl",
+  "name": "Sugar Bowl",
+  "build": "2ac4255ed3ed",
+  "before": "e67e001b14e8",
+  "no_join": [],
+  "level": [
+   {
+    "from": "top of Crow's Peak",
+    "to": "Crow's Nest Glades",
+    "len": 267,
+    "pts": [
+     [
+      -120.349603,
+      39.297277
+     ],
+     [
+      -120.352345,
+      39.298386
+     ]
+    ],
+    "ways": [
+     [
+      271959657
+     ],
+     [
+      1473709330
+     ]
+    ],
+    "level": "black"
+   }
+  ]
+ },
+ {
+  "id": "whitewater",
+  "name": "Whitewater",
+  "build": "d964e19894a2",
+  "before": "281deded7b0e",
+  "no_join": [],
+  "level": [
+   {
+    "from": "Jann's Gully",
+    "to": "Goat's",
+    "len": 94,
+    "pts": [
+     [
+      -117.12622,
+      49.440809
+     ],
+     [
+      -117.126476,
+      49.441634
+     ]
+    ],
+    "ways": [
+     [
+      1574321977
+     ],
+     [
+      1574321971
+     ]
+    ],
+    "level": "hardest (expert)"
+   },
+   {
+    "from": "Goat Trees",
+    "to": "Jann's Gully",
+    "len": 318,
+    "pts": [
+     [
+      -117.127651,
+      49.443513
+     ],
+     [
+      -117.12622,
+      49.440809
+     ]
+    ],
+    "ways": [
+     [
+      1574321970
+     ],
+     [
+      1574321977
+     ]
+    ],
+    "level": "hardest (expert)"
+   }
+  ]
+ },
+ {
+  "id": "kirkwood-mountain",
+  "name": "Kirkwood Mountain",
+  "build": "b01e94c8c430",
+  "before": "7db01fe06294",
+  "no_join": [],
+  "level": [
+   {
+    "from": "Larry's Lip",
+    "to": "One Man Chute",
+    "len": 58,
+    "pts": [
+     [
+      -120.053199,
+      38.668178
+     ],
+     [
+      -120.053649,
+      38.66856
+     ]
+    ],
+    "ways": [
+     [
+      1564588683
+     ],
+     [
+      1566295167
+     ]
+    ],
+    "level": "hardest (expert)"
+   },
+   {
+    "from": "Boylermaker",
+    "to": "Bogie's Slide",
+    "len": 198,
+    "pts": [
+     [
+      -120.053486,
+      38.67231
+     ],
+     [
+      -120.054054,
+      38.670586
+     ]
+    ],
+    "ways": [
+     [
+      1566295170
+     ],
+     [
+      1566295168
+     ]
+    ],
+    "level": "black"
+   }
+  ]
+ },
+ {
+  "id": "snowbasin",
+  "name": "Snowbasin",
+  "build": "517da7304c7b",
+  "before": "b5d04f59333c",
+  "no_join": [
+   {
+    "from": "Mt. Ogden Chute",
+    "to": "Mt. Ogden Bowl",
+    "len": 193,
+    "pts": [
+     [
+      -111.883079,
+      41.201186
+     ],
+     [
+      -111.883354,
+      41.202914
+     ]
+    ],
+    "ways": [
+     [
+      1468804997
+     ],
+     [
+      773903369
+     ]
+    ]
+   }
+  ],
+  "level": []
+ },
+ {
+  "id": "sugarloaf",
+  "name": "Sugarloaf",
+  "build": "4e6cd636d4cd",
+  "before": "404001db4b57",
+  "no_join": [
+   {
+    "from": "top of Timberline",
+    "to": "Hard Track, High Rigger (Back Side), Adrenaline Rush",
+    "len": 458,
+    "pts": [
+     [
+      -70.31485,
+      45.03179
+     ],
+     [
+      -70.309045,
+      45.031519
+     ]
+    ],
+    "ways": [
+     [
+      137778679
+     ],
+     [
+      198987689,
+      198997391,
+      1510197450
+     ]
+    ]
+   },
+   {
+    "from": "top of Timberline",
+    "to": "Hard Track, Awesome",
+    "len": 529,
+    "pts": [
+     [
+      -70.31485,
+      45.03179
+     ],
+     [
+      -70.30823,
+      45.032592
+     ]
+    ],
+    "ways": [
+     [
+      137778679
+     ],
+     [
+      198987689,
+      1510197452
+     ]
+    ]
+   }
+  ],
+  "level": []
+ },
+ {
+  "id": "damuls-mellau",
+  "name": "Skigebiet Damüls-Mellau",
+  "build": "59f9a585be06",
+  "before": "cadc8eeb1a18",
+  "no_join": [
+   {
+    "from": "top of Sunnegg",
+    "to": "Skiroute Sunnegg Nord",
+    "len": 109,
+    "pts": [
+     [
+      9.864543,
+      47.289911
+     ],
+     [
+      9.864748,
+      47.290884
+     ]
+    ],
+    "ways": [
+     [
+      328442897
+     ],
+     [
+      1378688825,
+      1492228443
+     ]
+    ]
+   }
+  ],
+  "level": []
+ },
+ {
+  "id": "itoigawa-seaside-valley",
+  "name": "糸魚川シーサイドバレースキー場, Itoigawa Seaside Valley",
+  "build": "a471d1d76be0",
+  "before": "0f1616f727a2",
+  "no_join": [
+   {
+    "from": "455172553, 455172554, top of Lift",
+    "to": "455172550",
+    "len": 78,
+    "pts": [
+     [
+      137.883644,
+      36.92779
+     ],
+     [
+      137.88449,
+      36.927981
+     ]
+    ],
+    "ways": [
+     [
+      455172553,
+      455172554,
+      323049793
+     ],
+     [
+      455172550
+     ]
+    ]
+   }
+  ],
+  "level": []
+ },
+ {
+  "id": "kristberg-silbertal",
+  "name": "Kristberg-Silbertal",
+  "build": "16542d7801b0",
+  "before": "8a1d5a17f11c",
+  "no_join": [
+   {
+    "from": "top of Sattellift",
+    "to": "131677003",
+    "len": 82,
+    "pts": [
+     [
+      9.993488,
+      47.108208
+     ],
+     [
+      9.993379,
+      47.108941
+     ]
+    ],
+    "ways": [
+     [
+      23371630
+     ],
+     [
+      131677003
+     ]
+    ]
+   }
+  ],
+  "level": []
+ },
+ {
+  "id": "leysin",
+  "name": "Leysin",
+  "build": "4a571e2c5f38",
+  "before": "04d9f25b5943",
+  "no_join": [
+   {
+    "from": "48740097, 98328693",
+    "to": "63407968, 98328720, foot of Brion - Les Fers",
+    "len": 82,
+    "pts": [
+     [
+      7.02764,
+      46.37039
+     ],
+     [
+      7.027036,
+      46.369787
+     ]
+    ],
+    "ways": [
+     [
+      48740097,
+      98328693
+     ],
+     [
+      63407968,
+      98328720,
+      30324175,
+      48740091
+     ]
+    ]
+   },
+   {
+    "from": "98328693",
+    "to": "63407968, 98328720, foot of Brion - Les Fers",
+    "len": 81,
+    "pts": [
+     [
+      7.027505,
+      46.370437
+     ],
+     [
+      7.027036,
+      46.369787
+     ]
+    ],
+    "ways": [
+     [
+      98328693
+     ],
+     [
+      63407968,
+      98328720,
+      30324175,
+      48740091
+     ]
+    ]
+   }
+  ],
+  "level": []
+ },
+ {
+  "id": "willamette-pass",
+  "name": "Willamette Pass",
+  "build": "c104584342d1",
+  "before": "0bec3b083551",
+  "no_join": [],
+  "level": [
+   {
+    "from": "Where's Waldo",
+    "to": "SDN",
+    "len": 55,
+    "pts": [
+     [
+      -122.016838,
+      43.609921
+     ],
+     [
+      -122.017494,
+      43.610071
+     ]
+    ],
+    "ways": [
+     [
+      130941653
+     ],
+     [
+      1578771809
+     ]
+    ],
+    "level": "hardest (expert)"
+   },
+   {
+    "from": "top of Peak 2 Lift",
+    "to": "SDN",
+    "len": 63,
+    "pts": [
+     [
+      -122.016804,
+      43.609804
+     ],
+     [
+      -122.017494,
+      43.610071
+     ]
+    ],
+    "ways": [
+     [
+      130941646
+     ],
+     [
+      1578771809
+     ]
+    ],
+    "level": "hardest (expert)"
+   }
+  ]
+ },
+ {
+  "id": "aspen-highlands",
+  "name": "Aspen Highlands",
+  "build": "f5ecb1b69981",
+  "before": "b146835522f0",
+  "no_join": [],
+  "level": [
+   {
+    "from": "Flip's Leap",
+    "to": "Ballroom",
+    "len": 66,
+    "pts": [
+     [
+      -106.874683,
+      39.134904
+     ],
+     [
+      -106.875065,
+      39.134395
+     ]
+    ],
+    "ways": [
+     [
+      1015108584
+     ],
+     [
+      1015108583
+     ]
+    ],
+    "level": "hardest (expert)"
+   }
+  ]
+ }
+]

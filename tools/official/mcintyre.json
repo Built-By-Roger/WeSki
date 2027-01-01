@@ -1,17 +1,72 @@
 {
- "source": "McIntyre trail map 2022",
- "fetched": "2026-12-14",
+ "source": "the resort's own trail map with its numbered legend (www.mcintyreskiarea.com, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Exit 8": 0,
-  "Gilman Race Trail": 1,
+  "Gilman's Race Trail": 1,
   "Little Mac": 0,
   "Mighty Mac": 0,
   "Sandler's Trail": 1,
-  "The Ledge": 0,
-  "The Quarry": 0,
+  "The Ledge": 1,
+  "The Quarry": 1,
   "The Queen's Trail": 0,
   "Uncle Gus' Trail": 1,
-  "Weston": 1
+  "Weston Trail": 1
  },
- "blue_black": []
+ "blue_black": [],
+ "way_ratings": {
+  "361566425": 0,
+  "20361566425": 1,
+  "361565200": 1
+ },
+ "unconfirmed": {
+  "361565200": "a gladed area without a level on the resort's map; the way in is blue"
+ },
+ "way_ratings_note": "Quarry Glades (361565200): blue as a guess, as the run it starts from",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and every level the same",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the map. The Mac Pac Terrain Park is an area on The Ledge there; the line that had its name is The Queen's Trail. The unnamed link 1080850255 could be Don's Pass (green). The map numbers Sandler's Trail down to the lodge, ours ends earlier. Printed there and not on ours: Road Runner Express (green)",
+ "changes": [
+  {
+   "run": "The Ledge",
+   "way": 20361566425,
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own trail map with its numbered legend (www.mcintyreskiarea.com, read 2026-12-26): 7 The Ledge, blue",
+   "date": "2026-12-26",
+   "method": "legend by name, map by place; made harder",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "The Quarry",
+   "way": 1052952932,
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own trail map with its numbered legend (www.mcintyreskiarea.com, read 2026-12-26): 4 The Quarry, blue",
+   "date": "2026-12-26",
+   "method": "legend by name, map by place; made harder",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "Quarry Glades",
+   "way": 361565200,
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own trail map with its numbered legend (www.mcintyreskiarea.com, read 2026-12-26): gladed area without a level beside a blue run",
+   "date": "2026-12-26",
+   "method": "made harder as a guess",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ]
 }

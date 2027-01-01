@@ -14,7 +14,9 @@
  ],
  "skip_pois": [
   "Sugarloaf",
-  "Sugarloaf Mountain"
+  "Sugarloaf Mountain",
+  "Double Runner",
+  "Sugarloaf Golf Club"
  ],
  "area_bbox": [
   -70.3365,
@@ -25,7 +27,7 @@
  "links": [
   [
    "Timberline (top)",
-   "trail:High Rigger (Back Side)",
+   "trail:High Rigger",
    "hike"
   ],
   [
@@ -42,7 +44,7 @@
   ],
   [
    "Timberline (top)",
-   "trail:Hard Track"
+   "trail:Hard Tack"
   ],
   [
    "Timberline (top)",
@@ -68,12 +70,12 @@
   ],
   [
    "trail:Eastern Territory",
-   "trail:Burnt Mountain Sidecountry Area",
+   "trail:Burnt Mountain",
    "hike"
   ],
   [
    "trail:Burnt Mountain Snowfields",
-   "trail:Adroscoggin Glade",
+   "trail:Androscoggin Glade",
    "hike"
   ],
   [
@@ -87,5 +89,47 @@
    "hike"
   ]
  ],
- "links_note": "Burnt Mountain is reached along the Eastern Territory and a hike up the mountain; directions show those parts as a walk."
+ "links_note": "Burnt Mountain is reached along the Eastern Territory and a hike up the mountain; directions show those parts as a walk.",
+ "include_ways": [
+  1510195788
+ ],
+ "include_ways_note": "2026-12-19 (#487): Snubber Egress (way 1510195788) lies mostly inside OpenStreetMap's 'Sugarloaf Outdoor Center' outline, which the build treats as another resort's; it is kept so Eastern Territory still leads to a lift, as on the live map. Both are backcountry, not on the resort's list, and drawn faded; whether to hide them is the owner's call (PR for #487).",
+ "rename": {
+  "Doubble Runner West": "Double Runner West",
+  "Burnt Mountain Sidecountry Area": "Burnt Mountain",
+  "Wiffletree Egress": "Whiffletree Egress",
+  "Lower Stub's": "Lower Stub's Trail",
+  "Brackett Basin Sidecountry Terrain": "Brackett Basin",
+  "Birches Slope": "Natalie's Birches",
+  "Tote Road Crosscut": "Tote Road X-Cut",
+  "Mid-Station X-Cut": "Mid Station X-Cut",
+  "Hayburnder": "Hayburner",
+  "Hard Track": "Hard Tack",
+  "Haul Back": "Haulback",
+  "Adroscoggin Glade": "Androscoggin Glade",
+  "High Rigger (Back Side)": "High Rigger",
+  "Beaver Trail": "Upper Beaver Tail",
+  "Beaver Tail": "Lower Beaver Tail"
+ },
+ "way_names": {
+  "198960323": "Lower Double Bitter",
+  "137782843": "Drop Line"
+ },
+ "poi_names": {
+  "Narrow Gauge Station": "Narrow Gauge Food Court",
+  "Widowmaker Lounge": "Widowmaker",
+  "Bullwinkles": "Bullwinkle's"
+ },
+ "way_tags": {
+  "137778470": {
+   "aerialway:detachable": "no"
+  },
+  "137778672": {
+   "aerialway:detachable": "no"
+  },
+  "137778679": {
+   "aerialway:detachable": "no"
+  }
+ },
+ "way_tags_note": "\"3 SuperQuads, 3 high-capacity quads\": the fast ones are the SuperQuad, Whiffletree and Bucksaw Express, so these three are the others (https://www.sugarloaf.com/media-room, read 2026-12-30). The page does not itself say \"fixed-grip\". (#841)"
 }

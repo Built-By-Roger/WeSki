@@ -24,10 +24,10 @@ import os
 import struct
 import sys
 
+if os.environ.get("WESKI_OFFLINE"):   # tools/pipeline.py --offline: this step downloads, so it must not run
+    raise SystemExit("build_landcover.py: refused with --offline (WESKI_OFFLINE is set): it downloads land cover")
+
 import numpy as np
-import rasterio
-from rasterio.enums import Resampling
-from rasterio.windows import from_bounds
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 URL = "/vsicurl/https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_{}_Map.tif"
@@ -51,6 +51,9 @@ def tile_name(lat, lon):
 
 def read_classes(s, w, e, n):
     """The class of every STEP-metre sample over [w, e] x [s, n] (degrees), 0 where no tile covers it."""
+    import rasterio                    # here, not above: tools/water.py and its test use this file without it
+    from rasterio.enums import Resampling
+    from rasterio.windows import from_bounds
     mid = math.radians((s + n) / 2)
     ny_, nx_ = max(2, int((n - s) * 111320 / STEP)), max(2, int((e - w) * 111320 * math.cos(mid) / STEP))
     out = np.zeros((ny_, nx_), np.uint8)

@@ -1,13 +1,65 @@
 {
- "source": "Otis Ridge trail map 2026",
- "fetched": "2026-12-14",
+ "source": "Otis Ridge trail map page (otisridge.com/trailmap/, map of October 2026), compared run by run 2026-12-23: all agree. First read from: Otis Ridge 2026 trail map (the resort's PDF, made 2026-10-22; skimap.org maps 45807 and 45808, and 49301), read by hand; the resort's site gave no page to automated clients (2026-12-20)",
+ "fetched": "2026-12-23",
  "runs": {
+  "Abby Road": 0,
   "Acorn": 0,
   "Bob's Bowl": 1,
+  "Bob's Bypass": 0,
+  "Bunny Slope": 0,
   "Dutchman": 1,
+  "Eileen's Escapade": 0,
+  "Jim's Jog": 1,
+  "John's Cliff": 3,
   "Ken's Way": 0,
   "Knox": 1,
-  "Robber Oak": 1
+  "Labrador Run": 0,
+  "Ridge Run": 2,
+  "Robber Oak": 1,
+  "Sandy's Slalom": 2
  },
- "blue_black": []
+ "blue_black": [],
+ "lifts": [
+  "Double Chair",
+  "T Bar",
+  "Pony Tow",
+  "Handle Tow",
+  "Carpet"
+ ],
+ "lifts_source": "Otis Ridge 2026 trail map (the resort's PDF, made 2026-10-22; skimap.org maps 45807 and 45808, and 49301): the five lifts and tows drawn and labelled",
+ "lifts_explained": {
+  "Carpet": "the beginner carpet beside the Handle Tow at the base; not in OpenStreetMap"
+ },
+ "not_runs": {
+  "Dave's Divide": "a connector along the top to Judd Road, drawn without a rating symbol",
+  "Stan's Stash": "named between Knox and Robber Oak without a rating symbol; not drawn until the resort rates it",
+  "Pony Park": "the terrain park beside the Pony Tow"
+ },
+ "hide": {
+  "Lift Line": {
+   "reason": "an OpenStreetMap name the resort's 2026 trail map does not show: the slope under the Double Chair is part of Sandy's Slalom and the unnamed trail on the chair's other side",
+   "sources": [
+    "Otis Ridge 2026 trail map (the resort's PDF, made 2026-10-22; skimap.org maps 45807 and 45808, and 49301)"
+   ],
+   "kind": "not_on_map"
+  },
+  "Glade": {
+   "reason": "an OpenStreetMap name the resort's 2026 trail map does not show",
+   "sources": [
+    "Otis Ridge 2026 trail map (the resort's PDF, made 2026-10-22; skimap.org maps 45807 and 45808, and 49301)"
+   ],
+   "kind": "not_on_map"
+  },
+  "J-Bar Line": {
+   "reason": "an OpenStreetMap name the resort's 2026 trail map does not show: a straight old lift line beside Knox",
+   "sources": [
+    "Otis Ridge 2026 trail map (the resort's PDF, made 2026-10-22; skimap.org maps 45807 and 45808, and 49301)"
+   ],
+   "kind": "not_on_map"
+  }
+ },
+ "kept_harder": {
+  "John's Cliff": "kept double black as on the live map: the 2026 trail map (PDF made 2026-10-22, skimap.org 45807) has one black diamond left of the top of the John's Cliff label, but the upper Ridge Run label ends beside the same diamond. The second reader (given only the crop and the legend) took it as John's Cliff's, about 75% sure, and said it could be Ridge Run's. Not unambiguous, so the rating is not made easier."
+ },
+ "second_reading": "2026-12-30 (#836), read again without our levels in view, then compared by script with this list and the live map: the map of October 2026 (otisridge.com/trailmap/), 15 names, all agree but John's Cliff: one black diamond beside it and Ridge Run, double black here, and the harder stays"
 }

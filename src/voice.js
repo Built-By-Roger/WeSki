@@ -6,6 +6,10 @@ export const GPS_SLACK = 15;    // metres: GPS fixes arrive about a second late 
 export const PREP_S = 25;       // early "in 300 feet…" heads-up
 
 import { t, speechLang, onLangChange } from './i18n.js';
+import { walkNote } from './routesteps.js';
+
+/** A lift step's text, with where to get off when that is not the top (config lift_unloading). */
+export const getOff = (s, ride) => (s.off ? t('{0}, get off at the middle station', ride) : ride);
 
 /** "ski Upper Northway", "bear left onto Taxi", "ride the Jet Triple"… (whole phrases, so each language can order them its own way) */
 export function phrase(s, fmtDist, withTurn = false) {
@@ -16,8 +20,9 @@ export function phrase(s, fmtDist, withTurn = false) {
     return mag < 60 ? (left ? t('bear left onto {0}', s.name) : t('bear right onto {0}', s.name))
       : (left ? t('turn left onto {0}', s.name) : t('turn right onto {0}', s.name));
   }
-  if (s.kind === 'lift') return /^the /i.test(s.name) ? t('ride {0}', s.name) : t('ride the {0}', s.name);
+  if (s.kind === 'lift') return getOff(s, /^the /i.test(s.name) ? t('ride {0}', s.name) : t('ride the {0}', s.name));
   if (s.kind === 'walk') return t('walk {0}', fmtDist(s.dist));
+  if (s.kind === 'join') return t('link {0} off the marked runs', fmtDist(s.dist));
   if (s.kind === 'offwalk') return s.to ? t('walk {0} off the trail to {1}', fmtDist(s.dist), s.to) : t('walk {0} off the trail to the finish', fmtDist(s.dist));
   if (s.kind === 'up') {
     const d = fmtDist(s.dist);
@@ -53,7 +58,7 @@ export class Guide {
     if (!r || !r.steps.length) return out;
     const steps = r.steps, id = (i) => `${steps.length - i}:${steps[i].kind}:${steps[i].name}`;
     const cur = steps[0], next = steps[1], left = cur.dist, v = Math.max(speed || 0, 1);
-    const caution = (s) => (s.over ? ' ' + t('Caution: that is above your limit.') : '');
+    const caution = (s) => { const w = walkNote(s); return (s.over ? ' ' + t('Caution: that is above your limit.') : '') + (w ? ' ' + w.say : ''); };
     if (nav.fresh) {
       this.said.add('now:' + id(0));
       const mins = Math.max(1, Math.round(r.time / 60));
@@ -61,6 +66,11 @@ export class Guide {
       const what = next ? t('{0}, then {1}.', first, phrase(next, this.fmt, true)) : t('{0}.', first);
       const time = mins === 1 ? t('1 minute to {0}.', nav.name) : t('{0} minutes to {1}.', mins, nav.name);
       out.push(`${nav.rerouted ? t('Rerouting.') + ' ' : ''}${what} ${time}${caution(cur)}`);
+      // the way on from the destination is above the limit (#665), or there is none: said once, when spoken directions start
+      if (nav.wayOn && once('way on:' + nav.name)) {
+        out.push(nav.wayOn.none ? t('Caution: the app finds no way on from {0} to a lift.', nav.name)
+          : t('Caution: the way on from {0} is above your limit.', nav.name));
+      }
       return out;
     }
     const lead = Math.min(160, Math.max(35, v * LEAD_S + GPS_SLACK));
@@ -69,8 +79,11 @@ export class Guide {
       return out;
     }
     if (cur.kind === 'lift') {
-      // riding: say what to do at the top shortly before unloading
-      if (left <= 150 && once('now:' + id(1))) out.push(t('At the top, {0}.', phrase(next, this.fmt, true)) + caution(next));
+      // riding: say what to do at the top (or the middle station) shortly before unloading
+      if (left <= 150 && once('now:' + id(1))) {
+        const then = phrase(next, this.fmt, true);
+        out.push((cur.off ? t('At the middle station, {0}.', then) : t('At the top, {0}.', then)) + caution(next));
+      }
       return out;
     }
     if (left <= lead) {

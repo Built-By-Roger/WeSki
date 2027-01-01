@@ -1,10 +1,97 @@
 {
- "source": "Hoch-Ybrig piste report on infosnow.ch (xid=75, 2026-12-15), Oberiberg pistes (all blue); runs placed with the Intermaps piste paths (hoch_ybrig) and the resort's winter panorama, and named in the config",
- "fetched": "2026-12-15",
+ "source": "Hoch-Ybrig winter panorama map (hoch-ybrig.ch, Winterpanoramakarte.pdf, drawing 9/2025): the run right of the Roggen lift is red from where it crosses under the lift down to the bottom station, every other Oberiberg run is blue. Read twice, the second time by a reader given only the picture",
+ "second_source": "Hoch-Ybrig piste report on infosnow.ch (xid=75, 2026-12-15): Roggen, Schwändi and St. Johannesberg, all blue. Where the two differ (the red run right of the lift) the harder is kept. Neither prints a name beside a line, so which line is Roggen and which Schwändi is not confirmed; the ratings do not depend on it, because they go by the line",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
  "runs": {
   "Roggen": 1,
   "Schwändi": 1,
   "St. Johannesberg": 1
  },
- "scheme": "colour"
+ "way_ratings": {
+  "46869248": 2,
+  "46869277": 2,
+  "46869242": 1,
+  "20046869242": 2,
+  "40046869242": 1
+ },
+ "changes": [
+  {
+   "run": "Schwändi",
+   "way": 46869248,
+   "from": 1,
+   "to": 2,
+   "source": "Hoch-Ybrig winter panorama map (hoch-ybrig.ch, Winterpanoramakarte.pdf, drawing 9/2025)",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "reading of the map at high zoom",
+   "second_read": {
+    "to": 2,
+    "by": "second reader given only the map picture",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "Schwändi",
+   "way": 46869277,
+   "from": 1,
+   "to": 2,
+   "source": "Hoch-Ybrig winter panorama map (hoch-ybrig.ch, Winterpanoramakarte.pdf, drawing 9/2025)",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "reading of the map at high zoom",
+   "second_read": {
+    "to": 2,
+    "by": "second reader given only the map picture",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "unnamed, right of the Roggen lift",
+   "way": 46869242,
+   "from": 1,
+   "to": 2,
+   "source": "Hoch-Ybrig winter panorama map (hoch-ybrig.ch, Winterpanoramakarte.pdf, drawing 9/2025)",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "reading of the map at high zoom",
+   "second_read": {
+    "to": 2,
+    "by": "second reader given only the map picture",
+    "date": "2026-12-22"
+   },
+   "note": "this line holds both the red crossing under the lift and the blue main run below it, so all of it takes the harder; split it at a rebuild"
+  },
+  {
+   "run": "unnamed, the top of the main run",
+   "way": "46869242",
+   "from": 2,
+   "to": 1,
+   "source": "Hoch-Ybrig's own winter panorama (www.hoch-ybrig.ch, Winterpanoramakarte.pdf, drawing 9/2025, read 2026-12-26) and the resort's piste report on infosnow.ch of 2026-12-15 (all runs at Oberiberg blue)",
+   "date": "2026-12-26",
+   "method": "read twice, the second time blind",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "unnamed, the lower part of the main run",
+   "way": "40046869242",
+   "from": 2,
+   "to": 1,
+   "source": "Hoch-Ybrig's own winter panorama (www.hoch-ybrig.ch, Winterpanoramakarte.pdf, drawing 9/2025, read 2026-12-26) and the resort's piste report on infosnow.ch of 2026-12-15 (all runs at Oberiberg blue)",
+   "date": "2026-12-26",
+   "method": "read twice, the second time blind",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ],
+ "way_ratings_note": "2026-12-26: 46869242 is cut in three. The top 472 m and the lower 605 m are the blue main run on the panorama, and the resort's list has every Oberiberg run blue; the 544 m between, right of the lift, are red on the panorama and stay red.",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: the long run right of the Roggen lift is blue at the top, red where it crosses the lift, blue again from where the main run comes back, all sure; 46869277 and 46869248 red, the rest blue",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with Hoch-Ybrig's own winter panorama (www.hoch-ybrig.ch, Winterpanoramakarte.pdf, drawing 9/2025, read 2026-12-26). Only the middle of the long run right of the Roggen lift is red now. Rescue number: the resort's own page"
 }

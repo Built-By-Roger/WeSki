@@ -1,24 +1,113 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "the resort's own piste map, edition 5.2 (visitrauland.com, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Akebakken": 1,
+  "Familieløypa": 2,
   "Fjellrupa": 3,
+  "Fjellsteggen": 2,
   "Fjelløypa": 3,
   "Gromguten": 3,
+  "Holtar barneområde": 0,
   "Holtarbakken": 2,
-  "Hotelbakken": 2,
+  "Hotellbakken": 2,
   "Kappleiken": 2,
+  "Kattepina": 2,
   "Kirkebakken": 1,
   "Nordsia": 2,
   "Orre": 1,
+  "Ringerike": 1,
   "Rugde": 1,
   "Rupa": 2,
+  "Selftimerløypa": 2,
   "Silkedalen": 2,
+  "Silkedalstunet": 1,
+  "Skileiken": 0,
   "Skiløypa": 1,
   "Snarvegen": 2,
   "Tilbringeren": 1,
-  "Tiur": 3
+  "Tiur": 3,
+  "Tiur barneområde": 1,
+  "Tverrli": 1,
+  "Vierli barneområde": 0
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "lifts": [
+  "Tilbringerheisen",
+  "T-kroken",
+  "Tiurheisen",
+  "Knøtteheisen",
+  "Rugde",
+  "Fjellrupa",
+  "Hotellheisen",
+  "Tverrliheisen",
+  "Holtarheisen",
+  "Hytteheisen",
+  "Skibånd",
+  "Vierli barneheis"
+ ],
+ "lifts_explained": {
+  "Vierli barneheis": "a 170 m children's lift at Vierli, a separate area reached by bus or car; not on our map",
+  "Fjellrupa": "on the map as Fjellrupeheisen",
+  "Rugde": "on the map as Rugdeheisen",
+  "Tverrliheisen": "on the map as Tverliheisen",
+  "Knøtteheisen": "on the map as Knotteheisen"
+ },
+ "map_names": {
+  "Hotelbakken": "Hotellbakken",
+  "Leirgravrenna": "Fjellsteggen",
+  "Luringen": "Tiur",
+  "Myrslepa": "Skileiken",
+  "Spurven": "Tiur barneområde",
+  "Tverrbakken": "Snarvegen",
+  "Støylsrenna": "Snarvegen",
+  "Tverrlibakken": "Tverrli"
+ },
+ "way_ratings": {
+  "678213435": 2,
+  "678213440": 3,
+  "678213441": 1,
+  "676666165": 2,
+  "678213442": 2,
+  "676666157": 0
+ },
+ "way_ratings_note": "2026-12-22, by position on the resort's map (each piece's start, end and neighbours). OpenStreetMap's three Erling pieces are not one run there: the ridge piece from the top of Holtarheisen (678213435, blue in OpenStreetMap) is part of run 21 Familieløypa, red in both editions; the steep piece (678213440) is the black, unprepared part of run 20 Fjelløypa and the last piece (678213441) its blue end, as OpenStreetMap already has them. The unnamed green piece 676666165 from the Rupa fork to the top of the Fjellrupa lift is part of run 13 Fjellsteggen, red. 2026-12-26: 678213442 is the last part of 21 Familieløypa, red (the number stands on the line, two readers); 676666157 is 11b, the green part of Nordsia.",
+ "notes": [
+  "2026-12-22 hand check (map rebuilt 2026-12-22). Harder at the rebuild: the Erling ridge piece (blue to red), Spurven (green to blue: run 2 beside the Knøtteheisen) and the link to the top of the Fjellrupa lift (green to red). Easier: the lower piece of Kattepina goes from black to red. The resort lists one Kattepina (17, 510 m), red, and draws all of it red, in both editions; our two pieces are that run. Runs the map colours in two parts (Holtarbakken, Nordsia, Snarvegen, Fjelløypa, Silkedalen, Silkedalstunet, Skiløypa) keep the harder colour.",
+  "OpenStreetMap's names lag the resort's: its Fjelløypa (678213442, to the top of the Hytteheisen) is now the lower part of the red Familieløypa and keeps black, the harder, until it is renamed at a rebuild (way_names). Not in OpenStreetMap: Selftimerløypa's lower part (red, beside the Rugde lift), Ringerike (blue), Silkedalstunet, most of Silkedalen and the Vierli children's area.",
+  "2026-12-26: the pieces with older names now have the resort's: 678213442 is Familieløypa and red, no longer held at black."
+ ],
+ "changes": [
+  {
+   "run": "Kattepina",
+   "way": "678213438",
+   "from": 3,
+   "to": 2,
+   "source": "Rauland Skisenter's piste map, edition 5.2 (October 2026) and edition 4.4 (November 2024): both list one run 17 Kattepina, 510 m, red, and draw its whole line red; our two pieces of that name are 458 m together",
+   "date": "2026-12-22",
+   "method": "eye, unique name; OpenStreetMap had the lower piece black",
+   "first_read_by": "hand-check session (PR #643)",
+   "second_read": {
+    "to": 2,
+    "by": "independent reader agent given only the two map images: red all the way in both editions (98 to 99% sure)",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "Fjelløypa, now Familieløypa",
+   "way": 678213442,
+   "from": 3,
+   "to": 2,
+   "source": "the resort's own piste map, edition 5.2 (visitrauland.com, read 2026-12-26): 21 Familieløypa, red, to the top of Hytteheisen; the printed list has it red too",
+   "date": "2026-12-26",
+   "method": "map, by the number on the line, both readers; EASIER; steepest 30 m 21 degrees",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 678213442 is the red 21, 678213440 the black and 678213441 the blue part of 20; 14, 13, 2, 16, 12, 11b, 4a, 4b, 7b and 7c placed the same way; Fjellvegen 678194119 and parts of Støylsrenna 678194124 (mostly 16 Snarvegen) not clear, so Støylsrenna keeps its name",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map, edition 5.2 (visitrauland.com, read 2026-12-26); every other level is the same or harder on ours (upper Tiur is the red 7a there and stays black, 4a is green there and stays blue). The map prints the number of the ski patrol, see src/emergency.json"
 }

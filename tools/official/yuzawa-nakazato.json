@@ -1,6 +1,6 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-15",
+ "source": "Yuzawa Nakazato 2027 course map (yuzawa-nakazato.com/winter/gerende/course/), legend green beginner, blue intermediate, black advanced, compared run by run 2026-12-23: all agree; the unnamed lines are the Skyline, Extreme, Challenge, Training, Smile and Forest courses, each with the level of the map. First read from: resort map (skimap.org)",
+ "fetched": "2026-12-23",
  "runs": {
   "Dynamic": 3,
   "Giant": 3,
@@ -8,7 +8,17 @@
   "No. 6": 0,
   "No. 6 Event": 0,
   "Panorama": 2,
-  "Parallel": 2
+  "Parallel": 2,
+  "Challenge": 3,
+  "Training": 3,
+  "Extreme": 3,
+  "Skyline": 2,
+  "Smile": 0
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "runs_added_note": "2026-12-26: S5 Challenge, S6 Extreme and S7 Training on the 2027 course map, black (advanced), ungroomed, read 2026-12-26, two readings agree",
+ "notes": [
+  "2026-12-26: read again on the 2027 course map and the typed course list, which agree. Skyline (S2) and both lines of Smile (M1) now have their names. Our \"No. 5\" is N2 キャノピー (Canopy) on that map, green; 504313951 is M2 ファミリー (Family) in its upper half and M3 フォレスト (Forest) in its lower half, both green. Not renamed.",
+  "The 1st romance chair (504313963) is on neither the 2027 course map nor the timetable, but the resort's off-piste map still draws three lifts there: kept until the resort's sources agree."
+ ]
 }

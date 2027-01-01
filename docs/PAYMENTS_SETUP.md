@@ -12,10 +12,10 @@ before you start, where to click, and what to send back to Claude.
 
   | Pass | iPhone app (Apple) and website (Paddle) | How it is charged |
   | --- | --- | --- |
-  | Day Pass | $2.99 | once, lasts 24 hours |
-  | Week Pass | $5.99 | once, lasts 7 days |
-  | Season Pass | $24.99 a year | renews every year until the person cancels |
-  | Crew Season Pass | $44.99 a year, 4 people | renews every year until the person cancels |
+  | Day Pass | $1.99 | once, lasts 24 hours |
+  | Week Pass | $3.99 | once, lasts 7 days |
+  | Season Pass | $15.99 a year | renews every year until the person cancels |
+  | Crew Season Pass | $29.99 a year, 6 people | renews every year until the person cancels |
 
 - **No Paddle inside the iPhone app**, and no line pointing iPhone buyers to the website.
 
@@ -78,8 +78,8 @@ Paying needs an account, and accounts need sign-in emails.
 - Then: Checkout → Checkout settings → **Default payment link**: `https://skiwithme.builtbyroger.app/`.
 
 **B3. Ask about prices under $10.**
-- Paddle asks for special terms on prices under $10 (our Day $2.99 and Week $5.99 passes).
-- Do: message Paddle support: "We sell a $2.99 day pass and a $5.99 week pass for our ski app. Can these be approved
+- Paddle asks for special terms on prices under $10 (our Day $1.99 and Week $3.99 passes).
+- Do: message Paddle support: "We sell a $1.99 day pass and a $3.99 week pass for our ski app. Can these be approved
   on the standard plan?" Tell Claude the answer.
 
 **B4. Add your bank account for payouts.**
@@ -92,12 +92,13 @@ Paying needs an account, and accounts need sign-in emails.
 
   | Product name | Price | Type | Billing |
   | --- | --- | --- | --- |
-  | Day Pass | 2.99 USD | One-time | — |
-  | Week Pass | 5.99 USD | One-time | — |
-  | Season Pass | 24.99 USD | Recurring | every 1 year, no trial |
-  | Crew Season Pass | 44.99 USD | Recurring | every 1 year, no trial |
+  | Day Pass | 1.99 USD | One-time | — |
+  | Week Pass | 3.99 USD | One-time | — |
+  | Season Pass | 15.99 USD | Recurring | every 1 year, no trial |
+  | Crew Season Pass | 29.99 USD | Recurring | every 1 year, no trial |
 
-  (Done 2026-11-24: the owner entered these amounts.)
+  (On 2026-11-24 the owner entered the earlier amounts: 2.99, 5.99, 24.99 and 44.99. The amounts above are not in Paddle
+  yet: see "Changing a price" in `docs/PAID_TIER.md`.)
 
   Tax category: **Standard digital goods** (or "SaaS").
 - Send to Claude: the four **price ids** (they start with `pri_`; open each price to see it).
@@ -195,13 +196,12 @@ Do these once Part C is done. Claude builds the app side at the same time.
 
   | Reference name | Product ID | Price | Display name | Description |
   | --- | --- | --- | --- | --- |
-  | Day Pass | `app.builtbyroger.skiwithme.day` | $2.99 | Day Pass | Routes, groups, forecast, offline, history |
-  | Week Pass | `app.builtbyroger.skiwithme.week` | $5.99 | Week Pass | Routes, groups, forecast, offline, history |
+  | Day Pass | `app.builtbyroger.skiwithme.day` | $1.99 | Day Pass | Voice directions, full forecast, offline maps |
+  | Week Pass | `app.builtbyroger.skiwithme.week` | $3.99 | Week Pass | Voice directions, full forecast, offline maps |
 
   Product IDs must be typed exactly as above and can never be reused or changed. Descriptions name what the pass
-  unlocks (`src/passrules.js`, docs/PAID_TIER.md): directions, creating groups, the full Forecast, saving mountains
-  for offline, and earlier ski days. Apple allows 45 characters here, so "Routes" stands for directions; the display
-  name gives the length.
+  unlocks (`src/passrules.js`, docs/PAID_TIER.md): spoken directions, the full Forecast and saving mountains for
+  offline. Apple allows 45 characters here; the display name gives the length.
 - Availability: all countries. Review screenshot and notes: leave for now; Claude supplies them (D8).
 
 **D3. Create the Season and Crew passes.**
@@ -210,8 +210,8 @@ Do these once Part C is done. Claude builds the app side at the same time.
 
   | Reference name | Product ID | Length | Price | Display name | Description |
   | --- | --- | --- | --- | --- | --- |
-  | Crew Season Pass | `app.builtbyroger.skiwithme.crew` | 1 year | $44.99 | Crew Season Pass | Season Pass features for you and 3 friends |
-  | Season Pass | `app.builtbyroger.skiwithme.season` | 1 year | $24.99 | Season Pass | Directions, groups, forecast, offline, history |
+  | Crew Season Pass | `app.builtbyroger.skiwithme.crew` | 1 year | $29.99 | Crew Season Pass | Season Pass features for you and 5 friends |
+  | Season Pass | `app.builtbyroger.skiwithme.season` | 1 year | $15.99 | Season Pass | Voice directions, full forecast, offline maps |
 
   In the group, put **Crew above Season** (the higher level), so moving between them counts as an upgrade or
   downgrade rather than a second subscription. No free trial or introductory offer.

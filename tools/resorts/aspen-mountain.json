@@ -51,5 +51,61 @@
   "West 5th Ave": "W 5th Ave",
   "Cutoff": "Buckhorn Cutoff",
   "Powerline II": "Powerline"
- }
+ },
+ "way_names": {
+  "423526666": "Gentlemen's Ridge",
+  "1049271292": "Sunrise/Sunset"
+ },
+ "way_names_note": "2026-12-20: OpenStreetMap names the long ridge line from the North Star bottom past the tops of Glades #1 to #3 \"Gent's Ridge\" (way 423526666); the resort's 2026-27 map draws that ridge as Gentlemen's Ridge and Gent's Ridge as the short run below Glade #3 (way 423966025, kept). OpenStreetMap's \"Sunrise\" (way 1049271292) is the run the map and the resort's grooming list call Sunrise/Sunset.",
+ "separate_runs": [
+  [
+   "Strawpile",
+   "America's Downhill"
+  ]
+ ],
+ "separate_runs_note": "2026-12-20: OpenStreetMap draws Strawpile's lower 200 m on the same line as \"America's Downhill\", a race-course name the resort's map does not show (hidden); the two are kept apart so it is not hidden with it",
+ "links": [
+  [
+   "trail:Silver Queen Ridge",
+   "trail:Bonnie Bell"
+  ],
+  [
+   "trail:W 5th Ave (bottom)",
+   "trail:Summer Road"
+  ]
+ ],
+ "links_notes": {
+  "trail:Silver Queen Ridge -> trail:Bonnie Bell": "2026-12-20: the resort's 2026-27 map draws Bonnie Bell (gated, expert) from Silver Queen Ridge down to Spar Gulch; OpenStreetMap has only its lower 126 m, whose top stops about 140 m short of the ridge",
+  "trail:W 5th Ave (bottom) -> trail:Summer Road": "2026-12-20: OpenStreetMap's W 5th Ave stops 39 m short of the road it meets on the resort's 2026-27 map (the line on to Tower 7 Road and Little Nell)"
+ },
+ "split_ways": {
+  "423694111": [[-106.820629, 39.182406], "", ""],
+  "423694075": [[-106.82473, 39.18312], "Summer Road", "Tower 7 Road"],
+  "423694097": [[-106.82524, 39.18178], "Tower Ten Road", "Beattie Way"]
+ },
+ "split_ways_note": "2026-12-24: the resort's map and list (blue) have Tower 7 Road, the road from the Corkscrew bottoms east to Little Nell, and Beattie Way, from the end of Tower Ten Road to W 5th Ave. OpenStreetMap carries them as the lower ends of Summer Road and Tower Ten Road, so the ends are cut off and named; before, both were to be drawn a second time on the same line. If OpenStreetMap draws a way uphill, the two names change places: Tower 7 Road ends at Little Nell (2495 m), Beattie Way at Summer Road (2564 m)",
+ "drop_ways": {
+  "1049271338": "Bell Glades: on neither the resort's 2026-27 trail map nor its own run list (aspensnowmass.com), read 2026-12-24, the map by two readers; the map draws no line or name there",
+  "1049271340": "Keith Glen Glade: on neither the resort's 2026-27 trail map nor its own run list (aspensnowmass.com), read 2026-12-24, the map by two readers; the map draws no line or name there",
+  "1049271296": "Dispy Headwall: on neither the resort's 2026-27 trail map nor its own run list (aspensnowmass.com), read 2026-12-24, the map by two readers; the map draws no line or name there",
+  "1443980872": "The Shaft: on neither the resort's trail map, whose inset names the runs of Hero's one by one, nor its trail report (www.aspensnowmass.com), read 2026-12-24, by two readers",
+  "1443980873": "Ute Camp: on neither the resort's trail map, whose inset names the runs of Hero's one by one, nor its trail report (www.aspensnowmass.com), read 2026-12-24, by two readers",
+  "1443980884": "Rener's Rock: on neither the resort's trail map, whose inset names the runs of Hero's one by one, nor its trail report (www.aspensnowmass.com), read 2026-12-24, by two readers",
+  "423694115": "Norway, inside the area marked \"Closed area\" on the resort's 2026-27 trail map (\"Homeowner access. No entry. Winter season 26.27\", aspensnowmass.com, read 2026-12-23), and listed closed in the resort's grooming feed the same day. Look again when the 2027-28 map is out",
+  "1049271290": "Norway, inside the area marked \"Closed area\" on the resort's 2026-27 trail map (\"Homeowner access. No entry. Winter season 26.27\", aspensnowmass.com, read 2026-12-23), and listed closed in the resort's grooming feed the same day. Look again when the 2027-28 map is out",
+  "423698157": "Normandy, inside the area marked \"Closed area\" on the resort's 2026-27 trail map (\"Homeowner access. No entry. Winter season 26.27\", aspensnowmass.com, read 2026-12-23), and listed closed in the resort's grooming feed the same day. Look again when the 2027-28 map is out",
+  "423700004": "Lower Corkscrew, inside the area marked \"Closed area\" on the resort's 2026-27 trail map (\"Homeowner access. No entry. Winter season 26.27\", aspensnowmass.com, read 2026-12-23), and listed closed in the resort's grooming feed the same day. Look again when the 2027-28 map is out",
+  "423694108": "E. 5th Ave, inside the area marked \"Closed area\" on the resort's 2026-27 trail map (\"Homeowner access. No entry. Winter season 26.27\", aspensnowmass.com, read 2026-12-23); the resort's grooming feed does not list it. Look again when the 2027-28 map is out",
+  "20423694111": "Schuss Gully below Tower 7 Road, inside the area marked \"Closed area\" on the resort's 2026-27 trail map (\"Homeowner access. No entry. Winter season 26.27\", aspensnowmass.com, read 2026-12-23), and listed closed in the resort's grooming feed the same day. Look again when the 2027-28 map is out"
+ },
+ "two_way_lifts": ["17117689"],
+ "way_tags": {
+  "17117679": {"aerialway:duration": "5"},
+  "908942216": {"aerialway:duration": "4"},
+  "17117689": {"aerialway:duration": "14"},
+  "451945806": {"aerialway:duration": "5"},
+  "130102108": {"aerialway:duration": "4"}
+ },
+ "way_tags_note": "ride times as on the resort's lift status page (aspensnowmass.com, read 2026-12-24): Ruthie's 5, Hero's 4, Silver Queen 14, Ajax Express 5, F.I.S. 4 minutes. Left out: Nell Bell, whose 5 minutes there stand beside a climb of 168 m, while the lift climbs 809 m",
+ "two_way_lifts_note": "aspensnowmass.com, winter sightseeing 26 November 2026 to 18 April 2027, Silver Queen Gondola: 'Last ride down: 4:00pm'; read 2026-12-24"
 }

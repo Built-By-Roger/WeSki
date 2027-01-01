@@ -1,0 +1,34 @@
+{
+ "id": "obersaxen",
+ "name": "Obersaxen",
+ "trail_map": {
+  "season": "2024-25",
+  "year": null,
+  "source": "the resort's piste and lift list (updated 2026-12-22) and infosnow report; trail map Saison 2024/2025 (skimap.org 32174), the newest published",
+  "url": "https://www.obersaxen-mundaun.ch/de/betriebszeiten-berichte/wintersportbericht",
+  "skimap_area": "3721",
+  "skimap_map": "32174",
+  "read_on": "2026-12-22"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "https://www.obersaxen-mundaun.ch/de/betriebszeiten-berichte/wintersportbericht (the resort's Wintersport- & Anlagenbericht, its own piste and lift list with number, name and difficulty Leicht/Mittel/Schwer; newest entry updated 2026-12-22, read 2026-12-22); https://www.infosnow.ch/~apgmontagne/?lang",
+  "fetched": "2026-12-22"
+ },
+ "osm": {
+  "built": "2026-12-22"
+ },
+ "terrain": {
+  "source": "swisstopo swissALTI3D 2 m (other 100%)"
+ },
+ "aerial": {
+  "date": "2026-12-22",
+  "source": "swiss"
+ },
+ "hand_check": {
+  "date": "2026-12-25",
+  "note": "#837"
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

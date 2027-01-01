@@ -1,0 +1,50 @@
+{
+ "source": "the resort's typed run list and piste map (www.sorochany.ru/map), read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {
+  "8": 1,
+  "10": 3,
+  "9": 3,
+  "2": 1,
+  "1": 0,
+  "3": 1,
+  "4": 2,
+  "5": 3,
+  "6": 2,
+  "7": 2,
+  "3а": 2
+ },
+ "way_ratings": {},
+ "way_ratings_note": "By number, two readers. Where the list and the map differ, the harder: 3a red (list easy), 7 red (map blue), 5, 9 and 10 black (map red). 6 and 6a (261939668 and 261939670) are medium on the list and red on the map, black on live. The upper 2 (103401480) is easy on the list and blue on the map, red on live.",
+ "changes": [
+  {
+   "run": "6",
+   "way": "261939668",
+   "from": 3,
+   "to": 2,
+   "source": "the resort's typed run list and piste map (www.sorochany.ru/map)",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind. On the live map since 2026-12-24 (corrected copy); the typed list and the map agree"
+  },
+  {
+   "run": "6",
+   "way": "261939670",
+   "from": 3,
+   "to": 2,
+   "source": "the resort's typed run list and piste map (www.sorochany.ru/map)",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind. On the live map since 2026-12-24 (corrected copy); the typed list and the map agree"
+  },
+  {
+   "run": "2",
+   "way": "103401480",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's typed run list and piste map (www.sorochany.ru/map)",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind. On the live map since 2026-12-24 (corrected copy); the typed list and the map agree"
+  }
+ ],
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own list and map (www.sorochany.ru, read 2026-12-26; every level is the same or harder on ours. No rescue number found"
+}

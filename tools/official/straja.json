@@ -1,6 +1,6 @@
 {
- "source": "Straja piste map (skimap.org 32106, 2020): numbered legend",
- "fetched": "2026-12-15",
+ "source": "Straja piste list (skistraja.ro/domeniul-schiabil-straja/), compared run by run 2026-12-23: pistes with a colour in words; all agree or ours is harder. First read from: Straja piste map (skimap.org 32106, 2020): numbered legend",
+ "fetched": "2026-12-23",
  "runs": {
   "Canal": 3,
   "Constantinescu": 2,
@@ -23,5 +23,7 @@
   "Teleschiul 5",
   "Teleschiul 6",
   "Teleschiul 7"
- ]
+ ],
+ "kept_note": "2026-12-23: Constantinescu is blue in the list and red on the 2020 map; the two disagree, so red stays. Mutu is red and blue; red stays. The green Baloo of the list is a 100 m practice slope, not our 961 m red line.",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own list (skistraja.ro, read 2026-12-26; every level is the same or harder on ours. Constantinescu is blue on the list and red on the map of 2020 and stays red. Not on ours: the run at the Telegondola (3.2 km, red), Sf. Gheorghe (blue), Lupului II and Canal II. No rescue number found"
 }

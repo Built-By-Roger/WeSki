@@ -1,6 +1,6 @@
 {
- "source": "https://winter.intermaps.com/gerlitzen/data (fetched 2026-12-15) interactive map data: piste number, name and difficulty (easy blue, medium red, difficult black, ski routes); one name over runs of two colours takes the harder",
- "fetched": "2026-12-15",
+ "source": "the resort's own printed trail map 2026/27 (Pistenplan, gerlitzen.com/api/media/file/Gerlitzen_Skimap_2026_winter_655x435_DE_final_web.pdf, made 2026-09-02): numbered legend with a colour dot for each piste, ski routes and link paths; the run list of 2026-12-15 (the resort's interactive map) agrees with it on every colour except three short green runs, kept blue as the harder",
+ "fetched": "2026-12-22",
  "runs": {
   "19 Ossiacher See Abfahrt": 2,
   "22a Finsterbach Direttissima": 2,
@@ -46,6 +46,63 @@
   "25b": 1,
   "27a": 1,
   "27b": 1,
-  "28a": 1
- }
+  "28a": 1,
+  "25": 1
+ },
+ "lifts": [
+  "Kanzelbahn I",
+  "Kanzelbahn II",
+  "Klösterlebahn I",
+  "Klösterlebahn II",
+  "Moserbahn",
+  "Pöllingerbahn",
+  "Wörthersee 6er-Family-Jet",
+  "Neugarten 8er-Carving-Jet",
+  "Wörthersee 4er-Freeride-Jet",
+  "Birkenhoflift",
+  "Pacheinerlift",
+  "Lodronlift",
+  "Sonnenlift",
+  "Übungslift Klösterle A",
+  "Übungslift Klösterle B",
+  "Zauberteppich Klösterle C",
+  "Kanzelbahn Gallery X-Press",
+  "Zauberteppich Sonnenlift"
+ ],
+ "lifts_source": "the resort's trail map 2026/27, lifts A to R; the ski school's own carpets and carousels (Schneebärenland, for its pupils) are not listed by name",
+ "notes": [
+  "The trail map 2026/27 marks 6 Walderlebnis Umfahrung Kanzelhöhe, 15a Umfahrung Glocknerblick and 15b Umfahrung Steilhang Klösterle West green (sehr leicht); the run list of 2026-12-15 had them blue. Kept blue, the harder of the resort's two sources.",
+  "The map's numbers 11 and 12 are Neugarten Hobbyrennstrecke and Neugarten Speed Abfahrt (the run list had them the other way round); both red either way.",
+  "Ski routes 29 Talabfahrt Bodensdorf, 30 Rock'n'Roll, 31 Stifterboden Skiroute and link paths 32 and 33 (not snowmaking, only partly groomed) are ski routes.",
+  "OpenStreetMap's unlisted Skiweg pieces below the Stifterboden route, the short Skiroute piece at Kanzelhöhe and the Skiroute Verbindungsweg near Schönfeldsiedlung are drawn on the trail map 2026/27 as blue dashed link paths (Skiweg/Verbindungsweg): kept, blue as drawn. Changed when the two checks were joined (2026-12-22): Skiroute (1426375596) and Skiroute Verbindungsweg (1426390165) take the ski-route rating, the harder of the two readings; see way_ratings."
+ ],
+ "lifts_explained": {
+  "Zauberteppich Klösterle C": "the 20 m carpet at the Klösterle children's area (Schneebärenland Klösterle); OpenStreetMap maps the carpets there as Zauberteppiche Kinderland Klösterle and Zauberteppiche Kinderland Klösterle B beside Übungslift Klösterle A and B",
+  "Kanzelbahn Gallery X-Press": "a 100 m conveyor at the Kanzelhöhe gallery of the Kanzelbahn, not mapped in OpenStreetMap; too short to draw"
+ },
+ "way_ratings": {
+  "1426375596": 4,
+  "1426390165": 4
+ },
+ "way_ratings_note": "2026-12-22, Gerlitzen piste map and list 2026 (skimap.org 45934): Neither run is on the resort's map or list of 2026, which has ski routes 29 to 31 and connecting ways 32 and 33. no readable resort source shows this run; its own name says ski route, so the harder is kept.",
+ "changes": [
+  {
+   "run": "Skiroute",
+   "way": 1426375596,
+   "from": 1,
+   "to": 4,
+   "source": "Gerlitzen piste map and list 2026 (skimap.org 45934)",
+   "date": "2026-12-22",
+   "method": "rule: no readable resort source shows this run; its own name says ski route, so the harder is kept"
+  },
+  {
+   "run": "Skiroute Verbindungsweg",
+   "way": 1426390165,
+   "from": 1,
+   "to": 4,
+   "source": "Gerlitzen piste map and list 2026 (skimap.org 45934)",
+   "date": "2026-12-22",
+   "method": "rule: no readable resort source shows this run; its own name says ski route, so the harder is kept"
+  }
+ ]
 }

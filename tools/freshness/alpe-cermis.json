@@ -1,0 +1,34 @@
+{
+ "id": "alpe-cermis",
+ "name": "Alpe Cermis",
+ "trail_map": {
+  "season": null,
+  "year": 2024,
+  "source": "the resort's own run list, https://www.alpecermis.it/inverno/impianti-e-piste-in-inverno/, read 2026-12-23; 18 of 18 runs agree with it. The rest from: Val di Fiemme - Obereggen piste map 2024-27 by Cormar (skimap.org 44153): Alpe Cermis numbered list 72-88 and badges",
+  "url": "https://www.alpecermis.it/wp-content/uploads/2023/11/cartina-inverno.pdf",
+  "skimap_area": "2062",
+  "skimap_map": "44153",
+  "read_on": "2026-12-26"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "the resort's own run list, https://www.alpecermis.it/inverno/impianti-e-piste-in-inverno/, read 2026-12-23; 18 of 18 runs agree with it. The rest from: Val di Fiemme - Obereggen piste map 2024-27 by Cormar (skimap.org 44153): Alpe Cermis numbered list 72-88 and badges",
+  "fetched": "2026-12-23"
+ },
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": null
+ },
+ "hand_check": {
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zl.md."
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

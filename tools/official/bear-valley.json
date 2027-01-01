@@ -1,6 +1,6 @@
 {
- "source": "Bear Valley trail map 2025 (skimap.org/skimaps/view/45900), read by hand at 450 dpi",
- "fetched": "2026-11-23",
+ "source": "Bear Valley 2025-26 trail map (resort site PDF, the same file as skimap.org/skimaps/view/45900), read by hand at 450 dpi on 2026-11-23 and re-read 2026-12-22; checked 2026-12-22 against the resort's live lift and trail status (bearvalley.com/lift-and-trail-status, feed weather.te2.io CP_BV, trail icons): every run on both agrees. No 2026-27 trail map published as of 2026-12-22",
+ "fetched": "2026-12-22",
  "runs": {
   "Airplane Hanger": 2,
   "Anticipation": 2,
@@ -21,6 +21,8 @@
   "Cornice": 2,
   "Corral Ridge": 2,
   "Cub Meadow": 0,
+  "East Bowl": 1,
+  "East Ridge": 2,
   "Ego Alley": 0,
   "Enchanted Forest": 0,
   "Feather Duster": 2,
@@ -48,16 +50,20 @@
   "Little Strawberry": 2,
   "Lodge Run": 0,
   "Lonely Pine": 1,
+  "Lower Mokelumne": 2,
   "Lower Snow Valley": 2,
+  "Lunch Rock": 2,
   "Lunch Run": 1,
   "Maury's Meadow": 2,
   "Mayan Ruins": 2,
+  "Mikey's Meadow": 0,
   "Mokelumne": 2,
   "Mokelumne West": 1,
   "Monte Wolfe": 2,
   "NASTAR": 1,
   "National": 2,
   "Oopla": 2,
+  "Orvis Saddle": 2,
   "Other Half": 2,
   "Outer Space": 2,
   "Pace Setter": 1,
@@ -69,6 +75,7 @@
   "Quicksilver": 2,
   "Red Baron": 2,
   "Renegade": 2,
+  "Rodeo": 0,
   "Satisfaction": 1,
   "Schimke's": 2,
   "School House Ridge": 2,
@@ -106,6 +113,7 @@
   "Cub",
   "Grizzly",
   "Koala",
+  "Lil' Cub",
   "Mokelumne Express",
   "Panda",
   "Polar Express",
@@ -119,5 +127,29 @@
   "source": "https://skimap.org/skimaps/view/45900 (printed on the 2025 trail map)",
   "checked": "2026-11-24",
   "note": "for src/emergency.json once Bear Valley is published (held by the gate for now)"
- }
+ },
+ "lifts_source": "live lift status 2026-12-22 (weather.te2.io CP_BV lifts: Cub triple, Grizzly double, Koala quad, Little Cub Carpet, Mokelumne Express high-speed six, Panda carpet, Polar Express high-speed quad, Pooh Chair triple, Super Cub double) and the 2025-26 trail map",
+ "lifts_explained": {
+  "Lil' Cub": "the status page calls it 'Lift - Little Cub Carpet'; the 2025-26 trail map labels it LIL' CUB; on our map as Lil' Cub (carpet)",
+  "Pooh Bear": "the status page calls it 'Pooh Chair' (triple, Backside); the trail map labels it POOH BEAR"
+ },
+ "notes": {
+  "feed_names": "The status feed spells some runs differently from the trail map; the trail map's spellings are kept because they match our map: Australia Street = Australia St, Bruce's Run = Bruc's Run, Kohoutek Gulley = Kohoutek Gully, Pacesetter = Pace Setter, Spring Gap = Spring Gap Road, Spy Glass = Spyglass, Sun Spot = Sunspot, Six  Dead Trees = Six Dead Trees, Lift Line - Koala and Lift Line - Mokelumne Express = Lift Line (both black). All ratings agree.",
+  "East Ridge": "Sources disagree: the 2025-26 trail map draws East Ridge as a blue line with a blue square (Sunrise Bowl, pink not-patrolled area); the live status page gives it a black diamond. Kept at the harder rating, black, until the resort's sources agree.",
+  "Lunch Rock": "Black diamond on the status page (Grizzly Bowl); on the trail map 'Lunch Rock' labels rocky terrain beside Freefall and Red Baron with no line of its own. Not on our map.",
+  "Lower Mokelumne": "Black diamond on the status page (Frontside); the trail map shows only Mokelumne (black), so this is probably its lower part. Not on our map under this name.",
+  "East Bowl": "Blue square on the status page (Village Side); not on the 2025-26 trail map and not on our map.",
+  "Mikey's Meadow": "Green circle on the status page; a green-lettered beginner area beside Lil' Cub on the trail map. Not on our map.",
+  "not_in_feed": "Bad Boy, Jock's Spot and West Ridge are on the 2025-26 trail map (read 2026-11-23; Bad Boy and West Ridge seen again 2026-12-22) but not on the status page; kept at the map's ratings."
+ },
+ "changes": [
+  {
+   "run": "East Ridge",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's live lift and trail status (bearvalley.com/lift-and-trail-status, served by weather.te2.io/v1/conditions/CP_BV/trails, read 2026-12-22; trail icon used, its 'difficulty' field is a default and ignored); the trail map shows it blue, so the sources disagree and the harder is kept",
+   "date": "2026-12-22",
+   "method": "list; made harder, never easier"
+  }
+ ]
 }

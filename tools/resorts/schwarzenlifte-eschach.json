@@ -45,5 +45,11 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "drop_ways": {
+  "901667755": "a sledging slope, not a ski run: 6 on the resort's panorama map, listed there as Großer Rodelhang, and the resort's Rodeln page keeps sledging areas and ski runs apart and calls Piste 6 a sledge run (both read 2026-12-22)",
+  "1585622815": "a sledging slope, not a ski run: 6 on the resort's panorama map, listed there as Großer Rodelhang, and the resort's Rodeln page keeps sledging areas and ski runs apart and calls Piste 6 a sledge run (both read 2026-12-22)",
+  "901667751": "a sledging slope, not a ski run: 6 on the resort's panorama map, listed there as Großer Rodelhang, and the resort's Rodeln page keeps sledging areas and ski runs apart and calls Piste 6 a sledge run (both read 2026-12-22)",
+  "1585622817": "a sledging slope, not a ski run: 7 on the resort's panorama map, listed there as kleiner Rodelhang, and the resort's Rodeln page keeps sledging areas and ski runs apart (both read 2026-12-22)"
  }
 }

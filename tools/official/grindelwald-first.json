@@ -1,48 +1,117 @@
 {
- "source": "Jungfrau Ski Region interactive piste map (Intermaps, winter.intermaps.com/jungfrau): number, name and colour of every slope",
- "fetched": "2026-12-15",
+ "source": "Jungfrau Railways' own piste report PDF (www.jungfrau.ch/api/live-data/pistendaten/pdf?locale=en, linked from jungfrau.ch's slope report, made 2026-12-22): the Grindelwald-First column, which lists every piste by number and name under Blaue, Rote, Schwarze and Gelbe Pisten (yellow = Skiroute)",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
  "runs": {
+  "10 Hohwald - Bärgelegg": 1,
   "1 Oberjoch blau": 1,
-  "1 Oberjoch rot": 2,
   "10 Gemsberg": 1,
   "11 Hambiel": 1,
-  "12 Innerbärgel": 2,
   "13 Bärgelegg": 1,
-  "14 Gemsberg West": 3,
-  "16 Faxhubel West": 3,
-  "20 Bort - Chapf": 2,
   "21 Bort - Mühlebach": 1,
-  "21 Stählisboden - Kirche": 1,
+  "22 Stählisboden - Mühlebach": 1,
+  "21 Mühlebach - Kirche": 1,
+  "3 Berme": 1,
+  "3a Berme": 1,
+  "3 Üsserbärgel": 1,
+  "8 Distelboden": 1,
+  "Bodmi": 1,
+  "2 Oberjoch Steilhang": 2,
+  "1 Oberjoch rot": 2,
+  "12 Innerbärgel": 2,
   "22 Grindel": 2,
   "23 Stepfi": 2,
-  "3 Berme": 1,
-  "3 Üsserbärgel": 1,
-  "4 Tirli": 1,
+  "4 Tirrli": 2,
+  "7 Faxhubel Ost": 2,
+  "9 Furggi": 2,
+  "16 Faxhubel West": 3,
   "5 Bort direkt": 3,
   "6 Schreckfeld - Egg": 3,
-  "7 Faxhubel Ost": 2,
-  "8 Distelboden": 1,
-  "9 Furggi": 2,
-  "Bodmi": 1
+  "14 Gemsberg West": 4,
+  "20 Bort - Chapf": 4
  },
- "scheme": "colour",
  "numbers": {
   "3": 1,
-  "11": 1,
-  "21": 1,
-  "13": 1,
   "8": 1,
   "10": 1,
-  "4": 1,
-  "22": 2,
-  "23": 2,
+  "11": 1,
+  "13": 1,
+  "21": 1,
+  "2": 2,
+  "4": 2,
   "7": 2,
   "9": 2,
   "12": 2,
-  "20": 2,
-  "14": 3,
+  "23": 2,
   "5": 3,
+  "6": 3,
   "16": 3,
-  "6": 3
- }
+  "14": 4,
+  "20": 4
+ },
+ "map_names": {
+  "2 Oberjoch - rot": "2 Oberjoch Steilhang",
+  "1 Oberjoch": "1 Oberjoch blau",
+  "16 Faxhubel west": "16 Faxhubel West",
+  "20 Bort-Chapf": "20 Bort - Chapf",
+  "21 Bort-Muhlebach": "21 Bort - Mühlebach",
+  "5 Bort Direct": "5 Bort direkt",
+  "5 Bort Direkt": "5 Bort direkt",
+  "6 Schreckfeld-Egg": "6 Schreckfeld - Egg",
+  "8 Distelboden - blau": "8 Distelboden",
+  "9": "9 Furggi",
+  "Gemsberg": "10 Gemsberg",
+  "Gemsberg West": "14 Gemsberg West",
+  "Hambiel": "11 Hambiel",
+  "Innerbärgel": "12 Innerbärgel",
+  "Stepfi": "23 Stepfi"
+ },
+ "lifts": [
+  "Firstbahn",
+  "Oberjoch",
+  "Grindel",
+  "Schilt",
+  "Bärgelegg",
+  "Hohwald",
+  "Bodmi 1",
+  "Bodmi 2"
+ ],
+ "lifts_explained": {
+  "Firstbahn": "the gondola Grindelwald – Bort – Schreckfeld – First",
+  "Bodmi 1": "bodmiLIFT / bodmiARENA, the beginner lifts at Bodmi",
+  "Bodmi 2": "bodmiLIFT / bodmiARENA, the beginner lifts at Bodmi"
+ },
+ "notes": [
+  "2026-12-22: replaces the Intermaps list with the operator's own piste report. Changes from it: 4 Tirrli is red (was blue); 14 Gemsberg West and 20 Bort - Chapf are yellow ski routes (were black and red). 5a Bort direkt, a yellow ski route beside 5 Bort direkt, is not listed: it is not on our map, and its name would be matched to 5's black line. Number 1 (Oberjoch blau and rot) and number 22 (Grindel red, Stählisboden - Mühlebach blue) carry two colours, so they are matched by name only, not by number. OSM's '55' and '53' (black and blue pistes) share their numbers with the report's winter walks and sledge runs 53 First - Schreckfeld and 55 Schreckfeld - Bort; they are not ski pistes on the report, but are left as drawn until a second source agrees. The valley runs (Talabfahrten 20 Chapf, 21 Kirche, 21 Mühlebach, 22 Stählisboden, 23 Stepfi) are listed without a colour of their own. OSM's Pfingsteggbahn is outside the First area; Magic carpet and Surface lift are unnamed.",
+  "2026-12-27: the pieces called 53 and 55 are 3 Berme (blue) and 6 Schreckfeld - Egg (black) on the resort's map."
+ ],
+ "way_ratings": {
+  "31342259": 2,
+  "31342277": 2,
+  "20031342277": 1,
+  "20031342259": 2
+ },
+ "way_ratings_note": "31342259 is number 22, the valley run to Grindelwald: the report lists 22 in red (Grindel) and blue (Stählisboden - Mühlebach), so the whole line takes the harder, red, the colour it already has. 2026-12-27: 31342277 stood as 3 Berme, blue. It is the red 4 Tirrli from First to the top of the Grindel lift; between the way to Schreckfeld and the lift top the blue 3a Berme runs beside it and we have one line, so that piece is red too; the last 151 m are 3a alone and stay blue (20031342277).",
+ "unconfirmed": {
+  "1469798411": "not drawn on its own on the resort's winter map (maps.jungfrau.ch, winter/grindelwald-first): it lies beside run 13 (2026-12-24)",
+  "736234659": "the half-pipe has no level on the resort's winter map (maps.jungfrau.ch, winter/grindelwald-first) (2026-12-24)"
+ },
+ "changes": [
+  {
+   "run": "4 Tirrli",
+   "way": "31342277",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own winter map (maps.jungfrau.ch/winter/grindelwald-first, read 2026-12-27) and piste report of 2026-12-27 (www.jungfrau.ch, pistendaten PDF): the line leaves 3 Berme below First and crosses the way to Schreckfeld as 4 Tirrli, red, does",
+   "date": "2026-12-27",
+   "method": "read twice, the second time blind; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-27"
+   }
+  }
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 31342277 probably the red run whose label is covered (4 Tirrli by the map's data); 53 is 3 and 55 is 6, 31342259 is 7 above the lift feet and 22 below, sure; 1469798411 is probably the blue 13, not sure, so it stays red with its mark",
+ "full_check": "2026-12-27: names, levels, lines and lifts compared with the resort's own winter map (maps.jungfrau.ch/winter/grindelwald-first, read 2026-12-27) and piste report of 2026-12-27 (www.jungfrau.ch, pistendaten PDF). One run is harder now: 4 Tirrli. Not on ours: 3 Üsserbärgel, 5a Bort direkt (ski route), 1 Oberjoch rot, the eastern arm of 3a Berme, the second start of 7. Rescue number: the SOS point on the resort's map"
 }

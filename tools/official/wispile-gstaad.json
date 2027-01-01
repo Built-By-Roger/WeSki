@@ -1,0 +1,67 @@
+{
+ "source": "the piste map of the Gstaad mountain railways (GSTAAD-3D-Pistenplan) on bergbahnen-gstaad.ch, a small picture, read 2026-12-24; robots.txt open. The full PDF lies on another host whose robots.txt closes it",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {
+  "Moosfangstrasse": 1,
+  "62": 1,
+  "63": 2,
+  "64": 3,
+  "65": 1,
+  "67": 1,
+  "68": 1
+ },
+ "way_ratings": {
+  "95407371": 1,
+  "95407373": 1,
+  "95407381": 2,
+  "1551982192": 3,
+  "95407380": 3,
+  "783373357": 1,
+  "783373358": 1,
+  "783373359": 1,
+  "1551982193": 2,
+  "1551982194": 1,
+  "95407337": 3,
+  "95407365": 2,
+  "95407383": 2,
+  "783373363": 3
+ },
+ "way_ratings_note": "95407365 with 95407383 is 63, red from the Wispile station; 95407337 with 1551982192 is 64, black; 95407380 is black from Bodme to where the blue 62 joins, then blue down to the Rütti lift on the map: the whole way black until it can be cut (read by two readers, the second blind). 1551982193 is blue 62 on the map and 95407321 a part of it: the red of live kept, 95407321 still a guess. All else as on live.",
+ "changes": [
+  {
+   "run": "",
+   "way": "95407383",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's piste map: run 63 is red from the station Wispile",
+   "date": "2026-12-24",
+   "method": "By place on the map, read by two readers, the second blind"
+  },
+  {
+   "run": "",
+   "way": "95407380",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's piste map: black line from Bodme down to the crossing with run 62",
+   "date": "2026-12-24",
+   "method": "By place on the map, read by two readers, the second blind. For the rebuild: cut where run 62 joins; the lower part is blue on the map"
+  },
+  {
+   "run": "63",
+   "way": "95407381",
+   "from": 1,
+   "to": 2,
+   "source": "the lift company's own piste panorama (bergbahnen-gstaad.ch/winter/informationen/pistenplan, read 2026-12-26): the red 63 starts at the station Wispile",
+   "date": "2026-12-26",
+   "method": "read twice, the second time blind; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 62, 63, 64, 65, 67 and 68 as named here, sure or likely",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the lift company's own piste panorama (bergbahnen-gstaad.ch/winter/informationen/pistenplan, read 2026-12-26); every level is the same or harder on ours. 95407380 stays black all the way: on the map it is black, then a short red, then blue, and its lowest part is not drawn. 1551982193 is not drawn by itself and stays red. The purple line above Wispile is no piste run on ours. Rescue number: the company's own page"
+}

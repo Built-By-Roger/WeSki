@@ -1,11 +1,13 @@
 # Mont Sutton (mont-sutton)
 
-Built 2026-11-23 by tools/pipeline.py. Terrain: reused from the work folder.
+Built 2026-12-20 by tools/pipeline.py. Terrain: reused from the work folder.
 
 **84 runs (60 named, 42.5 km), 7 lifts. 1 things to look at.**
 
 - **LOOK**: 1 runs on the resort's list are not on the map  
   Sous-bois IV B (draw them, or explain them in the official json: same_as / not_runs / elsewhere)
+- info: 2 named runs are hidden on one plain-text source  
+  I OW, II (OW)
 - info: 1 joins made automatically (look at the longest ones on the map)  
   Mohawk ski 60 m
 - info: 4 run pieces hidden (not on the resort's list and not a link)  
@@ -13,8 +15,9 @@ Built 2026-11-23 by tools/pipeline.py. Terrain: reused from the work folder.
 - info: audit: flat black: 1, no rating: 2, run climbs: 1, run missing: 4
 - info: same counts as the previous build
 - pass: ratings checked against the resort's own list  
-  59 on the list, 85 matched, 0 corrected from OpenStreetMap
+  59 on the list, 81 matched, 0 corrected from OpenStreetMap
 - pass: lifts on the resort's list: 7 of 7 on the map
+- pass: height gate: summit and base against the live map (limit 25 m)
 - pass: 0 shown runs rated by guess
 - pass: reachable from the base: 88 of 88 run pieces
 - pass: 0 lift ends cannot be reached or cannot get back to the rest (the tests fail on this)

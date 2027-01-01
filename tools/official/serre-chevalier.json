@@ -1,12 +1,12 @@
 {
- "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
+ "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15. On 2026-12-20 the full-size 2026-27 map on acrobat.adobe.com was read as well; its robots.txt closes that host to programs, so nothing rests on it any more (2026-12-27). The open copy on https://www.serre-chevalier.com/fr/domaine-skiable/plan-pistes-interactif is too small to read a name",
  "fetched": "2026-12-15",
  "runs": {
   "3 Croix": 0,
   "Aiguillette": 2,
   "Ailefroide": 3,
   "Alpage": 1,
-  "Arthur Bouchet": 3,
+  "Arthur Bauchet": 3,
   "Aya": 2,
   "Barres": 0,
   "Bergers": 0,
@@ -96,5 +96,29 @@
  "scheme": "colour",
  "keep_ways": {
   "660180518": "unnamed piece the lift network needs (hiding it failed the connection tests)"
- }
+ },
+ "way_ratings": {
+  "1099846961": 1,
+  "1238525501": 1,
+  "655997507": 1
+ },
+ "way_ratings_note": "1099846961: OpenStreetMap's 40 m piece of Chêne at Serre Ratier is blue and stays blue. 1238525501: the top piece of Pas de l'Âne is blue, as Pas de l'Âne is on the resort's list of 2026-12-15 (the build otherwise took the black of the Cibouit beside it for its first 74 m). 655997507 (unnamed, Lauzières foot to Étoile foot): blue from OpenStreetMap; no resort source we may use gives its level. A known exception: it is NOT marked as a guess, because the mark would send a green skier from the bottom of Lauzières to the top of Aya over 285 m of the real red Aya, where the trip now has none (measured 2026-12-27, 38,920 trips, both routers). Chambran (656220078, 656220079) has no mark for the same reason: with it 1,671 trips have more ground above the level, up to 468 m.",
+ "changes": [
+  {
+   "run": "unnamed (655997507), Lauzières foot to Étoile foot",
+   "way": "655997507",
+   "from": 1,
+   "to": 1,
+   "date": "2026-12-27",
+   "method": "source",
+   "source": "NOT a change of level: on our map this run has always been blue, from OpenStreetMap. It carried the name Traverse Mioumiou from 2026-12-20 to 2026-12-27, read from a map we may not use. Since 2026-12-27 it has no name"
+  }
+ ],
+ "confirm": {
+  "Stde": "way 1100587546, 45 m: the last piece of Stade, which is on the resort's list; the name is a typing error in OpenStreetMap (2026-12-23)"
+ },
+ "unconfirmed": {
+  "9000000000": "Traflèche, the 345 m we drew between OpenStreetMap's two pieces of that name (1360688479 above, 1363203242 below): red as the name is on the list of 2026-12-15, but no open map of the resort shows this ground as a piste, and OpenStreetMap has a freeride route on it. Without it the upper piece has no way off (2026-12-27)"
+ },
+ "notes": "2026-12-27: the resort's 2026-27 piste map in full size stands on acrobat.adobe.com, a host whose robots.txt closes it to programs (seen 2026-12-27). The names, places and levels read from it on 2026-12-20 were taken out: Michel Canac (254508045, Stade again), Chambran (656220078, 656220079) and Traverse Mioumiou (655997507) have no name again; Chêne is green from OpenStreetMap and no longer on the list. Looked for an open copy the same day: the resort's pages for the ski area, the piste map, the weather and practical information name none of these runs; the live list is on digisnow.app, closed to programs. Cibouit: both pieces (1104022102, 1104022100) stay black, as on the list of 2026-12-15. This mountain does not count as fully checked against the resort until an open map or list is found."
 }

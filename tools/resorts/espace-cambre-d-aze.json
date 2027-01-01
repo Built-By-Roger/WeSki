@@ -44,5 +44,27 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "split_ways_note": "85521899 is cut at the top of the Bois d'Eyne lift: above it the link from Font Frède, drawn black, below it the red Jacques Solère, the resort's own piste map 2026-27 (www.trio-pyrenees.com, Cambre-d_Aze-26-27-web.pdf, read 2026-12-26)",
+ "way_names": {
+  "85521944": "Boardercross",
+  "170543306": "Orée",
+  "265439994": "Baby",
+  "85518125": "El Mouli"
+ },
+ "way_names_note": "by the names and signs on the resort's own piste map 2026-27 (www.trio-pyrenees.com, Cambre-d_Aze-26-27-web.pdf, read 2026-12-26), two readings agree",
+ "one_way_lifts": [
+  "85518125"
+ ],
+ "one_way_lifts_note": "El Mouli: the resort's pass page (www.trio-pyrenees.com/cambre-aze/forfaits-ski/, read 2026-12-26) speaks of the way up only",
+ "split_ways": {
+  "85521899": [
+   [
+    2.109743,
+    42.461052
+   ],
+   "Jacques Solère",
+   "Jacques Solère"
+  ]
  }
 }

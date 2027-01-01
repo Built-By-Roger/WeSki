@@ -65,9 +65,31 @@
   "457906875": "Dynamic (Annupuri)",
   "1231853688": "Dynamic (Annupuri)",
   "213556383": "Shirakaba (Hirafu)",
-  "1261369269": "Shirakaba (Hirafu)"
+  "1261369269": "Shirakaba (Hirafu)",
+  "213573393": "Stomping Ground (Hanazono Park)"
  },
+ "way_names_note": "213573393: OpenStreetMap calls it Hanazono Park. Hanazono's own pages, read 2026-12-27, list the run as Stomping Ground (intermediate, 624 m, 25 degrees at most) and say of the park \"Hanazono Park ... Location: Stomping Ground\" (hanazononiseko.com/en/winter/resort/courses and /terrain-parks). Until 2026-12-27 Stomping Ground was also drawn by hand under extra_trails, through closed forest north of it: that line was wrong and is gone.",
  "rename": {
   "Don't Bliink": "Don't Blink"
- }
+ },
+ "drop_ways": {
+  "194602316": "OpenStreetMap still draws the old Mori-no Chair (a pair chair); the resort's 2026-27 map (skimap.org 45404) shows the Shin Mori-no Gondola on the same line from Niseko Village: redrawn under extra_lifts as a gondola"
+ },
+ "extra_lifts": [
+  {
+   "name": "Shin Mori-no Gondola",
+   "kind": "gondola",
+   "pts": [
+    [140.67732, 42.84726],
+    [140.6706, 42.85502]
+   ]
+  }
+ ],
+ "skip_pois": [
+  "No parking during the night",
+  "EAST棟",
+  "WEST棟",
+  "日本ハーモニー・リゾート株式会社"
+ ],
+ "skip_pois_note": "hand check 2026-12-20 (#487): a parking sign, two building wings ('east block', 'west block') and a company office: not places a skier goes to"
 }

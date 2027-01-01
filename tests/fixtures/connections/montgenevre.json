@@ -1,18 +1,16 @@
 {
- "checked": "2026-12-13",
+ "checked": "2026-12-22",
  "note": "problems tools/check_connections.py lists for this mountain that are known and left, with the reason; tests/connections.test.js fails on any other",
  "unreachable": {
-  "99 bis bassa": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "99 tris": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"
+  "99 bis bassa": "Clavière run (Italian side, served by Clavière's lifts such as the Col Bœuf chair from Clavière village, which this map does not draw; looked at 2026-12-22)",
+  "99 tris": "Clavière run (Italian side, served by Clavière's lifts such as the Col Bœuf chair from Clavière village, which this map does not draw; looked at 2026-12-22)"
  },
  "dead_end": {
-  "99 Golf": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "99": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"
+  "99 Golf": "Clavière run ending in Clavière village, whose lifts this map does not draw (looked at 2026-12-22)",
+  "99": "Clavière run ending in Clavière village, whose lifts this map does not draw (looked at 2026-12-22)"
  },
  "outside_core": {},
  "lift_end": {},
  "uphill": {},
- "doubled": {
-  "(unnamed run 90) ~ La Vallon": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"
- }
+ "doubled": {}
 }

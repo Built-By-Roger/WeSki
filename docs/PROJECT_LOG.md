@@ -4,6 +4,29 @@
 then. Some of it has been replaced since. For what holds now read `CLAUDE.md` and the document for the job.
 Newest first. Day-to-day changes are in the git history and the merged pull requests.
 
+## 2026-12-31: directions free for everyone, costumes only with a pass
+
+Owner decision: directions anywhere on the mountain are free, with no account; the pass keeps their voice (in a group
+whose creator has a pass, everyone also hears them to friends and to the meeting point). Costumes always need the
+skier's own pass; the "free while in a group" exception went. The terms (section 5) still describe the older split; they
+change at the next change of the terms. Details: `docs/PAID_TIER.md`. Not tried on a real phone.
+
+## 2026-12-29: new prices and a wider free tier (#1012)
+
+Both owners: Day $1.99, Week $3.99, Season $15.99, Crew Season $29.99 for 6 people (were $2.99, $5.99, $24.99, and $44.99
+for 4). Free without a pass now: creating a group (an account is still needed, for the limits per account), every saved
+ski day with stats and replays, and a 6-day forecast for any mountain, one at a time. The pass keeps directions, offline
+downloads and the full Forecast. Details: `docs/PAID_TIER.md`.
+
+## 2026-12-20: Sign in with Apple and Google, a backup email sender (#625)
+
+Owner decision: one sign-in card everywhere (Apple, then Google, then "Use email instead"); a confirmed email that
+matches opens the existing account; a Hide My Email address that matches nothing offers "Link an existing account" once.
+Built on the server, the website and both phone apps (iPhone: Apple's and Google's own sign-in; Android: Google's, and
+Apple's web sign-in). Cloudflare's own email sending needs Workers Paid for any recipient, so Brevo's free plan (300 a
+day) is the backup when Resend refuses. Sign-ins already lasted 180 days without use; now every visit renews the cookie.
+Terms (`TERMS_V` 2026-12-20) and privacy policy updated. Owner's steps: `docs/SIGN_IN_SETUP.md`. Not tried on a real phone.
+
 ## 2026-12-17: phone sensors on by default
 
 Owner decision (Connor): every phone sensor of #552 (compass, barometer and motion activity, battery saver, the "battery

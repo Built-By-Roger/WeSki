@@ -77,5 +77,13 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "51011263": "Frommes Extrem",
+  "24403170": "Kerbabfahrt",
+  "51824752": "Kerbabfahrt",
+  "1486288660": "Schönjochabfahrt West",
+  "1071071539": "Verbindungstrecke Plazör"
+ },
+ "way_names_note": "OpenStreetMap names checked by hand against the resort's 2026-27 map and status page (2026-12-21): 'Extrem' is 9 Frommes Extrem; '110 - Kerbboden' is 110 Kerbabfahrt; the short black piece of 'Schönjochabfahrt' by the Wonnealm is the map's black link from 55 Schönjochabfahrt West; 'Variante' by the Plazörabfahrt is the Verbindung Plazörabfahrt."
 }

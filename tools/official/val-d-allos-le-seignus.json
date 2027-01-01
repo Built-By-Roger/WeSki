@@ -1,6 +1,6 @@
 {
- "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station seignus), 2026-12-17",
- "fetched": "2026-12-17",
+ "source": "the resort's own piste map 2026 (www.seignus-allos.fr, plan-pistes-seignus-2026.jpg, read 2026-12-26); and the resort's piste bulletin (Lumiplan)",
+ "fetched": "2026-12-26",
  "runs": {
   "ABREUVOIR": 3,
   "ADRET": 0,
@@ -34,7 +34,9 @@
   "SERRE": 2,
   "THUNE": 3,
   "Thune": 3,
-  "VALLONS": 2
+  "VALLONS": 2,
+  "Perce-Neige": 2,
+  "Liaison": 2
  },
  "scheme": "colour",
  "lifts": [
@@ -42,5 +44,70 @@
   "TK AUTAPIE II",
   "TS FONT FREDE",
   "TSD 6 CLOS BERTRAND"
- ]
+ ],
+ "hide": {
+  "Gros Tapy": {
+   "reason": "the Gros Tapy chair and its run: the resort neither lists nor draws them any more; only ski-touring routes go up there",
+   "kind": "not_on_list",
+   "sources": [
+    "the resort's piste bulletin (bulletinv3.lumiplan.pro station seignus), read 2026-12-17: not on it",
+    "the resort's 2026 map with its lift table (www.seignus-allos.fr, plan-pistes-seignus-2026.jpg), read 2026-12-23: Clos Bertrand, Font Frède and Autapie I and II are the only lifts, no run comes down from Le Gros Tapy"
+   ]
+  },
+  "Honoré Caire": {
+   "reason": "a beginners' drag lift the resort neither lists nor draws",
+   "kind": "not_on_list",
+   "sources": [
+    "the resort's piste bulletin (bulletinv3.lumiplan.pro station seignus), read 2026-12-17: 4 lifts, not on it",
+    "the resort's 2026 map with its lift table (www.seignus-allos.fr, plan-pistes-seignus-2026.jpg), read 2026-12-23: not drawn, not in the lift table"
+   ]
+  },
+  "Combe Leo Lacroix": {
+   "reason": "a run from the top of the former Gros Tapy chair",
+   "kind": "not_on_list",
+   "sources": [
+    "the resort's piste bulletin (bulletinv3.lumiplan.pro station seignus), read 2026-12-17: not on it",
+    "the resort's 2026 map with its lift table (www.seignus-allos.fr, plan-pistes-seignus-2026.jpg), read 2026-12-23: not drawn"
+   ]
+  },
+  "Valcibière": {
+   "reason": "a run from the top of the former Gros Tapy chair",
+   "kind": "not_on_list",
+   "sources": [
+    "the resort's piste bulletin (bulletinv3.lumiplan.pro station seignus), read 2026-12-17: not on it",
+    "the resort's 2026 map with its lift table (www.seignus-allos.fr, plan-pistes-seignus-2026.jpg), read 2026-12-23: no run drawn; a ski-touring route (Voie Lactée) comes down there"
+   ]
+  },
+  "way 1426649537": {
+   "reason": "an unnamed piece from the top of the former Gros Tapy chair",
+   "kind": "not_on_list",
+   "sources": [
+    "the resort's piste bulletin (bulletinv3.lumiplan.pro station seignus), read 2026-12-17: not on it",
+    "the resort's 2026 map with its lift table (www.seignus-allos.fr, plan-pistes-seignus-2026.jpg), read 2026-12-23: not drawn"
+   ]
+  },
+  "way 277427527": {
+   "reason": "an unnamed piece reached only from the former Valcibière run",
+   "kind": "not_on_list",
+   "sources": [
+    "the resort's piste bulletin (bulletinv3.lumiplan.pro station seignus), read 2026-12-17: not on it",
+    "the resort's 2026 map with its lift table (www.seignus-allos.fr, plan-pistes-seignus-2026.jpg), read 2026-12-23: no run drawn"
+   ]
+  },
+  "way 1426649536": {
+   "reason": "an unnamed piece between the former runs from the Gros Tapy chair",
+   "kind": "not_on_list",
+   "sources": [
+    "the resort's piste bulletin (bulletinv3.lumiplan.pro station seignus), read 2026-12-17: not on it",
+    "the resort's 2026 map with its lift table (www.seignus-allos.fr, plan-pistes-seignus-2026.jpg), read 2026-12-23: not drawn"
+   ]
+  }
+ },
+ "way_ratings": {
+  "20277427522": 2,
+  "508263226": 2
+ },
+ "way_ratings_note": "20277427522 is Perce-Neige, the open lower end of the line that was hidden as Gros Tapy",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: Perce-Neige is the lower end of the line Gros Tapy, red; Liaison placed the same way; no run on the four hidden lines",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map 2026 (www.seignus-allos.fr, plan-pistes-seignus-2026.jpg, read 2026-12-26) and the bulletin; every other level is the same. Stade (277427525) lies about where the map draws the blue Bas Champons: it keeps red until that is settled. The second line of Les Vallons (1426649527) is not drawn there. The legend of that map prints blue as \"Piste très facile\" and green as \"Piste facile\", the reverse of the usual French order; the bulletin (read 2026-12-26) lists Adret as green and Champons, Lys and Crêtes as blue, as we have them, so nothing was changed because of that legend"
 }

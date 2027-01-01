@@ -1,0 +1,26 @@
+{
+ "source": "the resort's own piste map of the alpine runs, dated December 2024, published for 2025-26 (chamberymontagnes.com, Plan-des-pistes-Alpin-La-Feclaz PDF)",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "Aconit": 3,
+  "Ancolie": 1,
+  "Arnica": 2,
+  "Arnica (liaison)": 2,
+  "Bois de l'Envers": 1,
+  "Bruyère": 0,
+  "Centaurée": 2,
+  "Cyclamen": 2,
+  "Epilobe": 1,
+  "Gentiane": 2,
+  "Narcisse": 1,
+  "Orchis": 3,
+  "Soldanelle": 1,
+  "Trolle": 2
+ },
+ "runs_note": "Every run on the map agrees with live",
+ "not_on_map_note": "Campanule, Myosotis and the Téléski du Gust are hidden since 2026-12-26: not on the resort's map, and the lift is not in its tariff. The Boardercross beside Épilobe (blue) is not on ours",
+ "changes": [],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: Campanule, Myosotis and the Téléski du Gust are not on the map; Bois de l'Envers and Centaurée placed the same way",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map of December 2024, published for 2025-26 (www.chamberymontagnes.com, Plan-des-pistes-Alpin-La-Feclaz.pdf, read 2026-12-26); every level is the same or harder on ours. Hidden: Campanule, Myosotis and their lift. The Orionde chair is one-way now. Not on ours: the Boardercross. The rescue number is in src/emergency.json"
+}

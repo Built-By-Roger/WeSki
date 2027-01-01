@@ -10,8 +10,8 @@
  "climbing_runs": 1,
  "raised": 0,
  "official": [
-  63,
-  97,
+  69,
+  106,
   0
  ],
  "terrain_res": 1,
@@ -20,8 +20,8 @@
  },
  "notes": [],
  "failed": null,
- "built": "2026-12-14",
+ "built": "2026-12-22",
  "first_build_seconds": 56,
  "rebuild_seconds": 12,
- "seconds": 16
+ "seconds": 46
 }

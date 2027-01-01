@@ -1,13 +1,49 @@
 {
- "source": "resort map (skimap.org)",
+ "source": "resort map (skimap.org); checked against Dundret's own list and piste map 4.3.2 (dundretgallivare.se/liftar-backar), 2026-12-24",
  "fetched": "2026-12-14",
  "runs": {
   "Fjällbranten": 3,
   "Främjarbacken": 2,
   "Liikavaarabacken": 0,
+  "Pelikanstigen": 1,
   "Soldalssvängen": 1,
   "Stugbacken": 1,
   "Störtloppsbacken": 3
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "runs_note": "2026-12-24, Dundret's own list: 1 Pelikansvängen blue (Pelikanstigen on our map, matched by place), 5 Storslalom red (Storslalombacken stays black here: the harder is kept), 7 Fjällbranten black/red, 10 Soldalen blue (the lower part stays red here).",
+ "hide": {
+  "Gamla Puckelpisten": {
+   "reason": "a former mogul run ('gamla' means old); neither on Dundret's own piste map nor on its list of 13 slopes",
+   "sources": [
+    "Dundret piste map 4.3.2 (dundretgallivare.se/liftar-backar), read 24 December 2026",
+    "Dundret's list of lifts and slopes (dundretgallivare.se/liftar-backar): 4 lifts and 13 slopes, read 24 December 2026"
+   ],
+   "kind": "not_on_list"
+  },
+  "Fjälliften": {
+   "reason": "neither on Dundret's own piste map nor on its list of 4 lifts",
+   "sources": [
+    "Dundret piste map 4.3.2 (dundretgallivare.se/liftar-backar), read 24 December 2026",
+    "Dundret's list of lifts and slopes (dundretgallivare.se/liftar-backar): 4 lifts and 13 slopes, read 24 December 2026"
+   ],
+   "kind": "not_on_list"
+  },
+  "Högåsliften": {
+   "reason": "neither on Dundret's own piste map nor on its list of 4 lifts",
+   "sources": [
+    "Dundret piste map 4.3.2 (dundretgallivare.se/liftar-backar), read 24 December 2026",
+    "Dundret's list of lifts and slopes (dundretgallivare.se/liftar-backar): 4 lifts and 13 slopes, read 24 December 2026"
+   ],
+   "kind": "not_on_list"
+  },
+  "Soldalsliften": {
+   "reason": "neither on Dundret's own piste map nor on its list of 4 lifts",
+   "sources": [
+    "Dundret piste map 4.3.2 (dundretgallivare.se/liftar-backar), read 24 December 2026",
+    "Dundret's list of lifts and slopes (dundretgallivare.se/liftar-backar): 4 lifts and 13 slopes, read 24 December 2026"
+   ],
+   "kind": "not_on_list"
+  }
+ }
 }

@@ -1,0 +1,34 @@
+{
+ "id": "hohwald-beatenberg",
+ "name": "Hohwald Beatenberg",
+ "trail_map": {
+  "season": "2026-27",
+  "year": null,
+  "source": "the Beatenberg winter 2026/27 brochure (https://www.interlaken.swiss/fileadmin/pdf/prospekte-flyer/Prospekttour/beatenberg-winter-2026-27.pdf), read 2026-12-23: its map shows only blue (leicht) and red (mittelschwer) runs at Hohwald. The lift company's own site could not be used: its robots.txt coul",
+  "url": "https://www.interlaken.swiss/fileadmin/pdf/prospekte-flyer/Prospekttour/beatenberg-winter-2026-27.pdf",
+  "skimap_area": "17210",
+  "skimap_map": null,
+  "read_on": "2026-12-26"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "the Beatenberg winter 2026/27 brochure (https://www.interlaken.swiss/fileadmin/pdf/prospekte-flyer/Prospekttour/beatenberg-winter-2026-27.pdf), read 2026-12-23: its map shows only blue (leicht) and red (mittelschwer) runs at Hohwald. The lift company's own site could not be used: its robots.txt coul",
+  "fetched": "2026-12-23"
+ },
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "swisstopo swissALTI3D 2 m (other 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "swiss"
+ },
+ "hand_check": {
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zv.md."
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

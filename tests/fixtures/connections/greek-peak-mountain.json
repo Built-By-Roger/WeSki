@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-13",
+ "checked": "2026-12-22",
  "note": "problems tools/check_connections.py lists for this mountain that are known and left, with the reason; tests/connections.test.js fails on any other",
  "unreachable": {},
  "dead_end": {},
@@ -7,6 +7,7 @@
  "lift_end": {},
  "uphill": {},
  "doubled": {
-  "Alcmene ~ Down n' Dirty": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"
+  "Al's Way ~ Down n' Dirty": "by hand 2026-12-22: OpenStreetMap's Alcmene is the resort's Al's Way; the top 233 m of Down n' Dirty and Al's Way leave the top of Lift 1A on the same open slope, side by side on the 2026/27 trail map, so the two lines share ground there",
+  "Alcmene ~ Down n' Dirty": "the same pair under OpenStreetMap's old name, kept until the map with Al's Way is live (the tests read the live map)"
  }
 }

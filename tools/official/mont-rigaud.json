@@ -1,14 +1,20 @@
 {
- "source": "Mont Rigaud winter 2026/27 trail map (skimap 43628)",
- "fetched": "2026-12-14",
+ "source": "Mont Rigaud's own ski trail map 2027 (montrigaud.com, Carte_pistes_ski_2027_Web_V6.pdf, August 2026, the one its page /carte-pistes/ leads to), numbered list with a sign per run; key: green circle Facile, blue square Difficile, black diamond Très difficile. Read 2026-12-23, robots.txt open; earlier the 2026/27 map on skimap.org (43628)",
+ "fetched": "2026-12-23",
  "runs": {
   "Humpty Dumpty": 0,
-  "L'Express": 2,
-  "La Falaise": 2,
-  "O' Keefe": 0,
+  "Express": 2,
+  "Falaise": 2,
+  "O'Keefe": 0,
   "Pepsi": 1,
-  "Qui sait tout": 2,
+  "Qui-sait-tout": 2,
   "Schenley": 1
  },
- "blue_black": []
+ "blue_black": [],
+ "way_ratings": {
+  "360405923": 2
+ },
+ "way_ratings_note": "360405923: matched by place, not by name, to the resort's own map or list; the reason is in the notes of this file, source and date as above.",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and every level the same",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the map; every level is the same. 360405923 is the black stem shared by 8 Nestlé and 10 Écureuil. Printed there and not on ours: 9 Siffleux, 11 Urubu, 12 Pic Bois, 14 Gecko, 15 Yeti and the second carpet"
 }

@@ -74,5 +74,23 @@
    "hike"
   ]
  ],
- "links_notes": "the catch lines (West and East Catchline, The Low East, Sunrise Getback) gather skiers who come down the open slopes all round the summit from the top of Summit Express (skied, 1 km and 430 m down); no lift reaches their tops directly; West Ridge and Hourglass (marked double black on the resort's trail map) start on the summit ridge a short way (200 to 350 m, up to about 35 m higher) from the top of Summit Express, and are joined to it as a hike"
+ "links_notes": "the catch lines (West and East Catchline, The Low East, Sunrise Getback) gather skiers who come down the open slopes all round the summit from the top of Summit Express (skied, 1 km and 430 m down); no lift reaches their tops directly; West Ridge and Hourglass (marked double black on the resort's trail map) start on the summit ridge a short way (200 to 350 m, up to about 35 m higher) from the top of Summit Express, and are joined to it as a hike",
+ "rename": {
+  "Beverley Hills": "Beverly Hills",
+  "Cows Face": "Cow's Face",
+  "Ed's GArden": "Ed's Garden",
+  "Red Lift Line": "Red Liftline",
+  "Rooster Tail": "Roostertail",
+  "Sundog": "Sun Dog"
+ },
+ "rename_note": "2026-12-20: OpenStreetMap spellings changed to the resort's trail list",
+ "way_tags": {
+  "551301328": {
+   "aerialway:duration": "6:50"
+  },
+  "40016465": {
+   "aerialway:duration": "1:57"
+  }
+ },
+ "way_tags_note": "2026-12-25: Cloudchaser and Little Pine are high-speed quads in the resort's lift table (www.mtbachelor.com/the-mountain/resort-policies-safety/mountain-stats/), so 5 m/s over 2,048 and 584 m; no ride time is given there."
 }

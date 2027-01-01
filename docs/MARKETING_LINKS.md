@@ -36,23 +36,18 @@ count as `get:other` (`MAX_LINK_KEYS` in `worker/usage.js`, `MAX_LINK_SOURCES` i
   is open. Both need `USAGE_SECRET` (step 3 of "One-time steps for the owner" in `docs/USAGE_ALERTS.md`).
 - **Any day:** `GET /api/admin/usage?days=60` with the header `x-admin-key: <USAGE_SECRET>` lists every counter per day;
   the `get:` ones are the links.
-- **Downloads per source**, which our count cannot see: App Store Connect → Analytics → Acquisition → Campaigns (after the
-  provider token is set, below), and Play Console → Statistics, grouped by UTM source. Our count says how many people
+- **Downloads per source**, which our count cannot see: App Store Connect → Analytics → Acquisition → Campaigns (from
+  the first release with the provider token, below), and Play Console → Statistics, grouped by UTM source. Our count says how many people
   tapped; the stores say how many of them installed. Apple Ads (Search Ads) needs no link from us: it reports its own
   installs in the Apple Ads dashboard.
 
-## One-time step for the owner: Apple's provider token
+## Apple's provider token
 
 Apple counts a campaign only when the link carries the developer account's **provider token** (`pt`). It is not a
-secret (it is in every campaign link anyone shares), but it is not in the repository yet. Until it is set the links
-work, and Apple simply does not split the App Store figures by source.
-
-1. App Store Connect → **Analytics** (or **Apps** → SkiWithMe → **Analytics**) → **Acquisition** → **Campaigns** →
-   **Generate a campaign link** (the wording moves now and then; it is near the campaign list).
-2. Type any campaign name. The link it makes ends in `?pt=123456&ct=...&mt=8`: the number after `pt=` is the token.
-3. Give that number to a Claude session (it is safe in a chat): it goes in `APPLE_PROVIDER_TOKEN` under `vars` in
-   `wrangler.assets.jsonc` (and the same key, empty, stays in `wrangler.jsonc`), through a normal pull request. It takes
-   effect with the next release. A value set only in the Cloudflare dashboard would be lost at the next deploy.
+secret (it is in every campaign link anyone shares). It is `APPLE_PROVIDER_TOKEN` under `vars` in `wrangler.assets.jsonc`
+(the same key stays empty in `wrangler.jsonc`), and a change takes effect with the next release. A value set only in the
+Cloudflare dashboard would be lost at the next deploy. To read it again: App Store Connect → **Apps** → SkiWithMe →
+**Analytics** → **Acquisition** → **Campaigns** → make a link; it is the number after `pt=`.
 
 ## Ready-made links
 
@@ -64,6 +59,7 @@ work, and Apple simply does not split the App Store figures by source.
 | Facebook posts | https://skiwithme.builtbyroger.app/get/facebook |
 | TikTok ads | https://skiwithme.builtbyroger.app/get/ad-tiktok |
 | Instagram ads | https://skiwithme.builtbyroger.app/get/ad-instagram |
+| The mountains' public pages (below) | https://skiwithme.builtbyroger.app/get/mountains |
 | First creator | https://skiwithme.builtbyroger.app/get/creator-1 |
 | Second creator | https://skiwithme.builtbyroger.app/get/creator-2 |
 
@@ -74,3 +70,30 @@ Keep a list of who got which creator number outside the repository (the reposito
 
 `/get/<source>` works on the test site too (`tools/preview/worker.js`), counted in the test site's own store, and
 without the provider token. The links only work from the release that includes them (they are not live before).
+
+## Mountain pages, for people who search for a trail map
+
+Built 2026-12-29 (issue #1022). Every mountain in `public/data/index.json` has a public page that search engines can read:
+`https://skiwithme.builtbyroger.app/mountains/<id>`, for example `/mountains/stowe`. `/sitemap.xml` lists them all and
+`public/robots.txt` points to it. No page is made or kept by hand (`worker/mountainpage.js`):
+
+- **What is on it:** name, country, the mountain's card picture, summit, base and vertical, named runs by rating, the lifts,
+  "Open in 3D", the forecast link, the credits and "not an official product of the resort". Runs and lifts are counted as
+  on the mountain's card: hidden ones are left out, and runs with no rating are listed as a guess.
+  Runs that are not on the resort's trail map are counted too, with a line saying how many and that their ratings are
+  unconfirmed. `robots.txt` keeps search engines off `/?skip=` and `/get/`.
+- **Where it comes from:** runs, lifts and credits from the mountain's live `resort.json`; name, heights and the two notes
+  (ratings not checked, coarse terrain) from `index.json`; the picture from `public/photos/`.
+- **How fresh it is:** a pushed map changes the runs and lifts at once (a browser may keep the old page for 5 minutes).
+  The name, heights, notes and picture change with the next release, as in the app: until then the totals written in the
+  picture can differ from the text. A new mountain gets its page, and its
+  line in the sitemap, with the release that adds it. A held mountain has none (404), even when its files are in R2.
+- **Computing time:** the facts taken from a map are kept in Cloudflare's cache under the map file's version, so the
+  large file is read again only when it changed or the cache dropped it. Visits are counted per day as `req:page`
+  (`docs/USAGE_ALERTS.md`).
+- **Addresses in the app:** `/?skip=<id>` opens the app on that mountain, and `&forecast=1` also opens its forecast. Someone
+  still in a group lands on the group's mountain.
+- **Language:** English only.
+
+**After the release that brings them (owner, once):** add the site in Google Search Console and hand in
+`https://skiwithme.builtbyroger.app/sitemap.xml` there, so the pages are found sooner.

@@ -13,7 +13,12 @@
   42.525
  ],
  "skip_pois": [
-  "Wachusett Mountain"
+  "Wachusett Mountain",
+  "Harrington Trail",
+  "Midstate Trail - North",
+  "Midstate Trail South",
+  "Mountain House Trail",
+  "Old Indian Trail"
  ],
  "area_bbox": [
   -71.8955,
@@ -39,5 +44,8 @@
  "way_names": {
   "1358231467": "Mass Pike West",
   "331856212": "Mass Pike East"
+ },
+ "poi_names": {
+  "Wachesett Mountain Base Lodge": "Wachusett Mountain Base Lodge"
  }
 }

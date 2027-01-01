@@ -1,6 +1,6 @@
 # Silver Mountain (silver-mountain)
 
-Built 2026-11-23 by tools/pipeline.py. Terrain: reused from the work folder.
+Built 2026-12-22 by tools/pipeline.py. Terrain: rebuilt from the existing map (no download).
 
 **92 runs (75 named, 45.3 km), 7 lifts. 1 things to look at.**
 
@@ -12,10 +12,11 @@ Built 2026-11-23 by tools/pipeline.py. Terrain: reused from the work folder.
   (no name) (1342579267, 340 m): OpenStreetMap: backcountry, no name (not a resort run); (no name) (1342579269, 290 m): OpenStreetMap: backcountry, no name (not a resort run); (no name) (1342579270, 263 m): OpenStreetMap: backcountry, no name (not a resort run); (no name) (1342579268, 153 m): OpenStreetMap: backcountry, no name (not a resort run)
 - info: 1 lifts flagged for review were already on the previous build (checked then)
 - info: audit: flat black: 4
-- info: change from the previous build: runs 94 -> 92, km 45.4 -> 45.3
+- info: same counts as the previous build
 - pass: ratings checked against the resort's own list  
   72 on the list, 108 matched, 0 corrected from OpenStreetMap
 - pass: lifts on the resort's list: 6 of 6 on the map
+- pass: height gate: summit and base against the live map (limit 25 m)
 - pass: 0 shown runs rated by guess
 - pass: reachable from the base: 96 of 96 run pieces
 - pass: 0 lift ends cannot be reached or cannot get back to the rest (the tests fail on this)

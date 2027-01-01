@@ -1,6 +1,6 @@
 {
- "source": "Eschach's panorama map legend (skimap.org 48110, 2026), colours read",
- "fetched": "2026-12-15",
+ "source": "Skigebiet Eschach's own panorama map with its printed list of lifts and runs (skimap.org 48110, 2026; the resort's site shows no map image), read again 2026-12-22, and the resort's pages (schwaerzenlifte.de: home, Anlagen & Pisten, Rodeln), read the same day",
+ "fetched": "2026-12-22",
  "runs": {
   "Abfahrt Kombiteppich": 1,
   "Leichte Abfahrt": 1,
@@ -8,5 +8,36 @@
   "Mittlere Abfahrt": 2,
   "Panoramaabfahrt": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "hide": {
+  "Großer Rodelhang": "a sledging slope, not a piste: 6 on the resort's panorama map (orange, 'Großer Rodelhang'); its Rodeln page calls Piste 6 a sledge run and says sledging areas and ski runs are kept apart for safety (both read 2026-12-22)",
+  "Kleiner Rodelhang": "a sledging slope, not a piste: the resort's panorama map lists it as a sledge run (orange, 'Rodelhang') and its Rodeln page says sledging and ski runs are kept apart for safety (both read 2026-12-22)"
+ },
+ "not_runs": {
+  "Lizi Funline": "the fun line (8, purple on the map), no rating of its own"
+ },
+ "map_names": {
+  "Lizzi Funline": "Lizi Funline"
+ },
+ "lifts": [
+  "Eschachlift I",
+  "Eschachlift II",
+  "Schwärzenlift I",
+  "Schwärzenlift II",
+  "Kinderland I",
+  "Kinderland II",
+  "Kinderland III",
+  "Ski + Rodelteppich"
+ ],
+ "lifts_explained": {
+  "Kinderland I": "children's area; its carpets are on the map one by one",
+  "Kinderland II": "children's area; its carpet and rope tow are on the map one by one",
+  "Kinderland III": "children's area; its carpets and rope tows are on the map one by one",
+  "Ski + Rodelteppich": "on the map as Ski und Rodelteppich I, II and III"
+ },
+ "notes": [
+  "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract): all five rated runs agree with the resort's list; no rating changes. The two sledging slopes (901667755, 1585622815, 901667751, 1585622817) come off the map (drop_ways in the config; hidden in the corrected live copy of 2026-12-22). Without them the Eschachlifte are still reached by the Leichte Abfahrt.",
+  "Lizi Funline is drawn red on our map from OpenStreetMap; the resort gives it no rating. The three Kinderland areas are drawn green, as the resort outlines them.",
+  "Blind second reading 2026-12-22 (a second reader matched our lines to the resort's map without seeing names or ratings): no difference on the rated runs. Leichte Abfahrt (901667753) lies where the map draws no line."
+ ]
 }

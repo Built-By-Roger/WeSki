@@ -32,5 +32,42 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
- }
+ },
+ "rename": {
+  "Upper Outer Orbit": "Orion",
+  "Lower Outer Orbit": "Outer Orbit",
+  "Hey Jude": "Daz's Way",
+  "Marie's Mark": "Meteor",
+  "Shooting Star": "Re-Entry",
+  "Wendle's Way": "Wendell's Way",
+  "Bunny Trail": "Wendell's Way",
+  "Magic Carpet Ride": "Space Walk",
+  "Upper Comet": "Comet",
+  "Lower Comet": "Comet",
+  "Upper Uncle Bud's": "Uncle Bud's",
+  "Lower Uncle Bud's": "Uncle Bud's",
+  "Dipper": "Little Dipper",
+  "Family Access": "Family Trail Access",
+  "Snake": "Asteroid",
+  "Dream On": "Upper Snake",
+  "Space Cowboy": "Lower Snake",
+  "Truckin": "Aurora",
+  "South Star Triple": "Apollo Triple",
+  "Sunrise": "Sunrise Quad"
+ },
+ "way_names": {
+  "242156643": "Space Shuttle Carpet"
+ },
+ "extra_trails": [
+  {
+   "name": "Don't Panic",
+   "pts": [
+    [-67.821306, 46.521998],
+    [-67.8223, 46.5222],
+    [-67.8235, 46.5225],
+    [-67.824786, 46.522672]
+   ],
+   "note": "Drawn by hand from the Big Rock 2026 trail map: OpenStreetMap does not have this run. From Hooch just below where Orion leaves it, down to the foot of Chair Trail where Meagan's Way starts. Approximate line; check it against the aerial photo before trusting the exact line."
+  }
+ ]
 }

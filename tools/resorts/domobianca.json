@@ -39,5 +39,34 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "way_names": {
+  "465405934": "Training",
+  "298897294": "Valletta",
+  "465405938": "Costa",
+  "298897278": "Lavancale bis",
+  "298897289": "Muro Slalom",
+  "298897291": "Slalom bis",
+  "465405933": "Raccordo Lavancale",
+  "298897257": "Raccordo Prel-Baby",
+  "298897260": "Muro Torcelli",
+  "1506584888": "Prel"
+ },
+ "way_names_note": "by the numbers on the resort's own piste map 2026-27 (www.domobianca365.it, read 2026-12-26), two readings agree; OpenStreetMap has Training for the outer line, Pilone, Slalom Bis, Slalom and Selva Grande",
+ "split_ways_note": "298897288: the first 270 m from the top are the black 16 Moncucco on the resort's own piste map 2026-27 (www.domobianca365.it, read 2026-12-26), the only line drawn there; the red 11 SuperG leaves it about two thirds of the way down the drag lift",
+ "two_way_lifts": [
+  "240474990",
+  "240474989"
+ ],
+ "two_way_lifts_note": "winter tariff (www.domobianca365.it/inverno/tariffe, read 2026-12-26): \"PEDONI FOPPIANO … ANDATA E RITORNO € 14\", \"CASALAVERA … ANDATA E RITORNO € 18\"",
+ "split_ways": {
+  "298897288": [
+   [
+    8.229633,
+    46.093673
+   ],
+   "Moncucco",
+   "Selva Grande"
+  ]
  }
 }

@@ -1,0 +1,68 @@
+{
+ "source": "the resort's typed run list with levels (www.skijizerky.cz, Tanvaldský Špičák), read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {
+  "Turistická": 1,
+  "Závodní": 2,
+  "pod Lesem": 2,
+  "Rukáv": 2,
+  "Kostelní": 2,
+  "Zalomená": 1
+ },
+ "way_ratings": {
+  "1350742830": 3,
+  "1350742831": 1,
+  "1350742833": 1,
+  "1350742834": 3
+ },
+ "way_ratings_note": "By name. Turistická easy, Závodní and Rukáv medium. 4 Kostelní is \"easy - medium\" on the list and blue, red and blue on the map: the harder, red. 7 Pod lesem is medium: all three pieces red. 1350742831 is not Slalomák but 6 Zalomená: it starts at the top of the Zalomený lift, the number 6 stands on the line on the map, the line is blue, and the list has it as easy with 580 m and a drop of 100 m (ours: 610 m and 102 m). Its last 19 m (1350742833) are blue too. 3 Slalomák (1350742830) stays black: medium to difficult on the list, not drawn on the map. 1350742834, a short piece beside the children's lift, stays black as a guess: only its place speaks for 8 Dětská",
+ "unconfirmed": {
+  "1350742834": "Slalomák is medium to difficult above and easy to medium below; where it changes is not known"
+ },
+ "changes": [
+  {
+   "run": "Kostelní",
+   "way": "1350742829",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's typed run list with levels (www.skijizerky.cz, Tanvaldský Špičák)",
+   "date": "2026-12-24",
+   "method": "read by one reader: a typed list, the name is unique on it"
+  },
+  {
+   "run": "pod Lesem",
+   "way": "1350742837",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's typed run list with levels (www.skijizerky.cz, Tanvaldský Špičák)",
+   "date": "2026-12-24",
+   "method": "read by one reader: a typed list, the name is unique on it"
+  },
+  {
+   "run": "pod Lesem",
+   "way": "1350742838",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's typed run list with levels (www.skijizerky.cz, Tanvaldský Špičák)",
+   "date": "2026-12-24",
+   "method": "read by one reader: a typed list, the name is unique on it"
+  },
+  {
+   "run": "Zalomená",
+   "way": "1350742831",
+   "from": 3,
+   "to": 1,
+   "source": "the resort's run list and its interactive map (www.skijizerky.cz and intmap.holidayinfo.cz, read 2026-12-26): 6, easy, blue",
+   "date": "2026-12-26",
+   "method": "by its number on the line, its length, its drop and its start at the top of the Zalomený lift; list and map are two sources; read twice, the second time blind; steepest 30 m: 17 degrees",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 1350742831 is 6, blue, sure, and 1350742833 its end piece; 1350742830 is not drawn on the map; 1350742834 is 8 only if the children's lift is the lift E, not sure. The map draws the first metres of 5 Rukáv black, the list calls it medium",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's run list and its interactive map (www.skijizerky.cz and intmap.holidayinfo.cz, read 2026-12-26). The run from the top of the Zalomený lift was a black guess and is the blue Zalomená; every other level is the same or harder. Not on ours: 9 and probably 8 Dětská (blue). No rescue number found"
+}

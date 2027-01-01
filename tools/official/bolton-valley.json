@@ -1,6 +1,6 @@
 {
- "source": "Bolton Valley 2024-25 trail map (skimap.org map 30685, the resort's PDF), read by hand",
- "fetched": "2026-11-18",
+ "source": "Bolton Valley's own 2024-25 trail map (www.boltonvalley.com, its trail maps page), read by eye 2026-12-23; 74 of 74 runs agree with it. The rest from: Bolton Valley 2024-25 trail map (skimap.org map 30685, the resort's PDF), read by hand; compared 2026-12-24 with the resort's snow report (snow.boltonvalley.com/snow-report/snow/)",
+ "fetched": "2026-12-24",
  "runs": {
   "Abenaki Trail": 0,
   "Adam's Solitude": 3,
@@ -87,5 +87,13 @@
   "Vista Lift",
   "Wilderness Lift"
  ],
- "lifts_source": "Bolton Valley 2024-25 trail map (skimap.org map 30685, the resort's PDF), lift labels read by hand"
+ "lifts_source": "Bolton Valley 2024-25 trail map (skimap.org map 30685, the resort's PDF), lift labels read by hand",
+ "confirm": {
+  "Upper Show Off": "drawn and labelled 'Upper Showoff' on the 2024-25 trail map (skimap.org 30685), checked 2026-12-19, no symbol; OpenStreetMap's rating (black) kept",
+  "Wilderness Woods": "drawn as two glades on the 2024-25 trail map (skimap.org 30685), checked 2026-12-19 (upper most difficult, lower more difficult), as OpenStreetMap has them",
+  "Hide Away": "terrain park on the 2024-25 trail map (skimap.org 30685), checked 2026-12-19",
+  "Valley Road": "terrain park on the 2024-25 trail map (skimap.org 30685), checked 2026-12-19",
+  "Moonlight Park": "terrain park on the 2024-25 trail map (skimap.org 30685), checked 2026-12-19"
+ },
+ "list_check": "2026-12-24: every shown run compared with the resort's snow report (snow.boltonvalley.com/snow-report/snow/). Result: nothing to change."
 }

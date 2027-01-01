@@ -1,6 +1,6 @@
 # Stevens Pass (stevens-pass)
 
-Built 2026-12-14 by tools/pipeline.py. Terrain: reused from the work folder.
+Built 2026-12-22 by tools/pipeline.py. Terrain: rebuilt from the existing map (no download).
 
 **110 runs (75 named, 44.6 km), 14 lifts. 3 things to look at.**
 
@@ -17,7 +17,9 @@ Built 2026-12-14 by tools/pipeline.py. Terrain: reused from the work folder.
 - info: audit: no rating: 5, run climbs: 3
 - info: same counts as the previous build
 - pass: ratings checked against the resort's own list  
-  49 on the list, 78 matched, 0 corrected from OpenStreetMap
+  50 on the list, 80 matched, 0 corrected from OpenStreetMap
 - pass: lifts on the resort's list: 10 of 10 on the map
+- pass: height gate: summit and base against the live map (limit 25 m)
+- pass: 1 ratings changed against the live map
 - pass: reachable from the base: 117 of 117 run pieces
 - pass: 0 lift ends cannot be reached or cannot get back to the rest (the tests fail on this)

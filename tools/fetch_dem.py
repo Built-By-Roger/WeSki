@@ -24,10 +24,14 @@ usage: fetch_dem.py <swiss|ign|gsi> <out.tif> <west> <south> <east> <north>   (d
 import io
 import json
 import math
+import os
 import sys
 import time
 import urllib.parse
 import urllib.request
+
+if os.environ.get("WESKI_OFFLINE"):   # tools/pipeline.py --offline: this step downloads, so it must not run
+    raise SystemExit("fetch_dem.py: refused with --offline (WESKI_OFFLINE is set): it downloads terrain")
 
 import numpy as np
 import rasterio
@@ -80,6 +84,7 @@ def cog(out, w, s, e, n, epsg, urls, res=2.0, names=None):
     os.environ.setdefault("CURL_CA_BUNDLE", os.environ.get("SSL_CERT_FILE", "/etc/ssl/certs/ca-certificates.crt"))
     os.environ.setdefault("GDAL_DISABLE_READDIR_ON_OPEN", "EMPTY_DIR")
     os.environ.setdefault("GDAL_HTTP_MAX_RETRY", "4")
+    os.environ.setdefault("GDAL_HTTP_USERAGENT", "weski-build")
     crs = f"EPSG:{epsg}"
     tf = Transformer.from_crs("EPSG:4326", crs, always_xy=True)
     xs, ys = zip(*[tf.transform(lon, lat) for lon in (w, e) for lat in (s, n)])

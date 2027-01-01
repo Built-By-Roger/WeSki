@@ -1,6 +1,6 @@
 {
- "source": "Mount Southington 2025 trail map (https://skimap.org/skimaps/view/37432), read by hand",
- "fetched": "2026-11-18",
+ "source": "Mount Southington trail map on mountsouthington.com/trails-and-conditions (mt_southington_v1_final1_web.jpg, file dated 2025-12-11, the 2025 map by Senan Gorman, also skimap.org 37432), read by hand; ratings match the site's trail list (updated 2026-12-14, read 2026-12-20)",
+ "fetched": "2026-12-20",
  "runs": {
   "Avalanche": 1,
   "Boomerang": 1,
@@ -28,7 +28,7 @@
   "Thunderbolt",
   "Whoopee"
  ],
- "lifts_source": "Mount Southington 2025 trail map by Senan Gorman (skimap.org map 37432), lift labels read by hand",
+ "lifts_source": "the site's lift list (mountsouthington.com/trails-and-conditions, updated 2026-12-14): Glacier Conveyor, Snowball Conveyor, Whoopee Handle Tow, Northstar Triple Chair, Snowflake Carpet, Avalanche Double, Stardust Triple Chair, Thunderbolt Triple; the 2025 trail map shows the same eight",
  "lifts_explained": {
   "Snowball": "a small surface lift in the Snowball terrain park; not in OpenStreetMap"
  }

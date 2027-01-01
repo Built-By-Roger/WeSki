@@ -35,5 +35,67 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
+ },
+ "extra_trails": [
+  {
+   "name": "Calle Ocho",
+   "pts": [
+    [
+     -116.145128,
+     44.674935
+    ],
+    [
+     -116.143864,
+     44.674564
+    ],
+    [
+     -116.14233,
+     44.674346
+    ],
+    [
+     -116.140879,
+     44.674681
+    ]
+   ]
+  },
+  {
+   "name": "Grand Finale",
+   "pts": [
+    [
+     -116.1403,
+     44.679275
+    ],
+    [
+     -116.139164,
+     44.678273
+    ],
+    [
+     -116.138031,
+     44.67788
+    ],
+    [
+     -116.137123,
+     44.677414
+    ],
+    [
+     -116.136198,
+     44.676906
+    ],
+    [
+     -116.135887,
+     44.67719
+    ]
+   ]
+  }
+ ],
+ "extra_note": "Calle Ocho (black) and Grand Finale (blue) are on Tamarack's 2026-27 trail map and its status list (2026-12-22) but not in OpenStreetMap. Drawn as approximate lines: Calle Ocho as the short loop on the south side of Lower Bliss, Grand Finale along the open cut south-west of Lower Showtime seen on the USGS NAIP photo, ending on Lower Showtime above Blaze.",
+ "way_names": {
+  "1356799058": "En Fuego",
+  "1356799059": "Next Up",
+  "1373473346": "Lower Bliss"
+ },
+ "way_names_note": "OpenStreetMap names 1356799058 and 1356799059 'South Of The Border', a name the resort does not use; they lie where the 2026-27 trail map draws En Fuego and Next Up. 1373473346 is tagged 'Half Pipe' but continues Lower Bliss to the base, as the trail map draws it.",
+ "drop_ways": {
+  "1356309571": "unnamed black line (1884 m, only 83 m of drop and a 17 m climb) running north along the ridge from the top of Wildwood Way, beyond the Hillary Step hike-to gate: on the resort's 2026-27 trail map that ridge is outside the dashed ski area boundary with no run drawn, and the resort's trail status list (2026-12-22) has no run there; a backcountry ridge route, not a resort run"
  }
 }

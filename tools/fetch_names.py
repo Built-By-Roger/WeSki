@@ -13,6 +13,9 @@ import os
 import time
 import urllib.request
 
+if os.environ.get("WESKI_OFFLINE"):   # tools/pipeline.py --offline: this step downloads, so it must not run
+    raise SystemExit("fetch_names.py: refused with --offline (WESKI_OFFLINE is set): it downloads from api.openstreetmap.org")
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 LANGS = ["en", "de", "es", "fr", "it", "ja", "ko", "nl", "pt", "zh"]
 OUT = os.path.join(HERE, "names_i18n.json")

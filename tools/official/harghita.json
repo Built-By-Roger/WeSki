@@ -1,0 +1,54 @@
+{
+ "source": "harghitaski.ro (slope list: Csipike blue, Miklós red, Kossuth blue / red / black) and its map assets/img/palyaterkep-nagy.jpg, read 2026-12-23; the site has no robots.txt (404)",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "Csipike": 1,
+  "Miklós": 2,
+  "Kossuth 3": 3,
+  "Kossuth 4": 2,
+  "Kossuth 5": 1
+ },
+ "way_ratings": {
+  "52086703": 3,
+  "52086739": 2,
+  "52086877": 2,
+  "52086706": 1,
+  "52086705": 2,
+  "52086704": 2,
+  "1343854270": 2,
+  "1324439528": 1,
+  "1411473110": 1,
+  "1411473112": 1,
+  "1411473113": 1
+ },
+ "way_ratings_note": "Kossuth 3 is black, 4 red and 5 blue at the resort, and our map uses these numbers since 2026-12-26. The two links 52086705 and 52086704 at the top and foot of 5 are drawn blue without a number: a line told only by its place is not made easier, so they stay red",
+ "unconfirmed": {},
+ "changes": [
+  {
+   "run": "Miklós",
+   "way": "901088597",
+   "from": 3,
+   "to": 2,
+   "source": "harghitaski.ro (slope list: Csipike blue, Miklós red, Kossuth blue / red / black) and its map assets/img/palyaterkep-nagy.jpg, read 2026-12-23; the site has no robots.txt (404)",
+   "date": "2026-12-23",
+   "method": "list and map agree and the name is unique; easier only at the next rebuild"
+  },
+  {
+   "run": "Kossuth 5",
+   "way": "52086706",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own list and map (harghitaski.ro, palyaterkep-nagy.jpg, read 2026-12-26): the number 5 stands on the line, and the list has Kossuth in blue",
+   "date": "2026-12-26",
+   "method": "read twice, the second time blind, both sure; steepest 30 m 21 degrees",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 3, 4 and 5 as named here, all sure; the links 52086705 and 52086704 look blue and carry no number",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own list and map (harghitaski.ro, palyaterkep-nagy.jpg, read 2026-12-26). Kossuth 5 is blue, as the resort has it; every other level is the same or harder. Not on ours: the blue arc from the top of Miklós to the link. No rescue number found"
+}

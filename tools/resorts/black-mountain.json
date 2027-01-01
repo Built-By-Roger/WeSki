@@ -35,6 +35,58 @@
   "1m": 100.0
  },
  "rename": {
-  "Maple Slalom Chute": "Maple Chute"
- }
+  "Maple Slalom Chute": "Maple Chute",
+  "Jumiper": "Juniper"
+ },
+ "way_names": {
+  "265258234": "Eno's Tail",
+  "773007214": "Farmer-A",
+  "773007226": "Farmer-A",
+  "773007223": "Black Hole",
+  "773007224": "Black Hole",
+  "773007225": "Black Hole",
+  "773007205": "The Goose",
+  "265258233": "Playgrounds",
+  "773007190": "Juniper",
+  "773007195": "",
+  "773007177": "",
+  "773007193": "",
+  "773007204": "",
+  "773007197": "",
+  "1004347498": "Handle Tow"
+ },
+ "way_names_note": "hand check 2026-12-20 (#487): OpenStreetMap carries the names of the resort's 2025 trail map (skimap.org/skimaps/view/31624); the 2026 map (skimap.org/skimaps/view/37805) renamed End's Trail to Eno's Tail, Davis (with its 38 m Quick Way top) to Farmer-A, Mr. Rew Glades (OSM Mr Kew, Mr. Kew Glades, No Turning Back) to Black Hole, Upper Galloping Goose to The Goose, Playground is Playgrounds, the lower Juniper is OSM's Lower Black Beauty, and the Rope Tow is the Handle Tow; Hi Road, Never Ending Trail and Rabbit Run are drawn on the 2026 map without a name, and Drop Off and Sweet are short links: these five stay as unnamed links with their OpenStreetMap rating",
+ "extra_trails": [
+  {
+   "name": "Really Flat",
+   "pts": [
+    [-71.166428, 44.165854],
+    [-71.165926, 44.166169],
+    [-71.165425, 44.166483],
+    [-71.164861, 44.166888],
+    [-71.164384, 44.16722]
+   ],
+   "note": "approximate (hand check 2026-12-20, #487): green run the resort's 2026 trail map shows along the foot of the slope from the J-Bar's bottom past the Summit Double's bottom station to the Platter's (skimap.org/skimaps/view/37805), placed on the NAIP aerial photo"
+  },
+  {
+   "name": "Kinda Flat",
+   "pts": [
+    [-71.166491, 44.168326],
+    [-71.166303, 44.167921],
+    [-71.166265, 44.167472],
+    [-71.166428, 44.167067],
+    [-71.166591, 44.166771]
+   ],
+   "note": "approximate (hand check 2026-12-20, #487): green run the 2026 trail map shows from beside the top of Playgrounds down past the condos to Eno's Tail (skimap.org/skimaps/view/37805), placed on the NAIP aerial photo"
+  },
+  {
+   "name": "Fluffy Cow",
+   "pts": [
+    [-71.162879, 44.168236],
+    [-71.163092, 44.167903],
+    [-71.163306, 44.167562]
+   ],
+   "note": "approximate (hand check 2026-12-20, #487): green learning slope the 2026 trail map shows at the Handle Tow, drawn on the open slope beside the tow (skimap.org/skimaps/view/37805), placed on the NAIP aerial photo"
+  }
+ ]
 }

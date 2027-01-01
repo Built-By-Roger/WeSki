@@ -1,0 +1,34 @@
+{
+ "id": "kitashiga-komaruyama-kitashiga-komaruyam",
+ "name": "Kitashiga Komaruyama Ski Resort",
+ "trail_map": {
+  "season": null,
+  "year": null,
+  "source": "the resort's own course page and map",
+  "url": "https://www.komaruyama.jp/komaruyama/",
+  "skimap_area": "1620",
+  "skimap_map": null,
+  "read_on": "2026-12-27"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "kitashiga-komaruyama-kitashiga-komaruyam trail map (skimap.org), labels read by hand; Japanese scheme",
+  "fetched": "2026-12-15"
+ },
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "GSI Japan 5 m DEM (other 100%)"
+ },
+ "aerial": {
+  "date": "2026-12-28",
+  "source": "gsi"
+ },
+ "hand_check": {
+  "date": "2026-12-27",
+  "note": "Full check (#837): all levels agree. See tools/bulk/full-checks-world-4.md."
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

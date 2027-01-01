@@ -1,6 +1,6 @@
 {
- "source": "Tromsø Alpinpark's own status list (tromsoalpinpark.no/en/status), 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "Tromsø Alpinpark's own status list and live line map (tromsoalpinpark.no/en/status), read 2026-12-26",
+ "fetched": "2026-12-26",
  "runs": {
   "Bamseløypa": 1,
   "Lunheimløypa": 3,
@@ -16,5 +16,7 @@
   "Akebakken": "park, sledding or play area",
   "Paipen": "park, sledding or play area",
   "Skicrossløypa": "park, sledding or play area"
- }
+ },
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the list and the live line map on the resort's status page. The line map draws Turløypa (437479227 and 1342532518, blue), Slalåmløypa (red), Bamseløypa (blue) and Utforløypa (black) on the same lines as ours, within 1 m; every level is the same. A drawn picture without a date on the same page has Slalombakken black and Turløypa blue, red and green; list and line map are current and agree, so they count (controller, 2026-12-26). Not on the line map: 544848497 (red on ours, green in the picture) and 544848498 (blue on ours, green in the picture), they stay. In the list or the picture and not on ours: Lunheimløypa (black), Trekanten (green), Terrengparken, Skicross and Paipen (blue)",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings read the drawn picture only: Slalombakken black, Turløypa blue, then red, then green"
 }

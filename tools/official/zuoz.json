@@ -1,14 +1,24 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "Skigebiet Zuoz, run list for winter 2026-27 (zuozski.ch), compared run by run 2026-12-23: 12 runs with a colour in words; all seven named ones on our map agree. First read from: resort map (skimap.org)",
+ "fetched": "2026-12-23",
  "runs": {
   "Buera": 3,
   "Chastlatsch": 1,
   "Fopps": 3,
   "Muntatsch": 2,
-  "Spih": 3,
+  "Spih Sura": 3,
   "Survih": 1,
-  "Traversa Albanas": 1
+  "Traversa Albanas": 1,
+  "Blova": 3,
+  "Rinch da las Strias": 2,
+  "Acla Naira": 2,
+  "Indiauns": 3
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "kept_note": "2026-12-26: 420107488 is 8 Blova, blue in the list and on the map, and stays black as on live: its steepest 30 m are 26 degrees, and near the top the map cannot tell it from the black 9. 1353732749 is the black 9 Spih Sura and stays a ski route. The lower part of Fopps (420107490) is drawn red as 11 and 10 and stays black",
+ "way_ratings": {
+  "1353732749": 4
+ },
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 420107488 is 8, 1353732749 is 9, 420107489 is 10, 1263332757 is 11, 556343749 is 3 (dashed), all sure. The short lines at the top of the Albanas lift cannot be told apart on the map",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own run list 2026-27 (www.zuozski.ch) and its map (www.infosnow.ch, October 2025, read 2026-12-26); every level is the same or harder on ours. Five runs get the resort's names. The runs 3, 11 and 12 are drawn dashed; the map page does not explain it. The rescue number is in src/emergency.json"
 }

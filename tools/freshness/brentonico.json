@@ -1,0 +1,34 @@
+{
+ "id": "brentonico",
+ "name": "Brentonico",
+ "trail_map": {
+  "season": null,
+  "year": 2022,
+  "source": "Brentonico Ski's typed piste list (www.brentonicoski.com/it/skislopes/index, read 2026-12-22): number, name and colour of the pistes open to this season's list; and the resort's ski map (www.brentonicoski.com/images/skimapHD.jpg, read 2026-12-22), whose legend prints every piste's number and name in",
+  "url": null,
+  "skimap_area": "4416",
+  "skimap_map": "34153",
+  "read_on": "2026-12-22"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Brentonico Ski's typed piste list (www.brentonicoski.com/it/skislopes/index, read 2026-12-22): number, name and colour of the pistes open to this season's list; and the resort's ski map (www.brentonicoski.com/images/skimapHD.jpg, read 2026-12-22), whose legend prints every piste's number and name in",
+  "fetched": "2026-12-22"
+ },
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": null
+ },
+ "hand_check": {
+  "date": "2026-12-27",
+  "note": "Partly checked (#837): no open map or list with levels could be read on 2026-12-27; the levels stay as read before. See tools/bulk/full-checks-zzb.md."
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

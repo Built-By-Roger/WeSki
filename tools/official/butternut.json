@@ -1,6 +1,6 @@
 {
- "source": "Ski Butternut trail map 2025 (skimap 37434)",
- "fetched": "2026-12-14",
+ "source": "Ski Butternut 2025 trail map (skibutternut.com, 2025-butternut-trail-map-final-web-2.webp, file dated 2025-09-11, the newest); ratings also on skibutternut.com trail map page and condition report (last updated 2026-12-18, read 2026-12-20) (Beginner / Intermediate / Advanced lists)",
+ "fetched": "2026-12-20",
  "runs": {
   "Chute": 2,
   "Crosstown": 0,
@@ -20,7 +20,29 @@
   "Upper Applejack": 1,
   "Uptown": 0,
   "West Way": 2,
-  "Whip": 2
+  "Whip": 2,
+  "Paddy's": 0
  },
- "blue_black": []
+ "blue_black": [],
+ "confirm": {
+  "Paddy's": "skibutternut.com trail map page and condition report (last updated 2026-12-18, read 2026-12-20): listed under Beginner Trails; the map names the Paddy's quad beside it but no trail label"
+ },
+ "not_runs": {
+  "Skiwee": "the children's lesson area (SKIwee) on the site's lists, at the learning carpets; not drawn as a run on the map",
+  "Learning Area": "the beginner area served by Learning Carpets #1 to #4 at the base; not a run",
+  "Base Area": "the base area status on the condition report, not a run"
+ },
+ "lifts": [
+  "Top Flight Quad",
+  "Highline Quad",
+  "Jane's Quad",
+  "Paddy's Quad",
+  "Cruiser Quad",
+  "Learning Carpet #1",
+  "Learning Carpet #2",
+  "Learning Carpet #3",
+  "Learning Carpet #4",
+  "Tubing Carpet"
+ ],
+ "lifts_source": "skibutternut.com trail map page and condition report (last updated 2026-12-18, read 2026-12-20): the lift status table; the 2025 map shows 5 quads, 4 carpets and 1 tubing carpet"
 }

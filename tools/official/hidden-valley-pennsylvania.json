@@ -1,6 +1,6 @@
 {
- "source": "Hidden Valley Resort (Pennsylvania) trail map, skimap.org map 30652 (2024), read by hand",
- "fetched": "2026-11-24",
+ "source": "Hidden Valley Resort (Pennsylvania) trail map, skimap.org map 30652 (2024), read by hand; every run read again 2026-12-22, no difference. The resort's own site refuses automated visitors",
+ "fetched": "2026-12-22",
  "runs": {
   "Angel's Elbow": 1,
   "Barracuda": 2,
@@ -53,5 +53,6 @@
   "Bobcat": "conveyor at the base (one of the two carpets OpenStreetMap leaves unnamed)",
   "Rippers": "conveyor at the Rippers Run beginner area (one of the two unnamed carpets)",
   "Jaguar": "rope tow for the Jaguar terrain park; not in OpenStreetMap"
- }
+ },
+ "missing_note": "Continental Glades (black) is on the map but not in OpenStreetMap."
 }

@@ -1,0 +1,34 @@
+{
+ "id": "iwappara",
+ "name": "Iwappara",
+ "trail_map": {
+  "season": "2026-27",
+  "year": null,
+  "source": "iwa-ppara.com/gelande/: the 2026-27 course map glandemap_2027.jpg (runs 1 to 20, green beginner, red intermediate, black advanced) and the course texts, read 2026-12-23; robots.txt open",
+  "url": "https://iwa-ppara.com/gelande/",
+  "skimap_area": "1488",
+  "skimap_map": null,
+  "read_on": "2026-12-27"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "iwa-ppara.com/gelande/: the 2026-27 course map glandemap_2027.jpg (runs 1 to 20, green beginner, red intermediate, black advanced) and the course texts, read 2026-12-23; robots.txt open",
+  "fetched": "2026-12-23"
+ },
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "GSI Japan 5 m DEM (other 100%)"
+ },
+ "aerial": {
+  "date": "2026-12-27",
+  "source": "gsi"
+ },
+ "hand_check": {
+  "date": "2026-12-27",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-world-8.md."
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

@@ -1,17 +1,17 @@
 {
  "id": "whitefish-mountain",
  "reachable": [
-  142,
-  142
+  148,
+  148
  ],
- "auto_joins": 3,
+ "auto_joins": 5,
  "rule_joins": [],
  "stuck_lift_ends": [],
  "climbing_runs": 0,
  "raised": 0,
  "official": [
   109,
-  172,
+  185,
   0
  ],
  "terrain_res": 1,
@@ -21,8 +21,8 @@
  },
  "notes": [],
  "failed": null,
- "built": "2026-12-14",
+ "built": "2026-12-20",
  "first_build_seconds": 93,
  "rebuild_seconds": 27,
- "seconds": 31
+ "seconds": 34
 }

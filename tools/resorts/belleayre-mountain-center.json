@@ -44,5 +44,10 @@
   "Papoose Landing Learning Area": "Papoose Flats Learning Area",
   "Winnisook Glade": "Winisook Glades",
   "Winnisook": "Winisook"
- }
+ },
+ "skip_pois": [
+  "Belleayre Mountain Ski Center",
+  "Pump House",
+  "Catskill Thunder Gondola bottom terminal"
+ ]
 }

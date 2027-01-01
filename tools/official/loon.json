@@ -1,6 +1,6 @@
 {
- "source": "Loon Mountain Winter 2025-26 trail map (loonmtn.com), read by hand",
- "fetched": "2026-11-18",
+ "source": "Loon Mountain Winter 2025-26 trail map (loonmtn.com), read by hand; compared 2026-12-24 with the trail list behind Loon's own mountain report (www.loonmtn.com, 73 runs)",
+ "fetched": "2026-12-24",
  "runs": {
   "Air Site": 2,
   "Angel Street": 2,
@@ -91,5 +91,6 @@
   "Tote Road Quad",
   "White Mountain Express Gondola"
  ],
- "lifts_source": "Loon Mountain 2026 trail map with the Black Ridge expansion area (skimap.org map 43681, the resort's PDF), lift labels read by hand; the Black Ridge expansion and the 'future gondola' drawn on it are not lifts yet and are left out"
+ "lifts_source": "Loon Mountain 2026 trail map with the Black Ridge expansion area (skimap.org map 43681, the resort's PDF), lift labels read by hand; the Black Ridge expansion and the 'future gondola' drawn on it are not lifts yet and are left out",
+ "list_check": "2026-12-24: every shown run compared with the trail list behind Loon's own mountain report (www.loonmtn.com, 73 runs). Result: nothing too easy."
 }

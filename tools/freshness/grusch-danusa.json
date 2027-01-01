@@ -1,0 +1,34 @@
+{
+ "id": "grusch-danusa",
+ "name": "Grüsch-Danusa",
+ "trail_map": {
+  "season": "2026-27",
+  "year": null,
+  "source": "the resort's own Pistenplan (www.gruesch-danusa.ch, read 2026-12-26) and its piste report (www.gruesch-danusa.ch, Pistenbericht, read 2026-12-26)",
+  "url": "https://www.gruesch-danusa.ch/public/assets/_1920x1920_crop_center-center_none/Gruesch-Danusa-Pistenplan-49-3000x3000-80.jpg",
+  "skimap_area": "3712",
+  "skimap_map": null,
+  "read_on": "2026-12-26"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "the resort's own Pistenplan (www.gruesch-danusa.ch, read 2026-12-26) and its piste report (www.gruesch-danusa.ch, Pistenbericht, read 2026-12-26)",
+  "fetched": "2026-12-26"
+ },
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "swisstopo swissALTI3D 2 m (other 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "swiss"
+ },
+ "hand_check": {
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-y.md."
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

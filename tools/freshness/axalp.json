@@ -1,0 +1,34 @@
+{
+ "id": "axalp",
+ "name": "Axalp",
+ "trail_map": {
+  "season": null,
+  "year": null,
+  "source": "the resort's own piste map with its list (picture on image.jimcdn.com, shown on www.axalp.ch, read 2026-12-26)",
+  "url": "https://image.jimcdn.com/app/cms/image/transf/dimension=origxorig:format=jpg/path/sedaf06f26071b0fc/image/i69dac764d0b21853/version/1756483058/image.jpg",
+  "skimap_area": "3719",
+  "skimap_map": null,
+  "read_on": "2026-12-26"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "the resort's own piste map with its list (picture on image.jimcdn.com, shown on www.axalp.ch, read 2026-12-26)",
+  "fetched": "2026-12-26"
+ },
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "swisstopo swissALTI3D 2 m (other 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "swiss"
+ },
+ "hand_check": {
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-z.md."
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

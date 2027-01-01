@@ -1,6 +1,6 @@
 {
- "source": "resort's slope status list (skistar.com, weather and slopes, 2026-12-15)",
- "fetched": "2026-12-15",
+ "source": "SkiStar's slope and lift status list for Hemsedal (skistar.com, Weather and slopes Hemsedal: number, name and grade: Very easy green, Easy blue, Intermediate red, Difficult black, Other), read 2026-12-15 and again 2026-12-22; checked against the resort's 2026-27 piste map (skistar.com, Piste maps, 1920_1400px_hemsedal_2627.jpg: numbered legend in the same colours, line styles for off piste)",
+ "fetched": "2026-12-22",
  "runs": {
   "Alpinstien": 1,
   "Bekkeløypa": 0,
@@ -17,7 +17,7 @@
   "Hjemvegen": 0,
   "Holdeløypa": 0,
   "Kamelpukkelen": 2,
-  "Kuleløypa": 3,
+  "Kuleløypa": 4,
   "Lialøypa": 1,
   "Midtløypa": 1,
   "Omveien": 0,
@@ -49,8 +49,95 @@
  },
  "scheme": "colour",
  "confirm": {
-  "Hjallerløypa": "black on the SkiStar slope list; kept as a ski route (ungroomed) as OpenStreetMap has it",
-  "Tottenløypa": "black on the SkiStar slope list; kept as a ski route (ungroomed) as OpenStreetMap has it",
-  "Ski cross arena": "blue on the SkiStar slope list (43); kept at OpenStreetMap's black"
+  "Hjallerløypa": "3 on the SkiStar slope list under Difficult (black); the 2026-27 map draws 3 as 'off piste, expert' (dotted black, double diamond): kept as a ski route (ungroomed) as OpenStreetMap has it, the harder of the two",
+  "Tottenløypa": "6 on the SkiStar slope list under Difficult (black); the 2026-27 map draws 6 as a solid black line with a double diamond (8 and 9 have a single one): kept as a ski route as OpenStreetMap has it, the harder reading",
+  "Ski cross arena": "43 'Ski Cross Arena': under Easy (blue) on the slope list 2026-12-15, under Other (no grade) on 2026-12-22, green 43 on the 2026-27 map; a ski cross course, kept at OpenStreetMap's black rather than made easier on a feature course"
+ },
+ "map_names": {
+  "Panoramaparken": "Panoramaløypa",
+  "Holdeskarløypa": "SkiStar Fun Ride",
+  "Jump Street": "SkiStar Snow Park Blue",
+  "Tiurløypa": "SkiStar Snow Park Red",
+  "Begynnerløypa 1": "Valleløypa 1",
+  "Begynnerløypa 2": "Valleløypa 2"
+ },
+ "notes": {
+  "map_names": "Matched by the number OpenStreetMap carries (ref) and by where the run lies on the 2026-27 map, checked by eye 2026-12-22: Panoramaparken ref 4 (the 2026-27 map's legend itself calls 4 'Panoramaparken', the list 'Panoramaløypa'); Holdeskarløypa ref 32, 878 m from the Skarsnuten chair's bottom to the base, where the map draws 32 'SkiStar Fun Ride' (970 m) beside its FUN RIDE sign; Jump Street ref 33, 648 m from the top of Olaheisen (K) to its bottom, the map's blue 33 'SkiStar Snow Park Blue' (730 m); Tiurløypa ref 20, 365 m right beside Olaheisen on the side away from Lialøypa (21), where the map draws red 20 'SkiStar Snow Park Red' (470 m) along lift K; Begynnerløypa 1 ref 2 and 2 ref 34 (about 170 m each) beside the two button lifts OpenStreetMap tags A1 and A2, which the resort names Valle 1 and Valle 2, the map's green 2 'Valleløypa 1' and 34 'Valleløypa 2' (150 m each)",
+  "Other": "On 2026-12-22 the list files 32 SkiStar Fun Ride, 33 SkiStar Snow Park Blue and 43 Ski Cross Arena under Other, with no grade (on 2026-12-15 the first two were under Very easy and Easy). Their earlier grades are kept, which the 2026-27 map's colours match for 32 (green) and 33 (blue)",
+  "Kuleløypa": "9 is under Difficult (black) on the list, but the 2026-27 map draws 9 as a dotted black line, 'off piste, expert' in its legend (8 Såhaugløypa beside it is solid): the resort's two sources differ, so the harder (ski route) is kept",
+  "not listed": "Map runs the resort lists under no name or number, all drawn on the 2026-27 map as unnumbered lines, so not hidden: Aktivitetsløypa 1 and 2 (OpenStreetMap refs 35, 36: the dotted and dashed blue lines beside Fjellheisen, M), Berg- og dalløypa (ref 42: the dashed red line between Hamarheisen, L, and Hemsedalløypa, 10, OpenStreetMap red as drawn). Skogsløypa (ref 19, a number the list now gives Fjellsvingen), Ulvesporet (ref 29), Storeliløypa (ref 40, two pieces, one marked fixme position) and 'Transport run downhill' lie where the map draws unnumbered lines or connections; left as OpenStreetMap has them"
+ },
+ "changes": [
+  {
+   "run": "Tiurløypa",
+   "from": 0,
+   "to": 1,
+   "colour_from": "blue",
+   "colour_to": "red",
+   "source": "SkiStar slope list 2026-12-22 and 2026-12-15: '20 SkiStar Snow Park Red' under Intermediate (red); the 2026-27 piste map: red 20 along Olaheisen (K). OpenStreetMap's Tiurløypa carries ref 20 and lies in that place",
+   "date": "2026-12-22",
+   "method": "list",
+   "match": "OpenStreetMap ref 20 and position on the 2026-27 map, by eye (map_names); needs a second independent look at the match"
+  },
+  {
+   "run": "Kuleløypa",
+   "from": 2,
+   "to": 3,
+   "colour_from": "black",
+   "colour_to": "ski route",
+   "source": "2026-27 piste map: 9 Kuleløypa drawn as a dotted black line ('Off piste, expert' in the legend); the slope list (2026-12-22) has 9 under Difficult (black). The two differ, so the harder is kept",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "drafting helper, 2026-27 map at 1920 px",
+   "second_read": {
+    "to": 3,
+    "by": "second reader given only the map crop, the slope list and the legend: 'a black dotted line ... Off piste, expert', run 8 beside it solid black",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "Jump Street",
+   "from": 0,
+   "to": 0,
+   "colour_from": "green",
+   "colour_to": "blue",
+   "source": "2026-27 piste map: blue 33 'SkiStar Snow Park Blue'; the slope list had 33 under Easy (blue) on 2026-12-15 and under Other on 2026-12-22. OpenStreetMap's Jump Street carries ref 33 (green there). Same level for directions; colour only",
+   "date": "2026-12-22",
+   "method": "list",
+   "match": "OpenStreetMap ref 33 and position, by eye (map_names)"
+  }
+ ],
+ "lifts": [
+  "Elgen",
+  "Fjellheisen 1",
+  "Fjellheisen 2",
+  "Fjellnest 1",
+  "Fjellnest 2",
+  "Fjellreven",
+  "Fjellugla",
+  "Gaupa",
+  "Hamarheisen",
+  "Hollvin Express",
+  "Jerven",
+  "Lille-Olav",
+  "Lodge Express",
+  "Olaheisen",
+  "Paralellheisen",
+  "Roniheisen",
+  "Skarsnuten",
+  "Tindenheisen",
+  "Totten 2",
+  "Totteskogheisen",
+  "Ulven",
+  "Valle 1",
+  "Valle 2"
+ ],
+ "lifts_source": "SkiStar's lift status list for Hemsedal, 2026-12-22 (22 lifts, letters A1 to T), plus D Parallellheisen from the 2026-27 map's legend (not on the status list this season; written in OpenStreetMap's spelling 'Paralellheisen')",
+ "lifts_explained": {
+  "Valle 1": "OpenStreetMap way 160841901 (ref A1) is named Elgen there by mistake; renamed Valle 1 on our map (config way_names). The real Elgen (P) is way 160841896",
+  "Valle 2": "OpenStreetMap way 160841890 (ref A2) is named Gaupa there by mistake; renamed Valle 2 on our map (config way_names)",
+  "Fjellnest 1": "OpenStreetMap's 'Transportheis 1' carpet (way 1418376808): the lower of two chained carpets east of the base towards Hemsedal sentrum, where the 2026-27 map draws S below T; renamed on our map",
+  "Fjellnest 2": "OpenStreetMap's 'Transportheis 2' carpet (way 1418376809), the upper of the two (T on the 2026-27 map); renamed on our map",
+  "Totteskogheisen": "Not in OpenStreetMap. Drawn as an approximate line (config extra_lifts) from Fyri Resort up beside 50 Totteskogen Inn, where the 2026-27 map draws R"
  }
 }

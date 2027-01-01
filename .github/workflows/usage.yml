@@ -3,7 +3,7 @@
 # On Mondays it also adds a summary comment to the standing "Usage: weekly summary" issue. See docs/USAGE_ALERTS.md.
 #
 # Uses the existing secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (the token needs "Account Analytics: Read").
-# Optional: secret USAGE_SECRET (the Worker's own count), variables CF_WORKERS_PLAN (free|paid, default free),
+# Optional: secret USAGE_SECRET (the Worker's own count), variables CF_WORKERS_PLAN (paid|free, default paid),
 # USAGE_WEEKLY ("off" stops the weekly comment), USAGE_EMAIL ("on" also emails through the Worker).
 name: Usage alerts
 

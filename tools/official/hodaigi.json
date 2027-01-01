@@ -1,6 +1,6 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-15",
+ "source": "the resort's own course list with levels, https://hodaigi.jp/gelande-guide/, read 2026-12-23; 13 of 15 runs agree with it. The rest from: resort map (skimap.org)",
+ "fetched": "2026-12-23",
  "runs": {
   "たんぽぽコース": 0,
   "イーグル": 3,
@@ -18,5 +18,8 @@
   "第5西コース": 2,
   "第9コース": 3
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "notes": [
+  "2026-12-23 easier on the resort's page than here, kept: スラローム (red, here black), パノラマ (red, here black)."
+ ]
 }

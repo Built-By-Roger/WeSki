@@ -14,5 +14,35 @@
   "Ögonbrynet": 1,
   "Örat": 3
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "1133596622": 3,
+  "1589112159": 3
+ },
+ "changes": [
+  {
+   "run": "Lången",
+   "way": "1133596622",
+   "from": 0,
+   "to": 3,
+   "source": "no permitted source for this piece; harder of the two levels the run name carries",
+   "date": "2026-12-23",
+   "method": "rule"
+  },
+  {
+   "run": "Lången",
+   "way": "1589112159",
+   "from": 0,
+   "to": 3,
+   "source": "no permitted source for this piece; harder of the two levels the run name carries",
+   "date": "2026-12-23",
+   "method": "rule"
+  }
+ ],
+ "way_ratings_note": "2026-12-23: Lången 1133596622 and 1589112159: the list has \"Längen\" black, very likely this run spelt otherwise, and OpenStreetMap draws its middle piece black; the resort's site did not answer, so the whole run is black.",
+ "unconfirmed": {
+  "1133596622": "no source we may read gives this piece its own rating; the harder of the two levels its run name carries",
+  "1589112159": "no source we may read gives this piece its own rating; the harder of the two levels its run name carries"
+ },
+ "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (its own site is closed to us); the ratings stay as they are"
 }

@@ -1,0 +1,97 @@
+{
+ "id": "gulmarg",
+ "name": "گلمرگ, Gulmarg",
+ "region": "Jammu and Kashmir, India",
+ "tz": "Asia/Kolkata",
+ "auto": true,
+ "area_osm": "way/1475183373",
+ "include_ways": [
+  41703497,
+  41703499,
+  41703507,
+  41747295,
+  222088304
+ ],
+ "osm_bbox": [
+  74.327,
+  34.0111,
+  74.3987,
+  34.0587
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "7b90db5563af65f3d07a5bc8469f632c313301e1",
+  "cc": "IN",
+  "runs": 12,
+  "lifts": 5,
+  "rated": 0.917,
+  "skimap": "1117",
+  "web": "https://skigulmarg.com/"
+ },
+ "area_name": "Gulmarg Ski Resort area Phase 2",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "drop_ways": {
+  "1475190645": "Apharwat S Bowl: outside the ski resort boundary on the resort's maps (skimap.org 43725 'Ski Resort Boundary Area', 46341 'Controlled in-bounds area'); backcountry in OpenStreetMap too",
+  "1475184740": "Sheenmai Bowl: outside the ski resort boundary on the resort's maps (skimap.org 43725, 46341); backcountry in OpenStreetMap too"
+ },
+ "way_names": {
+  "1475183373": "Gondola Bowl"
+ },
+ "way_names_notes": "1475183373 is OpenStreetMap's outline of the phase 2 in-bounds terrain ('Gulmarg Ski Resort area Phase 2'), running from the G4 gondola station down to Kongdori: the bowl skimap.org 46341 labels Gondola Bowl.",
+ "links": [
+  [
+   "Gulmarg Gondola G3-G4 (top)",
+   "trail:Gondola Bowl",
+   "hike"
+  ],
+  [
+   "trail:#1479259458 (bottom)",
+   "trail:#1479259462"
+  ],
+  [
+   "trail:#1479259465 (bottom)",
+   "trail:#1479259464"
+  ],
+  [
+   "trail:#1479259464 (bottom)",
+   "trail:Gondola Bowl"
+  ],
+  [
+   "trail:#1479259468 (bottom)",
+   "trail:Gondola Bowl"
+  ],
+  [
+   "trail:#1479259469 (bottom)",
+   "trail:#1479259462"
+  ],
+  [
+   "trail:#1479259463",
+   "trail:#1479259469",
+   "hike"
+  ]
+ ],
+ "links_notes": {
+  "Gulmarg Gondola G3-G4 (top) -> Gondola Bowl": "the bowl's outline starts about 300 m from and 29 m above the G4 station: a short walk; the resort's boundary map starts the in-bounds area at G4",
+  "#1479259458 (bottom) -> #1479259462": "unnamed run below G4 stops 18 m short of the run down to Kongdori",
+  "#1479259465 (bottom) -> #1479259464": "unnamed run from Mary's Shoulder stops 17 m short of the next run down",
+  "#1479259464 (bottom) -> Gondola Bowl": "stops 59 m short of the Gondola Bowl run-out to Kongdori",
+  "#1479259468 (bottom) -> Gondola Bowl": "stops 53 m short of the Gondola Bowl run-out to Kongdori",
+  "#1479259469 (bottom) -> #1479259462": "stops 74 m short of the run into Kongdori",
+  "#1479259463 -> #1479259469": "its top lies 136 m across and about 30 m above the run from Mary's Shoulder, inside the resort's controlled in-bounds area: reached on foot"
+ },
+ "isolated_lifts": [
+  "T-Lift- 2",
+  "T-Lift-1"
+ ],
+ "isolated_notes": {
+  "T-Lift- 2": "rule: not joined to the rest of the lifts on the map",
+  "T-Lift-1": "rule: not joined to the rest of the lifts on the map"
+ }
+}

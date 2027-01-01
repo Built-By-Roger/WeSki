@@ -1,5 +1,5 @@
 /** Which marker a tap means when several lie under the finger. */
-export const TAP_RANK = { friend: 3, me: 3, meet: 3, navpin: 2, pin: 1 };
+export const TAP_RANK = { friend: 3, me: 3, meet: 3, navpin: 2, pin: 1, probe: 1 };
 /** The marker a tap at (sx, sy) lands on: people and the meeting point win over a pin or a place under the same
  *  finger, a pin over a place; among equals, the one tapped most squarely. */
 export function pickHit(hits, sx, sy) {

@@ -27,7 +27,7 @@ function estimateLines(snowpack, imperial, now) {
   // the analysis is a snapshot at 06:00 UTC: its local time says why it can differ from a later station reading
   const day = new Date(snowpackTime(sp.date)).toLocaleString(locale(), { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
   return `<div class="fc-depth-est"><b>${esc(t('Estimated at base {0} / summit {1}', orDash(sp.baseCm, imperial), orDash(sp.summitCm, imperial)))}</b>${trend}
-    <p class="fc-note">${esc(t('From a snow analysis ({0}) for {1}, not a measurement.', SNOWPACK_LABEL[sp.source], day))}</p></div>`;
+    <p data-info="depth">${esc(t('From a snow analysis ({0}) for {1}, not a measurement.', SNOWPACK_LABEL[sp.source], day))}</p></div>`;
 }
 
 /**
@@ -46,5 +46,5 @@ export function snowDepthCard(depth, day, imperial = false, snowpack = null, now
   const fresh = Number.isFinite(depth.newSnow24h) ? `<span>${esc(t('New snow in 24 hours: {0}', fmtDepth(depth.newSnow24h, imperial)))}</span>` : '';
   return `<div class="card fc-depth"><h3>${t('Snow depth')}</h3>
     <div class="fc-depth-row"><b>${esc(fmtDepth(depth.cm, imperial))}</b>${change}${fresh}</div>
-    <p class="fc-note">${esc(where)}${place ? ` ${esc(place)}.` : ''} ${esc(t('Last reading: {0}.', (depth.daily ? fmtDay : fmtWhen)(depth.at)))}</p>${est}</div>`;
+    <p class="fc-note">${esc(t('Last reading: {0}.', (depth.daily ? fmtDay : fmtWhen)(depth.at)))}</p><p data-info="depth"><b>${t('Snow depth')}:</b> ${esc(where)}${place ? ` ${esc(place)}.` : ''}</p>${est}</div>`;
 }

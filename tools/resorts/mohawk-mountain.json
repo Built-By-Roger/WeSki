@@ -43,6 +43,11 @@
    ]
   }
  ],
- "shift_m": [-18, 3],
- "shift_note": "OpenStreetMap lines here sit beside the cut runs on aerial photos (tools/align_trails.py --shift, 2026-11-20): the whole map is moved this many metres east and north"
+ "shift_note": "no shift_m: the [-18, 3] metres east and north set in 2026-11 or 2026-12 were wrong (the test only compared light with dark ground). OpenStreetMap's own place fits the 1 m laser ground and the stored tree cover (tools/tree_offset.py), 2026-12-27, tools/bulk/us-map-shifts.md",
+ "rename": {
+  "Arrowhead Triple": "Arrowhead Triple Chair",
+  "Deer Run Triple": "Deer Run Triple Chair",
+  "Mohawk Triple": "Mohawk Triple Chair",
+  "Nutmeg Triple": "Nutmeg Triple Chair"
+ }
 }

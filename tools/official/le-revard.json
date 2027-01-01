@@ -1,0 +1,52 @@
+{
+ "source": "the resort's own piste map of the alpine runs, dated December 2024, published for 2025-26 (chamberymontagnes.com, Plan-des-pistes-Alpin-Le-Revard PDF)",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "Crémaillère": 0,
+  "L'Aigle": 3,
+  "L'Ours": 2,
+  "L'Écureuil": 1,
+  "La Belette": 0,
+  "Le Cabri": 2,
+  "Le Chamois": 2,
+  "Le Lièvre": 1,
+  "Le Renard": 1,
+  "Le Tétras": 1,
+  "Le renardeau": 1,
+  "L'Épervier": 1
+ },
+ "way_ratings": {
+  "205419250": 1,
+  "727050388": 1
+ },
+ "way_ratings_note": {
+  "205419250": "the unnamed way from the Crémaillère carpet round to the top of the Tesson lift: green on live, drawn blue on the resort's map",
+  "727050388": "L'Épervier: blue on the map, its name stands on the line; it leaves Le Lièvre and runs between it and the Tesson lift, the only line there. Steepest 30 m: 17 degrees"
+ },
+ "runs_note": "Every named run on the map agrees with live",
+ "changes": [
+  {
+   "run": "unnamed way 205419250",
+   "from": "green",
+   "to": "blue",
+   "why": "the resort's map"
+  },
+  {
+   "run": "L'Épervier",
+   "way": "727050388",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own piste map (www.chamberymontagnes.com, Plan-des-pistes-Alpin-Le-Revard.pdf, December 2024, read 2026-12-26): blue, its name stands on the line",
+   "date": "2026-12-26",
+   "method": "by its name on the map; read twice, the second time blind; it was red as a guess, without a name",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 727050388 is the blue L'Épervier, sure: it leaves Lièvre and runs between Lièvre and the Tesson lift. L'Aigle (205735728) is black down to where Le Chamois comes in; the rest is drawn red as Chamois and stays black here",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map (www.chamberymontagnes.com, Plan-des-pistes-Alpin-Le-Revard.pdf, December 2024, read 2026-12-26). The unnamed red guess beside the Tesson lift is the blue L'Épervier; every other level is the same or harder on ours. The rescue number is in src/emergency.json"
+}

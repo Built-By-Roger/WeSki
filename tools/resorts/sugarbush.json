@@ -16,7 +16,10 @@
   "x66y490"
  ],
  "skip_pois": [
-  "Sugarbush Resort"
+  "Sugarbush Resort",
+  "Sugarbush Real Estate",
+  "Sugarbush Village Condominiums",
+  "Castlerock Condos"
  ],
  "extra_trails": [
   {
@@ -29,7 +32,115 @@
     [-72.92054, 44.16605],
     [-72.92018, 44.16635]
    ]
+  },
+  {
+   "name": "Wood Lot",
+   "glade": true,
+   "pts": [
+    [-72.917364, 44.131712],
+    [-72.9164, 44.13201],
+    [-72.9158, 44.13251],
+    [-72.915295, 44.133037]
+   ]
+  },
+  {
+   "name": "Ruffed Up",
+   "glade": true,
+   "pts": [
+    [-72.918052, 44.130779],
+    [-72.9164, 44.13141],
+    [-72.9152, 44.13201],
+    [-72.914069, 44.132744]
+   ]
+  },
+  {
+   "name": "Big Birch",
+   "glade": true,
+   "pts": [
+    [-72.914069, 44.132744],
+    [-72.9132, 44.13321],
+    [-72.9122, 44.13371],
+    [-72.911531, 44.133833]
+   ]
+  },
+  {
+   "name": "Wild Turkey",
+   "glade": true,
+   "pts": [
+    [-72.916134, 44.13341],
+    [-72.9144, 44.13376],
+    [-72.913, 44.13431],
+    [-72.911781, 44.134814]
+   ]
+  },
+  {
+   "name": "Fisher Cat",
+   "glade": true,
+   "pts": [
+    [-72.913519, 44.132407],
+    [-72.9121, 44.13271],
+    [-72.9107, 44.13286],
+    [-72.909798, 44.132715]
+   ]
+  },
+  {
+   "name": "Witch Hazel",
+   "glade": true,
+   "pts": [
+    [-72.909555, 44.134678],
+    [-72.9084, 44.13526],
+    [-72.907, 44.13516],
+    [-72.905293, 44.134526]
+   ]
+  },
+  {
+   "name": "Lower Snowball Woods",
+   "glade": true,
+   "pts": [
+    [-72.897598, 44.128515],
+    [-72.89688, 44.128253],
+    [-72.8962, 44.128135],
+    [-72.89568, 44.128312],
+    [-72.895501, 44.128819]
+   ]
+  },
+  {
+   "name": "Grand Stand",
+   "glade": true,
+   "pts": [
+    [-72.915701, 44.128534],
+    [-72.916227, 44.129016],
+    [-72.916752, 44.129498],
+    [-72.917278, 44.12998],
+    [-72.917803, 44.130462],
+    [-72.918329, 44.130944]
+   ]
+  },
+  {
+   "name": "Way Back",
+   "pts": [
+    [-72.92058, 44.167556],
+    [-72.9192, 44.167233]
+   ],
+   "piece": true,
+   "why": "from the end of way 32220999 to the top of the Green Mountain Express: the resort's interactive map draws Way Back on to the edge of the open slow area at the Glen House, exact point approximate (read by two readers 2026-12-24). Leave out if OpenStreetMap has the piece"
   }
  ],
- "extra_note": "Rob Roy (Mt. Ellen, between Lower Rim Run and Lookin' Good down to Glen House) is drawn from the 2025-26 trail map the owner uploaded."
+ "keep_traced": ["Way Back"],
+ "extra_note": "Rob Roy (Mt. Ellen, between Lower Rim Run and Lookin' Good down to Glen House) is drawn from the 2025-26 trail map the owner uploaded. Big Birch, Fisher Cat, Ruffed Up, Wild Turkey, Witch Hazel, Wood Lot and Lower Snowball Woods (Lincoln Peak glades on the resort's list, missing from OpenStreetMap) are drawn by hand on 2026-12-20, approximate: placed between the runs the 2025-26 trail map (skimap.org 36317) shows on each side, checked against the USGS NAIP aerial photo; the trees hide the glades on the photo, so only the runs beside them could be matched. The resort rates glades only as glades (mtnpowder feed, trail map tree symbol), so their level is a guess. Grand Stand (2026-12-20, approximate) is drawn from Allyn's Lodge, where the map's strip starts, across Organgrinder to Paradise Extension, where it ends.",
+ "way_tags": {
+  "44972460": {
+   "aerialway:detachable": "no"
+  },
+  "32220826": {
+   "aerialway:detachable": "no"
+  },
+  "44972466": {
+   "aerialway:detachable": "no"
+  },
+  "32221009": {
+   "aerialway:detachable": "no"
+  }
+ },
+ "way_tags_note": "\"High-Speed Quads: 5, Fixed-Grip Quads: 6\"; the five are the ones named Express (https://www.sugarbush.com/mountain/terrain-and-maps, read 2026-12-30). (#841)"
 }

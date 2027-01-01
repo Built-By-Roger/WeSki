@@ -37,5 +37,11 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_tags": {
+  "1028658051": {
+   "aerialway:occupancy": "2"
+  }
+ },
+ "way_tags_note": "The resort's safety report 2026 (kandatsu.com/safety-reports/, read 2026-12-27) counts three pair chairs and three four-seat chairs: A twice and E are the pairs."
 }

@@ -40,5 +40,11 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "way_names": {
+  "213177127": "Parking",
+  "549043660": "Cabri",
+  "213177113": "",
+  "965091149": ""
  }
 }

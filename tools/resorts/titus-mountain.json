@@ -37,5 +37,34 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
- }
+ },
+ "rename": {
+  "Outer Limits": "Outer Outer",
+  "Hickory Lane": "Huskie Lane",
+  "Tussyville Express": "Titusville Express",
+  "Sugar Lou": "Sweet Sugar Lou",
+  "Meadow Mountain": "Meadow Run",
+  "Little Terrain Park": "Little Tikes Park"
+ },
+ "extra_trails": [
+  {
+   "name": "Force Five",
+   "pts": [
+    [-74.241403, 44.76194],
+    [-74.240105, 44.76204],
+    [-74.238602, 44.762253],
+    [-74.237523, 44.762212]
+   ]
+  },
+  {
+   "name": "Hells Kitchen",
+   "pts": [
+    [-74.244563, 44.763845],
+    [-74.244015, 44.764627],
+    [-74.243132, 44.765227],
+    [-74.241673, 44.765729]
+   ]
+  }
+ ],
+ "extra_note": "Force Five and Hells Kitchen (ungroomed 'forever wild' strips with a black diamond on the resort's trail map, titusmountain.com/trail-map, missing from OpenStreetMap) are drawn by hand on 2026-12-22, approximate: Force Five beside Chairlift V between Ridge Run and The Face, Hells Kitchen beside Devil's Delight under Chairlift II, as the map shows them, checked against the USGS NAIP aerial photo. OpenStreetMap names Outer Limits, Hickory Lane, Tussyville Express, Sugar Lou, Meadow Mountain and Little Terrain Park; the trail map calls them Outer Outer, Huskie Lane, Titusville Express, Sweet Sugar Lou, Meadow Run and Little Tikes Park."
 }

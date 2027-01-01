@@ -1,6 +1,6 @@
 {
- "source": "Wachusett trail map (https://skimap.org/skimaps/view/36785), read by hand; Nastar course has no symbol and is left out",
- "fetched": "2026-11-18",
+ "source": "Wachusett Mountain trail map 2025 (www.wachusett.com/wp-content/uploads/2025/11/Trailmap2025_1296x1256px.jpg), compared run by run 2026-12-23: all 27 ratings agree; the three trails in its live status (axiom-api.wachusett.com) agree too. First read from: Wachusett trail map (https://skimap.org/skimaps/view/36785), read by hand; Nastar course has no symbol and is left out",
+ "fetched": "2026-12-23",
  "runs": {
   "10th Mtn Trail": 2,
   "Balance Rock": 1,
@@ -47,5 +47,16 @@
  "lifts_source": "Wachusett trail map by James Niehues (skimap.org map 36785): the printed Lifts list A to H",
  "lifts_explained": {
   "Shorty Carpet": "60 ft beginner carpet; not in OpenStreetMap (checked 2026-11-22); position unknown: add as extra_lifts when found"
- }
+ },
+ "hide": {
+  "Whittier's Teaching Meadow": {
+   "reason": "a 104 m carpet that OpenStreetMap gives the letter G, in the teaching area by the top of the Monadnock quad; the resort's map does not draw it, and its lift G is the Shorty Carpet at the base",
+   "sources": [
+    "Wachusett trail map (skimap.org 36785; the map on wachusett.com is the 2025 one, checked 2026-12-20): its printed Lifts list A to H does not name it and no carpet is drawn in that teaching area",
+    "wachusett.com trail-map and snow-report pages (read 2026-12-20): no lift list that names it"
+   ],
+   "kind": "not_on_list"
+  }
+ },
+ "second_reading": "2026-12-30 (#836), read again without our levels in view, then compared by script with this list and the live map: the 2025 map (wachusett.com/the-mountain/about-wachusett/trail-map/, Trailmap2025), 26 names, all agree. Shenanigans, on the live map as blue, is not on it"
 }

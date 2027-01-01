@@ -1,9 +1,44 @@
 {
- "source": "Ani (Mt. Moriyoshi) trail map 2024 (skimap.org 32260): legend colours (green beginner, red intermediate)",
- "fetched": "2026-12-15",
+ "source": "Ani's own course list by level (www.aniski.jp/ski: Sunshine, Paradise and Rakuraku beginner, Challenge and Tsukinowa intermediate; read 2026-12-23); 2 of 2 runs agree with it. The rest from: Ani (Mt. Moriyoshi) trail map 2024 (skimap.org 32260): legend colours (green beginner, red intermediate)",
+ "fetched": "2026-12-23",
  "runs": {
   "Challenge Course": 2,
-  "Tsukinowa Course": 2
+  "Tsukinowa Course": 2,
+  "Sunshine Course": 0,
+  "Paradise Course": 0,
+  "Rakuraku Course": 0
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "changes": [
+  {
+   "run": "Sunshine Course",
+   "from": null,
+   "to": 0,
+   "source": "Ani's own course list by level (www.aniski.jp/ski: Sunshine, Paradise and Rakuraku beginner, Challenge and Tsukinowa intermediate; read 2026-12-23)",
+   "date": "2026-12-23"
+  },
+  {
+   "run": "Paradise Course",
+   "from": null,
+   "to": 0,
+   "source": "Ani's own course list by level (www.aniski.jp/ski: Sunshine, Paradise and Rakuraku beginner, Challenge and Tsukinowa intermediate; read 2026-12-23)",
+   "date": "2026-12-23"
+  },
+  {
+   "run": "Rakuraku Course",
+   "from": null,
+   "to": 0,
+   "source": "Ani's own course list by level (www.aniski.jp/ski: Sunshine, Paradise and Rakuraku beginner, Challenge and Tsukinowa intermediate; read 2026-12-23)",
+   "date": "2026-12-23"
+  }
+ ],
+ "way_ratings": {
+  "1134029371": 0,
+  "1134029374": 0,
+  "1134029372": 0,
+  "1134029383": 2,
+  "1134029385": 2
+ },
+ "way_ratings_note": "2026-12-24, by place, two readers, on the resort's course list and map (www.aniski.jp/ski, read 2026-12-24): 1134029371 is 1 Sunshine (beginner, at most 18 degrees), 1134029372 its inner branch by the No. 2 lift (green line; the ungroomed strip lies beside it) and 1134029374 the upper part of 2 Paradise (beginner, at most 25 degrees). They stay green and are no longer guesses. Not settled: 1134029377, which two readers take for the lower part of 4 Rakuraku (green, at most 10 degrees by the list) but which is 29 degrees near its top on our terrain: it stays a guess. 2026-12-26, by place: 1134029383, 1134029385: red (intermediate) on the yellow ungroomed band of the resort's map, read 2026-12-26, two readings agree.",
+ "full_check": "2026-12-27: names, levels, lines and lifts compared with the resort's own course map and list (www.aniski.jp/ski): every level is the same or harder on ours. Not on ours: ちびっこゲレンデ (children's slope). No rescue number on the page or the map. 1134029386 (green, 310 m) is not drawn on the map; it keeps its level without a guess mark, because the mark sends beginners over 303 m of harder ground"
 }

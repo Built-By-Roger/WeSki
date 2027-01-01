@@ -46,8 +46,10 @@ def main():
                       if n not in {l["name"] for l in R["lifts"]}]
         on_map = {l.get("osm") for l in R["lifts"]}
         names = [l["name"] for l in R["lifts"] if not l.get("hide")]
+        dropped = {str(k) for k in cfg.get("drop_ways", {})}   # left out by hand, with a reason in the config
         lost = sorted({f["name"] or f"way {f['id']}" for f in feats
-                       if f["lift"] and not f.get("off_season") and f["id"] in keep and f["id"] not in on_map and (not f["name"] or f["name"] not in names)})
+                       if f["lift"] and not f.get("off_season") and f["id"] in keep and f["id"] not in on_map
+                       and str(f["id"]) not in dropped and (not f["name"] or f["name"] not in names)})
         offp = f"{HERE}/official/{rid}.json"
         off = json.load(open(offp)) if os.path.exists(offp) else {}
         # only runs on the resort's own list count: anything else would be hidden on the map anyway

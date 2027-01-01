@@ -1,6 +1,6 @@
 {
- "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station sauze), 2026-12-17",
- "fetched": "2026-12-17",
+ "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station sauze), 2026-12-17; re-read 2026-12-22, all 35 the same",
+ "fetched": "2026-12-22",
  "runs": {
   "Accroland": 3,
   "B": 2,
@@ -70,5 +70,40 @@
   "TSF Sauze",
   "TSF de L'Alp",
   "Tapis débutant Pré-L'Adroit"
- ]
+ ],
+ "hide": {
+  "Grand Quartier Hors Piste": {
+   "reason": "off-piste route that OpenStreetMap draws; the resort marks no off-piste routes",
+   "sources": [
+    "https://files.skimap.org/fjh1frpxwlneyqouic9mmk6w9pff.jpg (Le Sauze / Super-Sauze piste map by Rémi Langlumé, 11/2024, skimap.org 41648, read 2026-12-22): not drawn; the map shows only pistes, snowshoe and ski-touring itineraries",
+    "https://bulletinv3.lumiplan.pro/bulletin.php?station=sauze (Lumiplan piste bulletin, 35 pistes with colour, read 2026-12-22): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Petit Brec Hors Piste": {
+   "reason": "off-piste route that OpenStreetMap draws; the resort marks no off-piste routes",
+   "sources": [
+    "https://files.skimap.org/fjh1frpxwlneyqouic9mmk6w9pff.jpg (Le Sauze / Super-Sauze piste map by Rémi Langlumé, 11/2024, skimap.org 41648, read 2026-12-22): not drawn; the map shows only pistes, snowshoe and ski-touring itineraries",
+    "https://bulletinv3.lumiplan.pro/bulletin.php?station=sauze (Lumiplan piste bulletin, 35 pistes with colour, read 2026-12-22): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Brec Hors Piste": {
+   "reason": "off-piste route that OpenStreetMap draws; the resort marks no off-piste routes",
+   "sources": [
+    "https://files.skimap.org/fjh1frpxwlneyqouic9mmk6w9pff.jpg (Le Sauze / Super-Sauze piste map by Rémi Langlumé, 11/2024, skimap.org 41648, read 2026-12-22): not drawn; the map shows only pistes, snowshoe and ski-touring itineraries",
+    "https://bulletinv3.lumiplan.pro/bulletin.php?station=sauze (Lumiplan piste bulletin, 35 pistes with colour, read 2026-12-22): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Tête Dure Hors Piste": {
+   "reason": "off-piste route that OpenStreetMap draws; the resort marks no off-piste routes",
+   "sources": [
+    "https://files.skimap.org/fjh1frpxwlneyqouic9mmk6w9pff.jpg (Le Sauze / Super-Sauze piste map by Rémi Langlumé, 11/2024, skimap.org 41648, read 2026-12-22): not drawn; the map shows only pistes, snowshoe and ski-touring itineraries",
+    "https://bulletinv3.lumiplan.pro/bulletin.php?station=sauze (Lumiplan piste bulletin, 35 pistes with colour, read 2026-12-22): not listed"
+   ],
+   "kind": "not_on_map"
+  }
+ },
+ "runs_note": "Checked 2026-12-22 against the bulletin (35 pistes, all the same) and the piste map (skimap.org 41648, 11/2024), with a second reader for the small labels. The map also draws Renato (red), La Cotelette (black), Côte 2200 (blue) and Les Bois (red), shown as OpenStreetMap rates them, the same colours. La Ticky is blue on the map and red in the bulletin: red kept. Four OpenStreetMap off-piste routes the resort does not mark are hidden; 'Dôme Hors Piste' stays as a linking piece because it is the only way OpenStreetMap joins the top of TK Le Dôme to the upper Les Bergères and Les Marmottes, which the map draws from that lift."
 }

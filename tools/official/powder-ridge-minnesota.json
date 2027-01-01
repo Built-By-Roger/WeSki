@@ -1,5 +1,5 @@
 {
- "source": "Powder Ridge trail map 2023",
+ "source": "Powder Ridge trail map 2023 (address not recorded)",
  "fetched": "2026-12-14",
  "runs": {
   "Chester's Run": 0,
@@ -16,5 +16,6 @@
   "Teacher's Pet": 0,
   "Zonker": 2
  },
- "blue_black": []
+ "blue_black": [],
+ "second_reading": "2026-12-30 (#836), read again without our levels in view, then compared by script with this list and the live map: the map on the resort's own site (powderridge.com/ski-ride/trail-map/, September 2023), 13 names, all agree; it prints High Noon where we write High Moon"
 }

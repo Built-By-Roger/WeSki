@@ -1,6 +1,6 @@
 {
- "source": "Tahko's own slope feed behind its interactive piste map (panoraama.com/tahko, number, name, colour), 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "Tahko's own slope table (tahko.com, Tahkon rinteet ja rinnetiedot: number, name, colour, length and height; read 2026-12-22) and its interactive piste map feed (panoraama.com/tahko, 2026-12-15)",
+ "fetched": "2026-12-22",
  "runs": {
   "Auringonlasku": 1,
   "Hallelujah": 3,
@@ -13,6 +13,7 @@
   "Liukuri": 1,
   "Lumilaakso": 1,
   "Lännen Helppo": 1,
+  "Lännen Kierros": 2,
   "Lännen Kuja": 1,
   "Lännen Lyhyt": 1,
   "Lännen Löysä": 1,
@@ -36,5 +37,70 @@
   "Tahko Fun Line": "park or unrated (5)",
   "Tahko Freestyle Park": "park or unrated (15)",
   "Tahko Kids Slopestyle": "park or unrated (25)"
- }
+ },
+ "changes": [
+  {
+   "run": "Lännen Kierros",
+   "from": 2,
+   "to": 1,
+   "way": "49782673",
+   "source": "tahko.com slope table 2026-12-22: 21 Lännen Kierros, red, 350 m long, 61 m high; the interactive map feed of 2026-12-15 also has it red. OpenStreetMap has it black; one run of this name on both.",
+   "date": "2026-12-22",
+   "method": "list"
+  },
+  {
+   "run": "Lännen Kierros",
+   "way": "49782673",
+   "from": 3,
+   "to": 2,
+   "source": "tahko.com run table: 21 Lännen Kierros, red. The entry above has the old number scale",
+   "date": "2026-12-23",
+   "method": "On the live map since 2026-12-24 (corrected copy)"
+  },
+  {
+   "run": "",
+   "way": "41428214",
+   "from": 3,
+   "to": 3,
+   "source": "the resort's interactive piste map (panoraama.com/tahko), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
+  },
+  {
+   "run": "Auringonlasku",
+   "way": "41339709",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's interactive piste map (panoraama.com/tahko), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour)"
+  },
+  {
+   "run": "",
+   "way": "41428210",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's interactive piste map (panoraama.com/tahko), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour)"
+  },
+  {
+   "run": "",
+   "way": "20041428210",
+   "from": 1,
+   "to": 1,
+   "source": "the resort's interactive piste map (panoraama.com/tahko), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour)"
+  }
+ ],
+ "runs_note": "Hand check 2026-12-22: all 22 coloured runs of the resort's slope table agree with this list. Not on the table but in the map feed: Hukkaputki (now a numbered cross-over s1), Itäväylä, Länsiväylä, Liukuri, Lännen Kuja, Taivaskanava, Villilänsi. Mustapekka (black in OpenStreetMap) is on neither: kept black, not hidden. Several listed runs (Turistirinne, Syöksyrinne, Jehun Jyrkkä, Pitkä Tahko, Mini Mountain, Lännen Lyhyt, Lännen Helppo) have no line of that name; OpenStreetMap draws those slopes unnamed, and they are not named without a clear match.",
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)",
+ "way_ratings": {
+  "41428214": 3,
+  "41339709": 2,
+  "41428210": 2,
+  "20041428210": 1
+ },
+ "way_ratings_note": "41428214 is black 11 Panorama down to the crossing with 13; the map draws the end blue, the whole line is kept black, the harder. 41339709 (Auringonlasku) and the upper 197 m of 41428210 are run 13: red on the piste map, blue in the slope table on tahko.com, both current; the harder counts. The rest of 41428210 (20041428210) goes over to link 9, blue. Hallelujah (12): black in the table, its upper part red on the map; kept black."
 }

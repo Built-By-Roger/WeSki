@@ -1,11 +1,12 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-15",
+ "source": "Valčianska dolina map 10/2026 (snowland.sk/mapa-strediska/), compared run by run 2026-12-23: numbered key read again; all agree. First read from: resort map (skimap.org)",
+ "fetched": "2026-12-23",
  "runs": {
   "Fis-ka": 2,
   "Preteková": 2,
   "Tréningová": 2,
   "Výuková": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own map of 2026 and its list (www.snowland.sk, read 2026-12-26); every level is the same or harder on ours. Turistická stays red as a guess, its steepest 30 m are 27 degrees. No rescue number found"
 }

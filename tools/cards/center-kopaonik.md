@@ -1,17 +1,20 @@
 # Ски центар Копаоник, Ski Center Kopaonik (center-kopaonik)
 
-Built 2026-12-13 by tools/pipeline.py. Terrain: copernicus.
+Built 2026-12-22 by tools/pipeline.py. Terrain: reused from the work folder.
 
-**141 runs (45 named, 63.4 km), 27 lifts. 2 things to look at.**
+**136 runs (46 named, 63.2 km), 27 lifts. 1 things to look at.**
 
-- **LOOK**: ratings NOT checked: not ready to go live  
-  make tools/official/<id>.json (a feed if there is one, else the trail map: see docs/ADDING_MOUNTAINS.md)
-- **LOOK**: 6 shown runs rated by guess  
-  (no name), Везна стаза Бела река - Кнежевске баре
-- info: audit: flat black: 1, no rating: 8, run missing: 1, stub: 4
+- **LOOK**: 4 shown runs rated by guess  
+  (no name)
+- info: 4 run pieces hidden (not on the resort's list and not a link)  
+  (no name) (919955564, 67 m): unnamed piece, not on the resort's list, leads nowhere on it; (no name) (992480289, 49 m): unnamed piece, not on the resort's list, leads nowhere on it; (no name) (992480302, 14 m): unnamed piece, not on the resort's list, leads nowhere on it; (no name) (992480303, 12 m): unnamed piece, not on the resort's list, leads nowhere on it
+- info: audit: flat black: 2, no rating: 8, run missing: 1, stub: 5
+- info: same counts as the previous build
 - info: the resort's outline relation/10372357 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)
-- info: FOUND MORE: the resort reaches beyond its download box; the box was widened from [20.7928, 43.2669, 20.8444, 43.3239] to [20.7861, 43.2622, 20.8862, 43.3309]
-- pass: reachable from the base: 141 of 141 run pieces
+- pass: ratings checked against the resort's own list  
+  57 on the list, 94 matched, 0 corrected from OpenStreetMap
+- pass: lifts on the resort's list: 23 of 23 on the map
+- pass: height gate: summit and base against the live map (limit 25 m)
+- pass: reachable from the base: 140 of 140 run pieces
 - pass: 0 lift ends cannot be reached or cannot get back to the rest (the tests fail on this)
 - pass: 0 runs climb more than 12 m
-- **LOOK**: no mountain card made (Node.js v22.23.5): run node tools/mountain_cards.mjs center-kopaonik

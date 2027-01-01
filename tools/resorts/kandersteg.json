@@ -37,5 +37,20 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "drop_ways": {
+  "4229324": "not a ski run: drawn on neither the lift company's winter panorama (gko-static.ch/map) nor its list of pistes (oeschinensee.ch/skifahren), both read 2026-12-25; the panorama draws a walking trail there",
+  "532074405": "not a ski run: drawn on neither the lift company's winter panorama (gko-static.ch/map) nor its list of pistes (oeschinensee.ch/skifahren), both read 2026-12-25; the panorama draws a walking trail there",
+  "1422676274": "not a ski run: drawn on neither the lift company's winter panorama (gko-static.ch/map) nor its list of pistes (oeschinensee.ch/skifahren), both read 2026-12-25; the panorama draws a walking trail there",
+  "1300570841": "not a ski run: drawn on neither the lift company's winter panorama (gko-static.ch/map) nor its list of pistes (oeschinensee.ch/skifahren), both read 2026-12-25; the panorama draws a walking trail there",
+  "172272316": "not a ski run: drawn on neither the lift company's winter panorama (gko-static.ch/map) nor its list of pistes (oeschinensee.ch/skifahren), both read 2026-12-25; the panorama draws a walking trail there",
+  "172272328": "not a ski run: drawn on neither the lift company's winter panorama (gko-static.ch/map) nor its list of pistes (oeschinensee.ch/skifahren), both read 2026-12-25; the panorama draws a walking trail there",
+  "120924711": "not a ski run: drawn on neither the lift company's winter panorama (gko-static.ch/map) nor its list of pistes (oeschinensee.ch/skifahren), both read 2026-12-25; the panorama draws a walking trail there",
+  "172272342": "not a ski run: drawn on neither the lift company's winter panorama (gko-static.ch/map) nor its list of pistes (oeschinensee.ch/skifahren), both read 2026-12-25; the panorama draws a walking trail there",
+  "40585553": "not a ski run: drawn on neither the lift company's winter panorama (gko-static.ch/map) nor its list of pistes (oeschinensee.ch/skifahren), both read 2026-12-25; the panorama draws a walking trail there"
+ },
+ "two_way_lifts": [
+  "2573724"
+ ],
+ "two_way_lifts_note": "gko-static.ch/map (the lift company's winter panorama): 'Letzte Talfahrt nach Kandersteg 17:00', gondola daily 09.00-17.00; read 2026-12-25"
 }

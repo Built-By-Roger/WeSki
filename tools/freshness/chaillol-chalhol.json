@@ -1,0 +1,34 @@
+{
+ "id": "chaillol-chalhol",
+ "name": "Chaillol, Chalhòl",
+ "trail_map": {
+  "season": null,
+  "year": 2019,
+  "source": "the resort's own piste map (www.champsaur-valgaudemar.com, plan-des-pistes-chaillol.jpg, a file of 2019, read 2026-12-26)",
+  "url": "https://www.champsaur-valgaudemar.com/app/uploads/champsaur-valgaudemar/2019/01/plan-des-pistes-chaillol.jpg",
+  "skimap_area": "675",
+  "skimap_map": null,
+  "read_on": "2026-12-26"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "the resort's own piste map (www.champsaur-valgaudemar.com, plan-des-pistes-chaillol.jpg, a file of 2019, read 2026-12-26)",
+  "fetched": "2026-12-26"
+ },
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "IGN RGE ALTI 1 m (other 100%)"
+ },
+ "aerial": {
+  "date": "2026-12-27",
+  "source": "ign"
+ },
+ "hand_check": {
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-y.md."
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

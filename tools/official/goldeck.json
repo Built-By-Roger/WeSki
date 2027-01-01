@@ -1,22 +1,72 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "the resort's printed piste map of 2022-23 with its table of runs (skimap.org, map 30954)",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
  "runs": {
   "11 Green Run": 0,
   "11a Green Run Goldeckbahn": 0,
   "11b Green Run Wald": 0,
   "2a Ochsenalmpiste": 2,
-  "3b Zubringer Gipfelbahn": 1,
   "5a Glocknerblick": 3,
   "5b Glocknerblick": 2,
   "7 Seeblickpiste": 1,
   "7a Skiweg Goldeckbahn": 1,
   "7b Skiweg Bärnbiss": 1,
-  "8": 1,
-  "9": 1,
+  "8 Dorfweg": 1,
+  "9 Krendlmarboden": 1,
   "S1 Kälberriegel": 3,
-  "S1 Talabfahrt": 3,
-  "Skiroute": 4
+  "S1 Nord": 3,
+  "1 Moosboden": 2,
+  "Eggeralm": 2,
+  "Skiroute Eggeralm": 4,
+  "Familienabfahrt": 2,
+  "4b Fichtenschleuse": 2,
+  "Übungshang": 1,
+  "13 Skiroute Steilhang": 4
  },
- "scheme": "colour"
+ "runs_note": "the 'Übungshang' is number 10, Kinderland.",
+ "blue_black": [],
+ "way_ratings": {
+  "1418401676": 2,
+  "328854963": 2
+ },
+ "way_ratings_note": "1418401676 is the red link without a number from run 1 to the top of the Bärnbiss, matched by position. 328854963 is 5b Glocknerblick, red: matched by its way, because 5a and 5b count as one name and the harder (5a, black) would be used for both.",
+ "keep_live": {
+  "1592482984": 4,
+  "328854961": 1,
+  "1418411766": 2,
+  "1418411767": 1,
+  "674547124": 1,
+  "674754163": 1,
+  "1418401662": 1
+ },
+ "keep_live_note": "1592482984, a ski route without a name, is not on the resort's map; OpenStreetMap changed it to red in December 2026. Kept as the ski route the live map shows. 328854961, 1418411766, 1418411767, 674547124, 674754163, 1418401662: held at the live rating, so that a rebuild cannot make it easier (easier-at-rebuild.md, 2026-12-23)",
+ "second_read": "A second reader, given only the resort's map and a plain plan without names or colours, reads the same colour for 5b Glocknerblick (red, sure) and for the runs that can be told apart. Where several runs are drawn side by side (the summit ridge with 7 and S1, the top of 11, the start of 7a) the reader could not say which piece is which: there our names and the table of runs decide.",
+ "unconfirmed": {
+  "328854961": "Bärnbissabfahrt: blue on the map of 2022-23, but the resort has numbered and split its runs anew since; kept blue",
+  "1418411766": "3a Mostweg: blue in the table of 2022-23, the line on the map is not clear; kept at our harder red",
+  "1418411767": "3b Zubringer Gipfelbahn: blue in the table of 2022-23, the line on the map is not clear; kept blue",
+  "1418408641": "end of the Green Run at the base of the Gipfelbahn: not drawn on the resort's map; kept green",
+  "1592482984": "Skiroute without a name: not drawn on the resort's map; kept a ski route",
+  "674547124": "link between the two practice lifts: not drawn on the resort's map; kept blue",
+  "674547125": "link: not drawn on the resort's map; kept blue",
+  "674547126": "link: not drawn on the resort's map; kept green",
+  "674754163": "link: not drawn on the resort's map; kept blue",
+  "1418401662": "link: not drawn on the resort's map; kept blue",
+  "1418420643": "link: not drawn on the resort's map; kept blue",
+  "1418999587": "link: not drawn on the resort's map; kept red"
+ },
+ "changes": [
+  {
+   "run": "5b Glocknerblick",
+   "way": 328854963,
+   "from": 3,
+   "to": 2,
+   "source": "the resort's map of 2022-23: 5b Glocknerblick is red in the table and on the map, 5a Glocknerblick is black",
+   "date": "2026-12-22",
+   "method": "eye, second reader"
+  }
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 1418401671 is 13 Skiroute Steilhang, dashed black with the number on the line; 1 Moosboden, S1 Nord, 8 Dorfweg, 9 Krendlmarboden, 3 Bärnbiss and 2 Familienabfahrt placed the same way; the upper part of 1592482984 is about where 10 Kinderland is drawn, so it stays shown as a guess",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own list of pistes and lifts (www.sportberg-goldeck.com, winter/skigebiet/pisten-lifte, read 2026-12-26) and its printed map of 2022-23; every level is the same or harder on ours. Shown now: 13 Skiroute Steilhang, a ski route in the list. The list no longer has 8, 9 and the Dorflift and numbers 4a and 4b anew (4a Fichtenschleuse, 4b Sesselhang); nothing is hidden on that alone"
 }

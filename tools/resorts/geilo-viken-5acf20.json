@@ -38,5 +38,8 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "drop_ways": {
+  "574089404": "an unnamed black 111 m link between Hallingen and Asleløypa: neither drawn on nor in the list of the resort's own trail map of 11-24 and its run list (www.skigeilo.no, read 2026-12-26), found so by two readers"
  }
 }

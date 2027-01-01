@@ -1,0 +1,34 @@
+{
+ "id": "brunni-haggenegg",
+ "name": "Brunni-Haggenegg",
+ "trail_map": {
+  "season": null,
+  "year": null,
+  "source": "the resort's own piste plan (https://www.brunnialpthal.ch/images/karten/pistenplan-brunni-offeneanlagen.jpg), read by eye 2026-12-23. The site has no robots.txt",
+  "url": "https://www.brunnialpthal.ch/images/karten/pistenplan-brunni-offeneanlagen.jpg",
+  "skimap_area": "1004",
+  "skimap_map": null,
+  "read_on": "2026-12-26"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "the resort's own piste plan (https://www.brunnialpthal.ch/images/karten/pistenplan-brunni-offeneanlagen.jpg), read by eye 2026-12-23. The site has no robots.txt",
+  "fetched": "2026-12-23"
+ },
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "swisstopo swissALTI3D 2 m (other 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "swiss"
+ },
+ "hand_check": {
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zu.md."
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

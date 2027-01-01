@@ -1,6 +1,6 @@
 {
- "source": "Snow Ridge trail map 2022",
- "fetched": "2026-12-14",
+ "source": "Snow Ridge's own trail map on its Trail Map/Stats page (snowridge.com/trail-mapstats, Trail-Map_MapOnly_101022.jpg, October 2022, still the one the resort shows), with the numbered trail list on the same page; the symbols were confirmed by a second reader who was not shown the first reading",
+ "fetched": "2026-12-22",
  "runs": {
   "Black River": 1,
   "Bunny Bowl": 0,
@@ -26,7 +26,44 @@
   "South Slope": 1,
   "Sugar Bush Glades": 2,
   "Upper Pocket Glades": 2,
-  "Von Allmen": 2
+  "Von Allmen": 2,
+  "Amazing Grace": 3,
+  "Challenger": 3,
+  "One Way Out": 3,
+  "Lower Gulf Glade": 3,
+  "Old T-Alley": 2,
+  "Snowy Meadows": 0
  },
- "blue_black": []
+ "blue_black": [],
+ "changes": [
+  {
+   "run": "Lower Gulf Glade",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's trail map: number 25, a double black diamond, like 24, 26 and 27 beside it",
+   "date": "2026-12-22",
+   "method": "read by eye from the enlarged map"
+  }
+ ],
+ "confirm": {
+  "South Park": "a terrain park (orange 12 on the map) with no difficulty; OpenStreetMap's green kept",
+  "North Park": "a terrain park (orange 15 on the map) with no difficulty; OpenStreetMap's blue kept"
+ },
+ "left_untraced": [
+  "Snowy Meadows"
+ ],
+ "left_untraced_note": "Snowy Meadows (28, green), the foot of Easy Rider, is on the map but has no line of its own in OpenStreetMap (checked 2026-12-22)",
+ "way_ratings": {
+  "1333776759": 1,
+  "21333776759": 2
+ },
+ "unconfirmed": {
+  "1333776759": "the first 149 m of South Park, above the park: the gentle ridge it shares with South Slope, a blue run (after the cut at the rebuild)",
+  "21333776759": "the resort's terrain parks page: South Park (Mostly Intermediate/Advanced Features); the harder counts. The map gives no rating, so it shows as a guess"
+ },
+ "note_parks": "2026-12-23, snowridge.com/terrain-parks/: South Park 'Mostly Intermediate/Advanced Features', North Park 'Mostly Beginner/Intermediate Features' (blue already). Until the rebuild the live map has the whole line as black: the park cannot be told from the ridge there.",
+ "way_levels": {
+  "1333776759": 2
+ },
+ "way_levels_note": "2026-12-24 (#651): South Park is black on live, and the resort's page calls its features mostly intermediate and advanced: the live level stays at a rebuild"
 }

@@ -1,14 +1,77 @@
 {
- "source": "Camden Snow Bowl trail map 2025",
- "fetched": "2026-12-14",
+ "source": "Camden Snow Bowl trail map 2025 (camdensnowbowl.com, PDF made 2025-06-26, the newest); camdensnowbowl.com/current-conditions/ trail list (dated 2026-12-16, read 2026-12-20). Glades: the site lists every glade as Expert; the map gives Shipwreck, Scrimshaw and Connie's Light a blue square, one diamond for six and two for Downeast and Crows Nest. The harder of the two is used, except Shipwreck, which the site does not list (map: blue)",
+ "fetched": "2026-12-20",
  "runs": {
-  "Clipper": 1,
+  "Slipway": 0,
   "Coaster": 0,
-  "Foxy": 1,
+  "Lower Foxy": 0,
+  "Clipper": 1,
   "Half Hitch": 1,
-  "Lookout": 2,
+  "Lower Mussel Ridge": 1,
   "Northeaster": 1,
-  "Spinnaker": 1
+  "Upper Foxy": 1,
+  "Windjammer": 1,
+  "Chair Line": 1,
+  "T-Line": 1,
+  "Spinnaker": 1,
+  "Upper Mussel Ridge": 2,
+  "Lookout": 2,
+  "Wave Pool": 1,
+  "Topsail Crossing": 0,
+  "Mainsail Crossing": 1,
+  "Mizzensail Crossing": 1,
+  "Downeast Glade": 3,
+  "Crows Nest Glade": 3,
+  "Topsail Glade": 2,
+  "Mainsail Glade": 2,
+  "Mizzensail Glade": 2,
+  "Holy Stone Glade": 2,
+  "The Graves Glade": 2,
+  "Whale Belly Glade": 2,
+  "Scrimshaw Glade": 2,
+  "Connie's Light Glade": 2,
+  "Shipwreck Glade": 1
  },
- "blue_black": []
+ "blue_black": [],
+ "lifts": [
+  "Triple Chairlift",
+  "Double Chairlift",
+  "Slipway Conveyor"
+ ],
+ "lifts_source": "camdensnowbowl.com/current-conditions/ trail list (dated 2026-12-16, read 2026-12-20) (Slipway, Double, Triple); the map's lift key",
+ "confirm": {
+  "Wave Pool": "terrain park beside Coaster on the map and in the site's terrain-park list (no rating symbol; OpenStreetMap blue kept)",
+  "Windjammer": "blue on the site's list; the map's Windjammer Terrain Park runs beside it",
+  "Topsail Crossing": "other trail 1 on the map (green)",
+  "Mainsail Crossing": "other trail 2 on the map (blue)",
+  "Mizzensail Crossing": "other trail 3 on the map (blue)",
+  "Shipwreck Glade": "on the map with a blue square; not on the site's glade list"
+ },
+ "hide": {
+  "Tubing Hill Lift": {
+   "reason": "the tubing-hill tow by the Double Chairlift's base: for tubing, not skiing",
+   "sources": [
+    "Camden Snow Bowl trail map 2025 (camdensnowbowl.com, PDF made 2025-06-26, the newest): drawn at the Tubing Hill"
+   ],
+   "kind": "other"
+  }
+ },
+ "changes": [
+  {
+   "run": "Lower Foxy",
+   "from": 1,
+   "to": 0,
+   "source": "camdensnowbowl.com/current-conditions/ trail list (dated 2026-12-16, read 2026-12-20): Lower Foxy under Green Trails: Beginner; Camden Snow Bowl trail map 2025 (camdensnowbowl.com, PDF made 2025-06-26, the newest): a green circle on Foxy's lower part",
+   "date": "2026-12-20",
+   "method": "list"
+  },
+  {
+   "run": "Connie's Light Glade",
+   "from": 1,
+   "to": 2,
+   "source": "camdensnowbowl.com/current-conditions/ trail list (dated 2026-12-16, read 2026-12-20): listed under Glades: Expert (the map's blue square is the easier reading, not used)",
+   "date": "2026-12-20",
+   "method": "list"
+  }
+ ]
 }

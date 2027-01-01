@@ -1,0 +1,34 @@
+{
+ "id": "didveli",
+ "name": "Didveli",
+ "trail_map": {
+  "season": null,
+  "year": null,
+  "source": "the resort operator's own page (M.T.A, the state company that runs the lifts: https://mta.ski/en/resorts/bakuriani, read 2026-12-23): a list of runs with a level for each, and an interactive map that draws every run in its colour. The site says it is still in testing mode; the list, the map lines an",
+  "url": "https://mta.ski/en/resorts/bakuriani",
+  "skimap_area": null,
+  "skimap_map": null,
+  "read_on": "2026-12-26"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "the resort operator's own page (M.T.A, the state company that runs the lifts: https://mta.ski/en/resorts/bakuriani, read 2026-12-23): a list of runs with a level for each, and an interactive map that draws every run in its colour. The site says it is still in testing mode; the list, the map lines an",
+  "fetched": "2026-12-23"
+ },
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (90 m (Copernicus GLO-90, where GLO-30 is withheld) 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": null
+ },
+ "hand_check": {
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zr.md."
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

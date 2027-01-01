@@ -1,8 +1,8 @@
 # Winter Park (winter-park)
 
-Built 2026-12-15 by tools/pipeline.py. Terrain: reused from the work folder.
+Built 2026-12-20 by tools/pipeline.py. Terrain: reused from the work folder.
 
-**209 runs (185 named, 129.5 km), 25 lifts. 1 things to look at.**
+**209 runs (185 named, 129.6 km), 25 lifts. 1 things to look at.**
 
 - **LOOK**: 1 shown runs rated by guess  
   Halfpipe
@@ -12,12 +12,14 @@ Built 2026-12-15 by tools/pipeline.py. Terrain: reused from the work folder.
   (no name) (878422903, 189 m): unnamed piece, not on the resort's list, leads nowhere on it
 - info: 1 lifts flagged for review were already on the previous build (checked then)
 - info: audit: flat black: 2, no rating: 2, run climbs: 1, run missing: 1
-- info: same counts as the previous build
+- info: change from the previous build: km 129.5 -> 129.6
 - info: config has no osm_bbox: used the built map's extent (add osm_bbox to the config)
 - pass: ratings checked against the resort's own list  
   164 on the list, 270 matched, 0 corrected from OpenStreetMap
 - pass: lifts on the resort's list: 26 of 26 on the map
 - pass: resort areas mostly missing from the map: 0
+- pass: height gate: summit and base against the live map (limit 25 m)
+- pass: 3 runs have a moved line against the live map; 0 must go back
 - pass: reachable from the base: 210 of 210 run pieces
 - pass: 0 lift ends cannot be reached or cannot get back to the rest (the tests fail on this)
 - pass: 0 runs climb more than 12 m

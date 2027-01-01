@@ -1,12 +1,13 @@
 {
- "source": "Shawnee Mountain trail map 2021-23 (skimap 23403)",
- "fetched": "2026-12-14",
+ "source": "the resort's own snow report (shawneemt.com/snow-report), which lists every trail under easiest, more difficult or most difficult, and its trail map (shawneemt.com/hours-of-operation-trail-map, image put up December 2026), whose signs agree; both read 2026-12-22. Earlier: trail map 2021-23 (skimap.org map 23403)",
+ "fetched": "2026-12-22",
  "runs": {
   "Bennekill": 1,
   "Blue Mountain": 0,
   "Chief Thunder Cloud": 2,
   "Country Club": 1,
   "Greenhouse Slope": 0,
+  "Hiawatha": 0,
   "Indian Queen": 0,
   "Kittatinny": 0,
   "Learning Center": 0,
@@ -16,16 +17,38 @@
   "Lower Arrowhead": 2,
   "Lower Bushkill": 1,
   "Lower Delaware": 1,
-  "Lower Pennsylvannia": 0,
+  "Lower Pennsylvania": 0,
   "Lower Tomahawk": 2,
+  "Meadows": 0,
   "Minisink": 0,
   "Pocahontas": 0,
   "Renegade": 2,
-  "Tecumesh": 2,
+  "Tecumseh": 2,
   "Upper Arrowhead": 1,
   "Upper Bushkill": 1,
-  "Upper Pennsylvannia": 0,
+  "Upper Delaware": 1,
+  "Upper Pennsylvania": 0,
   "Upper Tomahawk": 1
  },
- "blue_black": []
+ "blue_black": [],
+ "map_names": {
+  "Tecumesh": "Tecumseh",
+  "Lower Pennsylvannia": "Lower Pennsylvania",
+  "Upper Pennsylvannia": "Upper Pennsylvania"
+ },
+ "lifts": [
+  "B Quad",
+  "C High Speed Quad",
+  "D Double",
+  "E Double",
+  "F Double",
+  "G Double",
+  "H Carpet",
+  "I Carpet",
+  "Skiwee"
+ ],
+ "notes": [
+  "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract). All 25 of our runs have the resort's level already; nothing changes in colour. Three names were misspelt (Tecumesh, Upper and Lower Pennsylvannia) and get the resort's spelling where the build uses it.",
+  "Hiawatha (easiest) and Upper Delaware (more difficult, a terrain park) are on the resort's list and map and not on ours: missing in OpenStreetMap when the map was built. SKIwee on the list is the children's carpet area."
+ ]
 }

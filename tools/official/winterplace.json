@@ -1,6 +1,6 @@
 {
- "source": "Winterplace trail map 2025 (skimap 45595)",
- "fetched": "2026-12-14",
+ "source": "the resort's own live snow report (winterplace.com/mountain/snow-report), which lists every trail under easiest, more difficult or most difficult, and its trail map PDF (winterplace.com/Winterplace_trailmap.pdf, changed 2025-11-18), whose colours agree; both read 2026-12-22. Earlier: the same map (skimap.org map 45595)",
+ "fetched": "2026-12-22",
  "runs": {
   "Buttermilk": 0,
   "Cascade": 1,
@@ -17,15 +17,34 @@
   "No Problem": 0,
   "Nose Dive": 2,
   "Over Easy": 0,
+  "Panorama Glades": 0,
   "Plunge": 2,
   "Rendezvous": 2,
   "Rendezvous Too": 1,
-  "Ridge Runner": 0,
+  "Ridge Runner": 1,
   "Snow Bowl": 2,
   "Snow Field": 0,
   "Turkey Chute": 2,
   "Wanderer": 0,
   "Wood's Run": 1
  },
- "blue_black": []
+ "blue_black": [],
+ "lifts": [
+  "Lift 1",
+  "Lift 2",
+  "Lift 3",
+  "Lift 4",
+  "Lift 5",
+  "Lift 6",
+  "Lift 8",
+  "Lift 9",
+  "Lift 10",
+  "Lift 11",
+  "Lift 12"
+ ],
+ "notes": [
+  "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract). Harder at the rebuild: Ridge Runner, green to blue (more difficult on the list, blue on the map). Nothing gets easier; the other 24 runs agree.",
+  "Panorama Glades is two runs on the resort's list and map, Panorama and Glades, both easiest: one line on ours. It is not a tree run.",
+  "The terrain parks Heaven Holler and Fire Tower have no level and are not on our map as runs. Lift 12 is the ski school's carpet, not on our map; 10 and 11 are the tubing carpets."
+ ]
 }

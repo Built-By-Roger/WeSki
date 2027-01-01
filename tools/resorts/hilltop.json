@@ -30,5 +30,10 @@
  "terrain_res": 10,
  "terrain_shares": {
   "10m": 100.0
- }
+ },
+ "way_names": {
+  "938218288": "Moose",
+  "938218283": "Ram's Head Terrain Park"
+ },
+ "way_names_note": "as printed on the hill's own trail map of 2024 (www.hilltopskiarea.org, file hilltop_trailmap_final_2024_web-1.jpg, read 2026-12-26)"
 }

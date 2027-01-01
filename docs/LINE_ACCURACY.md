@@ -14,9 +14,35 @@ measures how well it comes back), `--debug DIR` (picture per run: photo, open gr
 line red, found line cyan), `--write` (moves hand-drawn `extra_trails` in the config), `--widths` (saves widths to
 `tools/widths/<id>.json`; `build_zones.py` puts them on the runs as `w`; the app's "on this run" check uses them).
 Photo cells are cached in `$ALIGN_CACHE`.
+- The tool reads the answer to every picture it asks for: it stops at a refusal (401, 403, 429), asks once more after a
+  server error or no answer, never keeps a square with a hole (black reads as forest) and ends with "MISSING PHOTOS".
+  A run under a missing square was not looked at. With `--only all` it also loads both ends of every lift.
+- **No cut on the photo can mean "built after the photo".** Compare the photo's year with the resort's own news page
+  before writing such a run down as doubtful (Sölden 22, opened November 2025, photo of 2022/2023).
+- **The tool can be blind.** One brightness for the whole mountain separates forest from open ground; when it comes out
+  too high, hardly any strip is found though the lines are right (Zauchensee: 1 of 81). Few strips found: look at the
+  whole mountain by eye, in squares of about 1.5 km with the lines drawn on them.
+- **To read a position off a photo by eye** use `python3 tools/dev/map_picture.py <id> out.jpg x0 x1 y0 y1 --layers ...`:
+  photo, laser ground, laser surface and official map for Austria, `ign` for France, `gsi` for Japan, with our lines and
+  a metre grid. Never stretch one photo between two corners of a box: our maps are turned by up to about 2 degrees, so
+  points read from such a picture are 7 to 34 m off. The tool looks up every pixel on its own, and
+  `tools/test_map_picture.py` checks that a dot at a known lift station shows up within 1 m of it.
+- **Do not run the photo step for now** (2026-12-24): `imagery.nationalmap.gov`, the host of the USGS photos, refused its
+  robots.txt (403), which counts as a no. Nobody runs it until someone has read the host's terms.
 - Safety rules for `--write`: only with clear evidence (strip found on 60% of the run, forest on both sides); never
   more than 70 m (beyond that it can be the neighbouring run); never onto a strip that is already another mapped run;
   never for glades or tree runs (their nearby strips are other runs).
+- **Laser pictures show what crowns hide** (Austria, basemap.at: ground and surface). A narrow lane or a track that looks
+  like closed forest on the photo shows there. A line may also be moved on them (2026-12-27) when all of this holds:
+  (a) the ground shows one continuous built track and the surface an open lane over it; (b) the track starts and ends
+  where our run does, or joins the same runs; (c) our line has no cut or track under it in either picture or on the
+  photo; (d) the resort's own map does not speak against it (same side of the lift, same order of junctions) and no other
+  shown run lies on that track; (e) the move is 100 m at most. Then the usual comparisons. First case: Nassfeld 78.
+- **A run drawn over a pond** (snowmaking ponds are often newer than the line and the laser pictures) is always looked at
+  against the resort's current map. With a written exception (map address, date and reason in the `why` of its `way_pts`
+  entry) it may be led round the shore, also over open ground and further than 100 m: at least about 10 m from the shore,
+  over no water, bank or building, on the side and to the join the resort's map shows. Afterwards no directions may cross
+  the pond. First case: Hahnenkamm 3c (2026-12-28).
 - Measured: OpenStreetMap runs at Stowe sit 2 to 11 m from the middle of their strip. A line moved 50 m comes back to
   within about 5 to 20 m; at 100 to 150 m in a dense trail network it can latch onto a neighbour.
 - Limits: above the treeline, on open bowls and in glades there is no strip, so nothing is checked there (reported as
@@ -30,16 +56,26 @@ Photo cells are cached in `$ALIGN_CACHE`.
   reports the share of run points on open ground. Ten maps sat clearly beside their cut runs and now carry `shift_m`
   [east, north] in the config (`build_data.py` moves every OSM point; config lon/lat points are not moved): Bretton Woods
   [15,-3], Loon [15,0], Mohawk [-18,3], Pats Peak [-15,3], Ragged [-15,0], Bolton [-12,3], Ski Sundown [-12,-3],
-  Geto [12,3], Cannon [0,9], Hunter [-6,9]. Median distance from the strip after: 2-6 m (before 3-15 m). Shifts of 6 m
+  Geto [12,3] (taken out again, see below), Cannon [0,9], Hunter [-6,9]. Median distance from the strip after: 2-6 m (before 3-15 m). Shifts of 6 m
   or less were left alone (within the photos' own accuracy). Bolton's terrain file had to be padded (it is made from the
   built extent, which the shift widened).
+  **Before setting a `shift_m`, look at roads and lift stations** (2026-12-27): the test only compares light with dark ground.
+  At Ski Juwel it chose 9 m west although OpenStreetMap was right; roads and stations showed it at once.
+  Geto's [12,3] was wrong as well and is taken out: two of the three such shifts checked so far were wrong (Wildkogel's is
+  right). The quickest test is the building roofs: move the outlines until their edges meet the roof edges on the photo.
+  Then ask two sources that are no photo (`tools/bulk/us-map-shifts.md`): `python3 tools/tree_offset.py <id>` compares the lines with the map's own tree
+  cover, needs no download, and is a pointer only (the tree data can sit about 12 m off in one region); and 1 m laser ground, where runs that go across the slope
+  lie on a bench. **All the US shifts listed above were wrong**, with those of Attitash, Butternut, Whitecap and Wildcat: they are taken out again, map by map.
+  Points in the config that were drawn beside shifted lines go back with the map.
 - **Single runs.** `--write --osm` puts a corrected OSM line in the config as `way_pts` {way id: {pts, len, why}};
   `build_data.py` keeps the way's end nodes and refuses if the way's length no longer matches. `--force ids` for runs
   checked by eye beyond 70 m. Of 83 flagged runs, 16 were clearly drawn in forest beside their strip and were moved
   (Brundage Centennial Lane and To Bear, Catamount Toni Matt, Copper Iron Mask, La Plagne Dérochoir, Mammoth Ralphie's,
-  The Wall, Center Bowl, Mount Snow Pat's Pitch, Pizol Prodboden, Stratton Main Line, Sugarbush Lower Moonshine, Vail Sun
-  Up Catwalk, Windham Upper Wall ST, plus hand-drawn Hunter Gramercy Park, Mad Box, Bucky's Run, Madison Square and
-  Ragged Home Run). The rest are open bowls, meadows (Austria), sagebrush (Park City's open south faces are not runs:
+  The Wall, Center Bowl, Mount Snow Pat's Pitch, Pizol Prodboden, Stratton Main Line, Sugarbush Lower Moonshine (see below), Vail
+  Sun Up Catwalk, Windham Upper Wall ST, plus hand-drawn Hunter Gramercy Park, Mad Box, Bucky's Run, Madison Square
+  and Ragged Home Run). Sugarbush Lower Moonshine's move is not in its config or on the live map (checked 2026-12-20):
+  the line is OpenStreetMap's, 48 m beside a strip another mapped run already follows, and the fit would move it up to
+  78 m, past the 70 m limit, so it is left as it is. The rest are open bowls, meadows (Austria), sagebrush (Park City's open south faces are not runs:
   never move Park City lines onto open ground), or above the treeline, and were left alone. Vail Cloud 9 - Lower was
   moved and put back (the moved line climbed). Breckenridge Goodbye Girl's strip turned out to be Mach 1: left alone.
 - **Downhill check.** `node tools/check_downhill.mjs [ids] [--json out]` walks every run from its higher end on the
@@ -93,8 +129,21 @@ live one) and puts the results on the score card; a failed height gate also stop
    with nothing left on the rest of its old line is still checked as a move. Measured limits: a run on a
    wide slope scores on the slope, not its own strip, and a smoothed line found from the photo can score lower than a
    good OpenStreetMap line (Stowe's Townhouse: 0.94 to 0.69), so a lower score means "look", not "the photo is right".
+   **Narrow forest tracks:** the score cannot see a track a few metres wide. Such a track may be followed with a written
+   exception (scores and reason in the `why` of its `way_pts` entry) when it is visible as one continuous track on the
+   enlarged photo, no other shown run lies on it, and neither the steepest 30 m nor the climb gets worse. A worse
+   steepest or climb is explained by where it sits, or the piece stays. The check itself stays as strict as it is.
+   **Old line in closed forest:** when the old line lies in closed forest and the new one in the only clear lane beside it,
+   the steepest 30 m may rise by up to 1 degree and the climb by up to 0.3 m, as long as no limit for the run's own level
+   is crossed (green 20 degrees, blue 27) and the figure stays under what makes the run one level harder. The scores,
+   both figures and the reason go into the `why`. A score that rises too little, or not at all (shade, bushes, a
+   narrow track), is no obstacle either, when the old line lies in trees and the lane is seen as one continuous strip on
+   the enlarged photo. Each such case is listed in the check's record. Anything beyond that needs its own written exception.
 4. **Tree runs (glades, narrow, overhung; no visible cut): never moved on photo evidence.** A run counts as a tree run
    with `glade`, a name with glade, woods, trees, forest, wald, bois, gully or chute, or a place in a `run_order` list.
+   "Chute" and "gully" name a run's shape, not its trees, and many eastern chutes are ordinary cut trails: a run marked
+   only by one of those two words counts as a tree run only while the photo-cut score of its new line is below 0.6. With a
+   clear cut under the new line it gets the ordinary checks above (owner, 2026-12-22; Holiday Valley's Chute, 0.11 to 0.88).
    `moves` sends every photo-based move of one back ("no visible cut"). Use **neighbour order** instead. From the
    resort's trail map (not to scale) write, in the resort config, one list per group of side by side runs:
    `"run_order": [{"area": "Spruce Peak glades", "source": "2026-27 trail map", "runs": ["A", "B", "C"], "anchors": ["A", "C"],
@@ -133,7 +182,11 @@ mountain are in `tools/official/snapshot_sources.json` (`--source kind:arg` for 
 - `geojson:<file>`: lines someone was given or drew (`accuracy_m` per file; `"picture": true` for positions read off
   a drawn trail map, which are then used for order only).
 - `intermaps:<map>`: written, but not used. See the rule below.
-- **The rule for reading a site: its robots.txt decides**, read first, with the User-Agent `weski-build`. A path it
+- **The rule for reading a site: its robots.txt decides**, read first, with the User-Agent `weski-build`
+  (`node tools/dev/robots.mjs <host>`, in a command of its own; it says STOP when the site names Claude or Anthropic, or
+  when robots.txt could not be read). Fetch each page, map or leaflet with
+  `node tools/dev/fetch_allowed.mjs <https address> <file>`: it compares the whole address, folder and file name
+  included, with robots.txt of the site with and without "www", and refuses a closed one. A path it
   closes is not fetched and the source is recorded as skipped with the reason; so is any 401, 403 or 429. Never a
   browser User-Agent. Found 2026-12-15: `winter.intermaps.com` closes `/*/` (its `/<map>/data` and grid files), and
   `courchevel.com` closes `/api/` (its Lumiplan data), so neither is read; `mtnpowder.com/feed` and the les3vallees.com

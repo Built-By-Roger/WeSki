@@ -1,0 +1,34 @@
+{
+ "id": "val-gardena-groden-gherdeina",
+ "name": "Val Gardena",
+ "trail_map": {
+  "season": null,
+  "year": null,
+  "source": "Val Gardena tourist board's open-slopes list (www.valgardena.it/en/winter-holidays-dolomites/slopes-ski-lifts/open-slopes/, the Dolomiti Superski live data for Val Gardena / Alpe di Siusi): 189 slopes by name with difficulty easy, medium or hard, stored as blue, red and black (the Italian colours)",
+  "url": null,
+  "skimap_area": "2095",
+  "skimap_map": null,
+  "read_on": "2026-11-24"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Val Gardena tourist board's open-slopes list (www.valgardena.it/en/winter-holidays-dolomites/slopes-ski-lifts/open-slopes/, the Dolomiti Superski live data for Val Gardena / Alpe di Siusi): 189 slopes by name with difficulty easy, medium or hard, stored as blue, red and black (the Italian colours)",
+  "fetched": "2026-11-24"
+ },
+ "osm": {
+  "built": "2026-11-24"
+ },
+ "terrain": {
+  "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": null
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

@@ -1,0 +1,34 @@
+{
+ "id": "granite-peak",
+ "name": "Granite Peak",
+ "trail_map": {
+  "season": null,
+  "year": 2025,
+  "source": "Granite Peak 2025 trail map (VistaMap), the resort's own PDF at skigranitepeak.com/mountain-info/trail-map-mountain-stats (file dated 2025-09-30), rendered at 110 dpi and read by hand in crops on 2026-12-22: every run's rating matches the earlier read of the same map; compared 2026-12-24 with the tr",
+  "url": "https://www.skigranitepeak.com/mountain-info/trail-map-mountain-stats",
+  "skimap_area": "170",
+  "skimap_map": "36381",
+  "read_on": "2026-12-26"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Granite Peak 2025 trail map (VistaMap), the resort's own PDF at skigranitepeak.com/mountain-info/trail-map-mountain-stats (file dated 2025-09-30), rendered at 110 dpi and read by hand in crops on 2026-12-22: every run's rating matches the earlier read of the same map; compared 2026-12-24 with the tr",
+  "fetched": "2026-12-26"
+ },
+ "osm": {
+  "built": "2026-11-24"
+ },
+ "terrain": {
+  "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "naip"
+ },
+ "hand_check": {
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-o.md."
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

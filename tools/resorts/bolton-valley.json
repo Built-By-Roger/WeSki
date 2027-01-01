@@ -13,7 +13,8 @@
   44.45
  ],
  "skip_pois": [
-  "Bolton Valley Resort"
+  "Bolton Valley Resort",
+  "Timberline Lodge Map"
  ],
  "links": [
   [
@@ -29,6 +30,12 @@
    "trail:Twice as Nice Woods"
   ]
  ],
- "shift_m": [-12, 3],
- "shift_note": "OpenStreetMap lines here sit beside the cut runs on aerial photos (tools/align_trails.py --shift, 2026-11-20): the whole map is moved this many metres east and north"
+ "shift_note": "no shift_m: the [-12, 3] metres east and north set in 2026-11 or 2026-12 were wrong (the test only compared light with dark ground). OpenStreetMap's own place fits the 1 m laser ground and the stored tree cover (tools/tree_offset.py), 2026-12-27, tools/bulk/us-map-shifts.md",
+ "rename": {
+  "Vista Quad": "Vista Lift",
+  "Timberline Quad": "Timberline Lift",
+  "Mid Mountain": "Mid Mountain Lift",
+  "Snowflake": "Snowflake Lift",
+  "Wilderness": "Wilderness Lift"
+ }
 }

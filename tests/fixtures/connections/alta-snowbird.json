@@ -17,6 +17,7 @@
  "lift_end": {},
  "uphill": {},
  "doubled": {
-  "(unnamed run 356) ~ (unnamed run 357)": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"
+  "(unnamed run 356) ~ (unnamed run 357)": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
+  "Crooked Mile ~ Crooked Mile": "on purpose (2026-12-24): the hand-drawn piece fills the hole between two OpenStreetMap parts of this run, as the resort's map draws it (extra_trails, \"piece\"); it lies on neither of them"
  }
 }

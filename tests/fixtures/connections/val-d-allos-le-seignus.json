@@ -1,7 +1,9 @@
 {
  "checked": "2026-12-13",
  "note": "problems tools/check_connections.py lists for this mountain that are known and left, with the reason; tests/connections.test.js fails on any other",
- "unreachable": {},
+ "unreachable": {
+  "Champons": "climb: only way 243795851, a 105 m stub towards a hidden run, is cut off, and directions reach it only over about 13 m uphill with the uphill setting high; the run itself (way 206875103) is reached. Cut the stub at the next rebuild (looked at 2026-12-23)"
+ },
  "dead_end": {},
  "outside_core": {},
  "lift_end": {},

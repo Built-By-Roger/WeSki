@@ -52,5 +52,11 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "lift_boarding": {
+  "25795704": {
+   "at": [146.450514, -37.140246],
+   "why": "Dam Run and Chalet Creek end on the Northside Express line, 1 m and 11 m from it, a quarter of the way up beside two buildings; without boarding there no lift can be reached from them"
+  }
  }
 }

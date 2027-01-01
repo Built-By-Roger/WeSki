@@ -1,5 +1,5 @@
 {
- "source": "the resort's piste page (portdelcomte.net/pistes), 2026-12-17",
+ "source": "the resort's piste page (portdelcomte.net/pistes), 2026-12-17; checked 2026-12-22 against the 2026-27 trail map (skimap.org 49643, PDF made 2026-11-17)",
  "fetched": "2026-12-17",
  "runs": {
   "BOIXERA": 0,
@@ -59,5 +59,46 @@
   "la Sant Grau": 3,
   "la Serp": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "map_names": {
+  "Debutants 2": "ELS DEBUTANTS"
+ },
+ "changes": [
+  {
+   "run": "Debutants 2",
+   "from": 2,
+   "to": 0,
+   "way": "1230154355",
+   "source": "Resort's piste page: Els Debutants, pista molt fàcil (green); the 2026-27 trail map draws Debutants 2 green inside the beginners' area at Prat Donadó, between the Rata, Prat Donadó and Bambi tows (OpenStreetMap had it red)",
+   "date": "2026-12-22",
+   "method": "list"
+  }
+ ],
+ "lifts": [
+  "Telecadira de la Bòfia",
+  "Telecadira el Sucre",
+  "Telesquí el Sucre",
+  "Telecadira del Querol",
+  "Telesquí Prat Berlà",
+  "Telesquí Prat Donadó",
+  "Telesquí la Rata",
+  "Cinta transportadora la Llebre",
+  "Cinta transportadora de l'Esquirol",
+  "Telesquí els Galls",
+  "Telesquí Bambi"
+ ],
+ "left_untraced": [
+  "BOIXERA",
+  "COMA DELS MARRANS",
+  "DEBUTANT",
+  "EL DONADO I",
+  "EL DONADO II",
+  "EL PI GROS",
+  "EL TOBOGAN",
+  "JARDI DE NEU",
+  "LA DRECERA",
+  "LA RASA",
+  "L’ISARD"
+ ],
+ "runs_note": "Hand check 2026-12-22: every run on the 2026-27 map has the list's colour on our map, except Debutants 2 (red in OpenStreetMap, green on the list and the map). El Bosquet is a free-ski area on the map with no rating; OpenStreetMap's FREERIDE Bosquet stays black, marked a guess. The runs in left_untraced are on the map and the list but not in OpenStreetMap (upper-case names are the list's; several have a lower-case OpenStreetMap name that matches)."
 }

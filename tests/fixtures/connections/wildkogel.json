@@ -13,7 +13,8 @@
  },
  "uphill": {},
  "doubled": {
-  "(unnamed run 87) ~ Smaragdbahn Berg - Ganzer X-Press": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
+  "(unnamed run 87) ~ Smaragdbahn Berg - Ganzer X-Press": "the same pair under its number on the live map until the rebuilt map goes live (see unnamed run 55)",
+  "(unnamed run 55) ~ Smaragdbahn Berg - Ganzer X-Press": "hand check 2026-12-22 (#487): the same 152 m pair the automatic build accepted as unnamed run 87, renumbered after OpenStreetMap dropped two short unnamed pieces; a short unnamed piece along the Smaragdbahn Berg - Ganzer X-Press run, left as drawn",
   "Autobahn ~ Pfeifferköpfl (\"Autobahn\")": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"
  }
 }

@@ -1,0 +1,34 @@
+{
+ "id": "hilltop",
+ "name": "Hilltop",
+ "trail_map": {
+  "season": null,
+  "year": 2024,
+  "source": "the hill's own trail map of 2024 (www.hilltopskiarea.org, file hilltop_trailmap_final_2024_web-1.jpg, read 2026-12-26)",
+  "url": "https://www.hilltopskiarea.org/",
+  "skimap_area": "556",
+  "skimap_map": null,
+  "read_on": "2026-12-26"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "the hill's own trail map of 2024 (www.hilltopskiarea.org, file hilltop_trailmap_final_2024_web-1.jpg, read 2026-12-26)",
+  "fetched": "2026-12-26"
+ },
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "USGS 3DEP elevation (public domain) (10 m national model 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "naip"
+ },
+ "hand_check": {
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-s.md."
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

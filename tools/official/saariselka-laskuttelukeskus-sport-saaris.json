@@ -1,6 +1,6 @@
 {
- "source": "skimap.org trail map",
- "fetched": "2026-12-15",
+ "source": "Ski Saariselkä slope list and slope map 2025 (skisaariselka.com/slopes/), compared run by run 2026-12-23: numbered slopes with a level; all agree or ours is harder. First read from: skimap.org trail map",
+ "fetched": "2026-12-23",
  "runs": {
   "10 - 1200 m – helppo": 1,
   "11 – 1600 m – helppo": 1,
@@ -8,12 +8,32 @@
   "13 – 900 m – FIS Kilparinne – keskivaikea": 2,
   "14* – 950 m – IisakkiPark – keskivaikea": 2,
   "15* – 1100 m – helppo": 1,
-  "20* – 100 m – erittäin helppo": 0,
   "4 – 1200 m – helppo": 1,
   "6 - 1100 m – KaamosPark – keskivaikea": 2,
   "7 – 1500 m – helppo reitti alas": 1,
   "8 - 1300 m – vaativa": 3,
-  "9 -1200 m - vaativa": 3
+  "9 -1200 m - vaativa": 3,
+  "22 – 1300 m – helppo": 1,
+  "17* – 300 m – helppo": 1,
+  "16* – 350 m – MINI SkiCross – helppo": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "kept_note": "2026-12-23: slopes 6, 8 and 9 have a blue upper part on the map and 19 is green (our run of that name is 16). 6 is cut in the corrected copy of 2026-12-26. 8 and 9 turn from blue to black (two levels) and the list rates both black, so they stay black all the way.",
+ "way_ratings": {
+  "18642793": 1,
+  "20018642793": 2
+ },
+ "changes": [
+  {
+   "run": "6 (upper part)",
+   "way": "18642793",
+   "from": 2,
+   "to": 1,
+   "source": "Ski Saariselkä slope map 2025 (skisaariselka.com/slopes/): 6 is blue down to where 7 turns off, red below; the resort's list also rates 7, the 1500 m way down that begins on this part, easy",
+   "date": "2026-12-23",
+   "method": "Read twice on the resort's own map, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. Cut in the corrected copy of 2026-12-26, right at the turn-off; steepest 30 m of the blue part: 11.6 degrees."
+  }
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 237491015 is the end of the blue 22, 1117496254 probably the blue 17, 237491016 probably the skicross line 16",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own slope map 2025 and its slope list (skisaariselka.com/slopes/, read 2026-12-26); every level is the same or harder on ours. 6 is cut where 7 turns off: blue above, red below. Two short runs, green until now, are the blue 22 and 17. Not on ours: 18, 19, 20, 23, 24 and most of 17 and 22. The number of the ski patrol is in src/emergency.json"
 }

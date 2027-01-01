@@ -40,9 +40,21 @@
   "1m": 100.0
  },
  "isolated_lifts": [
-  "Tubing Carpet Lift"
+  "Tubing Carpet"
  ],
  "isolated_notes": {
-  "Tubing Carpet Lift": "rule: tubing or sledding lift"
- }
+  "Tubing Carpet": "rule: tubing or sledding lift"
+ },
+ "rename": {
+  "Paddy Wagon": "Paddy's Quad",
+  "Carpet #1": "Learning Carpet #1",
+  "Carpet #2": "Learning Carpet #2",
+  "Carpet #3": "Learning Carpet #3",
+  "Carpet #4": "Learning Carpet #4",
+  "Tubing Carpet Lift": "Tubing Carpet"
+ },
+ "drop_ways": {
+  "255836217": "Tubing Carpet: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released"
+ },
+ "shift_note": "no shift_m: the [-12, 3] metres east and north set in 2026-11 or 2026-12 were wrong (the test only compared light with dark ground). OpenStreetMap's own place fits the 1 m laser ground and the stored tree cover (tools/tree_offset.py), 2026-12-27, tools/bulk/us-map-shifts.md"
 }

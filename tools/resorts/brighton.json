@@ -13,7 +13,8 @@
   137706712,
   137706713,
   137706718,
-  1304551701
+  1304551701,
+  618578232
  ],
  "osm_bbox": [
   -111.6097,
@@ -42,7 +43,9 @@
  },
  "rename": {
   "Devil's Drop": "Devil's Dip",
-  "My oh My": "My-O-My"
+  "My oh My": "My-O-My",
+  "Lone Star": "Lonestar",
+  "Deer Park": "Pick Em Up"
  },
  "links": [
   [
@@ -53,5 +56,241 @@
  ],
  "links_notes": {
   "Milly Express (top) -> trail:Solbright": "2026-11-24: Sol-Bright leaves from the top of the Milly Express towards Solitude (the trail map draws it from the Milly summit); OpenStreetMap's line starts a few hundred metres west of the lift top"
- }
+ },
+ "include_ways_note": "618578232 is Sol-Bright (Solbright), which Brighton's trail map draws from the Milly summit towards Solitude; OpenStreetMap now has most of it inside Solitude's outline (2026-12-20), so it is named here to stay on Brighton's map too.",
+ "way_names": {
+  "422672291": "Great Western",
+  "1305299819": "Diagonal Chute",
+  "1305308277": "State Street",
+  "422522331": "Explorer Main",
+  "422522332": "Simon's Way",
+  "1047704551": "Elk Park Access"
+ },
+ "way_names_note": "2026-12-20, from the resort's 2025-26 trail map against the aerial photos: 422672291 is the unnamed blue from the Desperado, Silver Spur and Elk Park Ridge meeting point to the Great Western base (Great Western on the map); 1305299819 is the short chute OpenStreetMap draws from Scree Slope across to Lone Pine, where the map prints Diagonal Chute between Scree Chute and Randy's Chute; 1305308277 is the green from the foot of Backdoor and Backbone down to Main Street, State Street on the map; 422522331 and 422522332 are the two greens beside the Explorer lift, which the map draws without names: the resort's list has Explorer Main and Simon's Way, both green, under Explorer, and which of the two is which is a guess. 1047704551 is the first 15 m of the same track at the Great Western Express top, named with the rest of Elk Park Access (split_ways).",
+ "split_ways": {
+  "422522333": [
+   [-111.575502, 40.594826],
+   "",
+   "Old Western"
+  ],
+  "422522341": [
+   [-111.569645, 40.587082],
+   "",
+   "Great Divide"
+  ],
+  "422522337": [
+   [-111.581459, 40.592688],
+   "",
+   "Mary Main"
+  ],
+  "422678579": [
+   [-111.59213, 40.594565],
+   "",
+   "Scree Chute"
+  ],
+  "422678580": [
+   [-111.594365, 40.593851],
+   "",
+   "Randy's Chute"
+  ],
+  "1305308310": [
+   [-111.588666, 40.599656],
+   "",
+   "Slalom Hill"
+  ],
+  "1305318974": [
+   [-111.590645, 40.597933],
+   "",
+   "Waterfall"
+  ],
+  "1072084911": [
+   [-111.562234, 40.590882],
+   "Elk Park Access",
+   ""
+  ]
+ },
+ "split_ways_note": "2026-12-20, from the resort's 2025-26 trail map against the aerial photos: Thor below the Snake Creek base is Old Western; OpenStreetMap's Pioneer runs on past the start of Lower Pioneer as Great Divide; Lower Pacific Highway's lower part is Mary Main; Scree Slope below the double diamond where Diagonal Chute leaves it is Scree Chute; Lone Pine below its double diamond (about 275 m down) is Randy's Chute; Easy Out from where Christy Bowl joins it down to the base is labelled Slalom Hill; Main Street past the Canyon junction, where it turns down toward the base, is Waterfall. OpenStreetMap's Western Trail from the Great Western Express top to the top of Rein's Run is Elk Park Access on the map, which prints Western Trail only past that point.",
+ "extra_trails": [
+  {
+   "name": "Clark's Roost",
+   "pts": [
+    [-111.562411, 40.589577],
+    [-111.563293, 40.589719],
+    [-111.564023, 40.589996],
+    [-111.564843, 40.590308],
+    [-111.565737, 40.590502]
+   ],
+   "why": "approximate (2026-12-20, traced from the 2025-26 trail map, NAIP aerial photos and the terrain): between Rein's Run and True Grit on the 2025-26 trail map, from Western Trail down the open cliff band to Lonestar"
+  },
+  {
+   "name": "Sawbuck",
+   "pts": [
+    [-111.570099, 40.583729],
+    [-111.570532, 40.584204],
+    [-111.570917, 40.584642],
+    [-111.571302, 40.585008],
+    [-111.571879, 40.585212]
+   ],
+   "why": "approximate (2026-12-20, traced from the 2025-26 trail map, NAIP aerial photos and the terrain): double-diamond trees between Doyle's Dive and Thunder Road below the Snake Creek Express top (trail map label and symbol); from Doyle's Dive to Thunder Road"
+  },
+  {
+   "name": "Snake Bowl",
+   "pts": [
+    [-111.569858, 40.58329],
+    [-111.570628, 40.583071],
+    [-111.571398, 40.58302],
+    [-111.572072, 40.5834],
+    [-111.572745, 40.583765],
+    [-111.572841, 40.583897]
+   ],
+   "why": "approximate (2026-12-20, traced from the 2025-26 trail map, NAIP aerial photos and the terrain): the open bowl under Preston Peak between the Snake Creek Express top and Thunder Road (named on the trail map, no run line); along the ridge from the Snake Creek Express top, then down the bowl's middle to Thunder Road"
+  },
+  {
+   "name": "Chicken Out",
+   "pts": [
+    [-111.569678, 40.587323],
+    [-111.569374, 40.587715],
+    [-111.569009, 40.588177],
+    [-111.568705, 40.588592],
+    [-111.568492, 40.588915]
+   ],
+   "why": "approximate (2026-12-20, traced from the 2025-26 trail map, NAIP aerial photos and the terrain): the short connector from the top of Lower Pioneer (OpenStreetMap's second Pioneer way) across to Sunshine, as the trail map draws it"
+  },
+  {
+   "name": "Boundary Chute",
+   "pts": [
+    [-111.576064, 40.599329],
+    [-111.576979, 40.599531],
+    [-111.578043, 40.599692],
+    [-111.579213, 40.599813],
+    [-111.580383, 40.59987],
+    [-111.58134, 40.599789],
+    [-111.581926, 40.599628]
+   ],
+   "why": "approximate (2026-12-20, traced from the 2025-26 trail map, NAIP aerial photos and the terrain): leaves Elk Park Ridge and runs along the ski area boundary on the outer side of the Great Western Express to its base, as the trail map draws it"
+  },
+  {
+   "name": "SS Traverse",
+   "pts": [
+    [-111.578322, 40.590982],
+    [-111.578618, 40.591621],
+    [-111.579001, 40.592414],
+    [-111.579553, 40.593125],
+    [-111.579803, 40.593591],
+    [-111.579926, 40.593922]
+   ],
+   "why": "approximate (2026-12-20, traced from the 2025-26 trail map, NAIP aerial photos and the terrain): down the east side of the Majestic lift from its top to Powder Alley (trail map: SS Traverse between the lift and Short Shot)"
+  },
+  {
+   "name": "Short Shot",
+   "pts": [
+    [-111.577229, 40.591317],
+    [-111.577642, 40.592096],
+    [-111.578124, 40.59284],
+    [-111.57854, 40.593421],
+    [-111.578889, 40.593839]
+   ],
+   "why": "approximate (2026-12-20, traced from the 2025-26 trail map, NAIP aerial photos and the terrain): between Powder Alley and Hawkeye in the upper half of the Majestic lift, from Hawkeye's top (trail map order: Hawkeye, JB's, Powder Alley, Short Shot, SS Traverse, Majestic)"
+  },
+  {
+   "name": "JBs",
+   "pts": [
+    [-111.578889, 40.593839],
+    [-111.578773, 40.594287],
+    [-111.578608, 40.594759]
+   ],
+   "why": "approximate (2026-12-20, traced from the 2025-26 trail map, NAIP aerial photos and the terrain): from the bottom of Short Shot across to Hawkeye (trail map)"
+  },
+  {
+   "name": "Shoulder",
+   "pts": [
+    [-111.57833, 40.590488],
+    [-111.579294, 40.590803],
+    [-111.58005, 40.591121],
+    [-111.580695, 40.591591]
+   ],
+   "why": "approximate (2026-12-20, traced from the 2025-26 trail map, NAIP aerial photos and the terrain): from the Majestic top across below Face to the Crest lift line (trail map: Shoulder, black diamond symbol, rated blue on the resort's list)"
+  },
+  {
+   "name": "2nd Face",
+   "pts": [
+    [-111.58005, 40.591121],
+    [-111.580366, 40.59175],
+    [-111.580799, 40.592519],
+    [-111.581301, 40.593254],
+    [-111.581611, 40.593691]
+   ],
+   "why": "approximate (2026-12-20, traced from the 2025-26 trail map, NAIP aerial photos and the terrain): leaves Shoulder and runs down between Face and the Crest lift line (trail map)"
+  },
+  {
+   "name": "Zane's",
+   "pts": [
+    [-111.581611, 40.593691],
+    [-111.582041, 40.593971],
+    [-111.582482, 40.594247]
+   ],
+   "why": "approximate (2026-12-20, traced from the 2025-26 trail map, NAIP aerial photos and the terrain): from the bottom of 2nd Face down to the Crest lift line run (trail map)"
+  },
+  {
+   "name": "Majestic Main",
+   "pts": [
+    [-111.580873, 40.593462],
+    [-111.58149, 40.593848],
+    [-111.582063, 40.59445],
+    [-111.582529, 40.595007],
+    [-111.582859, 40.595434]
+   ],
+   "why": "approximate (2026-12-20, traced from the 2025-26 trail map, NAIP aerial photos and the terrain): leaves Face and runs down the west side of the Majestic lift to Lower Majestic (trail map)"
+  },
+  {
+   "name": "Milly Bowl",
+   "pts": [
+    [-111.597137, 40.593764],
+    [-111.596711, 40.593457],
+    [-111.596306, 40.59319],
+    [-111.59588, 40.592948],
+    [-111.595241, 40.592843],
+    [-111.594762, 40.59315],
+    [-111.594496, 40.593554],
+    [-111.594368, 40.593853]
+   ],
+   "why": "approximate (2026-12-20, traced from the 2025-26 trail map, NAIP aerial photos and the terrain): the open bowl below the Milly Express top between Scree Slope and Lone Pine, named on the 2025-26 trail map; drawn down the middle of the bowl in the aerial photos to Lone Pine above Randy's Chute"
+  },
+  {
+   "name": "Spaghetti",
+   "pts": [
+    [-111.593134, 40.600019],
+    [-111.592579, 40.599892],
+    [-111.592047, 40.599731],
+    [-111.591439, 40.599546],
+    [-111.5908, 40.599454]
+   ],
+   "why": "approximate (2026-12-20, traced from the 2025-26 trail map, NAIP aerial photos and the terrain): named with a black diamond on the 2025-26 trail map in the trees between Exhibition and Easy Out, beside a cliff area; drawn across the steep treed pitch (about 27 degrees in the terrain) from the upper Easy Out to its lower turn",
+   "glade": true
+  },
+  {
+   "name": "Boll Weevil",
+   "pts": [
+    [-111.592807, 40.599062],
+    [-111.592199, 40.598808],
+    [-111.591591, 40.598623],
+    [-111.591059, 40.598548],
+    [-111.590587, 40.598577]
+   ],
+   "why": "approximate (2026-12-20, traced from the 2025-26 trail map, NAIP aerial photos and the terrain): named with a black diamond on the 2025-26 trail map in the trees between Exhibition and Waterfall; drawn through the trees between the two in the aerial photos",
+   "glade": true
+  },
+  {
+   "name": "Captain Hook",
+   "pts": [
+    [-111.590002, 40.599488],
+    [-111.589766, 40.599835],
+    [-111.589462, 40.600181],
+    [-111.589158, 40.600412],
+    [-111.588999, 40.600533]
+   ],
+   "why": "approximate (2026-12-20, traced from the 2025-26 trail map, NAIP aerial photos and the terrain): named with a double diamond on the 2025-26 trail map in the trees below Easy Out, toward Evergreen; drawn down the steepest treed pitch there (about 26 degrees in the terrain) from Easy Out to Evergreen",
+   "glade": true
+  }
+ ]
 }

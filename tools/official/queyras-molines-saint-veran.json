@@ -1,10 +1,11 @@
 {
- "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15; re-checked 2026-12-22 against the piste map on the Queyras tourist office's own Molines - Saint-Véran page (lequeyras.com, image plan-des-pistes-ski-alpin-molines-st-veran-queyras.jpg uploaded 2026-10, season 18/12/2026 to 21/03/2027), whose labels are printed in each run's colour",
+ "fetched": "2026-12-22",
  "runs": {
   "Barrigart": 2,
   "Bouticari Bleu": 1,
   "Bouticari Rouge": 2,
+  "Forest Bleu": 1,
   "Jonction Basse": 0,
   "L'Ousselat": 2,
   "L'inglin": 1,
@@ -30,5 +31,26 @@
   "Les lampions": 1,
   "Pré Méan": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "notes": [
+  "2026-12-22: every run above has the same colour on the 2026-27 map; 'Forest bleu' (blue, the Saint-Véran beginner area link) added. The resort's interactive map and snow bulletin are on Lumiplan/Lumiplay hosts and were not read. OSM's Bouticari Vert, L'Arbre and Les Rhodos are not on this map; only one resort source was read, so they are not hidden (left for the owner's two-source check).",
+  "2026-12-23: Forest bleu was drawn as the green end of Bouticari Vert (way 426725639); it is now its own run, way 20426725639 (split_ways in the config). The part above the cut is the thick green line of the map."
+ ],
+ "changes": [
+  {
+   "run": "Forest Bleu",
+   "way": "20426725639",
+   "from": 0,
+   "to": 1,
+   "source": "the Queyras ski areas' own folded piste map (4 areas, page 2, Saint-Véran inset) and the 2026-27 piste map on lequeyras.com",
+   "date": "2026-12-23",
+   "method": "lower part of way 426725639 (OpenStreetMap: Bouticari Vert), cut at the junction by the Cassettes base; blue line with its own label",
+   "second_read": {
+    "to": 1,
+    "by": "independent reader given only an unlabelled plan and the map picture",
+    "date": "2026-12-23"
+   }
+  }
+ ],
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map (woody.cloudly.space, linked from lequeyras.com, read 2026-12-26); every level is the same or harder on ours. Its site prints no rescue number"
 }

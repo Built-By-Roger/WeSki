@@ -38,5 +38,8 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "drop_ways": {
+  "893821930": "chairlift whose own name in OpenStreetMap says \"For training only. Not open to the public\" (训练专用不对外); directions sent skiers up it (#662)"
  }
 }

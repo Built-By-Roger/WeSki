@@ -44,5 +44,29 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "lift_unloading": {
+  "37600620": {
+   "at": [
+    13.589591,
+    47.36303
+   ],
+   "end": true,
+   "why": "its only onward run (Muldenliftabfahrt) starts on the lift's line 41 m before the end wheel; read from the lines only, not from the resort's map"
+  },
+  "37600634": {
+   "at": [
+    13.589591,
+    47.36303
+   ],
+   "end": true,
+   "why": "its only onward run (Muldenliftabfahrt) starts on the lift's line 41 m before the end wheel; read from the lines only, not from the resort's map"
+  }
+ },
+ "two_way_lifts": ["37600517"],
+ "two_way_lifts_note": "reiteralm.at, winter hiking ticket for the Silver Jet: 'One ascent and one descent per day'; read 2026-12-24",
+ "way_names": {
+  "91236007": "Almweg"
+ },
+ "way_names_note": "12 Almweg by its number on the resort's own piste panorama (www.reiteralm.at, read 2026-12-26), two readings agree"
 }

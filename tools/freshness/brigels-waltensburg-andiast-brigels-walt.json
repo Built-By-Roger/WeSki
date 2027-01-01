@@ -1,0 +1,34 @@
+{
+ "id": "brigels-waltensburg-andiast-brigels-walt",
+ "name": "Brigels-Waltensburg-Andiast, Brigels-Waltenburg-Andiast, Breil-Vuorz-Andiast",
+ "trail_map": {
+  "season": "2025-26",
+  "year": 2025,
+  "source": "Bergbahnen Brigels Waltensburg Andiast piste report on SISControl (siscontrol.ch/report/brigels, embedded in brigels-bergbahnen.ch/offene-anlagen, rendered in headless Chromium on 2026-12-22): piste number, name and difficulty icon (leicht, mittel, schwer); valley runs 1 and 20 carry no difficulty t",
+  "url": "https://www.brigels-bergbahnen.ch/sites/default/files/2025-09/nurplan.jpg",
+  "skimap_area": "1018",
+  "skimap_map": null,
+  "read_on": "2026-12-22"
+ },
+ "feed": [],
+ "ratings": {
+  "fetched": "2026-12-22",
+  "source": "Bergbahnen Brigels Waltensburg Andiast piste report on SISControl (siscontrol.ch/report/brigels, embedded in brigels-bergbahnen.ch/offene-anlagen, rendered in headless Chromium on 2026-12-22): piste number, name and difficulty icon (leicht, mittel, schwer); valley runs 1 and 20 carry no difficulty t"
+ },
+ "osm": {
+  "built": "2026-12-22"
+ },
+ "terrain": {
+  "source": "swisstopo swissALTI3D 2 m (other 100%)"
+ },
+ "aerial": {
+  "date": "2026-12-22",
+  "source": "swiss"
+ },
+ "hand_check": {
+  "date": "2026-12-22",
+  "note": "json only: first official list, from the resort's piste report (SISControl); Parli to red at the next rebuild; index stays unchecked until a rebuild"
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

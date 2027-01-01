@@ -1,0 +1,138 @@
+{
+ "source": "the resort's own live piste list with difficulty colours (pontedilegnotonale.com/it/ponte-di-legno-tonale-sci/piste/, Temù, Ponte di Legno, Passo Tonale and Ghiacciaio Presena sections, 46 runs, read 2026-12-22); checked run by run against the piste table of the 2026-27 Pontedilegno-Tonale trail map (skimap.org map 49726, Litografica Saturnia, dated 10/26)",
+ "fetched": "2026-12-22",
+ "runs": {
+  "Alpe Alta": 2,
+  "Alpino": 2,
+  "Angelo": 2,
+  "Bleis": 2,
+  "Cadì Carosello": 3,
+  "Cadì Carosello I": 3,
+  "Cadì Sit": 2,
+  "Campo Scuola Cida": 1,
+  "Casola I": 2,
+  "Casola II": 3,
+  "Casola Skiweg": 1,
+  "Cinque Dossi": 2,
+  "Contrabbandieri": 2,
+  "Corno d'Aola": 3,
+  "Doss delle Pertiche": 2,
+  "Ghiacciaio Presena": 3,
+  "Giuliana": 2,
+  "La Croce": 2,
+  "Paradiso": 3,
+  "Pegrà": 2,
+  "Presanella": 1,
+  "Presanella I": 1,
+  "Presena Paradiso": 2,
+  "Roccolo Sartori": 2,
+  "Roccolo Ventura I": 2,
+  "Roccolo Ventura II": 2,
+  "San Bartolomeo": 1,
+  "Santa Giulia": 2,
+  "Scoiattolo": 1,
+  "Serodine Gara": 2,
+  "Serodine I": 2,
+  "Serodine II": 2,
+  "Temù": 3,
+  "Tonale Occidentale": 2,
+  "Tonalina": 1,
+  "Tre Larici": 1,
+  "Valbiolo": 1,
+  "Valbione I": 2,
+  "Valbione II": 2,
+  "Valena": 1,
+  "Valena I": 1,
+  "Variante Corno d'Aola": 3,
+  "Variante Paradiso": 2,
+  "Variante Presena Paradiso": 1,
+  "Vittoria": 2,
+  "Vittoria I": 2
+ },
+ "scheme": "colour",
+ "changes": [
+  {
+   "run": "Vittoria I",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's live piste list, pontedilegnotonale.com/it/ponte-di-legno-tonale-sci/piste/ (2026-12-22): red; the 2026-27 Pontedilegno-Tonale trail map (skimap.org map 49726): 29A Vittoria I blue (and 29 Vittoria red, where the live list has Vittoria blue)",
+   "date": "2026-12-22",
+   "method": "the two current resort sources swap the two Vittoria runs, so both get the harder rating, red"
+  },
+  {
+   "run": "Variante Presena Paradiso",
+   "from": 1,
+   "to": 0,
+   "source": "the resort's live piste list, pontedilegnotonale.com/it/ponte-di-legno-tonale-sci/piste/ (2026-12-22) and the 2026-27 Pontedilegno-Tonale trail map (skimap.org map 49726): 40 Variante Presena Paradiso blue, 39 Presena Paradiso red",
+   "date": "2026-12-22",
+   "method": "no line is made easier: the red line OpenStreetMap called Variante Presena Paradiso carries ref 39 and is now named Presena Paradiso and stays red; the Variante's own lines were blue already"
+  }
+ ],
+ "lifts": [
+  "Roccolo Ventura",
+  "La Croce",
+  "Santa Giulia",
+  "Doss delle Pertiche",
+  "Casola",
+  "Valbione",
+  "Corno d'Aola-Angelo",
+  "Campo Scuola Cida",
+  "Sozzine",
+  "Ponte di Legno - Stazione intermedia (Colonia Vigili)",
+  "Stazione intermedia (Colonia Vigili) - Tonale",
+  "Nigritella",
+  "Bleis",
+  "Tre Larici",
+  "Serodine",
+  "Cadì Sit",
+  "Scoiattolo",
+  "Presanella",
+  "Vittoria",
+  "Tubbo",
+  "Alpe Alta",
+  "Valena",
+  "Valbiolo",
+  "Tonale occidentale",
+  "Contrabbandieri",
+  "Paradiso",
+  "Discovery",
+  "Atlantis",
+  "Presena"
+ ],
+ "lifts_source": "the resort's live lift list (pontedilegnotonale.com/it/ponte-di-legno-tonale-sci/impianti/, 29 lifts, read 2026-12-22), the same 29 as the lift table of the 2026-27 Pontedilegno-Tonale trail map (skimap.org map 49726, Litografica Saturnia, dated 10/26) (6 gondolas, 17 chairs, 2 drag lifts, 4 carpets). OpenStreetMap's lift names are mapped to these with way_names in the resort config",
+ "notes": {
+  "Presena Paradiso": "OpenStreetMap has its line (ref 39, red) under the name Variante Presena Paradiso; named per way with way_names. The short (40) piece at the bottom of the Variante is part of 40 Variante Presena Paradiso (blue)",
+  "Vittoria I": "OpenStreetMap maps 29 and 29A as two Vittoria lines from the Vittoria chair top: the easier one (blue in OpenStreetMap and on the trail map) is named Vittoria I with way_names. Both are rated red",
+  "Valena I": "OpenStreetMap maps 33 and 33A as two Valena lines from the Valena chair top; one is named Valena I with way_names. Both are blue on both resort sources, so which is which does not change a rating",
+  "Cadì Carosello I": "OpenStreetMap maps 32 and 32A (new for 2026-27) as two Cadì Carosello lines from the Alpe Alta top; the one starting further east is named Cadì Carosello I. Both are black",
+  "Serodine Gara": "25A, the race course on the Serodine slope beside Serodine I and II (red, same top and bottom): not drawn, it has no line of its own in OpenStreetMap and runs on the same slope as the drawn Serodine runs",
+  "Presanella I": "28A, a second line beside Presanella on the short slope served by the Presanella drag lift (blue, same top and bottom): not drawn, no line of its own in OpenStreetMap",
+  "San Bartolomeo": "34A, a blue run of 950 m from the Valbiolo side down to Ospizio San Bartolomeo at the west end of Passo Tonale: not drawn, OpenStreetMap has no line for it and the trail map is too small there to draw it from",
+  "Paradiso": "the Paradiso gondola is new for 2026-27 (1875 to 2585 m, 1881 m long); OpenStreetMap's line (1854 to 2583 m) follows the old cable car on the same route",
+  "Valbiolo": "the Valbiolo gondola is new for 2026-27; OpenStreetMap's Valbiolo line has the same ends",
+  "Corno d'Aola": "black on the 2026-27 Pontedilegno-Tonale trail map (skimap.org map 49726) and in OpenStreetMap; the live list shows blue. The two resort sources disagree, so the harder rating, black, is kept"
+ },
+ "hide": {
+  "Magic carpet": {
+   "reason": "a 45 m carpet at 2233 m by the Tonale Occidentale chair, mapped in OpenStreetMap without a name; the resort lists only the four carpets Campo Scuola Cida, Tubbo, Discovery and Atlantis, all down in the villages",
+   "sources": [
+    "the resort's live lift list, pontedilegnotonale.com/it/ponte-di-legno-tonale-sci/impianti/, 2026-12-22",
+    "the lift table of the 2026-27 Pontedilegno-Tonale trail map (skimap.org map 49726, Litografica Saturnia, dated 10/26)"
+   ],
+   "kind": "not_on_map"
+  }
+ },
+ "way_ratings": {
+  "1359790204": 4
+ },
+ "way_ratings_note": "1359790204: an 86 m steep piece beside Pegrà (ref 17), tagged expert in OpenStreetMap (2025-02-14) and shown yellow, the hardest sign, on the live map. Both resort sources rate Pegrà red, but it is not clear that this short piece is part of the official line, so it keeps the live map's harder sign.",
+ "lifts_explained": {
+  "Tubbo": "a 150 m carpet in the Passo Tonale village beginner area: not in OpenStreetMap, not drawn",
+  "Discovery": "a 105 m carpet (new for 2026-27) in the Passo Tonale beginner area: not in OpenStreetMap, not drawn",
+  "Atlantis": "an 80 m carpet in the Passo Tonale beginner area: not in OpenStreetMap, not drawn"
+ },
+ "map_names": {
+  "(40) Presena Paradiso": "Variante Presena Paradiso"
+ },
+ "map_names_note": "OpenStreetMap's 34 m piece 1143699300 is labelled (40). 40 is Variante Presena Paradiso, blue on the resort's live list and on the 2026-27 trail map; 39 Presena Paradiso is the red one. Blue is right, on purpose."
+}

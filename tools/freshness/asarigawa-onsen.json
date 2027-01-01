@@ -1,0 +1,34 @@
+{
+ "id": "asarigawa-onsen",
+ "name": "Asarigawa Onsen",
+ "trail_map": {
+  "season": null,
+  "year": null,
+  "source": "the resort's own course list and map of 2026-11-16",
+  "url": "https://asari-ski.com/slopes/",
+  "skimap_area": "1309",
+  "skimap_map": null,
+  "read_on": "2026-12-27"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "asarigawa-onsen trail map (skimap.org), symbols read by hand; Japanese scheme",
+  "fetched": "2026-12-15"
+ },
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "GSI Japan 5 m DEM (other 100%)"
+ },
+ "aerial": {
+  "date": "2026-12-28",
+  "source": "gsi"
+ },
+ "hand_check": {
+  "date": "2026-12-27",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-world-3.md."
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

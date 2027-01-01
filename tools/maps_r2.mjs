@@ -10,21 +10,20 @@
 //   node tools/maps_r2.mjs drop                   delete the local copies of R2 resorts, and of resorts no longer in r2.json (before the app build in CI)
 //   node tools/maps_r2.mjs status                 which resorts are in R2 and which are on disk
 //
-// The upload is the same split the app build makes: the routing graph goes into graph.json (served only with a
-// pass), the rest of resort.json stays public. Files whose content is already in R2 are not sent again (saves the
+// The upload is the same split the app build makes: the routing graph goes into graph.json, a file of
+// its own, and the rest stays in resort.json. Files whose content is already in R2 are not sent again (saves the
 // free allowance of writes). Uses Cloudflare's REST API with curl: in a cloud session the token is a network secret
 // the proxy adds; in GitHub Actions it comes from CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID.
-import { execFile, execFileSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync, appendFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { promisify } from 'node:util';
+import { API, curl, list } from './r2_api.mjs';
 import { packResort, isPackedCopy } from './heights_pack.mjs';
 import { splitGraph, joinGraph } from './graph_split.mjs';
-import { pullReason, shouldPull, savedState, staleFolders, groupById } from './r2_fresh.mjs';
+import { pullReason, shouldPull, savedState, staleFolders, groupById, olderThanLive } from './r2_fresh.mjs';
 
-const run = promisify(execFile);
 const DATA = 'public/data';
 const LIST = join(DATA, 'r2.json');
 const KEEP = ['jay-peak']; // the unit tests load it: stays in git
@@ -37,36 +36,6 @@ const md5 = (buf) => createHash('md5').update(buf).digest('hex');
 const packedKey = (id, f, bin) => `data/${id}/${f.replace(/\.z16$/, `.${md5(readFileSync(bin)).slice(0, 12)}.z16`)}`;
 const TYPE = (f) => (f.endsWith('.json') ? 'application/json' : 'application/octet-stream');
 const cfg = JSON.parse(readFileSync(LIST, 'utf8'));
-const TOKEN = process.env.CLOUDFLARE_API_TOKEN || 'placeholder-the-proxy-adds-the-real-token';
-const AUTH = ['-H', `Authorization: Bearer ${TOKEN}`, '-A', 'weski-build'];
-// looked up only when the API is used (drop and status work offline)
-let api;
-const API = () => (api ||= `https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID ||
-  JSON.parse(execFileSync('curl', ['-s', ...AUTH, 'https://api.cloudflare.com/client/v4/accounts']).toString()).result[0].id
-}/r2/buckets/${cfg.bucket}/objects`);
-
-// Cloudflare's API limits how many requests one token may make in five minutes (shared by every CI run using it):
-// over it, it answers 429 or error code 971 ("please wait"). Those are retried with much longer waits.
-const RATE_LIMITED = /"code":\s*971|\b429\b|rate.?limit/i;
-
-async function curl(args, tries = 4) {
-  for (let k = 1; ; k++) {
-    try {
-      return (await run('curl', ['-s', '--fail-with-body', ...AUTH, ...args], { maxBuffer: 1 << 26 })).stdout;
-    } catch (e) {
-      // a download (-o file) writes Cloudflare's error answer into that file, not to stdout: read it from there too
-      const out = args.indexOf('-o');
-      let saved = '';
-      if (out >= 0) try { saved = readFileSync(args[out + 1], 'utf8').slice(0, 2000); } catch { /* no file */ }
-      // a 429 can come with an empty body: curl then only says exit code 22 (HTTP error) with nothing written
-      const limited = RATE_LIMITED.test(`${e.stdout || ''} ${e.message || ''} ${saved}`) || (e.code === 22 && !e.stdout && !saved.trim());
-      if (k >= (limited ? Math.max(tries, 10) : tries)) throw new Error(`curl ${args.at(-1)}: ${e.stdout || saved || e.message}`.slice(0, 400), { cause: e });
-      // rate limit: 20 s, 40 s, 60 s ... about 15 minutes in all (with jitter, so parallel downloads do not all retry together)
-      await new Promise((r) => setTimeout(r, limited ? 20000 * k + Math.random() * 10000 : 3000 * k));
-    }
-  }
-}
-
 /** Run jobs a few at a time. */
 async function pool(jobs, n = 6) {
   const out = [];
@@ -75,16 +44,6 @@ async function pool(jobs, n = 6) {
   return out;
 }
 
-async function list(prefix) {
-  const out = {};
-  let cursor = '';
-  do {
-    const j = JSON.parse(await curl([`${API()}?prefix=${encodeURIComponent(prefix)}&per_page=1000${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`]));
-    for (const o of j.result || []) out[o.key] = o.etag;
-    cursor = j.result_info?.is_truncated ? j.result_info.cursor : '';
-  } while (cursor);
-  return out;
-}
 const etags = (id) => list(`data/${id}/`);
 const localSums = (dir) => Object.fromEntries([...FILES, ...OPTIONAL, ...PACKED].filter((f) => existsSync(join(dir, f))).map((f) => [f, md5(readFileSync(join(dir, f)))]));
 const readState = (id) => { try { return JSON.parse(readFileSync(join(DATA, id, STATE), 'utf8')); } catch { return null; } };
@@ -179,14 +138,14 @@ if (cmd === 'status') {
 } else if (cmd === 'pull' && ids.length) {
   if (ids[0] === '--all') prune();
   const remote = ids[0] === '--all' ? groupById(await list('data/')) : {};
-  const kept = [];
+  const kept = [], old = [];
   const all = ids[0] !== '--all' ? ids : cfg.ids.filter((id) => {
     const why = pullReason(readState(id), remote[id] || {}, onDisk(id) ? localSums(join(DATA, id)) : null);
-    if (why === 'kept' && !process.env.CI) kept.push(id);
+    if (why === 'kept' && !process.env.CI) (olderThanLive(readState(id), remote[id] || {}) ? old : kept).push(id);
     return shouldPull(why, process.env.CI);
   });
-  if (kept.length) console.log(`${kept.length} kept as they are (built or changed on this machine, or downloaded before r2.etags.json existed; pull <id> replaces one): ${kept.join(', ')}`);
-  if (ids[0] === '--all') console.log(`${cfg.ids.length - all.length - kept.length} already up to date, ${all.length} to download`);
+  if (kept.length) console.log(`${kept.length} kept as they are (changed on this machine, the live map has not changed since; pull <id> replaces one): ${kept.join(', ')}`);
+  if (ids[0] === '--all') console.log(`${cfg.ids.length - all.length - kept.length - old.length} already up to date, ${all.length} to download`);
   // one resort that fails (an API hiccup, a rate limit while several CI runs pull at once) no longer stops the others
   let failed = [];
   await pool(all.map((id) => () => pull(id, remote[id]).catch((e) => { failed.push(id); console.error(`${id}: not downloaded (${e.message.slice(0, 200)})`); })), 4);
@@ -207,6 +166,11 @@ if (cmd === 'status') {
   }
   console.log(`${all.length - failed.length} resorts downloaded${failed.length ? `, ${failed.length} failed: ${failed.join(', ')}` : ''}`);
   if (failed.length) process.exitCode = 1;
+  // last, so nobody misses it: a check or a copy made from one of these starts from an old map
+  if (old.length) {
+    console.error(`\nWARNING: ${old.length} MAPS HERE ARE NOT TODAY'S LIVE MAPS. They were changed on this machine, so they were not replaced.\nFetch the live map with: node tools/maps_r2.mjs pull ${old.join(' ')}`);
+    process.exitCode = 1;
+  }
 } else {
   console.error('usage: node tools/maps_r2.mjs push <id...> | push --all | pull <id...> | pull --all | status');
   process.exit(1);

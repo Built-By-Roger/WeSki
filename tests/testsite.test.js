@@ -21,6 +21,8 @@ const ORIGIN = 'https://preview.test';
 
 /** An environment with every secret set; `calls` lists what reached a store, `keys` what was read from the map bucket. */
 const SIGNED = { headers: { cookie: `sw_session=${'a'.repeat(64)}` } };
+/** Signed in after "Sign out": the tester pass is off for a day, so purchases and what a pass opens are the real thing. */
+const BUYING = { headers: { cookie: `sw_session=${'a'.repeat(64)}; sw_preview_buy=1` } };
 function setup(over = {}, answers = {}) {
   const calls = [], keys = [];
   const store = (binding) => ({
@@ -107,6 +109,14 @@ describe('what the live server\'s code gets on the test site', () => {
     expect(testEnv(s.env).PADDLE_WEBHOOK_SECRET).toBeUndefined();
   });
 
+  it('Sign in with Apple and Google (#625): its own addresses answer here, with the ids and the testers-only list', () => {
+    for (const p of ['/api/auth/nonce', '/api/auth/token', '/api/auth/handoff', '/api/auth/web/apple', '/api/auth/google/return', '/api/auth/link/dismiss', '/api/auth/ways/remove']) expect(ownRoute(p)).toBe(true);
+    const e = testEnv({ TEST_EMAILS: 'Tester@Example.com', APPLE_SERVICES_ID: 'svc', GOOGLE_WEB_CLIENT_ID: 'web', BREVO_API_KEY: 'xkeysib' });
+    expect(e).toMatchObject({ APPLE_SERVICES_ID: 'svc', GOOGLE_WEB_CLIENT_ID: 'web', BREVO_API_KEY: 'xkeysib', SIGNIN_ONLY: ['tester@example.com'] });
+    expect(testEnv({ BREVO_API_KEY: 'xkeysib' }).BREVO_API_KEY).toBeUndefined(); // no testers, no email at all
+    expect(testEnv({}).SIGNIN_ONLY).toEqual([]);
+  });
+
   it('never the map bucket, the Studio key or the owner list, even if they are set', () => {
     const env = testEnv(setup({ STUDIO_GITHUB_TOKEN: 'x', COMP_EMAILS: 'x@example.com', GOOGLE_PLAY_KEY: 'x', USAGE_SECRET: 'x' }).env);
     for (const key of ['MAPS', 'STUDIO_GITHUB_TOKEN', 'COMP_EMAILS', 'GOOGLE_PLAY_KEY', 'USAGE_SECRET']) expect(env[key], key).toBeUndefined();
@@ -149,8 +159,8 @@ describe('sign-in emails', () => {
 
 describe('which server answers', () => {
   it('sign-in, groups and purchases: the test site itself', async () => {
-    const s = setup({}, { me: null, hasPass: true, netAllow: true, groupStart: { at: 1, until: 2 }, create: true }), f = outside();
-    expect(await (await s.call('/api/me', { headers: { cookie: `sw_session=${'a'.repeat(64)}` } })).json()).toEqual({ signedIn: false, paywall: true });
+    const s = setup({}, { me: null, signedIn: true, netAllow: true, groupStart: { at: 1, until: 2 }, create: true }), f = outside();
+    expect(await (await s.call('/api/me', BUYING)).json()).toEqual({ signedIn: false, paywall: true });
     expect((await (await s.post('/api/groups', {})).json()).code).toMatch(/^[A-Z2-9]{6}$/);
     expect(s.calls.map((c) => c[0])).toContain('GROUPS');
     expect(f).not.toHaveBeenCalled();
@@ -186,8 +196,10 @@ describe('which server answers', () => {
     expect(f).not.toHaveBeenCalled();
   });
 
-  it('creating a group needs a pass', async () => {
-    expect((await setup({}, { hasPass: false }).post('/api/groups', {})).status).toBe(402);
+  it('creating a group needs an account, not a pass', async () => {
+    const out = setup({}, { signedIn: false }), free = setup({}, { signedIn: true, hasPass: false, netAllow: true, groupStart: { at: 1, until: 0 }, create: true });
+    expect((await out.call('/api/groups', { method: 'POST', body: '{}', headers: { origin: ORIGIN, cookie: 'sw_preview_buy=1' } })).status).toBe(401);   // after Sign out
+    expect((await free.post('/api/groups', {})).status).toBe(200);
   });
 
   it('other reads: the live site, without the visitor\'s sign-in', async () => {
@@ -203,6 +215,8 @@ describe('which server answers', () => {
     expect(weatherRoute('GET', '/api/history/stowe')).toBe(true);
     expect(weatherRoute('POST', '/api/weather')).toBe(false);
     expect(weatherRoute('GET', '/api/resort-status')).toBe(false);
+    expect(weatherRoute('GET', '/api/lift-status/stratton')).toBe(true);   // #656: the resort's public feed only
+    expect(weatherRoute('GET', '/api/avalanche/zermatt')).toBe(true);   // #1055
     expect((await setup().call('/api/weather?lat=1')).status).toBe(400);
     expect(asked(f).some((u) => new URL(u).hostname === 'skiwithme.builtbyroger.app')).toBe(false);
     const env = weatherEnv({ MAPS: 1, ASSETS: 2, RESORTLOG: 3, IP_SALT: 'x', FORECASTHIST: 4, ACCOUNTS: 5 });
@@ -224,7 +238,7 @@ describe('which server answers', () => {
   });
 });
 
-describe('someone not signed in is a tester with a pass (owner, 2026-12-13)', () => {
+describe('everyone on the test site is a tester with a pass (owner, 2026-12-13 and 2026-12-29)', () => {
   it('/api/me says signed in with a pass, without asking the accounts', async () => {
     const s = setup();
     const me = await (await s.call('/api/me')).json();
@@ -235,10 +249,25 @@ describe('someone not signed in is a tester with a pass (owner, 2026-12-13)', ()
   it('after Sign out the phone is signed out for real, so a tester can sign in', async () => {
     const s = setup({}, { signOut: true });
     const res = await s.post('/api/auth/signout', {});
-    expect(res.headers.get('set-cookie')).toContain('sw_preview_real=1');
-    const me = await (await s.call('/api/me', { headers: { cookie: 'sw_preview_real=1' } })).json();
+    expect(res.headers.get('set-cookie')).toContain('sw_preview_buy=1');
+    const me = await (await s.call('/api/me', { headers: { cookie: 'sw_preview_buy=1' } })).json();
     expect(me.signedIn).toBe(false);
-    expect((await s.call('/data/stowe/graph.json', { headers: { cookie: 'sw_preview_real=1' } })).status).toBe(402);
+  });
+
+  it('signed in without a pass, or with a session that ended, still has the tester pass; a real pass is shown as it is', async () => {
+    const me = async (answer) => (await setup({}, { me: answer }).call('/api/me', SIGNED)).json();
+    expect(await me({ signedIn: true, email: 'tester@example.com', pass: null })).toMatchObject({ email: 'tester@example.com', pass: { active: true, comp: true } });
+    expect(await me({ signedIn: true, email: 'tester@example.com', pass: { active: true, plan: 'crew' } })).toMatchObject({ pass: { plan: 'crew' } });
+    expect(await me(null)).toMatchObject({ signedIn: true, pass: { active: true } });
+    expect(await (await setup({}, { hasPass: false }).call('/data/stowe/graph.json', SIGNED)).text()).toBe('map');
+    const buying = await (await setup({}, { me: { signedIn: true, email: 'tester@example.com', pass: null } }).call('/api/me', BUYING)).json();
+    expect(buying.pass).toBe(null);
+  });
+
+  it('a group can be created without a sign-in', async () => {
+    const res = await setup({}, { netAllow: true, signedIn: false, groupStart: { at: 1, until: 0 }, create: true }).post('/api/groups', {});
+    expect(res.status).toBe(200);
+    expect((await res.json()).code).toMatch(/^[A-Z0-9]{6}$/);
   });
 
   it('directions open without a sign-in', async () => {
@@ -254,13 +283,10 @@ describe('maps on the test site', () => {
     expect(s.keys).toEqual(['preview/data/stowe/resort.json', 'data/stowe/resort.json']);
   });
 
-  it('directions need a pass when signed in', async () => {
-    const none = setup({}, { hasPass: false });
-    expect((await none.call('/data/stowe/graph.json', SIGNED)).status).toBe(402);
-    expect(none.keys).toEqual([]);
-    const some = setup({}, { hasPass: true });
-    expect(await (await some.call('/data/stowe/graph.json', SIGNED)).text()).toBe('map');
-    expect(some.keys).toEqual(['preview/data/stowe/graph.json', 'data/stowe/graph.json']);
+  it('directions data comes the same way, also for a tester without a pass who is trying purchases', async () => {
+    const s = setup({}, { hasPass: false });
+    expect(await (await s.call('/data/stowe/graph.json', BUYING)).text()).toBe('map');
+    expect(s.keys).toEqual(['preview/data/stowe/graph.json', 'data/stowe/graph.json']);
   });
 });
 
@@ -296,10 +322,10 @@ describe('security headers (#323): the live site\'s, with the full policy enforc
     for (const path of ['/', '/stowe', '/photos/stowe.jpg', '/icons/icon-192.png', '/data/stowe/resort.json', '/missing.js']) expectHeaders(await setup().call(path), path);
   });
 
-  it('on directions refused without a pass, and on a file the browser already has', async () => {
-    const refused = await setup({}, { hasPass: false }).call('/data/stowe/graph.json', SIGNED);
-    expect(refused.status).toBe(402);
-    expectHeaders(refused, '402');
+  it('on directions data without a pass, and on a file the browser already has', async () => {
+    const graph = await setup({}, { hasPass: false }).call('/data/stowe/graph.json', BUYING);
+    expect(graph.status).toBe(200);
+    expectHeaders(graph, 'directions data');
     const kept = await setup({ ASSETS: { fetch: async () => new Response(null, { status: 304 }) } }).call('/photos/stowe.jpg');
     expect(kept.status).toBe(304);
     expectHeaders(kept, '304');
@@ -316,6 +342,19 @@ describe('security headers (#323): the live site\'s, with the full policy enforc
   it('not on other answers from /api/, as on the live site', async () => {
     outside();
     for (const path of ['/api/config', '/api/weather']) expect((await setup().call(path)).headers.has('content-security-policy'), path).toBe(false);
+  });
+
+  it('a mountain\'s public page (#1022) is made here, from the preview copy of the map first, and says TEST SITE', async () => {
+    const s = setup(), f = outside(), resort = JSON.stringify({ sources: {}, trails: [], lifts: [{ name: 'Preview Chair', kind: 'chair' }] });
+    s.env.MAPS = { get: async (key) => (key === 'preview/data/stowe/resort.json' ? { body: resort } : null) };
+    const res = await s.call('/mountains/stowe');
+    expectHeaders(res, '/mountains/stowe');
+    expect(res.headers.get('x-robots-tag')).toBe('noindex');
+    const html = await res.text();
+    expect(html).toContain('Preview Chair');
+    expect(html).toContain('TEST SITE');
+    expect((await s.call('/mountains/not-a-mountain')).status).toBe(404);
+    expect(f).not.toHaveBeenCalled();
   });
 
   it('marketing links (/get/*) run on the test site with no provider token and no live fetch', async () => {

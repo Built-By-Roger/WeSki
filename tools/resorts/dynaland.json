@@ -30,11 +30,57 @@
   "skimap": "1713",
   "web": "https://www.takasu.gr.jp/"
  },
+ "way_pts": {
+  "452698884": {
+   "pts": [
+    [136.855206, 35.995476],
+    [136.854774, 35.995462],
+    [136.854381, 35.995386],
+    [136.853642, 35.995212],
+    [136.85351, 35.995129],
+    [136.853495, 35.994973],
+    [136.853536, 35.994759],
+    [136.853591, 35.994559],
+    [136.853657, 35.994386],
+    [136.853697, 35.994186],
+    [136.853819, 35.993815],
+    [136.853745, 35.993659],
+    [136.853612, 35.993504],
+    [136.853552, 35.993335],
+    [136.853594, 35.993192],
+    [136.853823, 35.992994],
+    [136.854452, 35.992216],
+    [136.854676, 35.992027],
+    [136.855193, 35.991672],
+    [136.855437, 35.991552],
+    [136.855682, 35.991409],
+    [136.856348, 35.991419]
+   ],
+   "len": 726,
+   "why": "The connecting road lay up to 18 m inside the wood; drawn on its clearly seen road on the GSI photo of 2018 (aerial check 2026-12-27)"
+  }
+ },
  "area_name": "ダイナランドスキー場",
  "area_buffer": 300,
  "terrain_source": "GSI Japan 5 m DEM (other 100%)",
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "one_way_lifts": [
+  365228909,
+  365228911,
+  365228906,
+  365228915
+ ],
+ "one_way_lifts_note": "The resort's own questions page, https://www.dynaland.co.jp/faq/, read 2026-12-27: 全てのリフトにおいて下り線乗車はできませんのでご了承ください (nobody may ride down on any lift). OpenStreetMap has these four as oneway=no.",
+ "way_tags": {
+  "365228909": {
+   "aerialway:occupancy": "4"
+  }
+ },
+ "way_tags_note": "α Liner is one of three four-seat chairs on the same page (2026-12-27).",
+ "way_names": {
+  "452698883": "ラビットコース"
  }
 }

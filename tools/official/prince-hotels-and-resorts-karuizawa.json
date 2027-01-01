@@ -17,5 +17,6 @@
   "プリンスゲレンデ": 0,
   "林間コース": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (the course map page of princehotels.co.jp turns automated readers away); the ratings stay as they are"
 }

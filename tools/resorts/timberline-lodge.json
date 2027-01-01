@@ -40,5 +40,17 @@
  "terrain_res": 10,
  "terrain_shares": {
   "10m": 100.0
- }
+ },
+ "way_tags": {
+  "5275472": {
+   "aerialway:detachable": "yes"
+  },
+  "5280949": {
+   "aerialway:detachable": "yes"
+  },
+  "5282193": {
+   "aerialway:detachable": "yes"
+  }
+ },
+ "way_tags_note": "The resort's own conditions page gives Molly's, Stormin' Norman and Magic Mile the type \"Quad Express\" (timberlinelodge.com/conditions, read 2026-12-25): the word Express is the only sign, no ride times given"
 }

@@ -1,0 +1,34 @@
+{
+ "id": "wildcat-mountain",
+ "name": "Wildcat Mountain",
+ "trail_map": {
+  "season": null,
+  "year": 2025,
+  "source": "Wildcat Mountain trail map (James Niehues), skimap.org map 44069 (2025), read by hand from 200 dpi tiles",
+  "url": null,
+  "skimap_area": "356",
+  "skimap_map": "44069",
+  "read_on": "2026-11-24"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Wildcat Mountain trail map (James Niehues), skimap.org map 44069 (2025), read by hand from 200 dpi tiles",
+  "fetched": "2026-11-24"
+ },
+ "osm": {
+  "built": "2026-11-24"
+ },
+ "terrain": {
+  "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "naip"
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

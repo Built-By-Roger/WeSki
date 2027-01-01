@@ -1,0 +1,43 @@
+{
+ "source": "the resort's own run list and map 2026 (www.buron-familienspass.de/winterspass, pistenplan2026). Read 2026-12-23; robots.txt open",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "Blässe-Abfahrt": 3,
+  "Buron-Abfahrt": 2,
+  "Reutele-Abfahrt": 1,
+  "Schanzbach-Abfahrt": 2
+ },
+ "way_ratings": {
+  "643065891": 2,
+  "643065889": 1,
+  "643065890": 2,
+  "1355727068": 2,
+  "1355727069": 2,
+  "1355727070": 2,
+  "1355727072": 2,
+  "1355727071": 1,
+  "643065892": 3,
+  "20643065891": 2
+ },
+ "way_ratings_note": "Until 2026-12-26 our lines had no names. The list calls Buron and Schanzbach leicht bis mittelschwer and Reutele leicht; the map draws all three as leicht. The harder word is stored, so Buron and Schanzbach are red and Reutele is blue. 643065892 was the black run at the Blässe lift, which the 2026 map and list no longer have: both are hidden.",
+ "notes": "For the next rebuild: names (map: 1 Buron east, 2 Reutele at the lift, 3 Schanzbach west), Reutele to blue once named, and check whether the Blässe lift and its black run still open; the 2026 list has only the valley lift and the rope tow.",
+ "changes": [
+  {
+   "run": "Reutele-Abfahrt",
+   "way": "643065889",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own run list and 2026 map (www.buron-familienspass.de/winterspass, read 2026-12-26): Reutele-Abfahrt, leicht, in the list and on the map, where its number 2 stands on the line",
+   "date": "2026-12-26",
+   "method": "read twice, the second time blind, both sure",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: the three names as here, all sure; the Blässe lift and its run not found",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own run list and 2026 map (www.buron-familienspass.de/winterspass, read 2026-12-26). Reutele is blue now; the Blässe lift and its black run are hidden. The page's opening text still speaks of blue and black pistes. Not on ours: the Happy Schleppi. No rescue number found"
+}

@@ -1,0 +1,20 @@
+{
+ "source": "the winter brochure 2026-27 with the piste map, on www.sportbahnen-jaunpass.ch, read 2026-12-23; robots.txt open",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "254427194": 1,
+  "254427195": 1,
+  "313545905": 1,
+  "254427816": 2,
+  "313545907": 1,
+  "313545908": 3,
+  "1462899658": 1,
+  "1462899659": 1,
+  "1462899660": 1
+ },
+ "way_ratings_note": "The two runs at the Zügwegen lift are blue. At the Winteregg lift the map draws a blue, a red and, on the other side of the lift, a black run. All as on live.",
+ "changes": [],
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map (www.sportbahnen-jaunpass.ch, winter brochure 2026-27, map of 10/2026, read 2026-12-26) and its text (three blue runs at Zügwegen; one blue, one red and one black at Winteregg); every level is the same or harder on ours. 254427195, north of the Zügwegen lift, lies where the map draws a sledge run; it stays, because the text gives that lift three blue runs and the map draws only two. 1462899659 and 313545907 are not on the map. The page gives only general emergency numbers"
+}

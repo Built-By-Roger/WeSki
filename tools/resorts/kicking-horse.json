@@ -30,6 +30,8 @@
   "skimap": 40,
   "web": "https://kickinghorseresort.com/"
  },
+ "poi_names": {"Ski Patrol Dispach": "Ski Patrol Dispatch"},
+ "pois_note": "read 2026-12-26 on the live map (#837): spelling corrected: Ski Patrol Dispatch",
  "area_name": "Kicking Horse Resort",
  "area_buffer": 300,
  "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 59%, 30 m 41%)",
@@ -47,6 +49,10 @@
    "Stairway to Heaven (top)",
    "trail:Middle Ridge",
    "hike"
+  ],
+  [
+   "trail:Sliver Lining (bottom)",
+   "trail:Cloud Nine"
   ]
  ],
  "way_pts": {
@@ -114,5 +120,37 @@
    "len": 1221,
    "why": "terrain: the drawn line climbs 14 m"
   }
- }
+ },
+ "way_names": {
+  "86573429": "Downshift",
+  "86573437": "Downshift",
+  "86573438": "Gentle Ben",
+  "86573423": "Gentle Ben"
+ },
+ "way_names_note": "Kicking Horse 2026-27 trail map (KHmap26-FOLDED-MAPv2-1.pdf, 2026-12-04): Downshift (41) is the green traverse from just west of the Pioneer line east to the Catamount top, OpenStreetMap's unnamed 86573429 and 86573437; Gentle Ben (2) is the easternmost green of the learning area, curving east and back to the Jelly Bean base, OpenStreetMap's unnamed 86573438 and 86573423.",
+ "extra_trails": [
+  {
+   "name": "Sliver Lining",
+   "pts": [
+    [-117.09107, 51.27712],
+    [-117.09066, 51.27717],
+    [-117.09032, 51.2772],
+    [-117.08998, 51.27725],
+    [-117.08956, 51.27731]
+   ],
+   "why": "black (39) on the 2026-27 map, from the Stairway to Heaven top between My Blue Heaven and Cloud Nine; drawn halfway between the two. Approximate."
+  }
+ ],
+ "links_notes": {
+  "Sliver Lining": "the 2026-27 map ends Sliver Lining on Cloud Nine"
+ },
+ "way_tags": {
+  "31289084": {
+   "aerialway:detachable": "no"
+  },
+  "31289028": {
+   "aerialway:detachable": "no"
+  }
+ },
+ "way_tags_note": "Both chairs are called \"fixed grip\" (https://kickinghorseresort.com/discover-kickinghorse/mountain-stats/, read 2026-12-30). (#841)"
 }

@@ -112,7 +112,9 @@
   "Snowmaking Primary Pump House",
   "Control Building 1",
   "T11",
-  "Saw Mill Falts"
+  "Saw Mill Falts",
+  "Rocky Mountain Coaster",
+  "Copper Mountain Resort"
  ],
  "way_names": {
   "126245109": "Indian Ridge"
@@ -155,6 +157,51 @@
    ],
    "len": 691,
    "why": "naip photo: drawn 76.4 m beside the cut run"
+  },
+  "888461644": {
+   "pts": [
+    [-106.150717, 39.492866],
+    [-106.150572, 39.493102],
+    [-106.150475, 39.493261],
+    [-106.150381, 39.493506],
+    [-106.150321, 39.49367],
+    [-106.150288, 39.493931],
+    [-106.150283, 39.494108],
+    [-106.15027, 39.494376],
+    [-106.150257, 39.494561],
+    [-106.150228, 39.494842],
+    [-106.15015, 39.495115],
+    [-106.150068, 39.495296],
+    [-106.149928, 39.495555],
+    [-106.149813, 39.495711],
+    [-106.149654, 39.495946],
+    [-106.149595, 39.496113],
+    [-106.14955, 39.496376],
+    [-106.149528, 39.496557],
+    [-106.149436, 39.496831],
+    [-106.149352, 39.497003],
+    [-106.149177, 39.497245]
+   ],
+   "len": 519,
+   "why": "naip photo: drawn 16.7 m beside the cut run"
+  },
+  "1268061595": {
+   "pts": [
+    [-106.172956, 39.472254],
+    [-106.172674, 39.472415],
+    [-106.172495, 39.472533],
+    [-106.172233, 39.472726],
+    [-106.172051, 39.472851],
+    [-106.171735, 39.472978],
+    [-106.171513, 39.473046],
+    [-106.17118, 39.473141],
+    [-106.170958, 39.473204],
+    [-106.170615, 39.47327],
+    [-106.170386, 39.473313],
+    [-106.170046, 39.473377]
+   ],
+   "len": 286,
+   "why": "naip photo: drawn 10.3 m beside the cut run"
   }
  },
  "links_notes": {
@@ -166,5 +213,20 @@
   "trail:Atlantic Cornice (bottom) -> trail:Triple Zero": "2026-11-23: cornice chute ends at the top of the bowl; terrain falls straight to Triple Zero (227 m)",
   "trail:Pacific Cornice (bottom) -> trail:Spaulding Glades": "2026-11-23: cornice chute ends at the top of the bowl; terrain falls straight to Spaulding Glades (234 m)",
   "trail:So Fine (bottom) -> trail:Spaulding Glades": "2026-11-23: cornice chute ends at the top of the bowl; terrain falls straight to Spaulding Glades (220 m)"
- }
+ },
+ "two_way_lifts": [
+  "American Eagle"
+ ],
+ "two_way_lifts_note": "The resort's uphill access policy (coppercolorado.com/events-activities/uphill-access, read 2026-12-24), winter operations: 'Foot passengers are permitted to upload and download using the American Eagle gondola cabins only'; its foot passenger ticket page: 'Last download: 4:15pm'",
+ "rename": {
+  "Rug Rat": "Rugrat",
+  "Stinger": "Stinger/Tubing Hill",
+  "Slip Knot": "Slip Not"
+ },
+ "poi_kinds": {
+  "Aerie": "food"
+ },
+ "rename_note": "2026-12-24, the resort's typed trail and lift lists: 'Stinger/Tubing Hill' is the carpet of the tubing hill (10 am to 6 pm), so directions never use it; 'Slip Not' is the resort's spelling",
+ "way_tags": {"48031627": {"aerialway:occupancy": "6"}},
+ "way_tags_note": "American Eagle: 'a combination of both 6-person chairs and 8-person gondola cabins' (https://www.coppercolorado.com/sustainability-community/our-community/community-updates/new-american-eagle-chairlift/, read 2026-12-27); the smaller counts"
 }

@@ -1,6 +1,6 @@
 {
- "source": "Titus Mountain trail map 2019-27 (skimap 21543)",
- "fetched": "2026-12-14",
+ "source": "Titus Mountain trail map (titusmountain.com/trail-map, the resort's own, made 2019, still the one it publishes; skimap.org 21543 is the same map), read again 2026-12-22",
+ "fetched": "2026-12-22",
  "runs": {
   "Abby Lou Lane": 1,
   "Bark Eater": 3,
@@ -12,8 +12,9 @@
   "Devil's Delight": 2,
   "Faceoff": 2,
   "Force Five": 2,
-  "Hickory Lane": 1,
+  "Hells Kitchen": 2,
   "Hideout": 1,
+  "Huskie Lane": 1,
   "Learning Center": 0,
   "Lift Lane": 0,
   "Little Dip": 1,
@@ -26,6 +27,7 @@
   "Moon's Valley": 1,
   "Northway": 0,
   "Outer Edge": 2,
+  "Outer Outer": 3,
   "Paul's Way": 0,
   "Pine Coolee": 0,
   "Pine Run": 1,
@@ -34,18 +36,33 @@
   "Ridge Run": 1,
   "Riverview": 0,
   "Rock Garden": 1,
-  "Sugar Lou": 1,
   "Sundance": 1,
   "Sunset": 1,
+  "Sweet Sugar Lou": 1,
   "The Face": 2,
   "Thin Blue Line": 3,
   "Three Trees": 1,
+  "Titusville Express": 1,
   "Tunnel Run": 0,
-  "Tussyville Express": 1,
   "Verns View": 1,
   "Vezeer's Valley": 1,
   "Whistler": 1,
+  "Wrap Around": 1,
   "mon Dieu!": 3
  },
- "blue_black": []
+ "blue_black": [],
+ "not_runs": {
+  "Little Tikes Park": "a small terrain park by the Learning Center (orange freestyle symbol, no trail rating); OpenStreetMap draws it as a run, rated easy"
+ },
+ "lifts": [
+  "Chairlift I",
+  "Chairlift II",
+  "Chairlift III",
+  "Chairlift IV",
+  "Chairlift V",
+  "Chairlift VI",
+  "Chairlift VII",
+  "Chairlift VIII",
+  "Teddy's Magic Carpet"
+ ]
 }

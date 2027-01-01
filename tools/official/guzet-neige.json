@@ -1,6 +1,6 @@
 {
- "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "the resort's own piste map 2025 (www.guzet.ski, Plan_pistes_Guzet_2025.jpg, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Arrech Noire": 3,
   "Arrech Rouge": 2,
@@ -14,8 +14,8 @@
   "La Trappe": 2,
   "Liaison Guzet": 0,
   "Liaison Prat": 1,
-  "Mirtilles": 2,
-  "Perdrix Rouge": 2,
+  "Myrtilles": 2,
+  "Perdrix": 2,
   "Renard": 1,
   "Rhododendrons": 3,
   "Roc": 2,
@@ -23,7 +23,18 @@
   "Souleillous 2": 1,
   "Tobogan": 1,
   "Vallon Blanc": 2,
-  "Zig": 1
+  "Zig": 1,
+  "Muscadet": 0,
+  "Schuss": 1,
+  "Bamby": 0
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "notes": [
+  "2026-12-22: re-read from the resort's own 2025-26 map instead of skimap.org; every earlier rating agrees. Added Muscadet (green) and Schuss (blue). The live status on the resort's page is a Digisnow widget whose host forbids all crawling, so it was not used. Left off: Picou (one red and one blue line of that name, and mixed pieces in OSM), Gérac (drawn dashed), Baby (the map names the beginner run Bamby and the lifts Baby 1 and 2). The map has two lines named La Trappe, one blue and one red; OSM's single La Trappe keeps red, the harder."
+ ],
+ "unconfirmed": {
+  "854221727": "the 2025-26 map draws two La Trappe runs, one blue and one red; by place this is probably the blue one, but only by position, so red is kept (read 2026-12-24)"
+ },
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: the two Souleillous are the other way round than in OpenStreetMap; 854221727 is probably the blue La Trappe, but both lines carry the name, so it stays red as a guess; 149923529 was not found as a piste, 37601837 is Gérac only in its upper part",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map 2025 (www.guzet.ski, Plan_pistes_Guzet_2025.jpg, read 2026-12-26); every level is the same or harder on ours. Open: 149923529 (green, about where the blue Les Crêtes link is drawn) and 37601837 (Gérac, with a tail that is not on the map)"
 }

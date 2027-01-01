@@ -1,0 +1,48 @@
+{
+ "source": "the resort's own piste map 2026-27 (www.ascou.ski, PDP ASCOU 2627.png, read 2026-12-26)",
+ "fetched": "2026-12-26",
+ "scheme": "colour",
+ "runs": {
+  "Baby": 0,
+  "Ruisseau": 0,
+  "Jasse": 0,
+  "Forestière": 1,
+  "Bauzeille": 1,
+  "Estagnet": 1,
+  "Fontargente": 1,
+  "Orri": 2,
+  "Bretelle": 2,
+  "Bedeyere": 2,
+  "Tarbesou": 2,
+  "Fontnere": 2,
+  "Caburlet": 3,
+  "Maure": 3,
+  "Variante": 2,
+  "École": 0
+ },
+ "way_ratings": {
+  "297569427": 2,
+  "20297569453": 2
+ },
+ "way_ratings_note": "20297569453 is the last piece to the Orri chair, drawn as the red Orri; 297569427 is Variante",
+ "runs_note": "Every named run has the same colour on the list as on live.",
+ "not_on_map_note": "Myrtilles (red, from Fontargente down to Tarbesou), Rabassole (blue) and the green end of Ruisseau to the Bessadeil lift are drawn there and not on ours. The tiny links without a name keep their level as a guess.",
+ "changes": [
+  {
+   "run": "Orri (was the end of Ruisseau)",
+   "way": 20297569453,
+   "from": 0,
+   "to": 2,
+   "source": "the resort's own piste map 2026-27 (www.ascou.ski, PDP ASCOU 2627.png, read 2026-12-26): red",
+   "date": "2026-12-26",
+   "method": "map, by place; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and every level the same; the last quarter of Ruisseau, to the chair, is drawn red",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map 2026-27 (www.ascou.ski, PDP ASCOU 2627.png, read 2026-12-26); every other level is the same"
+}

@@ -1,6 +1,6 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "Voss Resort's own 2025 piste map (vossresort.no, Løypekart, reintzmap2025), with a legend that lists every slope by number, name and colour; read by eye and again by a second reader who was not shown the first reading",
+ "fetched": "2026-12-22",
  "runs": {
   "10 Tråstølen": 1,
   "16 Slettafjell": 1,
@@ -11,7 +11,83 @@
   "6 Storslalåmløypa / FIS GS, The World Cup Course": 3,
   "7 Alphaløypa": 2,
   "Hangursløypa": 1,
-  "Horgaletten": 1
+  "Horgaletten": 1,
+  "5 Grebbesbakken": 0,
+  "14 Panoramaløypa": 0,
+  "22 Transporten": 1,
+  "8b Family Slope": 0,
+  "9 Vossatassan": 0,
+  "19 Utforløype": 3,
+  "Hangurscrossen": 1,
+  "15 Tealøypa": 2,
+  "Badnakrokjen": 0,
+  "Grevlesløypa": 1,
+  "8a Familieløypa": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "1066643078": 1,
+  "1066643079": 1,
+  "1066643099": 1,
+  "1066643100": 1,
+  "828989668": 1
+ },
+ "way_ratings_note": "Unnamed pieces below the end of slope 19, green in OpenStreetMap: they are the lower part of 21 Grevlesløypa, blue on the map.",
+ "changes": [
+  {
+   "run": "14 Panoramaløypa",
+   "from": 1,
+   "to": 0,
+   "source": "2025 piste map: green in the legend, on the marker and on the line",
+   "date": "2026-12-22",
+   "method": "two separate readings"
+  },
+  {
+   "run": "8b Family Slope",
+   "from": 1,
+   "to": 0,
+   "source": "2025 piste map: green in the legend, on the marker and on the line",
+   "date": "2026-12-22",
+   "method": "two separate readings"
+  },
+  {
+   "run": "9 Vossatassan",
+   "from": 1,
+   "to": 0,
+   "source": "2025 piste map: green in the legend, on the marker and on the line",
+   "date": "2026-12-22",
+   "method": "two separate readings"
+  },
+  {
+   "run": "15 Tealøypa",
+   "way": "902138048",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own piste map of 2025 with its list (www.vossresort.no, reintzmap2025, read 2026-12-26): 15 Tealøypa, red; OpenStreetMap calls it 14 Panoramaløypa",
+   "date": "2026-12-26",
+   "method": "read twice, the second time blind; made harder",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "19 Utforløype",
+   "way": "828989604",
+   "from": 0,
+   "to": 2,
+   "source": "the resort's own piste map of 2025 with its list (www.vossresort.no, reintzmap2025, read 2026-12-26): the end of 19, black",
+   "date": "2026-12-26",
+   "method": "read twice, the second time blind; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ],
+ "runs_note": "Grebbesbakken is slope 5 (12 in OpenStreetMap). 21 Grevlesløypa and 22 Transporten are drawn dashed ('ski route') with a blue square. Not in OpenStreetMap: 2 Hangurscrossen, 14 Panoramaløypa, 20 Badnakrokjen. Vetlebakken is not on the map.",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 902138048 is the red 15 Tealøypa, not 14; 52264980 and 543765166 are not on the map; 828989604 is probably the black end of 19; 1319005475 is probably the blue 8a",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map of 2025 with its list (www.vossresort.no, reintzmap2025, read 2026-12-26); every level is the same or harder on ours. Hidden: 52264980 and 543765166. 902138049, a link from 19 to 17, is blue on the map and stays black: told by its place only. Not on ours: 2, 14 and 20. The number of the ski patrol is in src/emergency.json"
 }

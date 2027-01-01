@@ -1,8 +1,8 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "Sportbahnen Elm piste map 2026-27 (sportbahnenelm.ch/de/winter/pistenplan.html; the same picture is skimap 44999)",
+ "fetched": "2026-12-22",
  "runs": {
-  "Brustplangge": 2,
+  "Burstplangge": 2,
   "Mättlistutz": 2,
   "Piste Bischof": 1,
   "Piste Blistock": 2,
@@ -14,10 +14,72 @@
   "Piste Schabell": 2,
   "Talabfahrt Stalden": 2,
   "Talabfahrt Steinibach": 3,
-  "Talabfahrt Steinibach;Talabfahrt Berg": 3,
   "Trainings- und Rennpiste Bischof": 2,
   "Verbindungspiste": 1,
   "Vreni Schneider Piste": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "second_source": "Elm piste report on infosnow.ch (id 65, linked from the resort's live-status page), last changed 22.12.2026 17:55: the same 13 pistes by number and name",
+ "runs_note": "Every run read again on the 2026-27 map, 2026-12-22. Pleus (6) and Burstplangge (7, 'Brustplangge' in the source data) are red at the top and blue lower down, and Talabfahrt Steinibach (1) is black with a blue end in the valley: each keeps its harder colour throughout.",
+ "numbers_dropped_2026_27": {
+  "2 Piste Mattbödeli": "red on the maps up to 2024",
+  "11 Talabfahrt Berg": "blue on the maps up to 2024",
+  "14 Talabfahrt Bergli": "ungroomed route on the 2018 map, gone by 2024"
+ },
+ "hide": {
+  "Piste Mattbödeli": {
+   "reason": "no longer one of the resort's runs",
+   "sources": [
+    "Elm piste map 2026-27: neither drawn nor in the list (2026-12-22)",
+    "Elm piste report on infosnow.ch, changed 22.12.2026 17:55: not listed (2026-12-22)"
+   ],
+   "kind": "not_on_map"
+  },
+  "Talabfahrt Berg": {
+   "reason": "no longer one of the resort's runs",
+   "sources": [
+    "Elm piste map 2026-27: neither drawn nor in the list (2026-12-22)",
+    "Elm piste report on infosnow.ch, changed 22.12.2026 17:55: not listed (2026-12-22)"
+   ],
+   "kind": "not_on_map"
+  },
+  "Talabfahrt Bergli": {
+   "reason": "no longer one of the resort's runs",
+   "sources": [
+    "Elm piste map 2026-27: neither drawn nor in the list (2026-12-22)",
+    "Elm piste report on infosnow.ch, changed 22.12.2026 17:55: not listed (2026-12-22)"
+   ],
+   "kind": "not_on_map"
+  }
+ },
+ "way_ratings": {
+  "151074357": 2
+ },
+ "way_ratings_note": "The top of the valley run at the Ämpächli station: the 2026-27 map draws only the red Talabfahrt Stalden (12) there. OpenStreetMap names it Talabfahrt Berg, blue. The way is split where Stalden turns off (split_ways), and the rest of Berg is left out. Leave the Berg pieces out only together with the split, or Talabfahrt Stalden is cut off.",
+ "changes": [
+  {
+   "run": "Talabfahrt Stalden",
+   "from": 1,
+   "to": 2,
+   "source": "Sportbahnen Elm piste map 2026-27 and the piste report on infosnow.ch, changed 22.12.2026 17:55",
+   "date": "2026-12-22",
+   "method": "the top of the valley run (151074357), before named Talabfahrt Berg, is the red Stalden (12)"
+  },
+  {
+   "run": "Piste Lachen",
+   "from": 1,
+   "to": 2,
+   "source": "Sportbahnen Elm piste map 2026-27 and the piste report on infosnow.ch, changed 22.12.2026 17:55",
+   "date": "2026-12-22",
+   "method": "29 m it shares with the red Stalden take the harder colour; the rest stays blue"
+  }
+ ],
+ "keep_live": {
+  "20151074357": 2
+ },
+ "keep_live_note": "20151074357: held at the live rating, so that a rebuild cannot make it easier (easier-at-rebuild.md, 2026-12-23)",
+ "kept_harder": {
+  "way 151074351": "2026-12-24: the live map shows it harder than this file; a short piece of a run that is otherwise at the file's level. No resort source rates this piece by itself and no reason was written down earlier: kept harder, never easier on a guess"
+ },
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map 2026-27 with its list (sportbahnenelm.ch, read 2026-12-26); every level is the same or harder on ours. Blue on the map and harder on ours, as decided earlier: the lower parts of 6 Pleus and 7 Burstplangge, and the valley end of 1 Steinibach. The emergency number is in src/emergency.json"
 }

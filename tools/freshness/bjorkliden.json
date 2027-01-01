@@ -1,0 +1,34 @@
+{
+ "id": "bjorkliden",
+ "name": "Björkliden",
+ "trail_map": {
+  "season": null,
+  "year": 2015,
+  "source": "the resort's own run list, https://bjorkliden.com/snorapport-fjallstatus/, read 2026-12-23; 14 of 22 runs agree with it. The rest from: Björkliden piste map 2015 (skimap.org map 15893)",
+  "url": "https://images.ohmyhosting.se/dYaxvSfhqA4w_uXmZTfUnmGdrjk=/1920x1082/smart/filters:quality(85)/https%3A%2F%2Flaplandresorts.se%2F%2Fwp-content%2Fuploads%2Fsites%2F2%2F2026%2F02%2Fpistkarta-bln.png",
+  "skimap_area": "2000",
+  "skimap_map": "15893",
+  "read_on": "2026-12-26"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "the resort's own run list, https://bjorkliden.com/snorapport-fjallstatus/, read 2026-12-23; 14 of 22 runs agree with it. The rest from: Björkliden piste map 2015 (skimap.org map 15893)",
+  "fetched": "2026-12-23"
+ },
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": null
+ },
+ "hand_check": {
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zj.md."
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

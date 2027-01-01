@@ -32,5 +32,14 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
+ },
+ "way_names": {
+  "256731207": "Tubing Carpet",
+  "256731208": "Long Carpet",
+  "256731209": "Short Carpet"
+ },
+ "way_names_note": "as printed on the resort's own typed trail list with a difficulty for each trail and its trail map (bryceresort.com, read 2026-12-26)",
+ "drop_ways": {
+  "256731207": "Tubing Carpet: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released"
  }
 }

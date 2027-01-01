@@ -39,9 +39,10 @@ jobs:
         run: |
           echo "::notice::Pull requests from forks and Dependabot cannot download the R2 maps: only Jay Peak was tested"
           echo "WESKI_NO_MAPS=1" >> "$GITHUB_ENV"
-      # the maps of the newest earlier run (the deploy's on main, or this pull request's own) are put back first, so only
-      # the mountains changed in R2 since are downloaded again: pull --all compares one bucket listing with what each
-      # folder recorded when it was downloaded. The same steps are in deploy.yml; keep them identical.
+      # the maps the deploy on main kept are put back first, so only the mountains changed in R2 since are downloaded
+      # again: pull --all compares one bucket listing with what each folder recorded when it was downloaded. The same
+      # steps are in deploy.yml; keep them the same. Only main saves the copy (about 600 MB): copies saved by pull
+      # requests filled GitHub's 10 GB and pushed main's out, so every run downloaded all the maps and ran out of time (#632).
       - name: Put back the maps kept from an earlier run
         id: maps-cache
         if: env.NO_SECRETS != 'true'
@@ -54,6 +55,7 @@ jobs:
           restore-keys: r2-maps-v1-
       - name: Download maps from R2
         if: env.NO_SECRETS != 'true'
+        timeout-minutes: 45
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_R2_READ_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -61,14 +63,6 @@ jobs:
           git checkout -- public/data
           node tools/maps_r2.mjs pull --all
           du -sh public/data
-      - name: Keep the maps for the next run (only when R2 changed)
-        if: ${{ !cancelled() && env.NO_SECRETS != 'true' && steps.maps-cache.outputs.cache-matched-key != format('r2-maps-v1-{0}', hashFiles('public/data/*/r2.etags.json')) }}
-        uses: actions/cache/save@v6
-        with:
-          path: |
-            public/data/*/*
-            !public/data/jay-peak/*
-          key: r2-maps-v1-${{ hashFiles('public/data/*/r2.etags.json') }}
       # tools/line_checks.py and tools/line_compare.py (run by their tests) need numpy. Installed after the map
       # download, like npm ci, so no package has run before the R2 token is used.
       - uses: actions/setup-python@v7
@@ -151,7 +145,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: python3 -m compileall -q tools ios-beta
-      - run: pip install 'PyJWT[crypto]==2.15.1' 'cryptography==50.0.2'
+      # numpy and shapely: tools/test_way_levels.py runs the real tools/build_zones.py on a made-up map; pillow: tools/test_align_photos.py
+      - run: pip install 'PyJWT[crypto]==2.15.1' 'cryptography==50.0.2' numpy==2.5.3 shapely==2.2.0 pillow==13.0.0
       - run: python -m unittest discover -s ios-beta -p 'test_*.py'
       - run: python -m unittest discover -s tools -p 'test_*.py'
 
@@ -177,11 +172,23 @@ jobs:
   # Opens the built app in a real (headless) Chrome at phone size: accepts the first-run agreement, opens Jay Peak
   # and waits for the 3D map to draw; then tests/smoke/start.mjs checks the start screen's search field (with an
   # imitated keyboard) and that picking a mountain does not build its map while the globe turns. Fails on any error
-  # in the page. Last, tests/smoke/server.mjs does what needs the server, with the Worker running on the runner itself
-  # (pass needed, sign-in, groups, weather figures). About 9 minutes.
-  smoke-test:
+  # in the page. tests/smoke/server.mjs does what needs the server, with the Worker running on the runner itself
+  # (pass needed, sign-in, groups, weather figures).
+  # The scripts of `npm run smoke` are shared out over three jobs of about equal length, side by side (about 4 minutes
+  # instead of 10). tests/deploy-config.test.js fails when a script of `npm run smoke` is in none of them.
+  smoke-part:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - part: 1
+            scripts: server freetier
+          - part: 2
+            scripts: motionlock start dayfiles
+          - part: 3
+            scripts: smoke a11y sheet csp
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -206,12 +213,34 @@ jobs:
       - name: Install only the system pieces (Chrome itself came from the cache)
         if: steps.browser-cache.outputs.cache-hit == 'true'
         run: npx playwright install-deps chromium
-      - run: npm run smoke
+      - name: Run this part's scripts
+        env:
+          SCRIPTS: ${{ matrix.scripts }}
+        run: |
+          for s in $SCRIPTS; do
+            echo "== tests/smoke/$s.mjs"
+            node "tests/smoke/$s.mjs"
+          done
       # if the smoke test fails, a picture of the screen at that moment is attached to the run
       - name: Keep a screenshot of the failure
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: smoke-test-screenshot
+          name: smoke-test-screenshot-${{ matrix.part }}
           path: smoke-output/
           if-no-files-found: ignore
+
+  # The one result the rule for main asks for ("smoke-test"): passes only when every part above passed. It always runs,
+  # because GitHub counts a skipped check as passed.
+  smoke-test:
+    needs: smoke-part
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every part passed
+        env:
+          RESULT: ${{ needs.smoke-part.result }}
+        run: |
+          echo "browser tests: $RESULT"
+          test "$RESULT" = success

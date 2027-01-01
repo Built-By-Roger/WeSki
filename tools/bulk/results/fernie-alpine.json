@@ -1,8 +1,8 @@
 {
  "id": "fernie-alpine",
  "reachable": [
-  157,
-  157
+  162,
+  162
  ],
  "auto_joins": 15,
  "rule_joins": [],
@@ -11,7 +11,7 @@
  "raised": 0,
  "official": [
   146,
-  217,
+  227,
   0
  ],
  "terrain_res": 1,
@@ -21,8 +21,8 @@
  },
  "notes": [],
  "failed": null,
- "built": "2026-11-23",
+ "built": "2026-12-20",
  "first_build_seconds": 136,
  "rebuild_seconds": 25,
- "seconds": 23
+ "seconds": 30
 }

@@ -7,5 +7,6 @@
   "LIPS Course": 2,
   "Philosophy Course": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "source_check": "2026-12-27: every line compared with https://shigakogen.co.jp/winter/ (image_map.pdf, the map of 2026-27, made 2026-10-25): all levels agree"
 }

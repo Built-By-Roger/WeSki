@@ -1,0 +1,34 @@
+{
+ "id": "brimacombe",
+ "name": "Brimacombe",
+ "trail_map": {
+  "season": "2026-27",
+  "year": null,
+  "source": "brimacombe.ca/at-the-brim/snow-conditions-and-trails, trail list with a difficulty symbol for each run (2026-27)",
+  "url": null,
+  "skimap_area": "121",
+  "skimap_map": null,
+  "read_on": "2026-12-22"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "brimacombe.ca/at-the-brim/snow-conditions-and-trails, trail list with a difficulty symbol for each run (2026-27)",
+  "fetched": "2026-12-22"
+ },
+ "osm": {
+  "built": "2026-12-22"
+ },
+ "terrain": {
+  "source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": null
+ },
+ "hand_check": {
+  "date": "2026-12-26",
+  "note": "#837: levels, joins, lifts; the resort's current map read by a second reader who did not know ours and the resort's own run list, nothing changed; no patrol number on the pages read"
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

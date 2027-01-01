@@ -42,5 +42,8 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "way_names": {
+  "396356615": "17"
  }
 }

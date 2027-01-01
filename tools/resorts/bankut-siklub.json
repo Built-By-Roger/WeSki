@@ -1,5 +1,7 @@
 {
  "id": "bankut-siklub",
+ "skip_pois": ["ottfelejtett OKT útvonaltábla"],
+ "pois_note": "read 2026-12-26 on the live map (#837): the name is a mapper's note (\"trail sign left behind\"), not a place",
  "name": "Bánkút síklub",
  "region": "Borsod-Abauj Zemplen, HU",
  "tz": "Europe/Budapest",
@@ -34,5 +36,23 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "way_names": {
+  "310286176": "A",
+  "317075717": "B",
+  "310286177": "C",
+  "317075718": "D",
+  "317075719": "F",
+  "317075735": "1",
+  "317075731": "2",
+  "317075733": "3",
+  "317075732": "4",
+  "317075729": "5",
+  "317075721": "6",
+  "317075720": "6"
+ },
+ "lift_names_source": "the lift letters on the resort's own map (www.bankut.hu), read 2026-12-24",
+ "way_names_note": {
+  "names": "runs 1 to 6: the ski club's own map and table (www.bankut.hu/sipalyak, sipalya_terkep.jpg, read 2026-12-26), which gives numbers and no names; two readings, the second blind, agree"
  }
 }

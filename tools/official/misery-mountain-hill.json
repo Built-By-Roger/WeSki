@@ -1,6 +1,6 @@
 {
- "source": "Misery Mountain trail map 2023 (skimap 23638), numbered key",
- "fetched": "2026-12-14",
+ "source": "Misery Mountain trail map of 30 December 2017 (miserymountain.com, home page), compared run by run 2026-12-23: numbered key read again, the names on both maps all agree. First read from: Misery Mountain trail map 2023 (skimap 23638), numbered key",
+ "fetched": "2026-12-23",
  "runs": {
   "Autumn's Grace": 1,
   "Caribou Chutes": 2,
@@ -28,5 +28,6 @@
   "Upper Rotary": 1,
   "Visions Views": 0
  },
- "blue_black": []
+ "blue_black": [],
+ "kept_note": "2026-12-23: the resort's site still shows the 2017 map; several runs have other sponsor names there. The 2023 map stays the source for names and numbers."
 }

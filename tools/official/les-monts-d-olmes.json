@@ -1,18 +1,134 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "Les Monts d'Olmes' own trail map of 2024 (looked up on skimap.org as map 30692); the resort's own site did not answer on 2026-12-22",
+ "fetched": "2026-12-22",
  "runs": {
+  "Accès Fage-belle": 0,
+  "Arti-chaud": 2,
   "Bisous": 2,
+  "Bruyères": 1,
   "Chalets": 0,
   "Chamois": 2,
+  "Coq": 3,
+  "Coquelet": 3,
   "Corniche": 2,
   "Escapade": 2,
+  "Gabarut": 1,
   "Galinat": 2,
   "Isards": 2,
   "Myrtilles": 1,
   "Perce neige": 0,
   "Planas": 1,
+  "Poussin 1": 0,
+  "Poussin 2": 0,
+  "Pradeilles": 0,
   "Vallons": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "notes": [
+  "Compared by position as well as by name; map rebuilt 2026-12-22. No line on our map is easier than on the resort's map.",
+  "Names that differ from the resort's: our Myrtilles 204099032 (from the top of the Galinat lift) is the resort's Bruyères, our Myrtilles 245533090 is its green Accès Fage-belle and 245533094 its green Pradeilles at the top; all three stay blue, the harder. Our Galinat-Fage-Belle (204099031) is its red Arti-chaud. The unnamed black lines 245533320 and 245533330 are Coq and Coquelet, the unnamed red 245533338 is the top of Bisous.",
+  "Open: 1360448050, a green link of 174 m from the Accès Fage-belle to the Planas lift, and 245533337 and the two liaison Escapade pieces (red on our map) are not drawn as runs on the resort's map; its dashed line there is a return route.",
+  "A blind second reading (2026-12-22, our lines without names or colours beside the resort's map) found no line of ours easier than on the map."
+ ],
+ "way_ratings": {
+  "204099031": 2,
+  "245533338": 4,
+  "1022349931": 4,
+  "1022349935": 4,
+  "1022349941": 4,
+  "1022349937": 4,
+  "245533337": 4
+ },
+ "way_ratings_note": "204099031, 245533338: matched by place, not by name, to the resort's own map or list; the reason is in the notes of this file, source and date as above.",
+ "unconfirmed": {
+  "1360448051": "not settled: read twice on the resort's own map (montsdolmes.ski), once as a part of the green Accès Fage-belle, once as not drawn; the mark stays (2026-12-24)"
+ },
+ "changes": [
+  {
+   "run": "Bisous",
+   "way": "1022349931",
+   "from": 1,
+   "to": 3,
+   "source": "\"Itinéraire sauvage\" (wild route), an orange line, on the resort's own current piste map (www.montsdolmes.ski, read 2026-12-26)",
+   "date": "2026-12-26",
+   "method": "read twice, the second time blind; made harder: ski route",
+   "second_read": {
+    "to": 3,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "Bisous",
+   "way": "1022349935",
+   "from": 1,
+   "to": 3,
+   "source": "\"Itinéraire sauvage\" (wild route), an orange line, on the resort's own current piste map (www.montsdolmes.ski, read 2026-12-26)",
+   "date": "2026-12-26",
+   "method": "read twice, the second time blind; made harder: ski route",
+   "second_read": {
+    "to": 3,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "(no name)",
+   "way": "245533338",
+   "from": 1,
+   "to": 3,
+   "source": "\"Itinéraire sauvage\" (wild route), an orange line, on the resort's own current piste map (www.montsdolmes.ski, read 2026-12-26)",
+   "date": "2026-12-26",
+   "method": "read twice, the second time blind; made harder: ski route",
+   "second_read": {
+    "to": 3,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "liaison Escapade",
+   "way": "1022349941",
+   "from": 1,
+   "to": 3,
+   "source": "\"Itinéraire sauvage\" (wild route), an orange line, on the resort's own current piste map (www.montsdolmes.ski, read 2026-12-26)",
+   "date": "2026-12-26",
+   "method": "read twice, the second time blind; made harder: ski route",
+   "second_read": {
+    "to": 3,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "liaison Escapade",
+   "way": "1022349937",
+   "from": 1,
+   "to": 3,
+   "source": "\"Itinéraire sauvage\" (wild route), an orange line, on the resort's own current piste map (www.montsdolmes.ski, read 2026-12-26)",
+   "date": "2026-12-26",
+   "method": "read twice, the second time blind; made harder: ski route",
+   "second_read": {
+    "to": 3,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "(no name)",
+   "way": "245533337",
+   "from": 1,
+   "to": 3,
+   "source": "\"Itinéraire sauvage\" (wild route), an orange line, on the resort's own current piste map (www.montsdolmes.ski, read 2026-12-26)",
+   "date": "2026-12-26",
+   "method": "read twice, the second time blind; made harder: ski route",
+   "second_read": {
+    "to": 3,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 245533320 is the black 19 Coquelet and 245533330 the black 18 Coq, both from the top of the Cadène lift; Bisous (1022349931 and the upper part of 1022349935) is an orange \"Itinéraire sauvage\"; so are 245533338, 1022349941, 1022349937 and 245533337. The lower half of 1022349935, beside the Planas lift, is not drawn",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own current piste map (www.montsdolmes.ski, read 2026-12-26). Coq and Coquelet, hidden until now, are shown again, black; Coquelet goes down to the foot of the Cadène lift, its last 235 m drawn by hand. Bisous, the Accès Vallon traverse and the links to the Escapade are ski routes now, as on the map. No rescue number found"
 }

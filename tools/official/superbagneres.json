@@ -1,31 +1,89 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "the operator's own winter map 2026-27 (www.haute-garonne-montagne.com, read 2026-12-26)",
+ "fetched": "2026-12-26",
+ "scheme": "colour",
  "runs": {
-  "Balade du Lac": 1,
-  "Bois des Coqs": 3,
-  "Cabane": 1,
-  "Campistrous": 2,
-  "Chemin des Biches": 1,
-  "Esquiros": 3,
   "Estives": 0,
-  "Faucon": 0,
-  "Gouron": 3,
-  "Hount Estrete": 2,
-  "Hount-Estrete": 2,
-  "La Record": 2,
-  "Lac": 1,
   "Loutres": 0,
-  "Piste à Doudou": 1,
-  "Renards": 1,
-  "Sarnailles": 1,
-  "Sarrats": 3,
-  "Talweg": 2,
-  "Traversée des Marmottes": 1,
-  "Tremplin": 1,
+  "Faucon": 0,
   "Téchous": 1,
+  "Tunnel": 1,
+  "Cabane": 1,
+  "Coumes": 1,
+  "Sarnailles": 1,
+  "Tremplin": 1,
+  "Balade du Lac": 1,
+  "Lac": 1,
+  "Piste à Doudou": 1,
+  "Baby": 1,
+  "Renards": 1,
+  "Marmottes": 1,
+  "Traversée des Marmottes": 1,
+  "Chemin des Biches": 1,
+  "Campistrous": 2,
+  "Talweg": 2,
+  "Record": 2,
+  "Lafforgue": 2,
+  "Hount-Estrete": 2,
   "Tétras": 3,
-  "Violettes": 3
+  "Violettes": 3,
+  "Esquiros": 3,
+  "Sarrats": 3,
+  "Gourron": 3,
+  "Bois des Coqs": 3
  },
- "scheme": "colour"
+ "runs_note": "Every colour here is the same as in the 2026-12-14 list and on the map now; new on the list, same colour as OpenStreetMap: Tunnel, Coumes, Baby (blue), Marmottes (blue: OpenStreetMap's 'Les Marmottes' and 'Marmottes'), Lafforgue (red). Not on the resort's map and left at OpenStreetMap's rating: Les Dames (red, 879 m, below the Céciré side), Bigourdan (blue, 748 m), and the beginner pieces École, Tapis and Espace débutant at the plateau. Not ski runs: the yellow ski-touring itineraries (Crêtes, Arbesquens, Bilourtet, Chapelle) and purple snowshoe circuits (Panoramique, Circuit des crêtes, Forestière).",
+ "map_names": {
+  "Gouron": "Gourron",
+  "La Record": "Record",
+  "Hount Estrete": "Hount-Estrete",
+  "Les Marmottes": "Marmottes",
+  "entrée bois des coqs": "Bois des Coqs",
+  "Estives depuis plateau": "Estives"
+ },
+ "not_runs": {},
+ "left_untraced": {},
+ "left_untraced_note": "Every run on the resort's map has a line on this map.",
+ "changes": [
+  {
+   "run": "Bigourdan",
+   "way": "1224722108",
+   "from": 1,
+   "to": 2,
+   "source": "our terrain",
+   "date": "2026-12-23",
+   "method": "steepness, as a guess"
+  }
+ ],
+ "lifts": [
+  "Crémaillère Express",
+  "Téchous",
+  "Crabioules",
+  "Arbesquens (chairlift)",
+  "Arbesquens (drag lift)",
+  "Lac",
+  "Baby",
+  "Renards",
+  "Record",
+  "Céciré Express",
+  "Hount-Estrete"
+ ],
+ "lifts_source": "the same 2026-27 map: 11 lifts drawn and named (the operator's snow page: 'Le domaine compte aussi 11 remontées'); two are named Arbesquens, one chairlift from the ridge and one drag lift beside Esquiros. Lift kinds read from small icons, not settled. The map's Mouflets, École and Tapis ESF (OpenStreetMap) are small beginner lifts the resort map does not name",
+ "lifts_explained": {
+  "Crémaillère Express": "the gondola from Luchon (Télécabine Crémaillère Express on the resort's map)",
+  "Arbesquens (chairlift)": "the map's 'Arbesquens' chair",
+  "Arbesquens (drag lift)": "the map's 'Arbesquens' surface lift"
+ },
+ "way_ratings": {
+  "1224722108": 2
+ },
+ "way_ratings_note": "1224722108: 2026-12-23: far too steep for its colour on our terrain; no resort source read, so one level harder, as a guess (steep-missed-ne2.md)",
+ "unconfirmed": {
+  "1224722108": "too steep for its colour; no resort source read yet"
+ },
+ "not_on_list": {
+  "1150664587": "nothing in this file shows that the resort uses this name; the entry only carries the rating"
+ },
+ "second_reading": "2026-12-25: a second reader saw only pieces of the resort's own map, without our ratings: 28 runs, sure of each colour, every run the same as ours. 2026-12-26, a second reader who did not know our names or ratings: Marmottes and Cabane blue and Talweg red placed the same way; 1153974729, 1150660393 and 1224722108 are not on the map",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the operator's own winter map 2026-27 (www.haute-garonne-montagne.com, read 2026-12-26); every run on it is the same on ours. Hidden: Les Dames and Bigourdan. The map prints the number of the first-aid post, see src/emergency.json"
 }

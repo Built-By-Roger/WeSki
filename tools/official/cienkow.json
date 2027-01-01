@@ -1,0 +1,63 @@
+{
+ "source": "the resort's own map and run table (rodzinnycienkow.pl/zima/mapa/, status 2026-12-23; the city's page names www.cienkownarty.pl, which redirects there). Read 2026-12-23; robots.txt open",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "1": 2,
+  "2": 2,
+  "3": 1,
+  "4": 1,
+  "5": 1,
+  "6": 0,
+  "7": 0,
+  "8": 0
+ },
+ "way_ratings": {
+  "549625267": 2,
+  "322013805": 2,
+  "920147489": 2,
+  "920147491": 2,
+  "322013807": 1,
+  "549625270": 1,
+  "549627546": 1,
+  "920147492": 1,
+  "920147488": 1,
+  "920147496": 0,
+  "920147497": 0,
+  "920147498": 0
+ },
+ "way_ratings_note": "Matched by position with the run lines on the map. 549625267, 322013805, 920147489 and 920147491 are runs 1 and 2, called trudna (difficult) and drawn red, the hardest colour on the map; stored red. 322013807 is 3; 549627546 and 549625270 are 4 above and below lift C; 920147488 is 5 (all łatwa, blue). 920147496 is 6 and 920147497 is 8, very easy (bardzo łatwa) and drawn green. The table ties 6 to the lift F Sarajewo and 8 to D Rotondo, and both lines run beside that lift, so both are green now (2026-12-26). 920147498 is 7, green.",
+ "notes": "Agrees with live except that 6 and 8 are green on the map. For the next rebuild: give the runs their numbers.",
+ "changes": [
+  {
+   "run": "6",
+   "way": "920147496",
+   "from": 1,
+   "to": 0,
+   "source": "the resort's own map and run table (rodzinnycienkow.pl/zima/mapa/, read 2026-12-26): run 6, bardzo łatwa, at lift F Sarajewo",
+   "date": "2026-12-26",
+   "method": "the table names the lift; read twice, the second time blind",
+   "second_read": {
+    "to": 0,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "8",
+   "way": "920147497",
+   "from": 1,
+   "to": 0,
+   "source": "the resort's own map and run table (rodzinnycienkow.pl/zima/mapa/, read 2026-12-26): run 8, bardzo łatwa, at lift D Rotondo",
+   "date": "2026-12-26",
+   "method": "the table names the lift; read twice, the second time blind",
+   "second_read": {
+    "to": 0,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every number as named here, all sure",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own map and run table (rodzinnycienkow.pl/zima/mapa/, read 2026-12-26); 6 and 8 are green now, as there. The map shows a GOPR post at the foot, without a number"
+}

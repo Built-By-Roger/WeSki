@@ -1,5 +1,5 @@
 {
- "source": "Royal Mountain trail map 2025",
+ "source": "Royal Mountain trail map 2025 (address not recorded)",
  "fetched": "2026-12-14",
  "runs": {
   "Board-A-Round": 1,
@@ -23,5 +23,6 @@
   "Upper Red Carpet": 3,
   "Wilbury Way": 3
  },
- "blue_black": []
+ "blue_black": [],
+ "second_reading": "2026-12-30 (#836), read again without our levels in view, then compared by script with this list and the live map: the map of November 2025 on the resort's own site (royalmountain.com/trail-map/stats), which also types every trail with its symbol: all agree; Knight, Queen and Prince are its upper and lower parts, one level each"
 }

@@ -1,6 +1,6 @@
 {
- "source": "skimap 43459 (resort's trail map with legend)",
- "fetched": "2026-12-15",
+ "source": "the resort's own 2026-27 trail map (南山滑雪 NAN SHAN RESORT), the image on its official site's 南山简介 page (www.nanshanski.com/nsjj, img.wanwang.xin/contents/sitefiles2059/10295688/images/177612854.jpg, 4666x3499, last modified 2026-11-25), read by eye from full-resolution crops: its legend lists every run by code, name, length and pitch with a coloured code disc (A, B, M1, P1 green; C, E, M2, P2 blue; D, M3, M4, P3 black), and the map prints a double black diamond beside D2 极限雪沟 X-Chute. The same page's text gives 30 runs, three four-seat chairs, 17 carpets and 6 surface tows. Earlier version: skimap 43459, 2026-12-15",
+ "fetched": "2026-12-22",
  "runs": {
   "A5幼儿滑雪练习道": 0,
   "B1": 0,
@@ -16,7 +16,41 @@
   "C4初中级道-1": 1,
   "C4初中级道-2": 1,
   "D1高级道": 2,
-  "X-Chute": 3
+  "Kid's Ski Learning Trail": 0,
+  "Kid's Snowboard Learning Trail": 0,
+  "P1": 0,
+  "Ski Beginner's Learning Area NO.1": 0,
+  "Ski Beginner's Learning Area NO.2": 0,
+  "Snowboard Beginner's Learning Area NO.1": 0,
+  "Snowboard Beginner's Learning Area NO.2": 0,
+  "To East Area": 0,
+  "X-Chute": 3,
+  "西向豁口-西区": 0
  },
- "blue_black": []
+ "runs_note": "Levels 0 green, 1 blue, 2 black, 3 double black, as the earlier file. Codes and names as the legend prints them; the map's own spellings are kept where they differ only in form: B1 and B2 (both '初级道 Beginner Trail'), B3-初级小S道, B4-初级大S道, B5-初级练习道, C3 and C4 in two pieces (-1, -2), P1 (公园初级练习区 Beginner Practice Park), X-Chute (D2 极限雪沟). 'To East Area' and '西向豁口-西区' are the links the trail map labels 东向豁口-东区 To East Area and 西向豁口-西区 To West Area, drawn as green lines. The legend's A3 is spelt 'Kid's SkiLearning Trail' on the map. The wave trails (E1-E4), mogul trails (M1-M4) and the park's P2 and P3 are listed but are not separate runs on the map (`not_runs`).",
+ "lifts": [
+  "中线4人缆车 Midline Chair Lift (4p)",
+  "新中级道4人缆车 New Intermediate Trail Chair Lift (4p)",
+  "西区4人缆车 West Area Chair Lift (4p)"
+ ],
+ "lifts_source": "the same trail map (three chairs named, with the 高级道循环站 Loop Chair Lift Station part way up the Midline line to the summit; magic carpets and drag lifts drawn by symbol, unnamed) and the 南山简介 page text: three four-seat chairs, 17 magic carpets, 6 surface tows",
+ "lifts_explained": {
+  "中线4人缆车 Midline Chair Lift (4p)": "the map's 877 m chair 'Lift' (OSM 412874485), from the base to the summit; the Loop Chair Lift Station is a station on this line, not a separate lift",
+  "新中级道4人缆车 New Intermediate Trail Chair Lift (4p)": "the map's 473 m chair '2缆车' (OSM 412874483)",
+  "西区4人缆车 West Area Chair Lift (4p)": "the map's 542 m chair '3缆车' (OSM 412874482), beside C3 and B4",
+  "carpets and tows": "the map has 15 carpets and 5 surface lifts against the resort's 17 and 6; none is named by the resort"
+ },
+ "scheme": "green 0, blue 1, black 2, double black 3 (D2 X-Chute: black disc in the legend, double black diamond printed beside its line)",
+ "not_runs": {
+  "E1波浪练习道": "a wave, mogul or park area on or beside another run, printed in the legend at level 1 but drawn on the trail map as part of the run it lies on, not as a run of its own",
+  "E2连排小波浪道": "a wave, mogul or park area on or beside another run, printed in the legend at level 1 but drawn on the trail map as part of the run it lies on, not as a run of its own",
+  "E3中级波浪道练习区": "a wave, mogul or park area on or beside another run, printed in the legend at level 1 but drawn on the trail map as part of the run it lies on, not as a run of its own",
+  "E4分体小波浪道": "a wave, mogul or park area on or beside another run, printed in the legend at level 1 but drawn on the trail map as part of the run it lies on, not as a run of its own",
+  "M1猫跳初级道": "a wave, mogul or park area on or beside another run, printed in the legend at level 0 but drawn on the trail map as part of the run it lies on, not as a run of its own",
+  "M2猫跳中级道": "a wave, mogul or park area on or beside another run, printed in the legend at level 1 but drawn on the trail map as part of the run it lies on, not as a run of its own",
+  "M3猫跳高级道": "a wave, mogul or park area on or beside another run, printed in the legend at level 2 but drawn on the trail map as part of the run it lies on, not as a run of its own",
+  "M4雪上技巧训练区": "a wave, mogul or park area on or beside another run, printed in the legend at level 2 but drawn on the trail map as part of the run it lies on, not as a run of its own",
+  "P2公园中级练习区": "a wave, mogul or park area on or beside another run, printed in the legend at level 1 but drawn on the trail map as part of the run it lies on, not as a run of its own",
+  "P3跳台雪道": "a wave, mogul or park area on or beside another run, printed in the legend at level 2 but drawn on the trail map as part of the run it lies on, not as a run of its own"
+ }
 }

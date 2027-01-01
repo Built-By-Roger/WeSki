@@ -1,0 +1,34 @@
+{
+ "id": "makov-kasarne",
+ "name": "Makov - Kasárne",
+ "trail_map": {
+  "season": null,
+  "year": 2023,
+  "source": "the resort's piste map with key, December 2023 (www.kasarnejavorniky.sk), read 2026-12-24; robots.txt open",
+  "url": "https://www.kasarnejavorniky.sk/assets/Uploads/Javorniky-zima.jpg",
+  "skimap_area": null,
+  "skimap_map": null,
+  "read_on": "2026-12-26"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "the resort's piste map with key, December 2023 (www.kasarnejavorniky.sk), read 2026-12-24; robots.txt open",
+  "fetched": "2026-12-24"
+ },
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": null
+ },
+ "hand_check": {
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zs.md."
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

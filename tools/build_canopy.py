@@ -24,6 +24,9 @@ import os
 import struct
 import sys
 
+if os.environ.get("WESKI_OFFLINE"):   # tools/pipeline.py --offline: this step downloads, so it must not run
+    raise SystemExit("build_canopy.py: refused with --offline (WESKI_OFFLINE is set): it downloads tree heights")
+
 import numpy as np
 import rasterio
 from pyproj import Transformer

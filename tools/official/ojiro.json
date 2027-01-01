@@ -1,9 +1,51 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-15",
+ "source": "the resort's own course page, course map and condition list (https://www.ojiro.or.jp/gelande/, /condition/), read 2026-12-27; five levels: 初級 green, 初中級 blue, 中級 red, 中上級 and 上級 black. Before that: resort map (skimap.org)",
+ "fetched": "2026-12-27",
  "runs": {
   "大谷第1コース": 2,
-  "小代コース": 3
+  "小代コース": 3,
+  "中央ゲレンデ": 2,
+  "谷山第2コース": 1,
+  "谷山第3コース": 3
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "source_check": "2026-12-27: every level compared with both own lists and the map. 中央ゲレンデ is 中級 on both lists and 初中級 on the map: the harder is taken",
+ "way_ratings": {
+  "452154521": 2,
+  "1568239001": 2
+ },
+ "way_ratings_note": "谷山第1コース: 初中級 on the map, 初級 on the list; the second reader was not sure where its line runs, so the harder one stays. 1568239001 is the map's 中級 line beside the 2nd pair",
+ "unconfirmed": {
+  "452154521": "谷山第1コース: 初中級 on the map, 初級 on the list; the second reader was not sure where its line runs, so the harder one stays"
+ },
+ "changes": [
+  {
+   "run": "谷山第1コース",
+   "way": "452154521",
+   "from": 0,
+   "to": 2,
+   "source": "our own rule: 谷山第1コース is drawn in two pieces, this one green and 1568239001 red; no permitted source settles it, so the harder one is shown",
+   "date": "2026-12-23",
+   "method": "list"
+  },
+  {
+   "run": "中央ゲレンデ",
+   "way": "1568239000",
+   "from": 0,
+   "to": 2,
+   "source": "the resort's own course page and condition list (www.ojiro.or.jp): 中級",
+   "date": "2026-12-27",
+   "method": "by name"
+  },
+  {
+   "run": "谷山第2コース",
+   "way": "1568238999",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own course map (www.ojiro.or.jp/gelande/): 初中級",
+   "date": "2026-12-27",
+   "method": "by name and place, two readings"
+  }
+ ],
+ "second_reading": "2026-12-27: a second AI reader who saw the map and a plain plan of our lines, without our names or levels"
 }

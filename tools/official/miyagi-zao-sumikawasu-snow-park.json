@@ -1,6 +1,6 @@
 {
- "source": "miyagi-zao-sumikawasu-snow-park trail map (skimap.org), symbols read by hand; Japanese scheme",
- "fetched": "2026-12-15",
+ "source": "the resort's own course page and map (www.zao-sumikawa.jp/slope-info/), read 2026-12-27; Japanese scheme. Before that: trail map (skimap.org), symbols read by hand",
+ "fetched": "2026-12-27",
  "runs": {
   "あとみAコース": 2,
   "あとみBコース": 3,
@@ -11,5 +11,22 @@
   "第二林間コース": 0,
   "観光ツアーコース": 0
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "source_check": "2026-12-27: every level compared with the resort's own course page (www.zao-sumikawa.jp/slope-info/) and its map of 2026-12-07: all eight agree",
+ "way_ratings": {
+  "482033667": 3
+ },
+ "changes": [
+  {
+   "run": "",
+   "way": "482033667",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own course map (www.zao-sumikawa.jp), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
+  }
+ ],
+ "way_ratings_note": "482033667: the straighter branch of course 2, あとみBコース, 上級 (black).",
+ "second_reading": "2026-12-27: a second AI reader who saw the map and a plain plan of our lines"
 }

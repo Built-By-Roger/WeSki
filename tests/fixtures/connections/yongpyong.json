@@ -2,7 +2,9 @@
  "checked": "2026-12-13",
  "note": "problems tools/check_connections.py lists for this mountain that are known and left, with the reason; tests/connections.test.js fails on any other",
  "unreachable": {},
- "dead_end": {},
+ "dead_end": {
+  "Red to Gold": "2026-12-23: leads only to New Gold, which the resort does not open in 2026-27 (hidden). Remove this entry together with that one"
+ },
  "outside_core": {},
  "lift_end": {},
  "uphill": {},

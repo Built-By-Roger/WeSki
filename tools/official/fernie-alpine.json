@@ -1,6 +1,6 @@
 {
- "source": "Fernie Alpine Resort 2025 trail map (skimap.org map 41906): the printed 'Bowls, trails and zones' list, number and symbol per run; extreme (triple diamond) stored as double black",
- "fetched": "2026-11-23",
+ "source": "Fernie Alpine Resort 2025 trail map (skimap.org map 41906): the printed 'Bowls, trails and zones' list, number and symbol per run; extreme (triple diamond) stored as double black; checked 2026-12-20 against the resort's own map as it links it now (skifernie.com 18311437874-far-Mapside-2026web.pdf, made 2025-12-10, the newest the resort offers on 2026-12-20): every number and symbol in its 'Bowls, trails and zones' list read again by eye; all 146 agree",
+ "fetched": "2026-12-20",
  "runs": {
   "100%": 1,
   "123's": 2,
@@ -150,6 +150,12 @@
   "Window Chute #2": 3
  },
  "blue_black": [],
+ "way_ratings": {
+  "371431361": 1,
+  "1356288224": 3,
+  "371431362": 1
+ },
+ "way_ratings_note": "Way 371431361 is OpenStreetMap's 'Lizard', from the Bear's Den down the right side of the Great Bear chair to its bottom station. The resort's 2026 map prints 58 Lower Ballet (blue) there; 43 Lizard (green) starts left of the chair and only shares the last part below it (read 2026-12-23). 1356288224: the ridge line from the top of the Polar Peak chair, drawn black without a number; every numbered run that leaves it is a double black diamond, so it stays double black. Way 371431362 is the lower part of Lizard (43): green on the 2026-27 map, blue in the resort's grooming report, both read 2026-12-25; the harder is taken.",
  "lifts": [
   "Boomerang Triple Chair",
   "Deer Triple Chair",
@@ -168,5 +174,48 @@
   "Mini Moose Conveyor": "OpenStreetMap: Mini Moose",
   "Mighty Moose Platter": "OpenStreetMap: Mighty Moose",
   "Haul Back T-Bar": "OpenStreetMap: Haul Back"
- }
+ },
+ "left_untraced": {
+  "Ballet": "listed by the resort (58, green) above Bear's Den; the resort's map draws it in the Great Bear Express Quad's narrow cut, beside the chair, where OpenStreetMap already has Lizard and the chair's other runs close together; a separate line cannot be placed apart from them from the painted map, and Canada has no aerial photos",
+  "Fly Line": "listed by the resort as extreme (triple diamond) Currie Headwall gated terrain; its map names it only in a box on the Polar Peak inset and draws no line for it; not in OpenStreetMap",
+  "Hot Spot": "listed by the resort as extreme (triple diamond) Currie Headwall gated terrain; its map names it only in a box on the Polar Peak inset and draws no line for it; not in OpenStreetMap",
+  "Lower Ballet": "listed by the resort (58, blue) below Bear's Den; the resort's map draws it in the Great Bear Express Quad's narrow cut, beside the chair, where OpenStreetMap already has Lizard and the chair's other runs close together; a separate line cannot be placed apart from them from the painted map, and Canada has no aerial photos",
+  "Nice Dish": "listed by the resort as extreme (triple diamond) Currie Headwall gated terrain; its map names it only in a box on the Polar Peak inset and draws no line for it; not in OpenStreetMap",
+  "Orange Trail": "listed by the resort (104, green); its map labels one green line in the learning area 38 (Deer Trail) at its west end and 104 in its middle, and OpenStreetMap names that line Deer Trail; where Orange Trail begins cannot be told, and Canada has no aerial photos",
+  "Shooting Star": "listed by the resort (88, blue); its map labels the one blue line round Siberia Bowl's outer rim 88 near Lost Boys Café and 1 (Falling Star) lower down, and OpenStreetMap names that whole line Falling Star (also blue); where Shooting Star ends cannot be told from the map, and Canada has no aerial photos",
+  "Up Right": "listed by the resort as extreme (triple diamond) Currie Headwall gated terrain; its map names it only in a box on the Polar Peak inset and draws no line for it; not in OpenStreetMap",
+  "Wilsons Roll": "listed by the resort as extreme (triple diamond) Currie Headwall gated terrain; its map names it only in a box on the Polar Peak inset and draws no line for it; not in OpenStreetMap",
+  "Wimp Chutes": "listed by the resort as extreme (triple diamond) Currie Headwall gated terrain; its map names it only in a box on the Polar Peak inset and draws no line for it; not in OpenStreetMap"
+ },
+ "confirm": {
+  "Snake Ridge": "named on the resort's Cedar Bowl inset (2025-12-10 map) as the ridge that leads from Cedar High Traverse to Gorbie Bowl, Steep & Deep and Red Tree; the resort gives it no number or rating and OpenStreetMap none, so it is drawn black and marked as a guess"
+ },
+ "notes_trace": {
+  "Trent's": "OpenStreetMap's Shale Slope, its only line between the Polar Peak Chair and Polar Coaster from the summit, where the resort's inset draws 123 Trent's",
+  "Big Bang": "drawn approximately (not in OpenStreetMap) from the resort's map",
+  "Mitchy Chutes": "drawn approximately (not in OpenStreetMap) from the resort's map",
+  "Deep Space": "drawn approximately (not in OpenStreetMap) from the resort's map",
+  "Bear Cub": "drawn approximately (not in OpenStreetMap) from the resort's map"
+ },
+ "changes": [
+  {
+   "run": "",
+   "way": "1356288224",
+   "from": 3,
+   "to": 3,
+   "source": "Fernie Alpine Resort 2026 trail map, Polar Peak inset (skifernie.com), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
+  },
+  {
+   "run": "Lizard",
+   "way": "371431362",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's grooming report, skifernie.com/conditions/grooming-report/, read 2026-12-25: blue; its 2026-27 trail map prints green",
+   "date": "2026-12-25",
+   "method": "by name; harder of two current sources"
+  }
+ ],
+ "list_note": "2026-12-25: the grooming report (84 runs, each with its sign) compared run by run. Lizard (43) is blue there and green on the 2026-27 map: two current sources disagree, so the harder, blue. No green trip is lost by it and none gets harder ground. Polar Coaster and Polar Circus are blue there and double black on the map: the harder stays."
 }

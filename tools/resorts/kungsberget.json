@@ -44,5 +44,13 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "way_tags": {
+  "1127865156": {
+   "name": "Rundturen"
+  },
+  "1128080660": {
+   "name": "Prinsknappen"
+  }
  }
 }

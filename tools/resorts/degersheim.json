@@ -38,5 +38,15 @@
  ],
  "isolated_notes": {
   "Fuchsacker 2": "rule: not joined to the rest of the lifts on the map"
+ },
+ "lift_unloading": {
+  "329360248": {
+   "at": [
+    9.201697,
+    47.357601
+   ],
+   "end": true,
+   "why": "its onward runs (run 1415897874, run 1415897876, run 1415897878, run 1415897879) all start on the lift's line 39 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

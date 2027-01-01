@@ -1,10 +1,27 @@
 {
- "source": "Tschentenalp piste report on infosnow.ch (infosnow.ch/~apgmontagne/?type=ajax&tab=web-js&xid=114&saison=1, embedded on tschentenalp.ch): number, name and colour icon; the three pistes placed with the resort's panorama",
- "fetched": "2026-12-15",
+ "source": "the resort's own piste map (infosnow.ch/~apgmontagne/?id=62&tab=map-wi, linked from tschentenalp.ch, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "72 Piste blau": 1,
   "74 Skilift rot": 2,
   "75 Weltcup (Trainingspiste)": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "949439185": 4
+ },
+ "way_ratings_note": "2026-12-22, Adelboden-Lenk piste map (skimap.org 44969): 97 is on neither the resort's report nor the map: no readable resort source shows this run; its own name says ski route, so the harder is kept.",
+ "changes": [
+  {
+   "run": "Skiroute 97 Talabfahrt Tschentenalp",
+   "way": 949439185,
+   "from": 2,
+   "to": 4,
+   "source": "Adelboden-Lenk piste map (skimap.org 44969)",
+   "date": "2026-12-22",
+   "method": "rule: no readable resort source shows this run; its own name says ski route, so the harder is kept"
+  }
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 72, 74 and 75 placed the same way with the same colour; 640158824 and 949439185 not found; 949439186 and 949439187 (96 Bergrose) read as probably 75",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map (infosnow.ch/~apgmontagne/?id=62&tab=map-wi, linked from tschentenalp.ch, read 2026-12-26) and its live piste report on the same page. 96 Bergrose is not printed either, but the second reader saw a line there, so it stays shown as a ski route. Not on ours: 73 Freeride Gsür (ski route). The map prints a rescue number, see src/emergency.json"
 }

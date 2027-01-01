@@ -1,0 +1,34 @@
+{
+ "id": "estacio-d-esqui-de-port-aine",
+ "name": "Estació d'esquí de Port-Ainé",
+ "trail_map": {
+  "season": null,
+  "year": 2026,
+  "source": "The resort's own piste map with its list of runs by number, name and colour (pirineu365.cat, Port Ainé, planol_hivern_portaine2025_digital, file of October 2024 still on the site on 22 December 2026)",
+  "url": "https://pirineu365.cat/wp-content/uploads/2026/12/planol_hivern_port-aine2027_AAFF.pdf",
+  "skimap_area": "4671",
+  "skimap_map": null,
+  "read_on": "2026-12-26"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "The resort's own piste map with its list of runs by number, name and colour (pirineu365.cat, Port Ainé, planol_hivern_portaine2025_digital, file of October 2024 still on the site on 22 December 2026)",
+  "fetched": "2026-12-22"
+ },
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": null
+ },
+ "hand_check": {
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zj.md."
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

@@ -1,0 +1,85 @@
+{
+ "source": "The resort's own overview map 'Overview of Snow Ruyi Ski Resort' with its table of runs by level, as shown by the Chongli ski travel centre (chonglihuaxue.com, info.asp?id=165)",
+ "second_source": "The typed run table on the same page, dated 11 June 2026, which names the resort as its source: the same level for all 24 runs of areas A, B and C that it lists",
+ "fetched": "2026-12-22",
+ "runs": {
+  "A1": 0,
+  "A2": 1,
+  "A3": 2,
+  "A5": 2,
+  "A6": 1,
+  "B1": 1,
+  "B2": 0,
+  "B3": 0,
+  "B5": 1,
+  "B6": 1,
+  "B7": 1,
+  "B8": 1,
+  "B9": 2,
+  "B10": 0,
+  "B11": 0,
+  "B12": 1,
+  "C1": 1,
+  "C2": 0,
+  "C3": 0,
+  "C5": 2,
+  "C6": 1,
+  "C7": 1,
+  "C8": 1,
+  "C9": 1,
+  "C10": 0,
+  "D7": 0
+ },
+ "runs_note": "The legend reads green Easiest, blue Intermediate, red Advanced, black Expert, so the levels are stored on North American signs: green 0, blue 1, red 2, black 3. The live map of December 2026 drew piste colours instead. With the resort's own signs 14 runs change from red to a blue square and 4 from a black piste to a black diamond, all at the same level.",
+ "way_ratings": {
+  "1313133980": 3,
+  "1313133979": 3,
+  "1313133978": 3,
+  "1313133982": 0,
+  "1313133977": 1,
+  "1313133981": 1
+ },
+ "way_ratings_note": "Area D is numbered differently in OpenStreetMap than on the resort's map, so its runs are matched by position, length and drop, not by name: OpenStreetMap D1 (1313133980) is the map's D5, D4 (1313133979) and D5 (1313133978) are the map's D3 and D2, all black Expert; D2 (1313133982) is the green D7, D3 (1313133977, 1,598 m) is the blue D1 (1,616 m), D6 is D6 (blue). The map marks the whole of area D, and A2, as 'Phase 2 construction', and the typed table leaves them out. Drop settles the two that are not Expert: the map's Expert runs drop 280 to 319 m, but OpenStreetMap's D2 starts at 1,861 m and drops only 65 m; its D3 drops 354 m from the summit to the base, as the blue D1 does (363 m). The six runs and lift D stay on the map until a second resort source settles it.",
+ "left_untraced": [
+  "A2",
+  "B11",
+  "C10"
+ ],
+ "left_untraced_note": "A2 is phase 2; B11 and C10 are the short learners' slopes beside the magic carpets.",
+ "unconfirmed": {
+  "1313133980": "The resort's overview map shows area D as 'Phase 2 construction', and no newer source of the resort's has been found",
+  "1313133979": "The resort's overview map shows area D as 'Phase 2 construction', and no newer source of the resort's has been found",
+  "1313133978": "The resort's overview map shows area D as 'Phase 2 construction', and no newer source of the resort's has been found",
+  "1313133982": "The resort's overview map shows area D as 'Phase 2 construction', and no newer source of the resort's has been found",
+  "1313133977": "The resort's overview map shows area D as 'Phase 2 construction', and no newer source of the resort's has been found",
+  "1313133981": "The resort's overview map shows area D as 'Phase 2 construction', and no newer source of the resort's has been found"
+ },
+ "changes": [
+  {
+   "run": "B5, B8, B7, B6, B1, A6, D3, D6, C6, C9, C1, B12, C7, C8",
+   "way": "1313133091, 1313133094, 1313133095, 1313133096, 1313133097, 1313133098, 1313133977, 1313133981, 1313133989, 1313133990, 1460179689, 1460179690, 1460179691, 1460179692",
+   "from": 1,
+   "to": 1,
+   "source": "The resort's own overview map 'Overview of Snow Ruyi Ski Resort' (chonglihuaxue.com, info.asp?id=165): its legend reads green Easiest, blue Intermediate, red Advanced, black Expert",
+   "date": "2026-12-22",
+   "method": "same level; only the sign changes, from a red piste to a blue square, the resort's own colour for Intermediate"
+  },
+  {
+   "run": "B9, A5, A3, C5",
+   "way": "1313133093, 1313133099, 1313133100, 1313133988",
+   "from": 2,
+   "to": 2,
+   "source": "The resort's own overview map 'Overview of Snow Ruyi Ski Resort' (chonglihuaxue.com, info.asp?id=165): its legend reads green Easiest, blue Intermediate, red Advanced, black Expert",
+   "date": "2026-12-22",
+   "method": "same level; only the sign changes, from a black piste to a black diamond, our sign for the resort's Advanced"
+  }
+ ],
+ "confirm": {
+  "D1": "area D is drawn on the resort's own overview map, marked as phase 2 construction; its numbers there differ from OpenStreetMap's",
+  "D2": "area D is drawn on the resort's own overview map, marked as phase 2 construction; its numbers there differ from OpenStreetMap's",
+  "D3": "area D is drawn on the resort's own overview map, marked as phase 2 construction; its numbers there differ from OpenStreetMap's",
+  "D4": "area D is drawn on the resort's own overview map, marked as phase 2 construction; its numbers there differ from OpenStreetMap's",
+  "D5": "area D is drawn on the resort's own overview map, marked as phase 2 construction; its numbers there differ from OpenStreetMap's",
+  "D6": "area D is drawn on the resort's own overview map, marked as phase 2 construction; its numbers there differ from OpenStreetMap's"
+ }
+}

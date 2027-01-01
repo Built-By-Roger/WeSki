@@ -1,0 +1,34 @@
+{
+ "id": "les-sybelles",
+ "name": "Les Sybelles",
+ "trail_map": {
+  "season": "2026-27",
+  "year": null,
+  "source": "resort piste map (skimap.org); checked 2026-12-20 against the Lumiplan piste bulletins (stations sybelles and saint-colomban) and the 2026-27 piste map",
+  "url": null,
+  "skimap_area": "765",
+  "skimap_map": null,
+  "read_on": "2026-12-20"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "resort piste map (skimap.org); checked 2026-12-20 against the Lumiplan piste bulletins (stations sybelles and saint-colomban) and the 2026-27 piste map",
+  "fetched": "2026-12-20"
+ },
+ "osm": {
+  "built": "2026-12-21"
+ },
+ "terrain": {
+  "source": "IGN RGE ALTI 1 m (other 100%)"
+ },
+ "aerial": {
+  "date": "2026-12-27",
+  "source": "ign"
+ },
+ "hand_check": {
+  "date": "2026-12-20",
+  "note": "docs/MOUNTAIN_CHECKLIST.md row"
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

@@ -40,7 +40,8 @@
   "Vallon des Auffes": 2,
   "Vallouise": 1,
   "Vergnes": 2,
-  "Écureuils": 1
+  "Écureuils": 1,
+  "La Balme": 1
  },
  "scheme": "colour",
  "lifts": [
@@ -52,5 +53,6 @@
   "LE CRAPAHUTE",
   "LE ROCHER NOIR",
   "LES PRES"
- ]
+ ],
+ "full_check": "2026-12-26: partly: names, levels and lifts compared with the resort's piste bulletin (bulletinv3.lumiplan.pro station puy-saint-vincent, read 2026-12-26); the resort's map could not be opened, so the lines were not compared"
 }

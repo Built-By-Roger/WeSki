@@ -89,7 +89,7 @@ describe('feed normaliser (recorded mtnpowder.com responses)', () => {
   });
 
   it('maps every mapped resort id to a number', () => {
-    expect(Object.keys(MTNPOWDER_IDS)).toHaveLength(10);
+    expect(Object.keys(MTNPOWDER_IDS)).toHaveLength(16);
     for (const n of Object.values(MTNPOWDER_IDS)) expect(Number.isInteger(n)).toBe(true);
   });
 });

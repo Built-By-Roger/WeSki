@@ -3,7 +3,7 @@
  "note": "problems tools/check_connections.py lists for this mountain that are known and left, with the reason; tests/connections.test.js fails on any other",
  "unreachable": {},
  "dead_end": {
-  "(unnamed run 1)": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"
+  "(unnamed run 1)": "run 1a, red on the resort's map: ends in the village by the Hotel Goldried, about 1 km from the Goldried I lift; looked at 2026-12-22"
  },
  "outside_core": {},
  "lift_end": {},

@@ -3,6 +3,7 @@
  "name": "太舞滑雪场",
  "region": "Hebei, China",
  "tz": "Asia/Shanghai",
+ "scheme": "us",
  "auto": true,
  "area_osm": "way/507703932",
  "include_ways": [

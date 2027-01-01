@@ -1,6 +1,6 @@
 {
- "source": "Northstar California 2025/26 winter trail map (skimap.org map 36907), read by hand from 400 dpi tiles; symbols and line colour",
- "fetched": "2026-11-23",
+ "source": "Northstar California 2025-26 winter trail map (resort page northstarcalifornia.com trail-map.aspx, image scene7 20241120_NS_winter-trail_map_001 at 4000 px, alt text 'Northstar Winter Trail Map 2025-26', the newest; no 2026-27 map yet), read by hand in tiles; symbols and line colour. Earlier read of skimap.org map 36907 (2026-11-23) agrees.",
+ "fetched": "2026-12-20",
  "runs": {
   "Axe Handle": 1,
   "Backdoor": 1,
@@ -119,5 +119,20 @@
   "Timberline",
   "Village Express",
   "Vista Express"
- ]
+ ],
+ "hide": {
+  "White Rabbit": {
+   "reason": "not on the resort's 2025-26 trail map: the slope between Lookout Link and Drifter is drawn as plain forest",
+   "sources": [
+    "Northstar 2025-26 winter trail map (scene7 image, read 2026-12-20): no run drawn or named there",
+    "NAIP aerial photo (checked 2026-12-20): open sparse trees, no cut run along OSM way 249412790"
+   ],
+   "kind": "not_on_map"
+  }
+ },
+ "notes_trace": {
+  "Woodcutter": "drawn by hand (extra_trails), approximate",
+  "Bearly": "OSM way 1350387155 named by position",
+  "Why Not": "OSM way 1593917601 named by position; OSM rated it blue, resort black"
+ }
 }

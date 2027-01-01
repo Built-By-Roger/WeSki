@@ -1,0 +1,20 @@
+{
+ "source": "the resort's piste map of December 2026 (www.chazelet.com, plan-des-pistes-web.png, read 2026-12-26)",
+ "fetched": "2026-12-26",
+ "scheme": "colour",
+ "runs": {
+  "Balmettes": 0,
+  "Rivets": 0,
+  "Martignard": 1,
+  "Le Signal": 1,
+  "Les Plagnes": 2,
+  "Plateau d'Emparis": 2,
+  "Ronfines": 2,
+  "Fourel": 3,
+  "Gros Tet": 3,
+  "Le Gâ": 1
+ },
+ "changes": [],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and every level the same",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's piste map of December 2026 (www.chazelet.com, plan-des-pistes-web.png, read 2026-12-26), which prints every run by its name; every level is the same, Fourel and Gros Tet (black) and Le Gâ (blue) included. A straight second line of Les Plagnes (1354637872) and the small links between the drag lifts are not drawn there"
+}

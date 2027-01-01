@@ -36,5 +36,23 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "drop_ways": {
+  "453398331": "not on the resort's course map or its lift list, which have the same four lifts; the map shows only a snow taxi to that summit (hounoki-daira.com/gelande/, read 2026-12-24)"
+ },
+ "way_tags": {
+  "453398330": {
+   "aerialway:occupancy": "4"
+  },
+  "453398332": {
+   "aerialway:occupancy": "2"
+  },
+  "453398329": {
+   "aerialway:occupancy": "2"
+  },
+  "453398328": {
+   "aerialway:occupancy": "2"
+  }
+ },
+ "way_tags_note": "Seats from https://hounoki-daira.com/gelande/, read 2026-12-27: one quad (lift 3), three pair chairs (1, 5, 7)."
 }

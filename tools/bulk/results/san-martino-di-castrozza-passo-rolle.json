@@ -1,21 +1,25 @@
 {
  "id": "san-martino-di-castrozza-passo-rolle",
  "reachable": [
-  38,
-  65
+  36,
+  63
  ],
  "auto_joins": 2,
  "rule_joins": [],
  "stuck_lift_ends": [],
  "climbing_runs": 0,
  "raised": 0,
- "official": null,
+ "official": [
+  36,
+  59,
+  2
+ ],
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
  },
  "notes": [],
- "seconds": 100,
+ "seconds": 111,
  "failed": null,
- "built": "2026-12-13"
+ "built": "2026-12-22"
 }

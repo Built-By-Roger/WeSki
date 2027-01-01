@@ -1,0 +1,34 @@
+{
+ "id": "touristique-stoneham",
+ "name": "Stoneham",
+ "trail_map": {
+  "season": null,
+  "year": 2023,
+  "source": "Station touristique Stoneham's own trail map, https://ski-stoneham.com/wp-content/uploads/2020/11/sto_carte_sto_2021.pdf, the PDF linked from its trail map page (https://ski-stoneham.com/montagne/carte-des-pistes/), its list of 43 trails with number, name and symbol, read by eye 2026-12-22. Replaces",
+  "url": null,
+  "skimap_area": "100",
+  "skimap_map": "31670",
+  "read_on": "2026-12-22"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Station touristique Stoneham's own trail map, https://ski-stoneham.com/wp-content/uploads/2020/11/sto_carte_sto_2021.pdf, the PDF linked from its trail map page (https://ski-stoneham.com/montagne/carte-des-pistes/), its list of 43 trails with number, name and symbol, read by eye 2026-12-22. Replaces",
+  "fetched": "2026-12-22"
+ },
+ "osm": {
+  "built": "2026-12-22"
+ },
+ "terrain": {
+  "source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": null
+ },
+ "hand_check": {
+  "date": "2026-12-25",
+  "note": "#837: levels, joins, lifts; the resort's current map read by a second reader who did not know ours; the lower slope of Les Cantons black instead of blue, La Passerelle blue instead of green; no patrol number on the pages read"
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

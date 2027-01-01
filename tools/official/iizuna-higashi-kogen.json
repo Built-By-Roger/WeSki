@@ -1,0 +1,49 @@
+{
+ "source": "the resort's course map map_2025.jpg and course list on iizunaresort.com/gerende/, read 2026-12-23; robots.txt open",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "455564540": 3,
+  "455564542": 2,
+  "455564543": 2,
+  "455564545": 2,
+  "455564547": 0,
+  "455564539": 3,
+  "455564541": 3,
+  "455564544": 2,
+  "455564546": 2,
+  "455564536": 0,
+  "455564538": 0,
+  "455564548": 2,
+  "455564549": 2,
+  "455564550": 1,
+  "20455564542": 0
+ },
+ "changes": [
+  "455564548: green to red",
+  "455564549: green to red",
+  "455564550: green to red",
+  {
+   "run": "6 フォレストコース",
+   "way": "455564550",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's course map and list (https://iizunaresort.com/gerende/): green on the map, 初・中級 in the list",
+   "date": "2026-12-27",
+   "method": "by number and place, two readings; steepest 30 m 16 degrees"
+  },
+  {
+   "run": "7 初心者コース (end of 455564542)",
+   "way": "20455564542",
+   "from": 2,
+   "to": 0,
+   "source": "the resort's course map and list (https://iizunaresort.com/gerende/): 初心者コース, green",
+   "date": "2026-12-27",
+   "method": "by number and place, two readings; steepest 30 m 15 degrees"
+  }
+ ],
+ "way_ratings_note": "455564546 with both its ends 455564548 and 455564549 is course 5 Panorama, intermediate: the map draws it down to both sides of the beginner area. 455564550 is course 6 Forest: drawn green with the beginner courses, its text says beginner to intermediate (初・中級): blue by our rule for Japan (stored as red until 2026-12-27). 455564541 and 455564540 course 1, 455564539 course 2, advanced; 455564545 course 3, 455564542 and 455564543 course 4, 455564544 the upper part of 5, intermediate; 455564547 and 455564538 course 7, beginner: as on live.",
+ "source_check": "2026-12-27: every line compared with the map and the list",
+ "second_reading": "2026-12-27: a second AI reader who saw the map and a plain plan of our lines, without our names or levels"
+}

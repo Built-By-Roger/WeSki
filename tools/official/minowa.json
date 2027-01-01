@@ -1,0 +1,40 @@
+{
+ "source": "the resort's typed course list and map (www.inawashiro-minowa.com/gelande/), read 2026-12-24; no robots.txt (404)",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {
+  "E.T": 0,
+  "アンダーカット": 0,
+  "ファミリーゲレンデ": 0,
+  "P.P": 2,
+  "マイウェイ": 0
+ },
+ "way_ratings": {
+  "257209499": 2,
+  "257209498": 0,
+  "20257209487": 0,
+  "20257209498": 0
+ },
+ "way_ratings_note": "By place, two readers. 8 (P.P) and 9 (the lower メイプルストリート) are 中級, red; both were green on live. The other runs that the resort shows are green. The A lift and the runs F.W, エンジェルストリート, サンダンス, サニー and ボーリバー are on neither the map nor the typed lists: dropped in the config at the rebuild (drop_ways). They stay on the live map until then, because the upper half of E.T (257209487), which is only a clearing on the resort's map, has no other way in: cut it above the junction with マイウェイ in the same rebuild. 257209515, an unnamed link, was not clear on the map: not read. The course 林間コース is missing on our map. 2026-12-27: done in a corrected copy: E.T is cut at the junction, its upper part, the A lift and the five runs are hidden. メイプルストリート 257209498 is cut 122 m below its top, where one joins it from the C lift: 20257209498, the lower part, keeps its green; the 122 m above and the link 257209515 are hidden.",
+ "changes": [
+  {
+   "run": "P.P",
+   "way": "257209489",
+   "from": 0,
+   "to": 2,
+   "source": "the resort's typed course list and map (www.inawashiro-minowa.com/gelande/)",
+   "date": "2026-12-24",
+   "method": "read by two readers: typed list and map agree"
+  },
+  {
+   "run": "メイプルストリート",
+   "way": "257209499",
+   "from": 0,
+   "to": 2,
+   "source": "the resort's typed course list and map (www.inawashiro-minowa.com/gelande/)",
+   "date": "2026-12-24",
+   "method": "read by two readers: typed list and map agree"
+  }
+ ],
+ "full_check": "2026-12-27: numbers, names, levels, lengths and lifts of all eight courses compared with the resort's own course page (www.inawashiro-minowa.com/gelande/, read 2026-12-27: 'リフト数 クワッド2基', lifts B and C; eight courses, 6 ＥＴ 640 m): levels as on ours. Hidden: the A lift, F.W, エンジェルストリート, サンダンス, サニー, ボーリバー and the top of E.T. The first 122 m of the upper メイプルストリート and the unnamed link 257209515 (261 m, 11 degrees; 3 林間コース has 150 m, 8 degrees) are hidden too: nobody gets there without F.W. 林間コース is missing on ours (row 1513). No rescue number on the page"
+}

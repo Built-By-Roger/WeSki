@@ -1,0 +1,34 @@
+{
+ "id": "fendels",
+ "name": "Fendels",
+ "trail_map": {
+  "season": "2020-21",
+  "year": null,
+  "source": "the operator's own folder with list and map, winter 2020/21, still on its site (kaunertaler-gletscher.at/media/t002_042_01_fo_kaunertal_wi_20_21_de_rz2_ansicht.pdf). No newer map found on its site",
+  "url": "https://www.kaunertaler-gletscher.at/media/t002_042_01_fo_kaunertal_wi_20_21_de_rz2_ansicht.pdf",
+  "skimap_area": null,
+  "skimap_map": null,
+  "read_on": "2026-12-26"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "the operator's own folder with list and map, winter 2020/21, still on its site (kaunertaler-gletscher.at/media/t002_042_01_fo_kaunertal_wi_20_21_de_rz2_ansicht.pdf). No newer map found on its site",
+  "fetched": "2026-12-23"
+ },
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
+ },
+ "aerial": {
+  "date": "2026-12-27",
+  "source": "at"
+ },
+ "hand_check": {
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zt.md."
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

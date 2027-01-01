@@ -1,0 +1,34 @@
+{
+ "id": "jakobshorn",
+ "name": "Jakobshorn",
+ "trail_map": {
+  "season": "2026-27",
+  "year": null,
+  "source": "Davos Klosters Mountains piste map 2026/27 (api.davos.ch/fileadmin/user_upload/dokumente/informieren/Karte_Broschueren/Pistenplan-DKM.pdf, made 2026-11-13, linked as 'Slope map' from davos.ch's lifts and piste report): the Jakobshorn piste list, each name beside its coloured number",
+  "url": "https://api.davos.ch/fileadmin/user_upload/dokumente/informieren/Karte_Broschueren/Pistenplan-DKM.pdf",
+  "skimap_area": "1009",
+  "skimap_map": null,
+  "read_on": "2026-12-26"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Davos Klosters Mountains piste map 2026/27 (api.davos.ch/fileadmin/user_upload/dokumente/informieren/Karte_Broschueren/Pistenplan-DKM.pdf, made 2026-11-13, linked as 'Slope map' from davos.ch's lifts and piste report): the Jakobshorn piste list, each name beside its coloured number",
+  "fetched": "2026-12-22"
+ },
+ "osm": {
+  "built": "2026-12-22"
+ },
+ "terrain": {
+  "source": "swisstopo swissALTI3D 2 m (other 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "swiss"
+ },
+ "hand_check": {
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zl.md."
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

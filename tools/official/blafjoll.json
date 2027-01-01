@@ -1,0 +1,69 @@
+{
+ "source": "The resort's own slope map (skimap.org 29532, 2022), read by hand",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
+ "runs": {
+  "Öxlin": 1,
+  "Æfingarbakkinn": 2,
+  "Gilið": 2,
+  "Gosinn": 2
+ },
+ "runs_note": "The map colours areas, not named runs: green for beginners, blue for easy slopes, red for medium and hard ones. The four names are placed by position. Gilið and Gosinn are black on our map and stay so: red here includes hard slopes.",
+ "keep_live": {
+  "337459209": 3,
+  "1348058298": 3,
+  "1348288575": 2,
+  "1348059179": 2,
+  "1348059180": 2
+ },
+ "way_ratings": {
+  "667628669": 2,
+  "667628670": 2,
+  "337459206": 0,
+  "337459208": 0,
+  "1034551349": 0,
+  "1348056507": 0,
+  "1348056508": 0,
+  "337459200": 1,
+  "337459204": 1,
+  "337459207": 1,
+  "1034551337": 1,
+  "667628672": 1,
+  "1348058299": 2,
+  "667628661": 2,
+  "667628667": 2,
+  "667628668": 2,
+  "667628671": 2,
+  "1034551338": 1,
+  "1034551347": 2,
+  "1034748575": 1,
+  "1034551352": 1
+ },
+ "way_ratings_note": "By position: 667628669 is in the red area south of the lift Jón Bjarni; 667628670 crosses from the blue area at Jón Oddur into the red one towards Kóngurinn: the harder counts. Green: beside Hérastubbur, Amma mús, Patti broddgöltur and the carpet. Blue: south of Lilli klifurmús, and beside Mikki refur, Bangsadrengur and Jón Oddur. A blind second reading agreed, and found 667628670 red or blue depending on where it starts: the harder counts. On 2026-12-22 the rest was placed on the map's coloured areas. Red: 1348058299 and 667628661 beside the Gosinn lift, 667628667 and 667628668 between Jón Bjarni and Gosinn, 667628671 from the ridge to the Mikki refur. Blue: 1034748575 at the top of Mikki refur, 1034551338 at Bangsadrengur. 1034551347 is the fun park strip beside the Brettalyfta, which has a colour of its own and keeps red. Not on the map: Þverum along the ridge, Gamla parkið, 1034806291 and links of 13 to 33 m.",
+ "changes": [
+  {
+   "run": "unnamed, south of Jón Bjarni",
+   "way": 667628669,
+   "from": 1,
+   "to": 2,
+   "source": "The resort's own slope map (skimap.org 29532, 2022), read by hand",
+   "date": "2026-12-22",
+   "method": "red area; harder"
+  },
+  {
+   "run": "unnamed, from Jón Oddur to Kóngurinn",
+   "way": 667628670,
+   "from": 1,
+   "to": 2,
+   "source": "The resort's own slope map (skimap.org 29532, 2022), read by hand",
+   "date": "2026-12-22",
+   "method": "partly in the red area; harder"
+  }
+ ],
+ "keep_live_note": "1348288575, the outer line at the Gosinn, and 1348059179 and 1348059180 at the top of Drottning lie in blue areas; they stay red as on our map, the harder reading, because the map colours areas and not runs.",
+ "unconfirmed": {
+  "1034806291": "not drawn on the resort's map; keeps the red it has"
+ },
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every colour as on ours or easier; no colour at all on Þverum (1348058297, sure) and on Gamla parkið (1034551343, probable); 1034806291 probably red, its place on the map is lower",
+ "full_check": "2026-12-27: names, levels, lines and lifts compared with the resort's own slope map (skidasvaedi.is/wp-content/uploads/2022/11/blafjollkort.png, linked on skidasvaedi.is/en/blafjoll/blafjoll/, read 2026-12-27) and with the resort's list of open slopes; every level is the same or harder on ours. Hidden: Gamla parkið. Þverum, the flat way along the ridge from the Kóngurinn to the Gosinn, is not on the map or the list either, but it is the only direct way between the two lift tops, so it stays shown. Not on ours: the lift Brettalyfta, the red strip left of Lilli klifurmús, a red limb left of the Gosinn. The page about the area names only 112 for accidents"
+}

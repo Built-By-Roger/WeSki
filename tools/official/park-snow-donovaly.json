@@ -1,6 +1,6 @@
 {
- "source": "Park Snow Donovaly's own 2025-26 winter map (parksnow.sk), legend read; resort numbers matched to our bare-number names",
- "fetched": "2026-12-15",
+ "source": "the resort's own winter map (www.parksnow.sk, mapa strediska, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "13": 1,
   "14": 1,
@@ -17,7 +17,10 @@
   "Patočiny 1": 2,
   "Patočiny 2/A": 2,
   "Triangel 12": 1,
-  "Záhradište  6": 1
+  "Záhradište  6": 1,
+  "Nová hoľa 3": 3
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and every level the same",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own winter map (www.parksnow.sk, mapa strediska, read 2026-12-26); every level is the same. Drawn there and not on ours: 15 with lift P6, and 17 with lift S3. The map gives new numbers: Nová hoľa 2 is 9, Nová hoľa 3 is 10; ours keep the older names"
 }

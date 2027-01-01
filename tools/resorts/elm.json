@@ -37,5 +37,44 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "drop_ways": {
+  "151074360": "Piste Mattbödeli: not on the resort's 2026-27 piste map and not on its piste report of 2026-12-22",
+  "294142716": "Talabfahrt Berg: not on the resort's 2026-27 piste map and not on its piste report of 2026-12-22",
+  "883864803": "Talabfahrt Berg: not on the resort's 2026-27 piste map and not on its piste report of 2026-12-22",
+  "883864804": "Talabfahrt Berg: not on the resort's 2026-27 piste map and not on its piste report of 2026-12-22",
+  "884144908": "Talabfahrt Berg: not on the resort's 2026-27 piste map and not on its piste report of 2026-12-22",
+  "884144909": "Talabfahrt Berg: not on the resort's 2026-27 piste map and not on its piste report of 2026-12-22",
+  "1035416210": "Talabfahrt Bergli: not on the resort's 2026-27 piste map and not on its piste report of 2026-12-22",
+  "20151074357": "Talabfahrt Berg below the point where Talabfahrt Stalden turns off: not on the resort's 2026-27 piste map and not on its piste report of 2026-12-22"
+ },
+ "way_names": {
+  "1035416181": "Talabfahrt Steinibach",
+  "151074364": "Trainings- und Rennpiste Bischof",
+  "1036355001": "Burstplangge",
+  "151074369": "Burstplangge",
+  "1035416199": "Burstplangge",
+  "1035416205": "Burstplangge"
+ },
+ "split_ways": {
+  "151074357": [
+   [
+    9.155022,
+    46.92016
+   ],
+   "Talabfahrt Stalden",
+   "Talabfahrt Berg"
+  ]
+ },
+ "lift_unloading": {
+  "150556119": {
+   "at": [
+    9.131074,
+    46.920181
+   ],
+   "end": true,
+   "why": "Bischof T-bar: its three runs start on the lift's line 88 m before the end wheel; on the resort's 2026-27 piste map blue 4 starts at the top of this lift"
+  }
+ },
+ "way_names_note": "spelled as on the resort's own piste map 2026-27 with its list (sportbahnenelm.ch, read 2026-12-26)"
 }

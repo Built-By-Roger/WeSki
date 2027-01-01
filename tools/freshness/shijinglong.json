@@ -1,0 +1,34 @@
+{
+ "id": "shijinglong",
+ "name": "Shijinglong",
+ "trail_map": {
+  "season": "2020-21",
+  "year": null,
+  "source": "skimap 30644 (resort's 2020-21 panorama with legend; runs 1-8 numbered as on the map; 9 and 10 teaching zones left unrated)",
+  "url": null,
+  "skimap_area": "13911",
+  "skimap_map": null,
+  "read_on": "2026-12-15"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "skimap 30644 (resort's 2020-21 panorama with legend; runs 1-8 numbered as on the map; 9 and 10 teaching zones left unrated)",
+  "fetched": "2026-12-15"
+ },
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": null
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

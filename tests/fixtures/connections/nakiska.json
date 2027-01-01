@@ -1,7 +1,15 @@
 {
  "checked": "2026-11-24",
  "note": "problems tools/check_connections.py lists for this mountain that are known and left, with the reason; tests/connections.test.js fails on any other",
- "unreachable": {},
+ "unreachable": {
+  "Turbo Traverse": "climb: directions reach it only over about 10 m uphill from the top of the Gold Chair (looked at 2026-12-23)",
+  "Cougar": "climb: directions reach it only over about 10 m uphill from the top of the Gold Chair (looked at 2026-12-23)",
+  "North Boundary": "climb: directions reach it only over about 10 m uphill from the top of the Gold Chair (looked at 2026-12-23)",
+  "Gold Road": "climb: directions reach it only over about 10 m uphill from the top of the Gold Chair (looked at 2026-12-23)",
+  "Boundary": "climb: directions reach it only over about 5 m uphill from the top of the Gold Chair (looked at 2026-12-23)",
+  "Upper Gully": "climb: directions reach it only over about 5 m uphill from the top of the Gold Chair (looked at 2026-12-23)",
+  "M-9": "climb: directions reach it only over about 5 m uphill from the top of the Gold Chair (looked at 2026-12-23)"
+ },
  "dead_end": {},
  "outside_core": {},
  "lift_end": {},

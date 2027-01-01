@@ -1,0 +1,34 @@
+{
+ "id": "chamrousse-isere-13e89a",
+ "name": "Chamrousse",
+ "trail_map": {
+  "season": "2026-27",
+  "year": null,
+  "source": "the resort's own 2026-27 piste map, read by eye: chamrousse.com/medias/images/info_pages/alpin-2627-hd-3645.pdf (HD print, made 2026-10-21) and plan-alpin-2627-web-3644.pdf (web version with the Croix de Chamrousse and Sunset Park insets), both linked from chamrousse.com/plan-pistes-alpin.html. Each",
+  "url": null,
+  "skimap_area": "717",
+  "skimap_map": null,
+  "read_on": "2026-12-22"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "the resort's own 2026-27 piste map, read by eye: chamrousse.com/medias/images/info_pages/alpin-2627-hd-3645.pdf (HD print, made 2026-10-21) and plan-alpin-2627-web-3644.pdf (web version with the Croix de Chamrousse and Sunset Park insets), both linked from chamrousse.com/plan-pistes-alpin.html. Each",
+  "fetched": "2026-12-22"
+ },
+ "osm": {
+  "built": "2026-12-22"
+ },
+ "terrain": {
+  "source": "IGN RGE ALTI 1 m (other 100%)"
+ },
+ "aerial": {
+  "date": "2026-12-27",
+  "source": "ign"
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

@@ -29,5 +29,9 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
- }
+ },
+ "way_names": {
+  "48779249": "Tussey T-Bar"
+ },
+ "lift_names_source": "the resort's trail map (tusseymountain.com/trail-maps), read 2026-12-24"
 }

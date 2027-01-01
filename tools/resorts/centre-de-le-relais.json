@@ -36,5 +36,15 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
- }
+ },
+ "way_tags": {
+  "199289192": {
+   "aerialway:detachable": "yes",
+   "aerialway:duration": "0"
+  },
+  "199289191": {
+   "aerialway:duration": "10"
+  }
+ },
+ "way_tags_note": "\"L'Hexago : télésiège sextuple débrayable\" and \"Le Quattro: télésiège quadruple débrayable\" in the resort's own list of lifts (https://www.skirelais.com/hiver/pistes-conditions-de-neige/, read 2026-12-26). L'Hexago: OpenStreetMap's 6 minutes (2.3 m/s) is left out, so it rides 2.8 minutes. Le Quattro keeps the live 10 minutes on purpose, although it is a detachable chair: with 3 minutes two blue trips get 38 m of black ground (rebuild-queue.md, row 995)."
 }

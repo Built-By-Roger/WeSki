@@ -1,6 +1,6 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "the resort's own run list, https://www.feuerkogel.info/de/winter/lift-pistenstatus, read 2026-12-23; 8 of 8 runs agree with it. The rest from: resort map (skimap.org)",
+ "fetched": "2026-12-23",
  "runs": {
   "Edeltal Ost": 2,
   "Edeltal West": 1,
@@ -11,5 +11,6 @@
   "Steinkogel hinten": 1,
   "Steinkogel vorne": 3
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "full_check": "2026-12-27: names, levels and lifts compared with its own list of pistes (www.feuerkogel.info/de/winter/lift-pistenstatus, read 2026-12-27); every level is the same or harder on ours. Hidden: Hinteres Edltal, a snowshoe trail. No map could be read, so there is no blind second reading. The resort's snowshoe page gives a number for emergencies, +43 50 140; not in the app yet"
 }

@@ -27,11 +27,78 @@
   "skimap": "1575",
   "web": "https://www.fukuiizumi.com/"
  },
+ "way_pts": {
+  "452684372": {
+   "pts": [
+    [136.690214, 35.937546],
+    [136.690537, 35.937376],
+    [136.691006, 35.937229],
+    [136.69115, 35.937195],
+    [136.691626, 35.937188],
+    [136.691836, 35.937167],
+    [136.692037, 35.937205],
+    [136.692205, 35.937288],
+    [136.692362, 35.937394],
+    [136.692475, 35.93751],
+    [136.692545, 35.937644],
+    [136.692565, 35.937774],
+    [136.692565, 35.937936],
+    [136.692652, 35.938082],
+    [136.693414, 35.938789],
+    [136.693485, 35.938935],
+    [136.69343, 35.939088],
+    [136.693265, 35.939177],
+    [136.692895, 35.939266],
+    [136.691642, 35.939437]
+   ],
+   "len": 594,
+   "why": "up to 13 m beside its track, in the trees, moved onto the track; photo-cut score 0.55 -> 0.53: written exception 2026-12-28 (the lane is seen as one continuous strip, the old line lay in trees); climb 0.7 m as before, steepest 30 m 15.8 -> 16.0 degrees; GSI aerial photo 2018, looked at enlarged 2026-12-28"
+  },
+  "452684369": {
+   "pts": [
+    [136.678873, 35.935005],
+    [136.678947, 35.934941],
+    [136.678995, 35.934841],
+    [136.679092, 35.934741],
+    [136.679224, 35.934681],
+    [136.679379, 35.934674],
+    [136.679546, 35.934717],
+    [136.679725, 35.934782],
+    [136.680244, 35.935059],
+    [136.680759, 35.935205],
+    [136.681358, 35.935342],
+    [136.681593, 35.935458]
+   ],
+   "len": 263,
+   "why": "up to 19 m beside its lane, in bushes and low trees, moved onto the lane; photo-cut score 0.56 -> 0.69, accepted by the line check; climb 0 as before, steepest 30 m 23.3 -> 23.4 degrees; GSI aerial photo 2018, looked at enlarged 2026-12-28"
+  }
+ },
  "area_name": "福井和泉スキー場",
  "area_buffer": 300,
  "terrain_source": "GSI Japan 5 m DEM (other 100%)",
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "452684375": "ロマンスリフト",
+  "452684369": "パノラマA",
+  "452684370": "パノラマB",
+  "452684373": "パラダイスA",
+  "452684371": "パラダイスB",
+  "452684374": "パラダイスC",
+  "452684376": "4人乗り高速リフト"
+ },
+ "lift_names_source": "the resort's 2025-26 course map (fukuiizumi.com), read 2026-12-24; the lower quad has only its type there",
+ "way_names_note": "the resort's course map (https://www.fukuiizumi.com/gerendemap/), read 2026-12-27; lift names: see lift_names_source",
+ "way_tags": {
+  "452684376": {
+   "aerialway:occupancy": "4",
+   "aerialway:detachable": "yes"
+  },
+  "452684375": {
+   "aerialway:occupancy": "2"
+  }
+ },
+ "way_tags_note": "seats: 4人乗り and ロマンスリフト (pair) on the same map; high-speed: the same map calls the quad 4人乗り高速リフト"
 }

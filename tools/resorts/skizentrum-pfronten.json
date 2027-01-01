@@ -37,5 +37,21 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "lift_unloading": {
+  "193197562": {
+   "at": [
+    10.560607,
+    47.560694
+   ],
+   "end": true,
+   "why": "its only onward run (Ideallift-Abfahrt) starts on the lift's line 30 m before the end wheel; read from the lines only, not from the resort's map"
+  }
+ },
+ "way_names": {
+  "1226344064": "Wedellifte 1+2",
+  "643081206": "Heuriesel-Abfahrt"
+ },
+ "lift_names_source": "the resort lists the two parallel lifts as one, 255 m (skizentrum.pfronten.de), read 2026-12-24; same name as its twin on our map",
+ "way_names_note": "spelled as on the resort's own piste map with its list (skizentrum.pfronten.de, read 2026-12-26)"
 }

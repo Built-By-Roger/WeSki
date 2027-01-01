@@ -1,0 +1,34 @@
+{
+ "id": "canaan-valley-west-virginia-231b2f",
+ "name": "Canaan Valley",
+ "trail_map": {
+  "season": null,
+  "year": 2026,
+  "source": "Canaan Valley Resort trail map 2026 on the resort's own site (canaanresort.com, 2026-Canaan-Valley-Trail-Map-Final-2.pdf), read by eye",
+  "url": "https://www.canaanresort.com/general-uploads/Files/2026-Canaan-Valley-Trail-Map-Final-2.pdf",
+  "skimap_area": "180",
+  "skimap_map": null,
+  "read_on": "2026-12-26"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Canaan Valley Resort trail map 2026 on the resort's own site (canaanresort.com, 2026-Canaan-Valley-Trail-Map-Final-2.pdf), read by eye",
+  "fetched": "2026-12-26"
+ },
+ "osm": {
+  "built": "2026-12-22"
+ },
+ "terrain": {
+  "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "naip"
+ },
+ "hand_check": {
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map. See tools/bulk/full-checks-o.md."
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

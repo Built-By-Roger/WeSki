@@ -99,5 +99,55 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "rename": {
+  "Clos Gaillard": "Clot Gaillard",
+  "Aravet": "Route d'Aravet"
+ },
+ "rename_note": "OpenStreetMap spellings changed to the names on the resort's own list of 2026-12-15 (tools/official): Clot Gaillard and Route d'Aravet",
+ "drop_ways": {
+  "236559701": "Cibouït line that doubles the Cibouit piste area 1104022100 (the live map draws Cibouit from the area); checked 2026-12-20",
+  "1238525505": "Cibouït line that doubles the Cibouit piste area 1104022100; checked 2026-12-20",
+  "22381786": "Cibouït line that doubles the Cibouit piste area 1104022102; checked 2026-12-20",
+  "1544573928": "Cibouït line that doubles the Cibouit piste area 1104022102; checked 2026-12-20",
+  "194536055": "Bois, an OpenStreetMap freeride route (piste:difficulty=freeride, edited 2026-02-05) from the Côte Chevalier top towards Fréjus: a freeride line comes on the map only when an open map of the resort shows it. Its last 340 m are drawn as Traflèche in extra_trails (checked 2026-12-27)",
+  "1103084234": "Bois, an OpenStreetMap freeride area (piste:difficulty=freeride, edited 2026-01-16) along the same line as route 194536055, left out for the same reason (checked 2026-12-27)",
+  "1097688815": "Cabane du Berger, an OpenStreetMap off-piste area (piste:grooming=backcountry, edited 2026-02-09) below the Col du Prorel: a backcountry line comes on the map only when an open map of the resort shows it; the black Arthur Bauchet (660235699) on the same slope would otherwise be merged into it (checked 2026-12-27; was a hide)"
+ },
+ "extra_trails": [
+  {
+   "name": "Traflèche",
+   "pts": [
+    [6.543271, 44.923893],
+    [6.543254, 44.924107],
+    [6.543371, 44.924332],
+    [6.543457, 44.924553],
+    [6.543528, 44.924771],
+    [6.543452, 44.925033],
+    [6.543346, 44.925278],
+    [6.543265, 44.925436],
+    [6.543361, 44.92569],
+    [6.543481, 44.925912],
+    [6.54356, 44.926059],
+    [6.54356, 44.926326],
+    [6.543486, 44.926571],
+    [6.543412, 44.926815],
+    [6.543388, 44.926896]
+   ],
+   "why": "joins OpenStreetMap's two pieces of Traflèche (1360688479 above, 1363203242 below); without it the upper piece has no way off. Red with a guess mark: the ground is the end of OpenStreetMap's freeride route Bois (194536055), and no open map of the resort shows it as a piste (checked 2026-12-27)"
+  },
+  {
+   "name": "Vallons",
+   "piece": true,
+   "pts": [
+    [6.570634, 44.916389],
+    [6.57061, 44.916751]
+   ],
+   "why": "the 40 m between the two parts of Vallons (ways 1238802942 and 1238802939, both blue in OpenStreetMap): the resort's open small picture on https://www.serre-chevalier.com/fr/domaine-skiable/plan-pistes-interactif draws the run blue without a break. It falls 7 m, never climbs, steepest 10.6 degrees; take this out if the extract has the piece (checked 2026-12-27)"
+  }
+ ],
+ "keep_traced": [
+  "Traflèche",
+  "Vallons"
+ ]
 }

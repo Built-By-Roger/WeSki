@@ -44,6 +44,48 @@
   "30m": 3.3
  },
  "rename": {
-  "Blowdown": "Blow Down"
+  "Blowdown": "Coursier Way",
+  "Simmer Down": "Gunnarsen Trail",
+  "Upper South Side": "South Bowl"
+ },
+ "rename_note": "The 2026-27 trail map (27-map.pdf, 2026-11-24) and the resort's lift and grooming page name the blue run from the Ripper top beside Downtowner Coursier Way, where OpenStreetMap and the 2025-26 map had Blowdown; the blue run beside \"Stop at the Road\" Glades is Gunnarsen Trail on the 2026-27 map (Simmer Down before). OpenStreetMap's Upper South Side runs down South Bowl, which the map names as an area.",
+ "extra_trails": [
+  {
+   "name": "3 Bears",
+   "pts": [
+    [-118.09949, 50.9674],
+    [-118.1, 50.9682],
+    [-118.1003, 50.969],
+    [-118.1005, 50.9698],
+    [-118.1006, 50.9706],
+    [-118.10064, 50.97119]
+   ],
+   "why": "double black on the 2026-27 North Bowl inset, from Drop In below Sweet Spot straight down towards the Ripper top hut; OpenStreetMap has no line. Approximate."
+  },
+  {
+   "name": "Tasty Glades",
+   "glade": true,
+   "pts": [
+    [-118.10888, 50.96459],
+    [-118.1105, 50.9646],
+    [-118.112, 50.9648],
+    [-118.1135, 50.9649],
+    [-118.11555, 50.96483]
+   ],
+   "why": "tree area named on the 2026-27 map between Critical Path and the Stoke chair, above the Gnome Zone; drawn from Critical Path down to Greenhorn. Approximate."
+  }
+ ],
+ "links": [
+  [
+   "trail:Stay Hungry (bottom)",
+   "trail:Greenhorn"
+  ],
+  [
+   "trail:Separate Reality (bottom)",
+   "trail:Greenhorn"
+  ]
+ ],
+ "links_notes": {
+  "Stay Hungry, Separate Reality": "their OpenStreetMap ends stop on an unnamed backcountry piece that is hidden; the 2026-27 map brings both down to Greenhorn, about 100 m further on (2026-12-20)"
  }
 }

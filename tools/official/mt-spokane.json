@@ -1,6 +1,6 @@
 {
- "source": "Mt. Spokane trail maps, front and back side (skimap.org maps 32026 and 45600), read by hand from 300 dpi crops; line colour and symbols",
- "fetched": "2026-11-23",
+ "source": "Mt. Spokane's own 2026-27 trail map (irp.cdn-website.com/d9eb3da0/files/uploaded/26-27-MTSPO_TRAIL-MAP-WEB.pdf, linked from mtspokane.com/trail-maps; the PDF was made 2026-11-23), front side and backside read from a 300 dpi render on 2026-12-22, line colour and symbols; names checked against the resort's trail report on mtspokane.com/trail-maps (trails by lift, no ratings). Earlier read (2026-11-23) from the 2024 front and back maps on skimap.org (32026, 45600): the 2026-27 map gives every listed run the same colour",
+ "fetched": "2026-12-22",
  "runs": {
   "Al's Alley": 2,
   "Allison's Way": 1,
@@ -19,6 +19,7 @@
   "Gary's Glory": 1,
   "Gates Park": 2,
   "Gold Cross": 0,
+  "Half Hitch": 0,
   "High Five": 0,
   "Hourglass": 2,
   "Jim's Gem": 0,
@@ -77,6 +78,19 @@
   "Illuminator",
   "Northwood",
   "Parkway Express",
-  "Vista Cruiser"
+  "Vista Cruiser",
+  "Sunkid Conveyor"
+ ],
+ "same_as": {
+  "Lamonga": "Lamonga Pass"
+ },
+ "lifts_source": "the resort's trail report (Grooming & Lift Report on mtspokane.com/trail-maps, read 2026-12-22): Beginner's Luck (Chair 5), Parkway Express (Chair 3), Illuminator (Chair 2), Vista Cruiser (Chair 1), Northwood (Chair 6), Hidden Treasure (Chair 4), Sunkid Conveyor, Half Hitch Handle Tow",
+ "notes": [
+  "Lamonga and Lamonga Pass are two labels on one continuous blue line on the 2026-27 map, from the Half Hitch Terrain Park down to the Hidden Treasure base; the trail report lists only Lamonga Pass (same_as).",
+  "Kevin's Cut (black, on the trail report under Hidden Treasure) is a short cut through the trees from Cat Track down to Crash & Burn, beside Lower Nastar. It is not in OpenStreetMap, and no clear cut shows on the NAIP aerial photo, so it is not drawn.",
+  "The trail report spells some runs differently from the map (B-29, Big 200, Rockslide, Skid Road, Lost 200-Upper/Lower, Nastar-Upper/Lower, Upper NW Passage, Qualchan's Leap-Upper/Lower); the map's spellings are used, and the config renames OpenStreetMap's to them.",
+  "The map's stats give 3 surface lifts: the Half Hitch Handle Tow, the Sunkid Conveyor at Lodge 2, and an unlabelled carpet by the tubing area at Lodge 1 (not in OpenStreetMap; tubing, not a ski lift on the trail report).",
+  "Half Hitch (on the trail report under Hidden Treasure, groomed) is the green line beside the Half Hitch Terrain Park on the 2026-27 map, from the Mountain Tap House down past the park; OpenStreetMap rates it easy too.",
+  "Main Chair 4 Woods, West Chair 4 Woods and Northwood Woods are OpenStreetMap's names for tree areas the map draws as forest between its runs (in bounds, no label); they join listed runs at both ends and are shown as connecting pieces, not as named runs of the resort."
  ]
 }

@@ -1,24 +1,27 @@
 # Arapahoe Basin (arapahoe-basin)
 
-Built 2026-12-14 by tools/pipeline.py. Terrain: rebuilt from the existing map (no download).
+Built 2026-12-20 by tools/pipeline.py. Terrain: reused from the work folder.
 
-**170 runs (164 named, 69.8 km), 9 lifts. 3 things to look at.**
+**157 runs (152 named, 67.3 km), 9 lifts. 3 things to look at.**
 
-- **LOOK**: 10 runs on the resort's list are not on the map  
-  Below the Traverse, Black Forest, Davo, Gentlings -Meadow, Gentlings-Fingers, Gentlings-Gully, Middle Columbine, Upper Columbine, West Wall Road, Willy's Wide (draw them, or explain them in the official json: same_as / not_runs / elsewhere)
-- **LOOK**: reachable from the base: 170 of 175 run pieces  
-  not reachable: ['Birthday Chute', 'Hershey Highway', 'North Falls', 'South Falls', "TJ's Cornice"]
+- **LOOK**: 9 runs on the resort's list are not on the map  
+  Black Forest, Davo, Gentlings -Meadow, Gentlings-Fingers, Gentlings-Gully, Middle Columbine, Upper Columbine, West Wall Road, Willy's Wide (draw them, or explain them in the official json: same_as / not_runs / elsewhere)
 - **LOOK**: 1 runs climb more than 12 m  
   North Y Chute 20 m
-- info: 38 joins made automatically (look at the longest ones on the map)  
+- **LOOK**: change from the previous build: runs 170 -> 157, named 164 -> 152, km 69.8 -> 67.3  
+  fewer lifts or named runs than before: compare before pushing
+- info: 17 named runs are hidden on one plain-text source  
+  South Falls, North Falls, TJ's Cornice, Hershey Highway, Birthday Chute, The Humbugs, Hidden Chute, 1st Notch, 2nd Notch, West Vertical, East Vertical, Narrow North Pole, North Pole Coulair, Jet Chute, Sex Favors, Booger Ramp, Booger Snot
+- info: 37 joins made automatically (look at the longest ones on the map)  
   Lightning Trees bottom ski 44 m; Christmas Trees bottom walk 212 m; Grand Portage bottom ski 144 m; East Wall Traverse bottom ski 126 m; North Pole top ski 46 m; Corner Chute top ski 42 m; Hidden Chute top walk 91 m; Narrow North Pole top ski 46 m; North Pole Coulair top walk 61 m; Jet Chute top ski 41 m; Sex Favors top walk 65 m; Exhibition top ski 39 m; Scudder bottom ski 57 m; Challenger bottom ski 54 m; South Y Chute top walk 64 m; South Falls top ski 97 m; North Falls top ski 98 m; TJ's Cornice top ski 71 m; Hershey Highway top walk 61 m; Birthday Chute top ski 48 m; 7th Tree Chute top ski 48 m; 6th Tree Chute top walk 52 m; 5th Tree Chute top walk 42 m; Mountain Goat Alley top walk 113
-- info: 5 run pieces hidden (not on the resort's list and not a link)  
+- info: 18 run pieces hidden (not on the resort's list and not a link)  
   TJ's Cornice (1221229107, 395 m): hidden by hand: East Wall line named in OpenStreetMap only; not on the resort trail report (mtnpowder feed, East Wall area lists Land of the Giants, North Pole, Corner Chute, the Y chutes, Tree Chutes, Snorkel Nose, Willy's Wide, Below the Traverse); its top is reached by nothing on the map; Hershey Highway (1221229108, 391 m): hidden by hand: East Wall line named in OpenStreetMap only; not on the resort trail report (mtnpowder feed, East Wall area lists Land of
 - info: audit: flat black: 1, run climbs: 1
-- info: change from the previous build: runs 169 -> 170, km 69.7 -> 69.8
 - pass: ratings checked against the resort's own list  
   168 on the list, 245 matched, 0 corrected from OpenStreetMap
 - pass: lifts on the resort's list: 9 of 9 on the map
 - pass: resort areas mostly missing from the map: 0
+- pass: height gate: summit and base against the live map (limit 25 m)
 - pass: 0 shown runs rated by guess
+- pass: reachable from the base: 175 of 175 run pieces
 - pass: 0 lift ends cannot be reached or cannot get back to the rest (the tests fail on this)

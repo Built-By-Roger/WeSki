@@ -3,7 +3,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { createRequire } from 'node:module';
 import { publicReport, publicProblem } from '../worker/evidence.js';
-import { graphRequest } from '../src/passrules.js';
+import { graphUrl, voiceRequest } from '../src/passrules.js';
 
 vi.mock('cloudflare:workers', () => ({ DurableObject: class { constructor(ctx, env) { this.ctx = ctx; this.env = env; } } }));
 // worker/static/manifest.js is written by the build (tools/embed.mjs) and is not in git; the Worker only needs it
@@ -93,7 +93,7 @@ describe('the emailed sign-in link (GET shows a page, POST signs in)', () => {
   });
 });
 
-describe('group directions data: code and member id in headers', () => {
+describe('directions data is free; the voice in a group asks with code and member id in headers', () => {
   function env() {
     const asked = [];
     return {
@@ -104,23 +104,26 @@ describe('group directions data: code and member id in headers', () => {
       ASSETS: { fetch: async () => new Response('{"graph":1}') },
     };
   }
-  it('a member sending the headers gets it; a stranger gets 402', async () => {
+  it('everyone gets the directions data, signed out and without a pass, and nothing is asked about them (owner, 2026-12-31)', async () => {
     const e = env();
-    const ok = await call(e, '/data/stowe/graph.json', { headers: { 'x-group': 'abcdef', 'x-member': 'member-0001' } });
-    expect(ok.status).toBe(200);
-    expect(e.asked).toEqual([['ABCDEF', 'member-0001', 'stowe']]);
-    expect((await call(e, '/data/stowe/graph.json', { headers: { 'x-group': 'ABCDEF', 'x-member': 'member-9999' } })).status).toBe(402);
-    expect((await call(e, '/data/stowe/graph.json')).status).toBe(402);
+    const res = await call(e, graphUrl('stowe'));
+    expect([res.status, await res.text()]).toEqual([200, '{"graph":1}']);
+    expect(e.asked).toEqual([]);
   });
-  it('older phones that still put them in the address keep working', async () => {
+  it('app versions from before, which name their group in headers or in the address, keep working', async () => {
+    expect((await call(env(), '/data/stowe/graph.json', { headers: { 'x-group': 'ABCDEF', 'x-member': 'member-0001' } })).status).toBe(200);
     expect((await call(env(), '/data/stowe/graph.json?g=ABCDEF&m=member-0001')).status).toBe(200);
   });
-  it('the app sends headers, not the address, and only without a pass', async () => {
-    const me = { group: 'ABCDEF', member: 'member-0001' };
-    const { url, headers } = graphRequest('stowe', { pass: false, ...me });
-    expect(url).toBe('/data/stowe/graph.json');
-    expect((await call(env(), url, { headers })).status).toBe(200);
-    expect(graphRequest('stowe', { pass: true, ...me }).headers).toEqual({});
-    expect(graphRequest('stowe', { pass: false, group: undefined, member: 'member-0001' }).headers).toEqual({});
+  it('the voice: a member of a group whose creator has a pass gets it, a stranger does not', async () => {
+    const e = env(), voice = async (headers) => (await (await call(e, '/api/groups/voice/stowe', { headers })).json()).voice;
+    expect(await voice({ 'x-group': 'abcdef', 'x-member': 'member-0001' })).toBe(true);
+    expect(e.asked).toEqual([['ABCDEF', 'member-0001', 'stowe']]);
+    expect(await voice({ 'x-group': 'ABCDEF', 'x-member': 'member-9999' })).toBe(false);
+    expect(await voice({})).toBe(false);
+  });
+  it('the app asks with headers, not the address', async () => {
+    const { url, headers } = voiceRequest('stowe', { group: 'ABCDEF', member: 'member-0001' });
+    expect(url).toBe('/api/groups/voice/stowe');
+    expect(await (await call(env(), url, { headers })).json()).toEqual({ voice: true });
   });
 });

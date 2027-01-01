@@ -29,7 +29,7 @@
   "lifts": 6,
   "rated": 0.889,
   "skimap": "17797",
-  "web": "https://www.skilifte-geising.de/"
+  "web": "https://www.erlebnisberg-altenberg.de/"
  },
  "area_name": "Skilift Altenberg",
  "area_buffer": 300,
@@ -37,5 +37,8 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "drop_ways": {
+  "470848538": "the same 369 m as 153915909 and 243815312, within 3 m, which stay (join review 2026-12-23, hidden 2026-12-27)"
  }
 }

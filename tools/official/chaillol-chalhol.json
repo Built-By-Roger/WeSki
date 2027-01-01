@@ -1,0 +1,33 @@
+{
+ "source": "the resort's own piste map (www.champsaur-valgaudemar.com, plan-des-pistes-chaillol.jpg, a file of 2019, read 2026-12-26)",
+ "fetched": "2026-12-26",
+ "scheme": "colour",
+ "runs": {
+  "Les Clots": 0,
+  "Le Pinateau": 0,
+  "Le Chemin": 0,
+  "Clots Chenu": 1,
+  "Les Pétètes": 1,
+  "L'Abeil": 1,
+  "Le Jas": 1,
+  "Les Balcons": 1,
+  "Le Forest": 2,
+  "Le Stade": 2,
+  "Les Cognets": 2,
+  "La Lauzière": 2
+ },
+ "map_names": {
+  "Clot Chenu": "Clots Chenu",
+  "Route forestière de la Lauzière": "Le Chemin"
+ },
+ "runs_note": "Every named run has the same colour on the list as on live.",
+ "partial": "The map is from 2014, so this is not enough for the rating-checked mark.",
+ "not_on_map_note": "277246491 is Les Pétètes (blue, as on live). Above it, 539997657 carries both Le Chemin (green) and Les Pétètes (blue) side by side; it is the resort's green way down from the chairlift and stays green. 539997654 (683 m, red on live), from the ridge down to Le Forest, is not on the resort's map: Le Forest starts from Clots Chenu there.",
+ "changes": [],
+ "way_ratings": {
+  "277246491": 1,
+  "539997657": 0
+ },
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and every level the same; 539997655, 277347921 and 1033647297 have no line there",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map (www.champsaur-valgaudemar.com, plan-des-pistes-chaillol.jpg, a file of 2019, read 2026-12-26); every level is the same. 1006777635, the last piece to the Clot Chenu chair, is shared by blue, green and the red Le Stade. Drawn there and not on ours: the second arm of Les Clots to the Coustaouille lift (green), the red start of Le Forest off Clots Chenu"
+}

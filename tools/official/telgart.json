@@ -12,5 +12,6 @@
   "Tresník": 3,
   "Čeršla": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (skitelgart.sk leads to telgartresort.sk, whose robots.txt names Claude); the ratings stay as they are"
 }

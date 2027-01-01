@@ -2,6 +2,7 @@
  "id": "kitzski",
  "name": "Kitzbühel (KitzSki)",
  "region": "Tyrol, Austria",
+ "street_lines_note": "Changed by hand on 2026-12-28 in the built map (copy 5f23535fac07 from d75db2c90bef), because the straight walk led through water or over a railway. The new line follows streets, paths and bridges as the official base map basemap.at draws them (read 2026-12-28), a few metres exact. Places with such a line: Plodarhaus (190 m), Pocherkapelle (195 m), Helene Dahlmeier-adelsberger (214 m), Beauty Artist (249 m), Waltraud (258 m), Heilmassagepraxis Monika Ober (208 m), Sparkasse der Stadt Kitzbühel (77 m), Ehem. Siechenhaus (292 m). The build does not make these lines by itself: add them again after a rebuild.",
  "tz": "Europe/Vienna",
  "auto": true,
  "area_osm": "relation/10938000",
@@ -89,6 +90,9 @@
   "web": "https://www.kitzski.at/"
  },
  "area_name": "KitzSki",
+ "way_names": {
+  "325184322": "Gaisberg-Rennstrecke"
+ },
  "area_buffer": 300,
  "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
  "terrain_res": 30,
@@ -152,5 +156,7 @@
   "Wählamt Jochberg",
   "Wählamt Kitzbühel",
   "ehem. Bergstation Fleckalmbahn"
- ]
+ ],
+ "way_tags": {"30856221": {"aerialway:detachable": "yes"}, "30857542": {"aerialway:detachable": "yes"}, "198903418": {"aerialway:detachable": "yes"}, "150132247": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "Zweitausender, Resterhöhe, Ochsalm and Walde: detachable (kuppelbar) in the lift company's own chronicle (https://www.kitzski.at/en/service-info/company-info/bergbahn-ag-kitzbuehel-chronicle.html, read 2026-12-25); it has no such word for Brunn, Hanglalm, Bärenbadkogel, Hartkaser, Talsen, Steinbergkogel, Sonnenrast and Brunelle; no ride time given"
 }

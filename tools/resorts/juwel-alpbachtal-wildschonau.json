@@ -57,5 +57,23 @@
  ],
  "isolated_notes": {
   "Böglerlift": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "lift_unloading": {
+  "50594393": {
+   "at": [11.948746, 47.374609],
+   "why": "the resort lists \"Pöglbahn Mittelstation\" as a stop of its own, W13 (skijuwel.com, read 2026-12-24)"
+  },
+  "98422346": {
+   "at": [
+    11.987373,
+    47.400414
+   ],
+   "end": true,
+   "why": "its only onward run (3) starts on the lift's line 53 m before the end wheel; read from the lines only, not from the resort's map"
+  }
+ },
+ "rebuild_note": "2026-12-27: no shift_m here. One of 9 m west, set on 2026-12-22, was wrong (roads and lift stations on the photo, tools/bulk/aerial-check-austria-5.md). Leave out the automatic join of 44 m from 335209600 to 1166077663 at the top of the Wiedersberger Horn: it climbs 5.8 m and no trip needs it. For the release after v1.3.0 add the link to the Acherfeldlift (tools/bulk/after-release.md). 2026-12-24: do not put a rebuild of this mountain live before the app release that knows getting off a lift partway (lift_unloading here; app v1.3.0 would only say to take the lift). See tools/bulk/after-release.md",
+ "way_names": {"672526672": "Skiroute Baumgarten", "1467058052": "Skiroute Baumgarten", "980712695": "Skiroute Baumgarten", "980712696": "Skiroute Baumgarten", "980712698": "Skiroute Baumgarten", "53375734": "Skiweg Kafnerhäuselberg"},
+ "two_way_lifts": ["50594393", "38216160"],
+ "two_way_lifts_note": "skijuwel.com, winter: 'letzte Talfahrt' for each lift in the opening hours, 'Talfahrt pro Sektion' for the Schatzbergbahn in the prices; read 2026-12-24"
 }

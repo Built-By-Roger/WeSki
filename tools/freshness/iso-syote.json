@@ -1,0 +1,34 @@
+{
+ "id": "iso-syote",
+ "name": "Iso-Syote",
+ "trail_map": {
+  "season": null,
+  "year": null,
+  "source": "www.isosyote.fi/fi/avoimet-rinteet-ja-hissit: the slope descriptions (Rinnekuvaukset) and the slope map the page embeds from www.panoraama.com/isosyote/rinnekartta (runs 1 to 18 in blue, red, black, green and orange for parks), read 2026-12-23; robots.txt of the first open, the second has none (404)",
+  "url": "https://www.isosyote.fi/fi/avoimet-rinteet-ja-hissit",
+  "skimap_area": "14292",
+  "skimap_map": null,
+  "read_on": "2026-12-26"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "www.isosyote.fi/fi/avoimet-rinteet-ja-hissit: the slope descriptions (Rinnekuvaukset) and the slope map the page embeds from www.panoraama.com/isosyote/rinnekartta (runs 1 to 18 in blue, red, black, green and orange for parks), read 2026-12-23; robots.txt of the first open, the second has none (404)",
+  "fetched": "2026-12-23"
+ },
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": null
+ },
+ "hand_check": {
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zv.md."
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

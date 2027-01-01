@@ -1,0 +1,65 @@
+{
+ "source": "the resort's own panorama map (https://www.brigels-bergbahnen.ch/sites/default/files/2025-09/nurplan.jpg, on https://www.brigels-bergbahnen.ch/panoramakarte, read 2026-12-27 01:17 UTC), with number and colour of every run. The names come from the resort's piste report of 2026-12-22 on siscontrol.ch, a host without a robots.txt we can read, so it is not opened again",
+ "fetched": "2026-12-27",
+ "runs": {
+  "Alp Dado": 2,
+  "Anfängerpiste Curtginet": 1,
+  "Antenna": 2,
+  "Buckelpiste": 3,
+  "Burleun": 1,
+  "Crest Falla - Canischauna": 1,
+  "Cuflau": 2,
+  "Expresspiste": 2,
+  "Fis": 2,
+  "La Cauma": 2,
+  "La Nera": 3,
+  "LT-Piste": 2,
+  "Muletg Miez": 3,
+  "Parli": 2,
+  "Parli - Canischauna": 2,
+  "Rennstrecke Intersport Menzli Sport": 2,
+  "Ruosna": 2,
+  "Schneebartraverse": 2,
+  "Tabla da militär": 2,
+  "Talabfahrt Brigels": 2,
+  "Talabfahrt Waltensburg": 2,
+  "Traverse plaun Miret": 1,
+  "Um Crap": 2,
+  "Zick-Zack": 2
+ },
+ "scheme": "colour",
+ "map_names": {
+  "Brack.ch Rennstrecke": "Rennstrecke Intersport Menzli Sport",
+  "Denter Vals": "Crest Falla - Canischauna"
+ },
+ "changes": [
+  {
+   "run": "Parli",
+   "from": 1,
+   "to": 2,
+   "source": "Resort's piste report (SISControl, 2026-12-22): piste 22 Parli, mittel (red); the next piece, 23 Parli - Canischauna, is red too",
+   "date": "2026-12-22",
+   "method": "list"
+  }
+ ],
+ "lifts": [
+  "Brigels – Crest Falla",
+  "Waltensburg – Alp Dado",
+  "Alp Dado – Fil",
+  "Parli – Alp Dado",
+  "Miret – Fil",
+  "Taulift Cumpriva"
+ ],
+ "runs_note": "The report lists La Nera oben and La Nera unten (2, both schwer); OpenStreetMap draws them as one La Nera. Rennstrecke: the race piste's sponsor changed (OpenStreetMap still has Brack.ch). Denter Vals is OpenStreetMap's name for piste 18: it starts at the top of the Crest Falla chair and runs to Canischauna, blue on both. Not on the report and kept with OpenStreetMap's rating, marked a guess: the ski school pieces at Brigels (Piste Leo, Piste Pauli, Piste Cumpriva, Snowly Piste, Swiss Snow Kids Village, Rennpiste), Funpark and the Funslope (snowpark on the report). Not drawn: 21 Traverse plaun Miret, 23 Parli - Canischauna, 25 Anfängerpiste Curtginet (not in OpenStreetMap under these names). The Cauma chair (Crest Falla - La Cauma) is closed for winter 2026-27 (resort news 2026-10-25) and is not on the report; hidden since 2026-12-23; the runs below it stay.",
+ "hide": {
+  "Crest Falla - La Cauma": {
+   "reason": "the chair is closed for the whole winter 2026-27; the runs below it stay open. Remove this entry when it runs again",
+   "kind": "closed",
+   "sources": [
+    "the resort's news of 2026-10-25 (brigels-bergbahnen.ch/sesselbahn-cauma-winter-2627-geschlossen), read 2026-12-23: the Cauma chair stays out of service for the whole winter season 2026/27",
+    "the resort's lift report (brigels-bergbahnen.ch/offene-anlagen), read 2026-12-22: the chair is not on it"
+   ]
+  }
+ },
+ "full_check": "2026-12-27: levels, lines and lifts compared with the resort's own panorama map. Every numbered run has the map's colour on ours, but for Parli (22 on the report): blue on the map, red on the report of 2026-12-22; the harder stays. The Cauma chair is closed this winter. Rescue number: on the map and on every page of the site"
+}

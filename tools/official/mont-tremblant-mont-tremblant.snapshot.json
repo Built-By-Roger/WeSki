@@ -1,0 +1,1085 @@
+{
+ "id": "mont-tremblant-mont-tremblant",
+ "taken": "2026-12-19",
+ "made_by": "tools/resort_snapshot.py",
+ "scheme": "na",
+ "ratings": "na: 0 green, 1 blue, 2 black, 3 double black; colour: 0 green, 1 blue, 2 red, 3 black, 4 ski route",
+ "note": "What the resort itself showed on the day. A closed run is still a run. Coordinates marked 'picture' are not to scale: order and joins only, never distances.",
+ "sources": [
+  {
+   "kind": "mtnpowder",
+   "arg": "4",
+   "what": "the feed behind the resort's own trail report (mtnpowder.com)",
+   "url": "https://mtnpowder.com/feed?resortId=4",
+   "robots": "allowed",
+   "coords": "none",
+   "scheme": "na",
+   "state": "read",
+   "runs": 130,
+   "lifts": 15
+  },
+  {
+   "kind": "list",
+   "arg": "",
+   "what": "the resort's list as stored: Tremblant trail report (resort feed, mtnpowder.com resortId 4)",
+   "url": "tools/official/mont-tremblant-mont-tremblant.json",
+   "robots": "a file, nothing fetched",
+   "coords": "none",
+   "read_on": "2026-11-23",
+   "scheme": "na",
+   "state": "read",
+   "runs": 125,
+   "lifts": 15
+  }
+ ],
+ "runs": [
+  {
+   "name": "Action",
+   "rating": 2,
+   "status": "closed",
+   "area": "The Edge",
+   "src": 0
+  },
+  {
+   "name": "Algonquin",
+   "rating": 0,
+   "status": "closed",
+   "area": "Versant Soleil",
+   "src": 0
+  },
+  {
+   "name": "Algonquin (Ascension)",
+   "rating": 0,
+   "status": "closed",
+   "area": "Alpine Touring & Snowshoeing",
+   "src": 0
+  },
+  {
+   "name": "Andy Moe",
+   "rating": 1,
+   "status": "closed",
+   "area": "North Side",
+   "src": 0
+  },
+  {
+   "name": "Archipel Bas",
+   "rating": 2,
+   "status": "closed",
+   "area": "North Side",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Archipel Haut",
+   "rating": 1,
+   "status": "closed",
+   "area": "North Side",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Axel",
+   "rating": 1,
+   "status": "closed",
+   "area": "North Side",
+   "src": 0
+  },
+  {
+   "name": "Banzaï",
+   "rating": 2,
+   "status": "closed",
+   "area": "North Side",
+   "src": 0
+  },
+  {
+   "name": "Beauchemin (Ascension)",
+   "rating": 0,
+   "status": "closed",
+   "area": "Alpine Touring & Snowshoeing",
+   "src": 0
+  },
+  {
+   "name": "Beauchemin Bas",
+   "rating": 0,
+   "status": "open",
+   "area": "North Side",
+   "src": 0
+  },
+  {
+   "name": "Beauchemin Haut",
+   "rating": 1,
+   "status": "open",
+   "area": "North Side",
+   "src": 0
+  },
+  {
+   "name": "Beauvallon Bas",
+   "rating": 0,
+   "status": "closed",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "Beauvallon Haut",
+   "rating": 1,
+   "status": "open",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "Belvédère",
+   "rating": 2,
+   "status": "closed",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "Bière-en-Bas",
+   "rating": 0,
+   "status": "open",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "Boiling Kettle",
+   "rating": 3,
+   "status": "closed",
+   "area": "North Side",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Bon Vieux Temps",
+   "rating": 2,
+   "status": "closed",
+   "area": "Versant Soleil",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Bon Vivant",
+   "rating": 0,
+   "status": "closed",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "Boomerang",
+   "rating": 2,
+   "status": "closed",
+   "area": "North Side",
+   "src": 0
+  },
+  {
+   "name": "Brasse-Camarades",
+   "rating": 3,
+   "status": "closed",
+   "area": "Versant Soleil",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Buzz",
+   "rating": 3,
+   "status": "closed",
+   "area": "North Side",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "C.B.C.",
+   "rating": 3,
+   "status": "closed",
+   "area": "North Side",
+   "src": 0
+  },
+  {
+   "name": "Caps",
+   "rating": 2,
+   "status": "closed",
+   "area": "Alpine Touring & Snowshoeing",
+   "src": 0
+  },
+  {
+   "name": "Cascades",
+   "rating": 2,
+   "status": "closed",
+   "area": "Versant Soleil",
+   "src": 0
+  },
+  {
+   "name": "Chalumeau",
+   "rating": 1,
+   "status": "closed",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "Charron",
+   "rating": 1,
+   "status": "closed",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "Cossak",
+   "rating": 3,
+   "status": "closed",
+   "area": "North Side",
+   "src": 0
+  },
+  {
+   "name": "Curé Deslauriers",
+   "rating": 2,
+   "status": "closed",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "Dernier Cri",
+   "rating": 2,
+   "status": "closed",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "DeSerres",
+   "rating": 1,
+   "status": "closed",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "Devil's River",
+   "rating": 2,
+   "status": "closed",
+   "area": "North Side",
+   "src": 0
+  },
+  {
+   "name": "Duncan Bas",
+   "rating": 1,
+   "status": "closed",
+   "area": "North Side",
+   "src": 0
+  },
+  {
+   "name": "Duncan Haut",
+   "rating": 2,
+   "status": "closed",
+   "area": "North Side",
+   "src": 0
+  },
+  {
+   "name": "Dunzee",
+   "rating": 2,
+   "status": "closed",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "Dynagriffe",
+   "rating": 2,
+   "status": "closed",
+   "area": "North Side",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Dynamite",
+   "rating": 3,
+   "status": "closed",
+   "area": "North Side",
+   "src": 0
+  },
+  {
+   "name": "Détour",
+   "rating": 0,
+   "status": "open",
+   "area": "North Side",
+   "src": 0
+  },
+  {
+   "name": "Erik Guay",
+   "rating": 2,
+   "status": "closed",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "Escapade",
+   "rating": 1,
+   "status": "closed",
+   "area": "The Edge",
+   "src": 0
+  },
+  {
+   "name": "Expo Bas",
+   "rating": 1,
+   "status": "closed",
+   "area": "North Side",
+   "src": 0
+  },
+  {
+   "name": "Expo Haut",
+   "rating": 3,
+   "status": "closed",
+   "area": "North Side",
+   "src": 0
+  },
+  {
+   "name": "Extension",
+   "rating": 1,
+   "status": "closed",
+   "area": "The Edge",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Flying Mile Bas",
+   "rating": 1,
+   "status": "closed",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "Flying Mile Haut",
+   "rating": 3,
+   "status": "closed",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "Franc Sud",
+   "rating": 0,
+   "status": "closed",
+   "area": "Versant Soleil",
+   "src": 0
+  },
+  {
+   "name": "Fripp",
+   "rating": 2,
+   "status": "closed",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "Fuddle Duddle Bas",
+   "rating": 0,
+   "status": "closed",
+   "area": "North Side",
+   "src": 0
+  },
+  {
+   "name": "Fuddle Duddle Haut",
+   "rating": 1,
+   "status": "closed",
+   "area": "North Side",
+   "src": 0
+  },
+  {
+   "name": "Gagnon Bas",
+   "rating": 0,
+   "status": "open",
+   "area": "North Side",
+   "src": 0
+  },
+  {
+   "name": "Gagnon Haut",
+   "rating": 1,
+   "status": "closed",
+   "area": "North Side",
+   "src": 0
+  },
+  {
+   "name": "Gaétan Boucher",
+   "rating": 2,
+   "status": "closed",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "Grand-Nord",
+   "rating": 2,
+   "status": "closed",
+   "area": "Alpine Touring & Snowshoeing",
+   "src": 0
+  },
+  {
+   "name": "Haute Tension",
+   "rating": 3,
+   "status": "closed",
+   "area": "The Edge",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Jasey-Jay Anderson",
+   "rating": 2,
+   "status": "closed",
+   "area": "North Side",
+   "src": 0
+  },
+  {
+   "name": "Johannsen",
+   "rating": 3,
+   "status": "closed",
+   "area": "Alpine Touring & Snowshoeing",
+   "src": 0
+  },
+  {
+   "name": "Johannsen",
+   "rating": 1,
+   "status": "open",
+   "area": "South Side",
+   "src": 0,
+   "other_ratings": [
+    {
+     "src": 1,
+     "rating": 3
+    }
+   ]
+  },
+  {
+   "name": "Kandahar",
+   "rating": 2,
+   "status": "closed",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "La Carriole",
+   "rating": 0,
+   "status": "closed",
+   "area": "Versant Soleil",
+   "src": 0
+  },
+  {
+   "name": "La Crête",
+   "rating": 0,
+   "status": "open",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "La Garette",
+   "rating": 1,
+   "status": "closed",
+   "area": "Versant Soleil",
+   "src": 0
+  },
+  {
+   "name": "La Griffe",
+   "rating": 2,
+   "status": "closed",
+   "area": "North Side",
+   "src": 0
+  },
+  {
+   "name": "La Jamme",
+   "rating": 1,
+   "status": "closed",
+   "area": "Versant Soleil",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "La Passe",
+   "rating": 0,
+   "status": "closed",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "La Traverse",
+   "rating": 2,
+   "status": "open",
+   "area": "North Side",
+   "src": 0
+  },
+  {
+   "name": "Laurentienne",
+   "rating": 2,
+   "status": "closed",
+   "area": "Versant Soleil",
+   "src": 0
+  },
+  {
+   "name": "Le P'tit Parc",
+   "rating": null,
+   "status": "closed",
+   "area": "South Side",
+   "unrated": "Terrain Park",
+   "src": 0
+  },
+  {
+   "name": "Le Plateau",
+   "rating": 1,
+   "status": "closed",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "Les Bouleaux",
+   "rating": 2,
+   "status": "closed",
+   "area": "Versant Soleil",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Les Rapides",
+   "rating": 2,
+   "status": "closed",
+   "area": "North Side",
+   "src": 0
+  },
+  {
+   "name": "Les Vallons",
+   "rating": 1,
+   "status": "closed",
+   "area": "North Side",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Letendre",
+   "rating": 0,
+   "status": "closed",
+   "area": "North Side",
+   "src": 0
+  },
+  {
+   "name": "Lowell Thomas",
+   "rating": 1,
+   "status": "open",
+   "area": "North Side",
+   "src": 0
+  },
+  {
+   "name": "LTE",
+   "rating": 1,
+   "status": "closed",
+   "area": "North Side",
+   "src": 0
+  },
+  {
+   "name": "Lucille Wheeler",
+   "rating": 2,
+   "status": "closed",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "Marie-Claude Asselin",
+   "rating": 2,
+   "status": "closed",
+   "area": "North Side",
+   "src": 0
+  },
+  {
+   "name": "McCulloch",
+   "rating": 2,
+   "status": "closed",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "Mi-Chemin",
+   "rating": 0,
+   "status": "open",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "Nansen",
+   "rating": 1,
+   "status": "closed",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "Nansen (Ascension)",
+   "rating": 0,
+   "status": "closed",
+   "area": "Alpine Touring & Snowshoeing",
+   "src": 0
+  },
+  {
+   "name": "Nansen Bas",
+   "rating": 0,
+   "status": "closed",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "Nansen Haut",
+   "rating": 0,
+   "status": "open",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "Nord-Sud",
+   "rating": 1,
+   "status": "closed",
+   "area": "Alpine Touring & Snowshoeing",
+   "src": 0
+  },
+  {
+   "name": "Onésime",
+   "rating": 0,
+   "status": "open",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "Orée",
+   "rating": 0,
+   "status": "closed",
+   "area": "Versant Soleil",
+   "src": 0
+  },
+  {
+   "name": "P'Tit Bonheur",
+   "rating": 0,
+   "status": "open",
+   "area": "North Side",
+   "src": 0
+  },
+  {
+   "name": "Panache",
+   "rating": 0,
+   "status": "closed",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "Parben",
+   "rating": 3,
+   "status": "closed",
+   "area": "Alpine Touring & Snowshoeing",
+   "src": 0
+  },
+  {
+   "name": "Parc Adrénaline",
+   "rating": null,
+   "status": "closed",
+   "area": "South Side",
+   "unrated": "Terrain Park",
+   "src": 0
+  },
+  {
+   "name": "Parc Mitik",
+   "rating": null,
+   "status": "closed",
+   "area": "North Side",
+   "unrated": "Terrain Park",
+   "src": 0
+  },
+  {
+   "name": "Parc Progression",
+   "rating": null,
+   "status": "open",
+   "area": "South Side",
+   "unrated": "Terrain Park",
+   "src": 0
+  },
+  {
+   "name": "Porc-à-Pic",
+   "rating": 2,
+   "status": "closed",
+   "area": "Versant Soleil",
+   "src": 0
+  },
+  {
+   "name": "Promenade",
+   "rating": 1,
+   "status": "closed",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "Rigodon",
+   "rating": 1,
+   "status": "open",
+   "area": "North Side",
+   "src": 0
+  },
+  {
+   "name": "Roger McCarthy",
+   "rating": 1,
+   "status": "open",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "Rope Tow",
+   "rating": 1,
+   "status": "closed",
+   "area": "North Side",
+   "src": 0
+  },
+  {
+   "name": "Roy Scott",
+   "rating": 0,
+   "status": "open",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "Ryan Bas",
+   "rating": 3,
+   "status": "closed",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "Ryan Haut",
+   "rating": 2,
+   "status": "closed",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "Réaction",
+   "rating": 2,
+   "status": "closed",
+   "area": "The Edge",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Sasquatch Bas",
+   "rating": 2,
+   "status": "closed",
+   "area": "Alpine Touring & Snowshoeing",
+   "src": 0
+  },
+  {
+   "name": "Sasquatch Haut",
+   "rating": 2,
+   "status": "closed",
+   "area": "Alpine Touring & Snowshoeing",
+   "src": 0
+  },
+  {
+   "name": "Saute-Moutons",
+   "rating": 2,
+   "status": "closed",
+   "area": "North Side",
+   "src": 0
+  },
+  {
+   "name": "Sensation Bas",
+   "rating": 1,
+   "status": "closed",
+   "area": "The Edge",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Sensation Haut",
+   "rating": 3,
+   "status": "closed",
+   "area": "The Edge",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Sentier des Pruches",
+   "rating": 1,
+   "status": "closed",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "Sentier du refuge",
+   "rating": 1,
+   "status": "closed",
+   "area": "Alpine Touring & Snowshoeing",
+   "src": 0
+  },
+  {
+   "name": "Short Cut",
+   "rating": 2,
+   "status": "closed",
+   "area": "North Side",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Sissy Schuss",
+   "rating": 1,
+   "status": "closed",
+   "area": "North Side",
+   "src": 0
+  },
+  {
+   "name": "Sommets",
+   "rating": 1,
+   "status": "closed",
+   "area": "Alpine Touring & Snowshoeing",
+   "src": 0
+  },
+  {
+   "name": "St-Bernard",
+   "rating": 2,
+   "status": "closed",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "Standard",
+   "rating": 0,
+   "status": "closed",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "Supérieur",
+   "rating": 2,
+   "status": "closed",
+   "area": "North Side",
+   "src": 0
+  },
+  {
+   "name": "TAM-TAM",
+   "rating": 0,
+   "status": "closed",
+   "area": "South Side",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Tapecul",
+   "rating": 1,
+   "status": "closed",
+   "area": "Versant Soleil",
+   "src": 0
+  },
+  {
+   "name": "Taschereau",
+   "rating": 2,
+   "status": "closed",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "Taïga",
+   "rating": 3,
+   "status": "closed",
+   "area": "North Side",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Tiguidou",
+   "rating": 2,
+   "status": "closed",
+   "area": "Versant Soleil",
+   "src": 0
+  },
+  {
+   "name": "Toboggan",
+   "rating": 1,
+   "status": "closed",
+   "area": "Versant Soleil",
+   "src": 0
+  },
+  {
+   "name": "Toufou",
+   "rating": 0,
+   "status": "closed",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "Tour du Timber",
+   "rating": 2,
+   "status": "closed",
+   "area": "Alpine Touring & Snowshoeing",
+   "src": 0
+  },
+  {
+   "name": "Tunnel",
+   "rating": 2,
+   "status": "closed",
+   "area": "North Side",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Vanier",
+   "rating": 1,
+   "status": "closed",
+   "area": "North Side",
+   "src": 0
+  },
+  {
+   "name": "Vertige",
+   "rating": 3,
+   "status": "closed",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "Vertigo Bas",
+   "rating": 2,
+   "status": "closed",
+   "area": "Alpine Touring & Snowshoeing",
+   "src": 0
+  },
+  {
+   "name": "Vertigo Haut",
+   "rating": 2,
+   "status": "closed",
+   "area": "Alpine Touring & Snowshoeing",
+   "src": 0
+  },
+  {
+   "name": "Voyageur",
+   "rating": 0,
+   "status": "closed",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "Windigo",
+   "rating": 1,
+   "status": "closed",
+   "area": "North Side",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Zig-Zag",
+   "rating": 3,
+   "status": "closed",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "Émotion",
+   "rating": 3,
+   "status": "closed",
+   "area": "The Edge",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Équilibre",
+   "rating": 0,
+   "status": "closed",
+   "area": "South Side",
+   "src": 0
+  }
+ ],
+ "lifts": [
+  {
+   "name": "Cabriolet",
+   "status": "closed",
+   "type": "Cabriolet",
+   "area": "Pedestrian Village",
+   "src": 0
+  },
+  {
+   "name": "Duncan Express",
+   "status": "closed",
+   "type": "High-Speed Quad",
+   "area": "North Side",
+   "src": 0
+  },
+  {
+   "name": "Edge",
+   "status": "closed",
+   "type": "Quad Chair",
+   "area": "The Edge",
+   "src": 0
+  },
+  {
+   "name": "Expo Express",
+   "status": "expected",
+   "type": "High-Speed Quad",
+   "area": "North Side",
+   "src": 0
+  },
+  {
+   "name": "Flying Mile",
+   "status": "closed",
+   "type": "High-Speed Quad",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "Le Soleil",
+   "status": "closed",
+   "type": "High-Speed Quad",
+   "area": "Versant Soleil",
+   "src": 0
+  },
+  {
+   "name": "Lowell Thomas Express",
+   "status": "closed",
+   "type": "High-Speed Quad",
+   "area": "North Side",
+   "src": 0
+  },
+  {
+   "name": "Porte du Soleil",
+   "status": "closed",
+   "type": "Triple Chair",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "Tapis Magique Onésime",
+   "status": "closed",
+   "type": "Magic Carpet",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "Tapis Magique Orée",
+   "status": "closed",
+   "type": "Magic Carpet",
+   "area": "Versant Soleil",
+   "src": 0
+  },
+  {
+   "name": "Tapis Magique Équilibre 1",
+   "status": "closed",
+   "type": "Magic Carpet",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "Tapis Magique Équilibre 2",
+   "status": "closed",
+   "type": "Magic Carpet",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "TGV",
+   "status": "closed",
+   "type": "High-Speed Quad",
+   "area": "South Side",
+   "src": 0
+  },
+  {
+   "name": "Télécabine Casino Express",
+   "status": "open",
+   "type": "Gondola",
+   "area": "Pedestrian Village",
+   "src": 0
+  },
+  {
+   "name": "Télécabine Express",
+   "status": "closed",
+   "type": "Gondola",
+   "area": "South Side",
+   "src": 0
+  }
+ ]
+}

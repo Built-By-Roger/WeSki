@@ -38,5 +38,16 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
- }
+ },
+ "extra_trails": [
+  {
+   "name": "Cannonball",
+   "pts": [
+    [-90.09148, 46.508521],
+    [-90.091256, 46.508779]
+   ],
+   "why": "33 m between ways 181549263 and 181450367: on the resort's map Cannonball and Trigger end together at lift 4 (read 2026-12-23). Leave out if OpenStreetMap has the piece"
+  }
+ ],
+ "keep_traced": ["Cannonball"]
 }

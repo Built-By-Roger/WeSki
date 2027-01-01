@@ -1,0 +1,1722 @@
+[
+ {
+  "id": "4-vallees-verbier-la-tzoumaz-nendaz-veys",
+  "name": "Verbier – 4 Vallées",
+  "build": "fb57d928b043",
+  "before": "60c8dcf4c788",
+  "no_join": [
+   {
+    "from": "top of Attelas",
+    "to": "Attelas",
+    "len": 63,
+    "pts": [
+     [
+      7.272446,
+      46.098545
+     ],
+     [
+      7.271932,
+      46.098103
+     ]
+    ],
+    "ways": [
+     [
+      23153665
+     ],
+     [
+      911831641,
+      912695019
+     ]
+    ]
+   },
+   {
+    "from": "top of Attelas",
+    "to": "Attelas",
+    "len": 63,
+    "pts": [
+     [
+      7.272446,
+      46.098545
+     ],
+     [
+      7.27196,
+      46.098089
+     ]
+    ],
+    "ways": [
+     [
+      23153665
+     ],
+     [
+      912695019
+     ]
+    ]
+   }
+  ],
+  "level": [],
+  "walk": []
+ },
+ {
+  "id": "alpe-d-huez-grand-domaine",
+  "name": "Alpe d'Huez",
+  "build": "7aa96767c99e",
+  "before": "44aac55bef8e",
+  "no_join": [
+   {
+    "from": "top of Chalvet",
+    "to": "Combe Charbonnière",
+    "len": 93,
+    "pts": [
+     [
+      6.102966,
+      45.093844
+     ],
+     [
+      6.103741,
+      45.093212
+     ]
+    ],
+    "ways": [
+     [
+      985030442
+     ],
+     [
+      150810517
+     ]
+    ]
+   }
+  ],
+  "level": [],
+  "walk": [
+   {
+    "from": "top of Chalvet",
+    "to": "Campanules, Combe Charbonnière",
+    "pts": [
+     [
+      6.102966,
+      45.093844
+     ],
+     [
+      6.102976,
+      45.093953
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "anzere",
+  "name": "Anzère",
+  "build": "36d770e88318",
+  "before": "9390faa61f3a",
+  "no_join": [
+   {
+    "from": "top of Les Grillesses - Le Bâté \"Malo Express\"",
+    "to": "Le Luché",
+    "len": 83,
+    "pts": [
+     [
+      7.401954,
+      46.326273
+     ],
+     [
+      7.400917,
+      46.32609
+     ]
+    ],
+    "ways": [
+     [
+      1421591700
+     ],
+     [
+      51191979
+     ]
+    ]
+   }
+  ],
+  "level": [],
+  "walk": []
+ },
+ {
+  "id": "artesina",
+  "name": "Artesina",
+  "build": "b1e8b4e488dc",
+  "before": "9c73b6cea3f3",
+  "no_join": [
+   {
+    "from": "A23 Rastello",
+    "to": "foot of Magic carpet",
+    "len": 119,
+    "pts": [
+     [
+      7.738668,
+      44.267924
+     ],
+     [
+      7.737459,
+      44.268558
+     ]
+    ],
+    "ways": [
+     [
+      697271961
+     ],
+     [
+      1175307909
+     ]
+    ]
+   }
+  ],
+  "level": [],
+  "walk": []
+ },
+ {
+  "id": "beijing-huaibei-international",
+  "name": "怀北国际滑雪场, Beijing Huaibei International",
+  "build": "cca101b6b295",
+  "before": "f0d718ad6a31",
+  "no_join": [
+   {
+    "from": "top of Quad Chair Lift",
+    "to": "9",
+    "len": 107,
+    "pts": [
+     [
+      116.645805,
+      40.446954
+     ],
+     [
+      116.646322,
+      40.44783
+     ]
+    ],
+    "ways": [
+     [
+      761204297
+     ],
+     [
+      761204313
+     ]
+    ]
+   }
+  ],
+  "level": [],
+  "walk": []
+ },
+ {
+  "id": "bromont-montagne-d-experience",
+  "name": "Bromont Montagne d'Expérience",
+  "build": "050b3c83bb4f",
+  "before": "788ddddbbcbd",
+  "no_join": [
+   {
+    "from": "top of 7 (Versant du Midi)",
+    "to": "Orlando",
+    "len": 69,
+    "pts": [
+     [
+      -72.634675,
+      45.282548
+     ],
+     [
+      -72.635037,
+      45.283111
+     ]
+    ],
+    "ways": [
+     [
+      332075947
+     ],
+     [
+      877672077
+     ]
+    ]
+   }
+  ],
+  "level": [],
+  "walk": []
+ },
+ {
+  "id": "campiglio-dolomiti-di-brenta",
+  "name": "Madonna di Campiglio – Pinzolo",
+  "build": "08522896f622",
+  "before": "b9c1a29b50d3",
+  "no_join": [
+   {
+    "from": "top of Grual - Zapel, top of Malga Cioca - Zapel",
+    "to": "Clump, Mandrel",
+    "len": 100,
+    "pts": [
+     [
+      10.80799,
+      46.173906
+     ],
+     [
+      10.809285,
+      46.173885
+     ]
+    ],
+    "ways": [
+     [
+      243640147,
+      286101785,
+      168643341,
+      327013528
+     ],
+     [
+      243640143,
+      462110496
+     ]
+    ]
+   }
+  ],
+  "level": [],
+  "walk": []
+ },
+ {
+  "id": "corvatsch-furtschellas",
+  "name": "Corvatsch-Furtschellas",
+  "build": "2b75dd0f1e67",
+  "before": "eb23fd5f798c",
+  "no_join": [
+   {
+    "from": "top of Murtèl-Corvatsch",
+    "to": "Standard, Roseg",
+    "len": 101,
+    "pts": [
+     [
+      9.821388,
+      46.418034
+     ],
+     [
+      9.822699,
+      46.417979
+     ]
+    ],
+    "ways": [
+     [
+      29183923,
+      29183922
+     ],
+     [
+      29183923,
+      773553287
+     ]
+    ]
+   }
+  ],
+  "level": [],
+  "walk": []
+ },
+ {
+  "id": "diedamskopf",
+  "name": "Skigebiet Diedamskopf",
+  "build": "15fe76bd68fe",
+  "before": "506257a0c18d",
+  "no_join": [
+   {
+    "from": "top of Diedamskopfbahn II",
+    "to": "Oberdiedams, Trainingspiste",
+    "len": 108,
+    "pts": [
+     [
+      10.027679,
+      47.345338
+     ],
+     [
+      10.026387,
+      47.34492
+     ]
+    ],
+    "ways": [
+     [
+      29715746
+     ],
+     [
+      1557366347,
+      1557366349
+     ]
+    ]
+   }
+  ],
+  "level": [],
+  "walk": []
+ },
+ {
+  "id": "folgaria-sciistica-folgaria",
+  "name": "Folgaria, Area sciistica Folgaria",
+  "build": "73e079fdf621",
+  "before": "aa5aa95126f5",
+  "no_join": [
+   {
+    "from": "top of Coston - Monte Coston",
+    "to": "Variante Tre Sassi, Tre Sassi",
+    "len": 98,
+    "pts": [
+     [
+      11.256157,
+      45.884468
+     ],
+     [
+      11.256437,
+      45.883606
+     ]
+    ],
+    "ways": [
+     [
+      96883660,
+      96883654
+     ],
+     [
+      262016851,
+      752309589
+     ]
+    ]
+   },
+   {
+    "from": "top of Tre Sassi - Monte Coston",
+    "to": "Variante Tre Sassi, Tre Sassi",
+    "len": 80,
+    "pts": [
+     [
+      11.256001,
+      45.884261
+     ],
+     [
+      11.256437,
+      45.883606
+     ]
+    ],
+    "ways": [
+     [
+      96883660,
+      97166948
+     ],
+     [
+      262016851,
+      752309589
+     ]
+    ]
+   },
+   {
+    "from": "top of Tre Sassi - Monte Coston",
+    "to": "Variante Tre Sassi",
+    "len": 60,
+    "pts": [
+     [
+      11.256001,
+      45.884261
+     ],
+     [
+      11.25671,
+      45.884047
+     ]
+    ],
+    "ways": [
+     [
+      96883660,
+      97166948
+     ],
+     [
+      262016851
+     ]
+    ]
+   }
+  ],
+  "level": [],
+  "walk": []
+ },
+ {
+  "id": "hunter-mountain",
+  "name": "Hunter Mountain",
+  "build": "90bac20d9fde",
+  "before": "d0a2b0608497",
+  "no_join": [
+   {
+    "from": "top of F Lift",
+    "to": "Minya Konka, 48386088",
+    "len": 104,
+    "pts": [
+     [
+      -74.230371,
+      42.200617
+     ],
+     [
+      -74.229942,
+      42.199741
+     ]
+    ],
+    "ways": [
+     [
+      48386081
+     ],
+     [
+      47793905,
+      48386088
+     ]
+    ]
+   },
+   {
+    "from": "top of F Lift",
+    "to": "48386088",
+    "len": 67,
+    "pts": [
+     [
+      -74.230371,
+      42.200617
+     ],
+     [
+      -74.229632,
+      42.20036
+     ]
+    ],
+    "ways": [
+     [
+      48386081
+     ],
+     [
+      48386088
+     ]
+    ]
+   }
+  ],
+  "level": [],
+  "walk": []
+ },
+ {
+  "id": "la-plagne",
+  "name": "La Plagne",
+  "build": "32c245322845",
+  "before": "c88f3af9f75c",
+  "no_join": [
+   {
+    "from": "top of Crêtes",
+    "to": "Grande Pente",
+    "len": 109,
+    "pts": [
+     [
+      6.661003,
+      45.499012
+     ],
+     [
+      6.662265,
+      45.49859
+     ]
+    ],
+    "ways": [
+     [
+      218242112,
+      23046657
+     ],
+     [
+      218242113,
+      1544598001
+     ]
+    ]
+   }
+  ],
+  "level": [],
+  "walk": []
+ },
+ {
+  "id": "le-grand-massif",
+  "name": "Le Grand Massif",
+  "build": "7409e2003d67",
+  "before": "33b8948bbdcb",
+  "no_join": [
+   {
+    "from": "Connexion",
+    "to": "Marmottes",
+    "len": 81,
+    "pts": [
+     [
+      6.676595,
+      46.033703
+     ],
+     [
+      6.676728,
+      46.032975
+     ]
+    ],
+    "ways": [
+     [
+      1485630693
+     ],
+     [
+      1220025948
+     ]
+    ]
+   }
+  ],
+  "level": [],
+  "walk": []
+ },
+ {
+  "id": "les-7-laux",
+  "name": "Les 7 Laux",
+  "build": "e1be25aa2ced",
+  "before": "b030a50326cf",
+  "no_join": [
+   {
+    "from": "top of Gypaète",
+    "to": "Pouta",
+    "len": 80,
+    "pts": [
+     [
+      6.032459,
+      45.244577
+     ],
+     [
+      6.031464,
+      45.244723
+     ]
+    ],
+    "ways": [
+     [
+      50948059,
+      352030414,
+      323777068
+     ],
+     [
+      1020975903
+     ]
+    ]
+   },
+   {
+    "from": "top of Grand Cerf",
+    "to": "Coulemelle",
+    "len": 100,
+    "pts": [
+     [
+      6.030638,
+      45.257133
+     ],
+     [
+      6.031899,
+      45.257034
+     ]
+    ],
+    "ways": [
+     [
+      787916640,
+      4776074
+     ],
+     [
+      610553609
+     ]
+    ]
+   },
+   {
+    "from": "top of Gypaète",
+    "to": "Vallons du Pra 2ème entrée",
+    "len": 43,
+    "pts": [
+     [
+      6.032459,
+      45.244577
+     ],
+     [
+      6.031932,
+      45.244689
+     ]
+    ],
+    "ways": [
+     [
+      50948059,
+      352030414,
+      323777068
+     ],
+     [
+      352030419
+     ]
+    ]
+   }
+  ],
+  "level": [],
+  "walk": []
+ },
+ {
+  "id": "les-arcs",
+  "name": "Les Arcs",
+  "build": "093854f0d773",
+  "before": "1074279d4e37",
+  "no_join": [
+   {
+    "from": "top of Carreley",
+    "to": "Arpette",
+    "len": 84,
+    "pts": [
+     [
+      6.807994,
+      45.569756
+     ],
+     [
+      6.806917,
+      45.56984
+     ]
+    ],
+    "ways": [
+     [
+      1344121887,
+      363932952
+     ],
+     [
+      819163070
+     ]
+    ]
+   },
+   {
+    "from": "top of Arpette",
+    "to": "Clair Blanc",
+    "len": 89,
+    "pts": [
+     [
+      6.811435,
+      45.572353
+     ],
+     [
+      6.81055,
+      45.571842
+     ]
+    ],
+    "ways": [
+     [
+      226837862,
+      48229729
+     ],
+     [
+      367871542
+     ]
+    ]
+   }
+  ],
+  "level": [],
+  "walk": []
+ },
+ {
+  "id": "serfaus-fiss-ladis",
+  "name": "Serfaus Fiss Ladis",
+  "build": "e22fe7d7c849",
+  "before": "374bcf6f6154",
+  "no_join": [
+   {
+    "from": "top of Lawensbahn",
+    "to": "Arzköpflabfahrt",
+    "len": 109,
+    "pts": [
+     [
+      10.540371,
+      47.033395
+     ],
+     [
+      10.540123,
+      47.034358
+     ]
+    ],
+    "ways": [
+     [
+      1017161088,
+      29462610
+     ],
+     [
+      1016922665
+     ]
+    ]
+   }
+  ],
+  "level": [],
+  "walk": []
+ },
+ {
+  "id": "silvretta-arena-ischgl-samnaun",
+  "name": "Ischgl – Samnaun (Silvretta Arena)",
+  "build": "6c622a80ba03",
+  "before": "6d8d21120079",
+  "no_join": [
+   {
+    "from": "top of Zeblasbahn",
+    "to": "80c",
+    "len": 83,
+    "pts": [
+     [
+      10.311336,
+      46.95072
+     ],
+     [
+      10.312266,
+      46.950334
+     ]
+    ],
+    "ways": [
+     [
+      1251787069,
+      22995076
+     ],
+     [
+      32347121
+     ]
+    ]
+   }
+  ],
+  "level": [],
+  "walk": []
+ },
+ {
+  "id": "solitude",
+  "name": "Solitude",
+  "build": "eab6fd63762c",
+  "before": "5b163c10d7da",
+  "no_join": [
+   {
+    "from": "top of Apex Express",
+    "to": "TBD, Blue Spruce",
+    "len": 107,
+    "pts": [
+     [
+      -111.601665,
+      40.613814
+     ],
+     [
+      -111.600979,
+      40.614622
+     ]
+    ],
+    "ways": [
+     [
+      137770105
+     ],
+     [
+      618391944,
+      618391945
+     ]
+    ]
+   }
+  ],
+  "level": [],
+  "walk": []
+ },
+ {
+  "id": "stevens-pass",
+  "name": "Stevens Pass",
+  "build": "f9d436bc92d0",
+  "before": "226f8a77b2a1",
+  "no_join": [
+   {
+    "from": "top of Double Diamond",
+    "to": "Big Chief Bowl",
+    "len": 68,
+    "pts": [
+     [
+      -121.079003,
+      47.739139
+     ],
+     [
+      -121.078262,
+      47.739483
+     ]
+    ],
+    "ways": [
+     [
+      26982800
+     ],
+     [
+      386643074
+     ]
+    ]
+   },
+   {
+    "from": "top of Southern Cross",
+    "to": "Big Chief Bowl",
+    "len": 75,
+    "pts": [
+     [
+      -121.078892,
+      47.738958
+     ],
+     [
+      -121.078262,
+      47.739483
+     ]
+    ],
+    "ways": [
+     [
+      26982809
+     ],
+     [
+      386643074
+     ]
+    ]
+   }
+  ],
+  "level": [],
+  "walk": []
+ },
+ {
+  "id": "sundance",
+  "name": "Sundance",
+  "build": "96607ad099a8",
+  "before": "3bb8debbc566",
+  "no_join": [
+   {
+    "from": "DiamondBack",
+    "to": "foot of Stairway Lift",
+    "len": 93,
+    "pts": [
+     [
+      -111.59073,
+      40.38032
+     ],
+     [
+      -111.590448,
+      40.379513
+     ]
+    ],
+    "ways": [
+     [
+      769427715
+     ],
+     [
+      916017075
+     ]
+    ]
+   },
+   {
+    "from": "DiamondBack",
+    "to": "foot of Stairway Lift",
+    "len": 63,
+    "pts": [
+     [
+      -111.591195,
+      40.379504
+     ],
+     [
+      -111.590448,
+      40.379513
+     ]
+    ],
+    "ways": [
+     [
+      1039811251
+     ],
+     [
+      916017075
+     ]
+    ]
+   }
+  ],
+  "level": [],
+  "walk": []
+ },
+ {
+  "id": "fendels",
+  "name": "Fendels",
+  "build": "26db0d406474",
+  "before": "bd3b6ae16450",
+  "no_join": [
+   {
+    "from": "top of Zinggelift",
+    "to": "254380013",
+    "len": 103,
+    "pts": [
+     [
+      10.679238,
+      47.049278
+     ],
+     [
+      10.678386,
+      47.050001
+     ]
+    ],
+    "ways": [
+     [
+      138021839
+     ],
+     [
+      254380013
+     ]
+    ]
+   }
+  ],
+  "level": [
+   {
+    "from": "top of Zinggelift",
+    "to": "254379470",
+    "len": 41,
+    "pts": [
+     [
+      10.679238,
+      47.049278
+     ],
+     [
+      10.678872,
+      47.049545
+     ]
+    ],
+    "ways": [
+     [
+      138021839
+     ],
+     [
+      254379470
+     ]
+    ],
+    "level": "hardest (expert)"
+   }
+  ],
+  "walk": []
+ },
+ {
+  "id": "kittelfjall",
+  "name": "Kittelfjäll",
+  "build": "9a47c20f32d4",
+  "before": "f8b68af4554a",
+  "no_join": [
+   {
+    "from": "top of Hotelliften",
+    "to": "Transport, Efter dig",
+    "len": 96,
+    "pts": [
+     [
+      15.469288,
+      65.258008
+     ],
+     [
+      15.469875,
+      65.257179
+     ]
+    ],
+    "ways": [
+     [
+      261008629
+     ],
+     [
+      1110121919,
+      1110121923
+     ]
+    ]
+   }
+  ],
+  "level": [
+   {
+    "from": "top of Hotelliften",
+    "to": "Transport",
+    "len": 79,
+    "pts": [
+     [
+      15.469288,
+      65.258008
+     ],
+     [
+      15.470469,
+      65.257507
+     ]
+    ],
+    "ways": [
+     [
+      261008629
+     ],
+     [
+      907868727
+     ]
+    ],
+    "level": "hardest (expert)"
+   },
+   {
+    "from": "top of Hotelliften",
+    "to": "Transport",
+    "len": 78,
+    "pts": [
+     [
+      15.469288,
+      65.258008
+     ],
+     [
+      15.470284,
+      65.25745
+     ]
+    ],
+    "ways": [
+     [
+      261008629
+     ],
+     [
+      1110121919
+     ]
+    ],
+    "level": "hardest (expert)"
+   }
+  ],
+  "walk": []
+ },
+ {
+  "id": "wildkogel",
+  "name": "Wildkogel",
+  "build": "45b98e2ac7e5",
+  "before": "eba7443c423c",
+  "no_join": [],
+  "level": [
+   {
+    "from": "top of Preimis",
+    "to": "139014984, 139014985",
+    "len": 81,
+    "pts": [
+     [
+      12.287021,
+      47.243665
+     ],
+     [
+      12.286566,
+      47.244319
+     ]
+    ],
+    "ways": [
+     [
+      139014983
+     ],
+     [
+      139014984,
+      139014985
+     ]
+    ],
+    "level": "hardest (expert)"
+   }
+  ],
+  "walk": []
+ },
+ {
+  "id": "branas",
+  "name": "Branäs",
+  "build": "98063c88ff69",
+  "before": "038a203d4a1d",
+  "no_join": [
+   {
+    "from": "top of Amundsliften",
+    "to": "Stora Amundsbacken, Mattesstigen",
+    "len": 56,
+    "pts": [
+     [
+      12.956287,
+      60.656742
+     ],
+     [
+      12.957288,
+      60.656654
+     ]
+    ],
+    "ways": [
+     [
+      49993804
+     ],
+     [
+      204869731,
+      264923382
+     ]
+    ]
+   }
+  ],
+  "level": [
+   {
+    "from": "top of Amundsliften",
+    "to": "Mattesstigen",
+    "len": 35,
+    "pts": [
+     [
+      12.956287,
+      60.656742
+     ],
+     [
+      12.956827,
+      60.656913
+     ]
+    ],
+    "ways": [
+     [
+      49993804
+     ],
+     [
+      264923382
+     ]
+    ],
+    "level": "hardest (expert)"
+   }
+  ],
+  "walk": []
+ },
+ {
+  "id": "raggal",
+  "name": "Raggal",
+  "build": "fbe3beab18f0",
+  "before": "cb8f9bf103c1",
+  "no_join": [
+   {
+    "from": "top of Pfiffareute",
+    "to": "132192463",
+    "len": 48,
+    "pts": [
+     [
+      9.838434,
+      47.204183
+     ],
+     [
+      9.837861,
+      47.204372
+     ]
+    ],
+    "ways": [
+     [
+      128279871
+     ],
+     [
+      132192463
+     ]
+    ]
+   }
+  ],
+  "level": [],
+  "walk": []
+ },
+ {
+  "id": "alta-snowbird",
+  "name": "Alta – Snowbird",
+  "build": "936da6ad0dd6",
+  "before": "722d5afceafc",
+  "no_join": [],
+  "level": [
+   {
+    "from": "Eagle's Nest",
+    "to": "North Rustler",
+    "len": 128,
+    "pts": [
+     [
+      -111.630117,
+      40.586136
+     ],
+     [
+      -111.628634,
+      40.58592
+     ]
+    ],
+    "ways": [
+     [
+      776839667
+     ],
+     [
+      776839663
+     ]
+    ],
+    "level": "hardest (expert)"
+   },
+   {
+    "from": "Catherine's Area Traverse",
+    "to": "Spiney Chutes Area",
+    "len": 60,
+    "pts": [
+     [
+      -111.60313,
+      40.575277
+     ],
+     [
+      -111.603783,
+      40.575492
+     ]
+    ],
+    "ways": [
+     [
+      1593695350
+     ],
+     [
+      1593557153
+     ]
+    ],
+    "level": "hardest (expert)"
+   },
+   {
+    "from": "Devil's Castle",
+    "to": "Cecret Chutes",
+    "len": 128,
+    "pts": [
+     [
+      -111.62116,
+      40.567594
+     ],
+     [
+      -111.621821,
+      40.568634
+     ]
+    ],
+    "ways": [
+     [
+      776839655
+     ],
+     [
+      776839656
+     ]
+    ],
+    "level": "hardest (expert)"
+   },
+   {
+    "from": "Eddie's High Nowhere",
+    "to": "Gunsight",
+    "len": 55,
+    "pts": [
+     [
+      -111.630459,
+      40.577937
+     ],
+     [
+      -111.631011,
+      40.578193
+     ]
+    ],
+    "ways": [
+     [
+      564198995
+     ],
+     [
+      564198996
+     ]
+    ],
+    "level": "hardest (expert)"
+   }
+  ],
+  "walk": []
+ },
+ {
+  "id": "aspen-mountain",
+  "name": "Aspen Mountain",
+  "build": "abdb16a0b83f",
+  "before": "0c058d866177",
+  "no_join": [
+   {
+    "from": "top of Nell Bell",
+    "to": "Face of Bell Cut-off",
+    "len": 82,
+    "pts": [
+     [
+      -106.819494,
+      39.163567
+     ],
+     [
+      -106.820386,
+      39.163308
+     ]
+    ],
+    "ways": [
+     [
+      1414863961
+     ],
+     [
+      423526686
+     ]
+    ]
+   },
+   {
+    "from": "top of Nell Bell",
+    "to": "Face of Bell Cut-off, Hanging Tree",
+    "len": 100,
+    "pts": [
+     [
+      -106.819494,
+      39.163567
+     ],
+     [
+      -106.820447,
+      39.164079
+     ]
+    ],
+    "ways": [
+     [
+      1414863961
+     ],
+     [
+      423526686,
+      423526689
+     ]
+    ]
+   },
+   {
+    "from": "top of Nell Bell",
+    "to": "Face of Bell",
+    "len": 108,
+    "pts": [
+     [
+      -106.819494,
+      39.163567
+     ],
+     [
+      -106.820094,
+      39.164418
+     ]
+    ],
+    "ways": [
+     [
+      1414863961
+     ],
+     [
+      1049271306
+     ]
+    ]
+   }
+  ],
+  "level": [],
+  "walk": []
+ },
+ {
+  "id": "civetta",
+  "name": "Ski Civetta",
+  "build": "4f6442e88bb5",
+  "before": "0458e6c5e481",
+  "no_join": [
+   {
+    "from": "top of Pian del Crep",
+    "to": "Campo Scuola Campetto, 921667480",
+    "len": 105,
+    "pts": [
+     [
+      12.094389,
+      46.381497
+     ],
+     [
+      12.093295,
+      46.380936
+     ]
+    ],
+    "ways": [
+     [
+      921519306,
+      49246978
+     ],
+     [
+      666433743,
+      921667480
+     ]
+    ]
+   }
+  ],
+  "level": [],
+  "walk": []
+ },
+ {
+  "id": "courmayeur",
+  "name": "Courmayeur",
+  "build": "75024cda9263",
+  "before": "9478fa32f60c",
+  "no_join": [
+   {
+    "from": "Diagonale Peindent",
+    "to": "foot of Bertolini",
+    "len": 103,
+    "pts": [
+     [
+      6.927669,
+      45.793701
+     ],
+     [
+      6.926491,
+      45.79413
+     ]
+    ],
+    "ways": [
+     [
+      510812180
+     ],
+     [
+      23269383,
+      23267264
+     ]
+    ]
+   }
+  ],
+  "level": [],
+  "walk": []
+ },
+ {
+  "id": "crystal-mountain",
+  "name": "Crystal Mountain",
+  "build": "86b03c9e6a0a",
+  "before": "fe52a485996c",
+  "no_join": [],
+  "level": [
+   {
+    "from": "Kelly's Gap Road",
+    "to": "Berry Patch Right",
+    "len": 64,
+    "pts": [
+     [
+      -121.485591,
+      46.938594
+     ],
+     [
+      -121.484885,
+      46.938282
+     ]
+    ],
+    "ways": [
+     [
+      1457205130
+     ],
+     [
+      1170385765
+     ]
+    ],
+    "level": "black"
+   }
+  ],
+  "walk": []
+ },
+ {
+  "id": "feldberg",
+  "name": "Feldberg",
+  "build": "163c1190ebe2",
+  "before": "b71eca8c092d",
+  "no_join": [
+   {
+    "from": "874634465",
+    "to": "382559179, 382559182",
+    "len": 92,
+    "pts": [
+     [
+      8.006656,
+      47.855748
+     ],
+     [
+      8.005867,
+      47.856386
+     ]
+    ],
+    "ways": [
+     [
+      874634465
+     ],
+     [
+      382559179,
+      382559182
+     ]
+    ]
+   }
+  ],
+  "level": [],
+  "walk": []
+ },
+ {
+  "id": "le-grand-massif",
+  "name": "Le Grand Massif",
+  "build": "0a604cb965d5",
+  "before": "7409e2003d67",
+  "no_join": [
+   {
+    "from": "top of Bissac",
+    "to": "Azurite",
+    "len": 102,
+    "pts": [
+     [
+      6.697967,
+      46.00538
+     ],
+     [
+      6.697258,
+      46.004605
+     ]
+    ],
+    "ways": [
+     [
+      30791212,
+      55792205
+     ],
+     [
+      30791535
+     ]
+    ]
+   }
+  ],
+  "level": [],
+  "walk": []
+ },
+ {
+  "id": "liftanlagen-oberwilhams",
+  "name": "Liftanlagen Oberwilhams",
+  "build": "3883ce002c7b",
+  "before": "98b28388a0f1",
+  "no_join": [],
+  "level": [
+   {
+    "from": "top of Surface lift",
+    "to": "899645120",
+    "len": 103,
+    "pts": [
+     [
+      10.120194,
+      47.609892
+     ],
+     [
+      10.119164,
+      47.610496
+     ]
+    ],
+    "ways": [
+     [
+      175898477
+     ],
+     [
+      899645120
+     ]
+    ],
+    "level": "hardest (expert)"
+   }
+  ],
+  "walk": []
+ },
+ {
+  "id": "shiga-kogen-yokoteyama",
+  "name": "志賀高原 横手山スキー場, Shiga Kogen Yokoteyama",
+  "build": "1ec0e5ca466f",
+  "before": "98569e096338",
+  "no_join": [
+   {
+    "from": "164014306, 456260155",
+    "to": "foot of Yokoteyama 3rd Sky Lift",
+    "len": 104,
+    "pts": [
+     [
+      138.51944,
+      36.671423
+     ],
+     [
+      138.520393,
+      36.671952
+     ]
+    ],
+    "ways": [
+     [
+      164014306,
+      456260155
+     ],
+     [
+      1540985609,
+      310082420
+     ]
+    ]
+   }
+  ],
+  "level": [],
+  "walk": []
+ },
+ {
+  "id": "tarvisio-tarvis",
+  "name": "Tarvisio, Tarvis",
+  "build": "13ad641c0b40",
+  "before": "2bd668f07c26",
+  "no_join": [
+   {
+    "from": "940526658",
+    "to": "117577831, 329017465",
+    "len": 144,
+    "pts": [
+     [
+      13.524596,
+      46.479732
+     ],
+     [
+      13.52318,
+      46.480584
+     ]
+    ],
+    "ways": [
+     [
+      940526658
+     ],
+     [
+      117577831,
+      329017465
+     ]
+    ]
+   }
+  ],
+  "level": [],
+  "walk": [
+   {
+    "from": "329017465, 940526658",
+    "to": "329017465",
+    "pts": [
+     [
+      13.524554,
+      46.480145
+     ],
+     [
+      13.523786,
+      46.480291
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pra-loup-1600",
+  "name": "Pra-Loup 1600",
+  "build": "4759e5597538",
+  "before": "f10b79e5c2cc",
+  "no_join": [],
+  "level": [
+   {
+    "from": "Agneaux",
+    "to": "Fouines, Fouines - Bas",
+    "len": 383,
+    "pts": [
+     [
+      6.579946,
+      44.328805
+     ],
+     [
+      6.584734,
+      44.329098
+     ]
+    ],
+    "ways": [
+     [
+      330679011
+     ],
+     [
+      330679026,
+      1414997149
+     ]
+    ],
+    "level": "black"
+   }
+  ],
+  "walk": []
+ },
+ {
+  "id": "zermatt",
+  "name": "Zermatt – Cervinia",
+  "build": "098ec5d15656",
+  "before": "b8b233786695",
+  "no_join": [],
+  "level": [
+   {
+    "from": "Hohtälli",
+    "to": "White Hare",
+    "len": 181,
+    "pts": [
+     [
+      7.800597,
+      45.98916
+     ],
+     [
+      7.800597,
+      45.990792
+     ]
+    ],
+    "ways": [
+     [
+      22941645
+     ],
+     [
+      296199299
+     ]
+    ],
+    "level": "black"
+   }
+  ],
+  "walk": []
+ }
+]

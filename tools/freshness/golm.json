@@ -1,0 +1,34 @@
+{
+ "id": "golm",
+ "name": "Golm",
+ "trail_map": {
+  "season": "2026-27",
+  "year": null,
+  "source": "Golm winter folder 2026/27 (golm.at, golm-winter.pdf), panorama map with numbered runs and legend: 1, 2, 4, 5 blue, 3, 6, 7, 8, 9 red, 10 black, 21 to 25 ski routes. Read twice, the second time by a reader given only the picture",
+  "url": "https://www.golm.at/gsl/pdfs/gsl/prospekte/golm-winter.pdf",
+  "skimap_area": "2705",
+  "skimap_map": null,
+  "read_on": "2026-12-26"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Golm winter folder 2026/27 (golm.at, golm-winter.pdf), panorama map with numbered runs and legend: 1, 2, 4, 5 blue, 3, 6, 7, 8, 9 red, 10 black, 21 to 25 ski routes. Read twice, the second time by a reader given only the picture",
+  "fetched": "2026-12-22"
+ },
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
+ },
+ "aerial": {
+  "date": "2026-12-27",
+  "source": "at"
+ },
+ "hand_check": {
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zt.md."
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

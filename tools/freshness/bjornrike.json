@@ -1,0 +1,34 @@
+{
+ "id": "bjornrike",
+ "name": "Björnrike",
+ "trail_map": {
+  "season": "2026-27",
+  "year": 2026,
+  "source": "SkiStar's own site (the operator): (1) the live list 'Väder och backar, Björnrike', https://www.skistar.com/sv/vara-skidorter/vemdalen/vinter-i-vemdalen/vader-och-backar/bjornrike/ (number, name, one difficulty per run); (2) its 2026-27 piste map, https://www.skistar.com/globalassets/bilder-nya-skis",
+  "url": "https://www.skistar.com/globalassets/bilder-nya-skistar.com/kartor/pistkartor-2627/1920x1080/vemdalen_bjornrike_1920x1080_2627.jpg",
+  "skimap_area": null,
+  "skimap_map": "49654",
+  "read_on": "2026-12-26"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "SkiStar's own site (the operator): (1) the live list 'Väder och backar, Björnrike', https://www.skistar.com/sv/vara-skidorter/vemdalen/vinter-i-vemdalen/vader-och-backar/bjornrike/ (number, name, one difficulty per run); (2) its 2026-27 piste map, https://www.skistar.com/globalassets/bilder-nya-skis",
+  "fetched": "2026-12-22"
+ },
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": null
+ },
+ "hand_check": {
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zl.md."
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

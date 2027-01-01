@@ -66,7 +66,32 @@
   [
    "trail:Bald Spot (bottom)",
    "Beavers (base)"
+  ],
+  [
+   "trail:East Wall Traverse",
+   "trail:Snorkel Nose",
+   "hike"
+  ],
+  [
+   "trail:Snorkel Nose",
+   "trail:Corner Chute",
+   "hike"
+  ],
+  [
+   "trail:East Wall Traverse",
+   "trail:North Y Chute",
+   "hike"
+  ],
+  [
+   "trail:East Wall Traverse",
+   "trail:South Y Chute",
+   "hike"
   ]
  ],
- "links_note": "Hike-outs mapped in OpenStreetMap as piste:type=hike (not built as runs): Steep Gullies Hike-Back from the end of Grand Portage to the Pallavicini base (the resort lists 'Steep Gullies Hike Back Trail'), the hike from Lightning Trees/Crags back up to the Zuma base, and 'Hike Back' from Bald Spot to the Beavers base. Walked in directions."
+ "links_notes": {
+  "trail:East Wall Traverse -> trail:Snorkel Nose (hike)": "2026-12-20: the resort's 2025-26 trail map draws East Wall hikes from the East Wall Traverse: up beside Willy's Wide to the tops of Snorkel Nose and Corner Chute, and up past the Tree Chutes to the Y chutes; the OpenStreetMap-only chutes that used to lead there are hidden",
+  "trail:Snorkel Nose -> trail:Corner Chute (hike)": "2026-12-20: the resort's 2025-26 trail map draws East Wall hikes from the East Wall Traverse: up beside Willy's Wide to the tops of Snorkel Nose and Corner Chute, and up past the Tree Chutes to the Y chutes; the OpenStreetMap-only chutes that used to lead there are hidden",
+  "trail:East Wall Traverse -> trail:North Y Chute (hike)": "2026-12-20: the resort's 2025-26 trail map draws East Wall hikes from the East Wall Traverse: up beside Willy's Wide to the tops of Snorkel Nose and Corner Chute, and up past the Tree Chutes to the Y chutes; the OpenStreetMap-only chutes that used to lead there are hidden",
+  "trail:East Wall Traverse -> trail:South Y Chute (hike)": "2026-12-20: the resort's 2025-26 trail map draws East Wall hikes from the East Wall Traverse: up beside Willy's Wide to the tops of Snorkel Nose and Corner Chute, and up past the Tree Chutes to the Y chutes; the OpenStreetMap-only chutes that used to lead there are hidden"
+ }
 }

@@ -1,0 +1,49 @@
+{
+ "source": "the resort's winter map and legend on www.milzkalns.lv/trasu-shema/ziemas-trases, read 2026-12-24; robots.txt empty",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "217392115": 2,
+  "217392118": 1,
+  "217392120": 1,
+  "217392123": 1,
+  "217392125": 1,
+  "887855034": 0,
+  "217392098": 3,
+  "217392122": 2,
+  "217392128": 1,
+  "219875010": 1,
+  "217392121": 1
+ },
+ "way_ratings_note": "The legend has green (very easy), blue (easy) and red (difficult), nothing harder. 217392098 is A, red on the map, black on live: the harder kept. 217392122 B and 217392115 E red; 217392118 G, 217392123 F and 217392125 J blue, as on live. 217392128 is the top of C and 219875010 the lower part of C and D, both blue (read by two readers, the second blind), green on live; 217392120 is the top of D or the crossing marked 10: blue, the harder reading. 217392121 is K, green on the map, blue on live: the harder kept. 887855034 follows the crossing marked 10, which has no rating: as on live. The names on our map (easy, novice and so on) are not the resort's: A Frīraida, B Milžu, C Iecienītā, D Vidējā, E Dvīņu, F Troļļu, G Lēzenā, J Mazo milžu, K Iesācēju kalniņš.",
+ "changes": [
+  {
+   "run": "",
+   "way": "217392128",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's winter map with legend: blue, easy",
+   "date": "2026-12-24",
+   "method": "By place on the map, read by two readers, the second blind"
+  },
+  {
+   "run": "",
+   "way": "219875010",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's winter map with legend: blue, easy",
+   "date": "2026-12-24",
+   "method": "By place on the map, read by two readers, the second blind"
+  },
+  {
+   "run": "",
+   "way": "217392120",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's winter map with legend: blue, easy",
+   "date": "2026-12-24",
+   "method": "By place on the map, read by two readers, the second blind"
+  }
+ ]
+}

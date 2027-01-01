@@ -6,5 +6,8 @@
  "outside_core": {},
  "lift_end": {},
  "uphill": {},
- "doubled": {}
+ "doubled": {
+  "1 ~ 1b": "checked by hand 2026-12-20: OpenStreetMap redrew run 1b (way 148184148, tagged ref 1b) from the Gratl chair top, beside run 1; the resort's 2026-27 map has both runs leave from there side by side; not on the live map yet (kept for the new map)",
+  "(unnamed run 66) ~ 1": "the same pair before way 148184148 was named 1b (2026-12-20)"
+ }
 }

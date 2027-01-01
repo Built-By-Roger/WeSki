@@ -1,0 +1,31 @@
+{
+ "id": "sun-valley-dollar-mountain",
+ "name": "Sun Valley - Dollar Mountain",
+ "trail_map": {
+  "season": null,
+  "year": null,
+  "source": null,
+  "url": null,
+  "skimap_area": "2293",
+  "skimap_map": null,
+  "read_on": null
+ },
+ "feed": [],
+ "ratings": null,
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "naip"
+ },
+ "hand_check": {
+  "date": "2026-12-26",
+  "note": "#837: levels, joins, lifts; the resort's current map read by a second reader who did not know ours and the resort's own run list, levels unchanged; ride time of a high-speed chair and three names corrected; patrol number already there"
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

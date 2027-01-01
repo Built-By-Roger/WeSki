@@ -1,6 +1,6 @@
 # Ski Sundown (ski-sundown)
 
-Built 2026-11-23 by tools/pipeline.py. Terrain: reused from the work folder.
+Built 2026-12-20 by tools/pipeline.py. Terrain: rebuilt from the existing map (no download).
 
 **17 runs (17 named, 6.0 km), 5 lifts. Ready.**
 
@@ -10,6 +10,7 @@ Built 2026-11-23 by tools/pipeline.py. Terrain: reused from the work folder.
 - pass: ratings checked against the resort's own list  
   17 on the list, 24 matched, 0 corrected from OpenStreetMap
 - pass: lifts on the resort's list: 5 of 5 on the map
+- pass: height gate: summit and base against the live map (limit 25 m)
 - pass: 0 shown runs rated by guess
 - pass: reachable from the base: 17 of 17 run pieces
 - pass: 0 lift ends cannot be reached or cannot get back to the rest (the tests fail on this)

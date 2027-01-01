@@ -1,14 +1,63 @@
 {
- "source": "skimap.org trail map",
- "fetched": "2026-12-15",
+ "source": "Sjusjøen Skisenter piste map of November 2025 (sjusjoenskisenter.no/info/loypekart/), compared run by run 2026-12-23: one harder, the rest agree or live is harder. First read from: skimap.org trail map",
+ "fetched": "2026-12-23",
  "runs": {
-  "Eftasbakken": 1,
-  "Fjelldokkbratta": 2,
-  "Knerten": 0,
+  "Eftasbakken": 0,
   "Natrudskaret": 1,
-  "Natrudstiløypa": 2,
   "Skogløypa": 1,
-  "Utsiktsløypa": 1
+  "Utsiktsløypa": 0,
+  "Fjelldokka": 2,
+  "Natrudstilløypa": 1,
+  "Skogshenget": 3,
+  "Barnebakken": 0
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "changes": [
+  {
+   "run": "unnamed",
+   "way": "395387016",
+   "from": 1,
+   "to": 2,
+   "source": "Sjusjøen Skisenter piste map of November 2025 (sjusjoenskisenter.no/info/loypekart/): below the turn-off of run 3 this line is run 5 Fjelldokka, red on the map; only its first metres from the chair are blue",
+   "date": "2026-12-23",
+   "method": "list"
+  },
+  {
+   "run": "Natrudstilløypa",
+   "way": "444459007",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own map of November 2025 (sjusjoenskisenter.no, Loypekartskilt-nov-25.jpg, read 2026-12-26): the number 2 stands on the line",
+   "date": "2026-12-26",
+   "method": "read twice, the second time blind, both sure; steepest 30 m 15 degrees",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "Skogshenget",
+   "way": "395387036",
+   "from": 4,
+   "to": 3,
+   "source": "the resort's own map of November 2025 (sjusjoenskisenter.no, Loypekartskilt-nov-25.jpg, read 2026-12-26): the number 4 stands on the line, a black run",
+   "date": "2026-12-26",
+   "method": "read twice, the second time blind, both sure; steepest 30 m 32 degrees",
+   "second_read": {
+    "to": 3,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ],
+ "way_ratings": {
+  "395387016": 2,
+  "444459007": 1,
+  "395387036": 3
+ },
+ "way_ratings_note": "2026-12-23: unnamed 395387016: below the turn-off of run 3 this line is run 5 Fjelldokka, red on the map; only its first metres from the chair are blue",
+ "kept_note": "2026-12-26: run 2 Natrudstilløypa is blue and 4 Skogshenget black on the map, and both are so on ours now. The first metres of 395387016 from the chair look blue but have no number: they stay red",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 2, 3, 4, 5, 6 and 7 as named here, all sure, with 2 and 4 printed on their lines; 522906355 is the lower end of 2 and 3 together and keeps the name Skogløypa",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own map of November 2025 (sjusjoenskisenter.no, Loypekartskilt-nov-25.jpg, read 2026-12-26). Natrudstilløypa is blue and Skogshenget a black run, as the resort has them; every other level is the same or harder. Not on ours: 1 Utsiktsløypa, the second branch of 3 and 9 Skicross. Rescue number: Skipatrulje, printed on the map"
 }

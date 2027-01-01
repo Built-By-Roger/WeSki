@@ -273,5 +273,27 @@
   "Whatever": "OpenStreetMap's name for a line inside the extreme terrain (EX) the 2025-26 trail map marks within the boundary; the map names the areas, not each line; kept at double black",
   "Wind Tower": "OpenStreetMap's name for a line inside the extreme terrain (EX) the 2025-26 trail map marks within the boundary; the map names the areas, not each line; kept at double black"
  },
- "lifts_source": "Crested Butte 2025-26 trail map, page 2 (skimap.org map 36782): lift names printed on the map"
+ "lifts_source": "Crested Butte 2025-26 trail map, page 2 (skimap.org map 36782): lift names printed on the map",
+ "same_as": {
+  "Houston Canyon": "Houston",
+  "Grounds": "Coffey Grounds",
+  "Banana High Entrance": "Upper Banana Entrance"
+ },
+ "note_same_as": "Houston Canyon is the map's name for the lower part of OpenStreetMap's Houston line, from the Painter Boy Lift bottom to Warming House Hill (both green). Grounds is number 4 in the 2025-26 map's Teocalli Bowls inset, below Duey's, where OpenStreetMap's Coffey Grounds lies (EX). Banana High Entrance is the line the map draws from the High Lift top across to Flatiron and Banana, OpenStreetMap's Upper Banana Entrance; the resort lists it black, but it crosses the EX area at the summit and OpenStreetMap and the earlier read mark it extreme, so the harder rating is kept (2026-12-20)",
+ "not_runs": {
+  "Teocalli Bowl": "area name on the 2025-26 map; the Teocalli Bowls inset names the runs in it (Duey's, Main Street, Grounds, Uecker Glades ... Teo 2), drawn from OpenStreetMap",
+  "Teocalli 2 Bowl": "area name on the 2025-26 map; its run is Teo 2 (number 18 in the Teocalli Bowls inset), drawn",
+  "Top of High Lift": "number 1 in the Teocalli Bowls inset: the gate into the bowls at the High Lift top, marked with no run line"
+ },
+ "left_untraced": {
+  "Topsy": "listed by the resort; not in OpenStreetMap, and the 2025-26 trail map draws it as a short stub off Splain's Gulch among the Painter Boy homes: neither the map nor the aerial photo shows where it runs, so no placement to draw from",
+  "Alley Loop": "listed by the resort; not in OpenStreetMap, and the 2025-26 trail map draws it as a short stub off Splain's Gulch among the Painter Boy homes: neither the map nor the aerial photo shows where it runs, so no placement to draw from",
+  "Elk Ave.": "listed by the resort; not in OpenStreetMap, and the 2025-26 trail map draws it as a short stub off Splain's Gulch among the Painter Boy homes: neither the map nor the aerial photo shows where it runs, so no placement to draw from",
+  "Mary Jo": "listed by the resort; not in OpenStreetMap, and the 2025-26 trail map draws it as a short stub off Splain's Gulch among the Painter Boy homes: neither the map nor the aerial photo shows where it runs, so no placement to draw from",
+  "Grand Traverse": "listed by the resort; not in OpenStreetMap, and the 2025-26 trail map draws it as a short stub off Splain's Gulch among the Painter Boy homes: neither the map nor the aerial photo shows where it runs, so no placement to draw from",
+  "North Star": "listed by the resort; not in OpenStreetMap; the 2025-26 map writes the name beside the Silver Queen Express top with no line drawn",
+  "Roosters": "listed by the resort (EX); not in OpenStreetMap; the 2025-26 map labels it as an area below the Paradise lift bottom with no line, and the aerial photo shows unbroken forest there, so there is no run line to draw",
+  "Ptarmigan": "listed by the resort (black); not in OpenStreetMap; the 2025-26 map labels it as an area below the Paradise lift bottom with no line, and the aerial photo shows unbroken forest there, so there is no run line to draw",
+  "Cat Road to Paradise Bowl": "listed by the resort (number 15 in the Teocalli Bowls inset): the hike-out along the bottom of the bowls back to the Paradise Bowl area; not in OpenStreetMap and not visible on the aerial photo under the trees; the config's walk links from the bowl bottoms to Schofield Road stand for it"
+ }
 }

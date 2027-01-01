@@ -132,6 +132,8 @@ def trim_ends(limit=45.0):
 rated = lambda T: bool(tags.get(T.get("osm"), {}).get("piste:difficulty"))
 # This script re-reads its own output: start every rated run again from the map data's rating, so an
 # official rating applied by an earlier run of this script never sticks after it is taken off the list.
+# "expert" and "extreme" stay at the hardest level on every map, also in Japan, where they are drawn black because there
+# is no colour above it (JP_CLASS): only OpenStreetMap says so, and the safe reading is the harder one (#651).
 DIFF = {"novice": 0, "easy": 0, "intermediate": 1, "advanced": 2, "expert": 3, "extreme": 3, "freeride": 3}
 for T in R["trails"]:
     if rated(T):
@@ -149,7 +151,7 @@ for e in R["graph"]["edges"]:
     if e["k"] == "p":
         touch.setdefault(e["r"], []).extend(at_node.get(e["a"], []) + at_node.get(e["b"], []))
 for T in R["trails"]:
-    if T.get("osm") in tags and not rated(T):
+    if (T.get("osm") in tags or T.get("traced")) and not rated(T):     # traced: drawn by hand, no map data rating
         grade = (T["top"] - T["bot"]) / max(T["len"], 1)
         slope = 0 if grade < 0.14 else 1 if grade < 0.28 else 2 if grade < 0.42 else 3
         same, near = by_name.get(T["name"]), touch.get(T["id"])
@@ -160,7 +162,9 @@ import os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import official_ratings
 official = official_ratings.load(R["id"])
+official_ratings.check_scheme(R["id"], official, SCHEME)
 official_n = 0
+count = {}
 for T in R["trails"]:
     T.pop("bb", None)
     T.pop("ok", None)
@@ -200,16 +204,9 @@ if official:
             hit = find(n)
             if not hit:
                 continue
-            if official.get("scheme") == "colour":
-                d = official_ratings.COLOUR_LEVEL[hit[0]]
-                if not T.get("ok") or d > T["d"] or (d == T["d"] and hit[0] > T.get("c", -1)):
-                    T["c"], T["d"] = hit[0], d
-            elif not T.get("ok") or hit[0] > T["d"] or (hit[0] == T["d"] and hit[1] and not T.get("bb")):
-                T["d"] = hit[0]
-                T.pop("bb", None)
-                if hit[1]:
-                    T["bb"] = True
-            T["ok"] = True
+            _pd = tags.get(T.get("osm"), {}).get("piste:difficulty")
+            official_ratings.rate_shared(T, hit, official, mapped=_pd and (
+                JP_CLASS if SCHEME == "jp" else EU_CLASS).get(_pd, [1, 2, 3, 4][T["d"]]))
     # Two runs of one name with different ratings (Palisades Tahoe's Rock Garden: blue at Alpine Meadows, double
     # black off KT-22). The list holds one rating per name, so "way_ratings" {OpenStreetMap way id: level, or colour
     # class on a colour map} in the official json rates one way on its own. Each entry needs its source in
@@ -231,8 +228,13 @@ if official:
             c = (official.get("keep_live") or {}).get(str(T.get("osm")))
             if c is not None:
                 T["c"], T["d"], T["ok"] = int(c), official_ratings.COLOUR_LEVEL[int(c)], True
+    # "way_levels": {"<osm way id>": level}: a harder level the list's colour does not carry (an expert tree run the
+    # resort draws black), kept while the colour stays the resort's; only ever raises (official_ratings.way_level)
+    official_ratings.check_way_levels(R["id"], R["trails"], official)
+    for T in R["trails"]:
+        if official_ratings.way_level(T, official):
+            count["level kept by way_levels"] = count.get("level kept by way_levels", 0) + 1
 
-count = {}
 # Steepness check (tools/steepness.py, issue #45): a rating from OpenStreetMap alone that is far easier than the
 # measured pitch is shown one level harder and marked "raised" (degrees). North American scheme only for now.
 import steepness
@@ -263,11 +265,13 @@ for T in R["trails"]:
     keep_c = T.get("c") if T.get("ok") and official and official.get("scheme") == "colour" else None
     T.pop("c", None)
     T.pop("u", None)
-    if T.get("osm") in tags and not t.get("piste:difficulty") and not T.get("ok"):
+    if (T.get("osm") in tags or T.get("traced")) and not t.get("piste:difficulty") and not T.get("ok"):
         T["u"] = True           # no rating in the map data: the level shown is a guess
         count["unrated"] = count.get("unrated", 0) + 1
     if SCHEME != "us":
-        T["c"] = keep_c if keep_c is not None else (JP_CLASS if SCHEME == "jp" else EU_CLASS).get(t.get("piste:difficulty"), [1, 2, 3, 4][T["d"]])
+        T["c"] = keep_c if keep_c is not None else official_ratings.colour_at_least(
+            (JP_CLASS if SCHEME == "jp" else EU_CLASS).get(t.get("piste:difficulty"), [1, 2, 3, 4][T["d"]]), T["d"])
+    official_ratings.mark_unconfirmed(T, official)
     T.pop("z", None)
     T.pop("lit", None)
     if z:
@@ -385,8 +389,9 @@ src = [cfg["zones_source"]] if cfg.get("zones_source") else []
 if any(k not in ("unrated", "loose ends trimmed") for k in count):
     src.append("OpenStreetMap piste tags")
 R["sources"].pop("ratings", None)
-if official:
-    R["sources"]["ratings"] = f"{official['source']}, {official['fetched']}: {official_n} runs checked"
+checked = official_ratings.checked_mark(official, official_n)
+if checked:
+    R["sources"]["ratings"] = checked
     count["official ratings"] = official_n
 R["sources"].pop("zones", None)
 if src:

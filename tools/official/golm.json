@@ -1,12 +1,90 @@
 {
- "source": "Golm interactive map data (winter.intermaps.com/golm/data): piste number, name and difficulty, ski routes",
- "fetched": "2026-12-15",
+ "source": "Golm winter folder 2026/27 (golm.at, golm-winter.pdf), panorama map with numbered runs and legend: 1, 2, 4, 5 blue, 3, 6, 7, 8, 9 red, 10 black, 21 to 25 ski routes. Read twice, the second time by a reader given only the picture",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
  "runs": {
   "02 Matschwitz-Latschau": 1,
   "Diaboloabfahrt": 3,
   "Latschau-Vandans": 2,
   "Skiroute 21": 4,
-  "Skiroute 23 - Latschau-Tschagguns": 4
+  "Skiroute 23 - Latschau-Tschagguns": 4,
+  "3": 2,
+  "6 Weltcupabfahrt": 2,
+  "7": 2,
+  "5": 1,
+  "4": 1,
+  "1": 1
  },
- "scheme": "colour"
+ "way_ratings": {
+  "554715800": 2,
+  "98515443": 2,
+  "30246910": 1,
+  "1456124802": 2,
+  "98515459": 2
+ },
+ "changes": [
+  {
+   "run": "unnamed, run 3 (shared with blue 4)",
+   "way": 554715800,
+   "from": 1,
+   "to": 2,
+   "source": "Golm winter folder 2026/27 (golm.at, golm-winter.pdf)",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "reading of the map at high zoom",
+   "second_read": {
+    "to": 2,
+    "by": "second reader given only the map picture",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "unnamed, run 3 left of the lift",
+   "way": 98515443,
+   "from": 1,
+   "to": 2,
+   "source": "Golm winter folder 2026/27 (golm.at, golm-winter.pdf)",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "reading of the map at high zoom",
+   "second_read": {
+    "to": 2,
+    "by": "second reader given only the map picture",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "",
+   "way": "1456124802",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's winter folder 2026/27 (www.golm.at, golm-winter.pdf, page 2, read 2026-12-26): the link from 3 to 7 across lift 85 is red; the blue 4 is drawn beside it",
+   "date": "2026-12-26",
+   "method": "read twice, the second time blind; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "",
+   "way": "98515459",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's winter folder 2026/27 (www.golm.at, golm-winter.pdf, page 2, read 2026-12-26): the end of 6 from Matschwitz to the foot of lift 85 is red, partly behind a label",
+   "date": "2026-12-26",
+   "method": "read twice, the second time blind; made harder; the second reading is not quite sure",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ],
+ "unconfirmed": {
+  "554715801": "probably the blue 4 beside the red 3 at the foot of lift 85; one of the two readings is not sure"
+ },
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 3, 6, 7, 5, 4 and 1 as named here, sure; 30246910 is the blue 1, sure; 1456124802 is red, sure, and 98515459 red, probable; 554715801 is probably the blue 4",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's winter folder 2026/27 (www.golm.at, golm-winter.pdf, page 2, read 2026-12-26). Two short links, 182 m and 104 m, were blue and are red; every other level is the same or harder. Not on ours: the ski routes 22, 24 and 25 and the slope of lift 89. Rescue number: Pistenrettung Golm, on the same page"
 }

@@ -40,5 +40,25 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "lift_unloading": {
+  "33243651": {
+   "at": [
+    10.249075,
+    47.398197
+   ],
+   "end": true,
+   "why": "its only onward run (Söllis Hoem-Run) starts on the lift's line 94 m before the end wheel; read from the lines only, not from the resort's map"
+  }
+ },
+ "way_names": {
+  "328466619": "Familienabfahrt",
+  "33244506": "Höllenritt",
+  "1462589772": "Höllenritt",
+  "52102841": "Himmelfahrt",
+  "52102844": "Himmelfahrt",
+  "33244151": "Zauberwald",
+  "33243709": "Söllis Home-Run"
+ },
+ "way_names_note": "by position on the resort's own interactive map (ok-bergbahnen.tramino.de, linked from www.ok-bergbahnen.com, read 2026-12-27); a blind second reader gives the same runs or, where two blue lines lie side by side, the same colour"
 }

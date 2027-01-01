@@ -1,6 +1,6 @@
 {
- "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "The resort's own piste map with its list of runs by number, name and colour (pirineu365.cat, Port Ainé, planol_hivern_portaine2025_digital, file of October 2024 still on the site on 22 December 2026); the full address of the file was not recorded",
+ "fetched": "2026-12-22",
  "runs": {
   "Baixant de Port-Ainé": 2,
   "Baixant del Bosc": 3,
@@ -21,10 +21,51 @@
   "Pic de l'Orri - Bellavista": 0,
   "Pic de l'Orri - L'Olla": 1,
   "Prat dels Clots": 0,
-  "Prats dels Clots": 0,
   "Variant - Enllaç de l'Olla": 2,
   "Variant Pic de l'Orri - l'Olla": 1,
-  "Variant de la Rabasta": 1
+  "Variant de la Rabasta": 1,
+  "Planells de l'Olla": 0,
+  "La Font": 0,
+  "El Tub de l'Olla": 3,
+  "Boardercross la Rabasta": 1,
+  "El Bosc": 4,
+  "Riu Sec": 4
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "runs_note": "Baixant de Port-Ainé has a red and a green marker on the list: its short top is red, the rest is the green unnamed line below it. El Bosc and Riu Sec are freeride itineraries (orange): stored as ski routes (4).",
+ "way_ratings": {
+  "296776821": 3,
+  "296776838": 0,
+  "296776823": 0,
+  "474358162": 2,
+  "422631129": 2
+ },
+ "way_ratings_note": "Unnamed in OpenStreetMap, matched by position: 296776821 is 20 El Tub de l'Olla, 296776838 is 2 Planells de l'Olla, 296776823 is the green part of 16 Baixant de Port-Ainé. All as on the live map. Except 474358162 (2026-12-23, it was green): the unnamed line from the hut at the S3 lifts down to the green run. The map draws one short line there, 16 Baixant de Port-Ainé, in red; its first 55 m are certainly on this line, and the map does not show a second line beside it.",
+ "left_untraced": [
+  "La Font",
+  "Boardercross la Rabasta",
+  "El Bosc",
+  "Riu Sec"
+ ],
+ "left_untraced_note": "These are not in OpenStreetMap under these names.",
+ "changes": [
+  {
+   "run": "unnamed, beside Baixant de Port-Ainé",
+   "way": 474358162,
+   "from": 0,
+   "to": 2,
+   "source": "The resort's own piste map 2025 (pirineu365.cat)",
+   "date": "2026-12-23",
+   "method": "position on the map; harder",
+   "first_read_by": "hand-check session",
+   "second_read": {
+    "by": "blind second reader",
+    "to": 2,
+    "said": "drawn, red 16, likely",
+    "date": "2026-12-23"
+   }
+  }
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: El Tub de l'Olla, Planells de l'Olla, Barranc de Comalforn, 10A, 10B and 10C placed the same way; 422631129 is red without a name; 296776841 (green, 263 m) was not found as a piste and stays shown",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own winter map 2027 (pirineu365.cat, planol_hivern_port-aine2027_AAFF.pdf, read 2026-12-26); every level is the same. The belt Clots is not on the map and stays shown. Not on ours: Boardercross La Rabasta, El Bosc and Riu Sec. The map prints the rescue number, see src/emergency.json"
 }

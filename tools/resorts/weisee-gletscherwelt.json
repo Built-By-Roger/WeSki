@@ -40,5 +40,11 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "drop_ways": {
+  "209911899": "not on the resort's winter map (Winterpanorama Weißsee Gletscherwelt) and the Tauernmoos lift is not in its winter lift status list (www.gletscherwelt-weissee.at), both read 24 Dec 2026",
+  "554563841": "not on the resort's winter map (Winterpanorama Weißsee Gletscherwelt) and the Tauernmoos lift is not in its winter lift status list (www.gletscherwelt-weissee.at), both read 24 Dec 2026",
+  "554563843": "not on the resort's winter map (Winterpanorama Weißsee Gletscherwelt) and the Tauernmoos lift is not in its winter lift status list (www.gletscherwelt-weissee.at), both read 24 Dec 2026",
+  "209911889": "not on the resort's winter map (Winterpanorama Weißsee Gletscherwelt) and the Tauernmoos lift is not in its winter lift status list (www.gletscherwelt-weissee.at), both read 24 Dec 2026"
  }
 }

@@ -33,5 +33,25 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "lift_unloading": {
+  "169196230": {
+   "at": [
+    18.59964,
+    48.960093
+   ],
+   "end": true,
+   "why": "its onward runs (Jedenástka, Obráčka, Zjazdovka 1000) all start on the lift's line 27 m before the end wheel; read from the lines only, not from the resort's map"
+  }
+ },
+ "way_names": {
+  "169196229": "Tatrapoma P",
+  "320552287": "Tatrapoma F",
+  "320552288": "Tatrapoma P Horská",
+  "331882995": "Zjazdovka P",
+  "331882998": "Zjazdovka F",
+  "331882996": "Zjazdovka F"
+ },
+ "lift_names_source": "the resort's map with lift names and lengths (skiarena-fackovskesedlo.sk), read 2026-12-24",
+ "way_names_note": "1 and 2 on the resort's own piste map (www.skiarena-fackovskesedlo.sk), names from its typed list of runs (Vleky a zjazdovky, read 2026-12-26), two readings agree"
 }

@@ -168,7 +168,8 @@
   "Verdons": 0,
   "Villages": 2,
   "Écureuil": 3,
-  "Éterlou": 2
+  "Éterlou": 2,
+  "Plan du Lac": 1
  },
  "names_note": "The live list's names differ from the map's for: Boulevard Loze = Boulevard de la Loze; Bouvreuil Bleue = Bouvreuil bleu; Bouvreuil Rouge = Bouvreuil rouge; Bumpy Run - Bump'N'Jump = Bumpy Run; Chamois - 1 = Chamois; Chamois - 2 = Chamois; Chardonneret Bleue = Chardonneret; Chatelet = Châtelet; Combe Tougnète = Combe de Tougnète; Combe du laitelet = Combe du Laitelet; Couloir Tournier Vertical Xperience = Couloir Tournier; Ecureuil = Écureuil; Eterlou = Éterlou; Gelinotte = Gélinotte; Jerusalem = Jérusalem; Jn'Bee = Jn'bee; Little Himalaya = Little Himalaya (Yeti Park); Mauduit - 1 = Mauduit; Mauduit - 2 = Mauduit; Mauduit - 3 = Mauduit; Mûres Rouges = Mures Rouges; Piste Des Animaux = Piste des animaux; Piste Des Inuits = Piste des Inuits; Roc De Fer = Roc de Fer; Snowpark - Boardercross = Boardercross; Speedy Run - Bump'N'Jump = Speedy Run; Tetras = Tétras. Chamois - 1/2 and Mauduit - 1/2/3 are one OpenStreetMap run each.",
  "not_runs": {
@@ -204,6 +205,22 @@
   "Moriond - Courchevel Moriond Racing": "racing stadium, slalom zone or sledge run on the live list (2026-12-15), not a separate run to draw",
   "Piste luge - Courchevel 1850 à Courchevel Village": "racing stadium, slalom zone or sledge run on the live list (2026-12-15), not a separate run to draw"
  },
+ "way_ratings": {
+  "1435609118": 2,
+  "73410837": 2,
+  "201295566": 2,
+  "1352524883": 1,
+  "1585804302": 1,
+  "141845220": 0,
+  "269999545": 0,
+  "102067071": 0,
+  "329041292": 0,
+  "329041293": 0,
+  "267582584": 1,
+  "976730681": 1,
+  "1437088432": 1
+ },
+ "way_ratings_note": "1435609118 (Chardonneret, 425 m, from Mauduit down to the foot of Saulire 2): the resort's piste map (plan-meribel.pdf, read 2026-12-24) ends blue Chardonneret at Mauduit and draws the link from there to the lift foot red; red wins as the harder. The live list also has a \"Chardonneret Rouge\", which could not be matched to this piece for certain; the red here rests on the piste map alone. The twelve ways of Stade de slalom, Biollay M, Vizelle - Creux, Bellecôte-Pralong, Belvedere-Granges, Plantrey and Petit Moriond (added 2026-12-25): each is on the list of les3vallees.com with the colour we already show (compared 2026-12-24, #832), so the note \"not on the resort's list\" goes off.",
  "confirm": {
   "Stade": "Courchevel 1650 and Village racing stadiums, drawn grey on the Courchevel map (reserved racing area): shown, OpenStreetMap's rating kept",
   "Grandes Combes": "beside the Grandes Combes lift at Courchevel 1850 (map label belongs to the lift); OpenStreetMap's rating kept",
@@ -314,6 +331,24 @@
     "by": "second reader given only the map crop",
     "date": "2026-12-15"
    }
+  },
+  {
+   "run": "Plan Fontaine",
+   "way": "103060525",
+   "from": 2,
+   "to": 0,
+   "source": "the 3 Vallées live list (www.les3vallees.com, live, ouverture des pistes), read 2026-12-24: green, and the same page calls it a pretty green run; the resort's map plan-courchevel.pdf draws it green",
+   "date": "2026-12-24",
+   "method": "by name and place"
+  },
+  {
+   "run": "Plan du Lac",
+   "way": "107088236",
+   "from": 2,
+   "to": 1,
+   "source": "the 3 Vallées live list (www.les3vallees.com, live, ouverture des pistes), read 2026-12-24: blue (the only Plan du Lac on it); the resort's map does not name it",
+   "date": "2026-12-24",
+   "method": "by name and place"
   }
  ],
  "restored_note": "2026-12-15: Roches Grises and Freeride Lab were hidden by hand on 2026-12-13 because the Creux Noirs chair was removed in 2019. The resort still shows both (piste map 2026-27 and live list), so they are drawn again: closed or hard to reach is not gone. The config joins the top of Roches Grises to the Saulire top (Pas du Lac 2) as a walk, as the map's dotted path does.",
@@ -328,5 +363,10 @@
   "Eclipse": "L'Éclipse",
   "Snowpark - Boardercross": "Boardercross",
   "Speedy Run - Bump'N'Jump": "Speedy Run"
- }
+ },
+ "unconfirmed": {
+  "1592814867": "not drawn on the resort's map, read 2026-12-24",
+  "108006192": "Stade Emile Allais: red on the 3 Vallées live list, drawn as a closed race stadium on the map; black is kept (one source for easier), read 2026-12-24"
+ },
+ "second_reading": "2026-12-30 (#836), read again without our levels in view, then compared by script with this list and the live map: the Courchevel map (les3vallees.com/media/download/plan-courchevel.pdf), 87 names, all as we show them; its Renard is OpenStreetMap's Renards, green (the red Renard is at Méribel). The live page (les3vallees.com/fr/live/ouverture-des-pistes-et-remontees, read 2026-12-30) now also lists the Courchevel valley, 120 lines with a colour: every one whose name is on our map agrees, Ariondaz and Grandes Combes (blue) included, but Freeride Lab, red there and black here (the harder stays)"
 }

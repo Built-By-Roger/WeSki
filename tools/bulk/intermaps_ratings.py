@@ -21,7 +21,7 @@ nums = {}
 for s in d["slopes"]:
     p = s["popup"]; title = p.get("title", "").strip()
     sub = s["subtitle"].lower()
-    if sub.startswith("skirouten"): lv = 4
+    if sub.startswith(("skiroute", "ski route")): lv = 4   # "Skirouten" and the newer "Skiroute"
     else:
         lv = LV.get(p.get("difficulty"))
         for w, v in SUB:

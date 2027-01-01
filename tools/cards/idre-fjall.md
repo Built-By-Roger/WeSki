@@ -1,6 +1,6 @@
 # Idre Fjäll (idre-fjall)
 
-Built 2026-12-15 by tools/pipeline.py. Terrain: reused from the work folder.
+Built 2026-12-22 by tools/pipeline.py. Terrain: rebuilt from the existing map (no download).
 
 **55 runs (39 named, 35.2 km), 25 lifts. 1 things to look at.**
 
@@ -12,7 +12,8 @@ Built 2026-12-15 by tools/pipeline.py. Terrain: reused from the work folder.
 - info: audit: no rating: 2
 - info: same counts as the previous build
 - pass: ratings checked against the resort's own list  
-  41 on the list, 59 matched, 0 corrected from OpenStreetMap
+  41 on the list, 50 matched, 0 corrected from OpenStreetMap
+- pass: height gate: summit and base against the live map (limit 25 m)
 - pass: 0 shown runs rated by guess
 - pass: reachable from the base: 55 of 55 run pieces
 - pass: 0 lift ends cannot be reached or cannot get back to the rest (the tests fail on this)

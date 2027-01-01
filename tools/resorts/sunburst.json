@@ -47,5 +47,15 @@
  "isolated_notes": {
   "Tubing Conveyor": "rule: tubing or sledding lift",
   "Tubing Conveyor 2": "rule: tubing or sledding lift"
+ },
+ "drop_ways": {
+  "736279722": "a snow tubing chute, not a ski run: Das Chutes Tubing Area on the resort's 2025 trail map, and its Snow Tubing page (both read 2026-12-22)",
+  "736279723": "a snow tubing chute, not a ski run: Das Chutes Tubing Area on the resort's 2025 trail map, and its Snow Tubing page (both read 2026-12-22)",
+  "256888578": "Tubing Conveyor: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released",
+  "736279721": "Tubing Conveyor 2: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released"
+ },
+ "way_names": {
+  "736279715": "Frieda's Run",
+  "736279710": "Second Chance"
  }
 }

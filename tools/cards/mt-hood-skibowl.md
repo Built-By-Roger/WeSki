@@ -1,6 +1,6 @@
 # Mt. Hood Skibowl (mt-hood-skibowl)
 
-Built 2026-11-23 by tools/pipeline.py. Terrain: reused from the work folder.
+Built 2026-12-22 by tools/pipeline.py. Terrain: rebuilt from the existing map (no download).
 
 **73 runs (70 named, 29.2 km), 9 lifts. 1 things to look at.**
 
@@ -14,6 +14,7 @@ Built 2026-11-23 by tools/pipeline.py. Terrain: reused from the work folder.
   73 on the list, 111 matched, 0 corrected from OpenStreetMap
 - pass: lifts on the resort's list: 9 of 10 on the map  
    Small lifts not on the map: Ski School Conveyor
+- pass: height gate: summit and base against the live map (limit 25 m)
 - pass: 0 shown runs rated by guess
 - pass: reachable from the base: 73 of 73 run pieces
 - pass: 0 lift ends cannot be reached or cannot get back to the rest (the tests fail on this)

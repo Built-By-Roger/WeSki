@@ -1,0 +1,77 @@
+{
+ "source": "Black Mountain of Maine trail report (skiblackmountain.org/mountain-report, report dated December 19, read 2026-12-20): every trail with its rating symbol",
+ "fetched": "2026-12-20",
+ "runs": {
+  "Aroostook": 0,
+  "Ellis": 0,
+  "Big Eddy Glades": 0,
+  "Moose": 0,
+  "Bean": 0,
+  "Magalloway": 0,
+  "Lower Sunday": 0,
+  "Upper Sunday": 1,
+  "Lower Allagash": 1,
+  "Upper Allagash": 1,
+  "Lower Androscoggin": 1,
+  "Upper Androscoggin": 1,
+  "Kenduskeag": 1,
+  "Kennebec": 1,
+  "Lower Rapid": 1,
+  "Upper Rapid": 1,
+  "St. John": 1,
+  "Sandy": 1,
+  "Songo": 1,
+  "Kennebago": 2,
+  "Penobscot": 2,
+  "Piscataquis": 2,
+  "Rangeley": 2,
+  "Swift": 2,
+  "Webb": 2,
+  "Lazy River": 2,
+  "Moxie": 2,
+  "Upper Bagaduce": 2,
+  "Bagaduce": 2,
+  "Lower Bagaduce": 2,
+  "St George": 2,
+  "Upper Saco": 2,
+  "Lower Saco": 2,
+  "Mousam": 2,
+  "Wesserunsett": 2,
+  "Duck Trap": 2,
+  "Wilson Stream": 2,
+  "The Dead": 3,
+  "Sticky": 3
+ },
+ "blue_black": [],
+ "map": "Black Mountain of Maine trail map (AlpineMapNew.png, linked from the trail report, read 2026-12-20)",
+ "way_ratings": {
+  "1443374092": 2,
+  "1443374093": 2,
+  "1443374094": 2,
+  "773909736": 2,
+  "1443374095": 2
+ },
+ "keep_ways": [
+  773909736
+ ],
+ "lifts": [
+  "Summit Lift",
+  "T-Bar",
+  "Novice Lift",
+  "Learning",
+  "Tubing"
+ ],
+ "lifts_source": "Black Mountain of Maine trail map (AlpineMapNew.png, linked from the trail report, read 2026-12-20): the five lifts drawn and labelled (the trail report lists no lift names)",
+ "lifts_explained": {
+  "Learning": "the beginner lift beside the Summit Lift's base; not in OpenStreetMap",
+  "Tubing": "the tubing hill's lift; tubing is not a ski run and the lift is not in OpenStreetMap"
+ },
+ "not_runs": {
+  "Terrain Park": "the terrain park beside Lower Sunday, listed without a name or rating; not in OpenStreetMap",
+  "Osekare Uphil Trail": "an uphill-only route (the map's Osekare Uphill Only)",
+  "Allagash Woods": "a wooded area named on the map",
+  "Pocwock Woods": "a wooded area named on the map",
+  "East Bowl Woods": "a wooded area named on the map",
+  "Saco Woods": "a wooded area named on the map"
+ }
+}

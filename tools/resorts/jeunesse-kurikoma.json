@@ -29,11 +29,75 @@
   "skimap": "1382",
   "web": "https://www.jeunesse-ski.com/"
  },
+ "way_pts": {
+  "505797385": {
+   "pts": [
+    [140.736515, 39.155855],
+    [140.736405, 39.156006],
+    [140.736334, 39.156393],
+    [140.736414, 39.156474],
+    [140.736808, 39.15652],
+    [140.737271, 39.156521],
+    [140.737432, 39.156594],
+    [140.737432, 39.156783],
+    [140.737362, 39.156909],
+    [140.737176, 39.157089],
+    [140.737129, 39.157197],
+    [140.737094, 39.157359],
+    [140.737081, 39.157719],
+    [140.737115, 39.157854],
+    [140.737173, 39.157936],
+    [140.737254, 39.15799],
+    [140.737311, 39.158053],
+    [140.736812, 39.158367],
+    [140.736477, 39.158349],
+    [140.736199, 39.158375],
+    [140.735794, 39.158446],
+    [140.735666, 39.158446],
+    [140.735042, 39.158246],
+    [140.734579, 39.158164],
+    [140.734406, 39.15811],
+    [140.734175, 39.157938],
+    [140.734025, 39.157856],
+    [140.733886, 39.157802],
+    [140.733655, 39.157747],
+    [140.733435, 39.157711],
+    [140.733066, 39.157469]
+   ],
+   "len": 735,
+   "why": "Hand check with the aerial photo 2026-12-28 (#837): this forest road run lay up to 21 m beside its road on the GSI photo of 2022, between about 200 and 340 m and between 480 and 640 m from its top, and now follows it. The score cannot see so narrow a road beside dark shadow (0.20 to 0.13), but it is one continuous road by eye; climb 7.7 to 0.6 m, steepest 30 m 22 to 20 degrees."
+  }
+ },
  "area_name": "ジュネス栗駒スキー場",
  "area_buffer": 300,
  "terrain_source": "GSI Japan 5 m DEM (other 100%)",
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "505797394": "第1ペアリフト",
+  "505797391": "第2クワッドリフト",
+  "505797390": "第3ペアリフト",
+  "505797389": "第4クワッドリフト",
+  "505797392": "ロゼコース",
+  "505797393": "ロゼコース",
+  "505797388": "クレールコース",
+  "505797386": "ベントコース",
+  "505797387": "エルコース",
+  "505797384": "アミーコース",
+  "505797379": "レブコース",
+  "505797378": "モールコース",
+  "505797380": "ルージュコース",
+  "505797377": "上級コース",
+  "505797385": "連絡コース"
+ },
+ "lift_names_source": "the resort's course map 2025-26 with lengths (www.jeunesse-ski.com/02_grende/), read 2026-12-24",
+ "drop_ways": {
+  "505797389": "this winter (2026-27) only, bring it back afterwards: the resort's course map marks 第4クワッドリフト 休止中 (not running) and the slope below it no entry (www.jeunesse-ski.com, read 24 Dec 2026)",
+  "505797381": "this winter (2026-27) only, bring it back afterwards: the resort's course map marks 第4クワッドリフト 休止中 (not running) and the slope below it no entry (www.jeunesse-ski.com, read 24 Dec 2026)",
+  "505797382": "this winter (2026-27) only, bring it back afterwards: the resort's course map marks 第4クワッドリフト 休止中 (not running) and the slope below it no entry (www.jeunesse-ski.com, read 24 Dec 2026)",
+  "505797383": "this winter (2026-27) only, bring it back afterwards: the resort's course map marks 第4クワッドリフト 休止中 (not running) and the slope below it no entry (www.jeunesse-ski.com, read 24 Dec 2026)"
+ },
+ "way_names_note": "the resort's map 2025-26 and numbered list (https://www.jeunesse-ski.com/02_grende/), read 2026-12-27"
 }

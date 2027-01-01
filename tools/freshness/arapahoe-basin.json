@@ -1,0 +1,40 @@
+{
+ "id": "arapahoe-basin",
+ "name": "Arapahoe Basin",
+ "trail_map": {
+  "season": null,
+  "year": null,
+  "source": null,
+  "url": null,
+  "skimap_area": "513",
+  "skimap_map": null,
+  "read_on": null
+ },
+ "feed": [
+  {
+   "kind": "mtnpowder",
+   "id": "93",
+   "read_on": "2026-11-23"
+  }
+ ],
+ "ratings": {
+  "source": "Arapahoe Basin trail report (resort feed, mtnpowder.com resortId 93)",
+  "fetched": "2026-11-23"
+ },
+ "osm": {
+  "built": "2026-12-14"
+ },
+ "terrain": {
+  "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "naip"
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

@@ -62,5 +62,18 @@
  ],
  "isolated_notes": {
   "Santa Fosca": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "skip_pois": [
+  "Stazione a monte Seggiovia Fertazza",
+  "Stazione a monte seggiovia Pescul - Fertazza",
+  "Stazione a valle seggiovia Fertazza",
+  "Stazione a valle seggiovia Pescul - Fertazza",
+  "Uffici Val Fiorentina SpA",
+  "Tabià de Checo Padelin",
+  "Tabià de Palaz",
+  "Tabià de Rico",
+  "Tabià de la Nert",
+  "Picnic"
+ ],
+ "pois_note": "2026-12-22 hand check: dropped the Fertazza and Pescul chair station buildings (named after lifts), the lift company's office, four tabià (private hay barns) and a picnic marker; the other places are real hotels, huts, shops and churches"
 }
