@@ -832,3 +832,14 @@ All open rows in Europe that wait for the resort were read for a run that may be
 | Tateyama Sanroku (`tateyama-sanroku`) | e0ce6b5b6ff2 | 420de6ffb132 (`-eu`) | 627383003 above 527 m and the link 627383004 are black, not red (row 1895) |
 
 Trips with today's directions and with v.1.3.0, the same result for both: Altay Alps 112, Hida Nagareha 264, Tateyama Sanroku 264; none lost, none with more ground above the skier's level. At Hida Nagareha 36 trips have less hard ground, and 26 of them take over 5 minutes longer for it. The three map test suites pass. Nothing was tried on a real phone.
+
+## Night of 2027-01-01: two lines moved by the aerial photo
+
+| Mountain | Live build before | Copy | What changed |
+| --- | --- | --- | --- |
+| Cannon Mountain (`cannon-mountain`) | ba918d9b356a | 3f88f377366d (`-air`) | The Saddle (463133959, blue) on its real cut, and the 315 m of it that climb 28 m are a walk, not skiing (row 1943) |
+| Adelboden-Lenk (`adelboden-lenk`) | 134308c83be1 | b96ed6b92cac (`-air`) | Lägerpiste (148806213, black) round a pond instead of over its edge, at most 13.9 m; steepest 30 m 31.5 to 31.4 degrees, climb 0.2 m as before (row 1939) |
+
+Trips with today's directions and with v.1.3.0, the same result for both: Cannon 612, Adelboden 3,444; none lost, none with more ground above the skier's level. At Cannon one trip takes 5.8 minutes longer for blue, black and expert skiers, from the bottom of Cannonball Quad to the top of Mittersill Double (13.0 to 18.8 minutes, by the lift, 0 m on foot): the old way skied the climb. No run lost its way in or out (115 and 192 checked). The three map test suites pass. Nothing was tried on a real phone.
+
+The Lägerpiste crosses open meadow, where there is no cut to follow: it was moved because of the water, with a written exception. The resort's own map (www.infosnow.ch, read 2027-01-01, 23:11 UTC) draws run 50 black in the same place, too coarsely to show the pond.

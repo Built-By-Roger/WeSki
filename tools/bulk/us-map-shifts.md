@@ -152,4 +152,5 @@ line that stays at Back Bowl. The day they were drawn decides.
 
 ## State
 
-All thirteen `shift_m` are out of the configs. No aerial photo has been compared: that waits for the photo service.
+All thirteen `shift_m` are out of the configs. The live maps are drawn without them.
+Since 2027-01-01 the US aerial photos may be used again. Attitash, Bretton Woods, Cannon and Loon were looked at: without the shift every run lies in its cut (`aerial-check-us-1.md`). The other nine follow there.
