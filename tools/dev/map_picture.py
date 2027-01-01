@@ -14,7 +14,7 @@ Our maps are turned against north, by up to about 2 degrees. So every pixel is l
 projection (proj in resort.json). Never stretch one photo between two corners of a box: a point read from such a picture
 is 7 to 34 m off. tools/test_map_picture.py checks this with a white dot at a known lift station.
 
-One picture at a time, and it stops at the first 401, 403 or 429. Tiles are kept in the cache folder.
+One tile at a time with 2 seconds between them, and it stops at the first 401, 403 or 429. Tiles are kept in the cache folder.
 """
 import argparse, io, json, math, os, subprocess, sys, time
 import numpy as np
@@ -34,6 +34,7 @@ LAYERS = {
     "gsi": ("https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg", 18),
 }
 HALF = 20037508.342789244
+PAUSE = 2  # seconds before every request, so that we never press a public server
 
 
 def address(layer, x, y):
@@ -46,6 +47,7 @@ def address(layer, x, y):
 def fetch(url):
     """One tile as an array, or None. A refusal ends the program."""
     for _ in range(3):
+        time.sleep(PAUSE)
         r = subprocess.run(["curl", "-s", "-m", "60", "-A", "weski-build", "-w", "%{stderr}%{http_code}", url], capture_output=True)
         code = r.stderr.decode(errors="replace")[-3:]
         if code in ("401", "403", "429"):
