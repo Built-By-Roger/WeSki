@@ -10,6 +10,7 @@ on:
       - 'ios-beta/**'
       - 'src/watchlink.js'
       - 'src/watchmap.js'
+      - 'src/softface.js'
       - 'tools/dev/watch_demo.mjs'
       - '.github/workflows/watch-build.yml'
   workflow_dispatch:
@@ -24,6 +25,7 @@ jobs:
     timeout-minutes: 40
     env:
       SKIWITHME_WATCH: '1'
+      APP_VERSION: '1.0.0'   # only for this trial build; releases take theirs from the tag
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7

@@ -6,7 +6,34 @@ smaller first release Zach suggested on #312). See "What is built" below. This p
 it works, how it talks to the iPhone app, and how each step is tested. It is meant to change as we learn: edit it in the
 same pull request as the work it describes.
 
-## What is built (2026-12-10)
+## The map screen (Connor's design, built 2027-01-01)
+
+The watch opens on a flat map of the mountain. The phone makes it once per mountain (`watchMap` in `src/watchmap.js`,
+about 40 KB for Jay Peak) and sends it as a file; after that only positions cross the link.
+
+- **Which way is up:** downhill along the run you are on (its overall direction over about 230 m, not each bend); on a
+  lift, the way it is going; beside a run, straight down the slope; on the flat, the last direction. The phone works it
+  out (`WayUp`), so it is tested with the real terrain. There is no compass.
+- **Crown:** starts close with you in the middle. Zooming out keeps you there until an edge of the map reaches the edge
+  of the screen; that edge then stays put. It stops when the whole mountain fits, and the bar then shows only the
+  mountain's name, until you zoom in again.
+- **Finger:** slides the map. The recenter button goes back to you at the first zoom.
+- **Friends:** their own rider (a still picture the phone makes once per look and sends. `src/softface.js` works it out
+  without the graphics chip, which iPhones block in the background, so it also works with the phone in a pocket; for the
+  moment until it arrives, the lock screen card's plain rider) in a bubble as large as the circle around you. Out of view: at the edge with an arrow. Those who
+  would cover each other share one bubble with their initials; tapping it lists them over the see-through map, above
+  the bar, scrolled with the crown.
+- **Find a friend:** tap one. Their ring turns orange; in view, a dotted line leads to them. "Take me there" starts
+  directions on the phone.
+- **Skiing fast** (the phone's motion lock): the map follows but cannot be moved. SOS always works.
+- **The bar:** run and day's numbers, or the lift and the minutes left, or the next turn. Tap it or swipe it up for
+  Friends, Today, Directions and Emergency.
+
+Swift: `MountainMap.swift` (the file and the arithmetic), `MapCanvas.swift` (drawing, bubbles), `MapScreen.swift`,
+`Screens.swift` (the rest). CI photographs every screen with what `tools/dev/watch_demo.mjs` makes from the phone's own
+code. **Not tried on a real Apple Watch:** the crown's feel, touch, how fast the files arrive, and battery.
+
+## What is built (2026-12-10; the screens were replaced by the section above)
 
 | Part | Where | Checked how |
 | --- | --- | --- |
@@ -60,13 +87,13 @@ Ordered by how much it helps on the hill. Phase numbers are in the next section.
 | **Lift wait** | The live or usual wait for the lift you are heading to | 2 |
 | **Record without the phone** | The watch records the day with its own GPS and sends it to the phone later | 3 |
 | **Apple Health** | Optional: save each ski day as a "Downhill skiing" workout with heart rate | 3 |
-| **Simple map** | A flat drawing of the runs near you with your dot and friends' dots (no 3D) | 3, maybe |
+| **Map** | A flat drawing of the runs with you and your friends (no 3D); the main screen | built |
 
 Left out on purpose: the 3D map (far too heavy for a watch), the Forecast, the start-screen globe, map reports, account
 and pass screens (all stay on the phone).
 
-**Eyes on the snow.** The watch follows the phone's motion lock rules (`src/motionlock.js`): while skiing fast it shows
-only speed and a large "next turn" hint, and talks to you through taps on the wrist, never asking you to read or touch.
+**Eyes on the snow.** The watch follows the phone's motion lock rules (`src/motionlock.js`): while skiing fast the map
+only follows (or the next turn shows large), and it talks to you through taps on the wrist, never asking you to read or touch.
 
 **Paid features.** The watch adds no new purchase. It shows what the phone's pass allows (`src/passrules.js`): directions
 need a pass, except to friends and meeting points; the rest of the watch is free. The pass is never bought on the watch.
@@ -91,7 +118,7 @@ transfers, request and reply). Its major version follows Capacitor's, the same v
 experimental and unsupported, so it is the fallback, not the plan. **To check in phase 0:** that the plugin works with
 our Capacitor version (8 today, 9 in #309) and with Xcode on the `macos-26` runner.
 
-What crosses the link, kept small on purpose (the watch never gets the map):
+What crosses the link every few seconds, kept small on purpose (the map and the riders' pictures go once, as files):
 
 | Phone to watch | When | Size |
 | --- | --- | --- |

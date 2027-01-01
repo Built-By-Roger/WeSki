@@ -77,6 +77,7 @@ import { debounce, pageRows, LIST_FIRST, LIST_STEP } from './listpage.js';
 import { emergencyFor, mainNumber, telHref, fmtCoords, nearestLift, nearestRun, sourceHost } from './emergency.js';
 import { watchFriends, watchMeet, watchSos, watchNav, watchSnapshot, unescapeHtml, TurnCues, watchLift, watchTurn, faceKey } from './watchlink.js';
 import { watchMap, WayUp, dayProfile } from './watchmap.js';
+import { facePicture } from './softface.js';
 import { FEEDBACK_TAGS, FEEDBACK_LABELS, FEEDBACK_MAX_AGE_DAYS, feedbackAsked, answerFeedback, flushFeedback } from './feedback.js';
 import { createErrorNotes, appKind } from './errornotes.js';
 import { RidePose, POSE, sharedSpeed } from './ridepose.js';
@@ -4891,13 +4892,10 @@ function watchFiles(bridge, list) {
   }
   const map = S.resort && S.geo ? watchCache.map : null;
   if (map) bridge.file('map', map.id, () => JSON.stringify(map));
-  // the 3D riders can only be drawn while the app is on screen; until then the watch shows the plain drawing
-  if (document.visibilityState === 'visible' && list.length) {
-    if (!avatarView) loadAvatarView();
-    else for (const f of list) {
-      const color = /^#[0-9a-f]{6}$/i.test(f.color || '') ? f.color : '#2fb6a6';
-      if (f.avatar && bridge.file('face', faceKey(f.avatar, color), () => { try { return avatarView.avatarFace(f.avatar, color).split(',')[1]; } catch { return null; } })) break;   // one at a time
-    }
+  // drawn without the graphics chip, so this also works with the phone in a pocket (src/softface.js)
+  for (const f of list) {
+    const color = /^#[0-9a-f]{6}$/i.test(f.color || '') ? f.color : '#2fb6a6';
+    if (f.avatar && bridge.file('face', faceKey(f.avatar, color), () => { try { return facePicture(f.avatar, color); } catch { return null; } })) break;   // one at a time
   }
   return map?.id || null;
 }

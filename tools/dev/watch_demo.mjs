@@ -3,12 +3,11 @@
 // pictures also prove that the watch understands it. The friends, the numbers and the patrol's phone are made up.
 //   node tools/dev/watch_demo.mjs <folder>          map.json, one <shot>.json per picture, and the friends' faces
 //   node tools/dev/watch_demo.mjs --faces           draws the faces again (ios-beta/watch/demo/), after a change to the riders
-import { createRequire } from 'node:module';
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { createServer } from 'node:http';
 import { Geo, nearestOnLine, lineLength } from '../../src/geo.js';
 import { watchMap, WayUp, dayProfile } from '../../src/watchmap.js';
 import { watchFriends, watchMeet, watchNav, watchSos, watchSnapshot, watchTurn, faceKey } from '../../src/watchlink.js';
+import { facePicture } from '../../src/softface.js';
 import { runColor, runSym } from '../../src/rating.js';
 
 const FACES = new URL('../../ios-beta/watch/demo/', import.meta.url);
@@ -17,24 +16,12 @@ const CAST = [
   ['c', 'Cleo', 'girl-board', '#2fb6a6'], ['d', 'Dan', 'boy-board', '#f2b705'],
 ].map(([id, name, avatar, color]) => ({ id, name, avatar, color }));
 
-if (process.argv[2] === '--faces') await faces();
+if (process.argv[2] === '--faces') faces();
 else pictures(process.argv[2]);
 
-async function faces() {
-  const { chromium } = createRequire(import.meta.url)('playwright'), { build } = await import('vite');
-  // the riders are drawn in a browser, by the app's own code
-  const made = await build({ logLevel: 'error', configFile: false, build: { write: false, lib: { entry: new URL('../../src/avatarview.js', import.meta.url).pathname, formats: ['es'] } } });
-  const code = [made].flat()[0].output[0].code;
-  const server = createServer((q, r) => { r.setHeader('content-type', q.url === '/v.js' ? 'text/javascript' : 'text/html'); r.end(q.url === '/v.js' ? code : '<body>'); });
-  await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
-  const browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || undefined, args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] }), page = await browser.newPage();
-  await page.goto(`http://127.0.0.1:${server.address().port}/`);
+function faces() {
   mkdirSync(FACES, { recursive: true });
-  for (const f of CAST) {
-    const url = await page.evaluate(async ([a, c]) => (await import('/v.js')).avatarFace(a, c), [f.avatar, f.color]);
-    writeFileSync(new URL(`${f.name.toLowerCase()}.png`, FACES), Buffer.from(url.split(',')[1], 'base64'));
-  }
-  await browser.close(); server.close();
+  for (const f of CAST) writeFileSync(new URL(`${f.name.toLowerCase()}.png`, FACES), Buffer.from(facePicture(f.avatar, f.color), 'base64'));
 }
 
 function pictures(out) {

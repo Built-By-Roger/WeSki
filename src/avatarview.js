@@ -62,26 +62,6 @@ export function avatarThumb(avatar, color, size = 120) {
   return url;
 }
 
-/** A close picture of a rider's head and shoulders (data URL), for the small round friend bubbles on the Apple Watch. */
-export function avatarFace(avatar, color, size = 96) {
-  const r = setup(), live = r.live, ratio = r.renderer.getPixelRatio(), old = new THREE.Vector2();
-  r.renderer.getSize(old);
-  const av = show(avatar, color);
-  av.rotation.y = 0.4;
-  r.holder.updateMatrixWorld(true);
-  const top = new THREE.Box3().setFromObject(av).max.y;
-  r.renderer.setPixelRatio(1);
-  r.renderer.setSize(size, size, false);
-  const cam = new THREE.PerspectiveCamera(24, 1, 0.1, 50);
-  cam.position.set(0, top - 0.3, 2.6); cam.lookAt(0, top - 0.42, 0);
-  r.renderer.render(r.scene, cam);
-  const url = r.renderer.domElement.toDataURL('image/png');
-  r.renderer.setPixelRatio(ratio);
-  r.renderer.setSize(old.x, old.y, false);
-  if (live) { r.holder.clear(); r.holder.add(live.av); }   // put the live preview back
-  return url;
-}
-
 /**
  * A live, slowly turning preview inside `el` (a sized box). Returns a stop function. Only one
  * live preview runs at a time. Drag sideways to turn the rider round; a tap makes them wave.
