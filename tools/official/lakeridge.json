@@ -17,12 +17,27 @@
   "Rieky's Run": 3,
   "Short Cut": 1,
   "Sunny Side": 2,
-  "Upper Chute": 1,
+  "Upper Chute": 2,
   "Valley Road": 1
  },
  "blue_black": [],
  "kept_harder": {
-  "way 878566259": "2026-12-27: Upper Chute is one level easier on the resort's map, known only from a copy; the live level, one step harder, stays until the resort's own source is read (99 m, steepest 30 m 17 degrees)"
+  "Upper Chute": "black on the resort's Trail Status page, blue on its 2025 map: the harder counts (way 878566259, 99 m, steepest 30 m 17 degrees)",
+  "Short Cut": "green on the Trail Status page, blue on the map: the harder counts",
+  "Mogul Alley": "blue on the Trail Status page, double black on the map: the harder counts",
+  "Rieky's Run": "blue on the Trail Status page, double black on the map: the harder counts"
  },
- "second_reading": "2026-12-30 (#836), read again without our levels in view, then compared by script with this list and the live map: the 2025 map on the resort's own site (ski-lakeridge.com/skiing-snowboarding/trail-map/), the 17 numbered runs with a level, all agree with this list. Upper Chute (17) is a clear blue square; the live line 878566259 stays black, because easier needs a second source"
+ "second_reading": "2026-12-30 (#836), read again without our levels in view, then compared by script with this list and the live map: the 2025 map on the resort's own site (ski-lakeridge.com/skiing-snowboarding/trail-map/), the 17 numbered runs with a level, all agree with this list. Upper Chute (17) is a clear blue square; the live line 878566259 is black by the resort's Trail Status page (list_check)",
+ "list_check": "the resort's Trail Status page (ski-lakeridge.com), read 2026-12-24: typed list with a level sign per run. Harder than the map: Upper Chute only. Easier, not taken: Short Cut, Mogul Alley, Rieky's Run. The list's Little Razors, Snowcross and Banked Slalom are not among our runs",
+ "changes": [
+  {
+   "run": "Upper Chute",
+   "way": 878566259,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's Trail Status page (ski-lakeridge.com), read 2026-12-24: typed list with a level sign per run",
+   "date": "2026-12-24",
+   "method": "typed list, matched by its unique name; live as build f127599e03e1"
+  }
+ ]
 }
