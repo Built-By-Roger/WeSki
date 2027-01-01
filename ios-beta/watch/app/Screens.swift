@@ -11,14 +11,15 @@ enum Screen: Hashable {
 struct MenuView: View {
     @Binding var path: [Screen]
     var body: some View {
-        ScrollView {
-            VStack(spacing: 4) {
-                row(tr("Friends"), "person.2.fill", .friends)
-                row(tr("Today"), "mountain.2.fill", .today)
-                row(tr("Directions"), "arrow.turn.up.left", .directions)
-                row(tr("Emergency"), "exclamationmark", .sos, Color(red: 0.65, green: 0.11, blue: 0.11))
-            }
+        // all four in view at once, whatever the size of the watch
+        VStack(spacing: 3) {
+            row(tr("Friends"), "person.2.fill", .friends)
+            row(tr("Today"), "mountain.2.fill", .today)
+            row(tr("Directions"), "arrow.turn.up.left", .directions)
+            row(tr("Emergency"), "exclamationmark", .sos, Color(red: 0.65, green: 0.11, blue: 0.11))
         }
+        .padding(.bottom, 4)
+        .ignoresSafeArea(edges: .bottom)
         .navigationTitle("SkiWithMe")
     }
 
@@ -29,7 +30,7 @@ struct MenuView: View {
                 Text(title).font(.system(size: 16, weight: .bold)).lineLimit(1).minimumScaleFactor(0.7)
                 Spacer(minLength: 0)
             }
-            .padding(.horizontal, 8).frame(minHeight: 38)
+            .padding(.horizontal, 8).frame(maxHeight: .infinity)
             .background(RoundedRectangle(cornerRadius: 14).fill(color))
         }
         .buttonStyle(.plain)
@@ -144,8 +145,8 @@ struct TodayView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 5) {
                 if let s = model.snap, let st = s.stats {
-                    Text(tr("Vertical")).font(.caption2).foregroundStyle(.secondary)
-                    Text(st.vert).font(.system(size: 31, weight: .bold, design: .rounded)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.6)
+                    Text(tr("Vertical")).font(.caption2).foregroundStyle(.secondary).padding(.leading, 6)
+                    Text(st.vert).font(.system(size: 31, weight: .bold, design: .rounded)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.6).padding(.leading, 5)
                     if let p = st.profile, p.count > 2 { Laps(heights: p).frame(height: 34).accessibilityHidden(true) }
                     Grid(horizontalSpacing: 5, verticalSpacing: 5) {
                         GridRow { box(tr("Runs"), "\(st.runs)"); box(tr("Lift rides"), "\(st.lifts)") }
@@ -263,7 +264,7 @@ struct PersonRow<Icon: View>: View {
             HStack(spacing: 8) {
                 icon().frame(width: 32)
                 VStack(alignment: .leading, spacing: 0) {
-                    Text(title).font(.system(size: 15, weight: .bold)).lineLimit(1)
+                    Text(title).font(.system(size: 15, weight: .bold)).lineLimit(1).minimumScaleFactor(0.75)
                     if !under.isEmpty { Text(under).font(.system(size: 12)).foregroundStyle(Color(white: 0.75)).lineLimit(1).minimumScaleFactor(0.8) }
                 }
                 Spacer(minLength: 0)
@@ -307,7 +308,7 @@ struct SosView: View {
     @EnvironmentObject var model: WatchModel
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 5) {
+            VStack(alignment: .leading, spacing: 4) {
                 if let e = model.snap?.sos {
                     let first = e.general.first { $0.phone == e.main } ?? e.general.first
                     if let p = e.patrol { CallButton(title: tr("Ski patrol"), number: p, primary: true) }
@@ -334,7 +335,7 @@ struct SosView: View {
         VStack(alignment: .leading, spacing: 1) {
             if let c = e.coords {
                 Text(tr("Your position")).font(.system(size: 11)).foregroundStyle(.secondary)
-                if let near = e.near, !near.isEmpty { Text(near).font(.system(size: 13, weight: .bold)) }
+                if let near = e.near, !near.isEmpty { Text(near).font(.system(size: 13, weight: .bold)).lineLimit(2).minimumScaleFactor(0.8) }
                 Text(c).font(.system(size: 11).monospacedDigit()).foregroundStyle(Color(white: 0.8))
                 if let old = e.old { Text(old).font(.caption2).foregroundStyle(.orange) }
             } else {

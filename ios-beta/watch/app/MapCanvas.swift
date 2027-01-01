@@ -56,6 +56,7 @@ enum Bubbles {
                 out.append(MapBubble(id: f.id, friends: [f], at: at, toward: toward))
             }
         }
+        for i in out.indices { out[i].friends.sort { $0.name < $1.name } }   // the initials and the list in the same order every time
         return out
     }
 }

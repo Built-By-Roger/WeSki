@@ -94,11 +94,11 @@ struct CallButton: View {
             }
             .multilineTextAlignment(.leading)
             .foregroundStyle(.white)
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 10)
+            .frame(maxWidth: .infinity, minHeight: 40, alignment: .leading)
+            .background(RoundedRectangle(cornerRadius: 14).fill(primary ? Color.sos : Color(white: 0.3)))
         }
-        .buttonStyle(.borderedProminent)
-        .buttonBorderShape(.roundedRectangle(radius: 14))   // the default capsule cuts into three lines of text
-        .tint(primary ? .sos : .gray)
+        .buttonStyle(.plain)   // lower than the system's own, so your position fits on the same screen
         .accessibilityLabel(tr("Call {0}, {1}", number.label, number.phone))
     }
 }

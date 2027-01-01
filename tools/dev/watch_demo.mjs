@@ -52,7 +52,7 @@ function pictures(out) {
   const sos = watchSos({ patrol: num('Ski patrol (demo number)', '(555) 010-0100'), general: [num('Emergency (police, fire, ambulance)', '911')] }, num('', '911'),
     { coords: '44.00000° N, 72.00000° W', near: [`On ${run.name}`, 'Near lift Bonaventure Quad'] });
   const base = { at: 1, units: 'imperial', lang: 'en', resort: resort.name, map: map.id, track: { on: true, kind: 'solo', state: 'ski', gps: true }, moving: false, stats: day, sos, here: here(run), pos: { ...me, up: upRun } };
-  const anna = on(0, spot(255, 300)), ben = on(1, spot(1100, 420));
+  const anna = on(0, spot(110, 50)), ben = on(1, spot(1100, 420));
   const shot = (name, snap, view = {}) => write(name, { snap: watchSnapshot({ ...base, ...snap }), ...view });
   const two = group([anna, ben]);
 
@@ -61,7 +61,7 @@ function pictures(out) {
   shot('3-whole-mountain', { group: two }, { zoom: 1 });
   shot('4-find-friend', { group: two }, { find: 'a' });
   shot('5-friend-out-of-view', { group: two }, { find: 'b' });
-  const many = [on(0, spot(900, 500)), on(2, spot(1000, 480)), on(3, spot(850, 560)), on(1, spot(-60, 700))];
+  const many = [on(0, spot(900, 500)), on(2, spot(1000, 480)), on(3, spot(850, 560)), on(1, spot(-150, -60))];
   shot('6-several-friends', { group: group(many) });
   shot('6b-choose-from-group', { group: group(many) }, { who: ['a', 'c', 'd'] });
   shot('7-slid-away', { stats: stats(24, '31,640 ft', '28.4 mi') }, { slide: [75, -60] });

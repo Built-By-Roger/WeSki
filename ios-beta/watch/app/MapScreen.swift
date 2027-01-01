@@ -85,6 +85,7 @@ struct MapScreen: View {
     }
 
     private func barHeight(_ size: CGSize) -> CGFloat {
+        if snap?.resort == nil && target == nil { return 24 }
         let full = min(66, max(56, size.height * 0.28))
         if target != nil || snap?.tracking != true { return full + 6 }
         return wide ? 30 : full
@@ -291,32 +292,41 @@ struct BottomBar: View {
                 HStack(spacing: 8) {
                     RatingChip(here: here)
                     VStack(alignment: .leading, spacing: 0) {
-                        Text(here.name).font(.system(size: 16, weight: .heavy)).lineLimit(1).minimumScaleFactor(0.7)
+                        Text(here.name).font(.system(size: 16, weight: .heavy)).lineLimit(1).minimumScaleFactor(0.6)
                         if let m = here.mins {
                             Text(here.down == true ? tr("{0} min to the bottom", "\(m)") : tr("{0} min to the top", "\(m)"))
                                 .font(.system(size: 12)).foregroundStyle(Color(white: 0.8))
                         }
                     }
                 }
-                .padding(.horizontal, 16)
+                .padding(.horizontal, 11)
                 .accessibilityElement(children: .combine)
             } else {
                 VStack(spacing: 2) {
                     title(s)
                     if let st = s.stats {
-                        HStack(spacing: 0) {
-                            NumberText(text: runsText(st.runs))
-                            Spacer(minLength: 3)
-                            NumberText(text: st.vert)
-                            Spacer(minLength: 3)
-                            NumberText(text: st.dist)
+                        // all three the same size, the largest that fits
+                        ViewThatFits(in: .horizontal) {
+                            numbers(st, 13)
+                            numbers(st, 12)
+                            numbers(st, 11)
+                            numbers(st, 10).minimumScaleFactor(0.7)
                         }
-                        .minimumScaleFactor(0.7)
-                        .padding(.horizontal, 17)
+                        .padding(.horizontal, 14)
                         .accessibilityElement(children: .combine)
                     }
                 }
             }
+        }
+    }
+
+    private func numbers(_ st: DayStats, _ size: CGFloat) -> some View {
+        HStack(spacing: 0) {
+            NumberText(text: runsText(st.runs), size: size)
+            Spacer(minLength: 7)
+            NumberText(text: st.vert, size: size)
+            Spacer(minLength: 7)
+            NumberText(text: st.dist, size: size)
         }
     }
 
@@ -350,7 +360,7 @@ struct BottomBar: View {
                 } label: { Pill(text: tr("Take me there"), color: .ski) }
                 .buttonStyle(.plain)
             }
-            .padding(.horizontal, 18)
+            .padding(.horizontal, 12)
         }
         .padding(.top, 6)
         .padding(.bottom, 8)
@@ -380,7 +390,7 @@ struct Pill: View {
     var body: some View {
         Text(text).font(.system(size: 13.5, weight: .heavy)).lineLimit(1).minimumScaleFactor(0.7)
             .foregroundStyle(color == .ski ? Color(red: 0.01, green: 0.13, blue: 0.12) : .white)
-            .padding(.horizontal, 12).frame(maxWidth: 150).frame(height: 28)
+            .padding(.horizontal, 8).frame(maxWidth: 150).frame(height: 28)
             .background(Capsule().fill(color))
     }
 }

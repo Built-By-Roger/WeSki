@@ -99,6 +99,7 @@ jobs:
             xcrun simctl terminate "$watch" app.builtbyroger.skiwithme.watchkitapp || { echo "The watch app stopped on $shot"; exit 1; }
           done
       - name: The iPhone app still starts
+        timeout-minutes: 12   # a simulator that never finishes starting would hold the Mac for hours
         run: |
           set -euo pipefail
           phone=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(d["udid"] for ds in json.load(sys.stdin)["devices"].values() for d in ds if "iPhone" in d["name"]))')
