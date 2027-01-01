@@ -123,6 +123,20 @@
    }
   },
   {
+   "run": "Critical Path (below the first crossing with Greenhorn)",
+   "way": "20373396434",
+   "from": 2,
+   "to": 1,
+   "source": "Revelstoke Mountain Resort 2026-27 winter trail map (27-map.pdf from www.revelstokemountainresort.com, read again 2027-01-01): black from the lift top to Greenhorn, blue from that crossing down, with its blue square; the resort's lift and grooming page lists it blue (2026-12-24)",
+   "date": "2027-01-01",
+   "method": "way cut in two in the config (split_ways); on a corrected copy since 2027-01-01",
+   "second_read": {
+    "to": 1,
+    "by": "a second AI reader given only the map picture: turns blue exactly at the crossing with Greenhorn",
+    "date": "2027-01-01"
+   }
+  },
+  {
    "run": "unnamed, between Bread & Butter and Critical Path",
    "way": "1317062099",
    "from": 1,
@@ -153,9 +167,10 @@
  },
  "way_ratings": {
   "373396434": 2,
+  "20373396434": 1,
   "1317062099": 2
  },
- "way_ratings_note": "2026-12-23, 2026-27 winter trail map (27-map.pdf): way 373396434 (Critical Path from the Stoke top) is drawn black from the lift top to the first crossing with Greenhorn, about the first 29 %, and blue as Critical Path below; one line here, so the whole line is black. The lower Critical Path (137286053) is blue on the map and stays. At the next rebuild split 373396434 at that crossing: black above, blue below. Way 1317062099 (unnamed, 246 m, between Bread & Butter and Critical Path above Greenhorn) is not printed on the map. It falls 44 % on average and 53 % at its steepest, and the runs printed on both sides of it are black there: shown black, as a guess.",
+ "way_ratings_note": "2026-12-23, 2026-27 winter trail map (27-map.pdf): way 373396434 (Critical Path from the Stoke top) is drawn black from the lift top to the first crossing with Greenhorn, about the first 29 %, and blue as Critical Path below; one line in OpenStreetMap. The lower Critical Path (137286053) is blue on the map and stays. Cut in two at that crossing in the config (split_ways): 373396434 black above, 20373396434 blue below. Way 1317062099 (unnamed, 246 m, between Bread & Butter and Critical Path above Greenhorn) is not printed on the map. It falls 44 % on average and 53 % at its steepest, and the runs printed on both sides of it are black there: shown black, as a guess.",
  "unconfirmed": {
   "1317062099": "not printed on the resort's map; the runs on both sides are black there and it is as steep as they are"
  },

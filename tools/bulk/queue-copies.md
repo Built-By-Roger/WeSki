@@ -112,3 +112,45 @@ On every copy: 0 trips lost, 0 on harder ground, 0 more than 5 minutes longer, n
 - **Mammoth, end of Main Park (row 418), and two drag lifts at Arosa (row 771): not done.** Both wait for a better source from the resort.
 
 **Not checked:** the maps of Whistler, Alta and Le Grand Massif were not opened again. Nothing was tried on a real phone.
+
+## The copy list from the top, group 2 (2027-01-01)
+
+| Mountain | Live before | Copy | Rows | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- |
+| Les Deux Alpes (`les-deux-alpes`) | f4bcdfe2090b | f8191361c3f5 | 286 | 14,620, nothing changed |
+| Fernie Alpine (`fernie-alpine`) | 9729f49a879c | c4a1381a7753 | 656 | 760, nothing changed |
+| Taos Ski Valley (`taos-valley`) | ec04fa6c0e1c | 73a9cde30960 | 659 | 1,512, nothing changed |
+| Mount Hotham (`mount-hotham`) | 3bb28f227798 | eeca1ceb844a | 146 | 1,512, nothing changed |
+| Trysil (`trysil`) | e34b5855be6a | none | 757 not done | |
+
+On every copy: 0 trips lost, 0 on harder ground, 0 more than 5 minutes longer, no run lost; tests/resorts, tests/connections and tests/run-ends pass.
+
+- **Les Deux Alpes:** Toura ends where Aiguille rouge begins (40 m shorter). The walk from its old end now starts there: without it, one trip was more than 5 minutes longer.
+- **Fernie Alpine:** the join to the top of High Saddle is bent round the dip: 71 m, at most 17 degrees, 8 m up, instead of 60 m, 28 degrees, 14 m up.
+- **Taos:** the way out of Wild West Glade is bent round the bump: 154 m, at most 12 degrees, 1 m up, instead of 132 m, 25 degrees, 8 m up.
+- **Mount Hotham:** "Inititation" is now called Initiation.
+- **Trysil (row 757), not done:** the resort's map 2026/27, read today, draws the runs from the top of the two drag lifts and shows no place to let go before it.
+
+**Not checked:** the two bent joins follow our terrain, not a line anyone has skied for us; the maps of Les Deux Alpes, Fernie, Taos and Mount Hotham were not opened again. Nothing was tried on a real phone.
+
+## The copy list from the top, group 3 (2027-01-01)
+
+| Mountain | Live before | Copy | Rows | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- |
+| Stevens Pass (`stevens-pass`) | f9d436bc92d0 | f0916a7a0c13 | 623 | 1,512, nothing changed |
+| White Pass (`white-pass`) | 3a1ded9bd549 | 37507010c222 | 624 | 480, nothing changed |
+| Andermatt-Sedrun (`skiarena-andermatt-sedrun`) | 51497972126e | d11840153a9d | 620 | 2,244, nothing changed |
+| Revelstoke (`revelstoke-mountain`) | d5703f744888 | 3754c3d8aff3 | 28 | 364, nothing changed |
+| Lost Trail (`lost-trail`) | 89bc1ef568bf | 4db4754fefb2 | 147 | 480, nothing changed |
+| Whitewater (`whitewater`) | 3311b3fc71be | none | 652 not done | |
+
+On every copy: 0 trips lost, 0 on harder ground, 0 more than 5 minutes longer, no run lost; tests/resorts, tests/connections and tests/run-ends pass.
+
+- **Stevens Pass:** the join from Tye Cliffs/Chutes to Tye Bowl leaves lower down: 54 m at 14 degrees instead of 22 m at 50.
+- **White Pass:** the join from Rock Slide Chute to Rock Slide leaves lower down: 32 m at 3 degrees instead of 24 m at 48.
+- **Andermatt-Sedrun:** three made-up joins at up to 53 degrees from the top of the hidden Militärbahn Oberalp are out. Directions never told them.
+- **Revelstoke:** Critical Path is black down to the first crossing with Greenhorn (574 m) and blue below (1,393 m), as on the resort's winter map 2026-27, read again today. A second AI reader who had only the picture read the same, and the resort's list has the run blue.
+- **Lost Trail:** "Bill's Run" is now called Bill's Bluff, as on the resort's map.
+- **Whitewater (row 652), not done:** the gentle way to Trash Traverse and Faceplant is 250 m, over our limit of 200 m. The resort's two addresses send on to each other, so its map could not be opened.
+
+**Not checked:** the maps of Stevens Pass, White Pass, Andermatt-Sedrun and Lost Trail were not opened again. Nothing was tried on a real phone.
