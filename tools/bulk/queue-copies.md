@@ -195,3 +195,20 @@ On every copy: 0 trips lost, 0 on harder ground, 0 more than 5 minutes longer, n
 **Not done:** drag lifts at Sudelfeld (747), La Bresse (752) and Heuberg (756) wait for a resort's map that shows where skiers let go. Kals (58) is closed: nothing shows that the 42 m are blue.
 
 **Not checked:** no resort map was opened again for this group. Nothing was tried on a real phone.
+
+## The copy list, outside Europe, group 6 (2027-01-01)
+
+| Mountain | Live before | Copy | Rows | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- |
+| Marmot Basin (`marmot-basin`) | af1b6649b5a2 | f2757e17498b | 1569 | 264 |
+| Mt. Baker (`mt-baker`) | dcf04d02869e | e83da348052b | 1567 | 760 |
+| Mt. Rose (`mount-rose-tahoe`) | f88d41a9837e | f7ba4d206f4f | 1566 | 480 |
+| Mont Sutton (`mont-sutton`) | 47deace0a36d | 147f7792702c | 1571 | 364 |
+| Mont Orford (`mont-orford`) | 1f05e70ff061 | b09393106928 | 1573 | 480 |
+
+On every copy: 0 trips lost, 0 on harder ground, 0 more than 5 minutes longer, no new node, no lift and no way down lost; tests/resorts, tests/connections and tests/run-ends pass.
+
+- **Marmot Basin:** Paradise Quad 9.5 to 4.6 minutes, Knob Quad 7.0 to 7.9. **Mont Sutton:** lift II 8.1 to 3.9. **Mont Orford:** Alfred-Desrochers 9.3 to 8.8. Sources: `slow-chairs-na.md`.
+- **Mt. Baker:** Inside Cliff Boundary Run (three ways) is hidden, 35 runs on the card instead of 36. **Mt. Rose:** Comstock Glade is hidden, 74 instead of 75. An owner decided both on 2026-12-30 (`unlisted-runs-2.md`).
+
+**Not checked:** the resorts' pages were not opened again, they were read on 2026-12-30. Nothing was tried on a real phone.
