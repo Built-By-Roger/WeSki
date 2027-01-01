@@ -1495,4 +1495,5 @@ export default {
   3820: "Farben der Abfahrten",
   3821: "Nach Schwierigkeit",
   3822: "Eine Farbe",
+  3840: "Erlaube Mitteilungen, damit deine Apple Watch dir vor jeder Abbiegung aufs Handgelenk tippt.",
 };

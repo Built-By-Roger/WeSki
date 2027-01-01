@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { TurnCues, watchLift, bearing, compass, watchFriends, watchMeet, watchSos, watchNav, watchTurn, routeLine, faceKey, riderOf, watchSnapshot, parseCommand, unescapeHtml, byteSize, WatchBridge, WATCH_MAX_BYTES, WATCH_V } from '../src/watchlink.js';
+import { cueLine, Guide } from '../src/voice.js';
 import { emergencyFor, mainNumber } from '../src/emergency.js';
 
 const fmt = { dist: (m) => `${Math.round(m)} m`, age: (s) => `${Math.round(s)}s` };
@@ -216,6 +217,63 @@ describe('watch link: wrist taps during directions', () => {
     expect(c.update(null, 0)).toBe(null);
     const b = c.update({ route: route(900), fresh: true }, 5);
     expect(b.id).not.toBe(a.id);
+  });
+});
+
+describe('watch link: asking for a wrist tap', () => {
+  const plugin = (installed = true, state = 'prompt') => ({
+    addListener: async () => {}, status: async () => ({ paired: true, installed }),
+    tap: vi.fn(async () => {}), endTaps: vi.fn(async () => {}), tapPermission: vi.fn(async () => ({ state })),
+  });
+  const started = async (p) => { const b = new WatchBridge(p); await b.start(); return b; };
+  it('sends each cue with its words, and none for a new route', async () => {
+    const p = plugin(), b = await started(p);
+    b.tap({ id: 'a-1', kind: 'start' }, 'Ski Ridge.'); b.tap({ id: 'a-2', kind: 'turn' }, 'Turn left onto Ridge.');
+    b.endTaps();
+    expect(p.tap.mock.calls.map(([x]) => x)).toEqual([{ id: 'a-1', kind: 'start', text: '' }, { id: 'a-2', kind: 'turn', text: 'Turn left onto Ridge.' }]);
+    expect(p.endTaps).toHaveBeenCalledTimes(1);
+  });
+  it('does and asks nothing without a watch that has the app', async () => {
+    const p = plugin(false), b = await started(p), explain = vi.fn();
+    b.tap({ id: 'a-1', kind: 'turn' }, 'x'); b.endTaps(); await b.askTaps(explain);
+    for (const f of [p.tap, p.endTaps, p.tapPermission, explain]) expect(f).not.toHaveBeenCalled();
+  });
+  it('asks for notifications only when the phone never asked, and says why first', async () => {
+    const p = plugin(), order = [];
+    p.tapPermission.mockImplementation(async ({ ask }) => { order.push(ask); return { state: 'prompt' }; });
+    await (await started(p)).askTaps(() => order.push('why'));
+    expect(order).toEqual([false, 'why', true]);
+    for (const state of ['granted', 'denied']) {
+      const q = plugin(true, state), explain = vi.fn();
+      await (await started(q)).askTaps(explain);
+      expect(q.tapPermission.mock.calls).toEqual([[{ ask: false }]]);
+      expect(explain).not.toHaveBeenCalled();
+    }
+  });
+  it('carries on when a tap or the question fails', async () => {
+    const p = plugin(), fail = async () => { throw new Error('not implemented'); }, warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    Object.assign(p, { tap: fail, endTaps: fail, tapPermission: fail });
+    const b = await started(p);
+    b.tap({ id: 'a-1', kind: 'turn' }, 'x'); b.endTaps(); await b.askTaps(() => {});
+    expect(warn).toHaveBeenCalledTimes(3);
+    warn.mockRestore();
+  });
+  it('tells a new watch app that taps are asked for, so the snapshot plays none', () => {
+    expect(watchNav({ to: 'Anna', cue: { id: 'a-1', kind: 'turn' } }).cue).toEqual({ id: 'a-1', kind: 'turn', asked: true });
+  });
+  it('words each cue as the voice does', () => {
+    const dist = (m) => `${m} m`, cues = new TurnCues(), guide = new Guide(dist), said = [], shown = [];
+    const ski = { kind: 'ski', name: 'Upper Lord' }, lift = { kind: 'lift', name: 'Gondola' }, left = { kind: 'ski', name: 'Ridge', turn: -80, over: true };
+    let last;
+    for (const nav of [{ fresh: true, route: { time: 300, steps: [{ ...ski, dist: 900 }, { ...left, dist: 500 }] } }, { route: { steps: [{ ...ski, dist: 190 }, left] } }, { route: { steps: [{ ...ski, dist: 80 }, left] } },
+      { route: { steps: [{ ...lift, dist: 100 }, { ...ski, turn: 0 }] } }, { route: { steps: [{ ...ski, dist: 50 }] } }, { arrived: true, route: { steps: [{ ...ski, dist: 5 }] } }]) {
+      nav.name = 'the lodge';
+      said.push(...guide.update(nav, 8));
+      const cue = cues.update(nav, 8);
+      if (cue.id !== last) { last = cue.id; if (cue.kind !== 'start') shown.push(cueLine(cue.kind, nav, dist)); }
+    }
+    expect(shown).toEqual(said.slice(1));
+    expect(shown).toEqual(['In 190 m, turn left onto Ridge.', 'Turn left onto Ridge. Caution: that is above your limit.', 'At the top, continue onto Upper Lord.', 'the lodge is just ahead.', 'You have arrived at the lodge.']);
   });
 });
 
