@@ -1971,4 +1971,11 @@ export default {
   3743: "Hourly",
   3744: "Amounts",
   3745: "Colours show how steep the ground is, not how a run is rated.",
+  // snow and rain from place to place (#1091)
+  3800: "up to {0}",
+  3801: "From the forecast for each place and height, not run by run: wind moves snow around.",
+  3802: "By height for now: the forecast for each place is loading.",
+  3803: "By height only: there is no forecast for each place now.",
+  3804: "These days are coloured by height only.",
+  3805: "The numbers are the lowest and highest on the map. Tap the ground to read one place.",
 };

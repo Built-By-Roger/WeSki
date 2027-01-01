@@ -1461,4 +1461,10 @@ export default {
   3743: "Ogni ora",
   3744: "Quantità",
   3745: "I colori mostrano la pendenza del terreno, non la difficoltà della pista.",
+  3800: "fino a {0}",
+  3801: "Dalla previsione per ogni luogo e quota, non pista per pista: il vento sposta la neve.",
+  3802: "Per quota, per ora: la previsione di ogni luogo si sta caricando.",
+  3803: "Solo per quota: al momento non c’è una previsione per ogni luogo.",
+  3804: "Questi giorni sono colorati solo per quota.",
+  3805: "I numeri sono il più basso e il più alto sulla mappa. Tocca il terreno per leggere un luogo.",
 };

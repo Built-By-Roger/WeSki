@@ -1461,4 +1461,10 @@ export default {
   3743: "Stündlich",
   3744: "Mengen",
   3745: "Die Farben zeigen, wie steil das Gelände ist, nicht wie eine Piste eingestuft ist.",
+  3800: "bis {0}",
+  3801: "Aus der Vorhersage für jeden Ort und jede Höhe, nicht für jede Piste: Wind verfrachtet Schnee.",
+  3802: "Vorerst nach Höhe: Die Vorhersage für jeden Ort wird geladen.",
+  3803: "Nur nach Höhe: Für die einzelnen Orte gibt es gerade keine Vorhersage.",
+  3804: "Diese Tage sind nur nach Höhe gefärbt.",
+  3805: "Die Zahlen sind der niedrigste und der höchste Wert auf der Karte. Tippe auf den Boden, um einen Ort abzulesen.",
 };

@@ -2,6 +2,7 @@
 // both free for commercial use. Two points are requested: summit and base, each at its real elevation, because
 // conditions differ a lot over 2,000 vertical feet. The server returns Open-Meteo's field names and units.
 import { prefs } from './store.js';
+import { validGrid } from './fallmap.js';
 
 const CACHE_MS = 20 * 60 * 1000;
 
@@ -60,6 +61,18 @@ export async function loadWeather(place, force = false, { allowStale = false, ou
     if (hit) return { ...hit, cached: true, stale: true, error: e.message };
     throw e;
   }
+}
+
+/**
+ * The server's grid of snow and rain round a mountain (`/api/snowmap/<id>`, src/fallmap.js), only for the map layer that
+ * draws it, or null: a pin, no signal, no answer. Not kept on the phone: without signal the layer is drawn by height.
+ */
+export async function loadSnowMap(id) {
+  if (!/^[a-z0-9-]{2,40}$/.test(id || '') || id.startsWith('pin-')) return null;
+  try {
+    const res = await fetch(`/api/snowmap/${id}`, { signal: AbortSignal.timeout(30000) });
+    return res.ok ? validGrid(await res.json()) : null;
+  } catch { return null; }
 }
 
 const historyKey = (id) => `history1:${id}`;

@@ -1461,4 +1461,10 @@ export default {
   3743: "Per uur",
   3744: "Hoeveelheden",
   3745: "De kleuren tonen hoe steil het terrein is, niet hoe moeilijk een piste is.",
+  3800: "tot {0}",
+  3801: "Uit de verwachting voor elke plek en hoogte, niet per piste: wind verplaatst sneeuw.",
+  3802: "Voorlopig per hoogte: de verwachting voor elke plek wordt geladen.",
+  3803: "Alleen per hoogte: er is nu geen verwachting voor elke plek.",
+  3804: "Deze dagen zijn alleen per hoogte gekleurd.",
+  3805: "De getallen zijn de laagste en hoogste waarde op de kaart. Tik op de grond om één plek af te lezen.",
 };

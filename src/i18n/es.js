@@ -1461,4 +1461,10 @@ export default {
   3743: "Por hora",
   3744: "Cantidades",
   3745: "Los colores muestran lo inclinado que es el terreno, no la dificultad de la pista.",
+  3800: "hasta {0}",
+  3801: "Según la previsión para cada lugar y altitud, no pista por pista: el viento mueve la nieve.",
+  3802: "Por altitud de momento: se está cargando la previsión de cada lugar.",
+  3803: "Solo por altitud: ahora no hay previsión para cada lugar.",
+  3804: "Estos días se colorean solo por altitud.",
+  3805: "Los números son el más bajo y el más alto del mapa. Toca el terreno para ver un lugar.",
 };

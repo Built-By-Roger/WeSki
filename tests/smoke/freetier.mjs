@@ -43,6 +43,12 @@ function madeUpForecast() {
   return { source: 'nws', summit: site(-6, 0.5, 0, 14), base: site(4, 0, 0.5, 4) };
 }
 
+/** The server's grid of snow and rain round Jay Peak (docs/MAP_LAYERS.md): more to the east, the same every hour. */
+function madeUpGrid() {
+  const nodes = [-3, -1, 0, 1, 3], row = nodes.flatMap(() => nodes.map((i) => 0.5 + i * 0.1)), hours = Array.from({ length: 260 }, () => row);
+  return { v: 1, t0: Math.floor(Date.now() / 3600e3) * 3600e3 - 48 * 3600e3, n: 260, nodes, at: { lat: 44.93, lon: -72.51, di: [-0.0035, 0.0298], dj: [0.0211, 0.005] }, cold: hours, wet: hours, missing: 0 };
+}
+
 let browser, page;
 const shot = (name) => page.screenshot({ path: `${SHOT_DIR}/${name}.png` });
 async function expectUpsell(title, name) {
@@ -214,10 +220,12 @@ try {
   await page.locator('#layer-panel [data-act="layer-play"]').click();
   await until(page, 'the slider to go along while the day is played', (v) => +globalThis.document.querySelector('#ly-hour').value > v + 20, stood, 10000);
   await page.locator('#layer-panel [data-act="layer-play"]').click();
+  await page.route('**/api/snowmap/**', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(madeUpGrid()) }));
   await pick('snow');
+  await until(page, 'the forecast for each place to colour the mountain', () => globalThis.window.skiwithme.map._layerU.uOvMode.value === 4, null, 10000);
   await page.locator('#layer-panel [data-act="layer-by"][data-i="1"]').click();
   if ((await page.locator('#layer-panel [data-act="layer-by"][data-i="1"]').getAttribute('aria-pressed')) !== 'true') throw new Error('tapping Hourly did not change the snow and rain layer');
-  if ((await painted()).mode !== 1 || !(await page.locator('#layer-panel .ly-line').innerText()).includes('❄')) throw new Error('hourly snow and rain did not colour the mountain');
+  if ((await painted()).mode !== 4 || !(await page.locator('#layer-panel .ly-line').innerText()).includes('❄')) throw new Error('hourly snow and rain did not colour the mountain');
   await shot('layers-snow-hourly');
   await pick('wind');
   if (!(await page.locator('#fabs.folded').count())) throw new Error('the map buttons should be folded behind the arrow above SOS while a layer is open');

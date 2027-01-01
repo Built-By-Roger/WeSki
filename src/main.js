@@ -55,7 +55,7 @@ import { loadList } from './forecast/watchlist.js';
 import { canForecast } from './forecast/resorts.js';
 import { forecastPoints } from './forecast/catalog.js';
 import { createDayPicture, trackParts } from './daypic.js';
-import { loadWeather, loadHistory as loadSnowHistory, describeCode, hourIndex, skiNotes } from './weather.js';
+import { loadWeather, loadSnowMap, loadHistory as loadSnowHistory, describeCode, hourIndex, skiNotes } from './weather.js';
 import { COMING_SOON } from './resorts.js';
 import { Clouds } from './clouds.js';
 import { runCard, runRating, ratingNotes, pinPieces } from './runcard.js';
@@ -172,8 +172,8 @@ const S = {
 const layersUi = createLayersUi({
   prefs,
   map: () => S.map, place: () => S.place, weather: () => S.wx, refresh: () => refreshWeather(false).catch(() => {}),
-  pass: () => acct.hasPass(), upsell: (why) => upsell(why), busy: () => !!(S.nav || S.player), changed: () => {},
-  fmt: { temp: (c) => fmtTemp(c), wind: (ms) => `${fmtWind(ms)} ${imp() ? 'mph' : 'km/h'}`, snow: (cm) => fmtSnow(cm), snowHour: (cm) => (imp() ? `${+(cm / 2.54).toFixed(1)} in` : `${+cm.toFixed(1)} cm`), rain: (mm) => (imp() ? `${+(mm / 25.4).toFixed(mm < 10 ? 2 : 1)} in` : `${+mm.toFixed(mm < 10 ? 1 : 0)} mm`), height: (m) => fmtVert(m), time: (h, m) => `${h % 12 || 12}:${String(m).padStart(2, '0')}${h < 12 ? 'a' : 'p'}`, day: (iso, i, far) => dayLabel(iso, i, far) },
+  pass: () => acct.hasPass(), upsell: (why) => upsell(why), busy: () => !!(S.nav || S.player), changed: () => {}, snowMap: loadSnowMap, geo: () => S.geo,
+  fmt: { temp: (c) => fmtTemp(c), wind: (ms) => `${fmtWind(ms)} ${imp() ? 'mph' : 'km/h'}`, snow: (cm) => fmtSnow(cm), snowHour: (cm) => (cm > 0 && cm < (imp() ? 0.127 : 0.05) ? (imp() ? '<0.1 in' : '<0.1 cm') : imp() ? `${+(cm / 2.54).toFixed(1)} in` : `${+cm.toFixed(1)} cm`), rain: (mm) => (imp() ? `${+(mm / 25.4).toFixed(mm < 10 ? 2 : 1)} in` : `${+mm.toFixed(mm < 10 ? 1 : 0)} mm`), height: (m) => fmtVert(m), time: (h, m) => `${h % 12 || 12}:${String(m).padStart(2, '0')}${h < 12 ? 'a' : 'p'}`, day: (iso, i, far) => dayLabel(iso, i, far) },
 });
 // badges, comparing totals in a group and the picture of a day (#1015): src/badgesui.js, src/compare.js, src/daypic.js
 const badges = createBadges({
@@ -2590,7 +2590,10 @@ async function proposeMeet() {
 function onMapTap(ev) {
   if (S.player) return;
   if (layersUi.isOpen()) { layersUi.close(); return; }   // a tap beside the open icons only folds them
-  if (ev.type === 'ground') { S.pin = { x: ev.x, y: ev.y }; S.map.setPin(S.pin); openSheet('place', { type: 'pin' }); }
+  // the snow and rain layer: a tap on open ground reads the amount there; runs and lifts answer as always, and a tap on the
+  // amount drops the pin
+  if (ev.type === 'ground' && !S.sheet && layersUi.layer() === 'snow' && !trailAt(S.resort, ev.x, ev.y) && !nearestLift(S.resort, ev.x, ev.y, 25) && layersUi.probe(ev.x, ev.y)) return;
+  if (ev.type === 'ground' || ev.type === 'probe') { layersUi.probe(null); S.pin = { x: ev.x, y: ev.y }; S.map.setPin(S.pin); openSheet('place', { type: 'pin' }); }
   else if (ev.type === 'me') S.map.wave('me');                  // tap yourself: your rider waves
   else if (ev.type === 'navpin') {                             // the pin the directions lead to: it becomes the dropped pin again
     const tg = S.nav?.target; if (!tg || !Number.isFinite(tg.x)) return;

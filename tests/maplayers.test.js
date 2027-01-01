@@ -234,11 +234,11 @@ describe('the layer panel', () => {
     const { w, ui, html, time } = open();
     for (const k of ['summit', 'base']) w.wx.data[k].hourly.rain = w.wx.data[k].hourly.time.map(() => 1);
     ui.act('layer-pick', { id: 'snow' });
-    expect(time()).toBe('0:00'); expect(html()).toContain('</span> 16</span>');   // 16 hours left today, 1 cm and 1 mm in each
+    expect(time()).toBe('0:00'); expect(html()).toContain('Snow <b>16</b>');   // 16 hours left today, 1 cm and 1 mm in each
     expect(html()).toContain('❄'); expect(html()).toContain('💧');
     const sum = [...w.map.layer.ramp];
     ui.act('layer-by', { i: '1' });
-    expect(time()).toBe('8:00'); expect(html()).toContain('</span> 1</span>');
+    expect(time()).toBe('8:00'); expect(html()).toContain('Snow <b>1</b>');
     expect([...w.map.layer.ramp]).not.toEqual(sum);
     ui.act('layer-pick', { id: 'temp' }); ui.act('layer-pick', { id: 'snow' });
     expect([...w.map.layer.ramp]).toEqual(sum);   // starts with the sum again

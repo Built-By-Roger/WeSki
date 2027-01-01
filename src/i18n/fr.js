@@ -1461,4 +1461,10 @@ export default {
   3743: "Par heure",
   3744: "Quantités",
   3745: "Les couleurs montrent l’inclinaison du terrain, pas la difficulté de la piste.",
+  3800: "jusqu’à {0}",
+  3801: "D’après la prévision pour chaque lieu et chaque altitude, pas piste par piste : le vent déplace la neige.",
+  3802: "Par altitude pour l’instant : la prévision de chaque lieu se charge.",
+  3803: "Par altitude seulement : pas de prévision pour chaque lieu en ce moment.",
+  3804: "Ces jours sont colorés par altitude seulement.",
+  3805: "Les chiffres sont le plus bas et le plus haut de la carte. Touchez le terrain pour lire un lieu.",
 };

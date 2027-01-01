@@ -37,7 +37,7 @@ const WET_C = 1;            // around this air temperature falling snow turns to
 const MIX_M = 150;          // metres of height over which it changes, on either side
 const known = (x) => x != null && Number.isFinite(x);
 const clamp01 = (x) => Math.min(1, Math.max(0, x));
-const smooth = (a, b, x) => { const t = clamp01((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+export const smooth = (a, b, x) => { const t = clamp01((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 const lerp = (a, b, k) => a + (b - a) * k;
 
 /**
@@ -89,14 +89,31 @@ export function precipAt(z, s, b, top, base) {
   const totS = s.snow + s.rain, totB = b.snow + b.rain, tot = lerp(totB, totS, k);
   if (tot <= 0) return { snow: 0, rain: 0 };
   const fs = totS > 0 ? s.snow / totS : null, fb = totB > 0 ? b.snow / totB : null;
-  const a = fb ?? fs, c = fs ?? fb;
-  let f = lerp(a, c, k);
-  if (c - a > 0.2 && known(s.t) && known(b.t) && b.t - s.t > 0.5) {
+  const f = shareBetween(z, fs ?? fb, fb ?? fs, s, b, top, base);
+  return { snow: tot * f, rain: tot * (1 - f) };
+}
+
+/** How much of what falls is snow (0 to 1) at a height between a summit where it is fs and a base where it is fb. */
+function shareBetween(z, fs, fb, s, b, top, base) {
+  if (fs - fb > 0.2 && known(s.t) && known(b.t) && b.t - s.t > 0.5) {
     const mid = base + ((b.t - WET_C) / (b.t - s.t)) * (top - base);
     const span = Math.min(MIX_M, (top - base) / 2), m = Math.min(top - span, Math.max(base + span, mid));
-    f = lerp(a, c, smooth(m - span, m + span, z));
+    return lerp(fb, fs, smooth(m - span, m + span, z));
   }
-  return { snow: tot * f, rain: tot * (1 - f) };
+  return lerp(fb, fs, clamp01((z - base) / Math.max(1, top - base)));
+}
+
+/**
+ * The same share for a place where something falls although the summit or the base may be dry in that hour (src/fallmap.js):
+ * a dry end goes by its air temperature. null when neither amounts nor temperature are known there.
+ */
+export function snowShareAt(z, summit, base, i, top, bot) {
+  const ends = [hourAt(summit, i), hourAt(base, i)].map((h) => {
+    const all = known(h.snow) && known(h.rain) ? h.snow + h.rain : 0;
+    return { ...h, f: all > 0 ? h.snow / all : known(h.t) ? smooth(WET_C + 1, WET_C - 1, h.t) : null };
+  });
+  const [s, b] = ends;
+  return s.f == null || b.f == null ? null : shareBetween(z, s.f, b.f, s, b, top, bot);
 }
 
 const hourAt = (w, i) => ({ t: w.hourly.temperature_2m?.[i], snow: w.hourly.snowfall?.[i], rain: w.hourly.rain?.[i] });
@@ -158,22 +175,22 @@ export function freezingAt(summit, base, i, top, bot) {
 // ---------- colours: [value, red, green, blue, strength 0..1]. None is a trail colour on its own meaning: runs keep
 // their own lines on top.
 // Snow is cold colours, rain warm ones, and a mix of the two pink, as on radar pictures: straight from blue to orange would
-// pass through the grey that means dry.
-const SNOW = [[206, 232, 252, 0.8], [150, 208, 248, 0.84], [78, 160, 240, 0.86], [44, 98, 220, 0.88], [92, 60, 200, 0.9], [128, 24, 160, 0.92]];
-const RAIN = [[255, 244, 190, 0.8], [255, 222, 110, 0.84], [250, 174, 60, 0.86], [238, 116, 40, 0.88], [206, 50, 40, 0.9], [120, 20, 40, 0.92]];
-const MIX = [[250, 206, 230, 0.8], [246, 174, 216, 0.84], [240, 140, 202, 0.86], [228, 104, 184, 0.88], [210, 72, 164, 0.9], [184, 44, 140, 0.92]];
+// pass through the grey that means dry. Many steps, so that places a few inches apart in one storm can be told apart.
+const SNOW = [[212, 235, 253, 0.8], [180, 222, 250, 0.84], [146, 208, 248, 0.86], [84, 178, 242, 0.87], [44, 150, 234, 0.88], [14, 100, 216, 0.89], [36, 78, 206, 0.9], [70, 54, 198, 0.9], [128, 28, 160, 0.91], [98, 14, 112, 0.92], [56, 8, 72, 0.93]];
+const RAIN = [[255, 248, 208, 0.8], [255, 238, 160, 0.83], [255, 220, 104, 0.85], [252, 190, 66, 0.87], [246, 152, 46, 0.88], [234, 110, 38, 0.89], [212, 64, 38, 0.9], [168, 28, 42, 0.91], [104, 14, 36, 0.92]];
+const MIX = [[249, 212, 234, 0.8], [246, 192, 225, 0.83], [242, 174, 217, 0.85], [237, 156, 208, 0.87], [228, 128, 194, 0.88], [214, 100, 178, 0.89], [194, 74, 158, 0.9], [164, 50, 134, 0.91], [120, 28, 98, 0.92]];
 const steps = (values, colours) => values.map((v, i) => [v, ...colours[i]]);
 export const SCALES = {
-  snow: steps([0, 1, 5, 15, 30, 60], SNOW),              // cm in a day
-  rain: steps([0, 2, 8, 20, 40, 75], RAIN),              // mm in a day
-  snowHour: steps([0, 0.3, 1, 2, 3.5, 6], SNOW),         // cm in an hour
-  rainHour: steps([0, 0.5, 2, 5, 10, 20], RAIN),         // mm in an hour
+  snow: steps([0, 1.27, 2.54, 5.08, 10.16, 15.24, 20.32, 30.48, 45.72, 60.96, 91.44], SNOW),   // cm in a day: 0.5, 1, 2, 4, 6, 8, 12, 18, 24 and 36 in
+  rain: steps([0, 1.27, 3.05, 6.35, 12.7, 20.32, 30.48, 45.72, 76.2], RAIN),                     // mm in a day: 0.05, 0.12, 0.25, 0.5, 0.8, 1.2, 1.8 and 3 in
+  snowHour: steps([0, 0.25, 0.51, 1.02, 1.52, 2.03, 2.54, 3.81, 5.08, 7.62, 12.7], SNOW),        // cm in an hour: 0.1, 0.2, 0.4, 0.6, 0.8, 1, 1.5, 2, 3 and 5 in
+  rainHour: steps([0, 0.25, 0.64, 1.27, 2.54, 5.08, 7.62, 12.7, 25.4], RAIN),                    // mm in an hour: 0.01, 0.025, 0.05, 0.1, 0.2, 0.3, 0.5 and 1 in
   temp: [[-25, 92, 60, 170, 0.88], [-15, 48, 96, 214, 0.86], [-7, 88, 176, 236, 0.84], [-1, 206, 232, 246, 0.8], [1, 252, 232, 170, 0.8], [6, 246, 160, 70, 0.86], [14, 214, 60, 48, 0.88]],
   wind: [[0, 206, 226, 226, 0.6], [5, 130, 206, 196, 0.8], [11, 244, 214, 96, 0.86], [18, 240, 130, 50, 0.88], [28, 190, 30, 70, 0.9]],
   steep: [[0, 84, 178, 112, 0.66], [10, 122, 200, 92, 0.7], [15, 180, 216, 80, 0.74], [20, 242, 228, 84, 0.78], [25, 252, 190, 60, 0.82], [30, 246, 140, 46, 0.84], [35, 230, 80, 44, 0.86], [40, 196, 34, 74, 0.88], [45, 110, 24, 120, 0.9]],
 };
-const mixDay = steps([0, 2, 8, 20, 40, 75], MIX), mixHour = steps([0, 0.5, 2, 5, 10, 20], MIX);
-export const DRY = [152, 156, 162, 0.6], MIXED = [...MIX[3]];
+const mixDay = SCALES.rain.map(([v], i) => [v, ...MIX[i]]), mixHour = SCALES.rainHour.map(([v], i) => [v, ...MIX[i]]);
+export const DRY = [152, 156, 162, 0.6], MIXED = [...MIX[4]];
 const COLD = [96, 168, 238, 0.8], WARM = [244, 150, 66, 0.84];
 const NONE = [0, 0, 0, 0];
 
@@ -187,13 +204,31 @@ export function scaleAt(stops, v) {
   return stops.at(-1).slice(1);
 }
 
-/** The colour of an amount of snow (cm) and rain (mm), of a day or (hourly) of an hour: which of the two, and how much. */
+/**
+ * The colour of an amount of snow (cm) and rain (mm), of a day or (hourly) of an hour: which of the two, and how much. Pink
+ * only where they are about even; towards all snow or all rain it fades out over the whole way, so no edge is drawn.
+ * FALL_GLSL in src/map.js does the same on the graphics chip: change both.
+ */
 export function precipColour({ snow, rain }, hourly = false) {
-  const all = snow + rain;
-  if (all < (hourly ? DRY_HOUR : DRY_DAY)) return DRY;
+  const all = snow + rain, dry = hourly ? DRY_HOUR : DRY_DAY;
+  if (all < dry) return DRY;
   const f = snow / all, mix = scaleAt(hourly ? mixHour : mixDay, all);
   const pure = f >= 0.5 ? scaleAt(hourly ? SCALES.snowHour : SCALES.snow, snow) : scaleAt(hourly ? SCALES.rainHour : SCALES.rain, rain);
-  return mix.map((c, i) => lerp(c, pure[i], smooth(0.5, 0.85, Math.max(f, 1 - f))));
+  const k = smooth(0.5, 1, Math.max(f, 1 - f)), on = smooth(dry, 2 * dry, all);
+  return mix.map((c, i) => lerp(DRY[i], lerp(c, pure[i], k), on));
+}
+
+/**
+ * The scales as a small picture for the graphics chip: rows of snow, rain and mixed, `n` amounts wide, each amount at
+ * log2(1 + amount / knee) / span across (small amounts need the most room). { data, n, knee, span, dry, dryColour }
+ */
+export function fallStrip(hourly, n = 256) {
+  const rows = hourly ? [SCALES.snowHour, SCALES.rainHour, mixHour] : [SCALES.snow, SCALES.rain, mixDay];
+  const knee = hourly ? 0.5 : 2, span = Math.log2(1 + Math.max(...rows.map((r) => r.at(-1)[0])) / knee), data = new Uint8Array(n * 3 * 4);
+  rows.forEach((stops, r) => {
+    for (let i = 0; i < n; i++) scaleAt(stops, knee * (2 ** ((i / (n - 1)) * span) - 1)).forEach((v, c) => { data[(r * n + i) * 4 + c] = c === 3 ? v * 255 : v; });
+  });
+  return { data, n, knee, span, dry: hourly ? DRY_HOUR : DRY_DAY, dryColour: DRY };
 }
 
 /**

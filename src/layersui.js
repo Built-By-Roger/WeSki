@@ -4,7 +4,8 @@
 import { t, getLang } from './i18n.js';
 import { esc } from './safetext.js';
 import { outlookDays, outlookRainAt, outlookSnowAt, rangeText } from './forecast/outlook.js';
-import { outlookRamp, siteAt, hourPrecipAt, DRY, DRY_DAY, DRY_HOUR, MIXED, LAYERS, SCALES, layerOf, layerOpen, layerDays, hoursOf, rampFor, scaleAt, colourAt, dayPrecipAt, tempAt, windAt, freezingAt, sunAt, zonedMs, siteNow } from './maplayers.js';
+import { amountAt, fallDay, fallOver, fallRange } from './fallmap.js';
+import { outlookRamp, siteAt, hourPrecipAt, precipColour, fallStrip, DRY, DRY_DAY, DRY_HOUR, MIXED, LAYERS, SCALES, layerOf, layerOpen, layerDays, hoursOf, rampFor, scaleAt, colourAt, dayPrecipAt, tempAt, windAt, freezingAt, sunAt, zonedMs, siteNow } from './maplayers.js';
 
 const svg = (d) => `<svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const LOOK = {
@@ -20,14 +21,19 @@ const HOUR_MS = 550;        // how long an hour of the day takes while playing: 
 const END_MS = 900;         // the last picture stays a moment before the day starts again
 const MORE = svg('<path d="m5 15 7-7 7 7" stroke-width="2.600"/>');
 const LOCK = svg('<rect x="5" y="10.500" width="14" height="10" rx="2"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/>');
+const STRIPS = [];         // the colour scales for the map: of a day, of an hour
 const css = (c) => `rgba(${c.slice(0, 3).map(Math.round).join(',')},1)`;
 
 /**
- * d: { prefs, map(), place(), weather(), refresh(), pass(), upsell(why), fmt: { temp, wind, snow, snowHour, rain, height, time, day }, busy(), changed() }
+ * d: { prefs, map(), place(), weather(), refresh(), pass(), upsell(why), fmt: { temp, wind, snow, snowHour, rain, height, time, day }, busy(), changed(), snowMap(id), geo() }
  * Returns { act(name, data), render(), reset() }.
  */
 export function createLayersUi(d) {
   const st = { open: false, id: null, hourly: false, day: 0, date: null, hour: null, painted: '', playing: false, more: d.prefs.get('layerMore', false) === true };   // date: the day picked, whose place in the list (day) moves with the forecast; null for today. hour: the time of day chosen, 14.5 is half past two; null the usual one
+  // the grid of snow and rain from place to place: { id, at, grid } (null: it did not come), the day of it made ready, the
+  // picture last painted and the spot whose amount is read
+  const fall = { grid: null, day: null, pic: null, spot: null };
+  const GRID_MS = 3600e3, GRID_AGAIN_MS = 3 * 60e3;
   const $ = (s) => document.querySelector(s);
   const adds = () => st.id === 'snow' && !st.hourly;   // snow and rain add up over the day, or are shown hour by hour
   const failed = () => { const w = d.weather(); return !!w && !w.loading && (!!w.error || !wx()); };
@@ -86,6 +92,34 @@ export function createLayersUi(d) {
     return { summit: day ? w.summit : siteAt(w.summit, c.x), base: day ? w.base : siteAt(w.base, c.x), top: p.top, bot: p.base, date, hourly: st.hourly, hour: c ? 0 : undefined, upTo: c?.x };   // no time to choose: unknown
   }
 
+  /** Ask for the grid of snow and rain when there is none, it is an hour old, or some of it was missing a while ago. */
+  function loadFall() {
+    const id = d.place()?.id, have = fall.grid?.id === id ? fall.grid : null;
+    if (!d.snowMap || !id || have?.loading || (have && Date.now() - have.at < (have.grid && !have.grid.missing ? GRID_MS : GRID_AGAIN_MS))) return;
+    const mine = fall.grid = { id, at: Date.now(), grid: have?.grid || null, loading: true };
+    Promise.resolve(d.snowMap(id)).catch(() => null).then((grid) => {
+      if (fall.grid !== mine) return;
+      fall.grid = { id, at: Date.now(), grid: grid || mine.grid, loading: false };
+      if (st.id === 'snow') { said = ''; if (st.playing) moved(); else render(); }
+    });
+  }
+  /** The chosen day of the grid, made ready once; null when the layer has to be drawn by height. */
+  function fallOf(date) {
+    const w = wx(), p = d.place(), grid = fall.grid?.id === p?.id ? fall.grid.grid : null, geo = d.geo?.();
+    if (st.id !== 'snow' || !grid || !w || !geo || laterDay(date)) return null;
+    const [lo, hi] = d.map().layerRange(), key = [date, lo, hi].join('|'), old = fall.day;
+    if (old?.key !== key || old.grid !== grid || old.w !== w || old.geo !== geo) fall.day = { key, grid, w, geo, day: fallDay({ grid, geo, summit: w.summit, base: w.base, top: p.top, bot: p.base, tz: p.tz, date, at: geo.toLocal(p.lat, p.lon), lo, hi }) };
+    return fall.day.day;
+  }
+  /** Snow and rain at a height on a later day of the outlook or by height: [lowest, highest] each, or null. */
+  function byHeight(date, z) {
+    const o = inputs(date), far = laterDay(date);
+    if (!o) return null;
+    if (far) { const snow = outlookSnowAt(far, z, o.top, o.bot), rain = outlookRainAt(far, z, o.top, o.bot); return snow && rain && { snow, rain }; }
+    const p = st.hourly ? hourPrecipAt(z, o.summit, o.base, o.hour, o.top, o.bot) : dayPrecipAt(z, o.summit, o.base, date, o.top, o.bot, o.upTo);
+    return p && { snow: [p.snow, p.snow], rain: [p.rain, p.rain] };
+  }
+
   /** Paint the mountain for the chosen layer, day and hour. false: the forecast does not know it (the mountain keeps its own look). */
   function paint(date) {
     const map = d.map();
@@ -99,26 +133,31 @@ export function createLayersUi(d) {
       const p = d.place();
       l = { sun: sunAt(zonedMs(`${date}T12:00`, p.tz) + (chosen(date).h - 12) * 3600e3, p.lat, p.lon) };
     } else if (st.id) {
-      const o = inputs(date), [lo, hi] = map.layerRange(), far = laterDay(date);
-      const ramp = far ? outlookRamp(far, o.top, o.bot, lo, hi) : o && rampFor(st.id, o, lo, hi);
-      ok = !!ramp;
+      const o = inputs(date), [lo, hi] = map.layerRange(), far = laterDay(date), c = chosen(date), day = c && fallOf(date);
+      const key = day && `${st.hourly}|${c.x}`;
+      if (day && (fall.pic?.day !== day || fall.pic.key !== key)) fall.pic = { day, key, pic: fallOver(day, st.hourly ? { at: c.x } : { upTo: c.x }, fall.pic?.pic.data) };
+      if (!day) fall.pic = null;
+      const ramp = day ? null : far ? outlookRamp(far, o.top, o.bot, lo, hi) : o && rampFor(st.id, o, lo, hi);
+      ok = !!(ramp || day);
+      if (day) l = { fall: fall.pic.pic, scales: STRIPS[+st.hourly] ||= fallStrip(st.hourly) };
       if (ramp) l = { ramp, line: st.id === 'freeze' ? freezingAt(o.summit, o.base, o.hour, o.top, o.bot) : null };
     }
-    const key = l ? [d.place().id, st.id, st.hourly, date, st.id === 'steep' ? '' : chosen(date)?.h, d.weather()?.data?.at, wx()?.summit.current?.time, map.mode].join('|') : '';
+    const key = l ? [d.place().id, st.id, st.hourly, date, st.id === 'steep' ? '' : chosen(date)?.h, d.weather()?.data?.at, wx()?.summit.current?.time, map.mode, l.fall ? fall.grid.at : ''].join('|') : '';
     if (key !== st.painted || st.map !== map) { map.setLayer(l); st.painted = key; st.map = map; }
+    readSpot(date, ok);
     return ok;
   }
 
   // the scale's steps stand at even distances, whatever the numbers, so none of the labels run into each other
   const at = (stops, i) => ((i / (stops.length - 1)) * 100).toFixed(1);
   const bar = (stops) => `linear-gradient(90deg, ${stops.map((s, i) => `${css(s.slice(1))} ${at(stops, i)}%`).join(', ')})`;
-  const scale = (stops, label) => `<div class="ly-scale"><i style="background:${/* safe: colours and numbers of our own scales */ bar(stops)}"></i><span>${stops.map((s, i) => `<b style="left:${/* safe: a number */ at(stops, i)}%">${esc(label(s[0]))}</b>`).join('')}</span></div>`;
+  const scale = (stops, label, each = 1) => `<div class="ly-scale"><i style="background:${/* safe: colours and numbers of our own scales */ bar(stops)}"></i><span>${stops.map((s, i) => i % each ? '' : `<b style="left:${/* safe: a number */ at(stops, i)}%">${esc(label(s[0]))}</b>`).join('')}</span></div>`;
   const keys = (list) => `<div class="ly-keys">${list.map(([c, text]) => `<span><i style="background:rgb(${/* safe: colours of our own scales */ c})"></i>${esc(t(text))}</span>`).join('')}</div>`;
 
   function legend() {
     const f = d.fmt;
     if (st.id === 'snow') return [['Snow', st.hourly ? SCALES.snowHour : SCALES.snow, st.hourly ? f.snowHour : f.snow], ['Rain', st.hourly ? SCALES.rainHour : SCALES.rain, f.rain]]
-      .map(([name, s, say]) => `<div class="ly-two"><b>${esc(t(name))}</b>${scale(s, say)}</div>`).join('') + keys([[MIXED.slice(0, 3), 'Mixed'], [DRY.slice(0, 3), 'Dry']]);
+      .map(([name, s, say]) => `<div class="ly-two"><b>${esc(t(name))}</b>${scale(s, say, 2)}</div>`).join('') + keys([[MIXED.slice(0, 3), 'Mixed'], [DRY.slice(0, 3), 'Dry']]);
     if (st.id === 'temp') return scale(SCALES.temp.filter((s) => s[0] !== -1), f.temp);
     if (st.id === 'wind') return scale(SCALES.wind, f.wind);
     if (st.id === 'steep') return scale(SCALES.steep, (v) => (v === 45 ? '45°+' : `${v}°`));
@@ -126,17 +165,41 @@ export function createLayersUi(d) {
     return keys([['250,210,90', 'In the sun'], ['62,78,148', 'In the shade']]);
   }
 
-  /** "❄ 4 in", "💧 0.3 in" or both; a trace of the one beside the other is left out. snow and rain: { say, much } */
-  const both = (snow, rain, dry) => {
-    const all = snow.much + rain.much, one = (sign, name, x) => `<span class="ly-p"><span role="img" aria-label="${t(name)}">${sign}</span> ${esc(x.say)}</span>`;
-    if (all < dry) return esc(t('Dry'));
-    return [snow.much / all >= 0.15 && one('❄', 'Snow', snow), rain.much / all >= 0.15 && one('💧', 'Rain', rain)].filter(Boolean).join(' ');
-  };
+  /** What falls at a tapped spot, as a label on the map: it follows the slider, and goes when nothing is known there. */
+  function readSpot(date, ok) {
+    const map = d.map(), s = fall.spot;
+    if (!map.setProbe) return;
+    if (!s || st.id !== 'snow' || !ok) { map.setProbe(null); return; }
+    const z = d.geo().elev(s.x, s.y), p = fall.pic && amountAt(fall.pic.pic, s.x, s.y, z), a = p ? { snow: [p.snow, p.snow], rain: [p.rain, p.rain] } : byHeight(date, z);
+    map.setProbe(a && { ...s, text: parts(a).map(([, sign, , say]) => `${sign} ${say}`).join('  ') || t('Dry') });
+  }
+  /** What is worth saying of [lowest, highest] snow and rain: [[which, sign, name, text]]; none when all of it is dry. */
+  function parts(a) {
+    const dry = st.hourly ? DRY_HOUR : DRY_DAY, all = a.snow[1] + a.rain[1];
+    if (all < dry) return [];
+    const list = [['snow', '❄', 'Snow', st.hourly ? d.fmt.snowHour : d.fmt.snow], ['rain', '💧', 'Rain', d.fmt.rain]];
+    return list.filter(([k]) => a[k][1] >= dry).map(([k, sign, name, f]) => [k, sign, name, a[k][0] < dry && f(a[k][0]) !== f(a[k][1]) ? t('up to {0}', f(a[k][1])) : rangeText(a[k], f)]);
+  }
+  /** The lowest and the highest on the map at that time, each with its stretch of the colour scale. */
+  function extent(date, full) {
+    const o = inputs(date), day = fall.pic;
+    if (!o) return '';
+    const from = day ? d.map().layerSpots().map(([x, y, z]) => amountAt(day.pic, x, y, z)) : Array.from({ length: 13 }, (_, i) => byHeight(date, o.bot + ((o.top - o.bot) * i) / 12));
+    if (from.includes(null)) return '';
+    const low = day ? null : fallRange(from.map((x) => ({ snow: x.snow[0], rain: x.rain[0] }))), high = fallRange(day ? from : from.map((x) => ({ snow: x.snow[1], rain: x.rain[1] })));
+    const a = { snow: [(low || high).snow[0], high.snow[1]], rain: [(low || high).rain[0], high.rain[1]] }, list = parts(a);
+    const shade = (k, v) => css(precipColour({ snow: k === 'snow' ? v : 0, rain: k === 'rain' ? v : 0 }, st.hourly));
+    const say = list.map(([k, sign, name, text]) => `<span class="ly-p"><i style="background:linear-gradient(90deg, ${/* safe: colours of our own scales */ [0, 0.25, 0.5, 0.75, 1].map((q) => shade(k, a[k][0] + (a[k][1] - a[k][0]) * q)).join(', ')})"></i><span aria-hidden="true">${esc(sign)}</span> ${esc(t(name))} <b>${esc(text)}</b></span>`).join('');
+    // drawn by height instead of from place to place: always said, and why
+    const why = day ? '' : laterDay(date) ? 'These days are coloured by height only.' : fall.grid?.loading ? 'By height for now: the forecast for each place is loading.' : 'By height only: there is no forecast for each place now.';
+    return `<div class="ly-line ly-span${full ? ' big' : ''}">${say || `<span><i style="background:${/* safe: a colour of our own scales */ css(DRY)}"></i>${esc(t('Dry'))}</span>`}</div>${why && `<p class="ly-note">${esc(t(why))}</p>`}`;
+  }
 
   /** The numbers at the summit, half way and the base. */
   function numbers(date, full) {
     if (st.id === 'steep' || st.id === 'sun') return '';
-    const o = inputs(date), f = d.fmt, far = laterDay(date);
+    if (st.id === 'snow') return extent(date, full);
+    const o = inputs(date), f = d.fmt;
     if (!o) return '';
     if (st.id === 'freeze') {
       const z = freezingAt(o.summit, o.base, o.hour, o.top, o.bot);   // null here: more than one (an unknown hour never gets this far)
@@ -146,18 +209,9 @@ export function createLayersUi(d) {
     }
     const cell = ([name, z]) => {
       let v = '–';
-      if (far) {
-        const s = outlookSnowAt(far, z, o.top, o.bot), r = outlookRainAt(far, z, o.top, o.bot);
-        const x = both({ say: rangeText(s, f.snow), much: s[1] }, { say: rangeText(r, f.rain), much: r[1] }, DRY_DAY);
-        return full ? `<div><span>${esc(t(name))}</span><b class="r">${/* safe: escaped where made */ x}</b><small>${esc(f.height(z))}</small></div>` : `<span>${esc(t(name))} <b>${/* safe: escaped where made */ x}</b></span>`;
-      }
       if (st.id === 'temp') { const x = tempAt(z, o.summit.hourly.temperature_2m[o.hour], o.base.hourly.temperature_2m[o.hour], o.top, o.bot); if (x != null) v = esc(f.temp(x)); }
       else if (st.id === 'wind') { const x = windAt(z, o.summit, o.base, o.hour, o.top, o.bot); if (x != null) v = esc(f.wind(x)); }
-      else {
-        const p = st.hourly ? hourPrecipAt(z, o.summit, o.base, o.hour, o.top, o.bot) : dayPrecipAt(z, o.summit, o.base, date, o.top, o.bot, o.upTo);
-        if (p) v = both({ say: (st.hourly ? f.snowHour : f.snow)(p.snow), much: p.snow }, { say: f.rain(p.rain), much: p.rain }, st.hourly ? DRY_HOUR : DRY_DAY);
-      }
-      if (full) return `<div><span>${esc(t(name))}</span><b${st.id === 'snow' ? ' class="r"' : ''}>${/* safe: escaped where made */ v}</b><small>${esc(f.height(z))}</small></div>`;
+      if (full) return `<div><span>${esc(t(name))}</span><b>${/* safe: escaped where made */ v}</b><small>${esc(f.height(z))}</small></div>`;
       const c = colourAt(st.id, z, o);   // the dot is the mountain's colour at that height: the small panel's colour key
       return `<span>${c ? `<i style="background:${/* safe: a colour of our own scales */ `rgba(${c.map((v, i) => (i === 3 ? v : Math.round(v))).join(',')})`}"></i>` : ''}${esc(t(name))} <b>${/* safe: escaped where made */ v}</b></span>`;
     };
@@ -183,6 +237,7 @@ export function createLayersUi(d) {
     const rough = far && (far.models === 1 ? 'Rough outlook from one weather model, so there is nothing to compare it with.' : 'Rough outlook from two weather models, lowest to highest. The colour shows the middle.');
     // the small panel keeps only what must never be missed; how each layer is worked out is in the large one
     const notes = rough ? [rough] : !st.more ? (st.id === 'steep' ? ['Not avalanche information.', LOOK.steep[3]] : []) : [...(adds() ? ['Adds up to the chosen time.'] : []), ...LOOK[st.id].slice(2), ...(needs ? ['Hourly forecast, filled in between the hours.'] : [])];
+    if (st.id === 'snow' && st.more && fall.pic) { notes[notes.indexOf(LOOK.snow[2])] = 'From the forecast for each place and height, not run by run: wind moves snow around.'; notes.push('The numbers are the lowest and highest on the map. Tap the ground to read one place.'); }
     const saved = needs && w?.stale ? `${esc(t('This is a saved forecast, from {0}.', new Date(w.at).toLocaleString(getLang(), { timeZone: d.place()?.tz, weekday: 'long', hour: 'numeric', minute: '2-digit' })))} ` : '';
     const said = saved + notes.map((x) => t(x)).join(' ');
     return { head: `<div class="ly-head"><b>${esc(t(LOOK[st.id][0]))}</b>${st.id === 'snow' ? `<span class="ly-by" role="group" aria-label="${t('Amounts')}">${[[false, 'Total'], [true, 'Hourly']].map(([h, name]) => `<button data-act="layer-by" data-i="${h ? 1 : 0}" aria-pressed="${/* safe: true or false */ st.hourly === h}">${t(name)}</button>`).join('')}</span>` : `<em>${t('Beta')}</em>`}<button class="ly-more${st.more ? ' on' : ''}" data-act="layer-more" aria-expanded="${/* safe: true or false */ st.more}" aria-label="${t(st.more ? 'Show less' : 'Show more')}">${MORE}</button><button class="x" data-act="layer-off" aria-label="${t('Take the layer off the map')}">✕</button></div>`, body, slider, chips, note: said && `<p class="ly-note">${/* safe: escaped where made */ said}</p>` };
@@ -195,6 +250,7 @@ export function createLayersUi(d) {
   function render() {
     const root = $('#layers');
     if (!root) return;
+    if (st.id === 'snow') loadFall();
     if (st.id && d.busy()) { pause(); st.id = null; st.open = false; }
     if (!d.map()) { root.classList.add('hidden'); return; }
     root.classList.remove('hidden');
@@ -213,6 +269,7 @@ export function createLayersUi(d) {
     const html = LAYERS.map((l) => `<button data-act="layer-pick" data-id="${esc(l.id)}" class="${l.id === st.id ? 'on' : ''}" aria-pressed="${l.id === st.id}"><i>${LOOK[l.id][1]}</i><span>${esc(t(LOOK[l.id][0]))}</span>${layerOpen(l.id, 0, pass) ? '' : LOCK}</button>`).join('');
     if (tray.dataset.h !== html) { tray.dataset.h = html; tray.innerHTML = html; }
     box.classList.toggle('hidden', !st.id || st.open);
+    if (st.id !== 'snow') { fall.spot = null; d.map().setProbe?.(null); }
     if (!st.id) { if (st.painted) { d.map().setLayer(null); st.painted = ''; } box.innerHTML = ''; box.dataset.h = ''; return; }
     const p = panel(), out = p.head + p.body + p.slider + p.chips + p.note;
     if (box.dataset.h === out || (st.playing && box.dataset.id === st.id && box.querySelector('[data-act="layer-play"]')?.dataset.on)) { measure(); return; }   // while playing, moved() keeps it up to date
@@ -290,6 +347,7 @@ export function createLayersUi(d) {
       if (!layerOf(data.id)) return;
       if (!layerOpen(data.id, 0, d.pass())) { d.upsell('layers'); return; }
       pause(); sliding = false;
+      if (!fall.grid?.grid && !fall.grid?.loading) fall.grid = null;   // it did not come last time: ask again
       if ([st.id, data.id].includes('snow')) { st.hour = null; st.hourly = false; }   // a sum over the day: its time means something else
       if (st.id === data.id) st.id = null;
       else { st.id = data.id; if (st.day >= days().length || !layerOpen(data.id, st.day, d.pass())) { st.day = 0; st.date = null; } if (!d.weather()?.loading) d.refresh(); }
@@ -309,5 +367,11 @@ export function createLayersUi(d) {
     if (name === 'layer-pick' && st.id) $('#layer-panel .x')?.focus({ preventScroll: true });
     if (name === 'layer-off') $('#layers-btn')?.focus({ preventScroll: true });
   }
-  return { act, render, reset() { pause(); sliding = false; if (st.painted) d.map()?.setLayer(null); st.id = null; st.hourly = false; st.open = false; st.day = 0; st.date = null; st.hour = null; st.painted = ''; st.map = null; }, isOpen: () => st.open, close() { st.open = false; render(); }, layer: () => st.id };
+  /** Read the amount at a spot of the map (metres), or with null take the label away. false when there is nothing to read. */
+  function probe(x, y) {
+    fall.spot = x == null || st.id !== 'snow' || !wx() ? null : { x, y };
+    if (d.map() && st.id === 'snow') readSpot(shown(), paint(shown())); else d.map()?.setProbe?.(null);
+    return !!d.map()?.probe;
+  }
+  return { act, render, probe, reset() { pause(); sliding = false; fall.spot = null; fall.day = null; fall.pic = null; d.map()?.setProbe?.(null); if (st.painted) d.map()?.setLayer(null); st.id = null; st.hourly = false; st.open = false; st.day = 0; st.date = null; st.hour = null; st.painted = ''; st.map = null; }, isOpen: () => st.open, close() { st.open = false; render(); }, layer: () => st.id };
 }
