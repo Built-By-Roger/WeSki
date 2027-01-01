@@ -85,5 +85,7 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "split_ways": {"627383003": [[137.417773, 36.572975], "", ""]},
+ "split_ways_note": "the steep part above 527 m is the black Challenge run on the resort's course map; the flat end below is not drawn there and stays red (2027-01-01)"
 }

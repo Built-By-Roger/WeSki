@@ -6,8 +6,8 @@
  "way_ratings": {
   "627382999": 3,
   "627383002": 3,
-  "627383003": 2,
-  "627383004": 2,
+  "627383003": 3,
+  "627383004": 3,
   "627383005": 0,
   "627383006": 3,
   "627383008": 2,
@@ -15,9 +15,29 @@
   "627383010": 3,
   "627383011": 2,
   "627383012": 0,
-  "627383013": 0
+  "627383013": 0,
+  "20627383003": 2
  },
- "way_ratings_note": "627382999 is Expert and Challenge, 627383002 Giant, 627383006 Panorama and 627383010 the ungroomed slope at the 3rd pair lift: advanced; 627383003 and 627383004 Romance, 627383008, 627383009 and 627383011 the runs at the 5th pair lift and Paradise: intermediate; 627383005 Family, 627383012 and 627383013 Utopia: beginner. All as on live.",
- "not_on_map_note": "The black upper part of Paradise, from the top of the 3rd pair lift (Gokurakuzaka) to Raicho Valley, is not on our map.",
- "changes": []
+ "way_ratings_note": "627382999 is Expert and Challenge, 627383002 Giant, 627383006 Panorama and 627383010 the ungroomed slope at the 3rd pair lift: advanced; 627383008, 627383009 and 627383011 the runs at the 5th pair lift and Paradise: intermediate; 627383005 Family, 627383012 and 627383013 Utopia: beginner. 627383003 (above 527 m) is the lower part of the black Expert and Challenge line and 627383004 one of its dotted black links to Romance: both were read as Romance before, which starts at the foot of the 3rd pair lift and has no line on our map. The flat end 20627383003 is not drawn and stays red.",
+ "not_on_map_note": "The black upper part of Paradise, from the top of the 3rd pair lift (Gokurakuzaka) to Raicho Valley, is not on our map. ロマンスコース (red, 1400 m, from the foot of the 3rd pair lift to the top of the 1st quad) is missing too.",
+ "changes": [
+  {
+   "run": "",
+   "way": "627383003",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's course map (img-map@2x.png?date=261116) and typed course list on www.tateyama36.co.jp/course/, read 2027-01-01; robots.txt open",
+   "date": "2027-01-01",
+   "method": "read by place: outermost line on the right of the map, below Expert; harder, one reader"
+  },
+  {
+   "run": "",
+   "way": "627383004",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's course map (img-map@2x.png?date=261116) and typed course list on www.tateyama36.co.jp/course/, read 2027-01-01; robots.txt open",
+   "date": "2027-01-01",
+   "method": "read by place: outermost line on the right of the map, below Expert; harder, one reader"
+  }
+ ]
 }
