@@ -34,5 +34,22 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "drop_ways": {
+  "504563775": "winter 2026-27 only, bring it back afterwards: the resort's course map says No. 1 Lift is closed this season for repair (リフト修理のため今シーズンのみ休止, new-greenpia.com, read 24 Dec 2026)",
+  "504563763": "winter 2026-27 only, bring it back afterwards: the resort's course map says this slope is reached on foot only this season and is not groomed (今シーズンのみ ハイクアップ専用 非圧雪ゾーン, new-greenpia.com, read 24 Dec 2026)",
+  "504563765": "winter 2026-27 only, bring it back afterwards: the resort's course map says this slope is reached on foot only this season and is not groomed (今シーズンのみ ハイクアップ専用 非圧雪ゾーン, new-greenpia.com, read 24 Dec 2026)"
+ },
+ "way_names": {
+  "504563767": "ムーンリバー",
+  "504563761": "ミルキーウェイ",
+  "504563762": "コスミック",
+  "504563769": "下山コース / スターダスト",
+  "504563770": "迂回コース",
+  "504563771": "迂回コース",
+  "226550602": "迂回コース",
+  "504563763": "サザンクロス",
+  "504563765": "サザンクロス"
+ },
+ "way_names_note": "the resort's course map 2026-27 and course page (https://new-greenpia.com/ski_course/), read 2026-12-27"
 }

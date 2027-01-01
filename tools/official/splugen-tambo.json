@@ -1,6 +1,6 @@
 {
- "source": "Splügen-Tambo lift and piste status page (spluegen.ch/bergbahnen/status): piste number, name and difficulty (leicht blue, mittel red, schwer black)",
- "fetched": "2026-12-15",
+ "source": "the resort's own piste map and its list of 16 pistes (www.spluegen.ch, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Alpetli": 2,
   "Blachtaboda": 3,
@@ -16,7 +16,14 @@
   "Tanatz": 1,
   "Tanatz - Bodmenstafel": 2,
   "Tanatz-Traverse": 1,
-  "Tröglipiste": 3
+  "Tröglipiste": 3,
+  "Tröglipiste - Freeride": 4
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "904506156": 2
+ },
+ "way_ratings_note": "904506156 is the red link at the base, without a name there",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and every level the same, but the right branch at the Kinderland (our Funpiste) read as blue",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map and its list of 16 pistes (www.spluegen.ch, read 2026-12-26); every level is the same. The list calls Funpiste blue, the map's line there is not clear: black stays. The lower end of Tröglipiste (1360345416) is not drawn there and stays, as the only way on for a black run. Drawn there and not on ours: 3 (black)"
 }

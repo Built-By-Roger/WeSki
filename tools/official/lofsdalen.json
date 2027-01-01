@@ -30,26 +30,25 @@
   "Mellis": 1
  },
  "blue_black": [],
- "map_names": {
-  "Melis": "Mellis"
- },
- "map_names_note": "OpenStreetMap spells run 25 with one l",
- "lifts": [
-  "Lången Express",
-  "Loffe",
-  "Skogsliften",
-  "Snölandet",
-  "Magic carpet",
-  "Toppen II",
-  "Toppen Express",
-  "Mellanliften",
-  "Bergsliften",
-  "Tvären"
- ],
- "lifts_source": "the list on the resort's 2026/27 map (A to J), in OpenStreetMap's spellings (Loffeliften = Loffe, Rullbandet = Magic carpet, Toppen 2 = Toppen II, Tvärenliften = Tvären)",
  "notes": [
   "2026-12-22 hand check (map rebuilt 2026-12-22). All 24 runs on our map have the colour the resort's 2026/27 map prints; nothing gets easier or harder. Before, the list came from a map on skimap.org.",
   "Parken (7, green, a park below Rännan) is on the resort's list and not on our map: look for it at the next rebuild.",
-  "Three long unnamed green lines west of the pistes (677706320, 677706321 and 508281999, 0.5 to 1.8 km) lie about where the resort draws a dashed 'Skidled', a marked ski trail and not a piste. They keep OpenStreetMap's rating. They stay visible for now. Open for the rebuild: hide them only if two resort sources show they are Nordic or connecting tracks; so far the map is the only one."
- ]
+  "Three long unnamed green lines west of the pistes (677706320, 677706321 and 508281999, 0.5 to 1.8 km) lie about where the resort draws a dashed 'Skidled', a marked ski trail and not a piste. They keep OpenStreetMap's rating. They stay visible for now. Open for the rebuild: hide them only if two resort sources show they are Nordic or connecting tracks; so far the map is the only one.",
+  "2026-12-26: the three 'Skidled' lines are hidden now: the map draws them dashed as touring trails and the list of runs does not have them, which counts as two sources."
+ ],
+ "lifts": [
+  "Lången Express",
+  "Loffeliften",
+  "Skogsliften",
+  "Snölandet",
+  "Rullbandet",
+  "Toppen 2",
+  "Toppen Express",
+  "Mellanliften",
+  "Bergsliften",
+  "Tvärenliften"
+ ],
+ "lifts_source": "the list on the resort's 2026/27 map (A to J)",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: the three green lines in the west are the dashed Skidled; all runs and lifts placed the same way; the upper part of 1487277213 is the green 9 Lången, ours is blue; 1487303846 (black link by Toppen 2) was not found and stays shown",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map 2026/27 (www.lofsdalen.com, read 2026-12-26); every level is the same or harder on ours. Hidden: three touring trails. Not on ours: 7 Parken"
 }

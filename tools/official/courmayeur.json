@@ -43,11 +43,7 @@
   "33": 3
  },
  "same_as": {
-  "Diagonale Peindeint": "Diagonale Peindent",
-  "Federica Brignone": "Federica Brignone (ex Aretù)",
-  "Arp rossa": "32",
-  "Arp nera": "33",
-  "Raccordo 21-20": "Raccordo"
+  "Diagonale Peindeint": "Diagonale Peindent"
  },
  "lifts": [
   "Courmayeur",
@@ -92,7 +88,8 @@
   "Off-piste itineraries Arp - Dolonne (Vallone Dolonne), Arp - Val Veny and Youla - Val Veny are on the trail map as dashed 'Fuori pista' lines and in the technical sheet; OpenStreetMap's unnamed backcountry line from Cresta d'Arp (way 1501346555) is already hidden by the build",
   "Ghiacciaio Toula, an off-piste glacier itinerary that OpenStreetMap maps as a freeride run from the Skyway, is hidden: the resort shows it neither on its trail map nor in its bulletin, only among off-piste itineraries in its technical sheet",
   "Raccordo 19-20 (red), the link from 19 Comba Moretta across under the Gabba chair to 20 Lazey, is drawn as an approximate line from the trail map 2026/27 (no OpenStreetMap line)",
-  "The resort numbers its pistes 1 to 33 but OpenStreetMap carries no numbers here, so runs are matched by name only; Snow Park (26) is a terrain park and left out"
+  "The resort numbers its pistes 1 to 33 but OpenStreetMap carries no numbers here, so runs are matched by name only; Snow Park (26) is a terrain park and left out",
+  "2026-12-25: every piece looked at again on the resort's 2026-27 trail map (33 numbered pistes: 11 blue, 17 red, 5 black, as its technical sheet says); every colour is right."
  ],
  "not_runs": {
   "Campetto Prato": "the beginners' area by the Prato carpet at Pré de Pascal (the bulletin's 4, blue); OpenStreetMap maps it as a children's playground beside the carpet (way 97469736), not as a run, and it is not drawn as one"

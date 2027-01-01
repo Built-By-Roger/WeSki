@@ -4,14 +4,17 @@
  "trail_map": {
   "season": null,
   "year": null,
-  "source": null,
-  "url": null,
+  "source": "the piste map of the Gstaad mountain railways (GSTAAD-3D-Pistenplan) on bergbahnen-gstaad.ch, a small picture, read 2026-12-24; robots.txt open. The full PDF lies on another host whose robots.txt closes it",
+  "url": "https://bergbahnen-gstaad.ch/winter/informationen/pistenplan",
   "skimap_area": "1000",
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2026-12-26"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "source": "the piste map of the Gstaad mountain railways (GSTAAD-3D-Pistenplan) on bergbahnen-gstaad.ch, a small picture, read 2026-12-24; robots.txt open. The full PDF lies on another host whose robots.txt closes it",
+  "fetched": "2026-12-24"
+ },
  "osm": {
   "built": "2026-12-13"
  },
@@ -23,8 +26,8 @@
   "source": "swiss"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zx.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

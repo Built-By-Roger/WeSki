@@ -10,8 +10,8 @@
 //   node tools/maps_r2.mjs drop                   delete the local copies of R2 resorts, and of resorts no longer in r2.json (before the app build in CI)
 //   node tools/maps_r2.mjs status                 which resorts are in R2 and which are on disk
 //
-// The upload is the same split the app build makes: the routing graph goes into graph.json (served only with a
-// pass), the rest of resort.json stays public. Files whose content is already in R2 are not sent again (saves the
+// The upload is the same split the app build makes: the routing graph goes into graph.json, a file of
+// its own, and the rest stays in resort.json. Files whose content is already in R2 are not sent again (saves the
 // free allowance of writes). Uses Cloudflare's REST API with curl: in a cloud session the token is a network secret
 // the proxy adds; in GitHub Actions it comes from CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID.
 import { execFileSync } from 'node:child_process';
@@ -22,7 +22,7 @@ import { tmpdir } from 'node:os';
 import { API, curl, list } from './r2_api.mjs';
 import { packResort, isPackedCopy } from './heights_pack.mjs';
 import { splitGraph, joinGraph } from './graph_split.mjs';
-import { pullReason, shouldPull, savedState, staleFolders, groupById } from './r2_fresh.mjs';
+import { pullReason, shouldPull, savedState, staleFolders, groupById, olderThanLive } from './r2_fresh.mjs';
 
 const DATA = 'public/data';
 const LIST = join(DATA, 'r2.json');
@@ -138,14 +138,14 @@ if (cmd === 'status') {
 } else if (cmd === 'pull' && ids.length) {
   if (ids[0] === '--all') prune();
   const remote = ids[0] === '--all' ? groupById(await list('data/')) : {};
-  const kept = [];
+  const kept = [], old = [];
   const all = ids[0] !== '--all' ? ids : cfg.ids.filter((id) => {
     const why = pullReason(readState(id), remote[id] || {}, onDisk(id) ? localSums(join(DATA, id)) : null);
-    if (why === 'kept' && !process.env.CI) kept.push(id);
+    if (why === 'kept' && !process.env.CI) (olderThanLive(readState(id), remote[id] || {}) ? old : kept).push(id);
     return shouldPull(why, process.env.CI);
   });
-  if (kept.length) console.log(`${kept.length} kept as they are (built or changed on this machine, or downloaded before r2.etags.json existed; pull <id> replaces one): ${kept.join(', ')}`);
-  if (ids[0] === '--all') console.log(`${cfg.ids.length - all.length - kept.length} already up to date, ${all.length} to download`);
+  if (kept.length) console.log(`${kept.length} kept as they are (changed on this machine, the live map has not changed since; pull <id> replaces one): ${kept.join(', ')}`);
+  if (ids[0] === '--all') console.log(`${cfg.ids.length - all.length - kept.length - old.length} already up to date, ${all.length} to download`);
   // one resort that fails (an API hiccup, a rate limit while several CI runs pull at once) no longer stops the others
   let failed = [];
   await pool(all.map((id) => () => pull(id, remote[id]).catch((e) => { failed.push(id); console.error(`${id}: not downloaded (${e.message.slice(0, 200)})`); })), 4);
@@ -166,6 +166,11 @@ if (cmd === 'status') {
   }
   console.log(`${all.length - failed.length} resorts downloaded${failed.length ? `, ${failed.length} failed: ${failed.join(', ')}` : ''}`);
   if (failed.length) process.exitCode = 1;
+  // last, so nobody misses it: a check or a copy made from one of these starts from an old map
+  if (old.length) {
+    console.error(`\nWARNING: ${old.length} MAPS HERE ARE NOT TODAY'S LIVE MAPS. They were changed on this machine, so they were not replaced.\nFetch the live map with: node tools/maps_r2.mjs pull ${old.join(' ')}`);
+    process.exitCode = 1;
+  }
 } else {
   console.error('usage: node tools/maps_r2.mjs push <id...> | push --all | pull <id...> | pull --all | status');
   process.exit(1);

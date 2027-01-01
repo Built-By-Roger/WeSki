@@ -46,5 +46,7 @@
   "93257619": "Bellecôte",
   "93257623": "Bellecôte",
   "1367884257": "Bellecôte"
- }
+ },
+ "way_tags": {"25666953": {"aerialway:detachable": "yes"}, "25666944": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "Armoise, Grand Jeu: detachable chairs on the resort's own lift bulletin (Lumiplan, https://bulletinv3.lumiplan.pro/bulletin.php?station=aussois&lang=fr, type DETACHABLE_CHAIRLIFT, read 2026-12-25); no ride time given"
 }

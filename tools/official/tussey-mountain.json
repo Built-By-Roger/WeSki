@@ -1,6 +1,6 @@
 {
- "source": "Tussey Mountain trail map 2019",
- "fetched": "2026-12-14",
+ "source": "the resort's own run list with a level for each run (tusseymountain.com/mountain-stats, read 2026-12-26); Grizzly Glades from the trail map of 2019",
+ "fetched": "2026-12-26",
  "runs": {
   "Chicken Ridge": 1,
   "Deer Run": 0,
@@ -9,13 +9,35 @@
   "Grizzly Glades": 2,
   "Lion's Way": 0,
   "Little Bear": 0,
-  "Lower Shamokin": 1,
+  "Lower Shamokin": 2,
   "Lower Tuscarora": 1,
   "Tower 3 Chute": 1,
   "Upper Shamokin": 2,
   "Upper Tuscarora": 2,
   "Utah": 1,
-  "Winter's Way": 1
+  "Winter's Way": 2,
+  "Be That Guy": 2
  },
- "blue_black": []
+ "blue_black": [],
+ "full_check": "2026-12-26: names and levels compared with the list. The site shows no drawn trail map (its trail map page has a photo), so the lines were not compared. On the list and not on ours: Lone Pine Trail (intermediate) and the terrain parks",
+ "changes": [
+  {
+   "run": "Lower Shamokin",
+   "way": 48779251,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own run list with a level for each run (tusseymountain.com/mountain-stats, read 2026-12-26)",
+   "date": "2026-12-26",
+   "method": "by name: Advanced; made harder"
+  },
+  {
+   "run": "Winter's Way",
+   "way": 539327786,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own run list with a level for each run (tusseymountain.com/mountain-stats, read 2026-12-26)",
+   "date": "2026-12-26",
+   "method": "by name: Intermediate/Advanced, the harder is taken; made harder"
+  }
+ ]
 }

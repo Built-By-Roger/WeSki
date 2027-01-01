@@ -8,7 +8,7 @@
 //  - everything put on the page is translated as it appears: a watcher looks at each new piece
 //    of text and swaps it when it is a known phrase, or matches a known pattern such as
 //    "{0} runs · {1}". Names of runs, lifts and people never match, so they stay as they are.
-import EN, { CODE_ONLY } from './i18n/en.js';
+import EN, { CODE_ONLY, CODE_NAMES } from './i18n/en.js';
 import { prefs } from './store.js';
 
 export const LANGS = [
@@ -73,7 +73,7 @@ function build() {
       }
       const lit = parts.filter((_, i) => i % 2 === 0).join('').length;
       if (lit >= 2) patterns.push({ re: new RegExp(src + '$', 's'), order, tr, lit });
-    } else exact.set(en, tr);
+    } else if (!CODE_NAMES.some(([a, b]) => id >= a && id <= b)) exact.set(en, tr);
   }
   patterns.sort((a, b) => b.lit - a.lit);
 }

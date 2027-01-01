@@ -1,6 +1,6 @@
 {
  "source": "Ski Brule's own trail map (skibrule.com/brule-mountain/trail-map-stats, read 22 Dec 2026)",
- "fetched": "2026-12-22",
+ "fetched": "2026-12-26",
  "runs": {
   "Big Bear": 2,
   "Double Doodle": 3,
@@ -24,5 +24,7 @@
  "map_names": {
   "Bambi and Bunny Plyaground": "Bambi Playground & Bunny"
  },
- "runs_note": "All 16 runs drawn on the resort's map, by its symbols; Double Doodle is the only double diamond. Half Pipe is on our map but not on the resort's, so it stays unlisted at its present level (blue)."
+ "runs_note": "All 16 runs drawn on the resort's map, by its symbols; Double Doodle is the only double diamond. Half Pipe is on our map but not on the resort's, so it stays unlisted at its present level (blue).",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the map once more; all 16 levels are the same and no named run is missing",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way; the reader could not tell The Rapids from the line beside it, which is Half Pipe on ours and is not named on the map (both blue)"
 }

@@ -41,5 +41,13 @@
  ],
  "isolated_notes": {
   "Lehota": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "way_names": {
+  "1095197434": "1",
+  "1095197435": "2",
+  "1237502771": "3",
+  "1095197440": "3",
+  "1237502772": "4"
+ },
+ "way_names_note": "on the resort's own winter map (www.jasenskadolina.sk, jasenska-dolina-zima-mapa-2025.pdf, read 2026-12-26), which gives numbers and no names; two readings, the second blind, agree"
 }

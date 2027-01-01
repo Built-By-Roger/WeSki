@@ -34,5 +34,15 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "lift_unloading": {
+  "48447825": {
+   "at": [
+    7.294334,
+    46.667708
+   ],
+   "end": true,
+   "why": "its only onward run (Trainerlift Piste) starts on the lift's line 45 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

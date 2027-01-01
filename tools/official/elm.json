@@ -2,7 +2,7 @@
  "source": "Sportbahnen Elm piste map 2026-27 (sportbahnenelm.ch/de/winter/pistenplan.html; the same picture is skimap 44999)",
  "fetched": "2026-12-22",
  "runs": {
-  "Brustplangge": 2,
+  "Burstplangge": 2,
   "Mättlistutz": 2,
   "Piste Bischof": 1,
   "Piste Blistock": 2,
@@ -77,5 +77,9 @@
  "keep_live": {
   "20151074357": 2
  },
- "keep_live_note": "20151074357: held at the live rating, so that a rebuild cannot make it easier (easier-at-rebuild.md, 2026-12-23)"
+ "keep_live_note": "20151074357: held at the live rating, so that a rebuild cannot make it easier (easier-at-rebuild.md, 2026-12-23)",
+ "kept_harder": {
+  "way 151074351": "2026-12-24: the live map shows it harder than this file; a short piece of a run that is otherwise at the file's level. No resort source rates this piece by itself and no reason was written down earlier: kept harder, never easier on a guess"
+ },
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map 2026-27 with its list (sportbahnenelm.ch, read 2026-12-26); every level is the same or harder on ours. Blue on the map and harder on ours, as decided earlier: the lower parts of 6 Pleus and 7 Burstplangge, and the valley end of 1 Steinibach. The emergency number is in src/emergency.json"
 }

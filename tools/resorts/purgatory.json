@@ -54,12 +54,16 @@
  "way_names": {
   "52172071": "Upper BD&M",
   "52172075": "Lower BD&M",
-  "378472000": "Legends Bypass"
+  "378472000": "Legends Bypass",
+  "1376897647": "Horns",
+  "378472001": "Upper Bull Run"
  },
  "way_names_notes": {
   "52172071": "2026-12-22 (#487): OpenStreetMap's blue BD&M Expressway piece from the top of Legends Express to the junction below Grizzly's top is the map's Upper BD&M (blue); from the resort's 2026-27 winter trail map (purgatory.ski Purgatory_Winter26-27_TrailMap_Website.pdf, made 2026-11-17, the same file as skimap.org map 48835), NAIP aerial photos and the 1 m lidar terrain",
   "52172075": "2026-12-22 (#487): OpenStreetMap's green BD&M Expressway piece from Grizzly's top onward is the map's Lower BD&M (green line; the map's directions say 'from the top of Lifts 5 or 8, follow (green) BD&M'); from the resort's 2026-27 winter trail map (purgatory.ski Purgatory_Winter26-27_TrailMap_Website.pdf, made 2026-11-17, the same file as skimap.org map 48835), NAIP aerial photos and the 1 m lidar terrain",
-  "378472000": "2026-12-22 (#487): the unnamed blue piece that ends on Legends by the bottom of Legends Express is where the map prints Legends Bypass (blue); from the resort's 2026-27 winter trail map (purgatory.ski Purgatory_Winter26-27_TrailMap_Website.pdf, made 2026-11-17, the same file as skimap.org map 48835), NAIP aerial photos and the 1 m lidar terrain"
+  "378472000": "2026-12-22 (#487): the unnamed blue piece that ends on Legends by the bottom of Legends Express is where the map prints Legends Bypass (blue); from the resort's 2026-27 winter trail map (purgatory.ski Purgatory_Winter26-27_TrailMap_Website.pdf, made 2026-11-17, the same file as skimap.org map 48835), NAIP aerial photos and the 1 m lidar terrain",
+  "1376897647": "2026-12-25 (#837): OpenStreetMap writes Horbs; the resort's 2026-27 map prints Horns",
+  "378472001": "2026-12-25 (#837): the resort's 2026-27 map and its list call this piece Upper Bull Run"
  },
  "way_tags": {
   "52042186": {

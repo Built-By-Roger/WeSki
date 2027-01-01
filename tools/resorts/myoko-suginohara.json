@@ -30,11 +30,50 @@
   "skimap": "1513",
   "web": "https://www.princehotels.co.jp/ski/myoko/"
  },
+ "way_pts": {
+  "455516952": {
+   "pts": [
+    [138.126865, 36.867973],
+    [138.126313, 36.867591],
+    [138.12594, 36.867312],
+    [138.125773, 36.867047],
+    [138.125873, 36.866717],
+    [138.126064, 36.866366],
+    [138.126721, 36.865338],
+    [138.126863, 36.865082],
+    [138.126874, 36.865013],
+    [138.126867, 36.864726],
+    [138.126754, 36.864421],
+    [138.126626, 36.864282],
+    [138.126402, 36.864146],
+    [138.125743, 36.863847],
+    [138.124376, 36.863411]
+   ],
+   "len": 686,
+   "why": "Aerial photo (GSI, 2017): the line lay on the tree edge beside its cut; moved to the middle of the cut, 2026-12-27"
+  },
+  "1353757276": {
+   "pts": [
+    [138.123655, 36.867057],
+    [138.123929, 36.866148],
+    [138.124171, 36.86568],
+    [138.124483, 36.865214],
+    [138.124853, 36.864795],
+    [138.125202, 36.86443],
+    [138.125558, 36.864101],
+    [138.125743, 36.863847]
+   ],
+   "len": 404,
+   "why": "Aerial photo (GSI, 2017): the line lay on the tree edge beside its cut; moved to the middle of the cut, 2026-12-27"
+  }
+ },
  "area_name": "妙高杉ノ原スキー場",
  "area_buffer": 300,
  "terrain_source": "GSI Japan 5 m DEM (other 100%)",
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_tags": {"455516962": {"aerialway:detachable": "yes"}, "455516963": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "三田原第3高速リフト, 三田原第2高速リフト: the name is the only sign that these chairs are high-speed (高速); no resort page read that says so, and no ride time found (2026-12-25)"
 }

@@ -1,6 +1,6 @@
 {
- "source": "Mt. Abram winter trail map on mtabram.com (image uploaded 2025-12, the newest; read 2026-12-20): trail labels with the key's symbols (green circle, blue square, black diamond, double black diamond); unlabelled lines take their line colour",
- "fetched": "2026-12-20",
+ "source": "Mt. Abram winter trail map on mtabram.com (image uploaded 2025-12, the newest; read 2026-12-20): trail labels with the key's symbols (green circle, blue square, black diamond, double black diamond); unlabelled lines take their line colour; compared 2026-12-24 with the trail list on Mt. Abram's own Mountain Report page (www.mtabram.com/winter/mountain-report/, 45 trails)",
+ "fetched": "2026-12-24",
  "runs": {
   "Boris Badenov": 2,
   "Bullwinkle": 1,
@@ -34,7 +34,7 @@
   "Upper Fractured Fairy Tales": 2,
   "Lower Fractured Fairy Tales": 2,
   "The Cliff": 3,
-  "The Zone": 2,
+  "The Zone": 3,
   "Zephyr": 2,
   "Lower Zephyr": 2,
   "Snidely Whiplash": 2,
@@ -108,6 +108,15 @@
  "changes": [
   {
    "run": "The Zone",
+   "way": 474414821,
+   "from": 2,
+   "to": 3,
+   "source": "the trail list on Mt. Abram's own Mountain Report page (www.mtabram.com/winter/mountain-report/, 45 trails), read 2026-12-24: Expert; the resort's printed map shows it one level easier: the harder counts",
+   "date": "2026-12-24",
+   "method": "list"
+  },
+  {
+   "run": "The Zone",
    "from": 3,
    "to": 2,
    "source": "Mt. Abram winter trail map on mtabram.com (image uploaded 2025-12, the newest; read 2026-12-20): labelled with one black diamond (Advanced); the map keeps the double diamond for Rocky's Woods and Snidely's Woods",
@@ -148,5 +157,6 @@
     "date": "2026-12-20"
    }
   }
- ]
+ ],
+ "list_check": "2026-12-24: every shown run compared with the trail list on Mt. Abram's own Mountain Report page (www.mtabram.com/winter/mountain-report/, 45 trails). Result: 45 trails; The Zone raised."
 }

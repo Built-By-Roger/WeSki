@@ -3,15 +3,18 @@
  "name": "Schönried - Saanenmöser - Zweisimmen - St. Stephan",
  "trail_map": {
   "season": null,
-  "year": null,
-  "source": null,
-  "url": null,
+  "year": 1920,
+  "source": "Bergbahnen Destination Gstaad AG's own site (bergbahnen-gstaad.ch; Egglistrasse 43, Gstaad; linked from gstaad.ch's 'Pistenbericht'): (1) the live 'Betriebsdaten der Bergbahnen' on https://bergbahnen-gstaad.ch/live-info, whose 'Gstaad' details block is loaded from the same page (live-info?content=58",
+  "url": "https://bergbahnen-gstaad.ch/winter/informationen/pistenplan",
   "skimap_area": null,
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2026-12-26"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "source": "Bergbahnen Destination Gstaad AG's own site (bergbahnen-gstaad.ch; Egglistrasse 43, Gstaad; linked from gstaad.ch's 'Pistenbericht'): (1) the live 'Betriebsdaten der Bergbahnen' on https://bergbahnen-gstaad.ch/live-info, whose 'Gstaad' details block is loaded from the same page (live-info?content=58",
+  "fetched": "2026-12-22"
+ },
  "osm": {
   "built": "2026-12-13"
  },
@@ -23,8 +26,8 @@
   "source": "swiss"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zx.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

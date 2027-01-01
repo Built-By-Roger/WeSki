@@ -40,5 +40,9 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
- }
+ },
+ "way_names": {
+  "256918879": "Rope 5"
+ },
+ "way_names_note": "ROPE 5 as printed on the trail map of December 2025 (skipineknob.com, read 2026-12-26)"
 }

@@ -1,5 +1,6 @@
 """Tests for tools/check_easier.py: python3 -m unittest discover -s tools -p 'test_*.py'"""
 import os, sys, unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import check_easier as ce  # noqa: E402
@@ -161,6 +162,24 @@ class AgainstTheLiveMap(unittest.TestCase):
 
     def test_a_way_looked_at_by_hand_is_allowed(self):
         self.assertEqual(self.easier([run("A", 1, 1, 2)], [run("A", 1, 0, 1)], ok=("1",)), [])
+
+    def test_sign_and_level_that_do_not_belong_together(self):
+        def apart(*trails, scheme="jp"):
+            return [t[1] for t in ce.signs_apart(dict(a_map(*trails), scheme=scheme))]
+        right = [run("A", 1, 0, 0), run("B", 2, 0, 1), run("C", 3, 1, 2), run("D", 4, 2, 3), run("E", 5, 3, 4)]
+        self.assertEqual(apart(*right), [])
+        self.assertEqual(apart(run("tree run", 6, 3, 3)), [])                           # a black kept at the expert level
+        self.assertEqual(apart(run("S1", 7, 1, 3), run("F", 8, 1, 1), run("G", 9, 2, 4)), [7, 8, 9])
+        self.assertEqual(apart(run("S1", 7, 1, 3, hide="x")), [])
+        self.assertEqual(apart(run("S1", 7, 1, 3), scheme="us"), [])
+
+    def test_push_stops_on_sign_and_level_apart(self):
+        good, bad = (dict(a_map(run("S1", 7, 1, c)), scheme="jp") for c in (2, 3))
+        with mock.patch.object(ce, "fetch", lambda site, rid: good if site == ce.LIVE else bad), \
+                mock.patch.object(ce.o, "load", lambda rid: None):
+            lines, n = ce.one("push", "x", False, [])
+        self.assertEqual(n, 1)
+        self.assertIn("S1 (7): drawn black", lines[0])
 
     def test_named_runs_that_are_gone_are_listed(self):
         live = a_map(run("A", 1, 1, 2), run("B", 2, 1, 2), run("C", 3, 1, 2, hide="x"), run(None, 4, 1, 2))

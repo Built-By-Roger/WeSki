@@ -4,11 +4,11 @@
  "trail_map": {
   "season": null,
   "year": 2026,
-  "source": "Norn Minakami course map 2026 (skimap.org 46492): legend colours (green beginner, red intermediate, black advanced); C and E have a red upper and green lower part",
-  "url": null,
+  "source": "the resort's own course page and map",
+  "url": "https://norn.co.jp/winter/gerande/",
   "skimap_area": "1457",
   "skimap_map": "46492",
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-27"
  },
  "feed": [],
  "ratings": {
@@ -22,12 +22,12 @@
   "source": "GSI Japan 5 m DEM (other 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-28",
   "source": "gsi"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-27",
+  "note": "Full check (#837): nothing changed. See tools/bulk/full-checks-world-4.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

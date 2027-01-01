@@ -12,8 +12,8 @@
  },
  "feed": [],
  "ratings": {
-  "source": "Mount Washington Alpine 2024-25 trail map (skimap.org map 30655, the resort's own map; the same map, alpine-2025-trail-map.pdf made 2024-12-05, is still the one on mountwashington.ca/the-mountain/maps-guides, read 2026-12-22, including its Outback inset)",
-  "fetched": "2026-12-22"
+  "source": "Mount Washington Alpine 2024-25 trail map (skimap.org map 30655, the resort's own map; the same map, alpine-2025-trail-map.pdf made 2024-12-05, is still the one on mountwashington.ca/the-mountain/maps-guides, read 2026-12-22, including its Outback inset); compared 2026-12-24 with the trail list on Mount Washington's own site (www.mountwashington.ca/the-mountain/snow-report/)",
+  "fetched": "2026-12-24"
  },
  "osm": {
   "built": "2026-12-22"
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": "2026-12-22",
-  "note": "docs/MOUNTAIN_CHECKLIST.md row"
+  "date": "2026-12-24",
+  "note": "Levels compared run by run with the trail list on Mount Washington's own site (www.mountwashington.ca/the-mountain/snow-report/): East Spring Road raised, three marks off. docs/MOUNTAIN_CHECKLIST.md row"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

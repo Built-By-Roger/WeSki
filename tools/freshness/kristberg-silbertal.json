@@ -2,18 +2,18 @@
  "id": "kristberg-silbertal",
  "name": "Kristberg-Silbertal",
  "trail_map": {
-  "season": null,
+  "season": "2025-26",
   "year": null,
-  "source": "https://winter.intermaps.com/kristberg/data (fetched 2026-12-15) interactive map data: piste number, name and difficulty (easy blue, medium red, difficult black, ski routes); one name over runs of two colours takes the harder",
+  "source": "Kristberg winter map 2025/26 (the resort's folder, skimap.org 41517): 1 Lang Ried red, 2 Sattel- und Kristbergabfahrt blue, 3 ski route to the valley, 4 Skiroute Sattel, 5 Silbis Winterwelt blue. Read twice, the second time by a reader given only the picture",
   "url": null,
   "skimap_area": "2724",
-  "skimap_map": null,
-  "read_on": "2026-12-15"
+  "skimap_map": "41517",
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "https://winter.intermaps.com/kristberg/data (fetched 2026-12-15) interactive map data: piste number, name and difficulty (easy blue, medium red, difficult black, ski routes); one name over runs of two colours takes the harder",
-  "fetched": "2026-12-15"
+  "source": "Kristberg winter map 2025/26 (the resort's folder, skimap.org 41517): 1 Lang Ried red, 2 Sattel- und Kristbergabfahrt blue, 3 ski route to the valley, 4 Skiroute Sattel, 5 Silbis Winterwelt blue. Read twice, the second time by a reader given only the picture",
+  "fetched": "2026-12-22"
  },
  "osm": {
   "built": "2026-12-13"
@@ -22,12 +22,12 @@
   "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-28",
   "source": "at"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-27",
+  "note": "Partly checked (#837): no open map or list with levels could be read on 2026-12-27; the levels stay as read before. See tools/bulk/full-checks-zzb.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

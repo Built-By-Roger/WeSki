@@ -36,5 +36,15 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "lift_unloading": {
+  "198773526": {
+   "at": [
+    14.604934,
+    47.088627
+   ],
+   "end": true,
+   "why": "its onward runs (run 198773535, run 1071705084, Buckelpiste 2) all start on the lift's line 49 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

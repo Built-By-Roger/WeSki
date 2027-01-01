@@ -105,5 +105,23 @@
   "Millennium": "spelled Millenium in OpenStreetMap",
   "Santa Fe Express High-Speed Quad": "Santa Fe Express in OpenStreetMap"
  },
- "runs_note": "Re-read 2026-12-22 against the 2025 Niehues map (skimap.org 38250) with a second independent read: every stored rating agrees. Richards Run is the map's Richard's Run. Lehigh's Lane and Mitre are OpenStreetMap lines without a label on the map; they stay drawn, unrated and marked as not on the resort's list, until a second source settles them. Snows is the lower part of the map's 'POPE SNOWS' label. Central Park, Cornice, Gody's Glade, North Burn, Pine Flats, Sunset Bowl and Sunset Glade have no line in OpenStreetMap."
+ "runs_note": "Re-read 2026-12-22 against the 2025 Niehues map (skimap.org 38250) with a second independent read: every stored rating agrees. Richards Run is the map's Richard's Run. Lehigh's Lane and Mitre are OpenStreetMap lines without a label on the map; they stay drawn, unrated and marked as not on the resort's list, until a second source settles them. Snows is the lower part of the map's 'POPE SNOWS' label. Central Park, Cornice, Gody's Glade, North Burn, Pine Flats, Sunset Bowl and Sunset Glade have no line in OpenStreetMap.",
+ "way_ratings": {
+  "1503344935": 0
+ },
+ "changes": [
+  {
+   "run": "",
+   "way": "1503344935",
+   "from": 0,
+   "to": 0,
+   "source": "the resort's trail map PDF (www.skisantafe.com), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
+  }
+ ],
+ "way_ratings_note": "1503344935: the outer green line of Adventure Land.",
+ "unconfirmed": {
+  "93272868": "not drawn on the resort's trail map (read 2026-12-24); kept as a guess"
+ }
 }

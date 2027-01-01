@@ -3,17 +3,17 @@
  "name": "Ski Saariselkä, Laskuttelukeskus Ski & Sport Resort Saariselkä",
  "trail_map": {
   "season": null,
-  "year": null,
-  "source": "skimap.org trail map",
-  "url": null,
+  "year": 2025,
+  "source": "Ski Saariselkä slope list and slope map 2025 (skisaariselka.com/slopes/), compared run by run 2026-12-23: numbered slopes with a level; all agree or ours is harder. First read from: skimap.org trail map",
+  "url": "https://skisaariselka.com/wp-content/uploads/2025/02/saariselka-slope-map-25-nettikayttoon.jpg",
   "skimap_area": "14539",
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "skimap.org trail map",
-  "fetched": "2026-12-15"
+  "source": "Ski Saariselkä slope list and slope map 2025 (skisaariselka.com/slopes/), compared run by run 2026-12-23: numbered slopes with a level; all agree or ours is harder. First read from: skimap.org trail map",
+  "fetched": "2026-12-23"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zn.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

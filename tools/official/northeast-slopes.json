@@ -1,8 +1,8 @@
 {
- "source": "Northeast Slopes trail map 2018",
- "fetched": "2026-12-14",
+ "source": "the hill's own trail map (northeastslopes.org, file Northeast-Slopes-Trail-Map.pdf, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
-  "Easy Street": 0,
+  "EZ Street": 0,
   "Holland's Tunnel": 1,
   "Jug Handle": 0,
   "Lower Powerline": 1,
@@ -17,5 +17,7 @@
   "Upper Powerline": 1,
   "Waterfall": 1
  },
- "blue_black": []
+ "blue_black": [],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every line placed the same way and every level the same",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the map. The last 45 m of our Sunny Side (5 degrees) lie where the map writes The Sluice in black letters, without a line or a sign; they stay blue, because Holland's Tunnel and Sunny Side have no other way out"
 }

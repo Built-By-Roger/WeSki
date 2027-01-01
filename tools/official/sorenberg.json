@@ -45,9 +45,12 @@
   "137681412": 2,
   "1427314896": 2,
   "1427314897": 2,
-  "784508733": 2
+  "784508733": 2,
+  "784508745": 1,
+  "462788336": 1,
+  "20462788336": 2
  },
- "way_ratings_note": "2026-12-22, by position on the 2026-27 plan and by name in the report. The unnamed pieces from the Habchegg lift top down to Sörenberg-Platz are 'Verbindung Sörenberg Platz', red in both sources (blue in OpenStreetMap). The unnamed pieces from the Steinetli lift past Schwand to Schönenboden are 'Verbindung Rothorn', blue in both (green in OpenStreetMap; the resort has no green runs).",
+ "way_ratings_note": "2026-12-22, by position on the 2026-27 plan and by name in the report. The unnamed pieces from the Habchegg lift top down to Sörenberg-Platz are 'Verbindung Sörenberg Platz', red in both sources (blue in OpenStreetMap). The unnamed pieces from the Steinetli lift past Schwand to Schönenboden are 'Verbindung Rothorn', blue in both (green in OpenStreetMap; the resort has no green runs). 2026-12-24, by place on the 2026-27 plan, two readers: 784508745 is 4b, blue (it leaves 20, crosses the Hinter Schwarzenegg lift and meets the end of red 5), so no longer a guess. Our terrain shows 30 degrees in its first 30 m. 2026-12-26: the lower 473 m of 462788336, which stood as blue 11c, are 11 on the plan, red; the line is cut where 10 comes in.",
  "hide": {
   "Rischli-Brunnenboden": {
    "reason": "closed: the Rischli-Brunnenboden T-bar no longer runs, and the resort's 2026-27 plan and live report show neither the lift nor its slope",
@@ -90,10 +93,25 @@
   "Hundsknubel",
   "Skilift Ochsenweid"
  ],
- "lifts_explained": {
-  "Steinetli": "the four-seat chair to Hinter Schwarzenegg (48554861), named only 'Lift' in OpenStreetMap: rename at the rebuild"
- },
  "notes": [
   "2026-12-22 hand check (map rebuilt 2026-12-22): every numbered run agrees with the plan and the report. Harder at the rebuild: the link down to Sörenberg-Platz (blue to red) and the link towards the Rothorn cable car (green to blue). Nothing is easier. The slopes around the Rossweid drag lifts that OpenStreetMap has red (49023744, 784508747) stay red, although the report's Rossweidli is blue: they have no name to match. 11b is on neither the plan nor the report, but the report leaves out 11 and 11c too, so only one source speaks against it: kept, red. Most runs have no name on our map: the plan's numbers can be given to them at the rebuild (way_names)."
- ]
+ ],
+ "changes": [
+  {
+   "run": "11",
+   "way": "20462788336",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own 2026-27 piste plan (www.soerenberg.ch, Pistenplan_Soerenberg_2026-27_komprimiert.pdf, read 2026-12-26): below the junction with 10 the line is 11, red",
+   "date": "2026-12-26",
+   "method": "read twice, the second time blind; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 462788336 is blue 11c down to 10 and red 11 below, sure; the numbers as named here",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own 2026-27 piste plan (www.soerenberg.ch, Pistenplan_Soerenberg_2026-27_komprimiert.pdf, read 2026-12-26). The lower part of 11c is red 11 now. Rescue number: on the plan"
 }

@@ -34,5 +34,30 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "430495148": "ダイナミックコース",
+  "430495147": "パノラマコース",
+  "1374632796": "クリスタルコース",
+  "256401230": "マイルドコース",
+  "1374632794": "マイルドコース",
+  "506737545": "マイルドコース",
+  "506737544": "ロマンスコース",
+  "506737547": "ロマンスコース",
+  "506737548": "ファミリーコース",
+  "506737549": "ファミリーコース"
+ },
+ "way_names_note": "the resort's course map 2026 and list (https://www.fujino-yagai-sports.jp/winter/trailmaps), read 2026-12-27",
+ "way_tags": {
+  "282843179": {
+   "aerialway:occupancy": "2"
+  },
+  "282843247": {
+   "aerialway:occupancy": "2"
+  },
+  "256401231": {
+   "aerialway:occupancy": "2"
+  }
+ },
+ "way_tags_note": "seats: ペアリフト and ロマンスリフト (pair) on the same map"
 }

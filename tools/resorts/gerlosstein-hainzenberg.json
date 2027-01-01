@@ -43,5 +43,7 @@
  ],
  "isolated_notes": {
   "Magic carpet": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "two_way_lifts": ["76424905"],
+ "two_way_lifts_note": "zillertalarena.com, winter prices: 'Gerlossteinbahn, Hainzenberg: Berg & Talfahrt'; read 2026-12-24"
 }

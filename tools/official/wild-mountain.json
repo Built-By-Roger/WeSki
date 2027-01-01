@@ -1,23 +1,38 @@
 {
- "source": "Wild Mountain snow report, run list (www.wildmountain.com/mountain-info/snow-report), compared run by run 2026-12-23: every run both name agrees. First read from: Wild Mountain trail map 2025 (skimap 46036)",
- "fetched": "2026-12-23",
+ "source": "the resort's own snow report with a level for each run (read 2026-12-26); and the resort's own trail map of 2024 (www.wildmountain.com, file trail_map_small_2024.jpg, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Broadway": 1,
   "Challenger": 2,
   "Competition": 2,
   "Dandy": 0,
-  "Eago Alley": 2,
-  "Express Way": 1,
+  "Ego Alley": 2,
+  "Expressway": 1,
   "Lower Easy Rider": 0,
   "Lower Sunshine": 1,
   "Moonshine": 1,
   "North Wild": 2,
   "Northern Route": 0,
-  "South Wild": 2,
+  "Mad Cow": 2,
   "The Wall": 3,
   "Upper Easy Rider": 0,
   "Upper Sunshine": 1,
-  "You Asked For It": 2
+  "You Asked For It": 2,
+  "Bear": 2
  },
- "blue_black": []
+ "blue_black": [],
+ "changes": [
+  {
+   "run": "Bear (was the first 110 m of Moonshine)",
+   "way": 503901874,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own trail map of 2024 (www.wildmountain.com, file trail_map_small_2024.jpg, read 2026-12-26)",
+   "date": "2026-12-26",
+   "method": "map, by place; made harder",
+   "first_read_by": "helper given only the map and a plan without names or ratings"
+  }
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every line placed the same way except three. The line between Chairs 2 and 3 is Mad Cow, not South Wild; our North Wild may be South Wild (all four black); the first 110 m of our Moonshine are the top of Bear, black, because the map starts Moonshine only at Chair 4",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with map and snow report. Printed there and not on ours: the lower part of Bear (black), Chicken Ridge (blue), The Ridge and Sunshine Cutoff (green); Quarter Rabbit is a terrain park on the map"
 }

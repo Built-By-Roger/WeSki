@@ -5,10 +5,10 @@
   "season": null,
   "year": 2026,
   "source": "Glencoe Mountain's own piste map (glencoemountain.co.uk, A4-PisteMapdownload.pdf, October 2026): named key with a colour per run, read by eye 2026-12-22, second reading agrees",
-  "url": null,
+  "url": "https://www.glencoemountain.co.uk/wp-content/uploads/2026/11/A4-PisteMapdownload.pdf",
   "skimap_area": "1050",
   "skimap_map": null,
-  "read_on": "2026-12-22"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zi.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

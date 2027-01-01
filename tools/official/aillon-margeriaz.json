@@ -34,7 +34,10 @@
   "Les Gelinottes": "Les Gélinottes"
  },
  "map_names_note": "OpenStreetMap spells these differently (map name: the resort's name)",
- "open": [
-  "L'Échappade (two pieces along the ridge between Le Golet and Le Roc de Balme, blue on our map) is not in the resort's list, and its plan shows only a walking path there (Sentier panoramique). To decide with the next rebuild: hide it, or keep it as the way along the ridge."
- ]
+ "left_untraced": [
+  "Le Chemin du Berger"
+ ],
+ "left_untraced_note": "Blue, from the top of La Bergerie to the top of L'Alpage; not in OpenStreetMap.",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: the ridge from Le Golet to Le Roc de Balme is a footpath; from there to the top of La Bergerie the blue Le Chamois is drawn, right beside the footpath, and our line is probably the piste, because it joins the runs; Le Chemin du Berger is not on ours",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own opening list with its piste plan (reservation.chamberymontagnes.com/pistes-iframe.html, state of 26 Dec 2026 15:49, plan_HD_nov_2022.png, read 2026-12-26); every level is the same. Hidden: the upper part of L'Échappade. Not on ours: Le Chemin du Berger"
 }

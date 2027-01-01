@@ -26,6 +26,13 @@ class EasierAtRebuild(unittest.TestCase):
         self.assertEqual(kinds(run(name="Rossa"), {"runs": {"Rossa": 1}, "way_ratings": {"1": 2}}), [])
         self.assertEqual(kinds(run(name="Rossa"), {"way_ratings": {"1": 1}, "keep_live": {"1": 2}}), [])
 
+    def test_a_harder_level_kept_under_the_resorts_colour_holds_the_run(self):
+        off = {"runs": {"Trees": 3}}
+        black = run(name="Trees", d=3, c=3)
+        self.assertEqual(kinds(black, off), ["easier"])
+        self.assertEqual(kinds(black, {**off, "way_levels": {"1": 3}}), [])
+        self.assertEqual(kinds(run(name="Trees", d=3, c=4), {**off, "way_levels": {"1": 3}}), ["easier"])   # its colour is
+
     def test_a_number_counts_only_where_the_live_rating_came_from_a_list(self):
         self.assertEqual(kinds(run(ref="7"), {"numbers": {"7": 1}}), [])
         self.assertEqual(kinds(run(ref="7", ok=True), {"numbers": {"7": 1}}), ["number only"])

@@ -1,6 +1,6 @@
 {
- "source": "Bergbahnen Brigels Waltensburg Andiast piste report on SISControl (siscontrol.ch/report/brigels, embedded in brigels-bergbahnen.ch/offene-anlagen, rendered in headless Chromium on 2026-12-22): piste number, name and difficulty icon (leicht, mittel, schwer); valley runs 1 and 20 carry no difficulty there and are red on the resort's panorama map (brigels-bergbahnen.ch/panoramakarte, nurplan.jpg of 2025-09)",
- "fetched": "2026-12-22",
+ "source": "the resort's own panorama map (https://www.brigels-bergbahnen.ch/sites/default/files/2025-09/nurplan.jpg, on https://www.brigels-bergbahnen.ch/panoramakarte, read 2026-12-27 01:17 UTC), with number and colour of every run. The names come from the resort's piste report of 2026-12-22 on siscontrol.ch, a host without a robots.txt we can read, so it is not opened again",
+ "fetched": "2026-12-27",
  "runs": {
   "Alp Dado": 2,
   "Anfängerpiste Curtginet": 1,
@@ -60,5 +60,6 @@
     "the resort's lift report (brigels-bergbahnen.ch/offene-anlagen), read 2026-12-22: the chair is not on it"
    ]
   }
- }
+ },
+ "full_check": "2026-12-27: levels, lines and lifts compared with the resort's own panorama map. Every numbered run has the map's colour on ours, but for Parli (22 on the report): blue on the map, red on the report of 2026-12-22; the harder stays. The Cauma chair is closed this winter. Rescue number: on the map and on every page of the site"
 }

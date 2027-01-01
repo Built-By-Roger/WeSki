@@ -1,13 +1,19 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-15",
+ "source": "the resort's own interactive map (slotwinyarena.pl: background picture and its lines, numbers and colours, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
-  "2a": 1,
-  "2b": 1,
+  "2B": 1,
+  "3": 1,
   "5": 1,
   "6": 1,
-  "7": 0
+  "7": 0,
+  "1A": 2,
+  "1B": 2,
+  "4A": 1,
+  "4B": 1,
+  "2 - Trasa Dookoła Świata": 1
  },
  "scheme": "colour",
- "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (no site of the resort found that answers); the ratings stay as they are"
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and every level the same; 1472095649, on the other side of the carpet, has no line of its own beside 4A",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own interactive map (slotwinyarena.pl: background picture and its lines, numbers and colours, read 2026-12-26); every level is the same. Our 3 was the resort's red 1B, its own 3 is a blue run. 2 - Trasa Dookoła Świata is 2A above and 2C below. 1472095645 and 1472095646 (red, 119 and 65 m, on the other side of the Słotwiny chair) are not drawn"
 }

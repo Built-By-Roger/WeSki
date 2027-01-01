@@ -1,0 +1,38 @@
+{
+ "source": "the resort's own page www.megahira.co.jp/ski/map/ (map and typed list), read 2026-12-24; robots.txt answers 404",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "451787830": 2,
+  "451787831": 2,
+  "451787839": 0,
+  "451787840": 0,
+  "451787842": 2,
+  "451787829": 3,
+  "451787832": 2,
+  "451787833": 0,
+  "451787838": 3,
+  "451787843": 0,
+  "20451787840": 0,
+  "20451787839": 0,
+  "20451787832": 2,
+  "20451787830": 3,
+  "40451787830": 2
+ },
+ "way_ratings_note": "by place on a true plan; two readers, the second blind; the live map agrees with every colour on the map",
+ "runs_note": "451787830 and 451787831 (Center 2300 Top, up to 19 degrees) stay red: the typed list gives 上級/中級 for the whole course, but the map's own panel for exactly this piece shows intermediate. The Sky course (upper part of 451787832) is typed for all levels and drawn red. Missing on our map: the Sky and Family lifts and the Family slope; the Challenge lift is 817 m at the resort, ours 570 m",
+ "changes": [
+  {
+   "run": "ダウンヒルコース (48 m below the join with 451787829)",
+   "way": "20451787830",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's course map and list (https://www.megahira.co.jp/ski/map/)",
+   "date": "2026-12-27",
+   "method": "harder: the black of the map runs on a short way past the join, two readings"
+  }
+ ],
+ "source_check": "2026-12-27: every line compared with the map and the list",
+ "second_reading": "2026-12-27: a second AI reader who saw the map and a plain plan of our lines, without our names or levels"
+}

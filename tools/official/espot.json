@@ -25,5 +25,7 @@
   "la Rampa": 2,
   "la Solana": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: the chairlift la Bassa is not on the map; the five other lifts, Bruseres, La Solana and Estadi placed the same way",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own winter map 2027 (pirineu365.cat, planol_hivern_Espot_2027_AAFF.pdf, read 2026-12-26); every level is the same. Hidden: the chairlift la Bassa. The map prints the rescue number, see src/emergency.json"
 }

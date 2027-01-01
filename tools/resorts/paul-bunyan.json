@@ -40,5 +40,10 @@
  },
  "drop_ways": {
   "1251391828": "Tubing Tow: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released"
- }
+ },
+ "way_names": {
+  "1255111889": "Widow Maker",
+  "1251391823": "T-Bar"
+ },
+ "way_names_note": "as printed on the ski hill's own trail map in its page (skipaulbunyan.com, read 2026-12-26)"
 }

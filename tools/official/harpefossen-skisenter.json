@@ -2,7 +2,18 @@
  "source": "the resort's trail map HFS_loypekart_201121.pdf on www.harpefossen.no/skisenter/loyper-og-heiser/, read 2026-12-23; robots.txt open (delay 10)",
  "fetched": "2026-12-23",
  "scheme": "colour",
- "runs": {},
+ "runs": {
+  "Kristianløypa": 2,
+  "Olaløypa": 4,
+  "Turistløypa": 1,
+  "Botnaløypa": 3,
+  "Utforløypa": 2,
+  "Høgebakkløypa": 1,
+  "Bjønnasletta": 0,
+  "Bjønnaløypa": 2,
+  "Kjenndalsløypa": 1,
+  "Furehogløypa": 1
+ },
  "way_ratings": {
   "1119393828": 0,
   "618486468": 2,
@@ -11,20 +22,51 @@
   "1119393839": 1,
   "1119393840": 1,
   "1119393842": 1,
-  "1119393843": 2,
+  "1119393843": 1,
   "1119393844": 2,
   "1119393845": 0,
   "1119393847": 1,
   "1119393848": 1,
   "1119393849": 3,
   "1119393850": 2,
-  "1119393851": 2,
+  "1119393851": 4,
   "1119393852": 3,
-  "1119393853": 2
+  "1119393853": 2,
+  "21119393843": 2
  },
- "way_ratings_note": "By number on the map: 1119393839, 40, 42 and 38 are 10 Høgebakkløypa (blue); 1119393848 is 5 Turistløypa (blue); 1119393850 is 3 Kristianløypa (red); 1119393851 is 4 Olaløypa (red, not groomed); 1119393852 is 6 Botnaløypa (black); 1119393853 is 7 Utforløypa (red); 1119393845 and 36 are 11 Bjønnasletta (green); 1119393847 is 13 Kjenndalsløypa (blue); 618486468 and 1119393844 are 12 Bjønnaløypa (red). 1119393843 is 9 Furehogløypa (blue) only down to where 12 joins it. Below that the map draws run 12, red, to the lift at Furehogane. One line has one colour, so the whole of it is red until it is split at a rebuild.",
+ "way_ratings_note": "By number on the map: 1119393839, 40, 42 and 38 are 10 Høgebakkløypa (blue); 1119393848 is 5 Turistløypa (blue); 1119393850 is 3 Kristianløypa (red); 1119393851 is 4 Olaløypa (red, not groomed); 1119393852 is 6 Botnaløypa (black); 1119393853 is 7 Utforløypa (red); 1119393845 and 36 are 11 Bjønnasletta (green); 1119393847 is 13 Kjenndalsløypa (blue); 618486468 and 1119393844 are 12 Bjønnaløypa (red). 1119393843 is 9 Furehogløypa (blue) only down to where 12 joins it. Below that the map draws run 12, red, to the lift at Furehogane; the line is split there since 2026-12-26. 1119393851 (4 Olaløypa) is drawn dashed, Upreparert: ungroomed, so it is a ski route.",
  "changes": [
-  "1119393843: blue to red"
+  "1119393843: blue to red",
+  {
+   "run": "Furehogløypa",
+   "way": "1119393843",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own map (www.harpefossen.no, HFS_loypekart_201121.pdf, read 2026-12-26): the number 9 stands on this line, blue",
+   "date": "2026-12-26",
+   "method": "read twice, the second time blind; the red part below is split off",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "Olaløypa",
+   "way": "1119393851",
+   "from": 2,
+   "to": 4,
+   "source": "the resort's own map (www.harpefossen.no, HFS_loypekart_201121.pdf, read 2026-12-26): 4 is dashed red, Upreparert (not groomed)",
+   "date": "2026-12-26",
+   "method": "read twice, the second time blind; made harder",
+   "second_read": {
+    "to": 4,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
  ],
- "not_on_map_note": "8 Fosseholtløypa (red, not groomed), the terrain park 1 and the play area 2 are not on our map."
+ "not_on_map_note": "8 Fosseholtløypa (red, not groomed), the terrain park 1 and the play area 2 are not on our map.",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every name as here, all sure, and the change from 9 to 12 at the same place; the link 1119393849 not found",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own map (www.harpefossen.no, HFS_loypekart_201121.pdf, read 2026-12-26). 9 is blue above 12 now and 4 is a ski route. Not on ours: 8 Fosseholtløypa, 1 and 2. The contact page names the patrol leader with a private number; not used"
 }

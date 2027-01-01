@@ -2,18 +2,18 @@
  "id": "domobianca",
  "name": "Domobianca",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": null,
-  "source": "resort map (skimap.org)",
-  "url": null,
+  "source": "Domobianca's own map 2026-27 (www.domobianca365.it/wp-content/uploads/2026/11/Cartina-Invernale-DOMOBIANCA-2026-27.jpg) with its legend, and the typed list with levels on its map page, both read 2026-12-25; first read from an older resort map (skimap.org)",
+  "url": "https://www.domobianca365.it/wp-content/uploads/2026/11/Cartina-Invernale-DOMOBIANCA-2026-27.jpg",
   "skimap_area": "4399",
   "skimap_map": null,
-  "read_on": "2026-12-14"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "resort map (skimap.org)",
-  "fetched": "2026-12-14"
+  "source": "Domobianca's own map 2026-27 (www.domobianca365.it/wp-content/uploads/2026/11/Cartina-Invernale-DOMOBIANCA-2026-27.jpg) with its legend, and the typed list with levels on its map page, both read 2026-12-25; first read from an older resort map (skimap.org)",
+  "fetched": "2026-12-25"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zo.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

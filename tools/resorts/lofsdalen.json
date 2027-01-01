@@ -41,5 +41,18 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "drop_ways": {
+  "677706320": "drawn there as a dashed 'Skidled', a marked ski touring trail and not a piste, on the resort's own piste map 2026/27 (www.lofsdalen.com, read 2026-12-26), found so by two readers; not in the resort's list of runs",
+  "677706321": "drawn there as a dashed 'Skidled', a marked ski touring trail and not a piste, on the resort's own piste map 2026/27 (www.lofsdalen.com, read 2026-12-26), found so by two readers; not in the resort's list of runs",
+  "508281999": "drawn there as a dashed 'Skidled', a marked ski touring trail and not a piste, on the resort's own piste map 2026/27 (www.lofsdalen.com, read 2026-12-26), found so by two readers; not in the resort's list of runs"
+ },
+ "way_names": {
+  "1487303837": "Mellis",
+  "50283399": "Loffeliften",
+  "1487303840": "Rullbandet",
+  "50283397": "Toppen 2",
+  "102189890": "Tvärenliften"
+ },
+ "way_names_note": "by the resort's own piste map 2026/27 (www.lofsdalen.com, read 2026-12-26) and its list of runs and lifts, two readings agree"
 }

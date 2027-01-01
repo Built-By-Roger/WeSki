@@ -119,6 +119,8 @@ try {
 
   // More, then a legal page in the in-app viewer (a frame of the app's own page)
   await page.locator('[data-act="tab"][data-tab="more"]').click();
+  // the credits are in a closed fold at the end of the page (src/infofold.js)
+  await page.locator('#sheet-body > .info-fold summary').click();
   const legal = page.locator('#sheet a[href^="/legal/"]').first();
   if (await legal.count()) {
     await legal.click();

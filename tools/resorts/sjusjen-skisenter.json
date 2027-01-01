@@ -35,5 +35,16 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_tags": {"395387023": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "Ekspressen: the name is the only sign that this chair is an express chair; no resort page read that says so, and no ride time found (2026-12-25)",
+ "way_names": {
+  "395387026": "Fjelldokka",
+  "395387016": "Fjelldokka",
+  "444459007": "Natrudstilløypa",
+  "1264076442": "Eftasbakken",
+  "1264076444": "Eftasbakken",
+  "395387029": "Barnebakken"
+ },
+ "way_names_note": "5, 2, 6 and 7 on the resort's own map of November 2025 (sjusjoenskisenter.no, Loypekartskilt-nov-25.jpg, read 2026-12-26); two readings, the second blind, agree"
 }

@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": "2026-12-22",
-  "note": "67 listed runs, all 67 ratings match; 5 Alp 2500 runs added from OpenStreetMap, 8 short runs drawn approximately, 4 not drawn (Isards, La Connexió, El Llac, Slàlom Tecnològic); 16 of 16 lifts; no aerial source for Spain"
+  "date": "2026-12-25",
+  "note": "#837"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

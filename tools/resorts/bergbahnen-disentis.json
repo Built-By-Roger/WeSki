@@ -46,5 +46,15 @@
  },
  "way_names": {
   "1350018314": "Plaunca Lai Alv: La Nera"
+ },
+ "lift_unloading": {
+  "93181473": {
+   "at": [
+    8.783594,
+    46.723729
+   ],
+   "end": true,
+   "why": "its only onward run (Péz Ault) starts on the lift's line 62 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

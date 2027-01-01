@@ -36,5 +36,13 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "way_names": {
+  "1110121921": "Snäckorna",
+  "1110121922": "Snäckorna"
+ },
+ "way_names_note": {
+  "1110121921": "in OpenStreetMap a backcountry line without a name; the two short branches of 5 Snäckorna, orange (unprepared, marked) on the resort's map, read 2026-12-26, two readings agree",
+  "1110121922": "in OpenStreetMap a backcountry line without a name; the two short branches of 5 Snäckorna, orange (unprepared, marked) on the resort's map, read 2026-12-26, two readings agree"
  }
 }

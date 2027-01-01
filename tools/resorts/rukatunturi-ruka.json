@@ -61,5 +61,16 @@
  ],
  "isolated_notes": {
   "Surface lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "two_way_lifts": [
+  "Village-2-Valley Gondola",
+  "Village Express"
+ ],
+ "two_way_lifts_note": "ruka.fi/fi/tapahtumat/maisemahissit, read 2026-12-25: people on foot ride up and back down; the resort's map marks both lifts for people on foot",
+ "way_names": {
+  "1332885070": "Vuosseli FreeRide"
+ },
+ "way_names_notes": {
+  "1332885070": "spelled as on the resort's slope list, 2026-12-25"
  }
 }

@@ -1,5 +1,5 @@
 {
- "source": "Vals piste report on SISControl (siscontrol.ch/report/vals, embedded in vals.ch's piste report page): piste number, name and difficulty icon; our runs carry the numbers",
+ "source": "Vals piste report on SISControl (siscontrol.ch/report/vals, embedded in vals.ch's piste report page): piste number, name and difficulty icon; our runs carry the numbers [siscontrol.ch has no robots.txt that we can read, 2026-12-27: not opened again, the levels stay until an open source is found]",
  "fetched": "2026-12-15",
  "runs": {},
  "scheme": "colour",
@@ -12,5 +12,8 @@
   "6": 3,
   "7": 2,
   "8": 4
+ },
+ "unconfirmed": {
+  "30981726": "the resort's site was opened, no map file found (2026-12-24)"
  }
 }

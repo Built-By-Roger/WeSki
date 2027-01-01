@@ -35,5 +35,15 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "lift_unloading": {
+  "182769975": {
+   "at": [
+    14.094317,
+    64.842405
+   ],
+   "end": true,
+   "why": "its onward runs (Tyskbacken, Ankis backe, run 1577198763) all start on the lift's line 40 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

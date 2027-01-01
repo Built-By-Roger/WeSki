@@ -20,5 +20,15 @@
  ],
  "isolated_lifts": [
   "Loyers"
- ]
+ ],
+ "lift_unloading": {
+  "143770041": {
+   "at": [
+    6.720051,
+    45.816081
+   ],
+   "end": true,
+   "why": "its only onward run (Verdasses) starts on the lift's line 32 m before the end wheel; read from the lines only, not from the resort's map"
+  }
+ }
 }

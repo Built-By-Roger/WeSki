@@ -65,7 +65,8 @@ if (!PREBUILT) {
   execFileSync('npm', ['run', 'build:assets'], { stdio: 'inherit', env: { ...process.env, VITE_TEST_TOOLS: '1' } });
   const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
     '.json': 'application/json; charset=utf-8', '.webmanifest': 'application/manifest+json; charset=utf-8', '.png': 'image/png',
-    '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.woff': 'font/woff', '.bin': 'application/octet-stream' };
+    '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.woff': 'font/woff', '.bin': 'application/octet-stream',
+    '': 'application/json' };   // /.well-known/apple-app-site-association
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
   const files = [];

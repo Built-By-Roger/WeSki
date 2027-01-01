@@ -2,6 +2,7 @@
  "id": "skiregion-dachstein-west",
  "name": "Skiregion Dachstein West",
  "region": "Salzburg, Austria",
+ "street_lines_note": "Changed by hand on 2026-12-28 in the built map (copy 1e08f7262df8 from 196e0ecaf6d1), because the straight walk led through water or over a railway. The new line follows streets, paths and bridges as the official base map basemap.at draws them (read 2026-12-28), a few metres exact. Places with such a line: Autohaus Schwaighofer (104 m), Skaterpark (119 m). The build does not make these lines by itself: add them again after a rebuild.",
  "tz": "Europe/Vienna",
  "auto": true,
  "area_osm": "way/81685627",
@@ -56,5 +57,17 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "lift_unloading": {
+  "81692578": {
+   "at": [
+    13.513513,
+    47.566789
+   ],
+   "end": true,
+   "why": "its onward runs (Ötscher Abfahrt, run 1363849846) all start on the lift's line 42 m before the end wheel; read from the lines only, not from the resort's map"
+  }
+ },
+ "two_way_lifts": ["310410207"],
+ "two_way_lifts_note": "dachstein.at/en/tickets-prices/winter-tickets/cable-car-ticket, winter 2026/27: 'Ascent & Descent' and 'Descent' valid on the Donnerkogelbahn; read 2026-12-24"
 }

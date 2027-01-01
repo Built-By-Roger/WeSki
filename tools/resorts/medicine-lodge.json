@@ -36,5 +36,45 @@
  "terrain_shares": {
   "1m": 0.0,
   "30m": 100.0
+ },
+ "way_names": {
+  "971525499": "Maskepetoon",
+  "971525500": "Maskepetoon",
+  "971525498": "Beddoes' Bottom",
+  "971525489": "Rocky View",
+  "971525490": "Far Out",
+  "1320939691": "Pipeline",
+  "971525487": "Samson T-Bar",
+  "971525503": "Button Rope Tow",
+  "971525493": "Mini Handle Tow",
+  "971525496": "Star Handle Tow"
+ },
+ "way_names_note": "as printed on the hill's own trail map of November 2020, the one its site still gives (www.medicinelodgeskihill.com, page prices--map, read 2026-12-26)",
+ "split_ways_note": "Yellowlegs Pass ends where Pipeline goes on, Rocky View where it meets Far Out, and Maskepetoon goes on along the upper half of the line that was all Tuck & Go: the hill's own trail map of November 2020, the one its site still gives (www.medicinelodgeskihill.com, page prices--map, read 2026-12-26)",
+ "split_ways": {
+  "971525491": [
+   [
+    -114.262687,
+    52.454311
+   ],
+   "Yellowlegs Pass",
+   "Pipeline"
+  ],
+  "971525489": [
+   [
+    -114.264291,
+    52.453495
+   ],
+   "Rocky View",
+   "Far Out"
+  ],
+  "971525500": [
+   [
+    -114.255705,
+    52.453708
+   ],
+   "Maskepetoon",
+   "Tuck & Go"
+  ]
  }
 }

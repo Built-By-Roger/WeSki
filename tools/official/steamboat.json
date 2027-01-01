@@ -1,6 +1,7 @@
 {
  "source": "Steamboat trail report (resort feed, mtnpowder.com resortId 6)",
- "fetched": "2026-11-17",
+ "fetched": "2026-12-24",
+ "source_check": "2026-12-24: every rating read again from the trail report; no difference. The resort's trail map could not be read: part of steamboat.com, the trail map page included, refuses automated readers",
  "runs": {
   "Alarm Clock": 2,
   "Ambush": 2,
@@ -195,6 +196,11 @@
   "Why Not Upper": 0,
   "Wild Blue Way": 0,
   "Yoo Hoo": 0
+ },
+ "confirm": {
+  "Lil' Rodeo Park": "on the resort's trail report (mtnpowder.com, resort 6, read 2026-12-24) as a terrain park, without a run rating; its park page calls it the entry-level park (steamboat.com, read the same day): green stays",
+  "Rabbit Ears Terrain Park": "on the resort's trail report (mtnpowder.com, resort 6, read 2026-12-24) as a terrain park, without a run rating; its park page says 'for beginner to intermediate riders' (steamboat.com, read the same day): blue stays",
+  "Maverick's Half Pipe": "on the resort's trail report (mtnpowder.com, resort 6, read 2026-12-24) as a terrain park, without a run rating; OpenStreetMap's blue stays; its jumps are the largest at the resort (50 to 70 feet)"
  },
  "blue_black": [
   "Bear Claw",

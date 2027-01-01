@@ -4,16 +4,16 @@
  "trail_map": {
   "season": null,
   "year": 2024,
-  "source": "the resort's live piste list, laslenas.com/estado-pistas/ (27 pistes in three sectors, each with its Fácil / Media / Difícil / Avanzado icon: green, blue, red, black), read 2026-12-22 (out of season; the last list posted); and the resort's piste map, laslenas.com/wp-content/uploads/2024/05/mapadepis",
-  "url": null,
+  "source": "the resort's live piste list, laslenas.com/estado-pistas/ (27 pistes in three sectors, each with its Fácil / Media / Difícil / Avanzado icon: green, blue, red, black), read 2026-12-22 (out of season; the last list posted); and the resort's piste map, laslenas.com/wp-content/uploads/2024/05/mapadepistas.jpg (the one its Mapa de pistas page shows; key Fácil green, Intermedia blue, Difícil red, Muy difícil black, dashed black itineraries), read by eye from enlarged crops; list and map read again 2026-12-26 (the same levels), the map also by a second reader who did not see ours",
+  "url": "https://laslenas.com/mapa-de-pistas/",
   "skimap_area": "1129",
   "skimap_map": null,
-  "read_on": "2026-12-22"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
   "source": "the resort's live piste list, laslenas.com/estado-pistas/ (27 pistes in three sectors, each with its Fácil / Media / Difícil / Avanzado icon: green, blue, red, black), read 2026-12-22 (out of season; the last list posted); and the resort's piste map, laslenas.com/wp-content/uploads/2024/05/mapadepis",
-  "fetched": "2026-12-22"
+  "fetched": "2026-12-26"
  },
  "osm": {
   "built": "2026-12-22"
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "#837"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

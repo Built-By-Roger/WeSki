@@ -20,5 +20,9 @@
   "Upper Chute": 1,
   "Valley Road": 1
  },
- "blue_black": []
+ "blue_black": [],
+ "kept_harder": {
+  "way 878566259": "2026-12-27: Upper Chute is one level easier on the resort's map, known only from a copy; the live level, one step harder, stays until the resort's own source is read (99 m, steepest 30 m 17 degrees)"
+ },
+ "second_reading": "2026-12-30 (#836), read again without our levels in view, then compared by script with this list and the live map: the 2025 map on the resort's own site (ski-lakeridge.com/skiing-snowboarding/trail-map/), the 17 numbered runs with a level, all agree with this list. Upper Chute (17) is a clear blue square; the live line 878566259 stays black, because easier needs a second source"
 }

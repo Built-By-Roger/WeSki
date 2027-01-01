@@ -37,5 +37,12 @@
  },
  "rename": {
   "Robin's Run": "Robbin's Run"
+ },
+ "way_names": {
+  "1249783571": "Lift 9 (Tubing)"
+ },
+ "way_names_note": "LIFT 9 at the tubing hill on the resort's own trail map of winter 2025-26 (www.beechmountainresort.com/mountain/winter-trail-map, read 2026-12-26)",
+ "drop_ways": {
+  "1249783571": "Lift 9: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released"
  }
 }

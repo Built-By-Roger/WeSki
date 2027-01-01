@@ -40,5 +40,15 @@
  ],
  "isolated_notes": {
   "SKI-BAG": "rule: not joined to the rest of the lifts on the map"
+ },
+ "lift_unloading": {
+  "18945001": {
+   "at": [
+    17.156236,
+    50.119266
+   ],
+   "end": true,
+   "why": "its only onward run (Žlutá) starts on the lift's line 21 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

@@ -34,5 +34,29 @@
  "terrain_shares": {
   "1m": 88.0,
   "10m": 12.0
+ },
+ "way_names": {
+  "1193263375": "Maiden Voyage",
+  "1193263376": "Lost Tarn",
+  "1193263377": "River Guide",
+  "1193263378": "Privateer",
+  "1193263380": "Nautical Mile",
+  "1193263381": "Sailor's Delight",
+  "1193263382": "Portside",
+  "1193263383": "Starboard",
+  "1193263385": "Tintalle Turnout",
+  "1193263386": "Powder Pank",
+  "1193263388": "Oxbow",
+  "1193263389": "Brookeside",
+  "1283812550": "Upper Spillway",
+  "181603081": "Ascender",
+  "181603079": "Brigantine",
+  "181603080": "Capstan",
+  "181603078": "Draw Stroke"
+ },
+ "way_names_note": "OpenStreetMap still has the names from before the resort was renamed. New names by place on the resort's trail map (www.snowriver.com, 2025), matched by two readers, spelled as in its mountain report, read 2026-12-26",
+ "drop_ways": {
+  "181603160": "surface lift: on neither the resort's lift list nor its trail map",
+  "1283812551": "Uncharted Park: on neither the resort's run list nor its trail map"
  }
 }

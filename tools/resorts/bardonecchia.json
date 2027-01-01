@@ -46,5 +46,11 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "way_names": {
+  "520798130": "Aquila Nera alta"
+ },
+ "way_names_note": {
+  "520798130": "in OpenStreetMap a backcountry line without a name; '6 alta', the solid black upper part of 6 Aquila Nera on the resort's 25-26 map, read 2026-12-26, two readings agree"
  }
 }

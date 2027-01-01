@@ -34,5 +34,11 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "505918486": "国際ファミリーリフト",
+  "505918485": "雨池ペアリフト",
+  "505918483": "第3ペアリフト"
+ },
+ "lift_names_source": "the resort's 2027 map with lift names and lengths (owani-ski.com), read 2026-12-24"
 }

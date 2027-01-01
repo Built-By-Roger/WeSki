@@ -75,5 +75,6 @@
    "date": "2026-12-22",
    "method": "clear name and number on both maps of the resort"
   }
- ]
+ ],
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own interactive map (mapa.ocbjelasnica.com, read 2026-12-26); every level is the same. The number of the mountain rescue is in src/emergency.json"
 }

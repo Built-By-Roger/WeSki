@@ -23,8 +23,8 @@
   "source": "swiss"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-25",
+  "note": "#837: the lift company's winter panorama with run numbers read twice: run 1 blue, the valley run left out (on neither the panorama nor the list), the gondola carries people down; patrol number from its page"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

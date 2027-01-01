@@ -1,0 +1,17 @@
+{
+ "source": "the ski area's piste map on www.winterwelt-rehefeld.de, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {
+  "Sachsenabfahrt": 2,
+  "Fleischerhang": 1,
+  "Donnerberg": 1
+ },
+ "way_ratings": {
+  "30615053": 1
+ },
+ "way_ratings_note": "read by place by two readers, the second blind. Fleischerhang is blue in all its pieces, also 228075461 (519 m, 41 % over 50 m on our terrain); Donnerberg (Friedhofshang in OpenStreetMap) is blue",
+ "changes": [],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: Fleischerhang, Sachsenabfahrt and Donnerberg as named here, sure; nothing drawn along the chairlift; one line only where we have 228075461 and 206530241",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the ski area's own map and list (www.winterwelt-rehefeld.de, read 2026-12-26); every level is the same or harder on ours. Hidden: the black line along the chairlift. 206530241, the red cut in the Fleischerhang, stays: the map draws one line there and does not tell which of ours it is. No rescue number found"
+}

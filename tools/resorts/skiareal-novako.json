@@ -27,7 +27,7 @@
   "lifts": 4,
   "rated": 0.929,
   "skimap": "14129",
-  "web": "http://skiarealnaprava.cz/"
+  "web": "https://novako-ski.cz/"
  },
  "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
  "terrain_res": 30,
@@ -39,5 +39,15 @@
  ],
  "isolated_notes": {
   "Surface lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "lift_unloading": {
+  "93131395": {
+   "at": [
+    12.903409,
+    50.36149
+   ],
+   "end": true,
+   "why": "its only onward run (Školní vlek) starts on the lift's line 20 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

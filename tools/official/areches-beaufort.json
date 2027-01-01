@@ -1,5 +1,5 @@
 {
- "source": "Arêches-Beaufort trail map (skimap.org), read by hand; read again in full 2026-12-22 on the 2026 map (skimap.org map 48686)",
+ "source": "The resort's own piste map, winter 2026-27 (www.areches-beaufort.com, page 'documents à télécharger', wp-content/uploads/2024/11/Pages-extraites-sans-titre.pdf, made 2026-10-19), read 2026-12-25; earlier the same map on skimap.org (48686), read by hand 2026-12-22",
  "fetched": "2026-12-22",
  "runs": {
   "Belle étoile": 2,
@@ -33,5 +33,11 @@
   "Variante Piapolay": 1
  },
  "scheme": "colour",
- "runs_note": "Hand check 2026-12-22 (PR #641): every stored rating agrees with the 2026 map. Boulevard de Liaison is printed on it as a blue run and is added. The map also prints Marmottons (blue), Sapinière (green) and Espace Fripons (green), which have no OpenStreetMap line under those names; OpenStreetMap's blue Marmottes stays a linking piece. Variante Piapolay has no label on the 2026 map (skimap.org 48686): it is the winding line that Noire and Super Noire start from, drawn blue down to Écharté (read 2026-12-22)"
+ "runs_note": "Hand check 2026-12-22 (PR #641): every stored rating agrees with the 2026 map. Boulevard de Liaison is printed on it as a blue run and is added. The map also prints Marmottons (blue), Sapinière (green) and Espace Fripons (green), which have no OpenStreetMap line under those names; OpenStreetMap's blue Marmottes stays a linking piece. Variante Piapolay has no label on the 2026 map (skimap.org 48686): it is the winding line that Noire and Super Noire start from, drawn blue down to Écharté (read 2026-12-22)",
+ "second_reading": "2026-12-25: a second reader saw only pieces of the resort's own map, without our ratings: 37 runs, sure of each colour; every run on our map has the same colour.",
+ "way_ratings": {
+  "439749117": 2,
+  "1513933486": 2
+ },
+ "way_ratings_note": "439749117 Combe de Perche is the lower half of the red run the map prints as Perches: it starts where our Les Perches ends (1603 m) and comes down to Le Planay. 1513933486 Liaison Perches is the second red start of Perches, from the top of the Le Bois gondola. Both were red already."
 }

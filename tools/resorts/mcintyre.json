@@ -42,5 +42,27 @@
  },
  "drop_ways": {
   "361567289": "Tubing Carpet: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released"
+ },
+ "way_names": {
+  "361566425": "The Queen's Trail",
+  "361566420": "The Queen's Trail",
+  "361566422": "Gilman's Race Trail",
+  "1052952934": "Weston Trail",
+  "361567291": "Freedom 7",
+  "361567290": "Moonwalk Magic",
+  "242370234": "Apollo 14",
+  "242370236": "Mercury - Redstone"
+ },
+ "way_names_note": "as printed on the resort's own trail map with its numbered legend (www.mcintyreskiarea.com, read 2026-12-26)",
+ "split_ways_note": "The Ledge (7, blue) leaves The Queen's Trail (5, green) a little below the top: the resort's own trail map with its numbered legend (www.mcintyreskiarea.com, read 2026-12-26)",
+ "split_ways": {
+  "361566425": [
+   [
+    -71.439244,
+    43.003857
+   ],
+   "The Queen's Trail",
+   "The Ledge"
+  ]
  }
 }

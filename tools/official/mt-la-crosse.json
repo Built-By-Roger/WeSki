@@ -1,6 +1,6 @@
 {
- "source": "Mt. La Crosse trail map 2025",
- "fetched": "2026-12-14",
+ "source": "the resort's own trail status list with a level per run (www.mtlacrosse.com) and its trail map of 2025, read 2026-12-26",
+ "fetched": "2026-12-26",
  "runs": {
   "Ahnna's Dive": 1,
   "Applebottom Loop": 0,
@@ -13,7 +13,46 @@
   "Spotlight": 1,
   "Thanks L.P.": 2,
   "Thunderation": 1,
-  "White House": 1
+  "White House": 1,
+  "First Kiss": 0,
+  "Applebottom Catwalk": 0,
+  "Summit Catwalk": 0,
+  "Lower Catwalk": 0,
+  "Aug's Access": 0,
+  "Old Loop": 1,
+  "Lower Damnation": 1,
+  "Damnation": 3,
+  "Area 23 Terrain Park": 3,
+  "Boneyard": 3
  },
- "blue_black": []
+ "blue_black": [],
+ "changes": [
+  {
+   "run": "First Kiss",
+   "way": "265536978",
+   "from": 1,
+   "to": 0,
+   "source": "the resort's trail status list and its trail map (www.mtlacrosse.com, 2025 map), read 2026-12-26: Easiest in the list, green on the map",
+   "date": "2026-12-26",
+   "method": "by place on the map, two readers (the second without knowing our colour) and by name"
+  },
+  {
+   "run": "First Kiss",
+   "way": "265541536",
+   "from": 1,
+   "to": 0,
+   "source": "the resort's trail status list and its trail map (www.mtlacrosse.com, 2025 map), read 2026-12-26: Easiest in the list, green on the map",
+   "date": "2026-12-26",
+   "method": "by place on the map, two readers (the second without knowing our colour) and by name"
+  },
+  {
+   "run": "Boneyard (was called Aug's Access here)",
+   "way": "265536973",
+   "from": 1,
+   "to": 3,
+   "source": "the resort's trail status list and its trail map (www.mtlacrosse.com, 2025 map), read 2026-12-26: 'Boneyard Terrain Park - Experts Only' in the list, a blue line with an experts-only park on the map; the harder is kept",
+   "date": "2026-12-26",
+   "method": "by place on the map, two readers (the second without knowing our colour)"
+  }
+ ]
 }

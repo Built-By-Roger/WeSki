@@ -33,5 +33,10 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "666811010": "第2リフト",
+  "666811008": "第1リフト"
+ },
+ "lift_names_source": "the town's ski area page and the 2025-26 safety report with the seats of each lift (www.town.minamifurano.hokkaido.jp), read 2026-12-24; the third lift is out of use and not on our map"
 }

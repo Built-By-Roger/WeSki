@@ -64,5 +64,9 @@
  ],
  "isolated_notes": {
   "Surface lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "drop_ways": {
+  "1177219641": "a wakeboard cable on the lake, not a ski lift: the resort's page https://bukovel.com/en/summer/veikbord puts its STAV14 Wake Park \"at the small lake, to the left of ski-lift #11 and Food Park\", where this line lies, and its page https://bukovel.com/en/blog/veikbording-novii-stil-vidpochinku-dlia-ukraintsiv describes riding there \"over water via a cable system\" (both read 2026-12-27)",
+  "1177219642": "a wakeboard cable on the lake, not a ski lift: the resort's page https://bukovel.com/en/summer/veikbord puts its STAV14 Wake Park \"at the small lake, to the left of ski-lift #11 and Food Park\", where this line lies, and its page https://bukovel.com/en/blog/veikbording-novii-stil-vidpochinku-dlia-ukraintsiv describes riding there \"over water via a cable system\" (both read 2026-12-27)"
  }
 }

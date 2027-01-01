@@ -3,7 +3,8 @@
  "note": "problems tools/check_connections.py lists for this mountain that are known and left, with the reason; tests/connections.test.js fails on any other",
  "unreachable": {},
  "dead_end": {
-  "Lower Cabin Trail": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"
+  "Lower Cabin Trail": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
+  "Strata Access Road": "the same line under the resort's own name (Lower Cabin Trail in OpenStreetMap): its map draws it leaving the ski area to the trail system, outside the boundary"
  },
  "outside_core": {},
  "lift_end": {},

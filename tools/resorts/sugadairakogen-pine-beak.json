@@ -31,11 +31,41 @@
   "skimap": null,
   "web": "https://pinebeak.jp/"
  },
+ "way_pts": {
+  "1257259818": {
+   "pts": [
+    [138.30814, 36.515853],
+    [138.307955, 36.516422],
+    [138.308007, 36.516388],
+    [138.308211, 36.516626],
+    [138.308587, 36.516887],
+    [138.309533, 36.517414],
+    [138.310007, 36.517658],
+    [138.310482, 36.517825],
+    [138.310867, 36.517872],
+    [138.311305, 36.51777]
+   ],
+   "len": 407,
+   "why": "the line ran along the tree edge on the southern side of its cut; put into the cut on the GSI photo of 2024 (aerial check, 2026-12-27)"
+  }
+ },
  "area_name": "菅平高原パインビークスキー場",
  "area_buffer": 300,
  "terrain_source": "GSI Japan 5 m DEM (other 100%)",
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "1257259816": "アルプスコース",
+  "1257259818": "ポールバーン",
+  "1257259821": "チャレンジコース",
+  "1257259822": "GOの原コース",
+  "1257259823": "オオマツ・ツバクロ連絡コース",
+  "1257259826": "オオマツ・ツバクロ連絡コース",
+  "1257259827": "つばくろファミリーコース",
+  "1257259837": "ドッグレッグコース",
+  "1257259839": "ラビットコース"
+ },
+ "way_names_note": "by place on the resort's own course list (sugadaira-snowresort.com/condition/), its course map (sugadaira-snowresort.com/wp2/wp-content/uploads/2025/10/sugadaira_map.pdf) and the Pine Beak map (pinebeak.jp/20map/), all, read 2026-12-27; a second reader, without knowing our names, agrees. 1257259822 was called Family course; that is the run below it"
 }

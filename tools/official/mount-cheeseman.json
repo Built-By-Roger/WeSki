@@ -127,7 +127,18 @@
    "source": "the resort's trail map (mtcheeseman.co.nz/trail-map, trail-map.jpg, uploaded 2019-06 and still the one on its site): green Easy, blue Moderate, black Most Difficult: black from the foot of A Basin to where the blue line past Lunch Rock joins it, blue below",
    "date": "2026-12-23",
    "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Way cut in two in the config (split_ways)"
+  },
+  {
+   "run": "Shamus' Way (below the blue line past Lunch Rock)",
+   "way": "20491843949",
+   "from": 2,
+   "to": 1,
+   "source": "the ski area's own trail map",
+   "date": "2026-12-27",
+   "method": "by name and place, two readings; steepest 30 m 19 degrees"
   }
  ],
- "rebuild_note": "2026-12-23: entries for the next rebuild are in this file and split_ways in the config; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file and split_ways in the config; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)",
+ "source_check": "2026-12-27: every line compared with the club's own map: all levels agree, the lower part of Shamus' Way is blue",
+ "second_reading": "2026-12-27: a second AI reader who saw the map and a plain plan of our lines, without our names or levels"
 }

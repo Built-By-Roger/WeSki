@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Second weather models for the Forecast (issue #555): NOAA GFS and ECMWF IFS (open data), cut to our resorts.
 
-    python3 tools/models/extract.py --model gfs|ecmwf --out <empty folder> [--run YYYYMMDDHH] [--catalog <path>]
+    python3 tools/models/extract.py --model gfs|ecmwf|gfs-long|ecmwf-long --out <empty folder> [--run YYYYMMDDHH] [--catalog <path>]
 
 Fetches only the fields and forecast steps the Forecast needs from the newest complete run (byte ranges named by the
 run's .idx / .index files), decodes them with ecCodes, keeps the grid cells nearest the summit and base of every
@@ -21,6 +21,13 @@ Shard format (docs/FORECAST_SOURCES.md, "Second forecast models"):
   GFS shards also carry the model's snowfall of the last 14 days (score 2.1.0, issue #582): snowStart (the first block's
   start, UTC), snowStep (6) and snow: { "<resort id>": [[summit], [base]] }, tenths of cm per 6-hour block, null for a
   run missing from the archive. Each block is the first 6 hours of one of the last 56 runs (the run itself included).
+The two "-long" models (issue #1014) are the days 8 to 15 of the same models, as separate runs in separate folders: a
+problem with one never touches the 7 day files above, and R2 keeps the newest long run until a newer one replaces it.
+Only the 00 and 12 UTC runs are taken (ECMWF's 06 and 18 UTC runs stop at 144 h). Same shards, with 6-hourly steps from
+144 to 360 h and other fields per cell: t, p, f, w as above (p and f null at the first step, which only anchors the
+interpolation), x and n: the model's highest and lowest 2 m temperature in the 6 hours ending at the step, tenths of
+degC. GFS also has zeroSteps (6-hourly, 6 to 360 h) and per cell z0: the height of the 0 degC level in metres above the
+sea at those steps, as GFS writes it.
 The shard of a resort is fnv1a32(id) % 64, the same function as worker/sources/models.js.
 """
 import argparse
@@ -29,8 +36,10 @@ import gzip
 import json
 import math
 import os
+import random
 import sys
 import time
+import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
@@ -55,6 +64,15 @@ MODELS = {
 }
 
 
+for _m in ('gfs', 'ecmwf'):
+    # from 144 h: the run can be up to 20 h younger than the local midnight the forecast's day 1 starts at
+    MODELS[f'{_m}-long'] = {**MODELS[_m], 'every': 12, 'steps': list(range(144, 361, 6))}
+ZERO_STEPS = list(range(6, 361, 6))
+
+# ECMWF's own copy of its open data on AWS (same files, same licence), asked when its server drops a connection
+MIRRORS = [('https://data.ecmwf.int/forecasts/', 'https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/')]
+
+
 def fnv1a(s):
     h = 0x811c9dc5
     for b in s.encode('utf-8'):
@@ -62,25 +80,40 @@ def fnv1a(s):
     return h
 
 
-def get(url, rng=None, tries=4):
+def hosts(url):
+    return [url] + [url.replace(a, b, 1) for a, b in MIRRORS if url.startswith(a)]
+
+
+def get(url, rng=None, tries=6):
+    """The bytes of a file or a range of it. Each try after a failure asks the next host, with growing pauses."""
+    urls = hosts(url)
     for k in range(tries):
         try:
-            req = urllib.request.Request(url, headers={**UA, **({'Range': f'bytes={rng[0]}-{rng[1]}'} if rng else {})})
+            req = urllib.request.Request(urls[k % len(urls)], headers={**UA, **({'Range': f'bytes={rng[0]}-{rng[1]}'} if rng else {})})
             with urllib.request.urlopen(req, timeout=60) as r:
+                if rng and r.status != 206:
+                    raise RuntimeError(f'asked for a part, got status {r.status}')
                 return r.read()
         except Exception as e:  # network hiccups: retry with backoff
             if k == tries - 1:
                 raise RuntimeError(f'{url}: {e}') from e
-            time.sleep(3 * (k + 1))
+            time.sleep(min(30, 2 * 2 ** k) * random.uniform(0.7, 1.3))
 
 
-def exists(url):
-    try:
-        req = urllib.request.Request(url, headers=UA, method='HEAD')
-        with urllib.request.urlopen(req, timeout=30) as r:
-            return r.status == 200
-    except Exception:
-        return False
+def exists(url, tries=6):
+    """Whether a file is published. A server that does not answer is an error, never a "no": a "no" would make the job
+    take an older run than the one R2 already has."""
+    urls = hosts(url)
+    for k in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(urls[k % len(urls)], headers=UA, method='HEAD'), timeout=30):
+                return True
+        except Exception as e:
+            if isinstance(e, urllib.error.HTTPError) and e.code == 404:
+                return False
+            if k == tries - 1:
+                raise RuntimeError(f'{url}: {e}') from e
+            time.sleep(min(30, 2 * 2 ** k) * random.uniform(0.7, 1.3))
 
 
 def newest_run(model, now):
@@ -90,7 +123,7 @@ def newest_run(model, now):
     t -= timedelta(hours=t.hour % m['every'])
     for _ in range(8):
         d, h = t.strftime('%Y%m%d'), t.strftime('%H')
-        last = m['base'].format(d=d, h=h, s=m['steps'][-1]) + ('.idx' if model == 'gfs' else '.index')
+        last = m['base'].format(d=d, h=h, s=m['steps'][-1]) + ('.idx' if model.startswith('gfs') else '.index')
         if exists(last):
             return t.strftime('%Y%m%d%H')
         t -= timedelta(hours=m['every'])
@@ -368,17 +401,24 @@ def run_model(model, run, resorts, outdir, workers=8):
             o['v'] = ints(np.minimum(v[ci], 20000), 0.01)
         cell_json[k] = o
 
-    run_iso = datetime.strptime(run, '%Y%m%d%H').replace(tzinfo=timezone.utc).strftime('%Y-%m-%dT%H:%MZ')
-    shards = [{'v': 1, 'model': model, 'family': m['family'], 'label': m['label'], 'km': m['km'], 'run': run_iso,
-               'steps': steps, 'cells': {}, 'resorts': {}} for _ in range(SHARDS)]
+    extra = {}
     if model == 'gfs':
         snow_start, snow = snow_history(run)
-        for sh in shards:
-            sh.update({'snowStart': snow_start, 'snowStep': 6, 'snow': {}})
+        extra = {'snowStart': snow_start, 'snowStep': 6, 'snow': snow}
+    return write_shards(model, run, outdir, cell_json, extra, downloaded)
+
+
+def write_shards(model, run, outdir, cell_json, extra, downloaded):
+    """The 64 shards and manifest.json. `extra`: more shard fields; `snow` is per resort, so each shard gets its own part."""
+    m = MODELS[model]
+    run_iso = datetime.strptime(run, '%Y%m%d%H').replace(tzinfo=timezone.utc).strftime('%Y-%m-%dT%H:%MZ')
+    snow = extra.get('snow')
+    shards = [{'v': 1, 'model': model, 'family': m['family'], 'label': m['label'], 'km': m['km'], 'run': run_iso,
+               'steps': m['steps'], 'cells': {}, 'resorts': {}, **extra, **({'snow': {}} if snow else {})} for _ in range(SHARDS)]
     for rid, pair in keys_by_resort.items():
         sh = shards[fnv1a(rid) % SHARDS]
         sh['resorts'][rid] = pair
-        if model == 'gfs':
+        if snow:
             sh['snow'][rid] = snow[rid]
         for k in pair:
             sh['cells'][k] = cell_json[k]
@@ -389,11 +429,132 @@ def run_model(model, run, resorts, outdir, workers=8):
         total += len(data)
         open(os.path.join(outdir, f'{n:02d}.json.gz'), 'wb').write(data)
     manifest = {'v': 1, 'model': model, 'family': m['family'], 'label': m['label'], 'km': m['km'], 'run': run_iso,
-                'shards': SHARDS, 'resorts': len(keys_by_resort), 'cells': nc, 'bytes': total,
+                'shards': SHARDS, 'resorts': len(keys_by_resort), 'cells': len(cell_json), 'bytes': total,
                 'downloadedBytes': downloaded, 'made': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}
     json.dump(manifest, open(os.path.join(outdir, 'manifest.json'), 'w'), indent=1)
     print(json.dumps(manifest), file=sys.stderr)
     return manifest
+
+
+# ---- days 8 to 15 (issue #1014): the "-long" models
+
+def long_ranges(model, index_text, step):
+    """The messages of one step file for the long run, by field. A field the file lacks is an error, except
+    GFS's 0 degC level and the total cloud."""
+    out = {}
+    if model == 'gfs-long':
+        lines = [l.split(':') for l in index_text.strip().split('\n')]
+        block = f'{step - 6}-{step} hour'
+        want = {('HGT', '0C isotherm', f'{step} hour fcst'): 'z0'}
+        extra = {'z0', 'c'}
+        if step in MODELS[model]['steps']:
+            want.update({('TMP', '2 m above ground', f'{step} hour fcst'): 't', ('UGRD', '10 m above ground', f'{step} hour fcst'): 'u',
+                         ('VGRD', '10 m above ground', f'{step} hour fcst'): 'v10', ('TCDC', 'entire atmosphere', f'{step} hour fcst'): 'c'})
+            if step == MODELS[model]['steps'][0]:
+                want[('HGT', 'surface', f'{step} hour fcst')] = 'z'
+            else:
+                want.update({('TMAX', '2 m above ground', f'{block} max fcst'): 'x', ('TMIN', '2 m above ground', f'{block} min fcst'): 'n',
+                             ('APCP', 'surface', f'{block} acc fcst'): 'p', ('CSNOW', 'surface', f'{block} ave fcst'): 'f'})
+        for n, p in enumerate(lines):
+            key = want.get((p[3], p[4], p[5]))
+            if key and key not in out:
+                out[key] = (int(p[1]), int(lines[n + 1][1]) - 1 if n + 1 < len(lines) else int(p[1]) + 4_000_000)
+        missing = set(want.values()) - set(out) - extra
+    else:
+        want = {'2t': 't', '10u': 'u', '10v': 'v10', 'tp': 'tp', 'sf': 'sf', 'tcc': 'c'}
+        if step != MODELS[model]['steps'][0]:
+            want.update({'mx2t6': 'x', 'mn2t6': 'n'})
+        for line in index_text.strip().split('\n'):
+            d = json.loads(line)
+            key = want.get(d.get('param')) if d.get('levtype') == 'sfc' else None
+            if key and key not in out:
+                out[key] = (d['_offset'], d['_offset'] + d['_length'] - 1)
+        missing = set(want.values()) - set(out) - {'c'}
+    if missing:
+        raise RuntimeError(f'{model} step {step}: no {", ".join(sorted(missing))} in the file')
+    return out
+
+
+def long_cell(rows, steps, zero_steps, z, model):
+    """One cell's shard entry from its decoded values, rows[step][field] (temperatures in K, water in mm)."""
+    def num(s, key):
+        v = rows.get(s, {}).get(key)
+        return None if v is None or math.isnan(v) else float(v)
+
+    def ints(values, scale):
+        return [None if v is None else int(round(v * scale)) for v in values]
+
+    out = {k: [] for k in 'tpfwxn'}
+    out_c = [num(s, 'c') for s in steps]
+    for i, s in enumerate(steps):
+        for key, src in (('t', 't'), ('x', 'x'), ('n', 'n')):
+            v = num(s, src)
+            out[key].append(None if v is None else v - 273.15)
+        u, v = num(s, 'u'), num(s, 'v10')
+        out['w'].append(None if u is None or v is None else math.hypot(u, v))
+        if model == 'gfs-long':
+            p, f = num(s, 'p'), num(s, 'f')   # GFS writes the 6 hours of the step itself
+        else:
+            p = f = None                      # ECMWF writes totals since the run's start
+            if i:
+                a, b, sa, sb = num(steps[i - 1], 'tp'), num(s, 'tp'), num(steps[i - 1], 'sf'), num(s, 'sf')
+                if a is not None and b is not None:
+                    p = max(0.0, b - a)
+                    if sa is not None and sb is not None:
+                        f = min(1.0, max(0.0, sb - sa) / p) if p > 0.05 else 0.0
+        out['p'].append(p)
+        out['f'].append(f)
+    cell = {'z': None if z is None or math.isnan(z) else int(round(z)), **{k: ints(v, 10) for k, v in out.items()}, 'c': ints(out_c, 1)}
+    if zero_steps:
+        cell['z0'] = ints([num(s, 'z0') for s in zero_steps], 1)
+    return cell
+
+
+def run_long(model, run, resorts, outdir, workers=8):
+    m = MODELS[model]
+    gfs = model == 'gfs-long'
+    steps = m['steps']
+    url = lambda s: m['base'].format(d=run[:8], h=run[8:], s=s)
+    data = lambda s: url(s) + ('' if gfs else '.grib2')
+
+    def fetch(s):
+        ranges = long_ranges(model, get(url(s) + ('.idx' if gfs else '.index')).decode(), s)
+        got = {key: get(data(s), rng) for key, rng in ranges.items()}
+        if not gfs and s == steps[0]:   # ECMWF's ground height is in the step 0 file only
+            got['z'] = get(data(0), ecmwf_ranges(get(url(0) + '.index').decode(), True)['z'])
+        return s, got
+
+    grid = None
+    where = {}      # cell key -> (j, i)
+    rows = {}       # cell key -> step -> field -> value
+    downloaded = 0
+    wanted = sorted(set(steps) | set(ZERO_STEPS if gfs else []))
+    with cf.ThreadPoolExecutor(workers) as pool:
+        for part in range(0, len(wanted), workers):   # a few steps at a time, so the downloads never pile up in memory
+            for s, got in pool.map(fetch, wanted[part:part + workers]):
+                for key, buf in got.items():
+                    downloaded += len(buf)
+                    gid, vals = decode(buf)
+                    if grid is None:
+                        grid = Grid(gid)
+                        for rid, lat, lon, blat, blon in resorts:
+                            pair = [grid.cell(lat, lon), grid.cell(blat, blon)]
+                            keys_by_resort[rid] = [f'{j}_{i}' for j, i in pair]
+                            where.update({f'{j}_{i}': (j, i) for j, i in pair})
+                        flat = np.array([j * grid.ni + i for j, i in where.values()])
+                    if eccodes.codes_get(gid, 'bitmapPresent'):
+                        vals = np.where(vals == eccodes.codes_get(gid, 'missingValue', float), np.nan, vals)
+                    eccodes.codes_release(gid)
+                    scale = 1000 if key in ('tp', 'sf') else 1 / G if key == 'z' and not gfs else 100 if key == 'c' and not gfs else 1
+                    for k, v in zip(where, vals[flat] * scale):
+                        rows.setdefault(k, {}).setdefault(s, {})[key] = float(v)
+            print(f'{model} {run}: {min(part + workers, len(wanted))}/{len(wanted)} steps, {downloaded / 1e6:.0f} MB read', file=sys.stderr)
+
+    cell_json = {}
+    for k, (j, i) in where.items():
+        lat, lon = grid.latlon(j, i)
+        cell_json[k] = {'lat': lat, 'lon': lon, **long_cell(rows[k], steps, ZERO_STEPS if gfs else None, rows[k][steps[0]].get('z'), model)}
+    return write_shards(model, run, outdir, cell_json, {'zeroSteps': ZERO_STEPS} if gfs else {}, downloaded)
 
 
 keys_by_resort = {}
@@ -417,7 +578,7 @@ def main():
     resorts = load_resorts(a.catalog)
     if a.limit:
         resorts = resorts[:a.limit]
-    run_model(a.model, run, resorts, a.out)
+    (run_long if a.model.endswith('-long') else run_model)(a.model, run, resorts, a.out)
 
 
 if __name__ == '__main__':

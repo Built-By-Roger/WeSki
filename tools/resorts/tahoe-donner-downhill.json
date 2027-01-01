@@ -33,5 +33,16 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
- }
+ },
+ "way_names": {
+  "245730853": "Learning Center Conveyor",
+  "245730852": "Magic Carpet"
+ },
+ "way_names_note": "as printed on the resort's own trail map 2026/27 (www.tahoedonner.com, file 2026-27-DH-Trail-Map-v3.pdf, read 2026-12-26)",
+ "way_tags": {
+  "151444010": {
+   "aerialway:occupancy": "3"
+  }
+ },
+ "way_tags_note": "1 quad chair, 1 triple chair: the resort's own trail map 2026/27 (www.tahoedonner.com, file 2026-27-DH-Trail-Map-v3.pdf, read 2026-12-26)"
 }

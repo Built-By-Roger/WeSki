@@ -1,6 +1,6 @@
 {
- "source": "Woods Valley trail map 2025",
- "fetched": "2026-12-14",
+ "source": "the resort's own trail map (woodsvalleyskiarea.com/trail-map/, file WOODSVALLEY-01.4-11262024, read 2026-12-26): every named run with the sign of the map's key",
+ "fetched": "2026-12-26",
  "runs": {
   "Bowl": 1,
   "Broadway": 0,
@@ -10,15 +10,19 @@
   "Fly Away": 0,
   "Freya's Woods": 2,
   "Pepper's Pride": 2,
-  "Rabbit's Hole": 3,
+  "Rabbit Hole": 3,
   "Roundabout": 0,
   "Sidewinder": 0,
   "The Sting": 2,
   "Timmy's Run": 2,
   "Upper Timmy's": 1,
   "Valhalla": 3,
-  "Valkyres": 3,
-  "Woody's Way": 2
+  "Valkyries": 3,
+  "Woody's Way": 2,
+  "Hemlocks": 3,
+  "Snow Park": 2
  },
- "blue_black": []
+ "blue_black": [],
+ "second_reading": "2026-12-26: a second reader who did not know our names or ratings placed all 19 lines the same way; every level is the same as ours",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the map. Printed there and not a line of their own on ours: Park (blue, a terrain park on the line of Upper Timmy's), Short Cut (blue), Stone's Park (black, a terrain park beside the lower part of Copy Cat, white snow is drawn next to it), Mini Park and Learning Zone (green) with the carpets IV and V. Wonder Carpet VI is for tubing"
 }

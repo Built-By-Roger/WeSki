@@ -40,11 +40,26 @@
   "skimap": "2054",
   "web": "https://www.apricaonline.com/index.php"
  },
+ "skip_pois": ["Bar Bianco (Chiuso)"],
+ "pois_note": "read 2026-12-26 on the live map (#837): closed, by its own name",
  "area_name": "Aprica",
  "area_buffer": 300,
  "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "lift_boarding": {
+  "151166327": {
+   "at": [10.170878, 46.147259],
+   "why": "the resort's map prints \"Intermedia Baradello 1.450 m\" on lift 15, where blue T from Palabione arrives (apricaonline.com, read 2026-12-24)"
+  }
+ },
+ "lift_unloading": {
+  "151166327": {
+   "at": [10.170878, 46.147259],
+   "why": "the resort's map prints \"Intermedia Baradello 1.450 m\" on lift 15, where blue T from Palabione arrives (apricaonline.com, read 2026-12-24)"
+  }
+ },
+ "rebuild_note": "2026-12-24: do not put a rebuild of this mountain live before the app release that knows getting off a lift partway (lift_unloading here; app v1.3.0 would only say to take the lift). See tools/bulk/after-release.md"
 }

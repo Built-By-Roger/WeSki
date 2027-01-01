@@ -4,16 +4,16 @@
  "trail_map": {
   "season": "2012-13",
   "year": null,
-  "source": "Verena 2000 piste map (skimap.org 17759, 2012-13, old): names in boxes coloured like their runs",
+  "source": "Ski Verena run descriptions (skiverena.com/ski-area/piste/), compared run by run 2026-12-23: nine runs described in words, without a colour; two are harder than on the 2012 map, the rest agree. First read from: Verena 2000 piste map (skimap.org 17759, 2012-13, old): names in boxes coloured like thei",
   "url": null,
   "skimap_area": "12977",
   "skimap_map": "17759",
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-23"
  },
  "feed": [],
  "ratings": {
-  "source": "Verena 2000 piste map (skimap.org 17759, 2012-13, old): names in boxes coloured like their runs",
-  "fetched": "2026-12-15"
+  "source": "Ski Verena run descriptions (skiverena.com/ski-area/piste/), compared run by run 2026-12-23: nine runs described in words, without a colour; two are harder than on the 2012 map, the rest agree. First read from: Verena 2000 piste map (skimap.org 17759, 2012-13, old): names in boxes coloured like thei",
+  "fetched": "2026-12-23"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Partly checked (#837): the resort describes its runs in words only and its interactive map did not load. See tools/bulk/full-checks-zp.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

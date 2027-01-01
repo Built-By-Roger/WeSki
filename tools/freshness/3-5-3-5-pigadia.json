@@ -4,14 +4,17 @@
  "trail_map": {
   "season": null,
   "year": null,
-  "source": null,
-  "url": null,
+  "source": "the resort's own list of runs and run map (https://35pigadia.com/anavatires-pistes/ and https://35pigadia.com/chartis-piston/), read 2026-12-23. The site has no robots.txt (404)",
+  "url": "https://35pigadia.com/chartis-piston/",
   "skimap_area": "2103",
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2026-12-26"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "source": "the resort's own list of runs and run map (https://35pigadia.com/anavatires-pistes/ and https://35pigadia.com/chartis-piston/), read 2026-12-23. The site has no robots.txt (404)",
+  "fetched": "2026-12-23"
+ },
  "osm": {
   "built": "2026-12-13"
  },
@@ -23,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-ze.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

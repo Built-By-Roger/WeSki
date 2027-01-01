@@ -12,8 +12,8 @@
  },
  "feed": [],
  "ratings": {
-  "source": "Intermaps piste map data (winter.intermaps.com/arosa_lenzerheide/data?lang=de, the interactive map on the resort's website): every slope with number, name and colour (ski routes stored as ski route)",
-  "fetched": "2026-12-15"
+  "source": "Arosa Lenzerheide panorama map 2026/27, the resort's own PDF (arosalenzerheide.swiss/2-pdf/03_bergbahnen/winter/panoramakarten/pistenplan-arosa-lenzerheide-de.pdf, file dated 2026-11-09; also skimap.org 50239): every numbered badge with its colour. The map prints numbers and no run names; a run of ours is matched by its number. Yellow lines are ski routes (marked, not groomed). The parts that differ from our map were read twice, the second time by a reader given only the pictures; compared 2026-12-24 with the winter sports report on arosalenzerheide.swiss (Wintersportbericht for Arosa and for Lenzerheide)",
+  "fetched": "2026-12-24"
  },
  "osm": {
   "built": "2026-12-15"
@@ -26,8 +26,8 @@
   "source": "swiss"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-24",
+  "note": "Levels compared run by run with the winter sports report on arosalenzerheide.swiss (Wintersportbericht for Arosa and for Lenzerheide): no level changed, one mark off, nine lifts also down."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

@@ -16,6 +16,11 @@
   "Abfahrt Buchensteinwand": 3
  },
  "runs_note": "List and panorama agree on every run, and the live map shows the same. Our names against the list: Abfahrt Hochfilzen is 4a ABFAHRT HOCHFILZEN 1 (Leicht), Abfahrt Hochleiten Rot is 7 (Mittel), Abfahrt Hochleiten Blau is 8 (Leicht), Abfahrt Buchensteinwand is 3 Abfahrt (Schwer)",
- "not_on_map_note": "In neither source: 1b, 1c, Trainingsstrecke, the unnamed links at the top of Hochfilzen II, and a rating for the children's park and practice lifts. They keep the live rating",
- "changes": []
+ "not_on_map_note": "In neither source: the Trainingsstrecke, the unnamed links at the top of Hochfilzen II, and a rating for the children's park and practice lifts. They keep the live rating",
+ "changes": [],
+ "unconfirmed": {
+  "1246465276": "not drawn on the resort's winter map: the short blue link there reaches the top of the Hochfilzen II lift, this one the run below it (2026-12-24)"
+ },
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 1b and 1c are not on the map; at the foot of Hochfilzen I only two full runs are drawn, the red 4 and the blue 4a, where ours has three; which of our two outer lines is 4a could not be told",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own winter panorama and its list of pistes, state of 19.12.2026 (www.bergbahn-pillersee.com, read 2026-12-26); every level is the same or harder on ours. Hidden: 1b and 1c. The Trainingsstrecke stays shown and red, because it may be the blue 4a. No rescue number found"
 }

@@ -1,0 +1,34 @@
+{
+ "source": "the resort's own slope list www.owani-ski.com/slope/ and its map 2027 (PDF), read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "505918469": 2,
+  "505918473": 2,
+  "505918470": 0,
+  "505918471": 0,
+  "505918481": 0,
+  "505918482": 0,
+  "505918484": 0,
+  "505918472": 3,
+  "505918475": 3,
+  "505918476": 3,
+  "505918477": 3,
+  "505918479": 0,
+  "505918474": 3
+ },
+ "way_ratings_note": "by place on a true plan; two readers, the second blind",
+ "runs_note": "For the rebuild: cut 505918474 where the advanced 神沢バーン ends (100 to 330 m down, place unclear). The top 150 m or so of 505918470 are probably red, the top of 505918473 perhaps black. The green 雨池パノラマコース (4,200 m) is missing on our map",
+ "changes": [
+  {
+   "run": "",
+   "way": "505918474",
+   "from": 0,
+   "to": 3,
+   "source": "the resort's own slope list www.owani-ski.com/slope/ and its map 2027 (PDF), read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind; its upper part is the advanced 神沢バーン, the whole line takes the harder until it is cut"
+  }
+ ]
+}

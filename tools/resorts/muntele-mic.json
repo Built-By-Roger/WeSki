@@ -39,5 +39,9 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "1031418043": "Cruce"
+ },
+ "way_names_note": "3 Cruce on the resort's own map (weski.ro, HARTA-weSKI-Muntele-Mic, read 2026-12-26); two readings, the second blind, agree"
 }

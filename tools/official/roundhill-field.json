@@ -30,11 +30,10 @@
  "blue_black": [],
  "map_names": {
   "Karl'sWay": "Karl's Run",
-  "Whos Your Daddy": "Who's Your Daddy",
   "F15": "Powder Run",
   "Outer": "Maggie's"
  },
- "map_names_note": "OpenStreetMap's name: the resort's name. F15 and Outer are not printed; matched by position. F15 is the outermost line on the far side of T1, with Karl's Way inside it, as Powder Run is printed outside Karl's Run. Outer leaves Speedway and rejoins it lower down, as only Maggie's does. The learners' area is printed without a line or rating: left as on the live map.",
+ "map_names_note": "OpenStreetMap's name: the resort's name. F15 and Outer are not printed; matched by position. F15 is the outermost line on the far side of T1, with Karl's Way inside it, as Powder Run is printed outside Karl's Run. Outer leaves Speedway and rejoins it lower down, as only Maggie's does. The learners' area is printed without a line or rating: left as on the live map. 2026-12-27: a second blind reader could not tell whether F15 is Powder Run or Karl's Run, and Karl'sWay Karl's Run or Aud's Way; both keep the name and level they have.",
  "changes": [
   {
    "run": "F15",
@@ -51,5 +50,6 @@
     "said": "cannot tell between Powder Run (black) and Karl's Run (blue); it is Powder Run if the line inside it is Karl's. OpenStreetMap names that line Karl's Way."
    }
   }
- ]
+ ],
+ "source_check": "2026-12-27: every line compared again with the map: all levels agree"
 }

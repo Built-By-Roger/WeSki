@@ -5,15 +5,15 @@
   "season": null,
   "year": 2026,
   "source": "The resort's own slopes map (skimap.org 50762, 2026), read by hand",
-  "url": null,
+  "url": "https://shymbulak.com/en/info/map",
   "skimap_area": "1206",
   "skimap_map": "50762",
-  "read_on": "2026-12-22"
+  "read_on": "2026-12-25"
  },
  "feed": [],
  "ratings": {
-  "source": "The resort's own slopes map (skimap.org 50762, 2026), read by hand",
-  "fetched": "2026-12-22"
+  "source": "the resort's own Slopes map (linked as \"Slopes map\" on https://shymbulak.com/en/info/map, read by hand 2026-12-25)",
+  "fetched": "2026-12-25"
  },
  "osm": {
   "built": "2026-12-22"
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-25",
+  "note": "#837"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

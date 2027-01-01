@@ -3,15 +3,18 @@
  "name": "Station de ski du Mont-Bellevue",
  "trail_map": {
   "season": null,
-  "year": null,
-  "source": null,
-  "url": null,
+  "year": 2024,
+  "source": "the resort's own alpine ski map (www.parcmontbellevue.com, Carte-pistes-ski-alpin-03-12-2024, PDF made 2024-12-12, linked from its home page), legend: green circle facile 1, 1A, 1B, 1C, 3; dark blue square difficile 2, 3A, 3B, 4, 4A, 5, 6. Read 2026-12-23; robots.txt open",
+  "url": "https://www.parcmontbellevue.com/wp-content/uploads/2025/11/Carte-pistes-ski-alpin-03-12-2024_42x55po_12-12-2024_LR.pdf",
   "skimap_area": "2216",
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2026-12-26"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "source": "the resort's own alpine ski map (www.parcmontbellevue.com, Carte-pistes-ski-alpin-03-12-2024, PDF made 2024-12-12, linked from its home page), legend: green circle facile 1, 1A, 1B, 1C, 3; dark blue square difficile 2, 3A, 3B, 4, 4A, 5, 6. Read 2026-12-23; robots.txt open",
+  "fetched": "2026-12-23"
+ },
  "osm": {
   "built": "2026-12-13"
  },
@@ -23,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-u.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

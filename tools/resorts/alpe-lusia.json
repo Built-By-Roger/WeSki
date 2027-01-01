@@ -40,5 +40,17 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_tags": {"145007900": {"aerialway:detachable": "yes"}, "199230088": {"aerialway:detachable": "yes"}, "199275482": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "'3 seggiovie quadriposto carenate ad agganciamento automatico': the area's only three chairs (https://www.alpelusia.it/it/inverno/impianti, read 2026-12-25); no ride time given",
+ "drop_ways": {
+  "1126244317": "Malga Pozza, a small loop at the end of run 2: neither drawn on nor named in the resort's own trail map and slope list (www.alpelusia.it, read 2026-12-26), found so by two readers",
+  "1011506883": "unnamed loop round the top of the Fassane - Morea lift: neither drawn on nor named in the resort's own trail map and slope list (www.alpelusia.it, read 2026-12-26), found so by two readers"
+ },
+ "way_names": {
+  "145007902": "Direttissima",
+  "145007889": "Le Cune",
+  "654261088": "Aquile Fun Slope"
+ },
+ "way_names_note": "by the resort's own trail map and slope list (www.alpelusia.it, read 2026-12-26), two readings agree"
 }

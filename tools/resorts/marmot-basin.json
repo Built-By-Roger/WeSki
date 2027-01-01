@@ -56,5 +56,20 @@
    "hike"
   ]
  ],
- "links_notes": "Marmot Cirque (opened 2023, skimap.org 24831/24832) is hike-to terrain from the top of the Knob Quad (650-730 m away, about level); McCready's Choice starts 10 m from the same lift top but 5 m higher on our terrain, so the build made no join"
+ "links_notes": "Marmot Cirque (opened 2023, skimap.org 24831/24832) is hike-to terrain from the top of the Knob Quad (650-730 m away, about level); McCready's Choice starts 10 m from the same lift top but 5 m higher on our terrain, so the build made no join",
+ "rename": {
+  "High Tail": "High Trail"
+ },
+ "way_tags": {
+  "157780577": {
+   "aerialway:duration": "4.6"
+  },
+  "1228892495": {
+   "aerialway:duration": "7.9"
+  },
+  "191532777": {
+   "aerialway:detachable": "no"
+  }
+ },
+ "way_tags_note": "Paradise Quad: \"carries skiers 1,450m in only 4.6 minutes\" (a high-speed quad). Knob Quad: fixed-grip, 2.3 m/s, \"inclined length of 1,087 metres\", so 7.9 minutes (\"under eight minutes\"). Eagle Ridge: \"Fixed Grip Quad\" (https://www.skimarmot.com/mountain/marmots-story/, https://www.skimarmot.com/new-updates/new-knob-quad-chair/, read 2026-12-30). (#841)"
 }

@@ -27,6 +27,7 @@
   "Griz": 0,
   "Hey Diddle Diddle": 2,
   "Hidden Valley": 3,
+  "Hippie Flats": 2,
   "Hotshot": 1,
   "Johnny's Glade": 2,
   "Judd's Gem": 1,
@@ -43,6 +44,7 @@
   "North Nozzle": 3,
   "North of North": 2,
   "Northwest Passage": 2,
+  "Pizza Pie": 0,
   "Race Course": 2,
   "Ranger Trail": 2,
   "Rappel": 2,
@@ -65,6 +67,7 @@
   "Terminator": 3,
   "The Face": 2,
   "The Slots": 3,
+  "To Bear": 0,
   "Upper Alpine": 1,
   "Upper Northwest Passage": 2,
   "Upper Slobovia": 1,
@@ -109,5 +112,6 @@
    "method": "a guess by steepness, made harder only"
   }
  ],
- "way_ratings_note": "2026-12-23: Rule for a green line without a resort level: 25 % or more over 50 m puts it one level up, as a guess. Jammer (342388447, 618 m) reaches 32 %, Bear Terrain Park (342388431, 267 m) 27 %. Neither is on the resort's maps with a level. No green way between the lifts is lost."
+ "way_ratings_note": "2026-12-23: Rule for a green line without a resort level: 25 % or more over 50 m puts it one level up, as a guess. Jammer (342388447, 618 m) reaches 32 %, Bear Terrain Park (342388431, 267 m) 27 %. Neither is on the resort's maps with a level. No green way between the lifts is lost.",
+ "trail_report_note": "2026-12-24: the resort's trail report (brundage.com/grooming-report/) names every run with its level: Pizza Pie and To Bear green, Hippie Flats black, added from it. Roller Coaster is a terrain park there; To Easy Way is printed on the Beartopia map. Hippie Rock (1370888370, 61 m) and Backbreaker Rocks (1370888371, 158 m) are on neither the maps nor the report and stay shown: the first is the only way on from Dry Fly to Funnel, the second the only way into Hippie Flats."
 }

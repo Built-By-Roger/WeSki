@@ -5,6 +5,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync } from 'node:fs';
 import { loadResort } from './helpers.js';
 import { Router, notForSkiers } from '../src/routing.js';
+import { lineLength, pointAlong } from '../src/geo.js';
 
 export const PARTS = 6;
 
@@ -34,11 +35,23 @@ export function testMountains(part) {
         const listed = new Set([...Object.keys(off.runs || {}), ...Object.keys(off.confirm || {})]);
         const small = listed.size > 0 && listed.size <= 7 && [...listed].every((n) => resort.trails.some((t) => t.name === n));
         expect(resort.trails.length).toBeGreaterThan(small ? listed.size - 1 : entry.trails <= 30 ? 7 : 30);
-        expect(resort.lifts.length).toBe(entry.lifts);
+        // The card counts the lifts the app shows (tools/shown_counts.py, #817). A lift that the config leaves out
+        // (drop_ways) is off the card in the same change, also while its map still waits. Either number is right for a
+        // lift hidden on the live map before that change is merged, and for a run and a lift with one name in "hide".
+        const config = existsSync(`tools/resorts/${entry.id}.json`) ? JSON.parse(readFileSync(`tools/resorts/${entry.id}.json`, 'utf8')) : {};
+        const left = resort.lifts.filter((l) => !(config.drop_ways || {})[l.osm]), named = (l) => l.name in (off.hide || {});
+        const card = `${entry.id}: the lifts on its card (python3 tools/shown_counts.py ${entry.id})`;
+        expect(entry.lifts, card).toBeGreaterThanOrEqual(left.filter((l) => !l.hide && !named(l)).length);
+        expect(entry.lifts, card).toBeLessThanOrEqual(left.filter((l) => !l.hide || (!named(l) && !/private/.test(l.hide))).length);
         // the index's summit point lands inside this resort's map at about the stated elevation
         const [x, y] = geo.toLocal(entry.lat, entry.lon);
         expect(geo.inBounds(x, y)).toBe(true);
         expect(Math.abs(geo.elev(x, y) - entry.top)).toBeLessThan(40);
+        // and a skier can get up there: nothing hidden or left off the resort's map holds the height, unless it is
+        // closed for one winter only (#812, the rule of tools/summit.py)
+        const oneWinter = /(only|for) (for )?(this|the) winter|winter( \(?20\d\d-\d\d\)?)? only|bring it back/i;
+        const reached = [...resort.trails, ...resort.lifts].filter((t) => !t.unof && (!t.hide || oneWinter.test(t.hide)));
+        expect(entry.top - Math.max(...reached.map((t) => t.top)), `${entry.id}: rebuild the resort index`).toBeLessThan(25);
         const router = new Router(resort, geo), all = { maxDiff: 3, closed: new Set() };
         // lifts that really do stand alone (a village beginner tow) are listed in the resort data
         // hidden lifts are not shown or routed to, and tubing or toboggan lifts are never ridden (#662)
@@ -58,6 +71,19 @@ export function testMountains(part) {
           }
         }
         expect(bad).toEqual([]);
+        // a skier, friend or pin on a join that directions leave out for the skier's limit still gets a way (#657) wherever there
+        // is one from its lower end, or to its upper end; and skiing down the join is never without the warning
+        const hub = { node: ends[0]?.n }, wrong = [];
+        for (const e of router.edges) for (const maxDiff of ends.length && e.k === 'x' && e.jp ? [0, 1, 2] : []) {
+          const o = { maxDiff, closed: new Set() };
+          if (router.leg(e, false, e.len, o)) continue;
+          const [x, y] = pointAlong(e.pts, lineLength(e.pts) / 2), on = { x, y };
+          if (router.edges[router.snap(x, y).e] !== e) continue;   // a run crosses it there: the skier is on that run
+          const off = router.route(on, hub, o), to = router.route(hub, on, o), untold = (s) => s.kind === 'join' && !s.over && Math.min(router.joinLevelOf(e, false, true), router.joinLevelOf(e, true, true)) > maxDiff;
+          if (off.ok ? untold(off.steps[0]) : router.route({ node: e.b }, hub, o).ok) wrong.push(`from ${x}, ${y} at ${maxDiff}`);
+          if (to.ok ? untold(to.steps.at(-1)) : router.route(hub, { node: e.a }, o).ok) wrong.push(`to ${x}, ${y} at ${maxDiff}`);
+        }
+        expect(wrong).toEqual([]);
         // every run confirmed against the resort's own list can be reached: its top is on the lift network. Hidden runs and
         // hidden lifts do not count, because directions never use them
         {
@@ -79,8 +105,9 @@ export function testMountains(part) {
             const r = router.route({ node: n }, { node: to }, { ...all, tol });
             return r.ok && r.climb <= most;
           });
-          const cut = resort.trails.filter((t) => {
-            const why = known[t.name] || '';
+          const cut = resort.trails.filter((t, i) => {
+            // an unnamed run goes by the name tools/check_connections.py gives it
+            const why = known[t.name || `(unnamed run ${i})`] || '';
             if (!t.ok || t.hide || !top.has(t.id) || seen.has(top.get(t.id)) || /^(neighbour|no way):/.test(why)) return false;
             return why.startsWith('climb:') ? !way(top.get(t.id), 'high', Infinity) : !way(top.get(t.id), 'normal', LEVEL_CLIMB);
           }).map((t) => t.name);
@@ -91,8 +118,9 @@ export function testMountains(part) {
         expect(resort.sources.checked).toBeTruthy();
         for (const t of resort.trails) if (t.hide) expect(typeof t.hide).toBe('string');
         for (const l of resort.lifts) if (l.hide) expect(typeof l.hide).toBe('string');
-        // no run is drawn in an easier colour than the level directions use (tools/official_ratings.py LEVEL_COLOUR)
-        if (resort.scheme) expect(resort.trails.filter((t) => t.c < [0, 2, 3, 3][t.d]).map((t) => `${t.name} (${t.osm})`)).toEqual([]);
+        // a run's colour and the level directions use belong together (tools/check_easier.py signs_apart); a black run may
+        // keep the expert level
+        if (resort.scheme) expect(resort.trails.filter((t) => !t.hide && t.c != null && t.d !== [0, 0, 1, 2, 3][t.c] && !(t.d === 3 && t.c === 3)).map((t) => `${t.name} (${t.osm})`)).toEqual([]);
         // zones: only known kinds, with geometry inside the map
         const kinds = ['slow', 'family', 'race', 'park', 'extreme', 'free'];
         for (const t of resort.trails) if (t.z) expect(kinds).toContain(t.z);

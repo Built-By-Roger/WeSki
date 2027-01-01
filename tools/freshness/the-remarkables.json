@@ -5,15 +5,15 @@
   "season": null,
   "year": 2026,
   "source": "The Remarkables trail map 2026 (skimap.org map 50684); the map's red is read as black and its black as double black, the harder reading",
-  "url": null,
+  "url": "https://www.theremarkables.co.nz/mountain-info",
   "skimap_area": "1115",
   "skimap_map": "50684",
-  "read_on": "2026-12-14"
+  "read_on": "2026-12-25"
  },
  "feed": [],
  "ratings": {
-  "source": "The Remarkables trail map 2026 (skimap.org map 50684); the map's red is read as black and its black as double black, the harder reading",
-  "fetched": "2026-12-14"
+  "source": "The Remarkables 2026 trail map PDF on the resort's own site (www.theremarkables.co.nz), compared run by run 2026-12-23: every name read again from the picture; all ratings agree. First read from: The Remarkables trail map 2026 (skimap.org map 50684); the map's red is read as black and its black as d",
+  "fetched": "2026-12-23"
  },
  "osm": {
   "built": "2026-12-14"
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-25",
+  "note": "#837"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

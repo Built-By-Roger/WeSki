@@ -90,6 +90,42 @@ describe('snotel adapter', () => {
     expect(at(Date.UTC(2026, 11, 14, 8)).snow).toBe(0); // after the reset the gauge counts from its new level
   });
 
+  // Thaynes Canyon, 2026-12-26: 15.1, 3.4, 15.1 in. The app showed 297 cm of new snow in one hour at Deer Valley and Park City.
+  describe('a gauge reading that is wrong for a while', () => {
+    const run = async (change) => {
+      const body = structuredClone(fixture('snotel-thaynes'));
+      const prec = body[0].data.find((d) => d.stationElement.elementCode === 'PREC').values;
+      change((date, f) => { const v = prec.find((x) => x.date === date); v.value = f(v.value); });
+      const station = (await stations()).find((s) => s.id === '814:UT:SNTL');
+      const rows = await snotel.hourly(station, { lat: 40.651, lon: -111.508, alt: 2800 }, NOW, dataIo(body));
+      return { at: (ms) => rows.find((r) => r.ms === ms), most: Math.max(...rows.map((r) => r.snow ?? 0)) };
+    };
+    const clean = 2.54; // the most the untouched fixture gives in an hour
+
+    it('is not new snow when the gauge drops for one hour and comes back', async () => {
+      const { at, most } = await run((set) => set('2026-12-14 00:00', () => 3.4));
+      expect(at(Date.UTC(2026, 11, 14, 7))).toMatchObject({ snow: null, rain: null }); // the drop
+      expect(at(Date.UTC(2026, 11, 14, 8)).snow).toBe(0); // the way back
+      expect(most).toBe(clean);
+    });
+
+    it('is not new snow when the low readings last several hours, and those hours stay unknown', async () => {
+      const { at, most } = await run((set) => ['00', '01', '02'].forEach((h, i) => set(`2026-12-14 ${h}:00`, () => 3.4 + i / 10)));
+      expect(at(Date.UTC(2026, 11, 14, 8)).snow).toBe(null);
+      expect(at(Date.UTC(2026, 11, 14, 9)).snow).toBe(null);
+      expect(most).toBe(clean);
+    });
+
+    it('is not new snow when the gauge reads far too high for one hour, or at the newest reading', async () => {
+      const spike = await run((set) => set('2026-12-14 00:00', () => 27));
+      expect(spike.at(Date.UTC(2026, 11, 14, 7)).snow).toBe(null);
+      expect(spike.most).toBe(clean);
+      const newest = await run((set) => set('2026-12-16 19:00', () => 27));
+      expect(newest.at(Date.UTC(2026, 11, 17, 2)).snow).toBe(null);
+      expect(newest.most).toBe(clean);
+    });
+  });
+
   it('gives no precipitation at SCAN stations, whose PREC is daily, but keeps their temperature and depth', async () => {
     const station = (await stations()).find((s) => s.id === '2041:VT:SCAN');
     const rows = await snotel.hourly(station, { lat: 44.53, lon: -72.78, alt: 704 }, NOW, dataIo(fixture('snotel-mansfield')));

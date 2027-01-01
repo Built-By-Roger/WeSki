@@ -1,6 +1,6 @@
 {
- "source": "the resort's own trail list with a sign per run (www.montgleason.ca), robots.txt open, read 2026-12-23; earlier the Mont Gleason trail map 2025-27 (a copy on skimap.org, 42103)",
- "fetched": "2026-12-23",
+ "source": "the resort's own trail map of February 2026 (www.montgleason.ca, file 4x8_CARTE_ILLUSTRATOR_26.jpg, read 2026-12-26); and its typed run list with a sign for each run (the resort's conditions page, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "1a": 1,
   "1b": 1,
@@ -12,14 +12,51 @@
   "8": 1,
   "Cascades": 2,
   "Gaudreau": 0,
-  "La Côte à Georges": 2,
+  "La Côte à Georges": 1,
   "Ling": 2,
   "MRC d'Arthabaska": 2,
-  "Pierre Ling": 0,
+  "Pierre-Ling": 0,
   "Victoriaville": 2
  },
  "blue_black": [],
  "notes": [
   "2026-12-23 no rating changed. Easier in the resort's list than here, both kept because the map showed them harder: La Côte à Georges (list blue, here black), Victoriaville (list blue in both halves, here black)."
- ]
+ ],
+ "way_ratings": {
+  "360380360": 2,
+  "360380369": 1,
+  "397798649": 1
+ },
+ "way_ratings_note": "the map prints two runs called 1: a short black one between La Côte à Georges and 1B, and a blue one below 1A",
+ "changes": [
+  {
+   "run": "La Côte à Georges",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own trail map of February 2026 (www.montgleason.ca, file 4x8_CARTE_ILLUSTRATOR_26.jpg, read 2026-12-26): blue; its typed run list with a sign for each run (the resort's conditions page, read 2026-12-26): Difficile, blue",
+   "date": "2026-12-26",
+   "method": "one run of that name, two sources of the resort agree; the older map of 2025 had it black",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "2b, now Victoriaville",
+   "way": 397546853,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own trail map of February 2026 (www.montgleason.ca, file 4x8_CARTE_ILLUSTRATOR_26.jpg, read 2026-12-26): the black line of Victoriaville starts at Cascades; the list has both halves blue, the harder is kept",
+   "date": "2026-12-26",
+   "method": "by place; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every line placed the same way, also 2b as the start of Victoriaville (black) and La Côte à Georges as blue. The map draws Ling, MRC d'Arthabaska and Cascades black above and blue below; the list calls Cascades (haut) and (bas), Ling and MRC d'Arthabaska very difficult, so the lower parts stay black",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with map and list. Printed there and not on ours: La T-Bar (blue), 6A as a name of its own (green, the top of our Gaudreau), DM2 SHOP (a snow park), a short green piece beside lower Cascades, the school slope Pente-École Desjardins & le Zag, an unnamed blue run from the top to 7, and eleven glades (La Falaise black, the others blue). Pierre-Ling and La T-Bar have bumps"
 }

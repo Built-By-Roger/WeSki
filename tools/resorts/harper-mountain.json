@@ -45,5 +45,11 @@
  },
  "drop_ways": {
   "1100753271": "Tube Tow: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released"
- }
+ },
+ "way_names": {
+  "374408615": "Bush Whacker",
+  "374408611": "Midway",
+  "101303253": "Huser Triple Chair"
+ },
+ "way_names_note": "as printed on the resort's own trail map (harpermountain.com/map/, file Map-Only-Web-Download.pdf, read 2026-12-26)"
 }

@@ -31,6 +31,50 @@
   "skimap": "1464",
   "web": "https://ozetokura.co.jp/snowpark/"
  },
+ "way_pts": {
+  "913870562": {
+   "pts": [
+    [
+     139.239803,
+     36.848011
+    ],
+    [
+     139.239896,
+     36.848131
+    ],
+    [
+     139.239971,
+     36.848285
+    ],
+    [
+     139.239978,
+     36.848466
+    ],
+    [
+     139.239906,
+     36.848708
+    ],
+    [
+     139.239765,
+     36.848985
+    ],
+    [
+     139.239602,
+     36.849244
+    ],
+    [
+     139.239442,
+     36.849447
+    ],
+    [
+     139.238747,
+     36.85008
+    ]
+   ],
+   "len": 358,
+   "why": "the line ran along the trees at the edge of the slope; drawn down the open slope on the GSI photo of 2019 (aerial check 2026-12-27)"
+  }
+ },
  "area_name": "スノーパーク尾瀬戸倉",
  "area_buffer": 300,
  "terrain_source": "GSI Japan 5 m DEM (other 100%)",
@@ -43,5 +87,32 @@
  ],
  "isolated_notes": {
   "第4ペアリフト": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "way_names": {
+  "503228250": "Aコース"
+ },
+ "way_names_note": "the resort's course list and map (https://ozetokura.co.jp/pages/cource, read 2026-12-27)",
+ "way_tags": {
+  "503228251": {
+   "aerialway:occupancy": "2"
+  },
+  "503228252": {
+   "aerialway:occupancy": "2"
+  },
+  "503228256": {
+   "aerialway:occupancy": "2",
+   "aerialway:detachable": "yes"
+  },
+  "503228257": {
+   "aerialway:occupancy": "2"
+  },
+  "503228258": {
+   "aerialway:occupancy": "2",
+   "aerialway:detachable": "yes"
+  },
+  "911521625": {
+   "aerialway:occupancy": "2"
+  }
+ },
+ "way_tags_note": "seats: every lift is a ペアリフト on the resort's course page (https://ozetokura.co.jp/pages/cource, read 2026-12-27); the 3rd and 5th are 高速ペアリフト (fast pair lifts) on its course page and map, so they get the time of a detachable chair (same page, read again 2026-12-27 21:30 UTC)"
 }

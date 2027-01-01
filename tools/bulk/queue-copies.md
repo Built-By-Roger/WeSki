@@ -1,0 +1,179 @@
+# Queue rows solved on a copy of the live map
+
+Rows of `rebuild-queue.md` on the most visited mountains, looked at one by one on today's live map (#837). What a small correction can solve gets a copy; the rest stays in the queue with what was found.
+
+## Group 1 (2026-12-28): Alta – Snowbird, Park City, Crystal Mountain, Breckenridge
+
+| Mountain | Live before | Copy | Rows done | Rows still open |
+| --- | --- | --- | --- | --- |
+| Alta – Snowbird (`alta-snowbird`) | 9f16c8913372 | d94cc499a491 | 455, 718 | 681, 682, 719 |
+| Park City (`park-city`) | 2929828c37f7 | 5444b3540350 | 312 | 686 |
+| Crystal Mountain (`crystal-mountain`) | dbae737fea30 | none | none | 345, 693, 694, 702 |
+| Breckenridge (`breckenridge`) | 217f4df8840c | none | none | 322, 323, 690 |
+
+**Trips**, both kinds, all four levels, today's directions and v.1.3.0: 0 lost, 0 more than 5 minutes longer on both copies. Park City: no trip changes.
+Alta – Snowbird: 240 with less by today's directions and 2 by v.1.3.0. In v.1.3.0, 5 of 4,900 trips for green skiers have 16 to 38 m more blue ground, of 1,613 to 3,004 m. The one looked at closely (Supreme to Thunder Tube, 2.6 minutes shorter) follows Big Dipper a little longer instead of cutting across. In return it no longer takes the made-up join of 107 m at 22 degrees to the green Creek Road, which v.1.3.0 does not count as above the level.
+
+A made-up join over ground that steep does not count as a way "before", so this is accepted (controller, 2026-12-28).
+
+**Tried and taken out:** new walks to Eddie's High Nowhere (row 682) and Snorting Elk (row 694). They were found on our terrain only; a new walk to a run needs a resort source (`docs/MAP_CONFIG.md`, `walks`).
+
+`check_lost_runs`: 0 lost. tests/resorts, tests/connections and tests/run-ends pass. `check_water.py`: nothing over water that was not there before.
+
+**Not checked:** the maps of Alta and Snowbird could not be opened again (the picture hosts do not let us read them), so rows 455 and 718 rest on the readings of 2026-12-23 and 2026-12-24. Park City, Crystal Mountain and Breckenridge are closed to us. Nothing was tried on a real phone.
+
+## Group 2 (2026-12-28): Mammoth, Big Sky, Wolf Creek, Aspen Snowmass, Crested Butte and others
+
+| Mountain | Live before | Copy | Rows done | Rows still open |
+| --- | --- | --- | --- | --- |
+| Mammoth Mountain (`mammoth`) | d2b8ddcd7f7f | 449bf38b66b4 | 284, 428 (428 was right already) | 695 |
+| Big Sky (`big-sky`) | 6da113f9fc8f | b34af82cdc18 | 313 | 281, 307, 706 |
+| Wolf Creek (`wolf-creek`) | 6846e4b4daa5 | a7c944538714 | 463 in part (Boundary Bowl was right already) | 340, 463, 464 |
+| Aspen Snowmass (`aspen-snowmass`) | 50fdbc5f74b1 | none | 689 (was right already) | none looked at |
+| Crested Butte (`crested-butte-mountain`) | 444dccac439c | none | none | 324 to 330 |
+| Heavenly, Fernie, Kicking Horse | not changed | none | none | 684, 692, 697 |
+
+- **Mammoth:** Ralphie's ends on Broadway instead of running 58 m past it.
+- **Big Sky:** Mr. Ed is drawn on to the green run it ends at (30 m, level). The directions had the piece already.
+- **Wolf Creek:** the way from the Alberta Lift to Knife Ridge is the Knife Ridge Staircase, by The Notch (61 m, up 18 m, then 63 m, up 7 m; at most 22 degrees). The made-up walk up the face of Staircase Glades (58 m, 36 degrees) is out. The resort's 2026 trail map prints the name and a gate at the lift top but no line, so the place is read from the map. The chutes along the ridge take 25 to 33 m of climb instead of 43 to 51.
+
+**Trips**, both kinds, all four levels, today's directions and v.1.3.0: 0 lost, 0 more than 5 minutes longer on all three copies. Big Sky (12,640) and Wolf Creek (924): none on harder ground.
+Mammoth (6,160): 25 green trips, all from the bottom of Chair 23, have more blue ground, at most 153 m by today's directions and 273 m by v.1.3.0, none on black. The piece past Broadway was a stepping stone to cut across beside Broadway; now the trip stays on Broadway, which is blue. The two looked at are 26 and 110 seconds shorter. Accepted by the controller.
+
+`check_lost_runs`: 0 lost. tests/resorts, tests/connections and tests/run-ends pass.
+
+**Not checked:** Wolf Creek's pages. The site did not answer, then gave a web page instead of robots.txt, so nothing there says yet that people walk along the ridge to Horseshoe Bowl (row 464). The maps of Heavenly, Crested Butte and Big Sky are closed to us. Nothing was tried on a real phone.
+
+## Group 3 (2026-12-28): Arêches-Beaufort, and one that was not done
+
+| Mountain | Live before | Copy | Rows done | Rows still open |
+| --- | --- | --- | --- | --- |
+| Arêches Beaufort (`areches-beaufort`) | ee21c6454d3a | 9bd7fc3240ac | 1542, 1544 | none looked at |
+| Wolf Creek (`wolf-creek`) | a7c944538714 | none | none | 1118 |
+
+- **Arêches-Beaufort:** Bonne Combe and La noire are marked as never groomed, as the resort's booklet of 2024-25 says. Four forest routes that are not on the resort's own map are hidden.
+  1,740 trips with today's directions and with v.1.3.0: 0 lost, 0 on harder ground, 0 more than 5 minutes longer. 69 runs, 0 lost. tests/resorts, tests/connections and tests/run-ends pass.
+- **Wolf Creek, Pitch's Glade (row 1118):** the resort shows it blue; it stays black on ours. With blue, 8 of 924 trips of green skiers from the Alberta Lift take more than 5 minutes longer, on foot through the trees, in both kinds of directions. None is on harder ground, 11 have less.
+
+**Not checked:** whether the resort's booklet for 2026-27 names the same five runs. Nothing was tried on a real phone.
+
+## Cleaning the queue (2026-12-28)
+
+Every row of `rebuild-queue.md` that was still open was compared with the live maps of 2026-12-28, mostly by program: the ends, joins, names, colours and hidden runs that a row names were looked up on the live map. No map was changed.
+
+- 64 rows closed because the live map is right and the repository holds the entry; 21 merged into the row that says the same thing; 19 opened again, because the change is on the live map only or was done in part.
+- 1,303 rows stay open. The table at the top of the queue counts them per word.
+
+**Not checked:** rows whose text names no way, or needs a look at the resort's map, were sorted by what the row itself says. Sources were not read again, so "high" and the word come from the notes, not from a new look at the resort.
+
+## The eight high rows that could be done at once (2026-12-28)
+
+| Mountain | Live before | Copy | Row | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- |
+| Whistler Blackcomb (`whistler-blackcomb`) | df686e7fd8ee | 19ba8bc8d2da | 232 | 9,660, nothing changed |
+| Palisades Tahoe (`palisades-tahoe`) | 88cf07a552f1 | 57f9ea712bea | 465 | 13,944 today, 14,620 with v.1.3.0 (84 with less hard ground) |
+| Sölden (`solden`) | 17be8c7217fc | ba28b9f7c9e2 | 412 | 10,804, 562 with less hard ground |
+| Marmot Basin (`marmot-basin`) | 209d0047f342 | af1b6649b5a2 | 407 | 264, 12 with less hard ground |
+| Brévent-Flégère (`brevent-flegere-chamonix`) | 244a5f8c6126 | none | 409 | not needed, the live map is right |
+| Anzère (`anzere`) | 2ef129517cff | e21b388374e3 | 216 | 1,300, see below |
+| Aprica (`aprica`) | 063bf7ed87a8 | abc3bb90883a | 720 | 1,984, nothing worse |
+| Narvikfjellet (`narvikfjellet`) | a3703da2bd1e | cc54e3d5a27b | 408 | 264, see below |
+
+On every copy: 0 trips lost, 0 more than 5 minutes longer, no run lost; tests/resorts, tests/connections and tests/run-ends pass.
+
+- **Whistler:** Zurdell's Glades and Wolverine Trees Glades were second drawings of the black runs Zudrell's and Wolverine Trees. The card says 522 runs instead of 524.
+- **Palisades Tahoe:** the made-up join of 272 m from Lone Pine to the top of Knob Hill is out. The way is now along Knob Hill itself, on foot over the hump (154 m, 23 m up). Both pieces of Knob Hill behind it are still reached.
+- **Sölden:** 15 m on foot from the foot of run 32 to the Skitunnel. With today's directions 6 trips of blue skiers to the top of Karleskogl have 29 m of red that were not there before, below what the tool counts as harder.
+- **Marmot Basin:** 10 m on foot from the Knob Quad to McCready's Choice.
+- **Anzère:** the last 33 m of Route des Foués lie on Les Luys, which the resort lists red. They are red only now, so 29 trips of green skiers count 33 m more red on ground they already ski. A made-up join of 86 m at 20 degrees beside it is out: without that, directions would have cut across there.
+- **Aprica:** D1 goes on to the link to B (77 m, at most 5 degrees, 3 m up), and the short piece D and D1 share is shown.
+- **Narvikfjellet:** 14 m on foot from the foot of Holstkleiva to the T-bar Nordlysheisen. 3 trips of green skiers have 34 m more ground one level above them (the join below the lift), below what the tool counts as harder.
+
+**Not checked:** no resort map was opened again. Nothing was tried on a real phone.
+
+**Charles Bozon at Brévent:** the resort's bulletin (bulletinv3.lumiplan.pro, station chamonix, read 2026-12-28 09:07 UTC) lists it as a normal black run, open, partly groomed, and the cable car as open. It says nothing of a guide or a gate. Nothing changes. The resort's own site refuses us (403).
+
+## The copy list from the top, group 1 (2026-12-28)
+
+| Mountain | Live before | Copy | Rows | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- |
+| Whistler Blackcomb (`whistler-blackcomb`) | 19ba8bc8d2da | 25a6ba2229e6 | 278, 279 | 9,660, nothing changed |
+| Alta – Snowbird (`alta-snowbird`) | d94cc499a491 | 6604165f6f2c | 616, 910 | 4,900, nothing changed |
+| Le Grand Massif (`le-grand-massif`) | 1ca9c21eff22 | 493ebdde106f | 833 | 34,584, nothing changed |
+| Arosa Lenzerheide (`arosa-lenzerheide`) | 0367a389767d | 9c060b1a9e65 | 4 | 18,240, 186 with less hard ground |
+| Mammoth Mountain (`mammoth`) | 449bf38b66b4 | none | 418 not done | |
+
+On every copy: 0 trips lost, 0 on harder ground, 0 more than 5 minutes longer, no run lost; tests/resorts, tests/connections and tests/run-ends pass.
+
+- **Whistler:** Flute Bowls Access ends on Rhapsody Bowl (80 m shorter), Secret Bowl on the Secret Bowl Traverse (40 m shorter).
+- **Alta – Snowbird:** the way from Path To Paradise to Blue By You is 18 m at 9 degrees instead of 5 m at 47. The lower 776 m of High Traverse no longer say that they are not on the resort's list.
+- **Le Grand Massif:** Connexion (green, a guess) ends where it meets the next piece (14 m shorter).
+- **Arosa Lenzerheide:** Crapera is red for the first 350 m, down to the Scharmoin station, and blue for the 2,928 m below, as 21b and 21c on the resort's map 2026/27. The map was read again today, and by a second AI reader who had only the picture.
+- **Mammoth, end of Main Park (row 418), and two drag lifts at Arosa (row 771): not done.** Both wait for a better source from the resort.
+
+**Not checked:** the maps of Whistler, Alta and Le Grand Massif were not opened again. Nothing was tried on a real phone.
+
+## The copy list from the top, group 2 (2027-01-01)
+
+| Mountain | Live before | Copy | Rows | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- |
+| Les Deux Alpes (`les-deux-alpes`) | f4bcdfe2090b | f8191361c3f5 | 286 | 14,620, nothing changed |
+| Fernie Alpine (`fernie-alpine`) | 9729f49a879c | c4a1381a7753 | 656 | 760, nothing changed |
+| Taos Ski Valley (`taos-valley`) | ec04fa6c0e1c | 73a9cde30960 | 659 | 1,512, nothing changed |
+| Mount Hotham (`mount-hotham`) | 3bb28f227798 | eeca1ceb844a | 146 | 1,512, nothing changed |
+| Trysil (`trysil`) | e34b5855be6a | none | 757 not done | |
+
+On every copy: 0 trips lost, 0 on harder ground, 0 more than 5 minutes longer, no run lost; tests/resorts, tests/connections and tests/run-ends pass.
+
+- **Les Deux Alpes:** Toura ends where Aiguille rouge begins (40 m shorter). The walk from its old end now starts there: without it, one trip was more than 5 minutes longer.
+- **Fernie Alpine:** the join to the top of High Saddle is bent round the dip: 71 m, at most 17 degrees, 8 m up, instead of 60 m, 28 degrees, 14 m up.
+- **Taos:** the way out of Wild West Glade is bent round the bump: 154 m, at most 12 degrees, 1 m up, instead of 132 m, 25 degrees, 8 m up.
+- **Mount Hotham:** "Inititation" is now called Initiation.
+- **Trysil (row 757), not done:** the resort's map 2026/27, read today, draws the runs from the top of the two drag lifts and shows no place to let go before it.
+
+**Not checked:** the two bent joins follow our terrain, not a line anyone has skied for us; the maps of Les Deux Alpes, Fernie, Taos and Mount Hotham were not opened again. Nothing was tried on a real phone.
+
+## The copy list from the top, group 3 (2027-01-01)
+
+| Mountain | Live before | Copy | Rows | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- |
+| Stevens Pass (`stevens-pass`) | f9d436bc92d0 | f0916a7a0c13 | 623 | 1,512, nothing changed |
+| White Pass (`white-pass`) | 3a1ded9bd549 | 37507010c222 | 624 | 480, nothing changed |
+| Andermatt-Sedrun (`skiarena-andermatt-sedrun`) | 51497972126e | d11840153a9d | 620 | 2,244, nothing changed |
+| Revelstoke (`revelstoke-mountain`) | d5703f744888 | 3754c3d8aff3 | 28 | 364, nothing changed |
+| Lost Trail (`lost-trail`) | 89bc1ef568bf | 4db4754fefb2 | 147 | 480, nothing changed |
+| Whitewater (`whitewater`) | 3311b3fc71be | none | 652 not done | |
+
+On every copy: 0 trips lost, 0 on harder ground, 0 more than 5 minutes longer, no run lost; tests/resorts, tests/connections and tests/run-ends pass.
+
+- **Stevens Pass:** the join from Tye Cliffs/Chutes to Tye Bowl leaves lower down: 54 m at 14 degrees instead of 22 m at 50.
+- **White Pass:** the join from Rock Slide Chute to Rock Slide leaves lower down: 32 m at 3 degrees instead of 24 m at 48.
+- **Andermatt-Sedrun:** three made-up joins at up to 53 degrees from the top of the hidden Militärbahn Oberalp are out. Directions never told them.
+- **Revelstoke:** Critical Path is black down to the first crossing with Greenhorn (574 m) and blue below (1,393 m), as on the resort's winter map 2026-27, read again today. A second AI reader who had only the picture read the same, and the resort's list has the run blue.
+- **Lost Trail:** "Bill's Run" is now called Bill's Bluff, as on the resort's map.
+- **Whitewater (row 652), not done:** the gentle way to Trash Traverse and Faceplant is 250 m, over our limit of 200 m. The resort's two addresses send on to each other, so its map could not be opened.
+
+**Not checked:** the maps of Stevens Pass, White Pass, Andermatt-Sedrun and Lost Trail were not opened again. Nothing was tried on a real phone.
+
+## Six mountains from the open rows (2027-01-01)
+
+| Mountain | Live before | Copy | Rows | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- |
+| Nassfeld (`nassfeld-mokrine`) | f6db02cc313a | d1a79b94e574 (`-chk2`) | 16 | 6,160, 181 with less hard ground, 1 over 5 minutes longer |
+| Roccaraso (`roccaraso-rivisondoli`) | c149481fcbff | c2e34d2cc89c (`-chk`) | 14 | 6,160, nothing changed |
+| Planai & Hochwurzen (`planai-hochwurzen`) | fb578b287c2d | aa045aafe87e (`-chk3`) | 235, 1873 in part | 4,900, nothing changed |
+| Zao Onsen, Thredbo, Hochzillertal-Hochfügen | not changed | none | 20, 989, 749, 751 looked at | see below |
+
+On every copy: 0 trips lost, 0 on harder ground, no run lost; tests/resorts, tests/connections and tests/run-ends pass; the run and lift counts on the cards stay the same.
+
+- **Nassfeld:** Bobo-Skiweg Tressdorfer Alm (46) is blue for 1,412 m; the last 131 m, which are also the red link to Tressdorfer Alm, stay red. Steepest 30 m of the blue part: 19.5 degrees.
+  The longer trip (foot of the Sonnleitn chair to the top of the Schlanitzer Babylift, green skiers) has 646 m less red and takes 37 minutes instead of 28, with 324 m more on foot (135 m with v.1.3.0).
+- **Roccaraso:** Paradiso (64) is blue for its last 949 m, below the junction with 69 and 79; the 1,200 m above stay red. Steepest 30 m of the blue part: 14.4 degrees. The cut is a new point (node 436) on the line of Paradiso.
+- **Planai:** two short unnamed lines were a second drawing of the black Skiweg zur Jagerabfahrt and are hidden.
+- **Zao Onsen, row 20:** not done. The line has neither name nor number, and its place alone is not enough to make a run easier.
+- **Lifts that stay as they are** (rows 749, 751, 981, 989): with the directions of 2027-01-01 some trips would still get more ground above the level.
+- **Nassfeld, blue 52 (row 488):** the resort's list, its panorama and the photo of 2025 agree on where it runs. It is not drawn yet, because our heights are from before the forest was cut there and make it 33.5 degrees steep.
+
+**Sources read again on 2027-01-01, 14:02 UTC:** https://www.nassfeld.at/de/Winter-World/Sun-Ski-World/Skigebiet-Nassfeld/Pisten, https://www.nassfeld.at/media-archive/Nassfeld_Ski_Panorama_2025-26.png and https://roccaraso.net/wp-content/uploads/skimap_web-skipass-altosangro-2.jpg. An independent reader had read both runs the same way in December 2026.
+
+**Not checked:** no map of Planai, Zao Onsen, Thredbo or Hochzillertal was opened. Nothing was tried on a real phone.

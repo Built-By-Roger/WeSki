@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": "2026-12-22",
-  "note": "25 listed pistes: 24 agree, Snösvängen red to blue; Snow Parks 12 and 13 are terrain parks; 22 of 22 lifts (list kept as lifts_printed, see the official json); no aerial source for Sweden"
+  "date": "2026-12-25",
+  "note": "#837"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

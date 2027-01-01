@@ -57,5 +57,42 @@
  ],
  "links_notes": {
   "Luftseilbahn Sörenberg-Brienzer Rothorn (top) -> Eisee - Brienzer Rothorn (top)": "the cable car's top station on the Brienzer Rothorn ridge is about 350 m along the ridge from the top of the Eisee chair; skiers walk between them (2284 m and 2258 m)"
+ },
+ "lift_unloading": {
+  "263229303": {
+   "at": [
+    8.01847,
+    46.804007
+   ],
+   "end": true,
+   "why": "its onward runs (run 263229301, run 784508753, run 905199381) all start on the lift's line 29 m before the end wheel; read from the lines only, not from the resort's map"
+  }
+ },
+ "way_names": {
+  "378220931": "1",
+  "378220930": "2",
+  "784508746": "4",
+  "263229311": "4",
+  "784508745": "4b",
+  "263229305": "5",
+  "263229308": "8",
+  "784508735": "8",
+  "784508751": "9",
+  "784508741": "18",
+  "784508732": "19",
+  "784508737": "22",
+  "48554861": "Steinetli"
+ },
+ "way_names_note": "on the resort's own 2026-27 piste plan (www.soerenberg.ch, Pistenplan_Soerenberg_2026-27_komprimiert.pdf, read 2026-12-26), which gives numbers and no names; the lift Steinetli is on the resort's live list (2026-12-22); two readings, the second blind, agree",
+ "split_ways_note": "462788336: above the junction with 10 it is 11c, blue; from there down it is 11, red",
+ "split_ways": {
+  "462788336": [
+   [
+    8.022624,
+    46.821322
+   ],
+   "11c",
+   "11"
+  ]
  }
 }

@@ -6,7 +6,12 @@
  "way_names": {
   "1594517690": "La Meina",
   "1594517692": "Les Chottes",
-  "1594519720": "Greppon Blanc 3"
+  "1594519720": "Greppon Blanc 3",
+  "303590047": "Planards - Esserts"
+ },
+ "split_ways": {
+  "23214324": [[7.272895, 46.102467], "", ""],
+  "20023214324": [[7.273052, 46.103991], "", ""]
  },
  "way_tags": {
   "1594517690": {"piste:grooming": "classic"},

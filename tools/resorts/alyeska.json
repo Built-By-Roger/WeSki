@@ -39,7 +39,9 @@
  "rename": {
   "Cheechacko": "Cheechako",
   "Klondike Cutoff": "Klondike Cut-Off",
-  "Perseverence": "Perseverance"
+  "Perseverence": "Perseverance",
+  "Upper Vom Imhof": "Upper Von Imhof",
+  "Lower Vom Imhof": "Lower Von Imhof"
  },
  "links": [
   [
@@ -61,5 +63,16 @@
  "links_notes": {
   "Money 1, Money 2": "their tops lie about 100 m above the Glacier Bowl Express top, reached on foot through the access gates the trail map marks above Glacier Bowl",
   "Max's Traverse": "leaves the end of High Traverse and climbs about 45 m out to Max's (trail map); joined as a walk, since directions do not ski uphill"
- }
+ },
+ "way_tags": {
+  "153320086": {
+   "aerialway:duration": "4",
+   "aerialway:occupancy": "40"
+  }
+ },
+ "way_tags_note": "The resort's winter page for the Aerial Tram (alyeskaresort.com/aerial-tram-winter/, read 2026-12-25): 4 minutes in the winter, at most 40 people in a car",
+ "two_way_lifts": [
+  "Aerial Tram"
+ ],
+ "two_way_lifts_note": "The resort's winter page for the Aerial Tram (alyeskaresort.com/aerial-tram-winter/) says guests go \"back down on skis or on the tram\"; read 2026-12-25"
 }

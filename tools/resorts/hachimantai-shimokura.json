@@ -34,5 +34,24 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "613656066": "第1トリプルリフト",
+  "613656067": "第2ペアリフト",
+  "613656068": "第3ペアリフト",
+  "871517221": "シルキーコース",
+  "871517222": "シルキーコース",
+  "871517224": "シルキーコース",
+  "871517223": "シルキーパウダーコース",
+  "871517218": "ダイヤモンドコース",
+  "871517217": "ホワイトコース",
+  "871517219": "ホワイトコース",
+  "871517215": "迂回路",
+  "871517211": "グリーンAコース",
+  "871517212": "グリーンBコース",
+  "871517213": "グリーンCコース",
+  "871517214": "グリーン連絡路"
+ },
+ "lift_names_source": "the resort's 2026-27 course map (www.hachimantai.co.jp, gerenndemapu.jpg), read 2026-12-24",
+ "way_names_note": "the resort's course map 2026-27 (https://www.hachimantai.co.jp/winter/shimokura/course/), read 2026-12-27; lift names: see lift_names_source"
 }

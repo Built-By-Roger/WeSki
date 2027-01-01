@@ -11,5 +11,12 @@
   "ロマンスコース": 2,
   "打見ゲレンデ": 0
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "452284893": 2,
+  "1560829536": 3
+ },
+ "way_ratings_note": "チャンピオンコース: the list gives one level for the whole course (中上級); the map draws the short line beside the 1st Champion lift black and the long way round red",
+ "source_check": "2026-12-27: every level compared with the resort's own 2026-27 map and course list: all agree. ホーライ北ゲレンデ is red in its upper half on the map, black all the way on ours: kept",
+ "second_reading": "2026-12-27: a second AI reader who saw the map and a plain plan of our lines"
 }

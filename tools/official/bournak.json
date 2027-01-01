@@ -14,5 +14,29 @@
   "Nová sjezdovka": "Nová",
   "Hrobská sjezdovka": "Hrobská"
  },
- "runs_note": "Every named run already had the resort's colour. The unnamed blue pieces along the ridge and K Vleku are run 5 Turistická, blue on the map. The unnamed red links at the top (205182882, 205182884, 205185092) are not drawn separately and stay red. The former run 2 (black, no longer groomed or maintained) is not on our map."
+ "runs_note": "Every named run already had the resort's colour. The unnamed blue pieces along the ridge and K Vleku are run 5 Turistická, blue on the map. The unnamed red links at the top (205182882, 205182884, 205185092) are not drawn separately and stay red. The former run 2 (black, no longer groomed or maintained) is not on our map.",
+ "way_ratings": {
+  "20205182883": 3
+ },
+ "unconfirmed": {
+  "20205182883": "the former run 2 (black on the resort's map, no longer groomed or maintained) by the way the runs branch, or 3 Nová (red) by its length; shown as the harder one"
+ },
+ "changes": [
+  {
+   "run": "",
+   "way": "20205182883",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own map and list (www.scbournak.cz, read 2026-12-26): the former run 2, black, branches off here",
+   "date": "2026-12-26",
+   "method": "as a guess: two readings, neither sure",
+   "second_read": {
+    "to": 3,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: the upper part of 205182883 is 2 (black) by its branching or 3 (red) by its length, not sure; 199296578 and 1123416041 are 5 Turistická (blue) or already 4 Pařezovka (red), not sure, and stay blue",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own map and list (www.scbournak.cz, read 2026-12-26). 211 m that may be the former black run are black as a guess; every other level is the same or harder. Not on ours: the long middle of 5 Turistická (blue). No rescue number found"
 }

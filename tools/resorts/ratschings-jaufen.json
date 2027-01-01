@@ -50,7 +50,46 @@
    ],
    "Enzian I",
    "Enzian I"
+  ],
+  "22789264": [
+   [
+    11.311646,
+    46.84158
+   ],
+   "Rinneralm I",
+   "Rinneralm Profi"
   ]
  },
- "split_ways_note": "675382786 Enzian I: red link from 11 down to where 12b comes in, read at about 150 m (give or take 60); blue 12b Enzian III below; cut at 240 m. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built ratschings-jaufen\" after the rebuild."
+ "split_ways_note": "675382786 Enzian I: red link from 11 down to where 12b comes in, read at about 150 m (give or take 60); blue 12b Enzian III below; cut at 240 m. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built ratschings-jaufen\" after the rebuild. 22789264: cut where Rinneralm I turns off; below it the black 2a Rinneralm Profi, by the resort's own piste map 2026-27 and its list (www.ratschings-jaufen.it, pistenplan-ratschings-jaufen-2026-27.pdf, read 2026-12-26), two readings agree",
+ "lift_unloading": {
+  "207590654": {
+   "at": [
+    11.309285,
+    46.861879
+   ],
+   "end": true,
+   "why": "its only onward run (Aberhamwiese) starts on the lift's line 43 m before the end wheel; read from the lines only, not from the resort's map"
+  }
+ },
+ "way_names": {
+  "207590654": "Abrahamwiese",
+  "675382383": "Enzian II",
+  "100064158": "Enzian II",
+  "22789260": "Rinneralm II",
+  "52624810": "Saxner III",
+  "22789203": "Saxner II",
+  "149821399": "Abrahamwiese I",
+  "197627077": "Trainingspiste I",
+  "22789317": "Trainingspiste II",
+  "22789249": "Kalcheralm I",
+  "149662332": "Kalcheralm III",
+  "22789246": "Verbindung Ratschings-Jaufen",
+  "91154016": "Verbindung Ratschings-Jaufen",
+  "22789301": "Wasserfalleralm",
+  "179202070": "Verbindung Wasserfalleralm-Enzian",
+  "898105556": "Verbindung Wasserfalleralm-Enzian",
+  "1377225353": ""
+ },
+ "lift_names_source": "the resort's lift page: the small ski lift right beside the valley station (www.ratschings-jaufen.it), read 2026-12-24",
+ "way_names_note": "by the numbers on the lines on the resort's own piste map 2026-27 and its list (www.ratschings-jaufen.it, pistenplan-ratschings-jaufen-2026-27.pdf, read 2026-12-26); Trainingspiste I and II are the map's 2b and 2c. 1377225353 has the name Rinneralm Profi in OpenStreetMap, but that run, 2a, is the direct line 22789264 below the turn-off of Rinneralm I"
 }

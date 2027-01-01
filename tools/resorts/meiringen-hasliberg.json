@@ -48,5 +48,15 @@
  },
  "two_way_lifts": [
   "Luftseilbahn Meiringen-Reuti"
- ]
+ ],
+ "lift_unloading": {
+  "30323851": {
+   "at": [
+    8.221016,
+    46.76123
+   ],
+   "end": true,
+   "why": "its onward runs (run 104016230, run 393875602) all start on the lift's line 57 m before the end wheel; read from the lines only, not from the resort's map"
+  }
+ }
 }

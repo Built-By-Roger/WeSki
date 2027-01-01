@@ -33,5 +33,14 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
+ },
+ "way_names": {
+  "256921839": "Tubing Tow",
+  "256921840": "Tubing Tow"
+ },
+ "way_names_note": "our own name: two tows without a name in the Tubing Area of the resort's own trail map (snowsnake.net/trail-map, read 2026-12-26)",
+ "drop_ways": {
+  "256921839": "Tubing Tow: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released",
+  "256921840": "Tubing Tow: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released"
  }
 }

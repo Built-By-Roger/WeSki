@@ -63,5 +63,7 @@
  },
  "rename": {
   "Ålgstråket": "Älgstråket"
- }
+ },
+ "way_tags": {"1395995406": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "Gladan: '6-stols expresslift' on the resort's own page (https://www.klappen.se/skidakning/backar-och-liftar/, read 2026-12-25); no ride time given"
 }

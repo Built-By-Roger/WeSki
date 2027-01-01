@@ -43,5 +43,25 @@
  },
  "drop_ways": {
   "236772145": "Tube Express: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released"
+ },
+ "split_ways_note": "Alley Cat (green) ends where it meets Lower Crystal (blue); the way on down to the foot of the Crystal Bowl chair is Lower Crystal: the resort's own map picture of June 2026 (skisodasprings.com/the-mountain/trail-lift-info/all-trails, read 2026-12-26)",
+ "way_tags": {
+  "144931287": {
+   "aerialway:occupancy": "3"
+  },
+  "144931286": {
+   "aerialway:occupancy": "2"
+  }
+ },
+ "way_tags_note": "the resort's own lift table: Crystal Bowl triple, Lion's Head double (skisodasprings.com, read 2026-12-26)",
+ "split_ways": {
+  "879899955": [
+   [
+    -120.383682,
+    39.320613
+   ],
+   "Alley Cat",
+   "Lower Crystal"
+  ]
  }
 }

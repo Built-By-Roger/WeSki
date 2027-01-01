@@ -82,5 +82,13 @@
    "source": "Himos's own slope maps with run lists (himos.fi/laskettelu/rinnekartta-ja-rinneinfo, west 2024, north 2023-24), read by eye 2026-12-23",
    "date": "2026-12-23"
   }
- ]
+ ],
+ "way_ratings": {
+  "648111777": 2,
+  "31758391": 4,
+  "648111779": 4
+ },
+ "way_ratings_note": "West Park is blue and MC-rinne Mukkeli and Torvinokan rinne are black on the resort's map; our map had them one level harder and keeps it",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 31758523 is 17 Himmin rinne, 31758454 is 19 Hiskin rinne, 31758391 is 20 MC-rinne Mukkeli, 648111779 is 21 Torvinokan rinne, 52021714 is 22 Edwardin rinne and 648111777 is 25 West Park, all sure. 31744158, 1118170177 and 836151162 are dotted connection routes",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own slope map of the west side, 2024, with its run list (himos.fi, Rinnekartta_Lansi_2024-1.jpg, read 2026-12-26); every level is the same or harder on ours. Five runs without a name get theirs. MC-rinne and Torvinokan rinne are black there and stay ski routes; West Park is blue there and stays red. Not on ours: 15b Banaani-rinne (green); the north side is a map of its own that waits. No rescue number found"
 }

@@ -179,5 +179,11 @@
    "len": 578,
    "why": "naip photo: drawn 15.1 m beside the cut run"
   }
- }
+ },
+ "way_tags": {
+  "129449255": {
+   "aerialway:duration": "11.23"
+  }
+ },
+ "way_tags_note": "Rocky Mountain SuperChair is detachable in OpenStreetMap, so its true ride is about 5.5 minutes. It is kept at the time shown today on purpose: with the time above, some directions would lead over more ground above the skier's level (tools/bulk/rebuild-queue.md, row 970)."
 }

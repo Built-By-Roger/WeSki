@@ -4,16 +4,16 @@
  "trail_map": {
   "season": null,
   "year": 2024,
-  "source": "Ani (Mt. Moriyoshi) trail map 2024 (skimap.org 32260): legend colours (green beginner, red intermediate)",
-  "url": null,
+  "source": "Ani's own course list by level (www.aniski.jp/ski: Sunshine, Paradise and Rakuraku beginner, Challenge and Tsukinowa intermediate; read 2026-12-23); 2 of 2 runs agree with it. The rest from: Ani (Mt. Moriyoshi) trail map 2024 (skimap.org 32260): legend colours (green beginner, red intermediate)",
+  "url": "https://www.aniski.jp/ski",
   "skimap_area": "1378",
   "skimap_map": "32260",
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-27"
  },
  "feed": [],
  "ratings": {
-  "source": "Ani (Mt. Moriyoshi) trail map 2024 (skimap.org 32260): legend colours (green beginner, red intermediate)",
-  "fetched": "2026-12-15"
+  "source": "Ani's own course list by level (www.aniski.jp/ski: Sunshine, Paradise and Rakuraku beginner, Challenge and Tsukinowa intermediate; read 2026-12-23); 2 of 2 runs agree with it. The rest from: Ani (Mt. Moriyoshi) trail map 2024 (skimap.org 32260): legend colours (green beginner, red intermediate)",
+  "fetched": "2026-12-23"
  },
  "osm": {
   "built": "2026-12-13"
@@ -22,12 +22,12 @@
   "source": "GSI Japan 5 m DEM (other 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-28",
   "source": "gsi"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-27",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-world-8.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

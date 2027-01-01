@@ -240,5 +240,16 @@
   "32346259": 3,
   "1382956341": 2
  },
- "way_ratings_note": "32346258 and 32346259 (about 750 m of run 1 between 1950 and 1675 m, a drop of about 280 m, average about 37%): OpenStreetMap tags them advanced (black) and the live map showed them black. The resort's list (ischgl.com, 2026-12-22) gives one colour, red, for the whole 17 km run 1, and the 2026 piste map (skimap.org 44164) is too small to read this stretch's colour. Since the live build OpenStreetMap gives these pieces the run's full name, which would have made them red; kept black (hand check 2026-12-20, #487): a rating is never made easier on an unclear reading. 1382956341, 'Neue rote Piste (80-41)' in OpenStreetMap: the list has no entry of that name; its own name says red piste, kept red as on the live map."
+ "way_ratings_note": "32346258 and 32346259 (about 750 m of run 1 between 1950 and 1675 m, a drop of about 280 m, average about 37%): OpenStreetMap tags them advanced (black) and the live map showed them black. The resort's list (ischgl.com, 2026-12-22) gives one colour, red, for the whole 17 km run 1, and the 2026 piste map (skimap.org 44164) is too small to read this stretch's colour. Since the live build OpenStreetMap gives these pieces the run's full name, which would have made them red; kept black (hand check 2026-12-20, #487): a rating is never made easier on an unclear reading. 1382956341, 'Neue rote Piste (80-41)' in OpenStreetMap: the list has no entry of that name; its own name says red piste, kept red as on the live map.",
+ "kept_harder": {
+  "way 32346257": "2026-12-24: the live map shows it harder than this file; the resort's list gives one colour for the whole number and names no harder piece, and its map is too small to read here: kept harder until the map can be read (queue rows 6 to 9)",
+  "way 475481897": "2026-12-24: the live map shows it harder than this file; the resort's list gives one colour for the whole number and names no harder piece, and its map is too small to read here: kept harder until the map can be read (queue rows 6 to 9)",
+  "way 1251683468": "2026-12-24: the live map shows it harder than this file; the resort's list gives one colour for the whole number and names no harder piece, and its map is too small to read here: kept harder until the map can be read (queue rows 6 to 9)",
+  "way 1385893592": "2026-12-24: the live map shows it harder than this file; the resort's list gives one colour for the whole number and names no harder piece, and its map is too small to read here: kept harder until the map can be read (queue rows 6 to 9)",
+  "way 1443051267": "2026-12-24: the live map shows it harder than this file; the resort's list gives one colour for the whole number and names no harder piece, and its map is too small to read here: kept harder until the map can be read (queue rows 6 to 9)",
+  "way 32320169": "2026-12-24: the live map shows it harder than this file; the resort's list gives one colour for the whole number and names no harder piece, and its map is too small to read here: kept harder until the map can be read (queue rows 6 to 9)",
+  "way 142608374": "2026-12-24: right as it is: the list has 7a twice, a black piste and a ski route, and OpenStreetMap draws this piece as the ski route",
+  "way 275729068": "2026-12-24: the start of 13, which the list has by itself as black (13 Beginn Piste Eleven): black is right",
+  "way 275729069": "2026-12-24: the start of 13, which the list has by itself as black (13 Beginn Piste Eleven): black is right"
+ }
 }

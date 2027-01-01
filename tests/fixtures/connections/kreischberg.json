@@ -7,6 +7,7 @@
  "lift_end": {},
  "uphill": {},
  "doubled": {
-  "(unnamed run 12) ~ (unnamed run 14)": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"
+  "(unnamed run 12) ~ (unnamed run 14)": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
+  "(unnamed run 14) ~ 11": "the same pair as '(unnamed run 12) ~ (unnamed run 14)', under the name the run got on 2026-12-26 (tools/bulk/full-checks-zt.md)"
  }
 }

@@ -35,5 +35,20 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "506717456": "Blue"
+ },
+ "way_names_note": "ブルーコース on the resort's course map and list (asari-ski.com/slopes/, read 2026-12-27)",
+ "split_ways": {
+  "506717452": [
+   [
+    141.02666,
+    43.136858
+   ],
+   "Green B",
+   "Green B"
+  ]
+ },
+ "split_ways_note": "the resort's map draws green and red side by side on Green B down to this point and only green below"
 }

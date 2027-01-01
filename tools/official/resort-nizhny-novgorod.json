@@ -45,7 +45,7 @@
    "to": 1,
    "source": "the resort's own run map with its printed list: number 0 is blue",
    "date": "2026-12-23",
-   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+   "method": "On the live map since 2026-12-24 (corrected copy)"
   },
   {
    "run": "1",
@@ -54,7 +54,7 @@
    "to": 1,
    "source": "the resort's own run map with its printed list: number 1 is blue",
    "date": "2026-12-23",
-   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+   "method": "On the live map since 2026-12-24 (corrected copy)"
   },
   {
    "run": "4",
@@ -63,7 +63,7 @@
    "to": 1,
    "source": "the resort's own run map with its printed list: number 4 is blue",
    "date": "2026-12-23",
-   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+   "method": "On the live map since 2026-12-24 (corrected copy)"
   },
   {
    "run": "3",
@@ -72,7 +72,7 @@
    "to": 0,
    "source": "the resort's own run map with its printed list: number 3 is green",
    "date": "2026-12-23",
-   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+   "method": "On the live map since 2026-12-24 (corrected copy)"
   },
   {
    "run": "9",
@@ -81,7 +81,7 @@
    "to": 0,
    "source": "the resort's own run map with its printed list: number 9 is green",
    "date": "2026-12-23",
-   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+   "method": "On the live map since 2026-12-24 (corrected copy)"
   },
   {
    "run": "5",
@@ -90,7 +90,7 @@
    "to": 2,
    "source": "the resort's own run map with its printed list: number 5 is red",
    "date": "2026-12-23",
-   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+   "method": "On the live map since 2026-12-24 (corrected copy)"
   },
   {
    "run": "8",
@@ -99,7 +99,7 @@
    "to": 2,
    "source": "the resort's own run map with its printed list: number 8 is red",
    "date": "2026-12-23",
-   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+   "method": "On the live map since 2026-12-24 (corrected copy)"
   },
   {
    "run": "10",
@@ -108,7 +108,7 @@
    "to": 2,
    "source": "the resort's own run map with its printed list: number 10 is red",
    "date": "2026-12-23",
-   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+   "method": "On the live map since 2026-12-24 (corrected copy)"
   },
   {
    "run": "7",
@@ -117,7 +117,7 @@
    "to": 3,
    "source": "the resort's own run map with its printed list: number 7 is black",
    "date": "2026-12-23",
-   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+   "method": "On the live map since 2026-12-24 (corrected copy)"
   },
   {
    "run": "2 (link to lift БКД 2)",
@@ -126,7 +126,7 @@
    "to": 0,
    "source": "the resort's own run map: the link from run 2 to lift БКД 2 is drawn green, as its number",
    "date": "2026-12-23",
-   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+   "method": "On the live map since 2026-12-24 (corrected copy)"
   }
  ],
  "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"

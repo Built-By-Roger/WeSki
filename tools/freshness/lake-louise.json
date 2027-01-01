@@ -2,13 +2,13 @@
  "id": "lake-louise",
  "name": "Lake Louise",
  "trail_map": {
-  "season": null,
-  "year": 2025,
-  "source": "Lake Louise 2025 Front Side and Backside trail maps (skimap.org 37301, 37302, the resort's own maps)",
+  "season": "2025-26",
+  "year": null,
+  "source": "Lake Louise's own 2025-26 front side, Larch and back side trail maps (www.skilouise.com)",
   "url": null,
   "skimap_area": "22",
-  "skimap_map": "37301",
-  "read_on": "2026-12-14"
+  "skimap_map": null,
+  "read_on": "2026-12-24"
  },
  "feed": [
   {
@@ -18,8 +18,8 @@
   }
  ],
  "ratings": {
-  "source": "Lake Louise 2025 Front Side and Backside trail maps (skimap.org 37301, 37302, the resort's own maps)",
-  "fetched": "2026-12-14"
+  "source": "Lake Louise's daily Run & Lift Status of 2026-12-24 (run_report.pdf on lamp10.skilouise.com, linked from the resort's snow conditions page; 171 runs with number, name and symbol); before that Lake Louise's own 2025-26 front side, Larch and back side trail maps (www.skilouise.com, read by eye 2026-12-23, single and double diamonds zoomed); every name read there agrees. The rest from: Lake Louise 2025 Front Side and Backside trail maps (skimap.org 37301, 37302, the resort's own maps)",
+  "fetched": "2026-12-24"
  },
  "osm": {
   "built": "2026-11-23"
@@ -32,8 +32,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-24",
+  "note": "Full check against the resort's daily run list: Egress and Bobcat black, 30 Goats blue, Prunepickers shown, names and places"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

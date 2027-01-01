@@ -54,5 +54,7 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_tags": {"47435668": {"aerialway:detachable": "no"}},
+ "way_tags_note": "Belvédère: OpenStreetMap calls it detachable; it keeps the slow time on purpose (\"no\"): with the fast time 33 trips get up to 6.5 minutes longer for no less hard ground (trip count of 2026-12-25)"
 }

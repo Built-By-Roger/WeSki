@@ -39,5 +39,24 @@
  ],
  "isolated_notes": {
   "Baby Ghigo": "rule: not joined to the rest of the lifts on the map"
+ },
+ "way_names": {
+  "298234730": "Verde Miandette",
+  "298234716": "Verde Miandette",
+  "298234731": "Verde Miandette",
+  "1016956546": "Verde Miandette",
+  "298234715": "Verde Miandette"
+ },
+ "way_names_note": "6 on the resort's piste map and typed list of December 2026 (www.praliskiarea.com, PIANTINA_DEF_PRINT_ZONA, read 2026-12-26); two readings, the second blind, agree",
+ "split_ways_note": "298234723: 1 Ciatlet ends at the station where Bric Rond comes in; the 226 m below it are red on the map (6 or 3a, the two readings differ on the number only)",
+ "split_ways": {
+  "298234723": [
+   [
+    7.061887,
+    44.873138
+   ],
+   "Ciatlet",
+   ""
+  ]
  }
 }

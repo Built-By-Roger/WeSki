@@ -8,12 +8,14 @@
  "poi_range": 120,
  "area_name": "Winter Park Resort",
  "two_way_lifts": [
-  "Village Cabriolet"
+  "Village Cabriolet",
+  "The Gondola"
  ],
  "isolated_lifts": [
   "Tubing"
  ],
  "rename": {
+  "Endeavor": "Endeavour",
   "Johnstone Junction": "Johnstones Junction",
   "Willett's Way": "Willets Way",
   "Baldy's": "Baldys Chute",
@@ -149,7 +151,9 @@
  ],
  "shared_runs_note": "Dilly Dally Alley was drawn 10 m beside Lonesome Whistle Lower on the same cut for its whole length: the stretch is drawn once and carries both names (2026-11-23).",
  "skip_pois": [
-  "Admin Building"
+  "Admin Building",
+  "Winter Park Resort",
+  "Village Gazebo"
  ],
  "way_pts": {
   "377599481": {
@@ -228,5 +232,30 @@
    "len": 275,
    "why": "naip photo: drawn 16.7 m beside the cut run"
   }
- }
+ },
+ "poi_names": {
+  "Sunspot": "The Lodge at Sunspot"
+ },
+ "two_way_lifts_note": "The Gondola, read 2026-12-24 on www.winterparkresort.com: the Winter Mountaintop Après page says 'All guests must download the Gondola leaving après' (2026-12-10 to 2027-04-03), and the winter Scenic Gondola page sells rides to people on foot",
+ "way_tags": {
+  "17058716": {
+   "aerialway:duration": "6"
+  },
+  "17058701": {
+   "aerialway:duration": "5"
+  },
+  "17058732": {
+   "aerialway:duration": "4"
+  },
+  "258676524": {
+   "aerialway:duration": "3"
+  },
+  "258679222": {
+   "aerialway:duration": "1.5"
+  },
+  "1160222337": {
+   "aerialway:duration": "3"
+  }
+ },
+ "way_tags_note": "Ride times printed by the resort (www.winterparkresort.com, Mountain Statistics page, read 2026-12-25) for the six lifts where ours was at least 20 seconds shorter: Arrow 6 minutes, Looking Glass 5, Prospector Express 4, Gemini Express 3, Lariat 1.5, Spirit 3. The other lifts on that page agree with ours to within half a minute."
 }

@@ -58,7 +58,8 @@
   "198548302": "Téléski secteur débutant sommet",
   "1373769130": "Tapis magique base",
   "1373769131": "Tapis magique base",
-  "1373769132": "Téléski secteur débutant base"
+  "1373769132": "Téléski secteur débutant base",
+  "198649231": "La Pellerin"
  },
- "way_names_note": "Lifts (hand check 2026-12-20, #487): named as on the resort's lift status page (lemassif.com, Remontées, pistes et damage): the summit carpet and platter, and the two base carpets and the base platter (OpenStreetMap: Tapis Magique, Téléski secteur débutant, Magic carpet, Base Learning Area Platter Lift)"
+ "way_names_note": "Lifts (hand check 2026-12-20, #487): named as on the resort's lift status page (lemassif.com, Remontées, pistes et damage): the summit carpet and platter, and the two base carpets and the base platter (OpenStreetMap: Tapis Magique, Téléski secteur débutant, Magic carpet, Base Learning Area Platter Lift). 2026-12-24: OpenStreetMap's La Lavoie (198649231) is on neither the resort's map nor its list; the map draws one run between La Simard and La Bouchard there, La Pellerin (blue), which our map lacked"
 }

@@ -35,5 +35,14 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "277069525": "Aquila"
+ },
+ "way_names_note": "277069525 is Aquila on the resort's own piste map 2025-26 (www.serreponcon.com, plan-des-pistes-de-reallon-2025-2026.pdf, read 2026-12-26), two readings agree (the second 'probably'); OpenStreetMap has Aquarius, the red line further up",
+ "two_way_lifts": [
+  "229302080",
+  "229302071"
+ ],
+ "two_way_lifts_note": "the pass page of the resort (www.serreponcon.com, forfaits-de-ski-de-reallon, read 2026-12-26): \"Forfait Bacchus … Aller-retour avec le télésiège du Clos des Aurans\", \"Forfait Panorama … Aller-retour avec les 2 télésièges\""
 }

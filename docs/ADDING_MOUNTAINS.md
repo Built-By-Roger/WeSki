@@ -33,8 +33,8 @@ python3 tools/skimap.py get <map id> <out file>
   OpenStreetMap area or its trail map), finds the ski area's outline, and writes `tools/resorts/<id>.json` with
   the box, area name and time zone (USA: from the state).
 - `pipeline.py` does steps 1 to 7 of "Building and checking a resort, step by step" below. US terrain is found and
-  read automatically: it asks the USGS National Map which 1 m LiDAR surveys cover the box, takes the newest that
-  covers all of it, and reads only the resort's window out of the cloud files (about 30 s, instead of
+  read automatically: `tools/usgs_tiles.py` reads the listing of the USGS's public file store (the National Map search
+  service refuses automated clients) for the 1 m LiDAR surveys that cover the box, takes the newest that covers all of it, and reads only the resort's window out of the cloud files (about 30 s, instead of
   downloading 400 MB tiles). Outside the USA, the config needs `"dem"` (see the top of `tools/pipeline.py`).
   Downloads and full logs go to the work folder (`--work`, default `/tmp/weski-pipe`); the screen shows one
   line per step and a summary table. Rebuilding an existing mountain reuses its built terrain (exact, no download).
@@ -116,8 +116,12 @@ And one independent check, which catches what geometry cannot (an area reached o
    timetables (Zermatt Bergbahnen's winter timetable, Les Contamines' piste map), and the 2026 piste maps of La
    Plagne, Paradiski (Les Arcs) and Tignes – Val d'Isère (labels from the PDF text where it has any, otherwise read
    by hand from 400 dpi tiles). Lifts on a resort's list that are drawn as railways in OpenStreetMap
-   (`railway=funicular`: Tignes' Funival and Perce-Neige, Zermatt's Leisee-Shuttle) are only built when the
-   config lists them under `extra_lifts` with `"rail": true`. A listed name made only of lift words ("Gondola", "Cabriolet", "Chair 12")
+   (`railway=funicular`: Tignes' Funival and Perce-Neige, Zermatt's Leisee-Shuttle) are built from their track when
+   the resort's list in `tools/official/<id>.json` (`lifts`) names them (`tools/rail_lifts.py`, #663, 2026-12-24): uphill
+   only, unless the config names them under `two_way_lifts` because the resort says they carry people down too. A listed
+   funicular that is not found is printed ("LOOK: funiculars on the resort's lift list, not found"). Trains, and a
+   funicular that has to be drawn differently, still need `extra_lifts` with `"rail": true`; one drawn that way is not
+   built twice. A listed name made only of lift words ("Gondola", "Cabriolet", "Chair 12")
    cannot be matched by name, so the whole-resort search ignores it (it once matched every lift around Park City).
 
 A separate area reached by shuttle (Snowshoe's Silver Creek) goes in `isolated_lifts` with a note.
@@ -176,6 +180,10 @@ neighbouring runs, which need the terrain, are not counted.
   any problem in the guarded kinds (unreachable, dead end, outside the network, lift end with no run, uphill join)
   that the file does not list with a reason. A run that really ends at a road or among homes (Stowe's Home Run) is
   written there with why; anything else is fixed. Give every mountain a file when it is next rebuilt.
+- **Run ends, for every new or rebuilt mountain:** run `node tools/run_ends.mjs <id>`. It lists runs that go on past the
+  last run or lift they meet and stop in the open. `tests/run-ends.test.js` fails on each one until someone has looked at
+  the place and either corrected the run or added it to `tests/fixtures/run-ends.json` with a judgement. The gate does
+  not do this, and nothing may be added unseen ("New run ends" in `docs/MAP_CONFIG.md`).
 - Fix with the config: `links` (lift end to run, run to run top, `"hike"`, and since 2026-11-23
   `["trail:A (bottom)", "trail:B"]` for a run whose bottom stops short of the run it runs out onto), `way_pts`,
   `split_ways` or `extra_trails` only with evidence; an old or lost trail OpenStreetMap still lists goes under `hide`
@@ -213,6 +221,9 @@ No fixed split by region: the score decides. Once the owner approves a list buil
 the automatic builder and the AI pass (ratings, held maps, patrol numbers) and is pushed live **without a preview check**
 (owner, 2026-11-24: "No need for me to even check it through preview. I trust the build process."). Every map still has to
 pass the gate and the tests; held maps stay out until fixed.
+
+**Avalanche regions (#1055):** after adding or rebuilding mountains in the Alps or Norway, run
+`node tools/avalanche_regions.mjs` and commit `worker/avalanche-regions.json`. A mountain that is not in it shows only the link to the official bulletin.
 
 ## Batching
 
@@ -302,7 +313,9 @@ stays in git because the unit tests load it. No other map folder is in git (2026
   map file request counts as a Worker request: 100,000 a day free, about 25,000 mountain opens). Graph files keep
   the pass check. `index.json` and the globe stay in git.
 - `node tools/maps_r2.mjs pull --all` **at the start of any session that builds or tests maps**: nothing outside the
-  repository survives a session, so the folders are not on disk until pulled (about half a minute). `push <id...>`
+  repository survives a session, so the folders are not on disk until pulled (about half a minute). It never replaces a map
+  changed on this machine; when the live one has changed since, it ends with a WARNING and an error code: pull that id by
+  name before you check it or make a copy from it. `push <id...>`
   uploads (only files whose content changed), lists the id in r2.json and keeps the folder out of git;
   `pipeline.py --r2` does both (and nothing goes to R2 without `--r2`, not even for a mountain already listed: R2 is
   what the live app reads, so a trial rebuild is shown on the preview with `tools/preview/deploy.mjs` and pushed once
@@ -320,6 +333,14 @@ stays in git because the unit tests load it. No other map folder is in git (2026
 - The Deploy workflow downloads every R2 map before `npm test`, so the tests still check every mountain. If the maps cannot
   be downloaded it fails and deploys nothing.
 - `build_index.py` keeps index entries for R2 mountains that are not downloaded.
+- **The numbers of runs and lifts on a mountain's card** are what the app shows, without hidden ones (`tools/shown_counts.py`,
+  #817). A change that hides or names a run or lift corrects them in the same pull request: with the corrected map in
+  `public/data/<id>`, `python3 tools/shown_counts.py <id>`. The map tests compare the lifts, not the runs.
+- The summit height and place in the index are the highest point the app shows (`tools/summit.py`), not `summary.top` of the
+  map file, which also counts hidden lines. What is closed for one winter only still counts. After a change that moves a
+  summit, correct the forecast catalog too (`public/forecast/`; a test compares it with the index) and rerun
+  `tools/build_obs_stations.mjs`. A test compares the index with each map: a map copy whose highest shown point moves by
+  25 m or more needs its index row in the same step, or the checks fail once the map is live.
 
 ## Automatic builder (in progress, issue #45)
 

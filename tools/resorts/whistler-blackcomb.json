@@ -61,9 +61,13 @@
   "skimap": 28,
   "web": "https://www.whistlerblackcomb.com"
  },
+ "skip_pois": ["Harmony Snack Hut (closed)", "Ski Patrol Roll"],
+ "pois_note": "read 2026-12-26 on the live map (#837): Harmony Snack Hut is closed, by its own name; Ski Patrol Roll is no patrol post as far as we know, but the app shows it as ski patrol in other languages",
  "area_name": "Whistler Blackcomb",
  "drop_ways": {
-  "255941587": "Whistler Bowl: the resort's 2026-27 map marks the whole bowl 'Closed for 2027'. Take this entry out when the bowl opens again"
+  "255941587": "Whistler Bowl: the resort's 2026-27 map marks the whole bowl 'Closed for 2027'. Take this entry out when the bowl opens again",
+  "1314954226": "drawn a second time: the same line as Zudrell's (1170354184)",
+  "1314954228": "drawn a second time: the same line as Wolverine Trees (1283358048)"
  },
  "area_buffer": 300,
  "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (30 m 92%, 1 m lidar 8%)",

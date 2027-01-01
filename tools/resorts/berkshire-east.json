@@ -46,5 +46,11 @@
  "rename": {
   "T Bar Express": "T-Bar Express Quad",
   "Wilderness Peak Quad": "Wilderness Quad"
- }
+ },
+ "way_tags": {
+  "150810657": {
+   "aerialway:detachable": "no"
+  }
+ },
+ "way_tags_note": "\"2 Quad Chairs, 1 High-Speed detatchable Quad\": the fast one is the T-Bar Express (https://berkshireeast.com/, read 2026-12-30). The page does not itself say \"fixed-grip\". (#841)"
 }

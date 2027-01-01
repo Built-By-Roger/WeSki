@@ -1,9 +1,9 @@
-// What a phone without a SkiWithMe Pass may see (owner's decision, 2026-11-23; see docs/PAID_TIER.md).
+// What a phone without a SkiWithMe Pass may see (owners' decisions, 2026-12-29 and 2026-12-31; see docs/PAID_TIER.md).
 // Pure rules, no page or storage access, so they can be unit tested (tests/passrules.test.js).
 // `pass` is acct.hasPass(): true while PAYWALL is off, false with "Simulate free tier" on.
 
-/** The free taste of the Forecast: this many days (today and tomorrow) for one mountain. */
-export const FREE_FORECAST_DAYS = 2;
+/** The free Forecast: this many days, today included, for any mountain, one at a time. */
+export const FREE_FORECAST_DAYS = 6;
 
 /** Local calendar date (YYYY-MM-DD) of a time on this phone. */
 export const localDay = (ms) => {
@@ -12,7 +12,7 @@ export const localDay = (ms) => {
 };
 
 /**
- * Forecast access. With a pass: everything. Without: one mountain (the one you are at, else the first on your list),
+ * Forecast access. With a pass: everything. Without: one mountain at a time (the one chosen, else the one you are at, else the first on your list),
  * its first FREE_FORECAST_DAYS days, no calendar of several mountains, no trip planner.
  */
 export function forecastAccess(pass) {
@@ -23,25 +23,25 @@ export function forecastAccess(pass) {
 
 /**
  * Does this Forecast button need a pass? shown: mountains in the Forecast now (your list plus the one you are at);
- * listed: mountains on your list. Without a pass: no trip planner, no sorting by day, no second mountain.
+ * listed: mountains on your list. Without a pass: no trip planner (no button since 2026-12-30), no powder alerts, no sorting by day, no second mountain.
  */
 export function forecastActionPaid(act, pass, { shown = 0, listed = 0 } = {}) {
   const can = forecastAccess(pass);
   if (can.full) return false;
   if (act === 'fc-upsell') return true;
-  if (act === 'fc-trip' && !can.trip) return true;
+  if ((act === 'fc-trip' && !can.trip) || act === 'fc-powder' || act === 'fc-bell') return true;
   if ((act === 'fc-sort' || act === 'fc-unsort') && !can.calendar) return true;
   if ((act === 'fc-add' || act === 'fc-doadd') && shown >= can.mountains) return true;
   if (act === 'fc-keep' && listed >= can.mountains) return true;
   return false;
 }
 
-/** The one mountain a free taste shows: the one chosen, else the one you are at, else the first on your list (or null). */
+/** The one mountain the free Forecast shows now: the one chosen, else the one you are at, else the first on your list (or null). */
 export function tasteResort(here, list, pick = null) {
   return pick || here || list?.[0] || null;
 }
 
-/** The dates a free taste shows: the first FREE_FORECAST_DAYS of the forecast's days from today on. */
+/** The dates the free Forecast shows: the first FREE_FORECAST_DAYS of the forecast's days from today on. */
 export function tasteDates(dates, today) {
   const from = today ? dates.filter((d) => d >= today) : dates;
   return from.slice(0, FREE_FORECAST_DAYS);
@@ -52,31 +52,21 @@ export function forecastDayOpen(pass, dates, date, today) {
   return pass || tasteDates(dates, today).includes(date);
 }
 
-/**
- * Saved ski days. Tracking and saving are free and every day is kept. Without a pass only days from today are open;
- * earlier days are listed locked (date and mountain only). With a pass every day opens, including the ones recorded
- * before the pass was bought: nothing on the phone depends on when it was bought.
- * Returns {open, locked} in the order given.
- */
-export function historyView(days, pass, now = Date.now()) {
-  if (pass) return { open: days.slice(), locked: [] };
-  const today = localDay(now);
-  const open = [], locked = [];
-  for (const s of days) (localDay(s.start) >= today ? open : locked).push(s);
-  return { open, locked };
-}
+/** A mountain's directions data: free for everyone, no account needed (owner, 2026-12-31). */
+export const graphUrl = (id) => `/data/${id}/graph.json`;
 
-/** May this saved day be opened (its stats, runs and replay)? */
-export const dayOpen = (s, pass, now = Date.now()) => pass || localDay(s.start) >= localDay(now);
+/** Do these directions lead to a friend in the group or to its meeting point? target: S.nav.target */
+export const groupRoute = (target, inGroup) => !!inGroup && ['meet', 'friend'].includes(target?.type);
 
 /**
- * The request for a mountain's directions data. A group member without a pass gets it through the group, for meeting
- * points: the group code and member id go in headers, never the address, so server logs do not hold them.
+ * May directions be spoken? With a pass: always. Without: only to a friend or the meeting point, in a group whose
+ * creator has a pass (`groupVoice`, the server's answer to voiceRequest). What the screen shows is never locked.
  */
-export const graphRequest = (id, { pass, group, member }) => ({
-  url: `/data/${id}/graph.json`,
-  headers: group && !pass ? { 'x-group': group, 'x-member': member } : {},
-});
+export const voiceOpen = (pass, { target = null, inGroup = false, groupVoice = false } = {}) => !!pass || (groupVoice === true && groupRoute(target, inGroup));
+
+/** Asks the server whether the group's creator has a pass. The group code and member id go in headers, never the
+ *  address, so server logs do not hold them. */
+export const voiceRequest = (id, { group, member }) => ({ url: `/api/groups/voice/${id}`, headers: { 'x-group': group, 'x-member': member } });
 
 // ---------- offline maps
 
@@ -85,14 +75,14 @@ export const canDownload = (pass) => !!pass;
 
 /**
  * The files of one mountain, for a download ahead of time. `required` must all arrive; `optional` may be missing
- * (older maps have no canopy; graph.json only with a pass, and the server answers 402 without one).
+ * (older maps have no canopy). graphInline: the map file still holds its directions data (local preview).
  */
-export function mountainFiles(id, { z16 = true, pass = false, graphInline = false } = {}) {
+export function mountainFiles(id, { z16 = true, graphInline = false } = {}) {
   const heights = z16 ? ['terrain.z16', 'surround.z16'] : ['terrain.bin', 'surround.bin'];
   const at = (f) => `/data/${id}/${f}`;
   return {
     required: ['resort.json', heights[0]].map(at),
-    optional: [heights[1], 'canopy.z8', 'landcover.z8', ...(pass && !graphInline ? ['graph.json'] : [])].map(at),
+    optional: [heights[1], 'canopy.z8', 'landcover.z8', ...(graphInline ? [] : ['graph.json'])].map(at),
   };
 }
 
