@@ -18,9 +18,13 @@
   "Patočiny 2/A": 2,
   "Triangel 12": 1,
   "Záhradište  6": 1,
-  "Nová hoľa 3": 3
+  "Nová hoľa 3": 3,
+  "Nová hoľa 9": 2,
+  "Nová hoľa 10": 3,
+  "Nová hoľa 1-9": 2,
+  "Patočiny 2": 2
  },
  "scheme": "colour",
  "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and every level the same",
- "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own winter map (www.parksnow.sk, mapa strediska, read 2026-12-26); every level is the same. Drawn there and not on ours: 15 with lift P6, and 17 with lift S3. The map gives new numbers: Nová hoľa 2 is 9, Nová hoľa 3 is 10; ours keep the older names"
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own winter map (www.parksnow.sk, mapa strediska, read 2026-12-26); every level is the same. Drawn there and not on ours: 15 with lift P6, and 17 with lift S3. The map gives new numbers: Nová hoľa 2 is 9, Nová hoľa 3 is 10, Patočiny 1 is 2; since 2027-01-01 ours carry the new numbers, and the old ones stay in this list for older copies of the map"
 }

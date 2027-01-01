@@ -49,6 +49,11 @@
  "skip_pois_note": "2026-12-24: a condominium building and a hikers' shelter of the Long Trail",
  "rename_note": "2026-12-24: names as on the resort's lift and trail list; places as on its dining page (killington.com)",
  "split_ways": {
+  "204490184": [
+   [-72.814011, 43.618698],
+   "Great Bear - Upper",
+   "Great Bear - Lower"
+  ],
   "204614059": [
    [-72.805267, 43.605563],
    "Bear Trax - Upper",

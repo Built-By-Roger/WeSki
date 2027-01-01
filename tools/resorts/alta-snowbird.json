@@ -19,7 +19,7 @@
  "links": [
   [
    "trail:EBT to Collins",
-   "trail:Baldy Chutes",
+   "trail:#770892103",
    "hike"
   ],
   [
@@ -29,12 +29,12 @@
   ],
   [
    "trail:EBT to Collins",
-   "trail:Main Chute",
+   "trail:#1246996010",
    "hike"
   ],
   [
    "trail:EBT to Collins",
-   "trail:Little Chute",
+   "trail:#1380440281",
    "hike"
   ],
   [
@@ -49,7 +49,7 @@
   ],
   [
    "trail:EBT to Collins",
-   "trail:High Ridge 3",
+   "trail:#557341991",
    "hike"
   ],
   [
@@ -103,7 +103,7 @@
   ],
   [
    "trail:High Baldy Traverse",
-   "trail:Baldy Chutes",
+   "trail:#770892103",
    "hike"
   ],
   [
@@ -113,12 +113,12 @@
   ],
   [
    "trail:High Baldy Traverse",
-   "trail:Main Chute",
+   "trail:#1246996010",
    "hike"
   ],
   [
    "trail:High Baldy Traverse",
-   "trail:Little Chute",
+   "trail:#1380440281",
    "hike"
   ],
   [
@@ -128,13 +128,14 @@
   ]
  ],
  "links_notes": {
-  "trail:EBT to Collins -> trail:Baldy Chutes (hike)": "2026-11-23: Mount Baldy hike-to terrain; the terrain climbs 27-59 m from the East Baldy Traverse (EBT to Collins) to its top (the hike)",
+  "way numbers": "2027-01-01: the hikes onto Mount Baldy name their runs by OpenStreetMap way: 1246996010 (once Main Chute) and 1380440281 (once Little Chute) are called Baldy Chutes here like 770892103, and 557341991 (once High Ridge 3) West Baldy (way_names)",
+  "trail:EBT to Collins -> trail:#770892103 (hike)": "2026-11-23: Mount Baldy hike-to terrain; the terrain climbs 27-59 m from the East Baldy Traverse (EBT to Collins) to its top (the hike)",
   "trail:EBT to Collins -> trail:Mount Baldy (hike)": "2026-11-23: Mount Baldy hike-to terrain; the terrain climbs 27-59 m from the East Baldy Traverse (EBT to Collins) to its top (the hike)",
-  "trail:EBT to Collins -> trail:Main Chute (hike)": "2026-11-23: Mount Baldy hike-to terrain; the terrain climbs 27-59 m from the East Baldy Traverse (EBT to Collins) to its top (the hike)",
-  "trail:EBT to Collins -> trail:Little Chute (hike)": "2026-11-23: Mount Baldy hike-to terrain; the terrain climbs 27-59 m from the East Baldy Traverse (EBT to Collins) to its top (the hike)",
+  "trail:EBT to Collins -> trail:#1246996010 (hike)": "2026-11-23: Mount Baldy hike-to terrain; the terrain climbs 27-59 m from the East Baldy Traverse (EBT to Collins) to its top (the hike)",
+  "trail:EBT to Collins -> trail:#1380440281 (hike)": "2026-11-23: Mount Baldy hike-to terrain; the terrain climbs 27-59 m from the East Baldy Traverse (EBT to Collins) to its top (the hike)",
   "trail:EBT to Collins -> trail:Chamonix Chutes (hike)": "2026-11-23: Mount Baldy hike-to terrain; the terrain climbs 27-59 m from the East Baldy Traverse (EBT to Collins) to its top (the hike)",
   "trail:EBT to Collins -> trail:Livin' the Dream (hike)": "2026-11-23: Mount Baldy hike-to terrain; the terrain climbs 27-59 m from the East Baldy Traverse (EBT to Collins) to its top (the hike)",
-  "trail:EBT to Collins -> trail:High Ridge 3 (hike)": "2026-11-23: Mount Baldy hike-to terrain; the terrain climbs 27-59 m from the East Baldy Traverse (EBT to Collins) to its top (the hike)",
+  "trail:EBT to Collins -> trail:#557341991 (hike)": "2026-11-23: Mount Baldy hike-to terrain; the terrain climbs 27-59 m from the East Baldy Traverse (EBT to Collins) to its top (the hike)",
   "trail:EBT to Collins -> trail:High Baldy Traverse (hike)": "2026-11-23: Mount Baldy hike-to terrain; the terrain climbs 27-59 m from the East Baldy Traverse (EBT to Collins) to its top (the hike)",
   "trail:The Back Door (bottom) -> trail:Who Dunnit": "2026-11-23: the run stops short; the terrain falls from its end to Who Dunnit (84 m, 0 m of climb) (tools/check_connections.py dead end)",
   "trail:Blackjack Traverse (bottom) -> trail:Phone 3 Road": "2026-11-23: the run stops short; the terrain falls from its end to Phone 3 Road (278 m, 0 m of climb) (tools/check_connections.py dead end)",
@@ -146,10 +147,10 @@
   "trail:Who Dunnit (bottom) -> trail:Phone 3 Road": "2026-11-23: the run stops short; the terrain falls from its end to Phone 3 Road (147 m, 1 m of climb) (tools/check_connections.py dead end)",
   "trail:The Back Door (bottom) -> trail:Phone 3 Road": "2026-11-23: the run stops short; the terrain falls from its end to Phone 3 Road (73 m, 2 m of climb) (tools/check_connections.py dead end)",
   "trail:Phone 3 Shot (bottom) -> trail:Phone 3 Road": "2026-11-23: the run stops short; the terrain falls from its end to Phone 3 Road (73 m, 1 m of climb) (tools/check_connections.py dead end)",
-  "trail:High Baldy Traverse -> trail:Baldy Chutes (hike)": "2026-11-23: Mount Baldy hike-to terrain; the terrain climbs 23-48 m from the High Baldy Traverse to its top (the hike)",
+  "trail:High Baldy Traverse -> trail:#770892103 (hike)": "2026-11-23: Mount Baldy hike-to terrain; the terrain climbs 23-48 m from the High Baldy Traverse to its top (the hike)",
   "trail:High Baldy Traverse -> trail:Mount Baldy (hike)": "2026-11-23: Mount Baldy hike-to terrain; the terrain climbs 23-48 m from the High Baldy Traverse to its top (the hike)",
-  "trail:High Baldy Traverse -> trail:Main Chute (hike)": "2026-11-23: Mount Baldy hike-to terrain; the terrain climbs 23-48 m from the High Baldy Traverse to its top (the hike)",
-  "trail:High Baldy Traverse -> trail:Little Chute (hike)": "2026-11-23: Mount Baldy hike-to terrain; the terrain climbs 23-48 m from the High Baldy Traverse to its top (the hike)",
+  "trail:High Baldy Traverse -> trail:#1246996010 (hike)": "2026-11-23: Mount Baldy hike-to terrain; the terrain climbs 23-48 m from the High Baldy Traverse to its top (the hike)",
+  "trail:High Baldy Traverse -> trail:#1380440281 (hike)": "2026-11-23: Mount Baldy hike-to terrain; the terrain climbs 23-48 m from the High Baldy Traverse to its top (the hike)",
   "trail:High Baldy Traverse -> trail:Livin' the Dream (hike)": "2026-11-23: Mount Baldy hike-to terrain; the terrain climbs 23-48 m from the High Baldy Traverse to its top (the hike)"
  },
  "rename": {

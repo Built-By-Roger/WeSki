@@ -32,9 +32,25 @@
  "notes": [
   "2026-12-22: re-read from the resort's own 2025-26 map instead of skimap.org; every earlier rating agrees. Added Muscadet (green) and Schuss (blue). The live status on the resort's page is a Digisnow widget whose host forbids all crawling, so it was not used. Left off: Picou (one red and one blue line of that name, and mixed pieces in OSM), Gérac (drawn dashed), Baby (the map names the beginner run Bamby and the lifts Baby 1 and 2). The map has two lines named La Trappe, one blue and one red; OSM's single La Trappe keeps red, the harder."
  ],
+ "way_ratings": {
+  "149923529": 1
+ },
+ "way_ratings_note": "149923529 (unnamed, 598 m, from the foot of the Col d'Escot chair along the ridge to the top of Picou) is blue: the map draws the blue Les Crêtes there and no green line anywhere in this part. It was green from OpenStreetMap. No name is given to it, because it is told by its place. Harder only.",
+ "changes": [
+  {
+   "run": "unnamed, where the map draws Les Crêtes",
+   "way": 149923529,
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own piste map 2025 (www.guzet.ski, Plan_pistes_Guzet_2025.jpg)",
+   "date": "2027-01-01",
+   "method": "position on the map; harder",
+   "first_read_by": "hand-check session"
+  }
+ ],
  "unconfirmed": {
   "854221727": "the 2025-26 map draws two La Trappe runs, one blue and one red; by place this is probably the blue one, but only by position, so red is kept (read 2026-12-24)"
  },
  "second_reading": "2026-12-26, a second reader who did not know our names or ratings: the two Souleillous are the other way round than in OpenStreetMap; 854221727 is probably the blue La Trappe, but both lines carry the name, so it stays red as a guess; 149923529 was not found as a piste, 37601837 is Gérac only in its upper part",
- "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map 2025 (www.guzet.ski, Plan_pistes_Guzet_2025.jpg, read 2026-12-26); every level is the same or harder on ours. Open: 149923529 (green, about where the blue Les Crêtes link is drawn) and 37601837 (Gérac, with a tail that is not on the map)"
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map 2025 (www.guzet.ski, Plan_pistes_Guzet_2025.jpg, read 2026-12-26); every level is the same or harder on ours. 149923529 was green where the blue Les Crêtes link is drawn: read again 2027-01-01 and made blue (way_ratings). Open: 37601837 (Gérac, with a tail that is not on the map)"
 }

@@ -1,6 +1,6 @@
 {
- "source": "Tänndalen's own 2025 piste map (funasfjallen.s3.amazonaws.com, tanndalen_pistkarta_A3_2025.pdf), read by hand, 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "Tänndalen's own 2026-27 piste map (https://www.tanndalen.com/media/ahjpjfk2/tanndalen_pistkarta_2026-2027_webb.pdf, made 2026-10-23, read 2027-01-01). First read from the 2025 map on 2026-12-15 (funasfjallen.s3.amazonaws.com, a host whose robots.txt now answers 403 and is not opened again); all 45 runs have the same colour on both",
+ "fetched": "2027-01-01",
  "runs": {
   "4 Motion Hill": 2,
   "Barnbacken": 0,
@@ -75,5 +75,6 @@
   "R3 Rullbandet Hamra",
   "S1 Stormlift 1",
   "S2 Stormlift 2"
- ]
+ ],
+ "second_reading": "2027-01-01, a second reader who was given only the 2026-27 map and a plan without names and levels: every named run has the colour we show, and every line that could be placed is the same or harder on ours. Two places are not certain. The upper 150 m of 260506360 (Komfort, red) look like the end of the black 45 Vargstupet; they are flat (12.5 degrees at most) and only reached from Vargstupet. 260506361 (Santa Crus, red) lies on the side of the Hamra Komfort lift where the map draws the black 56 Lämmelstupet, and crosses to the side of 46 Santa Cruz in its lower part"
 }

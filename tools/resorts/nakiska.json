@@ -43,5 +43,18 @@
    "Gold Chair (top)",
    "trail:Eagle Tail"
   ]
- ]
+ ],
+ "way_names": {
+  "305777796": "Homesteader Easy Way"
+ },
+ "split_ways": {
+  "305777794": [
+   [
+    -115.175208,
+    50.948586
+   ],
+   "Grand Trunk",
+   "Easy Street"
+  ]
+ }
 }

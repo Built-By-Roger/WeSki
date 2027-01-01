@@ -75,7 +75,7 @@
   "Old Chute": "outside Timberline's area boundary on the 2025 trail map and the resort's Sep 2025 winter trail map (backcountry; the map warns that canyons lead away from the ski area); OpenStreetMap only",
   "Zigzag Side Country": "outside Timberline's area boundary on the 2025 trail map and the resort's Sep 2025 winter trail map (backcountry; the map warns that canyons lead away from the ski area); OpenStreetMap only"
  },
- "runs_note": "Where the conditions table splits a run, the harder part is kept for the whole run: Main Run Pucci (upper green, lower blue) stays blue; Mustang Sally (upper blue, lower and last pitch black) stays black. Conway's is blue in the conditions table (an orange park line on the trail map). Blossom is an orange small-features park on the trail map and blue in the conditions table: shown blue (the harder). Paintbrush and Spraypaint are blue in the conditions table and orange large-features parks on the trail map; they stay black as before, since an easier change needs a second read. Bumblebee (green) and Yellow Jacket (blue) are on the Summit Pass page. Bruno's (green, by Bruno's chair) and Schoolyard (green, a small-features park by Walt's Baby) are in the conditions table.",
+ "runs_note": "Where the conditions table splits a run, the harder part is kept for the whole run: Main Run Pucci is green down to West Leg Road and blue below, as the map draws it and the table lists it (2027-01-01); Mustang Sally (upper blue, lower and last pitch black) stays black. Conway's is blue in the conditions table (an orange park line on the trail map). Blossom is an orange small-features park on the trail map and blue in the conditions table: shown blue (the harder). Paintbrush and Spraypaint are blue in the conditions table and orange large-features parks on the trail map; they stay black as before, since an easier change needs a second read. Bumblebee (green) and Yellow Jacket (blue) are on the Summit Pass page. Bruno's (green, by Bruno's chair) and Schoolyard (green, a small-features park by Walt's Baby) are in the conditions table.",
  "map_names": {
   "Wingel's Wiggle": "Wingle's Wiggle"
  },
@@ -109,12 +109,27 @@
     "by": "a helper given only the map and a plan without levels",
     "date": "2026-12-23"
    }
+  },
+  {
+   "run": "Main Run Pucci, upper part",
+   "way": "48948145",
+   "from": 1,
+   "to": 0,
+   "source": "timberline_winter_trail_map.pdf on timberlinelodge.com (made 2025-09-09): green circle and green line from the top of the Pucci lift to West Leg Road, blue below; the conditions page lists Main Run Pucci-Upper green and Main Run Pucci-Lower blue; both read 2027-01-01",
+   "date": "2027-01-01",
+   "method": "eye, zoomed crop, and the typed list; steepest 30 m 15.3 degrees",
+   "second_read": {
+    "to": 0,
+    "by": "a second AI reader given only the map piece and the legend",
+    "date": "2027-01-01"
+   }
   }
  ],
  "way_ratings": {
-  "52559093": 2
+  "52559093": 2,
+  "48948145": 0
  },
- "way_ratings_note": "2026-12-23: Not on the resort's map. 52559093 (unnamed, 148 m) starts beside the black Wy'East; 42 % over its steepest 50 m: shown black, as a guess.",
+ "way_ratings_note": "2026-12-23: Not on the resort's map. 52559093 (unnamed, 148 m) starts beside the black Wy'East; 42 % over its steepest 50 m: shown black, as a guess. 2027-01-01: 48948145 is the upper part of Main Run Pucci, down to West Leg Road: green.",
  "unconfirmed": {
   "52559093": "not printed on the resort's map; it leaves beside the black Wy'East and falls 42 % over 50 m"
  }

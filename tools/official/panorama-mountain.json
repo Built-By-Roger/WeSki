@@ -182,7 +182,7 @@
   "Schober's Dream - Lower": "Schober's Dream",
   "Showoff Green": "Showoff"
  },
- "same_as_note": "the report rates the upper and lower (or green and blue) parts of these runs apart; OpenStreetMap draws each as one line and neither map marks where the rating changes, so the whole line takes the harder part's rating (map_names) and the easier part counts as found",
+ "same_as_note": "the report rates the upper and lower (or green and blue) parts of these runs apart; OpenStreetMap draws each as one line and neither map marks where the rating changes, so the whole line takes the harder part's rating (map_names) and the easier part counts as found. Schober's Dream is the exception since 2027-01-01: the What's Open map shows where it changes, see way_ratings",
  "notes": {
   "Detour": "blue on the report and on the 2026-27 map (blue square and blue line beside the Sunbird Chair base); the 2024 map's black was read before both: made blue with both current sources",
   "Schober's Glade": "blue on the report, black diamond on the 2026-27 and 2024 maps: the harder rating is kept",
@@ -231,7 +231,32 @@
    "source": "the resort's daily snow report, Lifts, Trails & Grooming list (panoramaresort.com/panorama-today/daily-snow-report, last published 2026-12-21, 145 rated rows, read 2026-12-22) (Little Dipper - Lower: black)",
    "date": "2026-12-22",
    "method": "list"
+  },
+  {
+   "run": "Lower Canadian Way",
+   "way": "48572334",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's What's Open map of 2026-12-21 (panoramaresort.com/assets/Maps/Whats-Open/Whats-Open-2026-27-Dec-21.jpg) and its daily snow report published 2027-01-01: blue line past the foot of the Summit Quad; Canadian Way - Upper and - Lower intermediate",
+   "date": "2027-01-01",
+   "method": "first 49 m of the line; map, list and a second AI reader"
+  },
+  {
+   "run": "Schober's Dream",
+   "way": "40048572334",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's What's Open map of 2026-12-21 (panoramaresort.com/assets/Maps/Whats-Open/Whats-Open-2026-27-Dec-21.jpg) and its daily snow report published 2027-01-01: blue line and blue square below Alive Glades; Schober's Dream - Lower intermediate",
+   "date": "2027-01-01",
+   "method": "lower 1,387 m to Village Way; map, list and a second AI reader"
   }
  ],
- "list_note": "2026-12-25: the daily snow report (145 rated entries) compared run by run: no run is easier here. Schober's Glade is blue there and black on the map: black stays."
+ "list_note": "2026-12-25: the daily snow report (145 rated entries) compared run by run: no run is easier here. Schober's Glade is blue there and black on the map: black stays.",
+ "way_ratings": {
+  "48572334": 1,
+  "20048572334": 2,
+  "40048572334": 1,
+  "774866294": 2
+ },
+ "way_ratings_note": "Way 48572334 is cut in three (split_ways): the first 49 m are Lower Canadian Way, blue; then Schober's Dream, black to the top of Alive Glades and blue from there to Village Way (steepest 30 m 24.8 degrees). Below Village Way (774866294) the resort's map draws it black again"
 }

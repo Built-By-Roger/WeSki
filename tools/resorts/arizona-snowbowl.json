@@ -41,12 +41,23 @@
  },
  "links": [
   [
+   "Arizona Gondola (top)",
+   "trail:Big Bowl",
+   "hike",
+   [
+    [
+     -111.682411,
+     35.327447
+    ]
+   ]
+  ],
+  [
    "trail:Upper Sundance",
    "trail:Rustler",
    "hike"
   ]
  ],
- "links_note": "Rustler (double black, far skier's left on the 2025 trail map) starts about 500 m across the slope from the top of Upper Sundance at the same height: reached on foot, drawn as a walk",
+ "links_note": "Rustler (double black, far skier's left on the 2025 trail map) starts about 500 m across the slope from the top of Upper Sundance at the same height: reached on foot, drawn as a walk. Arizona Gondola (top) -> trail:Big Bowl (hike), 2027-01-01: the resort's 2025-26 trail map (www.snowbowl.ski) draws a dotted hike with a hiker sign from the top of the Arizona Gondola up to the Upper Bowl; 438 m, 71 m up. The made-up walk from Spur Catwalk straight up to Big Bowl (248 m, 145 m up) must not come back",
  "way_tags": {
   "16829173": {
    "aerialway:duration": "7.5"

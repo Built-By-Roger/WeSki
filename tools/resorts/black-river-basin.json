@@ -58,5 +58,16 @@
  "drop_ways": {
   "181603160": "surface lift: on neither the resort's lift list nor its trail map",
   "1283812551": "Uncharted Park: on neither the resort's run list nor its trail map"
- }
+ },
+ "split_ways": {
+  "1193263392": [
+   [
+    -90.008581,
+    46.5026
+   ],
+   "Draw Stroke",
+   "Yooperlite"
+  ]
+ },
+ "split_ways_note": "Steiger's Mill is the name from before the resort was renamed: Draw Stroke above the crossing with the lift Draw Stroke, Yooperlite below (the resort's 2025 trail map and mountain report, read 2026-12-26). Both are black"
 }

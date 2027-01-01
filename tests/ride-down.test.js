@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { Router } from '../src/routing.js';
+import { Guide } from '../src/voice.js';
 
 // #803: a skier who can ski down at their own level stays on snow unless riding a gondola down saves several minutes.
 const net = (runLen) => {
@@ -30,6 +31,12 @@ describe('riding a lift down or skiing (#803)', () => {
     const r = down(3000, 0);
     expect(kinds(r)).toEqual(['lift']);
     expect(r.over).toEqual([]);
+  });
+  it('the voice says what to do at the bottom, not at the top, of a ride down', () => {
+    const ride = down(8000, 1).steps[0], next = { kind: 'ski', name: 'Home Run', dist: 300 };
+    const say = (s) => new Guide((m) => `${m} m`).update({ route: { steps: [{ ...s, dist: 100 }, next] }, name: 'Hut' }, 4).join(' ');
+    expect(say(ride)).toMatch(/^At the bottom, .*Home Run/);
+    expect(say({ ...ride, down: undefined })).toMatch(/^At the top, .*Home Run/);
   });
   it('a ride up is not marked as going down', () => {
     const r = net(3000).route({ node: 0 }, { node: 1 }, { maxDiff: 1, closed: new Set() });

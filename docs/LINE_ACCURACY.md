@@ -188,8 +188,12 @@ mountain are in `tools/official/snapshot_sources.json` (`--source kind:arg` for 
   a drawn trail map, which are then used for order only).
 - `intermaps:<map>`: written, but not used. See the rule below.
 - **The rule for reading a site: its robots.txt decides**, read first, with the User-Agent `weski-build`
-  (`node tools/dev/robots.mjs <host>`, in a command of its own; it says STOP when the site names Claude or Anthropic, or
-  when robots.txt could not be read). Fetch each page, map or leaflet with
+  (`node tools/dev/robots.mjs <host>`, in a command of its own; it says STOP when the site names Claude or Anthropic
+  and closes anything to them, or when robots.txt could not be read; a robots.txt that sends on to the same site with or
+  without "www" is followed by `fetch_allowed.mjs`, one that sends on to another site is a stop). Our own notes come before that: both tools look the address up in
+  `tools/bulk/own-site-opened.md` and the check records first and hold when a note speaks of a refusal; read the note, and
+  add `--note-read` only when it leaves the site open (`node tools/dev/site_notes.mjs <address or id>` shows them alone,
+  also by mountain). Fetch each page, map or leaflet with
   `node tools/dev/fetch_allowed.mjs <https address> <file>`: it compares the whole address, folder and file name
   included, with robots.txt of the site with and without "www", and refuses a closed one. A path it
   closes is not fetched and the source is recorded as skipped with the reason; so is any 401, 403 or 429. Never a

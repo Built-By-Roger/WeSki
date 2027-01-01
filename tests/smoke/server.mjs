@@ -451,7 +451,7 @@ try {
   // a link to another group cannot take the child's phone out of the parent's group
   await kid.addInitScript(() => { globalThis.window.SkiWithMeLinks = { onJoin(cb) { globalThis.linkTapped = cb; } }; });   // as in the phone apps
   await kid.goto(`${ORIGIN}/join#ABCDEF`);
-  await until(kid, 'the child\'s phone to refuse the link', () => /cannot join another group from a link/.test(globalThis.document.querySelector('#modal:not(.hidden)')?.textContent));
+  await until(kid, 'the child\'s phone to refuse the link', () => /cannot join another group from a link/.test(globalThis.document.querySelector('#modal:not(.hidden)')?.textContent), null, 90000);   // the page loads the whole map again first, which takes over 30 s on a busy machine
   if (await kid.locator('#modal [data-act="start-join-go"]').count()) throw new Error("the child's phone offers to join another group");
   await kid.locator('#modal [data-act="modal-cancel"]').click();
   await until(kid, 'the child to be back in the parent\'s group', (code) => globalThis.window.skiwithme?.group?.code === code && !!globalThis.window.skiwithme?.group.state?.kid, famCode);

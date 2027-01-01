@@ -2,7 +2,7 @@
 // {0}, {1}… are filled in by the app (a name, a number). Keep the numbers stable: change the
 // English text of a number only together with every language file.
 // Used only through t() in code (spoken directions, step text): never matched against page text.
-export const CODE_ONLY = [[135, 138], [177, 188], [567, 598], [804, 999], [2764, 2765], [2900, 2999], [3000, 3099], [3600, 3639], [3720, 3759]];
+export const CODE_ONLY = [[135, 138], [177, 188], [567, 598], [804, 999], [2764, 2765], [2809, 2809], [2811, 2814], [2819, 2819], [2821, 2821], [2900, 2999], [3000, 3099], [3600, 3639], [3720, 3759]];
 // Names of badges, which a run or a lift may have too ("Explorer"): translated only through t().
 export const CODE_NAMES = [[2911, 2938]];
 export default {
@@ -1673,8 +1673,13 @@ export default {
   2748: "Link {0} off the marked runs",
   2749: "link {0} off the marked runs",
   2750: "a link off the marked runs",
+  2760: "Riding down: ask the lift staff first. Not every resort allows it.",
+  2761: "The only easy way on from there is riding a chairlift down",
+  2762: "From there, the way on within your {0} limit is riding {1} down. Ask the lift staff first: not every resort allows it.",
+  2763: "Caution: the only easy way on from {0} is riding a chairlift down.",
   2764: "{0}, get off at the middle station",
   2765: "At the middle station, {0}.",
+  2766: "From there, the way on within your {0} limit is riding {1} down. Ask the lift staff first: not every resort allows it. Otherwise the way on includes {2} above your limit: {3}.",
   2770: "No way on from there",
   2771: "The map shows no way from there to a lift. Find out how to get back before you go.",
   2772: "Every way from there to a lift uses a lift or run that is marked closed.",
@@ -1703,6 +1708,30 @@ export default {
   2795: "Upgrade to the Crew Season Pass? Paddle charges the difference for the rest of your year now, then {0} a year. Your pass then covers you and {1} friends.",
   2796: "Upgrade to the Crew Season Pass? Apple starts it now and refunds the unused part of your Season Pass, then charges {0} a year. Your pass then covers you and {1} friends.",
   2797: "Upgraded: your pass now covers you and {0} friends.",
+  2800: "Parts of the way are off the runs, over steep ground",
+  2801: "The first part is off the runs, over steep ground",
+  2802: "The last part is off the runs, over steep ground",
+  2803: "Off the runs it is {0} on foot, about {1} of it steep. The app does not know a safe way there. Look before you go, follow the resort’s signs and ask ski patrol.",
+  2804: "To the runs it is {0} on foot, about {1} of it steep. The app does not know a safe way there. Look before you go, follow the resort’s signs and ask ski patrol.",
+  2805: "From where you leave the runs it is {0} on foot, about {1} of it steep. The app does not know a safe way there. Look before you go, follow the resort’s signs and ask ski patrol.",
+  2806: "steep ground, no known safe way",
+  2807: "Caution: part of the way is off the runs, over steep ground. The app does not know a safe way.",
+  2808: "Caution: steep ground, no known safe way.",
+  2809: "At the bottom, {0}.",
+  2810: "{0} on foot, {1} up",
+  2811: "Hike {0}, {1} up",
+  2812: "Hike {0}",
+  2813: "hike {0}, {1} up",
+  2814: "hike {0}",
+  2815: "Through the resort’s gate: check that it is open.",
+  2816: "steep ground close beside",
+  2817: "Caution: steep ground close beside the way.",
+  2818: "Part of the way is a hike",
+  2819: "Part of the way is a hike: {0}.",
+  2820: "There is steep ground on the way or close beside it. Follow the resort’s signs and ask ski patrol.",
+  2821: "{0} on foot, {1} up, {2} down",
+  2822: "may be steep ground beside it",
+  2823: "There may be steep ground beside this path.",
   2850: "Snow and rain",
   2851: "Steepness",
   2852: "Sun and shade",

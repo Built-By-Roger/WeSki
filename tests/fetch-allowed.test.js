@@ -46,6 +46,14 @@ describe("plan: may this address be fetched?", () => {
     expect(plan("https://www.a.example/images/1.jpg", get)).toMatchObject({ ok: false, why: expect.stringContaining("a.example closes /images/") });
     expect(plan("https://www.a.example/fr", get).ok).toBe(true);
   });
+  it("follows robots.txt to the site's other name, over http too, and to no other site", () => {
+    const move = next => ({ status: 301, next, type: "text/html", text: "<html>moved</html>" });
+    const rules = robots("User-agent: *\nDisallow: /cms/\n");
+    const get = site({ "https://www.a.example/robots.txt": move("http://a.example/robots.txt"), "https://a.example/robots.txt": rules });
+    expect(plan("https://www.a.example/map.jpg", get).ok).toBe(true);
+    expect(plan("https://www.a.example/cms/map.jpg", get).ok).toBe(false);
+    expect(plan("https://www.a.example/map.jpg", site({ "https://www.a.example/robots.txt": move("https://b.example/robots.txt"), "https://a.example/robots.txt": rules, "https://b.example/robots.txt": rules })).ok).toBe(false);
+  });
   it("goes on when the other name does not answer, or has no robots.txt", () => {
     expect(plan("https://a.example/images/1.jpg", site({ "https://a.example/robots.txt": { status: 404, text: "" } })).ok).toBe(true);
   });
@@ -60,6 +68,12 @@ describe("plan: may this address be fetched?", () => {
   it("stops when the site says no to use by AI", () => {
     const get = site({ "https://a.example/robots.txt": robots("User-agent: *\nContent-Signal: search=yes, ai-input=no\nAllow: /\n") });
     expect(plan("https://a.example/", get)).toMatchObject({ ok: false, why: expect.stringContaining("ai-input=no") });
+  });
+  it("keeps a closed folder closed when the link spells it with other capitals", () => {
+    const t = "User-agent: *\nDisallow: /CMS/servidor/\nAllow: /CMS/servidor/open/\n";
+    expect(closedBy(t, "https://a.example/CMS/Servidor/map.jpg")).toBe("/CMS/servidor/");
+    expect(closedBy(t, "https://a.example/CMS/Servidor/Open/map.jpg")).toBe("/CMS/servidor/");
+    expect(closedBy(t, "https://a.example/CMS/servidor/open/map.jpg")).toBe(null);
   });
   it("takes only https addresses", () => {
     expect(plan("http://a.example/", site({})).ok).toBe(false);
