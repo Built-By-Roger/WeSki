@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { length, latLon, part, wait } from './world.mjs';
 
 export const PHONE_APP = 'app.builtbyroger.skiwithme', WATCH_APP = `${PHONE_APP}.watchkitapp`;
-export const simctl = (...a) => execFileSync('xcrun', ['simctl', ...a], { encoding: 'utf8', maxBuffer: 1 << 28, timeout: 90000, killSignal: 'SIGKILL' });
+export const simctl = (...a) => execFileSync('xcrun', ['simctl', ...a], { encoding: 'utf8', maxBuffer: 1 << 28, timeout: 240000, killSignal: 'SIGKILL' });
 const quiet = (...a) => { try { return simctl(...a); } catch (e) { console.log(`simctl ${a.join(' ')}: ${String(e.stderr || e.message).slice(0, 300)}`); return ''; } };
 const LINK = '/tmp/watch-video';
 export const t0 = Date.now();
@@ -37,8 +37,15 @@ export async function devices() {
       say(e.message); quiet('list', 'devices', 'booted'); quiet('shutdown', watch);
     }
   }
-  say(simctl('list', 'pairs').trim());
+  say(simctl('list', 'pairs').split('\n').filter((l) => /, connected/.test(l)).join() || 'the pair is not connected');
   return { phone, watch };
+}
+
+/** Waits until the Mac has caught up with everything a fresh simulator does after its start. */
+export async function settle(most = 300) {
+  const load = () => execFileSync('sysctl', ['-n', 'vm.loadavg'], { encoding: 'utf8' }).trim();
+  for (const end = Date.now() + most * 1000; Date.now() < end;) { const l = load(); if (Number(l.split(' ')[1]) < 4) break; await wait(5000); }
+  say(`load ${load()}, ${execFileSync('sysctl', ['-n', 'vm.swapusage'], { encoding: 'utf8' }).trim()}; busiest: ${execFileSync('ps', ['-Aro', 'pcpu,comm'], { encoding: 'utf8' }).split('\n').slice(1, 7).map((x) => x.trim().replace(/ .*\//, ' ')).join(', ')}`);
 }
 
 export function install({ phone, watch }, built) {
@@ -53,14 +60,23 @@ export class Hand {
   constructor(who, udid, built, out) {
     this.who = who; this.n = 0; this.dir = join(LINK, who); this.log = [];
     rmSync(this.dir, { recursive: true, force: true }); mkdirSync(this.dir, { recursive: true });
-    const scheme = who === 'phone' ? 'PhoneAgent' : 'WatchAgent', log = openSync(join(out, `${who}-agent.log`), 'w');
-    this.child = spawn('xcodebuild', ['-project', 'tools/watch-video/uitest/Agents.xcodeproj', '-scheme', scheme, '-destination', `id=${udid}`, '-derivedDataPath', join(built, 'agents'), '-resultBundlePath', join(out, `${who}.xcresult`), 'test-without-building'], { stdio: ['ignore', log, log] });
-    this.child.on('exit', (c) => { this.gone = true; say(`${who} agent ended (${c})`); });
+    this.start = (go) => {
+      const scheme = who === 'phone' ? 'PhoneAgent' : 'WatchAgent', log = openSync(join(out, `${who}-agent-${go}.log`), 'w');
+      this.gone = false;
+      const child = this.child = spawn('xcodebuild', ['-project', 'tools/watch-video/uitest/Agents.xcodeproj', '-scheme', scheme, '-destination', `platform=${who === 'phone' ? 'iOS' : 'watchOS'} Simulator,id=${udid}`, '-destination-timeout', '240', '-derivedDataPath', join(built, 'agents'), '-resultBundlePath', join(out, `${who}-${go}.xcresult`), 'test-without-building'], { stdio: ['ignore', log, log] });
+      child.on('exit', (c) => { if (this.child === child) this.gone = true; say(`${who} agent ended (${c})`); });
+    };
   }
-  async ready(ms = 300000) {
-    const end = Date.now() + ms;
-    while (!existsSync(join(this.dir, 'ready'))) { if (this.gone || Date.now() > end) throw new Error(`the ${this.who} agent did not start`); await wait(200); }
-    say(`${this.who} agent ready`);
+  /** Starts it and waits; a busy Mac does not always find the simulator the first time. */
+  async ready(ms = 360000) {
+    for (let go = 1; go <= 3; go++) {
+      this.start(go);
+      const end = Date.now() + ms;
+      while (!this.gone && Date.now() < end) { if (existsSync(join(this.dir, 'ready'))) { say(`${this.who} agent ready`); return; } await wait(200); }
+      if (!this.gone) { this.child.kill('SIGKILL'); this.gone = true; }
+      await settle(60);
+    }
+    throw new Error(`the ${this.who} agent did not start`);
   }
   async do(op, args = {}, ms = 60000) {
     const n = ++this.n, file = join(this.dir, `${n}.cmd`), done = join(this.dir, `${n}.done`), end = Date.now() + ms;

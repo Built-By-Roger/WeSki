@@ -3,15 +3,15 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { Friend, CAST, lift, newGroup, run, startServer, wait } from './world.mjs';
-import { Gps, Hand, devices, film, install, deadline, listen, say, shot, simctl } from './mac.mjs';
+import { Gps, Hand, devices, film, install, deadline, listen, settle, say, shot, simctl } from './mac.mjs';
 
 const built = resolve(process.argv[2]), out = resolve(process.argv[3]);
 mkdirSync(out, { recursive: true });
-deadline(24);
+deadline(38);
 const server = await startServer(), code = await newGroup(server.origin);
 say(`server up, group ${code}`);
 const d = await devices();
-install(d, built);
+await settle(240); install(d, built); await settle(120);
 const logs = ['phone', 'watch'].map((w) => listen(d[w], join(out, `log-${w}.txt`)));
 const gps = new Gps(d.phone);
 gps.stand(lift('Jet Triple Chair').at(-1));
@@ -22,7 +22,7 @@ const dump = async (h, name) => { const r = await h.do('dump', {}, 120000); writ
 const attempt = async (what, f) => { try { await f(); } catch (e) { say(`FAILED ${what}: ${e.message}`); both(`failed-${what}`); } };
 let filming;
 try {
-  await Promise.all([phone.ready(), watch.ready()]);
+  await phone.ready(); await watch.ready(); await settle(90);
   await attempt('launch', async () => { await watch.must('launch', {}, 120000); await phone.must('launch', {}, 120000); });
   await wait(15000); both('launched');
   await attempt('dumps', async () => { await dump(phone, 'start'); await dump(watch, 'start'); });
