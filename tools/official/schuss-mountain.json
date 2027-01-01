@@ -1,5 +1,5 @@
 {
- "source": "Shanty Creek's own site: (1) the trail table on its conditions page, https://www.shantycreek.com/ski/conditions-cams/ (42 trails, each with a green, blue, black or terrain park symbol named in the page), read 2026-12-22; (2) its trail map PDF of December 2021, https://www.shantycreek.com/wp-content/uploads/2021/12/Schuss-Mountain-and-Nordic-Trails-Online.pdf (Easiest, More Difficult, Most Difficult), read by eye 2026-12-22.",
+ "source": "Shanty Creek's own site: (1) the trail table on its conditions page, https://www.shantycreek.com/ski/conditions-cams/ (42 trails, each with a green, blue, black or terrain park symbol named in the page), read 2026-12-22; (2) its trail map PDF of December 2021, https://www.shantycreek.com/wp-content/uploads/2021/12/Schuss-Mountain-and-Nordic-Trails-Online.pdf (Easiest, More Difficult, Most Difficult), read by eye 2026-12-22; (3) its resort map of January 2026 (Shanty-Creek-Resort-Map-scaled.png, on https://www.shantycreek.com/ski/on-the-snow/), read 2026-12-26.",
  "fetched": "2026-12-22",
  "runs": {
   "Belle's Bottom": 0,
@@ -23,6 +23,7 @@
   "King's Canyon": 1,
   "Kingdom Come": 2,
   "Little Red Riding Woods": 2,
+  "Mellow Yellow": 2,
   "Nagano": 1,
   "Natty Glades": 2,
   "Over": 0,
@@ -43,7 +44,7 @@
   "Under": 0,
   "Village Way": 0
  },
- "runs_note": "0 Easiest (green), 1 Intermediate (blue), 2 Expert (black); the resort has no double black. The table and the older map agree except on two, where the harder is held: Sapporo, black in the table and blue on the 2021 map; Purple Daze, blue in the table and black on the 2021 map.",
+ "runs_note": "0 Easiest (green), 1 Intermediate (blue), 2 Expert (black); the resort has no double black. The table and the older map agree except on two, where the harder is held: Sapporo, black in the table and blue on the 2021 map; Purple Daze, blue in the table and black on the 2021 map. Mellow Yellow, a terrain park, has no colour in the table and is green on the 2021 map; the map of January 2026 draws it with a black line and a black diamond: black, the harder and the newer.",
  "map_names": {
   "Blue Skidoo": "Bigford's Bluebird Day",
   "Red Hot": "Kershner's Red Hot Sauce",
@@ -58,9 +59,6 @@
   "1113457105": 3
  },
  "way_ratings_note": "1113457105 Natty Park stays double black, as OpenStreetMap: the 2021 map shows 'Natty Park' black with a terrain park, the table has 'Natty Glades' black. The names differ, so it is not made easier.",
- "confirm": {
-  "Mellow Yellow": "'Mellow Yellow Terrain Park' in the table, with the terrain park symbol and no colour; green on the 2021 map, as here"
- },
  "left_untraced": {
   "Purple Daze": "blue in the table, black on the 2021 map: black held",
   "River Run": "blue",
@@ -77,6 +75,14 @@
    "source": "shantycreek.com conditions page trail table, 2026-12-22: black; the 2021 map has it blue",
    "date": "2026-12-22",
    "method": "list; harder change"
+  },
+  {
+   "run": "Mellow Yellow",
+   "from": 0,
+   "to": 2,
+   "source": "the resort's map of January 2026 (Shanty-Creek-Resort-Map-scaled.png): black line and black diamond, with the terrain park sign; the table gives no colour",
+   "date": "2026-12-26",
+   "method": "map, read by hand; harder change"
   }
  ]
 }

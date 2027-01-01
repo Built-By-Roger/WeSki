@@ -46,12 +46,14 @@
   [
    "Southwest Flyer (top)",
    "trail:C-4",
-   "hike"
+   "hike",
+   [[-105.233958, 36.375042], [-105.228506, 36.37489], [-105.228105, 36.374891]]
   ],
   [
    "Southwest Flyer (top)",
    "trail:Nitro",
-   "hike"
+   "hike",
+   [[-105.233958, 36.375042], [-105.228506, 36.37489], [-105.228105, 36.374891]]
   ],
   [
    "Southwest Flyer (top)",
@@ -65,7 +67,8 @@
   ]
  ],
  "links_notes": {
-  "C-4, Nitro, Detonator, Baa-Da-Bing": "the trail map marks these HIKING REQUIRED, reached by the dotted Hike Access Trail from the top of the Southwest Flyer"
+  "C-4, Nitro, Detonator, Baa-Da-Bing": "the trail map marks these HIKING REQUIRED, reached by the dotted Hike Access Trail from the top of the Southwest Flyer",
+  "C-4, Nitro: the points in between": "2026-12-28: the straight line led across a pond (ESA WorldCover 10 m 2021, 56 m of water, flat ground at 3,262 m); bent round its shore, 10 m clear of it, 1,106 m instead of 1,080 m"
  },
  "way_names": {
   "776370525": "Upper El Sol",
@@ -323,5 +326,11 @@
    "Lower Leon's Lane"
   ]
  ],
- "shared_runs_note": "Lower Leon's Lane's last 26 m before the Bominable top is drawn along Headin' Home: Headin' Home keeps that stretch and Lower Leon's Lane ends where it joins it, as on the live map before the 2026-12-22 hand check (2026-12-22)"
+ "shared_runs_note": "Lower Leon's Lane's last 26 m before the Bominable top is drawn along Headin' Home: Headin' Home keeps that stretch and Lower Leon's Lane ends where it joins it, as on the live map before the 2026-12-22 hand check (2026-12-22)",
+ "way_tags": {
+  "1381817999": {
+   "aerialway:detachable": "no"
+  }
+ },
+ "way_tags_note": "\"1 high-speed six-pack, 2 high-speed quads, 1 fixed grip quad\": the fast quads are the Chile Express and the Southwest Flyer, so Rakes Rider is the fixed one (https://www.angelfireresort.com/mountain-stats/, read 2026-12-30). (#841)"
 }

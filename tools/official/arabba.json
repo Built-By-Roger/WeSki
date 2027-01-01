@@ -148,10 +148,39 @@
    "source": "arabba.it 2026-27 piste map PDF, printed piste list: 39 Rutort, red badge; drawn red from Bec de Roces to Passo Campolongo",
    "date": "2026-12-22",
    "method": "badge colour read by eye from a 300 dpi render and by pixel count (red); one read is enough for a harder change"
+  },
+  {
+   "run": "Sourasass (link to 11 Portados)",
+   "from": 2,
+   "to": 3,
+   "way": "476055692",
+   "source": "the resort's 2026-27 piste map (https://www.arabba.it/files/content/1376127_55461_2_0/06-karte-arabba-2006-2027-low.pdf)",
+   "date": "2026-12-25",
+   "method": "the map draws the branch black up to 11; harder, one read is enough"
+  },
+  {
+   "run": "Raccordo 1 (43)",
+   "from": 2,
+   "to": 1,
+   "way": "1014605484",
+   "source": "the resort's 2026-27 piste map (https://www.arabba.it/files/content/1376127_55461_2_0/06-karte-arabba-2006-2027-low.pdf)",
+   "date": "2026-12-25",
+   "method": "the map draws the line itself blue with the number 43",
+   "first_read_by": "AI reader (checking session)",
+   "second_read": {
+    "by": "a second AI reader (given only the picture)",
+    "date": "2026-12-25",
+    "result": "blue the whole way, number 43 (very sure)"
+   }
   }
  ],
  "lifts_explained": {
   "Porta Vescovo": "on the map as OpenStreetMap's 'Funifor Arabba - Portavescovo' (01, the funifor from Arabba to Porta Vescovo)",
   "Maria": "on the map as OpenStreetMap's 'Saletei (Maria)' (125, the three-seat chair to Passo Pordoi)"
- }
+ },
+ "way_ratings": {
+  "476055692": 3,
+  "1014605484": 1
+ },
+ "way_ratings_note": "2026-12-25: the link from 5 Sourasass to 11 Portados (476055692) is drawn black on the resort's 2026-27 piste map (https://www.arabba.it/files/content/1376127_55461_2_0/06-karte-arabba-2006-2027-low.pdf); the link 43 below the Belvedere (1014605484, 'Raccordo 1' in OpenStreetMap) is drawn blue there, steepest 30 m 17 degrees, and is not in the printed list; a second AI reader, given only the picture, reads blue 43"
 }

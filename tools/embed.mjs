@@ -8,6 +8,7 @@ const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.json': 'application/json; charset=utf-8', '.webmanifest': 'application/manifest+json; charset=utf-8',
   '.png': 'image/png', '.bin': 'application/octet-stream', '.svg': 'image/svg+xml',
+  '': 'application/json',   // /.well-known/apple-app-site-association
 };
 const dist = 'dist', out = 'worker/static';
 rmSync(out, { recursive: true, force: true });

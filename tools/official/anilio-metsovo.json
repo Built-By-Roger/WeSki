@@ -29,7 +29,7 @@
    "to": 3,
    "source": "Anilio Park map 2026 (www.aniliopark.gr, map-anilio-full-size-2026.jpg): black from the ridge down to the crossing with the green P5",
    "date": "2026-12-23",
-   "method": "Read twice on the resort's own map, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign."
+   "method": "Read twice on the resort's own map, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. On the live map since 2026-12-24 (corrected copy)."
   },
   {
    "run": "P1 Oenone (upper part)",
@@ -38,7 +38,7 @@
    "to": 2,
    "source": "Anilio Park map 2026 (www.aniliopark.gr, map-anilio-full-size-2026.jpg): red from the top; it turns blue only further down",
    "date": "2026-12-23",
-   "method": "Read twice on the resort's own map, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign."
+   "method": "Read twice on the resort's own map, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. On the live map since 2026-12-24 (corrected copy)."
   },
   {
    "run": "P5 Daphne",
@@ -47,7 +47,7 @@
    "to": 0,
    "source": "Anilio Park map 2026 (www.aniliopark.gr, map-anilio-full-size-2026.jpg): green all the way",
    "date": "2026-12-23",
-   "method": "Read twice on the resort's own map, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign."
+   "method": "Read twice on the resort's own map, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. On the live map since 2026-12-24 (corrected copy)."
   },
   {
    "run": "P3 Erato (lower part)",
@@ -56,7 +56,7 @@
    "to": 1,
    "source": "Anilio Park map 2026 (www.aniliopark.gr, map-anilio-full-size-2026.jpg): blue from the crossing with P5, then green; the harder for this piece",
    "date": "2026-12-23",
-   "method": "Read twice on the resort's own map, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign."
+   "method": "Read twice on the resort's own map, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. On the live map since 2026-12-24 (corrected copy)."
   },
   {
    "run": "P4 Avra",
@@ -65,7 +65,7 @@
    "to": 1,
    "source": "Anilio Park map 2026 (www.aniliopark.gr, map-anilio-full-size-2026.jpg): blue all the way",
    "date": "2026-12-23",
-   "method": "Read twice on the resort's own map, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign."
+   "method": "Read twice on the resort's own map, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. On the live map since 2026-12-24 (corrected copy)."
   },
   {
    "run": "P6 Philyra (main part)",
@@ -74,12 +74,13 @@
    "to": 2,
    "source": "Anilio Park map 2026 (www.aniliopark.gr, map-anilio-full-size-2026.jpg): red, then blue; the harder for this piece",
    "date": "2026-12-23",
-   "method": "Read twice on the resort's own map, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign."
+   "method": "Read twice on the resort's own map, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. On the live map since 2026-12-24 (corrected copy)."
   }
  ],
  "keep_live": {
   "759325398": 3
  },
  "keep_live_note": "2026-12-23: 759325398 (called P2 in OpenStreetMap, beside P1 at the top) matches no line on the resort map, so it stays black as on the live map. The other six pins were taken out after a second, blind reading of the map (changes).",
- "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own map with its key (www.aniliopark.gr, map-anilio-full-size-2026.jpg, read 2026-12-26); every level is the same or harder on ours. The beginners' lift was called L4 and is L6. Not on ours: P8, P9 and P10 with the lift L4 Anilio, the carpet L5, the baby lift L7 and the beginners' runs PA2 and PA3. No rescue number found"
 }

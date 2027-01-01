@@ -2,6 +2,7 @@
  "id": "st-anton-st-christoph-stuben",
  "name": "St. Anton am Arlberg",
  "region": "Tyrol, Austria",
+ "street_lines_note": "Changed by hand on 2026-12-28 in the built map (copy 14f68a6d98f5 from 1db3b317746f), because the straight walk led through water or over a railway. The new line follows streets, paths and bridges as the official base map basemap.at draws them (read 2026-12-28), a few metres exact. Places with such a line: Harald Rofner (175 m), Kösslerhof (131 m). The build does not make these lines by itself: add them again after a rebuild.",
  "tz": "Europe/Vienna",
  "auto": true,
  "area_osm": "relation/3505029",
@@ -100,8 +101,11 @@
  },
  "two_way_lifts": [
   "Flexenbahn",
-  "Vallugabahn II"
+  "Vallugabahn II",
+  "29713679",
+  "29710812"
  ],
+ "two_way_lifts_note": "arlbergerbergbahnen.com, pedestrian ticket winter: 'Single rides (up- and downhill) without winter sport equipment' for the Rendlbahn and for Galzigbahn + Vallugabahn I. The Albonabahn is only for ski tourers and stays one way; read 2026-12-24",
  "two_way_note": "Flexenbahn: from Alpe Rauz up to the Trittalp on the Zürs side, which is not drawn on this map; skiers ride it back down. Vallugabahn II: the small cable car to the Valluga summit has no run down (skiers only with a guide); everyone rides it back down",
  "links": [
   [
@@ -153,5 +157,15 @@
   "Richtfunkstation Albonagrat",
   "Richtfunkstation Ulmer Hütte",
   "Umspannwerk Rauz"
- ]
+ ],
+ "lift_unloading": {
+  "100874744": {
+   "at": [
+    10.158349,
+    47.143692
+   ],
+   "end": true,
+   "why": "its only onward run (Piste Walchlift) starts on the lift's line 38 m before the end wheel; read from the lines only, not from the resort's map"
+  }
+ }
 }

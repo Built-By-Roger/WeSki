@@ -33,5 +33,16 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "338305433": "Stabbio",
+  "925253877": "Stabbio",
+  "925253878": "Stabbio",
+  "925253876": "Stabbio",
+  "620653356": "Stabbio",
+  "620653338": "Bosco",
+  "620653339": "Bosco",
+  "1446654639": "Bosco"
+ },
+ "way_names_note": "11 Stabbio and 6 Bosco on the resort's own map (cari.swiss/mappa, read 2026-12-27); two readings, the second blind, agree"
 }

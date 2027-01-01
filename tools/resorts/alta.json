@@ -126,5 +126,11 @@
    "why": "Alta trail map (skimap.org 36318): from Mambo down between the Collins lift side and Spring Valley, parallel to Spring Valley; placed by that order and the map's length, then moved onto the open strip in the 1 m canopy height map (Meta/WRI) not taken by another run: tree cover 4% (17% before), moved 18 m on average. Approximate (about 60 m)",
    "fitted": "terrain: never climbs, moved 4 m on average"
   }
- ]
+ ],
+ "way_tags": {
+  "1374872808": {
+   "aerialway:duration": "5.9"
+  }
+ },
+ "way_tags_note": "The resort's own pages: Supreme is a \"high-speed detachable quad\" (alta.com/stories/supreme-realignment) with \"a ride time of just under six minutes\" (alta.com/stories/november-update-from-altas-gm, written before the line was straightened in 2025), both read 2026-12-25"
 }

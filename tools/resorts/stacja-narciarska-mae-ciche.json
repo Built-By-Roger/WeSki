@@ -37,5 +37,16 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "242308918": "1",
+  "329435025": "2",
+  "329435021": "3",
+  "329436383": "3",
+  "329435023": "4",
+  "329437967": "5",
+  "1460072690": "6",
+  "253073409": "6"
+ },
+ "way_names_note": "on the resort's own slope map and table (maleciche.com/stacja-narciarska/mapa-stoku, read 2026-12-26), which gives numbers and no names; two readings, the second blind, agree"
 }

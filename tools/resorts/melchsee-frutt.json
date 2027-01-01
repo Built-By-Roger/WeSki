@@ -44,7 +44,17 @@
  "terrain_shares": {
   "other": 100.0
  },
- "drop_ways": {
-  "1493264630": "an unnamed 652 m line, all within 11 m of Bonistock - Melchsee-Frutt (1369342870), which stays; both blue (join review 2026-12-23, not rebuilt yet: check its joins at the rebuild)"
+ "lift_unloading": {
+  "331002904": {
+   "at": [
+    8.262456,
+    46.769316
+   ],
+   "end": true,
+   "why": "its only onward run (Vogelbüel) starts on the lift's line 48 m before the end wheel; read from the lines only, not from the resort's map"
+  }
+ },
+ "not_double": {
+  "1493264630": "2026-12-27: the way there and the way back, not a double: it runs the opposite way to 1369342870 on almost flat ground, and without it the directions send people on foot (up to 568 m more). It was on the list of double lines from 2026-12-23 by mistake"
  }
 }

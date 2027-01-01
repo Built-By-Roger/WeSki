@@ -41,6 +41,18 @@
   "other": 100.0
  },
  "two_way_lifts": [
-  "Lift"
- ]
+  "452284905"
+ ],
+ "way_names": {
+  "452284905": "ロープウェイ",
+  "452284893": "チャンピオンコース",
+  "1560829536": "チャンピオンコース"
+ },
+ "lift_names_source": "the resort's own page about it (www.biwako-valley.com/w_season/ropeway_information), read 2026-12-24",
+ "two_way_lifts_note": "by way number: only the cable car. By the name \"Lift\" the setting also let skiers ride down the chairs 452284900 and 452284903, for which the resort gives no such word (hours and fares page, FAQ and rules, read 2026-12-24)",
+ "way_names_note": "Champion Course on the resort's 2026-27 map is the long way round from the top (red) and the black line beside the 1st Champion lift; OpenStreetMap calls the first ダイナミックコース",
+ "drop_ways": {
+  "452284900": "a second lift beside the quad: the resort's 2026-27 map and lift list have only one here; the second reader found only one (2026-12-27)",
+  "452284903": "a second lift beside the quad: the resort's 2026-27 map and lift list have only one here; the second reader found only one (2026-12-27)"
+ }
 }

@@ -53,14 +53,12 @@
  "second_source": "winter map 2025-26 on the resort's own site (ordinoarcalis.com/es/estacion/mapa-pistas), read by eye 2026-12-22",
  "runs_note": "Les Tarteres and Creussans are not in the status list; the map draws both red.",
  "way_ratings": {
-  "371470859": 4
+  "371470859": 4,
+  "98005844": 4
  },
- "way_ratings_note": "371470859 la Portella d'Arcalis: the resort lists the name twice, as a black slope and as a freeride area, so the harder (freeride) is kept.",
- "open": "Our l'Estany (way 52697948) lies along the Creussans chairlift, where the map prints Creussans; both red. Our Freeride (way 98005844) starts at the top of the Feixans lift, where the map also draws a blue run, Feixans, that is not traced.",
+ "way_ratings_note": "371470859 la Portella d'Arcalis: the resort lists the name twice, as a black slope and as a freeride area, so the harder (freeride) is kept. 98005844 Feixans: the map draws it blue, the list has the name only as a freeride area, so freeride is kept.",
  "left_untraced": [
   "El Clot",
-  "El Pont",
-  "Feixans",
   "Jardí de Neu",
   "L'Escola",
   "La Pleta",
@@ -75,9 +73,25 @@
    "source": "ordinoarcalis.com slope status PDF of 2026-12-22 (La Font is one of the 6 blue slopes); the 2025-26 map draws it blue",
    "date": "2026-12-22",
    "method": "typed list on the resort's page"
+  },
+  {
+   "run": "la Portella del Mig (lower part), now El Pont",
+   "way": 20371470860,
+   "from": 2,
+   "to": 0,
+   "source": "the resort's own winter map (www.ordinoarcalis.com, read 2026-12-26): green from La Basera through Els Planells to L'Hortell, the name El Pont on the line; the list has La Basera, El Pont and Megaverda green",
+   "date": "2026-12-26",
+   "method": "map, by the name on the line, both readers, and the list; EASIER; steepest 30 m 17 degrees",
+   "second_read": {
+    "to": 0,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
   }
  ],
  "not_on_list": {
   "52697944": "on the resort's map, not on its typed list"
- }
+ },
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: below La Basera the way to L'Hortell is green, with the name El Pont on it; Creussans, Feixans, La Font and La Portella d'Arcalís placed the same way; 52099062 is not on the map",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own winter map (www.ordinoarcalis.com, read 2026-12-26) and its live list; every other level is the same or harder on ours. Hidden: the ski route 52099062. Not on ours: El Clot, La Pleta, the carpets and the circuits"
 }

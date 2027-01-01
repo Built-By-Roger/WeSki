@@ -1,4 +1,4 @@
-# Lifts and buildings on the 3D map: plan (2026-11-23)
+# How the 3D map looks: lifts, buildings, trees and the landscape
 
 What the lifts, towers, stations and buildings looked like, what they look like now, and how it stays
 cheap enough for a phone. Code: `src/models.js` (shapes), `src/liftmotion.js` (how carriers move, pure
@@ -139,8 +139,8 @@ itself, with less to go on (no tags), so nothing breaks.
 `buildTrees` in `src/map.js` caps trees at `TREES_PER_HA` (10 per hectare of full canopy) so small hills are no
 denser than big resorts (Southington had 87/ha, Stowe 10); big maps keep the 9,000-tree budget. Trees thin out
 gradually past the ski terrain (`TREE_FADE_M`, shortened on big maps) and carry on past the map edge as "fringe" trees
-on land-cover forest (`TREE_FRINGE_M`), from a separate 2,500-tree budget. The detailed ground uses the surround's
-valley green below treeline-820 m (`cValley`), so low hills no longer show a darker square. The app always tries
+on land-cover forest (`TREE_FRINGE_M`), from a separate 2,500-tree budget. The detailed ground and
+the land around it are painted by the same code ("The landscape" below), so no square shows. The app always tries
 `landcover.z8` (404 = none).
 
 ## Runs through trees, lift ends on buildings (2026-11-23)
@@ -148,3 +148,86 @@ valley green below treeline-820 m (`cValley`), so low hills no longer show a dar
 Runs show through trees but never through the ground (stencil: ground first,
 runs once marking SEEN, trees skip SEEN pixels; #84, #88). A lift end on a mapped station building is drawn once
 (`stationClashes` in `src/liftmotion.js`: small building left out, big lodge kept and the terminal model left out).
+
+## The landscape (2026-12-29, issue #1025, step 1)
+
+The shape of the mountains was real; their surface was flat colour. Now the ground is painted as a winter mountain, on
+every map, with nothing to rebuild, upload or download. Code: `src/landscape.js` (the ground, for the detailed map and the
+land round it alike), `src/nearforest.js` (thick forest close by), `src/map.js` (`groundMaterial`, `buildSurround`,
+`updateNearTrees`, `skyDome`). Tests: `tests/landscape.test.js`.
+
+| What | How it looks | Where it comes from |
+| --- | --- | --- |
+| Snow | drifts and ripples along the wind, warm in the sun, blue in the shade and in hollows, shadows behind ridges | the terrain heights: `reliefMap` works out ridges, hollows and shade once, in the background worker |
+| Rock | broken blocks and cracks with snow on the ledges, on the face itself (not smeared down it) | how steep the ground is: from about 30 degrees above the treeline, 37 below it; more where the land cover says bare rock, less where trees stand |
+| Forest | single tree tops from above, scattered where the cover is thin, whiter towards the treeline | `canopy.z8` inside the map, `landcover.z8` round it |
+| Trees close by | 140 a hectare within about 440 m of the view, branches in layers with snow on them | `canopy.z8`; none on what the ground shows (runs, glades, lift lines, base areas, the hatching of freeride and extreme terrain), none within 45 m of a person, pin or flag |
+| Lakes | grey-blue ice with blown snow | water in `landcover.z8`, inside the map only where the ground is dead level, so the shore follows the heights, and at least 0.6 ha of it |
+| Sky and haze | deeper blue overhead; the haze starts at 9.5 km instead of 7 | nothing |
+
+Rules it keeps:
+
+- **Runs stay the brightest, calmest thing.** Groomed snow has almost no pattern and is whiter than the snow beside it.
+  Runs, their colours, zones and lifts are drawn as before; the tint of glades and lift lines is a little lighter.
+- **A coloured layer (`setLayer`) keeps the plain light** without the fine shading, sun and shade, so a colour means the
+  same all over the mountain, and the thick forest close by is away on the steepness and sun layers.
+- **No shimmer, no visible repeat.** The patterns are three pictures made in the worker (`patterns`, the same on every
+  phone): noise 1024 pixels, tree tops 512, rock 256. The random layout is worked out there once, not per pixel (patches
+  turned and blended in the shader took twice as long), and `bend` shifts every copy a little differently, at all
+  distances alike (`wideNoise` blends it by hand: the chip's own blending moves in steps that cut tree tops into strips
+  close up). Each fades to its average before a pixel covers more than it can show. A new pattern needs the
+  same: one that repeats every few pixels shows as a woven grid over the whole mountain.
+- **Plain on slow phones.** `QUALITY` `detail`: 2 everything; 1 (step 1) without the finest patterns and the thick forest
+  close by; 0 (steps 2 and 3, battery saver) plain snow, forest and rock colours, returned before any pattern is read, with
+  the plain sky. Forest and rock patterns are only read where there is forest or steep ground.
+- **A step down that helps little is not proof that the phone is slowed by heat.** Step 1 still draws as many pixels, so a
+  phone short of pixels gains nothing from it; `measure` judges only from step 2 on (`LIGHT_STEP`), against the step
+  where the steps down began.
+- **Plain once, plain for that mountain** (`keepPlain`): when the automatic quality has dropped to the plain ground, trees and
+  sharpness may come back but the ground does not, so the mountain never changes its look back and forth. Battery saver
+  gives it back when it ends.
+- **Plain without a graphics chip** (`softwareGpu`: SwiftShader, llvmpipe and the like), as in GitHub's browser tests. Only
+  `tests/smoke/smoke.mjs` asks for the full landscape there (`weski:fullLandscape`, test builds only) and checks that its
+  shaders compiled.
+- **It can be switched off:** "Real landscape" in More, from the next mountain opened. The patterns are then left out of the
+  shader altogether. The same happens by itself when a phone's graphics chip refuses the shader (`shaderFailed`).
+
+Rock is still a judgement from steepness, helped by 140 m land cover: a face can be drawn where the real slope is snowed
+over, and a cliff smaller than the terrain grid (14 to 26 m) is missing. It is a picture, not hazard information.
+
+### Measured
+
+Before / after, median of 12 turns; before is the branch this started from. Both were drawn in turns in one browser, 390 x
+760 at 2x (step 3 too, so its times compare the same number of pixels; a phone draws it at 1x). Desktop graphics chip. Calls
+and triangles are exact. The times are only good for comparing the two numbers.
+
+| Mountain, view | Draw calls, step 0 | Triangles, step 0 | Frame (ms), step 0 | Frame (ms), step 3 |
+| --- | --- | --- | --- | --- |
+| Jay Peak, opening view | 72 / 73 | 83,145 / 83,673 | 0.66 / 0.87 | 0.67 / 0.63 |
+| Jay Peak, mid-distance | 61 / 62 | 131,205 / 131,733 | 0.73 / 1.15 | 0.56 / 0.62 |
+| Jay Peak, forest edge | 57 / 59 | 144,155 / 210,023 | 0.54 / 0.85 | 0.49 / 0.52 |
+| Vail, opening view | 114 / 115 | 249,327 / 249,855 | 0.94 / 1.06 | 1.01 / 1.11 |
+| Vail, mid-distance | 73 / 74 | 341,739 / 342,267 | 1.19 / 1.85 | 0.83 / 0.83 |
+| Vail, forest edge | 29 / 31 | 219,119 / 284,987 | 0.83 / 1.55 | 0.52 / 0.53 |
+| Zermatt, opening view | 127 / 128 | 706,860 / 707,388 | 1.16 / 1.55 | 1.13 / 1.21 |
+| Zermatt, mid-distance | 78 / 79 | 569,404 / 569,932 | 0.87 / 1.12 | 0.81 / 0.78 |
+| Zermatt, forest edge | 77 / 79 | 490,092 / 555,960 | 0.77 / 1.35 | 0.51 / 0.54 |
+
+At step 0 a frame takes 1.1 to 1.9 times as long as before; at step 3 about the same (0.94 to 1.11 times, within what the
+measurement varies). At step 3 calls and triangles are the same as before.
+
+Shapes: one more draw call for the sky and one for the trees close by, at most 66,000 triangles (6 a tree). Opening a map: the
+worker does more (at Zermatt, on the desktop: 70 ms for the relief; about 110 ms for the three patterns, on the first
+mountain only). **Not tried on a
+real phone.** The ground reads more pictures per pixel than before, which a phone's graphics chip feels more than these
+numbers show: the automatic quality steps are the safety net, and a real phone must be tried before a release.
+
+### Left out: it needs new data
+
+- **Glacier ice.** ESA WorldCover has a class for snow and ice (70), but `build_landcover.py` counts it as open ground. It would
+  take a fourth share in `landcover.z8` (and a reader that accepts both forms) and a rebuild and upload for each glacier
+  resort; or OpenStreetMap `natural=glacier` outlines in `resort.json`.
+- **Real cliffs.** OpenStreetMap `natural=cliff` lines and `natural=bare_rock` / `scree` areas, added by the pipeline to
+  `resort.json` and drawn into a fourth channel of `reliefMap`. Coverage differs from country to country.
+- **Streams.** OpenStreetMap `waterway=stream` / `river` lines the same way. Most are snowed over in winter.
+- **Aerial photos** (step 2 of the issue): not started.

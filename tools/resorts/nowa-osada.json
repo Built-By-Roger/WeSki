@@ -35,5 +35,11 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "328472597": "Czerwona",
+  "328472602": "Niebieska",
+  "909178049": "Nartostrada"
+ },
+ "way_names_note": "by number, length and place on the resort's own list of runs and its piste map of December 2024 on the same page (nowaosada.pl/trasy-i-warunki/, read 2026-12-26): 1 red 1000 m, 2 blue 1000 m, 3 blue 1300 m, beside Czerwona 1000 m, Niebieska 1000 m and Nartostrada 1300 m in the list"
 }

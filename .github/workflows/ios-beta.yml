@@ -1,22 +1,59 @@
 name: iPhone beta
 # Builds the iPhone app and sends it to TestFlight: for every published release (#433), or by hand on main or a v* tag.
+# A run that the job "check-mac" started is found by this name (tools/ios_mac.mjs); any other keeps GitHub's own.
+run-name: ${{ inputs.for_run && format('iPhone beta on the spare Mac, for run {0}', inputs.for_run) || '' }}
 on:
   release:
     types: [published]
   workflow_dispatch:
+    inputs:
+      mac:
+        description: The Mac to build on. When no xcode-27 one is free, a run on macos-26-intel starts by itself.
+        type: choice
+        options: [xcode-27, macos-26, macos-26-intel]
+        default: xcode-27
+      for_run:
+        description: Leave empty. The run that found no Mac fills this in.
+        type: string
+      title:
+        description: What to Test in TestFlight, one line. May stay empty.
+        type: string
 permissions:
   contents: read
 jobs:
+  # A mistyped tag stops here, before anything is built; the build waits for this job and takes its version from it (#1029).
+  version:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: version
+        run: node tools/release_version.mjs
   build:
+    needs: version
     # not for a pre-release, nor for a release whose tag is not a version
     if: github.event_name != 'release' || (startsWith(github.ref, 'refs/tags/v') && !github.event.release.prerelease)
     # Xcode 27 image (iOS 27 SDK) for Apple's ITMS-90725 rule from April 2027 (#453); its default Xcode is /Applications/Xcode.app.
-    runs-on: xcode-27
+    # A hand run may choose a macos-26 one itself (#1048), under the same April 2027 limit as the spare (SPARE in tools/ios_mac.mjs).
+    runs-on: ${{ inputs.mac || 'xcode-27' }}
     # The signing secrets are only given to runs on main and v* tags; a hand run on another branch builds without them (#324).
     environment: ${{ (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && 'production' || '' }}
-    timeout-minutes: 35
+    timeout-minutes: 60   # an Intel Mac may be slower than the usual 11 to 22 minutes; not measured yet
+    permissions:
+      contents: read
+      actions: read
+    env:
+      # powder alerts as notifications (#1057): the repository variable an owner sets to "on" (docs/POWDER_ALERTS.md)
+      PHONE_PUSH: ${{ vars.PHONE_PUSH }}
+      MAC: ${{ inputs.mac || 'xcode-27' }}
+      # the card on the lock screen (#1083): the variable an owner sets to "on" after the steps in docs/LOCK_SCREEN.md. A hand
+      # run on another branch signs nothing and needs none of them, so it always builds the card, to try it.
+      LOCK_CARD: ${{ (github.ref != 'refs/heads/main' && !startsWith(github.ref, 'refs/tags/v')) && 'on' || vars.LOCK_CARD }}
     # One build and upload at a time. Only this job is serialised here, so a new release's build does not wait behind
     # the previous run's distribute job (which can poll Apple for up to 40 minutes); that job has its own group.
+    # Only one more can wait: a third takes its place (what to do then: "Publishing a release" in docs/DEVELOPMENT_PROCESS.md).
     concurrency:
       group: skiwithme-ios-beta
       cancel-in-progress: false
@@ -29,8 +66,21 @@ jobs:
           # Capacitor 9 needs Node 24 or newer
           node-version: 24
           cache: npm
+      - name: Stop if the spare Mac already has this build
+        if: github.run_attempt > 1
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node tools/ios_mac.mjs again
       - run: npm ci
       - name: Package the free beta and configure Xcode
+        env:
+          APP_VERSION: ${{ needs.version.outputs.version }}
+          # "on" puts "Save to Apple Health" in the app (#1056): only after the steps in docs/STRAVA_AND_HEALTH.md
+          APPLE_HEALTH: ${{ vars.APPLE_HEALTH }}
+          # The Apple Watch app (#312) goes into the TestFlight build only once the repository variable
+          # WATCH_IN_TESTFLIGHT is "true": it needs the watch's bundle ids, app group and profiles first
+          # (docs/WATCH_PLAN.md, "Signing"). Until then this build is the iPhone app alone, exactly as before.
+          SKIWITHME_WATCH: ${{ vars.WATCH_IN_TESTFLIGHT == 'true' && '1' || '0' }}
         run: |
           npm ci --prefix ios-beta --no-audit --no-fund
           node ios-beta/prepare.mjs
@@ -52,12 +102,14 @@ jobs:
       - name: Build for iPhone
         working-directory: ios-beta
         run: |
+          xcodebuild -version
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/iphone" CODE_SIGNING_ALLOWED=NO build
           ditto -c -k --keepParent "$RUNNER_TEMP/iphone/Build/Products/Release-iphoneos/App.app" "$RUNNER_TEMP/SkiWithMe-unsigned.zip"
       - name: Launch on iPhone Simulator
+        # over 18 minutes on the Intel Mac (run 52790056337): it could use up the time before the upload
+        if: env.MAC != 'macos-26-intel'
         working-directory: ios-beta
         run: |
-          xcodebuild -version
           # the newest iOS runtime's iPhone; "Duo" (foldable) is skipped so the screenshot stays a normal phone
           device=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; ds=json.load(sys.stdin)["devices"]; print(next(d["udid"] for rt in sorted((r for r in ds if "iOS" in r), reverse=True) for d in ds[rt] if "iPhone" in d["name"] and "Duo" not in d["name"]))')
           xcrun simctl boot "$device"
@@ -67,12 +119,27 @@ jobs:
           xcrun simctl launch "$device" app.builtbyroger.skiwithme
           sleep 10
           xcrun simctl io "$device" screenshot "$RUNNER_TEMP/SkiWithMe-launch.png"
+          if [ "$LOCK_CARD" = on ]; then
+            # the lock screen card with sample days: drawn in the app, then for real at the top of the screen beside another app
+            xcrun simctl terminate "$device" app.builtbyroger.skiwithme || true
+            SIMCTL_CHILD_CARD_DEMO="$(node livecard/samples.mjs)" xcrun simctl launch --stdout="$RUNNER_TEMP/card.log" "$device" app.builtbyroger.skiwithme
+            sleep 15
+            xcrun simctl io "$device" screenshot "$RUNNER_TEMP/SkiWithMe-card.png"
+            xcrun simctl launch "$device" com.apple.Preferences
+            sleep 5
+            xcrun simctl io "$device" screenshot "$RUNNER_TEMP/SkiWithMe-card-top.png"
+            grep -E 'CARD_DEMO|lock screen card' "$RUNNER_TEMP/card.log" || true
+            awk '/CARD_DEMO height/ && $NF > 160 { print "::warning::A lock screen card is higher than 160 points: " $0 }' "$RUNNER_TEMP/card.log"
+            grep -q 'CARD_DEMO shown: true' "$RUNNER_TEMP/card.log" || echo '::warning::The lock screen card did not start on the simulator'
+          fi
       - uses: actions/upload-artifact@v7
         with:
           name: SkiWithMe-beta
           path: |
             ${{ runner.temp }}/SkiWithMe-unsigned.zip
             ${{ runner.temp }}/SkiWithMe-launch.png
+            ${{ runner.temp }}/SkiWithMe-card*.png
+            ${{ runner.temp }}/card.log
       - name: Sign and upload to TestFlight
         if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
         working-directory: ios-beta
@@ -81,6 +148,10 @@ jobs:
           CERT: ${{ secrets.IOS_CERTIFICATE_BASE64 }}
           CERT_PASSWORD: ${{ secrets.IOS_CERTIFICATE_PASSWORD }}
           PROFILE: ${{ secrets.IOS_PROFILE_BASE64 }}
+          WATCH_PROFILE: ${{ secrets.IOS_WATCH_PROFILE_BASE64 }}
+          WIDGET_PROFILE: ${{ secrets.IOS_WATCH_WIDGET_PROFILE_BASE64 }}
+          SKIWITHME_WATCH: ${{ vars.WATCH_IN_TESTFLIGHT == 'true' && '1' || '0' }}
+          CARD_PROFILE: ${{ secrets.IOS_CARD_PROFILE_BASE64 }}
           API_KEY: ${{ secrets.ASC_API_KEY_BASE64 }}
           KEY_ID: P23JUVP933
           ISSUER: 310f2b16-3524-41de-a797-be8b331d6f1f
@@ -103,6 +174,33 @@ jobs:
           profiles="$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"
           mkdir -p "$profiles"
           cp "$signing/profile.mobileprovision" "$profiles/$uuid.mobileprovision"
+          # with the watch app: one more profile each for the watch app and its widget, checked the same way
+          watch_uuid='' widget_uuid=''
+          if [ "$SKIWITHME_WATCH" = 1 ]; then
+            : "${WATCH_PROFILE:?Missing IOS_WATCH_PROFILE_BASE64}" "${WIDGET_PROFILE:?Missing IOS_WATCH_WIDGET_PROFILE_BASE64}"
+            install_profile() {  # base64 profile, expected bundle id -> prints the profile's UUID
+              printf '%s' "$1" | base64 -D > "$signing/extra.mobileprovision"
+              security cms -D -i "$signing/extra.mobileprovision" > "$signing/extra.plist"
+              local id; id=$(/usr/libexec/PlistBuddy -c 'Print Entitlements:application-identifier' "$signing/extra.plist")
+              test "$id" = "$team.$2" || { echo "Profile is for $id, not $2" >&2; exit 1; }
+              local u; u=$(/usr/libexec/PlistBuddy -c 'Print UUID' "$signing/extra.plist")
+              cp "$signing/extra.mobileprovision" "$profiles/$u.mobileprovision"
+              echo "$u"
+            }
+            watch_uuid=$(install_profile "$WATCH_PROFILE" app.builtbyroger.skiwithme.watchkitapp)
+            widget_uuid=$(install_profile "$WIDGET_PROFILE" app.builtbyroger.skiwithme.watchkitapp.widget)
+          fi
+          # the lock screen card is a second small program inside the app, with its own profile (#1083)
+          card_uuid=
+          if [ "$LOCK_CARD" = on ]; then
+            : "${CARD_PROFILE:?LOCK_CARD is on, but IOS_CARD_PROFILE_BASE64 is missing: see docs/LOCK_SCREEN.md, or remove the variable LOCK_CARD}"
+            printf '%s' "$CARD_PROFILE" | base64 -D > "$signing/card.mobileprovision"
+            security cms -D -i "$signing/card.mobileprovision" > "$signing/card.plist"
+            card_uuid=$(/usr/libexec/PlistBuddy -c 'Print UUID' "$signing/card.plist")
+            appid=$(/usr/libexec/PlistBuddy -c 'Print Entitlements:application-identifier' "$signing/card.plist")
+            test "$appid" = "$team.app.builtbyroger.skiwithme.card" || { echo 'The card profile does not match app.builtbyroger.skiwithme.card'; exit 1; }
+            cp "$signing/card.mobileprovision" "$profiles/$card_uuid.mobileprovision"
+          fi
           security create-keychain -p "$keypass" "$keychain"
           security set-keychain-settings -lut 21600 "$keychain"
           security unlock-keychain -p "$keypass" "$keychain"
@@ -112,11 +210,11 @@ jobs:
           "$ssl" pkcs12 -export -legacy -in "$signing/identity.pem" -out "$signing/import.p12" -passout env:CERT_PASSWORD
           security import "$signing/import.p12" -P "$CERT_PASSWORD" -T /usr/bin/codesign -t cert -f pkcs12 -k "$keychain"
           api_key_b64="$API_KEY"
-          unset CERT CERT_PASSWORD PROFILE API_KEY
+          unset CERT CERT_PASSWORD PROFILE CARD_PROFILE WATCH_PROFILE WIDGET_PROFILE API_KEY
           security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$keypass" "$keychain" >/dev/null
           security list-keychains -d user -s "$keychain" "$HOME/Library/Keychains/login.keychain-db"
           # Scope signing to the application target so Swift package resources use their own settings.
-          export TEAM_ID="$team" PROFILE_UUID="$uuid" PROFILE_PLIST="$signing/profile.plist"
+          export TEAM_ID="$team" PROFILE_UUID="$uuid" PROFILE_PLIST="$signing/profile.plist" CARD_UUID="$card_uuid" WATCH_UUID="$watch_uuid" WIDGET_UUID="$widget_uuid"
           python3 - <<'PY'
           from pathlib import Path
           import os, plistlib, subprocess
@@ -134,16 +232,33 @@ jobs:
                   carried = plistlib.loads(Path(os.environ['PROFILE_PLIST']).read_bytes()).get('Entitlements', {})
                   wanted = plistlib.loads(Path('ios/App/App/App.entitlements').read_bytes())
                   kept = {k: v for k, v in wanted.items() if k in carried}
+                  # asked for on purpose (the switch APPLE_HEALTH, #1056), so a button that cannot work is not shipped
+                  if 'com.apple.developer.healthkit' in wanted and 'com.apple.developer.healthkit' not in carried:
+                      raise SystemExit('APPLE_HEALTH is on, but the provisioning profile has no HealthKit capability: see docs/STRAVA_AND_HEALTH.md, or remove the variable APPLE_HEALTH')
                   for k in wanted:
                       if k not in carried:
                           print(f'::warning::The provisioning profile has no {k} capability: it is off in this build')
                   if kept:
                       Path('ios/App/App/App.entitlements').write_bytes(plistlib.dumps(kept))
                       config['buildSettings']['CODE_SIGN_ENTITLEMENTS'] = 'App/App.entitlements'
+          profiles = {'app.builtbyroger.skiwithme': os.environ['PROFILE_UUID']}
+          # the lock screen card, and the watch app with its widget: each only when it was added, with its own profile
+          extras = {'LiveCard': ('app.builtbyroger.skiwithme.card', os.environ['CARD_UUID']),
+              'SkiWithMeWatch': ('app.builtbyroger.skiwithme.watchkitapp', os.environ['WATCH_UUID']),
+              'SkiWithMeWidget': ('app.builtbyroger.skiwithme.watchkitapp.widget', os.environ['WIDGET_UUID'])}
+          for name, (bundle, uuid) in extras.items():
+              if not uuid:
+                  continue
+              profiles[bundle] = uuid
+              extra = next(x for x in objects.values() if x.get('isa') == 'PBXNativeTarget' and x.get('name') == name)
+              for cid in objects[extra['buildConfigurationList']]['buildConfigurations']:
+                  if objects[cid]['name'] == 'Release':
+                      objects[cid]['buildSettings'].update(CODE_SIGN_STYLE='Manual', DEVELOPMENT_TEAM=os.environ['TEAM_ID'],
+                          CODE_SIGN_IDENTITY='Apple Distribution', PROVISIONING_PROFILE_SPECIFIER=uuid)
           path.write_bytes(plistlib.dumps(project))
           options = dict(method='app-store-connect', destination='upload', signingStyle='manual',
               teamID=os.environ['TEAM_ID'], signingCertificate='Apple Distribution', manageAppVersionAndBuildNumber=False,
-              provisioningProfiles={'app.builtbyroger.skiwithme':os.environ['PROFILE_UUID']})
+              provisioningProfiles=profiles)
           Path(os.environ['RUNNER_TEMP'],'export.plist').write_bytes(plistlib.dumps(options))
           PY
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
@@ -154,6 +269,30 @@ jobs:
             -authenticationKeyPath "$signing/AuthKey_$KEY_ID.p8" -authenticationKeyID "$KEY_ID" \
             -authenticationKeyIssuerID "$ISSUER"
           rm -f "$signing/AuthKey_$KEY_ID.p8"
+      - name: Say which Mac built it
+        env:
+          NUMBER: ${{ steps.number.outputs.number }}
+        run: |
+          echo "Build $NUMBER was made on the Mac $MAC." >> "$GITHUB_STEP_SUMMARY"
+          if [ "$MAC" = macos-26-intel ]; then echo "The launch on the iPhone Simulator was skipped: it is too slow on this Mac." >> "$GITHUB_STEP_SUMMARY"; fi
+  # Did the build fail, or was there no Mac for it? Only then does the script start this workflow again on the spare Mac (#1076).
+  # No list of results here: when GitHub finds no Mac the result is "abandoned", which its documentation does not name, and a
+  # condition that listed "cancelled" and "failure" skipped this job (run 52797386895). The script leaves a hand cancel alone.
+  check-mac:
+    needs: build
+    if: always() && needs.build.result != 'success' && needs.build.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write
+      checks: read
+    steps:
+      - uses: actions/checkout@v7
+      - env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RELEASE_TITLE: ${{ github.event.release.name || github.event.release.tag_name || inputs.title }}
+        run: node tools/ios_mac.mjs
   distribute:
     needs: build
     if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
@@ -177,7 +316,7 @@ jobs:
           ASC_KEY_ID: P23JUVP933
           ASC_ISSUER_ID: 310f2b16-3524-41de-a797-be8b331d6f1f
           BUILD_NUMBER: ${{ needs.build.outputs.build_number }}
-          RELEASE_TITLE: ${{ github.event.release.name || github.event.release.tag_name }}
+          RELEASE_TITLE: ${{ github.event.release.name || github.event.release.tag_name || inputs.title }}
           TESTFLIGHT_GROUPS: dev
         run: |
           set -euo pipefail

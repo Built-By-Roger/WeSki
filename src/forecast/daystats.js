@@ -2,7 +2,7 @@
 // missing stays null and its tile is left out. Raw metric values; the screen formats them.
 
 const NEW_SNOW_HOURS = 24;
-const MIN_SNOW_HOURS = 20;        // of the 24 hours before the lifts open, at least this many must have a snowfall value
+export const MIN_SNOW_HOURS = 20;        // of the 24 hours before the lifts open, at least this many must have a snowfall value
 const SUNNY = new Set([0, 1, 2]); // weather codes for clear or partly cloudy (worker/weather-util.js codeFrom)
 const HOLD_POSSIBLE = 0.2, HOLD_LIKELY = 0.6;
 
@@ -30,18 +30,25 @@ function atSkiHours(weather, site, key, ski) {
 const minOf = (xs) => { const v = xs.filter((x) => x != null); return v.length ? Math.min(...v) : null; };
 const maxOf = (xs) => { const v = xs.filter((x) => x != null); return v.length ? Math.max(...v) : null; };
 
-/** Snow in the 24 hours before the first ski hour, from the saved history and the forecast together. */
-export function newSnowBefore(forecast, site, firstSkiTime) {
+/** Snow in the 24 hours before a local time, from the saved history and the forecast together: {cm, hours}, the sum of
+ *  the hours that have a value and how many those are. */
+export function snowBefore(forecast, site, until) {
   const byHour = new Map();
   for (const block of [forecast.history?.[site], forecast.weather?.[site]]) {
     for (const [hour, v] of column(block, 'snowfall')) if (v != null) byHour.set(hour, v);
   }
-  const end = labelMs(firstSkiTime);
+  const end = labelMs(until);
   let cm = 0, hours = 0;
   for (const [hour, v] of byHour) {
     const ms = labelMs(hour);
     if (ms < end && ms >= end - NEW_SNOW_HOURS * 3600e3) { cm += v; hours += 1; }
   }
+  return { cm, hours };
+}
+
+/** Snow in the 24 hours before the first ski hour, or null when too many of them are unknown. */
+export function newSnowBefore(forecast, site, firstSkiTime) {
+  const { cm, hours } = snowBefore(forecast, site, firstSkiTime);
   return hours >= MIN_SNOW_HOURS ? cm : null;
 }
 

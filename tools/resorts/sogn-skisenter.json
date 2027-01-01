@@ -35,5 +35,10 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "1246688208": "Sognefjordløypa",
+  "1120033176": "Seljeflatløypa"
+ },
+ "way_names_note": "8 and the left fork of 1 on the resort's own map with its list (www.sognskisenter.no, page 'kart'; the file is called 'løypekart Sogn_2016', read 2026-12-26)"
 }

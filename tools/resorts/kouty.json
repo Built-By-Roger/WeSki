@@ -34,5 +34,15 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "91641419": "Větrník",
+  "91642128": "Medvědí",
+  "91642125": "Hřebenovka",
+  "91641420": "Pohodová",
+  "403637946": "Pohodová",
+  "91644358": "Večerník",
+  "310121892": "Obrázek"
+ },
+ "way_names_note": "on the resort's own winter map and run list (kouty.cz/sjezdovky, 261202-Kouty_Mapa_Zima.webp, read 2026-12-26); two readings, the second blind, agree"
 }

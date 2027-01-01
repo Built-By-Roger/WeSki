@@ -8,7 +8,6 @@
   "Donguri": 0,
   "East A": 3,
   "East B": 2,
-  "Green A": 2,
   "Green Forest": 0,
   "Kinoko": 0,
   "Kurumi": 0,
@@ -17,8 +16,11 @@
   "Orange Connection": 0,
   "Slalom": 3,
   "West forest": 0,
-  "kinoko": 0
+  "kinoko": 0,
+  "Green B": 2
  },
  "scheme": "colour",
- "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (the course page of bankei.co.jp shows which courses are open but no levels; our source is already the 2025 map); the ratings stay as they are"
+ "source_check": "2026-12-27: compared with the resort's own current map and course table (www.bankei.co.jp/ski/) and its safety report 2025-26: every level agrees or is harder on ours (Center A, B and C have a green and a pink half in the table: the harder stays)",
+ "second_reading": "2026-12-27: a second AI reader who saw the map and a plain plan of our lines found no Green Pair and no West Single, and put グリーンB (pink) on 1080146815. グリーンA (light blue, 300 m, 10 degrees at most) starts at the top of the Center lift, where ours has no line. Green Forest (1080146818) could not be placed on the map: it keeps its green, because a guess mark or a red would send a green skier from the top of East Pair over 201 m of red and 5 m more of black.",
+ "way_ratings_note": "1080146818 Green Forest stays green without a guess mark (2026-12-27): no resort source places it. 618 m, 325 to 222 m, 9 degrees on average, steepest 30 m 28 degrees. A red or a guess mark would send a green skier from the top of East Pair over 201 m of red and 5 m more of black. To be placed from an aerial or terrain look: tools/bulk/rebuild-queue.md, row 1808."
 }

@@ -81,5 +81,9 @@
     "date": "2026-12-22"
    }
   }
- ]
+ ],
+ "unconfirmed": {
+  "128293194": "not settled: the ski mountain's own page (www.schladming-dachstein.at) shows its map only as an Intermaps picture (2026-12-24)"
+ },
+ "full_check": "2026-12-27: the open pages (read 2026-12-27) count 4 lifts and 14 slopes and give no levels; its map is by Intermaps, which we do not use. The levels stay as read on 2026-12-22. No rescue number found"
 }

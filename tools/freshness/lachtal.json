@@ -2,18 +2,18 @@
  "id": "lachtal",
  "name": "Lachtal",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": null,
-  "source": "Intermaps piste map data (winter.intermaps.com/lachtal/data?lang=de, the interactive map on the resort's website): every slope with number, name and colour (ski routes stored as ski route)",
-  "url": null,
+  "source": "Lachtal's own winter brochure 2026-27 (lachtal.at, LS_Winterprospekt_2026-27_DE_Low.pdf, page 2: piste map with a numbered legend 'Pisten und Abfahrten', read 22 Dec 2026)",
+  "url": "https://www.lachtal.at/wp-content/uploads/2026/08/LS_Winterprospekt_2026-27_DE_Low.pdf",
   "skimap_area": "621",
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "Intermaps piste map data (winter.intermaps.com/lachtal/data?lang=de, the interactive map on the resort's website): every slope with number, name and colour (ski routes stored as ski route)",
-  "fetched": "2026-12-15"
+  "source": "Lachtal's own winter brochure 2026-27 (lachtal.at, LS_Winterprospekt_2026-27_DE_Low.pdf, page 2: piste map with a numbered legend 'Pisten und Abfahrten', read 22 Dec 2026)",
+  "fetched": "2026-12-22"
  },
  "osm": {
   "built": "2026-12-15"
@@ -22,12 +22,12 @@
   "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-27",
   "source": "at"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zj.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

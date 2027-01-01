@@ -32,5 +32,6 @@
  "unconfirmed": {
   "503041073": "the resort's own sources disagree, so the harder one is shown",
   "503041077": "the resort's own sources disagree, so the harder one is shown"
- }
+ },
+ "source_check": "2026-12-27: compared again with the course list and map (https://norn.co.jp/winter/gerande/): B and the upper part of E stay black with the guess mark, red on the map, advanced to intermediate and advanced to beginner on the list. The last 219 m of B below its link to the 4th pair are not clearly on the map: a second AI reader was unsure, so they stay black too"
 }

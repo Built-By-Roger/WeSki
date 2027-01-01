@@ -58,5 +58,11 @@
  },
  "drop_ways": {
   "1347196860": "Tubing Carpet: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released"
- }
+ },
+ "way_tags": {
+  "1347194346": {
+   "aerialway:duration": "3.2"
+  }
+ },
+ "way_tags_note": "The resort's own trail map page lists Mystic as \"4 Person | High Speed\" (banffnorquay.com/trail-map, read 2026-12-25); no ride time given. The slow time came from OpenStreetMap, so the time is the length at 5 m/s"
 }

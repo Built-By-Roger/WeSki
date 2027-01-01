@@ -45,29 +45,28 @@
   {
    "name": "Home Run",
    "pts": [
-    [-71.84453, 43.48302],
-    [-71.8444, 43.48327],
-    [-71.8442, 43.4836],
-    [-71.84402, 43.48384],
-    [-71.84383, 43.48408],
-    [-71.84358, 43.48439],
-    [-71.84344, 43.48463]
+    [-71.844345, 43.483025],
+    [-71.844215, 43.483275],
+    [-71.844015, 43.483605],
+    [-71.843835, 43.483845],
+    [-71.843645, 43.484085],
+    [-71.843395, 43.484395],
+    [-71.843255, 43.484635]
    ],
    "aligned": "naip photo, moved 18.5 m on average"
   },
   {
    "name": "Rags to Riches",
    "pts": [
-    [-71.847927, 43.47942],
-    [-71.848258, 43.479683]
+    [-71.847742, 43.479425],
+    [-71.848073, 43.479688]
    ],
    "why": "40 m between ways 1472374194 and 255609683: the resort's map draws the run down to the foot of Showboat (read 2026-12-23). Leave out if OpenStreetMap has the piece"
   }
  ],
  "keep_traced": ["Rags to Riches"],
  "extra_note": "Double Take and Triple Take are expert glades the trail map shows beside Miss Behavin' below the Spear summit; drawn between the neighbouring runs (within about 150 m). Home Run continues Turnpike to the base.",
- "shift_m": [-15, 0],
- "shift_note": "OpenStreetMap lines here sit beside the cut runs on aerial photos (tools/align_trails.py --shift, 2026-11-20): the whole map is moved this many metres east and north",
+ "shift_note": "no shift_m: the [-15, 0] metres east and north set in 2026-11 or 2026-12 were wrong (the test only compared light with dark ground). OpenStreetMap's own place fits the 1 m laser ground and the stored tree cover (tools/tree_offset.py), 2026-12-27, tools/bulk/us-map-shifts.md. Moved back with the map, because they were placed beside its lines: Home Run, Rags to Riches",
  "drop_ways": {
   "1490999970": "unnamed 739 m run (OpenStreetMap, 2026-03) from the summit beside Blueberry Patch, 25 to 50 m to its east: on the aerial photo it crosses unbroken forest while Blueberry Patch sits on the cut, and the resort's map shows no second run there (hand check 2026-12-20, #487)"
  }

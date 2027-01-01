@@ -39,5 +39,44 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "lift_unloading": {
+  "29151096": {
+   "at": [
+    6.036621,
+    45.637726
+   ],
+   "end": true,
+   "why": "its only onward run (L'Aigle) starts on the lift's line 62 m before the end wheel; read from the lines only, not from the resort's map"
+  }
+ },
+ "split_ways_note": "99621238 is cut at the top of the Roc de Balme lift: above it only the panoramic footpath, below it the upper part of Le Chamois, by the resort's own opening list with its piste plan (reservation.chamberymontagnes.com/pistes-iframe.html, state of 26 Dec 2026 15:49, plan_HD_nov_2022.png, read 2026-12-26)",
+ "drop_ways": {
+  "99621238": "L'Échappade, from the top of Le Golet to the top of Le Roc de Balme: only the footpath 'Sentier panoramique' is drawn there and the list has no such piste (the resort's own opening list with its piste plan (reservation.chamberymontagnes.com/pistes-iframe.html, state of 26 Dec 2026 15:49, plan_HD_nov_2022.png, read 2026-12-26)), found so by two readers"
+ },
+ "way_names": {
+  "907549765": "Le Chamois"
+ },
+ "way_names_note": "the end of the upper part of Le Chamois, by the resort's own opening list with its piste plan (reservation.chamberymontagnes.com/pistes-iframe.html, state of 26 Dec 2026 15:49, plan_HD_nov_2022.png, read 2026-12-26), two readings agree",
+ "extra_trails": [
+  {
+   "name": "La Forêt",
+   "piece": true,
+   "pts": [[6.057665, 45.644496], [6.057815, 45.644585], [6.057974, 45.644663], [6.058141, 45.644752], [6.05829, 45.644818], [6.058455, 45.644876], [6.058643, 45.64495]],
+   "why": "91 m between ways 29153034 and 744099078: the resort's own piste plan (https://reservation.chamberymontagnes.com/medias/plan/plan_HD_nov_2022.png, read 2026-12-27 08:20 UTC) draws La Forêt as one line, and the forest road between the two parts shows on the IGN aerial photo. Leave out if OpenStreetMap has the piece"
+  }
+ ],
+ "keep_traced": [
+  "La Forêt"
+ ],
+ "split_ways": {
+  "99621238": [
+   [
+    6.037379,
+    45.631049
+   ],
+   "L'Échappade",
+   "Le Chamois"
+  ]
  }
 }

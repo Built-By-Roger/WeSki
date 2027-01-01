@@ -37,5 +37,14 @@
   "1m": 41.1,
   "10m": 58.9
  },
- "rename": {}
+ "rename": {},
+ "way_tags": {
+  "256997687": {
+   "aerialway:detachable": "yes"
+  },
+  "256997688": {
+   "aerialway:detachable": "yes"
+  }
+ },
+ "way_tags_note": "2026-12-25 (#837): the resort's 2025-26 trail map (PDF, redlodgemountain.com) counts \"Detachable Quads: 2\"; the mountain has two quads, Palisades and Cole Creek. It prints no ride times, so they get the speed of a detachable lift."
 }

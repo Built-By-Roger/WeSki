@@ -51,5 +51,15 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "lift_unloading": {
+  "151066064": {
+   "at": [
+    12.965039,
+    61.162407
+   ],
+   "end": true,
+   "why": "its onward runs (Granbacken, Källbacken) all start on the lift's line 49 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

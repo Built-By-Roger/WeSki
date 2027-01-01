@@ -32,5 +32,17 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
- }
+ },
+ "way_names": {
+  "774713499": "Tommy's Tumble",
+  "774713500": "Mellow",
+  "774713501": "Sammy's Slide",
+  "774713518": "Sammy's Slide",
+  "681729987": "Rip Tide",
+  "774713487": "Mr. O",
+  "774713506": "Cruiser 2",
+  "774713503": "Cruiser Carpet",
+  "774713504": "Explorer Carpet"
+ },
+ "way_names_note": "as printed on the resort's own alpine trail map (detroitmountain.com, trail maps page, file 23-24-Winter-Race-Course-Details-01.jpg, uploaded January 2026, read 2026-12-26)"
 }

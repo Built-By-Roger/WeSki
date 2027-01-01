@@ -140,6 +140,7 @@ def look(rid, R, off, cfg):
                     out.append({**row, "kind": "nothing holds", "why": "held as a guess" if osm in guess else None})
                 continue
             level = o.COLOUR_LEVEL[v] if colour else v
+            level = max(level, int((off.get("way_levels") or {}).get(str(P.get("osm")), 0)))    # kept under the resort's colour
             easier = level < T["d"] or signs and v < T.get("c", 0) or \
                 not colour and level == T["d"] and bool(T.get("bb")) and not bb
             if not easier:

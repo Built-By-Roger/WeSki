@@ -41,5 +41,15 @@
  ],
  "isolated_notes": {
   "Ochsenkopflift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "lift_unloading": {
+  "48066727": {
+   "at": [
+    10.911833,
+    46.853245
+   ],
+   "end": true,
+   "why": "its onward runs (5a, 5b) all start on the lift's line 34 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

@@ -4,22 +4,22 @@
  "trail_map": {
   "season": "2026-27",
   "year": null,
-  "source": "Aspen Mountain 2026-27 trail map (skimap.org/skimaps/view/49174), read by hand from 300 dpi tiles",
+  "source": "Aspen Mountain 2026-27 trail map (aspensnowmass.com, 2627aspenmain-maplayeredfinalweb.pdf, made 2026-11-18)",
   "url": null,
   "skimap_area": "1031",
   "skimap_map": "49174",
-  "read_on": "2026-11-23"
+  "read_on": "2026-12-24"
  },
  "feed": [
   {
    "kind": "mtnpowder",
    "id": "52",
-   "read_on": null
+   "read_on": "2026-12-24"
   }
  ],
  "ratings": {
-  "source": "Aspen Mountain 2026-27 trail map (skimap.org/skimaps/view/49174), read by hand from 300 dpi tiles",
-  "fetched": "2026-11-23"
+  "source": "Aspen Mountain 2026-27 trail map (aspensnowmass.com, 2627aspenmain-maplayeredfinalweb.pdf, made 2026-11-18) and the resort's grooming list (aspensnowmass.com)",
+  "fetched": "2026-12-24"
  },
  "osm": {
   "built": "2026-11-24"
@@ -32,8 +32,8 @@
   "source": "naip"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-24",
+  "note": "#815, sections A to G on the live map"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

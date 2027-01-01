@@ -4,7 +4,8 @@
 //   node tools/models/upload.mjs <folder> --live        the live copy: forecast/models/<model>/... (the scheduled job on
 //                                                       main only, when the owner has set FORECAST_MODELS=live; never by
 //                                                       hand without the owner's approval)
-//   node tools/models/upload.mjs latest <model> --preview|--live   prints the run R2 holds now (empty when none)
+//   node tools/models/upload.mjs latest <model> --preview|--live   prints the run R2 holds now (empty when none; an R2 that
+//                                                       does not answer is an error, never "none")
 //
 // Uploads the 64 shards under <prefix>/<model>/<run>/, then points <prefix>/<model>/latest.json at that run (written
 // last, so the Worker never sees a half-uploaded run), then deletes runs older than the previous one: R2 keeps at most
@@ -28,12 +29,14 @@ const ACCOUNT = process.env.CLOUDFLARE_ACCOUNT_ID
   || JSON.parse(execFileSync('curl', ['-s', ...AUTH, 'https://api.cloudflare.com/client/v4/accounts']).toString()).result[0].id;
 const API = `https://api.cloudflare.com/client/v4/accounts/${ACCOUNT}/r2/buckets/${BUCKET}/objects`;
 
+const NO_KEY = /specified key does not exist/; // R2's answer for an object that is not there
+
 async function curl(args, tries = 5) {
   for (let k = 1; ; k++) {
     try {
       return (await run('curl', ['-s', '--fail-with-body', ...AUTH, ...args], { maxBuffer: 1 << 26 })).stdout;
     } catch (e) {
-      if (k >= tries) throw new Error(`curl ${args.at(-1)}: ${(e.stdout || e.message).slice(0, 300)}`, { cause: e });
+      if (k >= tries || NO_KEY.test(e.stdout || '')) throw new Error(`curl ${args.at(-1)}: ${(e.stdout || e.message).slice(0, 300)}`, { cause: e });
       await new Promise((r) => setTimeout(r, 5000 * k));
     }
   }
@@ -57,7 +60,11 @@ async function list(prefix) {
 
 if (latestOf) {
   let runNow = '';
-  try { runNow = JSON.parse(await curl([`${API}/${PREFIX}/${latestOf}/latest.json`], 1)).run || ''; } catch { /* none yet */ }
+  try {
+    runNow = JSON.parse(await curl([`${API}/${PREFIX}/${latestOf}/latest.json`])).run || '';
+  } catch (e) {
+    if (!NO_KEY.test(e.message)) throw e;
+  }
   console.log(runNow);
   process.exit(0);
 }

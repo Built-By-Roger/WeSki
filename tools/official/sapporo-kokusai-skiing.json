@@ -1,0 +1,39 @@
+{
+ "source": "the resort's course list with a level for each course and its course map (slopemap.png) on www.sapporo-kokusai.jp/slopes/, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {
+  "Downhill": 3,
+  "Echo Trail": 3,
+  "Woody Trail": 2,
+  "Forest Trail": 0,
+  "Swing Trail": 2,
+  "Märchen Trail": 0,
+  "Family Trail": 2
+ },
+ "way_ratings": {
+  "1084139725": 0,
+  "1084139726": 0,
+  "1084139730": 2,
+  "1084139731": 2,
+  "1084139732": 3,
+  "506713318": 0,
+  "1084139719": 0,
+  "1084139727": 2,
+  "1084139736": 2,
+  "1084139737": 2,
+  "1084139728": 2
+ },
+ "way_ratings_note": "Forest (Rinkan) and Märchen beginner; Woody, Swing and Family intermediate; Downhill advanced, all as on live. Echo: the list says advanced, the map draws it red (intermediate): two sources of the resort disagree, the harder counts. The rest are short links; 1084139733 and 1084139734 are not on the map and stay guesses.",
+ "changes": [
+  {
+   "run": "Echo Trail",
+   "way": "506713309",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own course list calls Echo advanced (上級); its map draws the course red",
+   "date": "2026-12-24",
+   "method": "Unique name match in the list; the map colour read by two readers, the second blind. Harder counts"
+  }
+ ]
+}

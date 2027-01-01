@@ -227,5 +227,6 @@ describe('service worker: a saved mountain is checked, not downloaded again (#31
     const sw = worker({ version: 'v2', files: ['/'], store, net: {} });
     expect(await sw.get('/get/tiktok', 'navigate')).toBeUndefined();
     expect(await sw.get('/get/instagram')).toBeUndefined();
+    expect(await sw.get('/mountains/stowe', 'navigate')).toBeUndefined();   // a mountain's public page (#1022)
   });
 });

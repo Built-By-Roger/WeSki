@@ -22,6 +22,15 @@
   2.2767,
   42.4403
  ],
+ "drop_ways": {
+  "311574766": "El Xalet is no longer a piste. Its chairlift, Enric Planella, closed for good and the run stays only as a ski touring route (the resort's news, 24 November 2026; its piste page lists the chair as closed to the public; its live report of 24 December 2026 has El Xalet only under touring routes; all pirineu365.cat). The map of 12 November 2026 still draws it as piste 7",
+  "311979245": "El Xalet, see 311574766",
+  "547309338": "El Xalet, see 311574766",
+  "296573910": "El Xalet, see 311574766",
+  "296573912": "El Xalet, see 311574766",
+  "547724120": "El Xalet, see 311574766",
+  "1342112842": "El Xalet, see 311574766"
+ },
  "dem": {
   "source": "copernicus"
  },
@@ -38,5 +47,19 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "311968711": "Pala del Clot",
+  "711117135": "La Ronda",
+  "311574765": "La Ronda",
+  "548347495": "La Ronda",
+  "548347493": "Barquins",
+  "548344722": "Barquins",
+  "296573920": "Barquins",
+  "311968709": "Enllaç Barquins",
+  "311574768": "Tub de Barquins",
+  "296573924": "Pala dels Bumps",
+  "296573918": "Enllaç Morens"
+ },
+ "way_names_note": "by the numbers and names on the lines on the resort's own piste map for 2026-27 and its list (pirineu365.cat, Mapa-Vallter-2026-27-1.pdf, read 2026-12-26), two readings agree; OpenStreetMap has the blue Jordi Pujol on the red 14 Pala del Clot"
 }

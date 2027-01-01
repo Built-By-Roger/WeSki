@@ -65,8 +65,10 @@
   "457906875": "Dynamic (Annupuri)",
   "1231853688": "Dynamic (Annupuri)",
   "213556383": "Shirakaba (Hirafu)",
-  "1261369269": "Shirakaba (Hirafu)"
+  "1261369269": "Shirakaba (Hirafu)",
+  "213573393": "Stomping Ground (Hanazono Park)"
  },
+ "way_names_note": "213573393: OpenStreetMap calls it Hanazono Park. Hanazono's own pages, read 2026-12-27, list the run as Stomping Ground (intermediate, 624 m, 25 degrees at most) and say of the park \"Hanazono Park ... Location: Stomping Ground\" (hanazononiseko.com/en/winter/resort/courses and /terrain-parks). Until 2026-12-27 Stomping Ground was also drawn by hand under extra_trails, through closed forest north of it: that line was wrong and is gone.",
  "rename": {
   "Don't Bliink": "Don't Blink"
  },
@@ -81,19 +83,6 @@
     [140.67732, 42.84726],
     [140.6706, 42.85502]
    ]
-  }
- ],
- "extra_trails": [
-  {
-   "name": "Stomping Ground",
-   "pts": [
-    [140.68929, 42.8868],
-    [140.69064, 42.88729],
-    [140.692, 42.88782],
-    [140.69336, 42.88845],
-    [140.69471, 42.8891]
-   ],
-   "note": "Drawn by hand 2026-12-20 (#487) from the Niseko United 2026-27 map (skimap.org 45404): a red run at Hanazono between the Hanazono Hooded Lift #1 and Stairway to Heaven, from below the bend of Stairway to Heaven down beside the lift; OpenStreetMap does not have it. Approximate line on the open ground of the GSI photo."
   }
  ],
  "skip_pois": [

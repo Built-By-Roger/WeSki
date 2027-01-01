@@ -1,17 +1,42 @@
 {
- "source": "Swiss Valley trail map 2026",
- "fetched": "2026-12-14",
+ "source": "the resort's own trail map (skiswissvalley.com, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Easy Over": 0,
   "Fox Trot": 0,
   "Graduation": 2,
   "Hope It Snowed": 1,
   "Mountain Do": 1,
-  "Sandy Dandy": 0,
+  "Sandy's Dandy": 0,
   "Swiss Miss": 1,
   "Three Sisters": 2,
   "Weezy's Way": 2,
   "Wizard's Way": 2
  },
- "blue_black": []
+ "blue_black": [],
+ "way_ratings": {
+  "1455862759": 1
+ },
+ "way_ratings_note": "Beginner Park (1455862759) is not printed; the only sign right of Three Sisters is Cow Path, a blue square. It could also be the green learning area. The harder is taken, as a guess",
+ "unconfirmed": {
+  "1455862759": "not printed under this name; the sign nearest to it is Cow Path, blue"
+ },
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: the main runs placed the same way with the same level; Beginner Park read as Cow Path (blue), not sure",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the map. The Ditch and Electric Avenue are terrain parks without a level there. Our Hope It Snowed could also be The Ditch or Flying Inch (black) beside it: not settled. Printed there and not on ours: Cow Path (blue), Flying Inch (black), the learning area (green) and the rope tow The Ditch",
+ "changes": [
+  {
+   "run": "Beginner Park",
+   "way": 1455862759,
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own trail map (skiswissvalley.com, read 2026-12-26): no run of this name; the nearest sign is Cow Path, blue",
+   "date": "2026-12-26",
+   "method": "map, by place; made harder as a guess",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ]
 }

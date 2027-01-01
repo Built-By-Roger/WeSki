@@ -149,5 +149,10 @@
     "date": "2026-12-22"
    }
   }
- ]
+ ],
+ "way_ratings": {
+  "271649918": 2,
+  "271649894": 1
+ },
+ "way_ratings_note": "2026-12-25 (#837), the resort's trail map PDF, read by a second reader who did not know our map and again by eye: 271649918 is the slope of Les Cantons below the start of Short Cut (18A); the map draws it black from there, where it becomes 9A La Stoneham (steepest 30 m 41 %). It was blue. 271649894 La Passerelle (19A): green circle in the printed list, blue square and blue line on the drawing; the harder counts."
 }

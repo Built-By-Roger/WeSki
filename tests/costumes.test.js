@@ -61,7 +61,7 @@ describe('a costume is its own body (#477)', () => {
     const bare = EYES.findIndex((e) => e[0] === 'bare'), L = { ...parseLook('boy-ski'), eyes: bare };
     expect(bare).toBe(EYES.length - 1);                                  // new items go at the end of the lists
     expect(hasFun(L)).toBe(false);
-    expect(shownLook(L, { pass: false, inGroup: false }).eyes).toBe(bare);
+    expect(shownLook(L, false).eyes).toBe(bare);
     const hides = funHides(L, { eyes: 'bare' });
     expect(hides.has('goggles') && hides.has('strap')).toBe(true);
     expect(() => makeAvatar(lookString(L), '#0a84ff')).not.toThrow();

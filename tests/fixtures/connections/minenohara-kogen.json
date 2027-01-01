@@ -1,7 +1,9 @@
 {
- "checked": "2026-12-13",
+ "checked": "2026-12-24",
  "note": "problems tools/check_connections.py lists for this mountain that are known and left, with the reason; tests/connections.test.js fails on any other",
- "unreachable": {},
+ "unreachable": {
+  "(unnamed run 5)": "no way: its top 200 m start at a chair that is not on the resort's map or list; the part below the crossing with way 165252687 is still reached (cut at the next rebuild, row 828)"
+ },
  "dead_end": {},
  "outside_core": {},
  "lift_end": {},

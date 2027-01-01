@@ -38,5 +38,7 @@
    "date": "2026-12-23",
    "method": "steepness, as a guess"
   }
- ]
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 1498176783 is not on the map; 2, 4 and the red lower part of 1 placed the same way",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map 2026-27 (davosklostersmountains.ch, Pistenplan-DKM.pdf, read 2026-12-26); every level is the same or harder on ours. Hidden: 1498176783. Not on ours: 15 Bräma Abfahrt and 17 Jatz Abfahrt, both ski routes. The SOS phone is in src/emergency.json"
 }

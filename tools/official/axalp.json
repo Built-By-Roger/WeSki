@@ -1,6 +1,6 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-15",
+ "source": "the resort's own piste map with its list (picture on image.jimcdn.com, shown on www.axalp.ch, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Chiemad": 1,
   "Chrutmettli": 1,
@@ -8,10 +8,44 @@
   "Hüttboden": 1,
   "Stern": 2,
   "Tschingel": 3,
-  "Wasserfall": 1
+  "Wasserfall": 1,
+  "Horbigen": 4,
+  "Stalden": 4
  },
  "scheme": "colour",
  "notes": [
   "2026-12-23 the resort's own page (www.axalp.ch, Pisten & Pistenbericht) gives no names, but its totals fit this file: 5 blue, 1 red, 1 black."
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every numbered line placed the same way and every level the same; 6 and 7 are yellow; 376581986 has no line",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map with its list (picture on image.jimcdn.com, shown on www.axalp.ch, read 2026-12-26). Yellow is 'Abfahrten (keine Schlusskontrolle!)': no last patrol round and no level, so they are ski routes here. 376581986 (523 m, called Stalden, ski route) is not drawn. Drawn there and not on ours: short blue spurs at the Hüttboden lift and at Skihaus",
+ "changes": [
+  {
+   "run": "6 Horbigen",
+   "way": 376580432,
+   "from": 3,
+   "to": 4,
+   "source": "the resort's own piste map with its list (picture on image.jimcdn.com, shown on www.axalp.ch, read 2026-12-26): 6 Horbigen, Abfahrt, yellow",
+   "date": "2026-12-26",
+   "method": "map and list by name and number; made harder",
+   "second_read": {
+    "to": 4,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "6 Horbigen (start, was Chrutmettli)",
+   "way": 404360051,
+   "from": 1,
+   "to": 4,
+   "source": "the resort's own piste map with its list (picture on image.jimcdn.com, shown on www.axalp.ch, read 2026-12-26): 6, yellow",
+   "date": "2026-12-26",
+   "method": "map, by place; made harder",
+   "second_read": {
+    "to": 4,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
  ]
 }

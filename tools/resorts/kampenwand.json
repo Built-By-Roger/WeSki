@@ -37,5 +37,25 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "drop_ways": {
+  "29384170": "not on the resort's piste plan (www.kampenwand.de, slopeplan.jpg) and not in its text, which gives the Steinling lift only run 1 with its red and its blue side; both read 2026-12-26, and a second blind reader did not find it"
+ },
+ "way_names": {
+  "97143461": "3",
+  "97143475": "3",
+  "97143469": "3",
+  "674085036": "3",
+  "674085032": "2",
+  "79812065": "2",
+  "79812070": "2",
+  "674085030": "2",
+  "674085037": "2",
+  "598367109": "2",
+  "674085035": "2",
+  "29384168": "4",
+  "203078555": "1",
+  "29384171": "1"
+ },
+ "way_names_note": "on the resort's own piste plan (www.kampenwand.de/winter/skigebiet, slopeplan.jpg, read 2026-12-26), which gives numbers and no names; two readings, the second blind, agree"
 }

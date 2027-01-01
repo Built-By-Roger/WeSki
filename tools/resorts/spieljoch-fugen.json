@@ -42,5 +42,7 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "two_way_lifts": ["89701444", "89701446"],
+ "two_way_lifts_note": "spieljochbahn.at/winter/tarife: '1 x Berg und Tal', 'Talfahrt ab der Mittelstation'; read 2026-12-24"
 }

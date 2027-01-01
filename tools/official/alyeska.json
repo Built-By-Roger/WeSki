@@ -60,7 +60,7 @@
   "Low Sun Spots": 3,
   "Lower Confidence": 1,
   "Lower Race Trail": 1,
-  "Lower Vom Imhof": 1,
+  "Lower Von Imhof": 1,
   "Main Street": 1,
   "Mambo": 1,
   "Marshall's Meadows": 3,
@@ -107,7 +107,7 @@
   "Tram Pocket": 3,
   "Trapline": 1,
   "Upper Race Trail": 1,
-  "Upper Vom Imhof": 1,
+  "Upper Von Imhof": 1,
   "Voluptuous Rolls": 2,
   "Waterfall": 2,
   "Wedge": 3,
@@ -147,5 +147,6 @@
    "source": "Alyeska's own winter trail map (www.alyeskaresort.com, 2020 edition, still the one on its mountain report page), read by eye with enlarged crops 2026-12-23",
    "date": "2026-12-23"
   }
- ]
+ ],
+ "full_check": "2026-12-25: every run read again on the resort's own winter map (alyeskaresort.com, 2020resort_trailmap.jpeg, linked from its winter report page): the 91 runs on both agree in level. 24 areas and runs printed there are not drawn on our map."
 }

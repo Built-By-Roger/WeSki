@@ -36,5 +36,10 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "1013476085": "Fjellstølløypa",
+  "665147909": "Fjellstølheisen"
+ },
+ "way_names_note": "on the small map of the Fjellstølheisen on the resort's own piste map (aurdal.no, alpinkart_ny_logo.jpg, read 2026-12-26); two readings, the second blind, agree"
 }

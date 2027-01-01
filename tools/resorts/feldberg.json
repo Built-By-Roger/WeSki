@@ -49,5 +49,15 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "lift_unloading": {
+  "149597303": {
+   "at": [
+    8.022912,
+    47.84839
+   ],
+   "end": true,
+   "why": "its only onward run (Grafenmatthang) starts on the lift's line 46 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

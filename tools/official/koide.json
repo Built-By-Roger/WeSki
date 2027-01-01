@@ -23,5 +23,6 @@
  "keep_live": {
   "627198690": 2
  },
- "keep_live_note": "627198690: held at the live rating, so that a rebuild cannot make it easier (easier-at-rebuild.md, 2026-12-23)"
+ "keep_live_note": "627198690: held at the live rating, so that a rebuild cannot make it easier (easier-at-rebuild.md, 2026-12-23)",
+ "source_check": "2026-12-27: every line compared with the map and the list: all levels agree"
 }

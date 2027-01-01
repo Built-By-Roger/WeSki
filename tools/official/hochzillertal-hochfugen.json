@@ -147,5 +147,8 @@
   "30285573": 2,
   "1145433724": 2
  },
- "keep_live_note": "Fun Line Hochfügen stays black and red as on the live map: the resort's map draws blue there but prints no name to match. 48091204, 48095212, 1145433613, 1466714717, 149585348, 30285573, 1145433724: held at the live rating, so that a rebuild cannot make it easier (easier-at-rebuild.md, 2026-12-23)"
+ "keep_live_note": "Fun Line Hochfügen stays black and red as on the live map: the resort's map draws blue there but prints no name to match. 48091204, 48095212, 1145433613, 1466714717, 149585348, 30285573, 1145433724: held at the live rating, so that a rebuild cannot make it easier (easier-at-rebuild.md, 2026-12-23)",
+ "unconfirmed": {
+  "1481678526": "the resort's map is an Intermaps frame, which we may not use (2026-12-24)"
+ }
 }

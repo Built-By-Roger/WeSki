@@ -1,9 +1,16 @@
 {
- "source": "Bergwelt Hahnenkamm piste map 2026 (bergwelt-hahnenkamm.at) with the winter 2026/27 folder's numbered legend, read by hand",
- "fetched": "2026-12-15",
+ "source": "the resort's own numbered map in its folder of winter 2026/27 (bergwelt-hahnenkamm.at, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "1 - Muldenabfahrt": 2,
   "2- Talabfahrt": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "numbers": {
+  "3": 2,
+  "4": 2,
+  "5": 2
+ },
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every numbered line placed the same way with the same colour; 403100184 probably 4a, black",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own numbered map in its folder of winter 2026/27 (bergwelt-hahnenkamm.at, read 2026-12-26). 1 Muldenabfahrt is drawn blue from the top to the middle station, with a direct red line beside it that also has the number 1 (ours: Hauptabfahrt); both meet higher up on ours, so our whole Muldenabfahrt stays red. 403100184 is probably 4a Sonnenhang (black) and stays a ski route. The upper part of 403079493 is 3a, the first metres of 403079491 are 3c. Not on ours: 1a Skischulweg (blue), 4b, 4c and 5a (black), the inner line of 5, the branch of 3 to 1a. No rescue number is printed"
 }

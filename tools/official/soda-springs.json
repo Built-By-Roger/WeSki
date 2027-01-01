@@ -1,6 +1,6 @@
 {
- "source": "Soda Springs trail list (skisodasprings.com/the-mountain/trail-lift-info/all-trails), compared run by run 2026-12-23: 13 runs with a level; one is harder than ours, the rest agree. First read from: resort map (skimap.org)",
- "fetched": "2026-12-23",
+ "source": "the resort's own trail list with a level for each run (the same page and the tables the site offers for automated readers, read 2026-12-26); and the resort's own map picture of June 2026 (skisodasprings.com/the-mountain/trail-lift-info/all-trails, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Alley Cat": 0,
   "Cream Puff": 0,
@@ -18,7 +18,8 @@
   "Sunshine": 0,
   "Tree Trail": 0,
   "Upper Crystal": 2,
-  "Upper Mad Dog": 2
+  "Upper Mad Dog": 2,
+  "Cat Track": 0
  },
  "blue_black": [],
  "changes": [
@@ -29,7 +30,23 @@
    "source": "Soda Springs trail list (skisodasprings.com/the-mountain/trail-lift-info/all-trails): No. 5 Lodge Return stands under More Difficult",
    "date": "2026-12-23",
    "method": "list"
+  },
+  {
+   "run": "Lower Crystal (the last 157 m of the line Alley Cat)",
+   "way": 879899955,
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own map picture of June 2026 (skisodasprings.com/the-mountain/trail-lift-info/all-trails, read 2026-12-26): the blue line Lower Crystal runs down to the foot of the Crystal Bowl chair, Alley Cat ends beside it; the resort's own trail list with a level for each run (the same page and the tables the site offers for automated readers, read 2026-12-26): Lower Crystal Bowl, More Difficult",
+   "date": "2026-12-26",
+   "method": "cut where Lower Crystal comes in; made harder; both readings place it the same way",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
   }
  ],
- "kept_note": "2026-12-23: the map picture of June 2026 on the same page draws Lodge Return green; the two disagree, so the harder one is taken. Fun Slope, Home Run, Meadow Trail and Tree Trail are only on that picture and agree."
+ "kept_note": "2026-12-23: the map picture of June 2026 on the same page draws Lodge Return green; the two disagree, so the harder one is taken. Fun Slope, Home Run, Meadow Trail and Tree Trail are only on that picture and agree.",
+ "second_reading": "2026-12-26: a second reader who did not know our names or ratings read the map: every level the same as ours or easier (Lodge Return green there, More Difficult in the list, the harder is kept), but the last 157 m of our Alley Cat are Lower Crystal",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with list and map. Cat Track is Easiest in the list and carries the words Easy Way Down on the map. Home Run is Easiest in the list and blue on the map, the harder is kept. The lower part of Meadow Trail, below Alley Cat, is not drawn on the map and stays as it is. The Crystal Bowl chair has a middle station to unload (Midway Unload). The lift table says of the same chair: Top shack open to experts ONLY"
 }

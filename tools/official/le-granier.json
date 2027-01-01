@@ -8,5 +8,9 @@
   "Marmotte": 1,
   "Renard": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "unconfirmed": {
+  "257294770": "the resort's page keeps its map on a host that refuses us (2026-12-24)",
+  "257294768": "the resort's page keeps its map on a host that refuses us (2026-12-24)"
+ }
 }

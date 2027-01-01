@@ -151,5 +151,7 @@
    "at": [6.0831, 45.0812],
    "why": "skiers board Alpauris at its low point in the Sarenne gorge, where the resort's 2026-27 piste map ends Le Gua (#628); the line falls from the 1702 m station to about 1522 m there and climbs to 1806 m"
   }
- }
+ },
+ "way_tags": {"224985996": {"aerialway:occupancy": "8"}, "985030442": {"aerialway:duration": "7"}},
+ "way_tags_note": "Chalvet: 'Detachable chairlift', 7 minutes, on the resort's own page (https://explore.alpedhuez.com/en/ski-lifts/chalvet, read 2026-12-25). The same site gives the times we already have for Herpie, Lièvre Blanc, Grande Sure, Lombards and Marmottes 1. Jeux: OpenStreetMap's tag holds two sizes, chairs and cabins on one rope; the smaller counts. The same two on the page of its maker: '8 per chair and 10 per cabins' (https://www.poma.net/en/work/telemix-les-jeux/, read 2026-12-27); no page of the resort names them"
 }

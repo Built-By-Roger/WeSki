@@ -29,8 +29,13 @@ from pyproj import Transformer
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import substring
 
+import barriers
 import loose_start
-from lift_tags import summer_ride, winter_oneway   # #662
+import not_places
+import official_ratings
+import rail_lifts
+import ski_joins
+from lift_tags import in_config, lift_seats, ride_times, summer_ride, winter_oneway   # #662, #816
 from run_names import dkey as _dkey
 
 CELL = 14.0          # terrain grid spacing, metres
@@ -38,7 +43,7 @@ MARGIN = 450.0       # margin around the resort features, metres
 
 LIFT_KINDS = {"cable_car": "tram", "gondola": "gondola", "chair_lift": "chair", "mixed_lift": "chair", "magic_carpet": "carpet",
               "t-bar": "surface", "j-bar": "surface", "platter": "surface", "drag_lift": "surface", "rope_tow": "surface",
-              "train": "train", "funicular": "funicular"}   # the last two come from extra_lifts in the resort config
+              "train": "train", "funicular": "funicular"}   # the last two: extra_lifts in the config, or rail_lifts.py
 # what a surface lift's carriers (and the rider) look like
 SURFACE_STYLE = {"t-bar": "tbar", "j-bar": "tbar", "platter": "platter", "drag_lift": "platter", "rope_tow": "rope"}
 DIFF = {"novice": 0, "easy": 0, "intermediate": 1, "advanced": 2, "expert": 3, "extreme": 3, "freeride": 3}
@@ -124,40 +129,13 @@ def main():
         if x.get("rail"):
             # follow the real track: shortest way along the mapped railway between the two stations
             if rail_adj is None:
-                rail_adj = {}
-                for _, nd, t in ways:
-                    if t.get("railway") in ("rail", "narrow_gauge", "funicular", "light_rail"):
-                        tun = t.get("tunnel") == "yes"
-                        for a_, b_ in zip(nd, nd[1:]):
-                            d = math.dist(nodes[a_], nodes[b_])
-                            rail_adj.setdefault(a_, []).append((b_, d, tun))
-                            rail_adj.setdefault(b_, []).append((a_, d, tun))
+                rail_adj = rail_lifts.graph(ways, nodes, lambda t: t.get("railway") in rail_lifts.RAILS)
             near = lambda p: min(rail_adj, key=lambda i: math.dist(nodes[i], p))
             src, dst = near(ends[0]), near(ends[-1])
             assert math.dist(nodes[src], ends[0]) < 150 and math.dist(nodes[dst], ends[-1]) < 150, f"extra_lifts {x['name']}: no railway near the station"
-            import heapq
-            best, prev, heap = {src: 0.0}, {}, [(0.0, src)]
-            while heap:
-                d, u = heapq.heappop(heap)
-                if u == dst:
-                    break
-                if d > best.get(u, 1e18):
-                    continue
-                for v, w, tun in rail_adj[u]:
-                    if d + w < best.get(v, 1e18):
-                        best[v] = d + w
-                        prev[v] = (u, tun)
-                        heapq.heappush(heap, (d + w, v))
-            assert dst in prev or dst == src, f"extra_lifts {x['name']}: the railway is not joined up between the stations"
-            u = dst
-            ids = [u]
-            while u != src:
-                v, tun = prev[u]
-                if tun:
-                    tunnels.add(frozenset((u, v)))
-                ids.append(v)
-                u = v
-            ids.reverse()
+            way = rail_lifts.along(rail_adj, src, dst)
+            assert way, f"extra_lifts {x['name']}: the railway is not joined up between the stations"
+            ids, tunnels = way
         else:
             for j, pt in enumerate(ends):
                 nid = f"x{k}_{j}"
@@ -169,6 +147,20 @@ def main():
         if x.get("minutes"):
             tags["aerialway:duration"] = str(x["minutes"])
         ways.append((f"x{k}", ids, tags))
+
+    # Funiculars on the resort's own lift list come from their mapped track without a config entry (#663): up only, like
+    # any lift, unless the config names them in two_way_lifts because the resort says they carry people down as well.
+    _off = official_ratings.load(cfg["id"])
+    if _off and isinstance(_off.get("lifts"), list):
+        xl = cfg.get("extra_lifts", [])
+        got, lost = rail_lifts.find(ways, nodes, _off["lifts"], _off.get("lifts_explained", {}),
+                                    [(x["name"], [tf.transform(lon, lat) for lon, lat in x["pts"]]) for x in xl])
+        for k, x in enumerate(got):
+            ways.append((f"x{len(xl) + k}", x["ids"], {"aerialway": "funicular", "name": x["name"], "_tunnels": x["tunnels"]}))
+        if got:
+            print("funiculars on the resort's lift list, built from their track:", ", ".join(x["name"] for x in got))
+        if lost:
+            print("LOOK: funiculars on the resort's lift list, not found in OpenStreetMap:", ", ".join(lost))
 
     # Runs on the resort's trail map that OpenStreetMap lacks, traced by hand from the trail map and the
     # terrain (smooth graded ground between tree islands). Each is {"name", "pts": [[lon, lat], ...]} from
@@ -191,9 +183,6 @@ def main():
     # "way_names" names one OpenStreetMap way: a run mapped as an upper and a lower way under one name, where
     # the resort rates "Upper X" and "Lower X" separately.
     RENAME, WAY_NAMES = cfg.get("rename", {}), cfg.get("way_names", {})
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    import official_ratings
-    _off = official_ratings.load(cfg["id"])
     on_list = official_ratings.lookup(_off) if _off else (lambda n: None)
     # names that some downhill way carries as its own name
     named = {RENAME.get(t["name"], t["name"]) for _, _, t in ways if t.get("piste:type") == "downhill" and t.get("name")}
@@ -228,7 +217,7 @@ def main():
         print("left out by the config (drop_ways):", "; ".join(f"{w[2].get('name') or 'way ' + str(w[0])}: {dw[str(w[0])]}"
                                                               for w in pistes if str(w[0]) in dw))
         pistes = [w for w in pistes if str(w[0]) not in dw]
-    # trains and funiculars only come from the resort config (extra_lifts), which gives them their track
+    # trains and funiculars only come from the config (extra_lifts) or the resort's lift list, which give them their track
     lifts = [w for w in ways if w[2].get("aerialway") in LIFT_KINDS and (w[2]["aerialway"] not in ("train", "funicular") or str(w[0]).startswith("x"))]
     if cfg.get("drop_ways"):   # a lift redrawn by hand (Map Studio, docs/MAP_STUDIO.md) leaves OpenStreetMap's line out too
         lifts = [w for w in lifts if str(w[0]) not in dw]
@@ -419,6 +408,8 @@ def main():
     clon = np.linalg.lstsq(B, dlon, rcond=None)[0]
     clat = np.linalg.lstsq(B, dlat, rcond=None)[0]
     err_i = max(np.abs(B @ clon - dlon).max(), np.abs(B @ clat - dlat).max()) * 111000
+    proj = {"lon0": lon_c, "lat0": lat_c, "cx": list(cx), "cy": list(cy),
+            "xm": W / 2, "ym": H / 2, "clon": list(clon), "clat": list(clat)}
     print(f"grid {nx}x{ny} cell {CELL} m, {W:.0f}x{H:.0f} m, z {h.min():.0f}..{h.max():.0f}; proj fit err {err_f:.4f} m / {err_i:.4f} m")
 
     # ---- trails
@@ -484,9 +475,45 @@ def main():
     trails, trail_ways = drop_duplicates(trails, trail_ways, elev, on_list, cfg.get("separate_runs", []),
                                          cfg.get("shared_runs", []))
 
+    # "lift_meeting" moves the place where two lifts of one line meet, when a resort has moved the middle station and
+    # OpenStreetMap still draws the old one (Kronplatz, #728): {lower lift: {"upper": way id, "at": [lon, lat]}}.
+    # Both keep their line; only the point where one ends and the other begins moves along it.
+    for wid, m in cfg.get("lift_meeting", {}).items():
+        up = str(m["upper"])
+        at_ = {w[0]: i for i, w in enumerate(lifts) if w[0] in (wid, up)}
+        gone = [i for i in (wid, up) if i not in at_]
+        if gone:
+            raise SystemExit(f"lift_meeting names lifts not on the map: {', '.join(gone)}")
+        (_, a, ta), (_, b, tb) = lifts[at_[wid]], lifts[at_[up]]
+        xy = lambda i: nodes[i][:2]
+        a, b, gap = min(((p, q, math.dist(xy(p[-1]), xy(q[0]))) for p in (a, a[::-1]) for q in (b, b[::-1])), key=lambda o: o[2])
+        name = " and ".join(t_.get("name") or i for t_, i in ((ta, wid), (tb, up)))
+        if wid == up or gap > 30:
+            raise SystemExit(f"lift_meeting {name}: the two lifts do not meet end to end")
+        if elev(*loc(a[0])) >= elev(*loc(b[-1])):
+            raise SystemExit(f"lift_meeting {name}: the lift named first is above the other")
+        both = a + b[b[0] == a[-1]:]
+        line, old = LineString([xy(i) for i in both]), LineString([xy(i) for i in a]).length
+        q = Point(tf.transform(*m["at"]))
+        d = line.project(q)
+        if line.distance(q) > 60 or d < 100 or line.length - d < 100:
+            raise SystemExit(f"lift_meeting {name}: the point is {line.distance(q):.0f} m from the line, {d:.0f} m along it: "
+                             "put it on the line, away from the outer stations")
+        mid, s, cut_at = f"m{wid}", 0.0, len(both)
+        nodes[mid] = line.interpolate(d).coords[0]
+        for i in range(1, len(both)):
+            s += math.dist(xy(both[i - 1]), xy(both[i]))
+            if s >= d:
+                cut_at = i
+                break
+        lifts[at_[wid]] = (wid, both[:cut_at] + [mid], ta)
+        lifts[at_[up]] = (up, [mid] + both[cut_at:], tb)
+        print(f"lift meeting: {name} now meet {d:.0f} m along, not {old:.0f} m")
+
     # ---- lifts
     lift_out = []
     lift_ways = []
+    timed = []
     for wid, nd, t in lifts:
         pts = [loc(i) for i in nd]
         if elev(*pts[-1]) < elev(*pts[0]):
@@ -495,7 +522,6 @@ def main():
         line = LineString(pts)
         kind = LIFT_KINDS[t["aerialway"]]
         name = t.get("name") or {"carpet": "Magic carpet", "surface": "Surface lift"}.get(kind, "Lift")
-        speed = {"tram": 8.0, "gondola": 5.0, "chair": 2.4, "carpet": 0.8, "surface": 2.5, "train": 6.0, "funicular": 8.0}[kind]
         # stretches of a railway that run underground, as [from, to] distances along the line
         tunnel, acc = [], 0.0
         for a_, b_ in zip(nd, nd[1:]):
@@ -506,23 +532,31 @@ def main():
                 else:
                     tunnel.append([round(acc, 1), round(acc + d, 1)])
             acc += d
-        if "Express" in name:
-            speed = 5.0
-        dur = minutes(t["aerialway:duration"]) * 60 if minutes(t.get("aerialway:duration")) else line.length / speed
+        seats = lift_seats(kind, t.get("aerialway:occupancy"))
         towers = [flat([loc(i)])  for i in nd[1:-1] if node_tags.get(i, {}).get("aerialway") == "pylon"]
         lift_out.append({
             "id": len(lift_out), "osm": int(wid) if str(wid).isdigit() else 0, "name": name, "kind": kind,
-            "seats": int("".join(ch for ch in (t.get("aerialway:occupancy") or "0").split(";")[0] if ch.isdigit()) or 0), "len": round(line.length),
-            "dur": round(dur), "bot": round(elev(*pts[0])), "top": round(elev(*pts[-1])),
+            "seats": seats, "len": round(line.length),
+            "dur": 0, "bot": round(elev(*pts[0])), "top": round(elev(*pts[-1])),
             # can be ridden in either direction (a lift linking two base areas): tagged in OSM, or listed in the resort config
             # "oneway=no" with "oneway:conditional=yes @ winter" is one-way in winter (Kappl's Alblittbahn), #662
-            "both": (t.get("oneway") == "no" and not winter_oneway(t)) or name in cfg.get("two_way_lifts", []),
+            # and never when the resort says it carries nobody down (one_way_lifts)
+            "both": ((t.get("oneway") == "no" and not winter_oneway(t)) or in_config(cfg, "two_way_lifts", wid, name))
+                    and not in_config(cfg, "one_way_lifts", wid, name),
             "pts": flat(pts), "towers": [p for tw in towers for p in tw],
             **({"style": SURFACE_STYLE[t["aerialway"]]} if t["aerialway"] in SURFACE_STYLE else {}),
             **({"tunnel": tunnel} if tunnel else {}),
             "_line": line,
         })
         lift_ways.append(nd)
+        timed.append({"name": name, "kind": kind, "len": line.length, "ends": (pts[0], pts[-1]), "seats": seats,
+                      "style": SURFACE_STYLE.get(t["aerialway"]), "tag": t.get("aerialway:duration"),
+                      "ours": "aerialway:duration" in cfg.get("way_tags", {}).get(str(wid), {}),
+                      "detach": {"yes": True, "no": False}.get(t.get("aerialway:detachable"))})
+    for w in ride_times(timed):
+        print("  WARNING", w)
+    for L, x in zip(lift_out, timed):
+        L["dur"] = round(x["dur"])
 
     # ---- buildings
     from shapely.ops import unary_union
@@ -569,6 +603,8 @@ def main():
     def add_poi(name, kind, p):
         # "poi_names" {OpenStreetMap name: the resort's spelling} for places OpenStreetMap misspells
         name = cfg.get("poi_names", {}).get(name, name)
+        # "poi_kinds" {name on our map: kind} where OpenStreetMap has only a named building ("food" for a restaurant)
+        kind = cfg.get("poi_kinds", {}).get(name, kind)
         if name in cfg.get("skip_pois", []) and kind != "peak":
             return   # generic resort markers that duplicate the lodge/summit labels
         if poi_zone is not None and kind not in ("lift", "lifttop", "peak") and not poi_zone.contains(Point(p[0], p[1])):
@@ -594,6 +630,15 @@ def main():
             return "shelter"
         return None
 
+    no_place = defaultdict(list)
+
+    def left_out(t, kind):
+        """A house number, a transformer station or a vet (tools/not_places.py), unless the config names it or gives its kind."""
+        why = None if t["name"] in {**cfg.get("poi_names", {}), **cfg.get("poi_kinds", {})} else not_places.not_a_place(t["name"], kind, t)
+        if why:
+            no_place[why].append(t["name"])
+        return why
+
     seen = set()
     for wid, nd, t in ways:
         if "building" in t and t.get("name"):
@@ -602,17 +647,30 @@ def main():
             if cfg.get("building_places") == "tagged" and not poi_kind(t) and "Lodge" not in t["name"]:
                 continue   # car-free villages where every chalet carries a name: only buildings tagged as a place
             k = "lodge" if "Lodge" in t["name"] else (poi_kind(t) or "service")
+            if left_out(t, k):
+                continue
             c = Polygon([loc(i) for i in nd]).centroid
             add_poi(t["name"], k, (c.x, c.y))
             seen.add(t["name"])
     for i, t in node_tags.items():
         k = poi_kind(t)
-        if k and t.get("name") and t["name"] not in seen and t.get("aerialway") != "station":
+        if k and t.get("name") and t["name"] not in seen and t.get("aerialway") != "station" and not left_out(t, k):
             add_poi(t["name"], k, loc(i))
+    if no_place:
+        print("not places for a skier:", "; ".join(f"{len(n)} {why} ({', '.join(n[:5])})" for why, n in no_place.items()))
+    # A drag lift whose skiers let go before the end wheel (config "lift_unloading" with "end": true): its ride and its
+    # "(top)" place end there, where the runs start. The drawn line, its length and its height stay the whole lift's.
+    let_go = {}
+    for L in lift_out:
+        b = {str(k): v for k, v in cfg.get("lift_unloading", {}).items()}.get(str(L["osm"]), {})
+        if b.get("end"):
+            e_, n_ = tf.transform(*b["at"])
+            let_go[L["id"]] = ride_end(L, L["_line"], Point(e_ - x0, n_ - y0), b, trails, elev,
+                                       str(L["osm"]) in map(str, cfg.get("lift_boarding", {})))
     for L in lift_out:
         p = L["pts"]
         add_poi(f"{L['name']} (base)", "lift", (p[0], p[1]))
-        add_poi(f"{L['name']} (top)", "lifttop", (p[-2], p[-1]))
+        add_poi(f"{L['name']} (top)", "lifttop", let_go[L["id"]].coords[-1][:2] if L["id"] in let_go else (p[-2], p[-1]))
 
     # ---- building looks (tools/building_style.py): from tags, name, size and place
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -628,6 +686,9 @@ def main():
         gw.append({"k": "p", "ref": T["id"], "line": T["_line"], "nd": nd, "bridge": T["bridge"], "reach": 220 if T["_loop"] else 38, "loop": T["_loop"]})
     for L, nd in zip(lift_out, lift_ways):
         gw.append({"k": "l", "ref": L["id"], "line": L["_line"], "nd": nd, "bridge": True, "bi": L["both"]})
+        if L["id"] in let_go:
+            part = let_go[L["id"]]
+            gw[-1].update(line=part, nd=[nd[0]], f=round(min(1, part.length / L["_line"].length), 4), let_go=True)
     bases = [Point(L["pts"][0], L["pts"][1]) for L in lift_out]
     walk_ways = []
     for wid, nd, t in ways:
@@ -761,7 +822,7 @@ def main():
         c = list(w["line"].coords)
         bot, top = G.node(c[0]), G.node(c[-1])
         for o in ps:
-            if o["line"].distance(Point(c[-1])) < 110:
+            if o["line"].distance(Point(c[-1])) < (LET_GO if w.get("let_go") else 110):
                 links.append((top, cut(o, c[-1]), "x", bool(w.get("bi"))))
             if o["line"].distance(Point(c[0])) < 110:
                 links.append((cut(o, c[0]), bot, "x", bool(w.get("bi"))))
@@ -813,7 +874,7 @@ def main():
     unloading = {str(k): v for k, v in cfg.get("lift_unloading", {}).items()}
     for w in ls:
         b = unloading.pop(str(lift_out[w["ref"]]["osm"]), None)
-        if b is None:
+        if b is None or w.get("let_go"):
             continue
         line, name = w["line"], lift_out[w["ref"]]["name"]
         e_, n_ = tf.transform(*b["at"])
@@ -917,6 +978,32 @@ def main():
                 edges[-1]["off"] = True   # it ends where skiers get off partway
     # POIs join the network through a short walk
     all_lines = [(w, w["line"]) for w in gw if w["k"] != "l"]
+    bar = barriers.Barriers(ways, {i: (e - x0, n - y0) for i, (e, n) in nodes.items()},
+                            [({t.get("k"): t.get("v") for t in rel.findall("tag")},
+                              [m.get("ref") for m in rel.findall("member") if m.get("type") == "way"]) for rel in root.findall("relation")],
+                            lambda: land_cover_water(proj, W, H))
+    moved, alone, joined = [], [], None
+
+    def lead_on():
+        """The lines joined to a lift one way or another, without the joins that lie over water."""
+        near = defaultdict(set)
+        for w in gw:
+            ns = [n for _, n in w["cuts"]]
+            for a, b_ in zip(ns, ns[1:]):
+                near[a].add(b_)
+                near[b_].add(a)
+        for a, b_, *_ in links:
+            if not bar.between(G.pts[a], G.pts[b_]):
+                near[a].add(b_)
+                near[b_].add(a)
+        seen = {n for w in ls for _, n in w["cuts"]}
+        todo = list(seen)
+        while todo:
+            new = near[todo.pop()] - seen
+            seen |= new
+            todo += new
+        return [any(n in seen for _, n in w["cuts"]) for w, _ in all_lines]
+
     # lift ends first: they are the lift's own graph nodes, and a marker mapped on the same
     # spot must not take that node from them
     for P in pois:
@@ -926,13 +1013,32 @@ def main():
         pt = (P["x"], P["y"])
         if P["kind"] in ("lift", "lifttop"):
             continue
-        w, line = min(all_lines, key=lambda wl: wl[1].distance(Point(pt)))
-        if line.distance(Point(pt)) > 160:
+        near = sorted(((line.distance(Point(pt)), i) for i, (_, line) in enumerate(all_lines)))
+        near = [i for d, i in near if d <= 160]
+        if not near:
             P["n"] = -1
             continue
         pn = G.node(pt, merge=False)
         P["n"] = pn
-        links.append((pn, cut(w, pt), "w", True))
+        # The nearest line, unless it is on the other bank: then the nearest one on this bank that leads to a lift. With none
+        # the place keeps a point nothing leads to, and directions say there is no way: without a point the app starts from
+        # its position and walks straight through the river.
+        for i in near:
+            line = all_lines[i][1]
+            if i != near[0]:
+                joined = joined or lead_on()
+                if not joined[i]:
+                    continue
+            if not bar.between(pt, line.interpolate(line.project(Point(pt))).coords[0]):
+                links.append((pn, cut(all_lines[i][0], pt), "w", True))
+                if i != near[0]:
+                    moved.append(P["name"])
+                break
+        else:
+            alone.append(P["name"])
+    if moved or alone:
+        print(f"places tied to a way on their own bank instead of the nearest: {', '.join(moved) or 'none'}; "
+              f"left out, no way without a river, lake, railway or cliff between: {', '.join(alone) or 'none'}")
     # Hand-made joins the map lacks: a walk through a summit tunnel between two stations, or a
     # short traverse from a lift top to a trail. Each is [lift end, lift end | "trail:Name"].
     # Automatic one-way ski joins must not climb: directions treat a ski join as free whatever its height, so a
@@ -940,6 +1046,8 @@ def main():
     # routes "ski" uphill (476 such joins at the northeast mountains in 2026-11). A join that climbs a little
     # becomes a short walk (both ways); one that climbs more is left out (the cut-off pass below, a config link
     # or a "hike" link handles what really is reached on foot). Config links further down are kept as written.
+    # Then the whole line is measured (tools/ski_joins.py, #657): one that climbs more than directions ever use on the way,
+    # over a rise or through a gully between two ends that look fine, is left out too unless it is the only way between two lifts.
     kept, walked, dropped = [], 0, 0
     for a, b_, k, bi in links:
         if k == "x" and not bi:
@@ -954,7 +1062,7 @@ def main():
                     dropped += 1
                 continue
         kept.append((a, b_, k, bi))
-    links = kept
+    links, over, climbers = ski_joins.sort_out(kept, G.pts, bar.between, elev)
     if walked or dropped:
         print(f"uphill ski joins: {walked} made walks, {dropped} left out (they climbed)")
     def run_is(w, ref):
@@ -963,8 +1071,9 @@ def main():
         return T["name"] == ref or (ref.startswith("#") and T.get("osm") is not None and str(T["osm"]) == ref[1:])
 
     ends = {P["name"]: P for P in pois if P["kind"] in ("lift", "lifttop")}
+    via, made_up = {}, len(links)
     for a_name, b_name, *how in cfg.get("links", []):
-        if how == ["hike"]:
+        if how[:1] == ["hike"]:
             # hike-to terrain: walk from a lift end (or a run's top) to where a run starts, e.g. a bowl
             # reached on foot along a ridge. Directions show it as a walk, in both directions.
             cb = [w for w in gw if w["k"] == "p" and run_is(w, b_name[6:])]
@@ -980,6 +1089,9 @@ def main():
             top = wb["line"].coords[0][:2]
             start = cut(wa, top) if wa else A["n"]
             links.append((start, cut(wb, top), "w", True))
+            if len(how) > 1:      # points in between: round a lake
+                e_n = [tf.transform(lon, lat) for lon, lat in how[1]]
+                via[links[-1][:2]] = [(e - x0, n - y0) for e, n in e_n]
             continue
         if a_name.startswith("trail:") and a_name.endswith(" (bottom)"):
             # a run whose bottom stops short of the run or lift base it flows into: from A's lowest end
@@ -1034,6 +1146,22 @@ def main():
             links.append((A["n"], cut(w, (A["x"], A["y"])), "x", False))
         else:
             links.append((A["n"], ends[b_name]["n"], "w", True))
+    by_hand = {frozenset(l[:2]) for l in links[made_up:]}
+    # Walks drawn by hand ("walks": [[[lon, lat], ...]]), such as a road bridge the source does not join: each end goes to the
+    # lift end within 25 m of it (two lifts can carry one name, so by place), else to the nearest run or path
+    for line in cfg.get("walks", []):
+        way, tied = [(e - x0, n - y0) for e, n in (tf.transform(lon, lat) for lon, lat in line)], []
+        for p in (way[0], way[-1]):
+            P = min((P for P in pois if P["kind"] in ("lift", "lifttop")), key=lambda P: math.dist((P["x"], P["y"]), p), default=None)
+            w = min((w for w in gw if w["k"] in "pw"), key=lambda w: w["line"].distance(Point(p)), default=None)
+            if P and math.dist((P["x"], P["y"]), p) <= 25:
+                tied.append(P["n"])
+            else:
+                assert w and w["line"].distance(Point(p)) <= 25, f"walks: nothing within 25 m of {line[0]} or {line[-1]}"
+                tied.append(cut(w, p))
+        links = [l for l in links if {*l[:2]} != {*tied}] + [(*tied, "w", True)]
+        by_hand.add(frozenset(tied))
+        via[tuple(tied)] = way[1:-1]
     # (re)build edges once more now POI cuts exist
     edges = []
     for w in gw:
@@ -1051,17 +1179,48 @@ def main():
             if w.get("off"):
                 edges[-1]["off"] = True   # it ends where skiers get off partway
     seen_l = set()
+
+    def link_text(a, b_):
+        return f"{math.dist(G.pts[a], G.pts[b_]):.0f} m at {', '.join(f'{v:.0f}' for v in G.pts[a])}"
+
+    def link_edge(a, b_, k, bi):
+        pa, pb = G.pts[a], G.pts[b_]
+        return {"a": a, "b": b_, "k": k, "r": -1, "len": round(max(math.dist(pa, pb), 1), 1), "bi": bi, "pts": flat([pa, pb])}
+
+    mapped, made = [e for e in edges if e["k"] == "w"], []   # made: the joins the build makes up itself
     for a, b_, k, bi in links:
         if a == b_ or (a, b_) in seen_l or (bi and (b_, a) in seen_l):
             continue
         seen_l.add((a, b_))
-        pa, pb = G.pts[a], G.pts[b_]
-        edges.append({"a": a, "b": b_, "k": k, "r": -1, "len": round(max(math.dist(pa, pb), 1), 1), "bi": bi,
-                      "pts": flat([pa, pb])})
+        way = [G.pts[a], *via.get((a, b_), []), G.pts[b_]]
+        edges.append(dict(link_edge(a, b_, k, bi), len=round(max(LineString(way).length, 1), 1), pts=flat(way)))
+        if frozenset((a, b_)) not in by_hand:
+            made.append(edges[-1])
+        if what := next(filter(None, (bar.between(p, q) for p, q in zip(way, way[1:]))), None):
+            print(f"LOOK: a link of the config leads through a {what}: {link_text(a, b_)}")
 
-    join_cut_off(G, edges, trails, elev)
+    # A join through water, over a railway or a cliff goes along a mapped path when one leads there: over its bridge, round the lake
+    cand, by_path = {}, 0
+    for a, b_, k, bi, what in over:
+        if a != b_ and (a, b_) not in cand and not (bi and (b_, a) in cand):
+            e = link_edge(a, b_, k, bi)
+            if barriers.by_a_path(e, edges, mapped, G.pts, lambda p: G.node(p, merge=False), bar.between):
+                by_path += 1
+            else:
+                cand[a, b_] = (e, what)
+    if by_path:
+        print(f"joins led along a mapped path instead of through water, over a railway or a cliff: {by_path}")
+    for a, b_, bi in climbers:
+        if a != b_ and frozenset((a, b_)) not in by_hand:
+            cand.setdefault((a, b_), (link_edge(a, b_, "x", bi), ski_joins.CLIMB))
+    before = len(edges)
+    join_cut_off(G, edges, trails, elev, bar.between)
     if cfg.get("auto"):
-        join_dead_ends(G, edges, trails, elev)
+        join_dead_ends(G, edges, trails, elev, bar.between)
+    made += [e for e in edges[before:] if e["k"] in "xw" and e["r"] < 0]
+    # Joins through water, over a railway or a cliff are left out, and those that climb too much on the way, but not the only way
+    # from one lift to another: that one needs a person's look (a bridge the source does not have, or a tunnel), so it stays and is printed.
+    edges = ski_joins.settle(edges, made, cand, trails, pois, cfg.get("drop_links"), elev, barriers.only_way)
     report(G, edges, trails, lift_out, pois)
 
     # ---- parks (geometry derived from the trail they sit on)
@@ -1098,7 +1257,7 @@ def main():
     pois = [P for P in pois if P["n"] >= 0]
     for i, P in enumerate(pois):
         P["id"] = i
-    # summary used by the resort picker and the weather window
+    # summary: the highest line in the file, shown or not. The app shows the summit of tools/summit.py (build_index.py, #812)
     main = [L for L in lift_out if L["kind"] not in ("carpet", "surface")] or lift_out
     hi = max(main, key=lambda L: L["top"])
     lo = min(main, key=lambda L: L["bot"])
@@ -1119,12 +1278,11 @@ def main():
             **({"zones": cfg["zones_source"]} if cfg.get("zones_source") else {}),
         },
         "grid": {"nx": nx, "ny": ny, "cell": CELL, "zmin": zmin, "zmax": round(float(h.max()), 1)},
-        "proj": {"lon0": lon_c, "lat0": lat_c, "cx": list(cx), "cy": list(cy),
-                 "xm": W / 2, "ym": H / 2, "clon": list(clon), "clat": list(clat)},
+        "proj": proj,
         "trails": trails, "areas": areas, "lifts": lift_out, "buildings": buildings, "pois": pois,
         "parks": parks,
         # lifts that stand on their own (a village beginner tow reached by road, not on skis)
-        "isolated": [L["id"] for L in lift_out if L["name"] in cfg.get("isolated_lifts", [])],
+        "isolated": [L["id"] for L in lift_out if in_config(cfg, "isolated_lifts", L["osm"], L["name"])],
         "graph": {"nodes": [[round(p[0], 1), round(p[1], 1), round(elev(*p), 1)] for p in G.pts], "edges": edges},
     }
     with open(f"{out_dir}/resort.json", "w") as f:
@@ -1432,6 +1590,30 @@ def centreline(ring, elev):
     return mid
 
 
+LET_GO = 6   # metres from the point where skiers let go of a drag lift to the runs that start there (tools/lift_let_go.mjs)
+
+
+def ride_end(L, line, q, b, trails, elev, boarded=False):
+    """The ridden part of a drag lift: from the bottom to the start of the shown run nearest to q, where skiers let go."""
+    d, name = line.project(q), L["name"]
+    if L["kind"] != "surface" or L["both"]:
+        raise SystemExit(f"lift_unloading {name}: \"end\" is only for a drag lift that carries skiers one way")
+    if b.get("both") or "reach" in b:
+        raise SystemExit(f"lift_unloading {name}: \"end\" goes without \"both\" and \"reach\"")
+    if boarded:
+        raise SystemExit(f"lift_unloading {name}: \"end\" on a lift that is also in lift_boarding")
+    if line.distance(q) > 10 or not 15 <= line.length - d <= 120 or d < 20:
+        raise SystemExit(f"lift_unloading {name}: the point is {line.distance(q):.0f} m from the lift line, {line.length - d:.0f} m "
+                         "before its end: it must lie on the line, 15 to 120 m before the end wheel")
+    near = min((t["_line"].coords[0][:2] for t in trails if not t.get("hide")), key=lambda p: q.distance(Point(p)), default=None)
+    if near is None or q.distance(Point(near)) > LET_GO:
+        raise SystemExit(f"lift_unloading {name}: no run starts within {LET_GO} m of the point")
+    if elev(*near) <= elev(*line.coords[0][:2]):
+        raise SystemExit(f"lift_unloading {name}: the point is not above the bottom station")
+    print(f"lift ride ends at the runs: {name}, {line.length - d:.0f} m before its end wheel")
+    return LineString([*(p[:2] for p in substring(line, 0, d).coords[:-1]), near])
+
+
 class GraphBuilder:
     def __init__(self, elev):
         self.pts = []
@@ -1498,15 +1680,14 @@ def coarse_elev(xs, ys, crs, Z=12):
     return mosaic[j, i] * (1 - u) * (1 - v) + mosaic[j, i + 1] * u * (1 - v) + mosaic[j + 1, i] * (1 - u) * v + mosaic[j + 1, i + 1] * u * v
 
 
-def minutes(v):
-    """aerialway:duration is minutes, written 7, 7.5 or 8:30."""
-    try:
-        if v and ":" in v:
-            m, sec = v.split(":")[:2]
-            return float(m) + float(sec) / 60
-        return float(v) if v else 0
-    except ValueError:
-        return 0
+def land_cover_water(proj, W, H):
+    """For an extract without any water: whether a straight line lies over open water in the 10 m land cover (tools/water.py)."""
+    if os.environ.get("WESKI_OFFLINE"):
+        print("LOOK: the extract has no water, and the land cover is not read offline: joins are not checked for water")
+        return None
+    import water
+    w = water.read(proj, 0, 0, W, H)
+    return lambda a, b: water.crossed([*a[:2], *b[:2]], proj, w)
 
 
 def report(G, edges, trails, lifts, pois):
@@ -1545,7 +1726,7 @@ def report(G, edges, trails, lifts, pois):
           "| unreachable:", [P["name"] for P in pois if P["n"] >= 0 and P["n"] not in r])
 
 
-def join_dead_ends(G, edges, trails, elev, ski_max=300.0, walk_max=150.0):
+def join_dead_ends(G, edges, trails, elev, between=lambda a, b: None, ski_max=300.0, walk_max=150.0):
     """Automatic configs only (issue #45, phase 4): a run whose bottom leads to no lift (a dead end) is joined from its
     bottom to the nearest point from which a lift can be reached: skied when that point is no more than 3 m above the
     bottom and within 300 m, else walked (both ways) within 150 m. As for cut-off tops, every join is printed; ends
@@ -1600,16 +1781,16 @@ def join_dead_ends(G, edges, trails, elev, ski_max=300.0, walk_max=150.0):
             if e["k"] == "p" and e["r"] != T["id"] and e["b"] in ok:
                 for k, q in enumerate(pairs(e)):
                     d = math.dist(q, pt)
-                    if d < best["walk"][0]:
+                    if d < best["walk"][0] and not between(q, pt):
                         best["walk"] = (d, (i, k))
-                    if d < best["ski"][0] and elev(*q) <= zb + 3:
+                    if d < best["ski"][0] and elev(*q) <= zb + 3 and not between(q, pt):
                         best["ski"] = (d, (i, k))
             elif e["k"] == "l" and e["a"] in ok:
                 q = G.pts[e["a"]]
                 d = math.dist(q, pt)
-                if d < best["walk"][0]:
+                if d < best["walk"][0] and not between(q, pt):
                     best["walk"] = (d, ("n", e["a"]))
-                if d < best["ski"][0] and elev(*q) <= zb + 3:
+                if d < best["ski"][0] and elev(*q) <= zb + 3 and not between(q, pt):
                     best["ski"] = (d, ("n", e["a"]))
         (ds, s), (dw, w) = best["ski"], best["walk"]
         how, d, at = ("ski", ds, s) if s else ("walk", dw, w) if w else (None, 0, None)
@@ -1626,7 +1807,7 @@ def join_dead_ends(G, edges, trails, elev, ski_max=300.0, walk_max=150.0):
         print("dead-end runs joined to the nearest way to a lift:", "; ".join(done))
 
 
-def join_cut_off(G, edges, trails, elev):
+def join_cut_off(G, edges, trails, elev, between=lambda a, b: None):
     """Runs no lift reaches (a top that stops short of the ridge or lift it is entered from): join the highest
     such run's top to a point the lifts do reach, skied across from no lower than 3 m below (up to 400 m) or walked
     (up to 250 m), and repeat. Which point: the shortest way directions can use (tools/loose_start.py), else the nearest.
@@ -1686,6 +1867,7 @@ def join_cut_off(G, edges, trails, elev):
                 cands += [(q, (i, k), level.get(e["r"], 0) > T["d"]) for k, q in enumerate(pairs(e))]
             elif e["k"] == "l" and e["b"] in r:
                 cands.append((G.pts[e["b"]], ("n", e["b"]), False))
+        cands = [c for c in cands if math.dist(c[0], pt) > 400 or not between(c[0], pt)]
         how, d, at = loose_start.pick(cands, pt, elev, stations)
         if not how:
             continue

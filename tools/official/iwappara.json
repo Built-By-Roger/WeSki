@@ -33,9 +33,10 @@
   "504451732: green to red",
   "504451759: green to red"
  ],
- "names_note": "No run has a name on our map; the resort gives names and numbers to all 20.",
+ "names_note": "Named by number and place, 2026-12-27. 504451742 has no name: it is the end of メインバーン and then 8 ビギナーコース or 9 テラスコース, all green. 226375923 is 16 クルーズコース down to the junction with 19 and 20 アーチコース below it, both red: one line until a rebuild",
  "keep_live": {
   "877916757": 2
  },
- "keep_live_note": "877916757: held at the live rating, so that a rebuild cannot make it easier (easier-at-rebuild.md, 2026-12-23)"
+ "keep_live_note": "877916757: held at the live rating, so that a rebuild cannot make it easier (easier-at-rebuild.md, 2026-12-23)",
+ "full_check": "2026-12-27: numbers, names, levels, lines and lifts compared with the resort's own course map (iwa-ppara.com/gelande/): every level agrees. Not on ours: 4 スマイル, 9 テラス, 11 レーサーズ, 14 ダイナミック. The map has a patrol sign without a number"
 }

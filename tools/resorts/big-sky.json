@@ -30,16 +30,20 @@
   "5th Gully": "The Gullies 5",
   "6th Gully": "The Gullies 6",
   "Erika's": "Erika's Glade",
-  "Dogwood/Lost Frontier": "Lost Frontier"
+  "Dogwood/Lost Frontier": "Lost Frontier",
+  "Bitteroot": "Bitterroot",
+  "Ski time": "Ski Time",
+  "DTM": "Don't Tell Mama"
  },
  "two_way_lifts": [
-  "One and Only"
+  "One and Only",
+  "Lone Peak Tram"
  ],
  "isolated_lifts": [
   "Tweener",
   "Homer"
  ],
- "isolated_lifts_note": "Two platters south-east of the Lewis and Clark area with no mapped run from their tops (OpenStreetMap 773673147, 773673148); likely private club lifts. Check against the resort's lift list.",
+ "isolated_lifts_note": "Two platters south-east of the Lewis and Clark area with no mapped run from their tops (OpenStreetMap 773673147, 773673148). Both are on the resort's list, each with a beginner run along its line (read 2026-12-24); the runs are not mapped (rebuild queue row 714).",
  "way_names": {
   "770562277": "Half Moon",
   "1461440208": "Three Forks 1",
@@ -160,9 +164,10 @@
    "pts": [
     [-111.4085, 45.2838],
     [-111.4065, 45.2845],
-    [-111.4045, 45.285]
+    [-111.4045, 45.285],
+    [-111.40425, 45.28521]
    ],
-   "why": "Big Sky 2026-27 trail map (skimap.org 48804): green run in the base slow zone from Mr. K toward the S1 and S3 carpets, between Chet's Knob and Huntley Hollow. Open ground, so no strip to check: approximate (about 50 m)"
+   "why": "Big Sky 2026-27 trail map (skimap.org 48804): green run in the base slow zone from Mr. K toward the S1 and S3 carpets, between Chet's Knob and Huntley Hollow. Open ground, so no strip to check: approximate (about 50 m). 2026-12-28: drawn 30 m on, to the green run it already joined in the directions"
   },
   {
    "name": "PK Ridge",
@@ -236,7 +241,10 @@
   "Gateway Condos",
   "Lone Moose Meadows",
   "The Huntley Lodge",
-  "Moonlight Gate"
+  "Moonlight Gate",
+  "Lake Condominium",
+  "Mountain View Chalet",
+  "Old Tram Station"
  ],
  "links": [
   [
@@ -281,5 +289,76 @@
    "len": 282,
    "why": "naip photo: drawn 12.3 m beside the cut run"
   }
- }
+ },
+ "two_way_lifts_note": "Lone Peak Tram: www.bigskyresort.com/lone-peak-tram, read 2026-12-24: ride up, 'then ski/snowboard back down or take a scenic ride down'; the help page answers when scenic rides run in winter",
+ "poi_kinds": {
+  "Everett's 8800": "food"
+ },
+ "poi_kinds_note": "on the resort's dining page (read 2026-12-24)",
+ "way_tags": {
+  "188386457": {
+   "aerialway:duration": "4"
+  },
+  "188386460": {
+   "aerialway:duration": "6"
+  },
+  "209633065": {
+   "aerialway:duration": "9.5"
+  },
+  "209633068": {
+   "aerialway:duration": "3"
+  },
+  "209633069": {
+   "aerialway:duration": "7.5"
+  },
+  "209633070": {
+   "aerialway:duration": "3.5"
+  },
+  "209633075": {
+   "aerialway:duration": "3.07"
+  },
+  "1127713030": {
+   "aerialway:duration": "3"
+  },
+  "1208615972": {
+   "aerialway:duration": "4"
+  },
+  "1290313436": {
+   "aerialway:duration": "8"
+  },
+  "209633066": {
+   "aerialway:duration": "4.95"
+  },
+  "770562268": {
+   "aerialway:duration": "5"
+  },
+  "1235067967": {
+   "aerialway:duration": "6"
+  },
+  "257003836": {
+   "aerialway:duration": "4.5"
+  },
+  "257003837": {
+   "aerialway:duration": "6.5"
+  },
+  "771933502": {
+   "aerialway:duration": "4.5"
+  },
+  "188386458": {
+   "aerialway:duration": "8.5"
+  },
+  "257005476": {
+   "aerialway:duration": "5"
+  },
+  "257005477": {
+   "aerialway:duration": "4"
+  },
+  "257005478": {
+   "aerialway:duration": "3"
+  },
+  "770562267": {
+   "aerialway:duration": "8"
+  }
+ },
+ "way_tags_note": "Ride times printed in the resort's own lift table (bigskyresort.com/mountain-info, read 2026-12-25). The table also calls each lift high speed or fixed grip. Pony Express 3 (6 minutes in the table) and Derringer 4 (5.5 minutes) are kept at the time shown today on purpose: with the time above, some directions would lead over more ground above the skier's level (tools/bulk/rebuild-queue.md, row 971)."
 }

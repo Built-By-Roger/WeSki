@@ -35,5 +35,13 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "669090151": "Skippy's Kinderland",
+  "909822084": "Waldabfahrt",
+  "669090130": "Weinbergpiste",
+  "669090145": "Übungslift",
+  "669090162": "TSV Übungslift"
+ },
+ "way_names_note": "5, 9 and 8, and the lifts D and F, on the resort's own map (www.skilift-engstingen.de, Skigebiet_Kohltal_20171229_klein.png, read 2026-12-26); two readings, the second blind, agree"
 }

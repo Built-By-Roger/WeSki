@@ -1,14 +1,18 @@
 {
- "source": "Rabbit Hill conditions page, run list, and trail map 2025-26 (rabbithill.com/conditions), compared run by run 2026-12-23: all agree. First read from: resort map (skimap.org)",
- "fetched": "2026-12-23",
+ "source": "the resort's own list on its conditions page and its trail map 2025-26 (www.rabbithill.com, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
-  "Avalanch": 2,
-  "Bay St.": 1,
-  "Bunny Hill": 0,
+  "Avalanche": 2,
+  "Bay Street": 1,
+  "Bunny Hill East": 0,
   "Bunny Hop": 1,
   "Easter Bowl": 2,
   "River Run": 0,
-  "Route 27": 1
+  "Route 27": 1,
+  "Grom Park": 1,
+  "Beginner East": 0
  },
- "blue_black": []
+ "blue_black": [],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and every level the same; not sure which of the two lines beside the bunny hill is Easter Bowl",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with list and map; every level is the same. Our Terrain Park (289807702) is Main Park (two diamonds) or Route 27 Park (one) and stays double black. The Handle Tow 257978009 is not printed and keeps showing. Printed there and not on ours: Balzer's Way (black), Bunny Hill West, Beginner West (green), one of the two parks and Bunny Rope West"
 }

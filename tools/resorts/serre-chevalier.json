@@ -104,15 +104,15 @@
   "Clos Gaillard": "Clot Gaillard",
   "Aravet": "Route d'Aravet"
  },
- "rename_note": "OpenStreetMap spellings changed to the names the resort's 2026-27 piste map prints: clot gaillard (red, Monêtier) and route aravet (green, Villeneuve). Source: the resort's 2026-27 piste map (https://acrobat.adobe.com/id/urn:aaid:sc:EU:3365804f-0749-46a2-aaf9-86e056f3826a, read 2026-12-20)",
+ "rename_note": "OpenStreetMap spellings changed to the names on the resort's own list of 2026-12-15 (tools/official): Clot Gaillard and Route d'Aravet",
  "drop_ways": {
   "236559701": "Cibouït line that doubles the Cibouit piste area 1104022100 (the live map draws Cibouit from the area); checked 2026-12-20",
   "1238525505": "Cibouït line that doubles the Cibouit piste area 1104022100; checked 2026-12-20",
   "22381786": "Cibouït line that doubles the Cibouit piste area 1104022102; checked 2026-12-20",
   "1544573928": "Cibouït line that doubles the Cibouit piste area 1104022102; checked 2026-12-20",
-  "194536055": "Bois, an OpenStreetMap freeride route (piste:difficulty=freeride, edited 2026-02-05) from the Côte Chevalier top towards Fréjus; the resort's 2026-27 piste map draws no run there, only a wildlife quiet zone, except its last 340 m, which is the map's red traflèche and is drawn in extra_trails (checked 2026-12-20)",
-  "1103084234": "Bois, an OpenStreetMap freeride area (piste:difficulty=freeride, edited 2026-01-16) along the same line as route 194536055; the resort's 2026-27 piste map draws no run there except its last part, the red traflèche drawn in extra_trails (checked 2026-12-20)",
-  "1097688815": "Cabane du Berger, an OpenStreetMap off-piste area (piste:grooming=backcountry, edited 2026-02-09) below the Col du Prorel; the resort's 2026-27 piste map draws no run of that name, only the black arthur bauchet, which is OpenStreetMap way 660235699 on the same slope and would otherwise be merged into this area (checked 2026-12-20; was a hide)"
+  "194536055": "Bois, an OpenStreetMap freeride route (piste:difficulty=freeride, edited 2026-02-05) from the Côte Chevalier top towards Fréjus: a freeride line comes on the map only when an open map of the resort shows it. Its last 340 m are drawn as Traflèche in extra_trails (checked 2026-12-27)",
+  "1103084234": "Bois, an OpenStreetMap freeride area (piste:difficulty=freeride, edited 2026-01-16) along the same line as route 194536055, left out for the same reason (checked 2026-12-27)",
+  "1097688815": "Cabane du Berger, an OpenStreetMap off-piste area (piste:grooming=backcountry, edited 2026-02-09) below the Col du Prorel: a backcountry line comes on the map only when an open map of the resort shows it; the black Arthur Bauchet (660235699) on the same slope would otherwise be merged into it (checked 2026-12-27; was a hide)"
  },
  "extra_trails": [
   {
@@ -134,26 +134,20 @@
     [6.543412, 44.926815],
     [6.543388, 44.926896]
    ],
-   "why": "the resort's 2026-27 map draws traflèche red from Fréjus down to lacets; OpenStreetMap draws its upper part (way 1360688479) and leaves this lower part only as the end of the freeride route Bois (way 194536055), which is hidden, so this follows Bois's own line from the end of 1360688479 to the start of Lacets (checked 2026-12-20)"
+   "why": "joins OpenStreetMap's two pieces of Traflèche (1360688479 above, 1363203242 below); without it the upper piece has no way off. Red with a guess mark: the ground is the end of OpenStreetMap's freeride route Bois (194536055), and no open map of the resort shows it as a piste (checked 2026-12-27)"
   },
   {
    "name": "Vallons",
+   "piece": true,
    "pts": [
     [6.570634, 44.916389],
     [6.57061, 44.916751]
    ],
-   "why": "the 40 m between the two parts of Vallons (ways 1238802942 and 1238802939): the resort's 2026-27 map (serre-chevalier.com) draws the run blue without a break; take this out if the extract has the piece (checked 2026-12-23)"
+   "why": "the 40 m between the two parts of Vallons (ways 1238802942 and 1238802939, both blue in OpenStreetMap): the resort's open small picture on https://www.serre-chevalier.com/fr/domaine-skiable/plan-pistes-interactif draws the run blue without a break. It falls 7 m, never climbs, steepest 10.6 degrees; take this out if the extract has the piece (checked 2026-12-27)"
   }
  ],
  "keep_traced": [
   "Traflèche",
   "Vallons"
- ],
- "way_names": {
-  "254508045": "Michel Canac",
-  "655997507": "Traverse Mioumiou",
-  "656220078": "Chambran",
-  "656220079": "Chambran"
- },
- "way_names_note": "Names from the resort's 2026-27 piste map (read 2026-12-20, second reader agreed): 254508045 is the red stadium run OpenStreetMap calls Stade that leaves the red draye and rejoins it above Serre Ratier, which the map labels michel canac (the map's own stade is the stadium run by the Forêt chair); 655997507 is the unnamed blue from the Aya top past the Lauzières foot to the Étoile foot, labelled traverse mioumiou; 656220078 and 656220079 are the unnamed blue from the Eychauda top to the Cucumelle foot, labelled chambran."
+ ]
 }

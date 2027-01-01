@@ -32,5 +32,9 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
- }
+ },
+ "way_names": {
+  "1247481303": "Tennessee Walker"
+ },
+ "way_names_note": "the resort's trail map 2025/26 (hatleypointe.com), read 2026-12-26"
 }

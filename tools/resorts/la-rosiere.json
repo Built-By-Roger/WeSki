@@ -103,5 +103,11 @@
  "way_names_notes": {
   "1223734603": "2026-12-22: the stretch of Marmottes that ends at the Petit Bois chair's bottom station is the openings page's MARMOTTES PETIT-BOIS (red, as Marmottes)",
   "1250920228": "2026-12-22: the unnamed easy piste beside the Clarines drag lift, on its Lièvre Blanc side, is the green clarines of the 2026-27 trail map and the openings page"
+ },
+ "drop_ways": {
+  "23819640": "Choucas, an OpenStreetMap freeride route from Mouflon: on neither the Espace San Bernardo trail map 2026-27 (larosiere-plan_des_pistes-hiver-2026_2027.pdf, linked from larosiere.ski), read 2026-12-25, nor the openings page (larosiere.ski/fr/ouvertures); a second AI reader who got only the picture found no line there",
+  "256293619": "unnamed OpenStreetMap freeride route beside it: on neither the Espace San Bernardo trail map 2026-27 (larosiere-plan_des_pistes-hiver-2026_2027.pdf, linked from larosiere.ski), read 2026-12-25, nor the openings page (larosiere.ski/fr/ouvertures); a second AI reader who got only the picture found no line there",
+  "1291534702": "Fontaine Froide bis (side branch): on neither the Espace San Bernardo trail map 2026-27 (larosiere-plan_des_pistes-hiver-2026_2027.pdf, linked from larosiere.ski), read 2026-12-25, nor the openings page (larosiere.ski/fr/ouvertures); a second AI reader who got only the picture found no line there",
+  "257128549": "Fontaine Froide bis (side branch): on neither the Espace San Bernardo trail map 2026-27 (larosiere-plan_des_pistes-hiver-2026_2027.pdf, linked from larosiere.ski), read 2026-12-25, nor the openings page (larosiere.ski/fr/ouvertures); a second AI reader who got only the picture found no line there"
  }
 }

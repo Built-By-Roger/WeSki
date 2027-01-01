@@ -14,14 +14,15 @@
   "Birdcage": 2,
   "Bluebell": 1,
   "Borderline": 0,
-  "Boundry Bowl": 2,
+  "Boundary Bowl": 2,
+  "Boutry's Bowl": 1,
   "Bunkers": 1,
   "Bushwackers": 2,
   "Bye Bye Bowl": 2,
   "Cayuse Creek": 0,
   "Cherub": 1,
   "Chicken": 1,
-  "Christmas Trees": 1,
+  "Christmas Tree": 1,
   "Cleavage": 2,
   "Corral Cut-off": 0,
   "Cottontail": 0,
@@ -40,6 +41,7 @@
   "Forget-Me-Not": 0,
   "Freefall": 3,
   "Garbage Chutes": 2,
+  "Glade Runner": 2,
   "Goat Chicken Gully": 2,
   "Goat's Head Soup": 2,
   "Goatchicken Glade": 2,
@@ -124,13 +126,11 @@
   "Virgins": 2,
   "Wawa Bowl": 1,
   "Wildfire": 1,
-  "Wildslide": 3,
+  "Wildside": 3,
   "Wolverine": 1,
   "Wolverine Liftline": 2,
   "World Cup Downhill": 1,
-  "Yellowhead North": 1,
-  "Boutry's Bowl": 1,
-  "Glade Runner": 2
+  "Yellowhead North": 1
  },
  "blue_black": [],
  "lifts": [
@@ -180,5 +180,6 @@
   "842310497": 1,
   "739168526": 3
  },
- "way_ratings_note": "2026-12-23, the resort's own Lookout Mountain and Goat's Eye maps: the link from The Shoulder to Christmas Trees is printed blue on both, labelled 'To Goat's Eye'. It has no name in OpenStreetMap: name it at the next rebuild. 739168526 (241 m, OpenStreetMap's Saddledome, a name the resort does not print): the resort's Goat's Eye map (www.skibanff.com, read 2026-12-23 by two readers) draws the line of Eagle Creek (90, black) from Sunshine Coast across the foot of the South Side chutes, over this piece. Named Eagle Creek; the harder level stays, as a guess, because the map draws that part almost level and ours drops 75 m."
+ "way_ratings_note": "2026-12-23, the resort's own Lookout Mountain and Goat's Eye maps: the link from The Shoulder to Christmas Trees is printed blue on both, labelled 'To Goat's Eye'. It has no name in OpenStreetMap: name it at the next rebuild. 739168526 (241 m, OpenStreetMap's Saddledome, a name the resort does not print): the resort's Goat's Eye map (www.skibanff.com, read 2026-12-23 by two readers) draws the line of Eagle Creek (90, black) from Sunshine Coast across the foot of the South Side chutes, over this piece. Named Eagle Creek; the harder level stays, as a guess, because the map draws that part almost level and ours drops 75 m.",
+ "full_check": "2026-12-25, short pass: the resort's three current trail maps (files of 2024-11-13, still the ones on its trail map page) and its lifts and trails report of the day (139 entries, 12 lifts, all open) compared: no run is shown easier than the resort shows it. The lower part of Ecstasy is blue on the map (Bronze Ecstasy on the list) and black here: the harder stays. Not drawn: Showboat, Paris Basin, The Yellowhead, Yellowhead North. The resort prints no patrol number, only an email address."
 }

@@ -75,5 +75,9 @@
  "extra_trails": [
   {"name": "Selles", "pts": [[6.463715, 45.140196], [6.463695, 45.139517]], "piece": true, "why": "75 m between ways 902333914 and 666534823: the resort's 2026-27 trail map (valloire.net) draws blue Selles as one line across black Mérégers (read 2026-12-24). Leave out if OpenStreetMap has the piece"}
  ],
- "keep_traced": ["Selles"]
+ "keep_traced": ["Selles"],
+ "way_tags": {"48520826": {"aerialway:detachable": "no"}, "186899451": {"aerialway:detachable": "yes"}, "48520840": {"aerialway:detachable": "yes"}, "49072741": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "Brive 2, Cornafond, Verneys, TSD6 Jeux: detachable chairs on the resort's own lift bulletin (Lumiplan, https://bulletinv3.lumiplan.pro/bulletin.php?station=galibier-thabor&lang=fr, type DETACHABLE_CHAIRLIFT, read 2026-12-25); no ride time given. Brive 2 keeps the slow time on purpose (\"no\"): with the fast time some skiers are led over more ground above their level (trip count of 2026-12-25)",
+ "walks": [[[6.420972, 45.146309], [6.420758, 45.146234], [6.420641, 45.146384], [6.42053, 45.146402], [6.420336, 45.146372], [6.420178, 45.146309], [6.420273, 45.146743], [6.420287, 45.146906], [6.420112, 45.146914], [6.419522, 45.146876], [6.419312, 45.147522]]],
+ "walks_note": "2026-12-28: between the bottoms of the two lifts called Verneys, along the streets and over the road bridge of the IGN map (BD TOPO, data.geopf.fr) instead of straight through the river (tools/bulk/links-over-water.md)"
 }

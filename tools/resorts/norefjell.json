@@ -46,5 +46,56 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "lift_unloading": {
+  "30285975": {
+   "at": [
+    9.547743,
+    60.241913
+   ],
+   "end": true,
+   "why": "its only onward run (run 256544869) starts on the lift's line 45 m before the end wheel; read from the lines only, not from the resort's map"
+  },
+  "256544863": {
+   "at": [
+    9.520249,
+    60.228291
+   ],
+   "end": true,
+   "why": "its only onward run (run 256544865) starts on the lift's line 26 m before the end wheel; read from the lines only, not from the resort's map"
+  }
+ },
+ "way_tags": {"674391637": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "Fjellekspressen: the resort's own name for its six-seat express chair (https://www.norefjell.com/skibakker, read 2026-12-25); no ride time given",
+ "way_names": {
+  "256544865": "30",
+  "256544866": "29",
+  "256544867": "28",
+  "256544868": "27",
+  "256544871": "25",
+  "256544869": "24",
+  "256544872": "22",
+  "256544873": "23",
+  "256544870": "26",
+  "674396101": "19",
+  "256548949": "20",
+  "320446444": "21",
+  "256548943": "15",
+  "254344089": "17",
+  "254344094": "16",
+  "256548945": "14",
+  "256444519": "2",
+  "256444520": "1",
+  "256444513": "12",
+  "256444518": "4",
+  "256444510": "5",
+  "256444508": "8",
+  "256444507": "10",
+  "256444509": "11",
+  "256444511": "6",
+  "256444505": "9",
+  "256444515": "3",
+  "30285973": "Norefjellheisen"
+ },
+ "way_names_note": "the numbers on the resort's own map (www.norefjell.com/skibakker, read 2026-12-26), which gives no names; two readings, the second blind, agree. The long chair from 193 m is Norefjellheisen on it; OpenStreetMap gives it the name of the small Hotellheisen"
 }

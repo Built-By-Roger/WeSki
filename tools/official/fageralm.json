@@ -27,11 +27,12 @@
    "to": 1,
    "source": "the resort's panorama with its typed legend: 2a Skiweg Jägerlift, blue",
    "date": "2026-12-23",
-   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+   "method": "On the live map since 2026-12-24 (corrected copy)"
   }
  ],
  "way_ratings": {
   "196680329": 1
  },
- "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)",
+ "full_check": "2026-12-27: names, levels, lines and lifts compared with the resort's own panorama (www.reiteralm.at, Fageralm Pano 25, read 2026-12-27); every level is the same or harder on ours. No rescue number found"
 }

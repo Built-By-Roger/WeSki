@@ -3,17 +3,17 @@
  "name": "Kappl",
  "trail_map": {
   "season": null,
-  "year": null,
-  "source": "Kappl-See interactive map data (winter.intermaps.com/kappl_see/data), Kappl part: piste number, name and difficulty",
-  "url": null,
+  "year": 2020,
+  "source": "The resort's own slope list, kappl-see.com/de/winter/skigebiet/geoeffnete-anlagen?type=slope, the 23 entries for Kappl: number, name and difficulty; and its piste map 2020 (skimap.org 35491) for where each number runs",
+  "url": "https://www.kappl-see.com/de/winter/skigebiet/geoeffnete-anlagen",
   "skimap_area": "16431",
-  "skimap_map": null,
-  "read_on": "2026-12-15"
+  "skimap_map": "35491",
+  "read_on": "2026-12-27"
  },
  "feed": [],
  "ratings": {
-  "source": "Kappl-See interactive map data (winter.intermaps.com/kappl_see/data), Kappl part: piste number, name and difficulty",
-  "fetched": "2026-12-15"
+  "source": "The resort's own slope list, kappl-see.com/de/winter/skigebiet/geoeffnete-anlagen?type=slope, the 23 entries for Kappl: number, name and difficulty; and its piste map 2020 (skimap.org 35491) for where each number runs",
+  "fetched": "2026-12-22"
  },
  "osm": {
   "built": "2026-12-22"
@@ -22,12 +22,12 @@
   "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-27",
   "source": "at"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-27",
+  "note": "Partly checked (#837): levels, names and lifts against the resort's own list; its map could not be read. See tools/bulk/full-checks-zz.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

@@ -66,7 +66,7 @@ function numbers(id) {
   const split = eu ? [0, 0, 0, 0, 0] : [0, 0, 0, 0];
   let unrated = 0;
   for (const r of runs.values()) { if (r.guess) unrated++; else split[r.k]++; }
-  const top = R.summary.top, base = R.summary.base, usa = /USA$/.test(R.region || '');
+  const top = place.top ?? R.summary.top, base = R.summary.base, usa = /USA$/.test(R.region || '');
   const ft = (m) => `${fmt(m * 3.28084)} ft`, mm = (m) => `${fmt(m)} m`;
   return {
     id, name: R.name, region: R.region, eu, usa, split, unrated, runs: runs.size,
@@ -162,7 +162,7 @@ function overlay(n) {
     <div class="grid">
       <div><b>${n.summit[0]}</b><span>Summit · ${n.summit[1]}</span></div>
       <div><b>${n.vert[0]}</b><span>Vertical · ${n.vert[1]}</span></div>
-      <div><b>${n.runs}</b><span>Runs</span></div>
+      ${n.runs ? `<div><b>${n.runs}</b><span>Runs</span></div>` : '' /* 0 names, not 0 runs */}
       <div><b>${n.lifts}</b><span>Lifts</span></div>
     </div>
     <div class="chips">${chips}</div></div>`;

@@ -5,7 +5,6 @@
  "runs": {
   "Brandach Abfahrt": 1,
   "Familien Abfahrt Reitherkogel": 2,
-  "Familienabfahrt Reitherkoel": 2,
   "Nissel Abfahrt": 1,
   "Nord Abfahrt": 2
  },
@@ -16,8 +15,6 @@
   "419619061": 1
  },
  "way_ratings_note": "1463401239 is the last 396 m of 71 Familien Abfahrt Reitherkogel (red) and also of 74 Brandach Abfahrt (blue), whose own piece 1463401240 ends where it starts, 114 m below the lift top. The resort sends its blue skiers down it to the lift, so it stays blue as on live; for the next rebuild it carries both numbers. The two short unnamed links between Nord Abfahrt and Familien Abfahrt (red) and the unnamed link to Nissel Abfahrt (blue) are not on the list and stay as on live.",
- "map_names": {
-  "Familienabfahrt Reitherkoel": "Familien Abfahrt Reitherkogel"
- },
- "changes": []
+ "changes": [],
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own list (www.skijuwel.com, lifte-und-pisten, read 2026-12-26); every level is the same or harder on ours. All four runs are on ours. The map can only be used interactively and was not read. No rescue number found"
 }

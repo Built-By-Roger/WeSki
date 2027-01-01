@@ -41,5 +41,16 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "1323385446": "Les Combes",
+  "277150891": "Les Chamois",
+  "277150912": "Rouge de Tanchit"
+ },
+ "way_names_note": "by the names on the resort's own piste map (www.champsaur-valgaudemar.com, read 2026-12-26), two readings agree (the second 'probably' for Rouge de Tanchit)",
+ "two_way_lifts": [
+  "168180392",
+  "168180391"
+ ],
+ "two_way_lifts_note": "tariff page of the resort (www.champsaur-valgaudemar.com, read 2026-12-26): \"Ticket Piéton Télésiège A/R\", \"Deux télésièges\""
 }

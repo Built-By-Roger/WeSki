@@ -38,5 +38,19 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "drop_ways": {
+  "29901119": "not running in winter 2026-27 (resort's own site, 24 Dec 2026); only for this winter, comes back if the two lifts open",
+  "29901121": "not running in winter 2026-27 (resort's own site, 24 Dec 2026); only for this winter, comes back if the two lifts open",
+  "30025107": "reached only by the Wildenseelift or the Gipfellift, which do not run in winter 2026-27 (resort's own site, 24 Dec 2026); only for this winter, comes back if the two lifts open",
+  "30025108": "reached only by the Wildenseelift or the Gipfellift, which do not run in winter 2026-27 (resort's own site, 24 Dec 2026); only for this winter, comes back if the two lifts open",
+  "30027900": "reached only by the Wildenseelift or the Gipfellift, which do not run in winter 2026-27 (resort's own site, 24 Dec 2026); only for this winter, comes back if the two lifts open",
+  "30027980": "reached only by the Wildenseelift or the Gipfellift, which do not run in winter 2026-27 (resort's own site, 24 Dec 2026); only for this winter, comes back if the two lifts open",
+  "113281751": "reached only by the Wildenseelift or the Gipfellift, which do not run in winter 2026-27 (resort's own site, 24 Dec 2026); only for this winter, comes back if the two lifts open",
+  "113281764": "reached only by the Wildenseelift or the Gipfellift, which do not run in winter 2026-27 (resort's own site, 24 Dec 2026); only for this winter, comes back if the two lifts open",
+  "113281765": "reached only by the Wildenseelift or the Gipfellift, which do not run in winter 2026-27 (resort's own site, 24 Dec 2026); only for this winter, comes back if the two lifts open",
+  "113281775": "reached only by the Wildenseelift or the Gipfellift, which do not run in winter 2026-27 (resort's own site, 24 Dec 2026); only for this winter, comes back if the two lifts open",
+  "1060300543": "reached only by the Wildenseelift or the Gipfellift, which do not run in winter 2026-27 (resort's own site, 24 Dec 2026); only for this winter, comes back if the two lifts open",
+  "30025106": "leads only to the foot of the Wildenseelift and the Gipfellift, which do not run in winter 2026-27 (resort's own site, 24 Dec 2026); only for this winter, comes back if the two lifts open"
  }
 }

@@ -33,6 +33,28 @@
   "skimap": "1548",
   "web": "https://www.yuzawakogen.com/"
  },
+ "way_pts": {
+  "504419760": {
+   "pts": [
+    [138.790697, 36.938236],
+    [138.790895, 36.938401],
+    [138.791281, 36.938676],
+    [138.791661, 36.938839],
+    [138.792944, 36.939173],
+    [138.793765, 36.939765],
+    [138.793937, 36.94002],
+    [138.794142, 36.940281],
+    [138.794299, 36.940567],
+    [138.794383, 36.940911],
+    [138.794409, 36.941196],
+    [138.794391, 36.94148],
+    [138.794395, 36.941708],
+    [138.79459, 36.941775]
+   ],
+   "len": 589,
+   "why": "Moved onto the open strip seen on the GSI aerial photo of 2022 (looked at 2026-12-27); the old line lay up to 22 m west of it in the upper bend."
+  }
+ },
  "area_name": "湯沢高原スキー場",
  "area_buffer": 300,
  "terrain_source": "GSI Japan 5 m DEM (other 100%)",
@@ -41,9 +63,12 @@
   "other": 100.0
  },
  "two_way_lifts": [
-  "Landau"
+  "Landau",
+  "94053504"
  ],
+ "two_way_lifts_note": "yuzawakogen.com/faq: in winter the last ropeway down is at 17:00 (冬季の下り最終17:00); read 2026-12-24",
  "drop_ways": {
-  "504457840": "Landau, the ropeway to GALA Yuzawa: closed for the winter 2026-27 (GALA Yuzawa's notice of 2026-09-15, gala.co.jp, read 2026-12-23; a shuttle bus runs instead). Remove this entry when it runs again"
+  "504457840": "Landau, the ropeway to GALA Yuzawa: closed for the winter 2026-27 (GALA Yuzawa's notice of 2026-09-15, gala.co.jp, read 2026-12-23; a shuttle bus runs instead). Remove this entry when it runs again",
+  "1238347536": "not on the resort's course map and not in its written list of lifts (www.yuzawakogen.com, both read 24 Dec 2026)"
  }
 }

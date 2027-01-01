@@ -34,5 +34,11 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "92289742": "Malga Marande - Monte Agaro",
+  "92289728": "Laresè Monte Agaro",
+  "326850880": "Valfontane Monte Agaro"
+ },
+ "lift_names_source": "the resort's lift list with lengths and its map (www.skilagorai.it/it/inverno/skiarea/impianti-e-piste/), read 2026-12-24"
 }

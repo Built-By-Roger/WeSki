@@ -5,10 +5,10 @@
   "season": null,
   "year": 2026,
   "source": "FGC's live piste report for Boí Taüll (api.pirineu365.cat/api/v1/web/stations/20/report, behind the Infonieve page of pirineu365.cat, the operator's site that boitaull.cat redirects to): each piste's type Verda/Blava/Vermella/Negra; checked against FGC's winter piste map (pirineu365.cat/wp-content/u",
-  "url": null,
+  "url": "https://pirineu365.cat/wp-content/uploads/2026/10/planol-hivern-boi-taull-2025_print_AAFF.jpg",
   "skimap_area": "1977",
   "skimap_map": null,
-  "read_on": "2026-12-22"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zg.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

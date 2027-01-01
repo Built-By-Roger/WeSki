@@ -1,7 +1,8 @@
 {
- "source": "Sunday River Winter 2025-26 trail map (James Niehues), read by hand",
- "fetched": "2026-11-18",
+ "source": "The trail list behind Sunday River's Mountain Report page (www.sundayriver.com/mountain-report, 144 trails with a level) and the resort's interactive trail map (vicomap-cdn.resorts-interactive.com/map/1422, linked from its Resort Maps page), both read 2026-12-24; first read by hand from the 2025-26 trail map by James Niehues",
+ "fetched": "2026-12-24",
  "runs": {
+  "3D": 1,
   "Absolutely": 1,
   "Agony": 3,
   "Airglow": 2,
@@ -13,16 +14,18 @@
   "Bim's Whim": 2,
   "Black Hole": 3,
   "Blind Ambition": 2,
+  "Boots Off": 0,
   "Boots On": 0,
-  "Boots off": 0,
   "Borealis": 0,
+  "Brilliant": 0,
   "Broadway": 0,
+  "Broadway Connection": 0,
   "Cascades": 1,
   "Celestial": 3,
   "Chutzpah": 3,
   "Cowardly Lion": 0,
   "Cutback": 0,
-  "Cutoff": 0,
+  "Cutoff": 1,
   "Cyclone": 0,
   "Double Blind": 3,
   "Double Dipper": 0,
@@ -36,6 +39,7 @@
   "Escapade": 1,
   "Eureka": 3,
   "Excalibur": 1,
+  "Exit Left": 1,
   "Exit Right": 0,
   "Firestar": 1,
   "Flying Monkey": 3,
@@ -52,7 +56,7 @@
   "Jim's Whim": 2,
   "Jungle Road": 1,
   "Kansas": 0,
-  "Last Mile": 0,
+  "Last Mile": 1,
   "Last Tango": 2,
   "Lazy River": 1,
   "Lights Out": 0,
@@ -60,6 +64,7 @@
   "Lollapalooza": 0,
   "Lost Princess": 3,
   "Lower Air Glow": 2,
+  "Lower Airglow": 2,
   "Lower Caramba": 3,
   "Lower Chondi Line": 0,
   "Lower Chutzpah": 3,
@@ -68,6 +73,7 @@
   "Lower Lazy River": 0,
   "Lower North Woods": 3,
   "Lower Risky Business": 1,
+  "Lower Tempest": 1,
   "Lower Upper Cut": 1,
   "Lower Vortex": 3,
   "Lower Wizard's Gulch": 3,
@@ -103,12 +109,14 @@
   "Sensation": 0,
   "Shock Wave": 3,
   "Sirius": 0,
+  "Ski Back": 0,
   "Sluice": 1,
   "Snowbound": 2,
   "Southpaw": 1,
   "Spectator": 0,
   "Spectra": 0,
   "Starburst": 1,
+  "Starlight": 1,
   "Starstruck": 2,
   "Starwood": 2,
   "State Fair": 0,
@@ -116,7 +124,7 @@
   "Sunday Punch": 1,
   "Super Nova": 3,
   "T2": 2,
-  "Tempest": 2,
+  "T72": 1,
   "Thataway": 0,
   "Three Mile Trail": 0,
   "Tightwire": 2,
@@ -124,13 +132,17 @@
   "Top Gun": 3,
   "Tourist Trap": 1,
   "Upper Air Glow": 2,
+  "Upper Airglow": 2,
   "Upper Caramba": 3,
+  "Upper Chondi Line": 1,
   "Upper Chutzpah": 3,
   "Upper Cut": 2,
+  "Upper Downdraft": 2,
   "Upper Hard Ball": 3,
   "Upper North Woods": 3,
   "Upper Risky Business": 1,
   "Upper Sunday Punch": 1,
+  "Upper Tempest": 2,
   "Upper Vortex": 3,
   "Upper Wizard's Gulch": 3,
   "Village Trail": 0,
@@ -150,15 +162,16 @@
   "Merrill Hill II": {
    "reason": "a real chairlift (built 2023) that rises from land being developed for future trails and homes; it is not on Sunday River's trail map or its numbered lift list (liftblog.com, 2023)",
    "sources": [
+    "Sunday River's lift list (Mountain Report page, 19 lifts), read 2026-12-24: not there",
     "Sunday River Winter 2025-26 trail map, read by hand",
     "Sunday River trail map PDF on skimap.org (map 30039, listed as 2024, file made November 2023): Merrill Hill inset and lift list 01 to 19, checked 2026-12-19"
    ],
    "kind": "not_on_list"
   },
   "Brilliant": {
-   "reason": "mapped in OpenStreetMap beside Spectra on Merrill Hill, but not on Sunday River's trail map or trail list",
+   "reason": "on the resort's trail list since 2026-12-24 (novice), but not on its map, and the only way on from its end is the lift Merrill Hill II, which the resort does not list",
    "sources": [
-    "Sunday River Winter 2025-26 trail map, read by hand",
+    "Sunday River's interactive trail map, read 2026-12-24: Merrill Hill shows only Double Refraction, Spectra and Prism",
     "Sunday River trail map PDF on skimap.org (map 30039, listed as 2024, file made November 2023): the Merrill Hill (Frontside) inset shows only Double Refraction, Spectra and Prism, checked 2026-12-19"
    ],
    "kind": "not_on_list"
@@ -185,5 +198,73 @@
   "White Cap Quad",
   "White Heat Quad"
  ],
- "lifts_source": "Sunday River 2024-25 winter trail map (skimap.org map 30039, the resort's PDF): the printed numbered lift list 01 to 19 (the newer maps on skimap.org are summer maps)"
+ "lifts_source": "Sunday River 2024-25 winter trail map (skimap.org map 30039, the resort's PDF): the printed numbered lift list 01 to 19 (the newer maps on skimap.org are summer maps)",
+ "way_ratings": {
+  "199371371": 2,
+  "199375040": 1,
+  "199384585": 2,
+  "199384576": 1,
+  "263844330": 3
+ },
+ "way_ratings_note": "Tempest: black above, blue below; the map changes colour just above Village Trail, where way 199375040 starts. Downdraft: black from the top of Spruce Peak (199384585), blue as Lower Downdraft beside Peak Lodge (199384576). T72 (263844330): see kept_harder.",
+ "kept_harder": {
+  "way 263844330": "T72: the list says blue, the map draws both halves as a terrain park without a level. Two levels easier needs a second source: stays expert"
+ },
+ "changes": [
+  {
+   "run": "Last Mile",
+   "way": 199387866,
+   "from": 0,
+   "to": 1,
+   "source": "the trail list behind Sunday River's Mountain Report page (www.sundayriver.com/mountain-report, 144 trails with a level) and the resort's interactive trail map (vicomap-cdn.resorts-interactive.com/map/1422, linked from its Resort Maps page), both read 2026-12-24; a blind second reader saw the same colour on the map",
+   "date": "2026-12-24",
+   "method": "list and map"
+  },
+  {
+   "run": "Cutoff",
+   "way": 9000000003,
+   "from": 0,
+   "to": 1,
+   "source": "the trail list behind Sunday River's Mountain Report page (www.sundayriver.com/mountain-report, 144 trails with a level) and the resort's interactive trail map (vicomap-cdn.resorts-interactive.com/map/1422, linked from its Resort Maps page), both read 2026-12-24; a blind second reader saw the same colour on the map",
+   "date": "2026-12-24",
+   "method": "list and map"
+  },
+  {
+   "run": "3D",
+   "way": 199387862,
+   "from": 3,
+   "to": 1,
+   "source": "the trail list behind Sunday River's Mountain Report page (www.sundayriver.com/mountain-report, 144 trails with a level) and the resort's interactive trail map (vicomap-cdn.resorts-interactive.com/map/1422, linked from its Resort Maps page), both read 2026-12-24; a blind second reader saw the same colour on the map",
+   "date": "2026-12-24",
+   "method": "list and map"
+  },
+  {
+   "run": "Lower Tempest",
+   "way": 199375040,
+   "from": 2,
+   "to": 1,
+   "source": "the trail list behind Sunday River's Mountain Report page (www.sundayriver.com/mountain-report, 144 trails with a level) and the resort's interactive trail map (vicomap-cdn.resorts-interactive.com/map/1422, linked from its Resort Maps page), both read 2026-12-24; a blind second reader saw the same colour on the map",
+   "date": "2026-12-24",
+   "method": "list and map"
+  },
+  {
+   "run": "Lower Downdraft",
+   "way": 199384576,
+   "from": 2,
+   "to": 1,
+   "source": "the trail list behind Sunday River's Mountain Report page (www.sundayriver.com/mountain-report, 144 trails with a level) and the resort's interactive trail map (vicomap-cdn.resorts-interactive.com/map/1422, linked from its Resort Maps page), both read 2026-12-24; a blind second reader saw the same colour on the map",
+   "date": "2026-12-24",
+   "method": "list and map"
+  }
+ ],
+ "same_as": {
+  "Tempest (Upper)": "Upper Tempest",
+  "Tempest (Lower)": "Lower Tempest",
+  "Upper Airglow": "Airglow",
+  "Lower Airglow": "Airglow"
+ },
+ "confirm": {
+  "way 199387877": "Who-Ville: a terrain park on the resort's interactive map and in its report",
+  "way 199387853": "Wonderland Park: a terrain park on the resort's interactive map and in its report"
+ }
 }

@@ -107,7 +107,9 @@
   "1584286347": 3,
   "29431423": 3,
   "31118554": 3,
-  "20031112864": 2
+  "20031112864": 2,
+  "29430025": 4,
+  "31569142": 4
  },
  "changes": [
   {
@@ -240,5 +242,6 @@
    "method": "list and map; red on live only because the line is not cut yet"
   }
  ],
- "runs_note": "Every live line was compared with the panorama and the list on 2026-12-22, with a blind second reading of all 168 lines. The last 131 m of blue 46 (way 31112864) are also the red link from 50 to Tressdorfer Alm; split_ways gives that part red at the next rebuild."
+ "runs_note": "Every live line was compared with the panorama and the list on 2026-12-22, with a blind second reading of all 168 lines. The last 131 m of blue 46 (way 31112864) are also the red link from 50 to Tressdorfer Alm; split_ways gives that part red at the next rebuild.",
+ "way_ratings_note": "2026-12-26, by place: 29430025, 31569142: a black dotted line on the resort's ski panorama, drawn like 61, which the resort's list calls 'Skiroute 61'; stored as a ski route (4), read 2026-12-26, two readings agree."
 }

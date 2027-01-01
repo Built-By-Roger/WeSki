@@ -1,6 +1,6 @@
 {
  "source": "Sahoro Resort official course list (sahoro-resort.com/winter/ski/course-info, 21 courses with level); Japanese scheme: 初級者 green, 中級者 red, 上級者 black",
- "fetched": "2026-12-22",
+ "fetched": "2026-12-26",
  "runs": {
   "Center Bowl Way": 3,
   "Central Avenue": 2,
@@ -25,7 +25,7 @@
   "The Skirts Road": 0
  },
  "scheme": "colour",
- "not_on_list_note": "Read again 2026-12-22: all 21 courses as before. Thrilling Course is not on the list (red as a guess since 2026-12-23, see way_ratings_note). The long unnamed ways 327565014 and 327565015 look like the rest of South Street (beginner) and North Avenue (intermediate) and have those colours already.",
+ "not_on_list_note": "Read again 2026-12-22: all 21 courses as before. Thrilling Course is not on the list (red as a guess since 2026-12-23, see way_ratings_note). The long unnamed ways 327565014 and 327565015 look like the rest of South Street (beginner) and North Avenue (intermediate) and have those colours already. 2026-12-26: read again, all 21 courses and levels as before. The page gives South Street 2,700 m and at most 24 degrees; 327565014 is 2,339 m and 24 degrees over its steepest 30 m. The site shows no course map, so nothing is named by place.",
  "way_ratings": {
   "327565016": 2,
   "327566837": 2,

@@ -2,6 +2,7 @@
  "id": "zillertal-arena",
  "name": "Zillertal Arena",
  "region": "Salzburg, Austria",
+ "street_lines_note": "Changed by hand on 2026-12-28 in the built map (copy eaf255b8c4b3 from 695286e2982b), because the straight walk led through water or over a railway. The new line follows streets, paths and bridges as the official base map basemap.at draws them (read 2026-12-28), a few metres exact. Places with such a line: Gästehaus Zillertal (346 m), Alpenhotel Tirolerhof (331 m). The build does not make these lines by itself: add them again after a rebuild.",
  "tz": "Europe/Vienna",
  "auto": true,
  "area_osm": "way/539189765",
@@ -109,5 +110,7 @@
   "Magic carpet": "rule: not joined to the rest of the lifts on the map",
   "Sonnalm": "rule: not joined to the rest of the lifts on the map"
  },
- "include_note": "2026-12-21 hand check: the Gerlossteinwand above Hainzenberg (Gerlossteinbahn, the Arbiskogel and Sonnalm chairs, the Larchkopf t-bar, two beginner carpets, runs 1, 1a, 2, 3 and 4) is in the resort's own piste and lift data and on its winter panorama (\"Gerlosstein\"), but lay south of the map's box; added with the box moved south to 47.195. It is a separate area reached by road, not joined to the rest by any run or lift."
+ "include_note": "2026-12-21 hand check: the Gerlossteinwand above Hainzenberg (Gerlossteinbahn, the Arbiskogel and Sonnalm chairs, the Larchkopf t-bar, two beginner carpets, runs 1, 1a, 2, 3 and 4) is in the resort's own piste and lift data and on its winter panorama (\"Gerlosstein\"), but lay south of the map's box; added with the box moved south to 47.195. It is a separate area reached by road, not joined to the rest by any run or lift.",
+ "two_way_lifts": ["29149541", "31895402", "76424905", "1495266790", "26948249", "444437080", "48240933", "1495273384"],
+ "two_way_lifts_note": "web.zillertalarena.com, 'Trip up & down Rosenalmbahn': 'mountain and valley ride on the Rosenalmbahn for pedestrians' in winter. The Karspitzbahn takes no pedestrians and stays one way. www.zillertalarena.com, winter prices: 'Berg- & Talfahrt' for Gerlossteinbahn, Isskogelbahn, Dorfbahn Gerlos and Dorfbahn Königsleiten; read 2026-12-24"
 }

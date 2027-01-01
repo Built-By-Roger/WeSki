@@ -30,7 +30,8 @@
   "lifts": 7,
   "rated": 1.0,
   "skimap": null,
-  "web": null
+  "web": "https://ski.salla.fi/",
+  "web_note": "refuses automated clients (browser check, 403), 2026-12-24"
  },
  "area_name": "Salla Ski Resort",
  "area_buffer": 300,

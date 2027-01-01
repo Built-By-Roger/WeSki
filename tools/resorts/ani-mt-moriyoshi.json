@@ -29,11 +29,131 @@
   "skimap": "1378",
   "web": "https://www.aniski.jp/ski/"
  },
+ "way_pts": {
+  "1134029383": {
+   "pts": [
+    [140.498986, 39.954899],
+    [140.498719, 39.954971],
+    [140.498182, 39.955004],
+    [140.497803, 39.954971],
+    [140.497357, 39.954892],
+    [140.497041, 39.954874],
+    [140.496839, 39.954898],
+    [140.49673, 39.954939]
+   ],
+   "len": 199,
+   "why": "Only its last metres: Tsukinowa Course, which it joins, was moved into its cut (GSI photo 2016), and the end follows without a hook. Score 0.40 to 0.45; steepest 30 m 29 to 30 degrees, climb 0."
+  },
+  "1134029372": {
+   "pts": [
+    [140.514618, 39.975559],
+    [140.513989, 39.974932],
+    [140.51371, 39.974606],
+    [140.51349, 39.974281],
+    [140.513223, 39.97401],
+    [140.513095, 39.97391],
+    [140.513051, 39.973849],
+    [140.512952, 39.973812],
+    [140.512484, 39.973699],
+    [140.511689, 39.973676],
+    [140.511423, 39.973624],
+    [140.511284, 39.973555],
+    [140.511243, 39.973496],
+    [140.51124, 39.973409]
+   ],
+   "len": 408,
+   "why": "GSI aerial photo (2016), looked at 2026-12-28: from 40 to 230 m the line ran along the forest edge, up to 12 m beside the middle of the cut; now on the cut (photo score 0.76 to 0.95; steepest 22 to 23)."
+  },
+  "1134029384": {
+   "pts": [
+    [140.499545, 39.954928],
+    [140.499177, 39.954803],
+    [140.49908, 39.954891],
+    [140.499064, 39.954974],
+    [140.49908, 39.955091]
+   ],
+   "len": 82,
+   "why": "GSI aerial photo (2016), looked at 2026-12-28: its top follows the moved Tsukinowa Course, without the turn back uphill (photo score 0.44 to 0.86; steepest 23 to 17)."
+  },
+  "1134029381": {
+   "pts": [
+    [140.497452, 39.954301],
+    [140.497323, 39.954427],
+    [140.497157, 39.95466],
+    [140.497027, 39.954795],
+    [140.496863, 39.954893],
+    [140.496315, 39.955077],
+    [140.495924, 39.955177],
+    [140.495221, 39.955273],
+    [140.494589, 39.955391]
+   ],
+   "len": 300,
+   "why": "GSI aerial photo (2016), looked at 2026-12-28: the line lay in the shadow at the wood's edge, up to 12 m beside the open slope, and its top follows the moved Tsukinowa Course; now on the open slope (photo score 0.23 to 0.86; steepest 20 as before)."
+  },
+  "1134029379": {
+   "pts": [
+    [140.503011, 39.957408],
+    [140.502586, 39.957265],
+    [140.502216, 39.957096],
+    [140.501806, 39.956807],
+    [140.50157, 39.956593],
+    [140.501309, 39.956173],
+    [140.500841, 39.955784],
+    [140.500196, 39.95534],
+    [140.49938, 39.954823],
+    [140.499229, 39.954705],
+    [140.498996, 39.954479],
+    [140.498833, 39.954397],
+    [140.498155, 39.95425],
+    [140.497921, 39.954213],
+    [140.49771, 39.954221],
+    [140.497276, 39.954354],
+    [140.497042, 39.954407],
+    [140.496807, 39.954442],
+    [140.495642, 39.954445],
+    [140.495275, 39.954484],
+    [140.494775, 39.954508],
+    [140.494357, 39.954485],
+    [140.493826, 39.954375],
+    [140.493338, 39.954183],
+    [140.492892, 39.954065],
+    [140.492535, 39.953983],
+    [140.492369, 39.953983],
+    [140.492313, 39.953983],
+    [140.492092, 39.954028],
+    [140.492006, 39.954117],
+    [140.491982, 39.954243],
+    [140.491999, 39.954338],
+    [140.492117, 39.954453]
+   ],
+   "len": 1162,
+   "why": "GSI aerial photo (2016), looked at 2026-12-28: from 290 to 750 m the line ran along the forest edge, up to 25 m beside the middle of the wide cut; now on the cut (photo score 0.10 to 0.33; climb 0.7 to 1.1 m; steepest 30 m 23 to 25 degrees, on the open face at about 355 m). Rest unchanged."
+  }
+ },
  "area_name": "森吉山阿仁スキー場",
  "area_buffer": 300,
  "terrain_source": "GSI Japan 5 m DEM (other 100%)",
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_tags": {
+  "1134029383": {
+   "piste:grooming": "no"
+  },
+  "1134029385": {
+   "piste:grooming": "no"
+  }
+ },
+ "way_tags_note": "2026-12-26: 1134029383: ungroomed red link from the green run to the red one; 1134029385: ungroomed red branch of 5 Tsukinowa, under lift 1 to the green slope. In OpenStreetMap backcountry lines without a name; drawn on the resort's own map, read 2026-12-26, two readings agree.",
+ "way_names": {
+  "1134029371": "Sunshine Course",
+  "1134029374": "Paradise Course",
+  "1134029393": "Paradise Course",
+  "1134029390": "Paradise Course",
+  "109700913": "Paradise Course",
+  "109706401": "Paradise Course",
+  "109707226": "Rakuraku Course"
+ },
+ "way_names_note": "by place on the resort's own course map and list (www.aniski.jp/ski), read 2026-12-27; two readings, the second without knowing our names"
 }

@@ -31,11 +31,52 @@
   "skimap": "1303",
   "web": "https://www.bankei.co.jp/"
  },
+ "way_pts": {
+  "1080149143": {
+   "pts": [
+    [141.276657, 43.024284],
+    [141.276669, 43.024125],
+    [141.276852, 43.024026],
+    [141.277012, 43.024025],
+    [141.277184, 43.024079],
+    [141.277218, 43.024337],
+    [141.277173, 43.024576],
+    [141.277174, 43.024917],
+    [141.277209, 43.025224],
+    [141.2772, 43.025429],
+    [141.277062, 43.025617],
+    [141.276677, 43.025925],
+    [141.276273, 43.026179],
+    [141.27587, 43.026721],
+    [141.275774, 43.027099],
+    [141.275677, 43.027351],
+    [141.275617, 43.027595],
+    [141.275568, 43.027811],
+    [141.275581, 43.027991],
+    [141.275705, 43.028171],
+    [141.275914, 43.028323],
+    [141.276283, 43.028494],
+    [141.276615, 43.028619],
+    [141.276912, 43.029014],
+    [141.277098, 43.029401],
+    [141.277887, 43.029888]
+   ],
+   "len": 840,
+   "why": "the upper part ran under the power lines beside its cut and the lower bend along the tree edge; put on the middle of the cut in the GSI photo of 2021 (aerial check, 2026-12-27)"
+  }
+ },
  "area_name": "さっぽろばんけいスキー場",
  "area_buffer": 300,
  "terrain_source": "GSI Japan 5 m DEM (other 100%)",
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "drop_ways": {
+  "264880750": "not in the resort's safety report 2025-26, which lists every lift in use, and not drawn on its current map (bankei.co.jp/ski/), read 2026-12-27",
+  "264880747": "not in the resort's safety report 2025-26, which lists every lift in use, and not drawn on its current map (bankei.co.jp/ski/), read 2026-12-27"
+ },
+ "way_names": {
+  "1080146815": "Green B"
  }
 }

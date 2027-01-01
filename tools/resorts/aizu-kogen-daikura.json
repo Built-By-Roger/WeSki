@@ -31,11 +31,61 @@
   "skimap": "1408",
   "web": "https://daikura.net/"
  },
+ "way_pts": {
+  "303144088": {
+   "pts": [
+    [139.630764, 37.179773],
+    [139.631155, 37.179997],
+    [139.631781, 37.180475],
+    [139.632253, 37.180965],
+    [139.632481, 37.181317]
+   ],
+   "len": 280,
+   "why": "Cut back to start at the road, where Komadome one now runs (aerial photo, GSI, 2013); the rest of the line is unchanged. Exception for this one line, agreed 2026-12-27: its photo-cut score rises by only 0.047 (0.036 to 0.083), 0.05 is asked, because its lane is dark grass that the score does not see"
+  },
+  "303144106": {
+   "pts": [
+    [139.626337, 37.177373],
+    [139.626146, 37.177983],
+    [139.626087, 37.17842],
+    [139.626222, 37.179059],
+    [139.626408, 37.179395],
+    [139.62698, 37.179846],
+    [139.627368, 37.179948],
+    [139.627776, 37.179994],
+    [139.62827, 37.179927],
+    [139.628707, 37.17979],
+    [139.628898, 37.179836],
+    [139.629093, 37.179861],
+    [139.629517, 37.179794],
+    [139.6298, 37.179772],
+    [139.630049, 37.179725],
+    [139.630297, 37.179728],
+    [139.630739, 37.179775],
+    [139.630952, 37.179758],
+    [139.631112, 37.179692],
+    [139.631254, 37.179617],
+    [139.631415, 37.179559],
+    [139.631593, 37.179531],
+    [139.631946, 37.179495],
+    [139.632265, 37.17949],
+    [139.632562, 37.179503]
+   ],
+   "len": 807,
+   "why": "Aerial photo (GSI, 2013): the lower end went through about 200 m of wood; moved onto its road, 2026-12-27"
+  }
+ },
  "area_name": "会津高原だいくらスキー場",
  "area_buffer": 300,
  "terrain_source": "GSI Japan 5 m DEM (other 100%)",
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_tags": {
+  "302807151": {
+   "aerialway:occupancy": "3"
+  }
+ },
+ "way_tags_note": "春木沢トリプルリフト on https://daikura.net/skislope/, read 2026-12-27."
 }

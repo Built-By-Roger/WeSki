@@ -35,5 +35,25 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "drop_ways": {
+  "213210773": "Aiguilles: served only by the lift Aiguilles, which is not on the resort's list for winter 2026-27, and neither is the run (lesstationsdeladrome.fr, 22 Dec 2026; drome-cestmanature.com, 11 Dec 2026); only for this winter, comes back if the lift opens",
+  "213210774": "Bartavelle: served only by the lift Champ Tondu 2, which is not on the resort's list for winter 2026-27, and neither is the run (lesstationsdeladrome.fr, 22 Dec 2026; drome-cestmanature.com, 11 Dec 2026); only for this winter, comes back if the lift opens",
+  "213210776": "Champ Tondu 2: not on the resort's list of lifts for winter 2026-27 (lesstationsdeladrome.fr, 22 Dec 2026; drome-cestmanature.com, 11 Dec 2026); only for this winter, comes back if the lift opens",
+  "213210779": "Aiguilles: not on the resort's list of lifts for winter 2026-27 (lesstationsdeladrome.fr, 22 Dec 2026; drome-cestmanature.com, 11 Dec 2026); only for this winter, comes back if the lift opens",
+  "213210780": "Bartavelle: served only by the lift Champ Tondu 2, which is not on the resort's list for winter 2026-27, and neither is the run (lesstationsdeladrome.fr, 22 Dec 2026; drome-cestmanature.com, 11 Dec 2026); only for this winter, comes back if the lift opens",
+  "213210782": "Lièvre blanc, upper part above the junction with 213210781: reached only by the lift Champ Tondu 2, which is not on the resort's list for winter 2026-27 (lesstationsdeladrome.fr, 22 Dec 2026; drome-cestmanature.com, 11 Dec 2026); the lower part is on the list as \"Lièvre Blanc du 2\" and stays; only for this winter, comes back if the lift opens",
+  "213210783": "Chamois: served only by the lift Aiguilles, which is not on the resort's list for winter 2026-27, and neither is the run (lesstationsdeladrome.fr, 22 Dec 2026; drome-cestmanature.com, 11 Dec 2026); only for this winter, comes back if the lift opens",
+  "213210785": "Aiguilles: served only by the lift Aiguilles, which is not on the resort's list for winter 2026-27, and neither is the run (lesstationsdeladrome.fr, 22 Dec 2026; drome-cestmanature.com, 11 Dec 2026); only for this winter, comes back if the lift opens"
+ },
+ "split_ways": {
+  "213210782": [
+   [
+    5.768314,
+    44.672649
+   ],
+   "",
+   ""
+  ]
  }
 }

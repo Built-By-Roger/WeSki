@@ -15,6 +15,27 @@ no saved day at that mountain: the owner's rule), More (menu) with two sub-scree
 advanced (the test mode is now "Simulated location" there, with an orange Simulation badge in the header), Map legend,
 Mountain weather (Summit/Base and Today/7 days switches, "More conditions" folds).
 
+## Ski days in and out as files (#1024)
+
+A card at the end of History imports GPX files (several at once) and exports all days; a saved day has "Export this day"
+(and, once switched on, "Send to Strava" and "Save to Apple Health": `docs/STRAVA_AND_HEALTH.md`).
+Reading, writing and the rules are in `src/dayfiles.js`, the screens in `src/dayfilesui.js`, the browser test in
+`tests/smoke/dayfiles.mjs`. What is kept and sent: `docs/PRIVACY_DATA.md`.
+- Runs, lifts and totals of another app's file come from our own tracker (`src/tracker.js`) with the mountain's own ground
+  and lifts, so they can differ from what the other app showed. The mountain is found from the positions. A pause over 6
+  hours starts another day; points 10 to 30 seconds apart get points in between, or the tracker could not tell a lift from
+  a run; points further apart than that are not counted as travel, as on a live day.
+- Our own export carries the tracker's marks (run, lift) in GPX's place for extras, so it gives the same totals on another
+  phone. Saved directions and the group are not in the file. Exports are cut into files of 40 MB at most.
+- A day is not added again when its id is saved already, or when saved days together cover at least half of its
+  time. A longer file of a day already saved from a shorter one is refused with a message: an import never writes over a
+  saved day.
+- The file picker names the types it accepts, so an iPhone does not offer the camera or photos.
+- A day away from every map is saved with `origin` (where its metres are counted from) and listed in the History of every
+  mountain, without a replay. Its heights are the file's own and it knows no lifts, so its totals are rougher.
+- A file is saved through the phone's share sheet, on a computer as a download, in the Android app through our own small
+  plugin (`ios-beta/ShareFilePlugin.java`). Not tried on a real phone.
+
 ## Start screen and globe
 
 Start screen (owner's mock-up, 2026-11-17; title and pull-up from 2026-11-23, #83): no logo picture, "SkiWithMe" in
@@ -80,17 +101,30 @@ in `public/data/index.json` (`name`, `local`, `names`), made by `tools/place_nam
 outline (`tools/fetch_names.py` → `tools/names_i18n.json`; run it again after adding mountains) and
 `tools/english_names.json` for mountains OpenStreetMap names only in their own script; the app picks them in
 `src/mountainnames.js`. Search finds a mountain by any of its names.
+Help words (ski patrol, first aid, mountain rescue, fire station) are translated only as whole phrases that mean such a
+post ("poste de secours"); a help word left over in a name ("Notre-Dame du Bon Secours") switches the translation off (`PLAIN`).
+"Bergwacht" counts only as the first word with more after it (in Austria it can be a nature warden), "service des pistes"
+and "sécurité des pistes" only as the whole name.
 
 ## Emergency button (2026-11-23, issue #92)
 
-A red SOS button at the top of the map's right-hand column (and "Emergency" at the top of More) opens a sheet with the
+A red SOS button at the bottom of the map's right-hand column (and "Emergency" at the top of More) opens a sheet with the
 mountain's ski patrol number (tel: link), the country's general numbers (US 911; France 112; Switzerland 144, Rega 1414,
 112; Austria 140, 144, 112; Japan 119), the rule "if unsure, call the general number", the skier's coordinates, the run
 and lift they are on or near, and the source and check date. Free, never behind the paywall, bundled into the app
 (`src/emergency.json`, `src/emergency.js`), so it works offline.
 Adding a mountain's number: "Emergency number" in `docs/ADDING_MOUNTAINS.md`.
 Calling has not been tried on a real phone or in the TestFlight app.
-On screens up to 660 px high the map buttons stand in two columns, SOS top right, so the top labels never cover it (#443).
+**Folding map buttons** (Connor, 2026-12-30): SOS always shows. The small arrow above it unfolds the other
+buttons upward (2D, location, pocket mode, report, legend) and folds them again; the app starts folded, the phone remembers
+the choice (`fabsOpen`), and picking a map layer folds them. On screens up to 660 px high they stand in two rows (#443).
+
+## Speed colours in the replay (Connor, 2026-12-30)
+
+The line of a replayed day or run is coloured by speed: green, yellow, orange, red at 10, 20, 30 and 40 mph (15, 30, 45 and
+60 km/h), blending in between, with the scale under the slider and a dot beside the current speed. `STOPS` in
+`src/speedcolour.js` holds the points. Each point takes the mean over 4 s on either side, so uneven GPS makes no stripes.
+Lift rides stay grey and stops pink. It is drawn on the phone from the saved day; the picture and the video of a day show no speed.
 
 ## Lift waits, group seats, ski pass filter (2026-11-29, #185, #187)
 
@@ -130,12 +164,106 @@ the terms say so. Pocket mode (website only) stays on top of it. Not tried on a 
 
 The group screen's main button is "Invite your crew" (`share-code` in `src/main.js`, `src/invite.js`). Right after
 someone creates a group there, the screen also says "Your group is ready. Invite your crew…" until they share it. The
-message is "Ski with me on SkiWithMe — join my group with code <CODE>: <site>" (the live address in the phone apps,
+message is "Ski with me on SkiWithMe — join my group with code <CODE>: <site>/join#<CODE>" (the live address in the phone apps,
 set by `ios-beta/prepare.mjs`). It opens the share sheet where the browser has one (`navigator.share`: iPhone Safari and,
 we expect, the iPhone app's web view); else it is copied with the toast "Invite copied."; else the code is shown. The
-Android app's web view has no share sheet, so there it is copied (a native share plugin would add one). There is no
-link that joins a group by itself: the friend opens the site or app and types the code. Nothing is sent to our server.
-Not tried on a real phone.
+Android app's web view has no share sheet, so there it is copied (a native share plugin would add one). Nothing is
+sent to our server. Not tried on a real phone.
+
+### The invite link (#1027)
+
+`<site>/join#<CODE>` (`src/joinlink.js`) opens the site on the "Join a group" box with the code filled in. It never joins
+by itself: a first visit goes through the terms, then the box, and the year-of-birth question comes when "Join Group" is
+tapped, as with a typed code.
+- **Why "#":** the code gives access to live locations. A browser never sends what follows "#", so the link puts it in no
+  server log, link preview or referrer. It is taken out of the address bar and the history at once, and kept in the tab's
+  own storage only until the box is shown.
+- **Already in a group:** the box says so and asks; the old group is left only after the new one is found and has room.
+- **A child in a parent's family group:** the link is refused in the browser where the child joined. Another browser, or the
+  website when the child joined in the app (a link that did not open the app), cannot tell: the year-of-birth question guards there, as with a typed code. A family group's own code works as when typed: the
+  person waits until the parent lets them in. The child code (`?child=`) is a different code and is not accepted here.
+- **Ended group, wrong or incomplete code:** the box says so. Tries count towards the same hourly limit as typed codes.
+- **Phone apps (#1089):** where the app is installed the link opens it on the same box, also while it is already open; there it
+  waits until no other box is open and no mountain is loading. On a child's phone in a parent's group the app refuses the
+  link, as the browser does. The code is never written to a log. Without the app, or where the phone or a chat app keeps the
+  link in a browser, the website opens and its box says how to get the app and to enter the code there. Set-up, and what the
+  iPhone still needs: "Invite links that open the apps" in `docs/STORE_RELEASE.md`. Not tried on a real phone.
+
+## Video of the day (2026-12-29, issue #1026)
+
+`src/dayvideo.js`, "Make a video" under the button of the picture of the day (next section): 720 × 1280, 30 frames a
+second, 15 to 20 seconds, about 13 MB, no sound. The day's runs and lift rides one after another on the 3D map, with
+vertical, runs and distance counting up, the mountain, the date, our name and address, and the map's credits in full. The
+track comes from the same `trackParts` as the picture, and friends, pins, routes, a replay's track and map layers are left out (a running replay ends when a video is started). So
+are the first and last 200 m of the day, and the skier in the opening and closing seconds: the order of a replay would show
+where someone set off and stopped. The numbers still count the whole day.
+
+- It is not a screen recording: each frame is drawn, encoded with the browser's own H.264 encoder (WebCodecs) and packed
+  into an MP4 by us. So a slow phone takes longer but the video stays smooth, and the file has a fixed frame rate, its
+  length and its index at the front. The browsers' own recorder (MediaRecorder) leaves the length out.
+- The button shows only where the browser says it can make H.264 at this size. From documentation: iPhone and Mac Safari
+  from 16.4, Chrome and Android's web view from 94 (H.264 depends on the device), Firefox on computers from 130, not Firefox
+  on Android.
+- The map is borrowed while it is made (`film`): held, drawn from a camera of its own, and given back as it was, also after
+  Cancel or an error. GPS and tracking go on, and the screen stays on. For people who ask their phone
+  for less motion the map behind the panel is hidden meanwhile. Leaving the panel stops it and frees the memory. While the app is off the
+  screen it waits.
+- Shared like the picture; the Android app's plugin takes the file in pieces. Not tried on a real phone.
+
+## Badges, comparing with friends, picture of the day (2026-12-28, issue #1015)
+
+All free. None of it shows or uses a top speed. Not tried on a real phone.
+
+**Badges** (`src/badges.js` the rules, `src/badgesui.js` the screen): 28 badges for ski days, vertical, runs, distance,
+mountains, countries, early lifts, full days, days in a row and seasons. They are worked out from the saved days each time,
+so nothing is stored for them, and deleting a day can take a badge away. Simulated days and days without a run never count. Imported
+days count (Zach, 2026-12-29), but one from a mountain without a map here counts for no mountain or country.
+There is no badge for speed, hard runs, closed terrain, skiing in the dark, skiing alone, or a record in one day: a badge
+must not push a tired skier on. An early lift counts from 7:00 to 9:00 and a full day is 5 hours between 7:00 and 17:00, in
+the mountain's own time. They open from the top of History. A new badge shows one short note after the day is saved, never
+while recording, moving or under the motion lock.
+Every badge has a tier by how hard it is to get (owner, 2026-12-31): bronze, silver, gold, platinum, diamond, each its own
+colour and always with the tier's name beside it. An earned one is a medal with a ribbon, one still to earn an outline.
+
+**Compare with friends** (`src/compare.js`, card on the Group screen): a table of vertical, runs and ski days, today and
+this season, for the members who switched on "Show my totals to this group". Off at first in every group. A season starts on
+1 August (1 January south of the equator). What is sent and kept: "Groups" in `docs/PRIVACY_DATA.md`.
+
+**Picture of the day** (`src/daypic.js`, button on a saved day): a 1080 × 1920 picture drawn on the phone, with mountain,
+date, vertical, runs, distance and time over the app's own 3D map, without its runs, lifts, labels, people, zones and
+map layers: only what was ridden is drawn (owner, 2027-01-01, issue #1094, `src/daymap.js`), by difficulty or, with the
+switch under the picture, all in one color. Where the GPS track follows a run or a lift, the map's own line is drawn as far as it was ridden;
+a run that was only crossed is left out, and ground away from every run keeps the track itself, in grey. The map's sources
+are credited in full. Where the 3D view is not to be had, the older drawing on white ground is made instead. Only finished runs and lifts close to the resort's own lines are drawn, so the way from a car or a house never is. It
+covers one recording. It opens the share sheet where there is one, else it is saved as a file; the Android app uses its own
+small plugin (`ios-beta/SharePicturePlugin.java`), since its web view has no share sheet.
+
+## Powder alerts (2026-12-29, issue #1020)
+
+Forecast → "Powder alerts" (pass holders). A switch that starts off, an amount of snow in the app's units, a tick per
+mountain on the Forecast list (none ticked), and, where the server has its key and the browser can do it, a second switch
+for the evening notification. Without the notification a line at the top of the start screen says it when the app is opened
+(`#powder-bar`): one tap opens the Forecast, ✕ closes it. It is part of the start screen, so it
+never covers the map. In the phone apps the second switch appears only when the app was built with notifications and the server has
+that app's key (#1057); a tapped notification opens that mountain's day. Rules, storage and the owner's steps:
+`docs/POWDER_ALERTS.md`.
+
+## Avalanche level and webcams (2026-12-30, issue #1055)
+
+Both are on the weather sheet and on the Forecast tab's day view, free for everyone, on a locked day and without a forecast too.
+
+**Avalanche danger** (`src/avalanche.js`, `worker/avalanche.js`). Where a service's licence allows it: the official level 1
+to 5 with its word, the area, the heights, how long it is valid, the credit and a link to the full bulletin. Elsewhere only
+a link to the official site, or no card where we know no site. We never work a level out. A bulletin that is over, missing or unreadable
+says "not available"; nothing is kept on the phone. Every warning region that a lift or run touches is shown by name, and a
+part in a region whose level we may not show is named first, with its own bulletin. A short linked source line stays on the card
+(SLF asks for it); the licence is in "Credits and information". The day view shows a bulletin on the days it holds, today or later.
+Which services, and why not the others: "Avalanche bulletins" in `docs/FORECAST_SOURCES.md`.
+
+**Webcams** (`src/webcams.js`, `src/webcams.json`): a link to the resort's own webcam page, opened outside the app. No
+picture is embedded or copied. To add one: the page must be on the resort's (or its lift company's) own site, answer our
+`weski-build` client with 200, and be allowed by the site's robots.txt. A site that refuses automated clients is left out
+(the Epic resorts, for example). The first 50 were checked on 2026-12-30.
 
 ## Store rating pop-up (2026-12-15, issue #537)
 
@@ -212,6 +340,13 @@ a real phone.
 - A tapped run, and a tapped lift base or top, add "Resort reports: Open" (or the state) to their card.
 - Loaded when a mountain opens and again when the app comes back to the front, at most every 5 minutes; a failed
   reload keeps what is shown. Source, matching and states: "Live lift and run status" in `docs/FORECAST_SOURCES.md`.
-- European mountains get the same screen from LiftRadar (167 on 2026-12-23): the time is the report's in the
-  mountain's time zone, each lift and run names its LiftRadar resort, and the note under the list says it is read a few
+- European mountains get the same screen from LiftRadar (274 on 2026-12-29): the time is the report's in the
+  mountain's time zone, or "Read by LiftRadar at …" when the list gives none (string 3380), each lift and run names its LiftRadar resort, and the note under the list says it is read a few
   times a day and links LiftRadar and the resort's source (string 2747).
+
+## Credits and information
+
+Credits, sources and how a number was made are folded away at the very bottom of a panel (Connor, 2026-12-30), closed, never
+between two pieces of information. Mark such a line with `data-info="<what it is about>"`; `foldInfo` (`src/infofold.js`)
+moves it down after each drawing. Warnings about safety stay where they are, and the credit on a map picture stays on the
+picture, because OpenStreetMap asks for that.

@@ -38,5 +38,22 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "200140203": "Solisko",
+  "963137463": "Solisko",
+  "322874251": "1a",
+  "1150289549": "Esíčko",
+  "200140190": "Esíčko",
+  "322874248": "Interski",
+  "200140194": "Interski",
+  "1150289551": "Turistická",
+  "1150289546": "Turistická",
+  "200140208": "Turistická",
+  "322874252": "Turistická",
+  "322874246": "Furkotka",
+  "322874250": "5a",
+  "322874249": "Juniorska"
+ },
+ "way_names_note": "on the resort's 2026-27 piste map and run list (www.vt.sk, mapa-strbske-pleso-2026-27-v2.jpg, read 2026-12-26); two readings, the second blind, agree"
 }

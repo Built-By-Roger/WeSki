@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { Router } from '../src/routing.js';
-import { wayOnWarning } from '../src/routesteps.js';
+import { noWayOnWarning, wayOnWarning } from '../src/routesteps.js';
 import { Guide } from '../src/voice.js';
 
 // #665: a route that ends on a place whose only way on is harder than the limit says so before the start.
@@ -140,5 +140,48 @@ describe('the way on from a destination (#665)', () => {
   });
   it('the panel keeps the warning at the destination, where the skier has to leave', () => {
     expect(readFileSync('src/main.js', 'utf8')).toMatch(/if \(nav\.wayOn && r\) html \+=/);
+  });
+});
+
+// A place no lift can be reached from says so before the start, and says why only when that is certain.
+describe('no way on from a destination', () => {
+  // T --green "Meadow"--> M, and nothing leads on from M; `more` adds pieces, `extra` changes the run "Wall" back to B
+  const end = (more = [], extra = {}) => {
+    const M = map(false);
+    M.graph.edges.splice(2, 1, ...more.map((e) => ({ ...e, pts: [...nodes[e.a].slice(0, 2), ...nodes[e.b].slice(0, 2)] })));
+    Object.assign(M.trails[1], extra);
+    return new Router(M);
+  };
+  const wall = { a: 2, b: 0, k: 'p', r: 1, len: 650 };
+  const why = (r, o, at = { node: 2 }) => (r.wayOn(at, o) ? 'has a way' : r.whyNoWayOn(at, o));
+  it('the map has none', () => {
+    expect(why(end(), green)).toBe('none');
+    expect(noWayOnWarning('none')).toEqual({ title: 'No way on from there', none: true,
+      text: 'The map shows no way from there to a lift. Find out how to get back before you go.' });
+  });
+  it('a closed run or lift is the reason', () => {
+    for (const shut of ['t1', 'l0']) expect(why(end([wall]), { ...black, closed: new Set([shut]) })).toBe('closed');
+    expect(noWayOnWarning('closed').text).toBe('Every way from there to a lift uses a lift or run that is marked closed.');
+  });
+  it("the skier's own settings are the reason, alone or together with a closure", () => {
+    const r = end([wall], { unof: true });
+    expect(why(r, green)).toBe('settings');
+    expect(why(r, { ...green, unofficial: true })).toBe('has a way');
+    expect(why(r, { ...green, closed: new Set(['t1']) })).toBe('settings');
+    expect(noWayOnWarning('settings').text).toBe('With your settings and closures as they are now, there is no way from there to a lift.');
+  });
+  it('says nothing about a place off the network, or a map without lifts', () => {
+    expect(why(end(), green, { x: 9000, y: 9000 })).toBe(null);
+    const r = end(); r.edges.splice(0, 1);
+    expect(r.whyNoWayOn({ node: 2 }, green)).toBe(null);
+    expect(noWayOnWarning(null)).toBe(null);
+  });
+  it('spoken directions say it once, and not that the way on is above the limit', () => {
+    const r = end(), g = new Guide(metres);
+    const nav = { route: r.route({ node: 1 }, { node: 2 }, green), name: 'Hut', fresh: true, wayOn: noWayOnWarning('none') };
+    const said = g.update(nav, 5).join(' ');
+    expect(said).toContain('Caution: the app finds no way on from Hut to a lift.');
+    expect(said).not.toContain('above your limit');
+    expect(g.update({ ...nav, fresh: true }, 5).join(' ')).not.toContain('no way on');
   });
 });

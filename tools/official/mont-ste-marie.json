@@ -25,5 +25,6 @@
  "blue_black": [],
  "notes": [
   "2026-12-23 on the resort's list but not in this file: Liberation, Prestige (both blue), Rue Radar in two parts (blue, as on our map)."
- ]
+ ],
+ "closed_note": "Hidden by drop_ways in the config, read 2026-12-24: Sudermann Ridge (out of bounds on the resort's trail map and not in its run list); Klotz, Deep Purple and Vertigo (on neither; the map draws only forest there, read twice). Bypass stays: the map draws an unnamed cleared strip there, above the start of Dustin Cook."
 }

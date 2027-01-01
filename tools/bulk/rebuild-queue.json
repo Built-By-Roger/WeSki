@@ -83,27 +83,6 @@
   "pins": {},
   "names": {}
  },
- "brunni-haggenegg": {
-  "splits": [
-   {
-    "way": 723894019,
-    "cut": [
-     8.698895,
-     47.045597
-    ],
-    "at_m": 289,
-    "len_m": 887,
-    "upper": 1,
-    "lower": 2,
-    "run": "MR-Verbindungspiste"
-   }
-  ],
-  "easier": {
-   "723894019": 1
-  },
-  "pins": {},
-  "names": {}
- },
  "champorcher": {
   "splits": [
    {
@@ -152,10 +131,10 @@
    {
     "way": 491843949,
     "cut": [
-     171.667215,
-     -43.154503
+     171.667128,
+     -43.154326
     ],
-    "at_m": 43,
+    "at_m": 22,
     "len_m": 331,
     "upper": 2,
     "lower": 1,
@@ -169,23 +148,8 @@
   "names": {}
  },
  "kreischberg": {
-  "splits": [
-   {
-    "way": 61732908,
-    "cut": [
-     14.057597,
-     47.064911
-    ],
-    "at_m": 298,
-    "len_m": 844,
-    "upper": 2,
-    "lower": 3,
-    "run": "unnamed, 9 and 11 at the Rosenkranz lift"
-   }
-  ],
-  "easier": {
-   "61732908": 2
-  },
+  "splits": [],
+  "easier": {},
   "pins": {},
   "names": {},
   "shared": [
@@ -458,10 +422,11 @@
    "1355359817": 1,
    "139831522": 1,
    "1355359824": 1,
-   "1355359823": 1,
-   "1355416012": 2
+   "1355359823": 1
   },
-  "pins": {},
+  "pins": {
+   "1355416012": 3
+  },
   "names": {}
  },
  "resort-liaoning-ab0f23": {
@@ -487,7 +452,6 @@
  "bila-bila": {
   "splits": [],
   "easier": {
-   "309933288": 1,
    "668870077": 1
   },
   "pins": {},
@@ -523,7 +487,20 @@
   "names": {}
  },
  "tahko": {
-  "splits": [],
+  "splits": [
+   {
+    "way": 41428210,
+    "cut": [
+     28.019336,
+     63.295532
+    ],
+    "at_m": 197,
+    "len_m": 339,
+    "upper": 2,
+    "lower": 1,
+    "run": "link 9 below 13"
+   }
+  ],
   "easier": {
    "49782673": 2
   },
@@ -697,10 +674,10 @@
    {
     "way": 18642793,
     "cut": [
-     27.448482,
-     68.428908
+     27.448459,
+     68.428691
     ],
-    "at_m": 535,
+    "at_m": 559,
     "len_m": 959,
     "upper": 1,
     "lower": 2,
@@ -735,7 +712,7 @@
   "names": {
    "1213963134": "Logan's Run",
    "1213963129": "Logan's Run",
-   "1213963133": ""
+   "1213963133": "Shadow Bowl"
   }
  },
  "mount-cain-alpine-park": {
@@ -980,9 +957,6 @@
   "drops": {
    "1378406764": [
     "33513170"
-   ],
-   "33514504": [
-    "1378406740"
    ]
   }
  },
@@ -991,11 +965,7 @@
   "easier": {},
   "pins": {},
   "names": {},
-  "drops": {
-   "1493264630": [
-    "1369342870"
-   ]
-  },
+  "drops": {},
   "no_walk": [
    [
     [
@@ -1421,12 +1391,7 @@
   "easier": {},
   "pins": {},
   "names": {},
-  "joins": [
-   [
-    "trail:Lower Galloping Goose (bottom)",
-    "trail:Meadows"
-   ]
-  ],
+  "joins": [],
   "way_out": [
    "Marmot",
    "Bridges"
@@ -1469,9 +1434,6 @@
   "drops": {
    "267085679": [
     "267085717"
-   ],
-   "267085694": [
-    "1026009324"
    ]
   }
  },
@@ -1562,7 +1524,32 @@
   ]
  },
  "4-vallees-verbier-la-tzoumaz-nendaz-veys": {
-  "splits": [],
+  "splits": [
+   {
+    "way": 23214324,
+    "cut": [
+     7.272895,
+     46.102467
+    ],
+    "at_m": 55,
+    "len_m": 521,
+    "upper": 1,
+    "lower": 3,
+    "run": "direct variant below the fork"
+   },
+   {
+    "way": 20023214324,
+    "cut": [
+     7.273052,
+     46.103991
+    ],
+    "at_m": 173,
+    "len_m": 466,
+    "upper": 3,
+    "lower": 1,
+    "run": "blue Lacs again"
+   }
+  ],
   "easier": {},
   "pins": {},
   "names": {},
@@ -1646,7 +1633,7 @@
   ],
   "way_out": [
    "St. Anton",
-   "Fascination"
+   "The Snowflakes / Fascination"
   ],
   "reach": [
    "87096649",
@@ -2337,8 +2324,23 @@
   ]
  },
  "alta-snowbird": {
-  "splits": [],
-  "easier": {},
+  "splits": [
+   {
+    "way": 564199044,
+    "cut": [
+     -111.60759,
+     40.57242
+    ],
+    "at_m": 462,
+    "len_m": 706,
+    "upper": 2,
+    "lower": 1,
+    "run": "Sleepy Hollow"
+   }
+  ],
+  "easier": {
+   "20564199044": 1
+  },
   "pins": {},
   "names": {},
   "gaps": [
@@ -6296,5 +6298,183 @@
   "reach": [
    "409218692"
   ]
+ },
+ "borgafjallbackarna": {
+  "splits": [],
+  "easier": {
+   "1543062920": 0,
+   "1543065885": 0,
+   "1543065887": 1,
+   "1543065889": 1,
+   "1543065890": 3,
+   "1543065891": 2,
+   "1543322811": 0,
+   "1543322812": 0,
+   "1543065888": 2,
+   "1543065892": 3,
+   "1543062919": 2,
+   "1543066351": 0,
+   "1543322814": 1
+  },
+  "pins": {},
+  "names": {}
+ },
+ "les-entremonts": {
+  "splits": [
+   {
+    "way": 204769426,
+    "cut": [
+     5.850059,
+     45.458727
+    ],
+    "at_m": 1007,
+    "len_m": 1802,
+    "upper": 2,
+    "lower": 3,
+    "run": "Les Bruyères / La Julienne"
+   },
+   {
+    "way": 204769425,
+    "cut": [
+     5.85589,
+     45.461606
+    ],
+    "at_m": 341,
+    "len_m": 576,
+    "upper": 2,
+    "lower": 1,
+    "run": "Les Bruyères / La Combe"
+   }
+  ],
+  "easier": {},
+  "pins": {},
+  "names": {}
+ },
+ "skiareal-kuncice": {
+  "splits": [
+   {
+    "way": 1149931227,
+    "cut": [
+     16.932678,
+     50.18835
+    ],
+    "at_m": 37,
+    "len_m": 557,
+    "upper": 1,
+    "lower": 2,
+    "run": "4 Večerní"
+   }
+  ],
+  "easier": {},
+  "pins": {},
+  "names": {}
+ },
+ "schonried-saanenmoser-zweisimmen-st-step": {
+  "splits": [
+   {
+    "way": 34203406,
+    "cut": [
+     7.30996,
+     46.50298
+    ],
+    "at_m": 2096,
+    "len_m": 3264,
+    "upper": 1,
+    "lower": 2,
+    "run": "33 below 29/32"
+   }
+  ],
+  "easier": {},
+  "pins": {},
+  "names": {}
+ },
+ "la-berra": {
+  "splits": [
+   {
+    "way": 315159506,
+    "cut": [
+     7.175627,
+     46.670753
+    ],
+    "at_m": 1032,
+    "len_m": 3649,
+    "upper": 1,
+    "lower": 2,
+    "run": "12 below 01"
+   },
+   {
+    "way": 20315159506,
+    "cut": [
+     7.169532,
+     46.673617
+    ],
+    "at_m": 606,
+    "len_m": 2617,
+    "upper": 2,
+    "lower": 1,
+    "run": "03 below 12"
+   },
+   {
+    "way": 40315159506,
+    "cut": [
+     7.16468,
+     46.679739
+    ],
+    "at_m": 798,
+    "len_m": 2011,
+    "upper": 1,
+    "lower": 2,
+    "run": "15 below 03"
+   },
+   {
+    "way": 315073951,
+    "cut": [
+     7.1678,
+     46.682788
+    ],
+    "at_m": 1326,
+    "len_m": 2433,
+    "upper": 2,
+    "lower": 1,
+    "run": "04/05 below 11"
+   },
+   {
+    "way": 522878449,
+    "cut": [
+     7.173542,
+     46.670082
+    ],
+    "at_m": 223,
+    "len_m": 776,
+    "upper": 1,
+    "lower": 2,
+    "run": "12 below 02"
+   }
+  ],
+  "easier": {},
+  "pins": {},
+  "names": {}
+ },
+ "pal-arinsal": {
+  "splits": [
+   {
+    "way": 152826440,
+    "cut": [
+     1.45241,
+     42.54472
+    ],
+    "at_m": 1274,
+    "len_m": 1996,
+    "upper": 1,
+    "lower": 1,
+    "run": "Coll de la Botella"
+   }
+  ],
+  "easier": {
+   "152826440": 1,
+   "20152826440": 1
+  },
+  "pins": {},
+  "names": {}
  }
 }

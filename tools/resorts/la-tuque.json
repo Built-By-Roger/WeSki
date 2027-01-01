@@ -32,5 +32,20 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
- }
+ },
+ "way_names": {
+  "354951136": "Gilles-Cournoyer",
+  "354951134": "Côte-à-Médé",
+  "354951133": "Beau vallon",
+  "354951151": "Pente école",
+  "354951154": "Sous-bois Promenade",
+  "354951159": "Sous-bois Sapinière",
+  "1569775186": "Chemin de la chenille",
+  "354951141": "Latuquoise à bosses",
+  "354951139": "Latuquoise à bosses",
+  "1569775188": "Latuquoise",
+  "354951123": "T-Bar",
+  "354951130": "Télésiège"
+ },
+ "way_names_note": "as printed on the hill's own trail map 2025/26 (www.ville.latuque.qc.ca, the town that runs the hill, file carte_piste_-_2025-2026, read 2026-12-26)"
 }

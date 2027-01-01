@@ -1,0 +1,25 @@
+{
+ "source": "the resort's own list of runs, live plan and painted plan (www.station-ski-saint-hilaire.fr), read 2026-12-24 twice, the plans the second time blind",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {
+  "Le S": 2,
+  "La Rouge": 2,
+  "La Combe": 2,
+  "Pierre Aique": 2,
+  "L'Enversin": 2,
+  "Le Goulet": 2,
+  "Les Gelinottes": 1,
+  "Bois Bossu": 1,
+  "École": 0,
+  "Pierre Dorée": 0
+ },
+ "way_ratings": {
+  "211913637": 2,
+  "211913640": 2,
+  "259423835": 1
+ },
+ "way_ratings_note": "Le S (211913637) is red on all three and was blue on live. 211913640, 137 m beside its top, carries the same name on our map and takes the same level; the resort draws one line there, and the second reader could not place it. 259423835 is the lower end of Bois Bossu, blue.",
+ "partial": "The second line at the top of Le S (211913640) is not on the resort's plans",
+ "changes": []
+}

@@ -22,9 +22,25 @@
  "way_ratings": {
   "776091006": 0,
   "776091019": 1,
-  "1305837567": 2
+  "1305837567": 2,
+  "776091010": 1,
+  "776091021": 0
  },
  "way_ratings_note": "spelled differently on our map: Sepp (Sepp's Bowl), Elhorn Face (Elkhorn Face), Bitteroot Bowl (Bitterroot Bowl)",
  "runs_note": "List and map agree on every run, and the live map already shows these ratings. Not in either: Graduation, Upper Trestles, Prospector Park and the unnamed links. They and the parks keep the live rating",
- "changes": []
+ "changes": [
+  {
+   "run": "Lombard Street",
+   "way": "776091010",
+   "from": 0,
+   "to": 1,
+   "source": "our terrain",
+   "date": "2026-12-24",
+   "method": "steepness, as a guess"
+  }
+ ],
+ "unconfirmed": {
+  "776091010": "steep for its colour (22.4 degrees over 30 m on our terrain); the resort's own site gives no level for it",
+  "776091021": "steep for its colour (20.8 degrees over 30 m on our terrain); the resort's own site gives no level for it"
+ }
 }

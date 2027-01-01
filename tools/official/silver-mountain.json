@@ -1,13 +1,13 @@
 {
- "source": "Silver Mountain trail map 2026 on the resort's own site (silvermt.com/wp-content/uploads/trail-map-2026.webp), compared run by run 2026-12-23: every name read again from the picture; all agree but one. First read from: Silver Mountain trail map by James Niehues (skimap.org map 49306, 2026), read by hand from enlarged crops; symbols and line colour",
- "fetched": "2026-12-23",
+ "source": "Silver Mountain trail map 2026 on the resort's own site (silvermt.com/wp-content/uploads/trail-map-2026.webp), compared run by run 2026-12-23: every name read again from the picture; all agree but one. First read from: Silver Mountain trail map by James Niehues (skimap.org map 49306, 2026), read by hand from enlarged crops; symbols and line colour; compared 2026-12-24 with the trail status list on Silver Mountain's own site (silvermt.com/snow-report/trail-status/, 82 entries with symbols)",
+ "fetched": "2026-12-24",
  "runs": {
   "16 to 1": 2,
   "Access Road": 2,
   "Alpenway": 0,
   "Assay Road": 2,
   "Bear Grass": 0,
-  "Bootlegger": 2,
+  "Bootlegger": 3,
   "Centennial": 1,
   "Claim Jumper": 0,
   "Collateral": 1,
@@ -53,9 +53,9 @@
   "SOB Glades": 1,
   "Saddleback": 2,
   "Shady Lady": 3,
-  "Shaft": 2,
+  "Shaft": 3,
   "Sheer Bliss": 3,
-  "Shortcut": 1,
+  "Shortcut": 2,
   "Silver Basin": 3,
   "Silver Basin Traverse": 3,
   "Silver Belt": 1,
@@ -67,13 +67,13 @@
   "T2D2": 2,
   "Tall Paul": 2,
   "Tamarack": 1,
-  "Terrible Edith": 2,
+  "Terrible Edith": 3,
   "The Meadows": 3,
   "The North Face Glades": 3,
   "The Ridge": 1,
   "To Chair 3": 0,
   "Wardner Peak Traverse": 2,
-  "Why Not": 1
+  "Why Not": 2
  },
  "blue_black": [],
  "not_runs": {
@@ -90,6 +90,60 @@
  "runs_note": "Re-read 2026-12-22 by a second reader against the same 2026 Niehues map: 71 of 72 agree. Silver Basin Traverse has no symbol of its own (black line); its stored double black is kept. SOB Cat Track is a blue line with no symbol.",
  "changes": [
   {
+   "run": "Why Not",
+   "way": 386852002,
+   "from": 1,
+   "to": 2,
+   "source": "the trail status list on Silver Mountain's own site (silvermt.com/snow-report/trail-status/, 82 entries with symbols), read 2026-12-24: Advanced; the resort's printed map shows it one level easier: the harder counts",
+   "date": "2026-12-24",
+   "method": "list"
+  },
+  {
+   "run": "Shortcut",
+   "way": 845851294,
+   "from": 1,
+   "to": 2,
+   "source": "the trail status list on Silver Mountain's own site (silvermt.com/snow-report/trail-status/, 82 entries with symbols), read 2026-12-24: Advanced; the resort's printed map shows it one level easier: the harder counts",
+   "date": "2026-12-24",
+   "method": "list"
+  },
+  {
+   "run": "Bootlegger",
+   "way": 1340648729,
+   "from": 2,
+   "to": 3,
+   "source": "the trail status list on Silver Mountain's own site (silvermt.com/snow-report/trail-status/, 82 entries with symbols), read 2026-12-24: Expert; the resort's printed map shows it one level easier: the harder counts",
+   "date": "2026-12-24",
+   "method": "list"
+  },
+  {
+   "run": "Bootlegger",
+   "way": 1340648730,
+   "from": 2,
+   "to": 3,
+   "source": "the trail status list on Silver Mountain's own site (silvermt.com/snow-report/trail-status/, 82 entries with symbols), read 2026-12-24: Expert; the resort's printed map shows it one level easier: the harder counts",
+   "date": "2026-12-24",
+   "method": "list"
+  },
+  {
+   "run": "Shaft",
+   "way": 386846826,
+   "from": 2,
+   "to": 3,
+   "source": "the trail status list on Silver Mountain's own site (silvermt.com/snow-report/trail-status/, 82 entries with symbols), read 2026-12-24: Expert; the resort's printed map shows it one level easier: the harder counts",
+   "date": "2026-12-24",
+   "method": "list"
+  },
+  {
+   "run": "Terrible Edith",
+   "way": 386849896,
+   "from": 2,
+   "to": 3,
+   "source": "the trail status list on Silver Mountain's own site (silvermt.com/snow-report/trail-status/, 82 entries with symbols), read 2026-12-24: 'Upper Terrible Edith', Expert; our line ends where Lower Terrible Edith starts; the resort's printed map shows it one level easier: the harder counts",
+   "date": "2026-12-24",
+   "method": "list"
+  },
+  {
    "run": "Noah's",
    "from": 0,
    "to": 1,
@@ -97,5 +151,12 @@
    "date": "2026-12-23",
    "method": "list"
   }
- ]
+ ],
+ "list_check": "2026-12-24: every shown run compared with the trail status list on Silver Mountain's own site (silvermt.com/snow-report/trail-status/, 82 entries with symbols). Result: 82 entries; six pieces raised, four kept harder.",
+ "kept_harder": {
+  "Moonshine": "the resort's list of 2026-12-24 says one level easier than its printed map: the harder counts",
+  "Happy Jack": "the resort's list of 2026-12-24 says one level easier than its printed map: the harder counts",
+  "Saddleback": "the resort's list of 2026-12-24 says one level easier than its printed map: the harder counts",
+  "Hammy's Delight": "the resort's list of 2026-12-24 says one level easier than its printed map: the harder counts"
+ }
 }

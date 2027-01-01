@@ -3,17 +3,17 @@
  "name": "Bydalsfjällen",
  "trail_map": {
   "season": null,
-  "year": null,
-  "source": "resort piste map (skimap.org)",
-  "url": null,
+  "year": 2026,
+  "source": "Bydalsfjällen's own lift and piste status page (bydalsfjallen.se/liftar-pister-vader, a difficulty icon per piste: green very easy, blue easy, red medium, black difficult), 2026-12-22, with the resort's 2026 piste map (bydalsfjallen.se/pistkarta, Bydalsfjallen_pistkarta_2.8). Earlier read: the piste",
+  "url": "https://www.bydalsfjallen.se/pistkarta",
   "skimap_area": "2003",
   "skimap_map": null,
-  "read_on": "2026-12-14"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "resort piste map (skimap.org)",
-  "fetched": "2026-12-14"
+  "source": "Bydalsfjällen's own lift and piste status page (bydalsfjallen.se/liftar-pister-vader, a difficulty icon per piste: green very easy, blue easy, red medium, black difficult), 2026-12-22, with the resort's 2026 piste map (bydalsfjallen.se/pistkarta, Bydalsfjallen_pistkarta_2.8). Earlier read: the piste",
+  "fetched": "2026-12-22"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zg.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

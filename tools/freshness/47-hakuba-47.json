@@ -2,16 +2,19 @@
  "id": "47-hakuba-47",
  "name": "Hakuba 47",
  "trail_map": {
-  "season": null,
+  "season": "2025-26",
   "year": null,
-  "source": null,
-  "url": null,
+  "source": "the resort's own trail map (https://hakuba47.co.jp/ja/trail-map/, Map_JA.pdf of October 2026), read 2026-12-23. Double diamond expert, black advanced, red intermediate, green beginner. robots.txt leaves it open. Compared 2026-12-24 with the joint map of Hakuba Goryu and Hakuba 47 for 2025-26 (25-26_",
+  "url": "https://hakuba47.co.jp/ja/trail-map/",
   "skimap_area": "1598",
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2026-12-27"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "source": "the resort's own trail map (https://hakuba47.co.jp/ja/trail-map/, Map_JA.pdf of October 2026), read 2026-12-23. Double diamond expert, black advanced, red intermediate, green beginner. robots.txt leaves it open. Compared 2026-12-24 with the joint map of Hakuba Goryu and Hakuba 47 for 2025-26 (25-26_",
+  "fetched": "2026-12-23"
+ },
  "osm": {
   "built": "2026-12-13"
  },
@@ -19,12 +22,12 @@
   "source": "GSI Japan 5 m DEM (other 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-27",
   "source": "gsi"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-27",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-world-8.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

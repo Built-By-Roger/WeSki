@@ -33,5 +33,23 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "678213442": "Familieløypa",
+  "678213435": "Familieløypa",
+  "678213440": "Fjelløypa",
+  "678213441": "Fjelløypa",
+  "678194123": "Skileiken",
+  "676666166": "Fjellsteggen",
+  "676666156": "Tiur barneområde",
+  "678194120": "Snarvegen",
+  "678194125": "Tverrli",
+  "676666157": "Nordsia",
+  "676215333": "Skiløypa",
+  "676052958": "Skiløypa",
+  "676215327": "Tiur",
+  "676215326": "Tiur",
+  "676052957": "Hotellbakken"
+ },
+ "way_names_note": "by the numbers on the lines on the resort's own piste map, edition 5.2 (visitrauland.com, read 2026-12-26), two readings agree; OpenStreetMap has older names"
 }

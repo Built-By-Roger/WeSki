@@ -73,24 +73,25 @@
    "name": "Highway to Heaven",
    "pts": [
     [-111.607834, 40.596961],
-    [-111.607429, 40.59663],
-    [-111.607024, 40.596299],
     [-111.606619, 40.595976],
     [-111.606109, 40.595745],
     [-111.605552, 40.595613],
     [-111.604972, 40.595517],
     [-111.604381, 40.595484],
     [-111.603791, 40.595568],
-    [-111.603488, 40.59611],
-    [-111.603379, 40.597056],
-    [-111.602142, 40.597513],
+    [-111.603759, 40.595625],
+    [-111.603781, 40.596399],
+    [-111.603714, 40.596712],
+    [-111.603675, 40.596754],
+    [-111.60307, 40.597171],
     [-111.600964, 40.59797],
-    [-111.599788, 40.598652],
-    [-111.598609, 40.598883],
+    [-111.599872, 40.598603],
+    [-111.599028, 40.598889],
+    [-111.598073, 40.599029],
     [-111.597429, 40.599204],
     [-111.596652, 40.599515]
    ],
-   "why": "2026-11-23, approximate (open backside slope): the inset 'Highway to Heaven and back of Evergreen Peak' on Solitude 2026 trail map (skimap.org 46359) puts Highway to Heaven (double diamond) on the slope below the traverse under Black Bess Peak, running down to the Twin Lakes reservoir, where SolBright begins. Placed from below that traverse (about 3055 m; the steepest top 100 m under the cliffs is left off and reached by the hike link from the Summit Express top) down the terrain fall line to the reservoir's west end, then along its north shore (flat, about 2885 m) to SolBright. Within about 150 m; the shore run-out is a guess at the way skiers return."
+   "why": "2026-11-23, approximate (open backside slope): the inset 'Highway to Heaven and back of Evergreen Peak' on Solitude 2026 trail map (skimap.org 46359) puts Highway to Heaven (double diamond) on the slope below the traverse under Black Bess Peak, running down to the Twin Lakes reservoir, where SolBright begins. Placed from below that traverse (about 3055 m; the steepest top 100 m under the cliffs is left off and reached by the hike link from the Summit Express top) down the terrain fall line to the reservoir's west end, then along its north shore (flat, about 2885 m) to SolBright. Within about 150 m; the shore run-out is a guess at the way skiers return. 2026-12-28: 74 m of it lay over the reservoir's west end (USGS National Hydrography Dataset); it now goes round that end and stays at least 10 m off the shore, because the inset draws the lake at the foot of the slope."
   }
  ],
  "split_ways": {
@@ -105,5 +106,11 @@
    "Cathedral Cirque"
   ]
  },
- "split_ways_note": "Cathedral Cirque (way 618358881): the 2025-26 and 2026-27 trail map (skimap 46359, read 2026-12-20) draws a 'permanent area closure' over the upper cirque, between the Summit Express and the Buckeye Junior and Black Forest trees. The way is cut where Buckeye Junior leaves it (243 m from the top) and where Black Forest and Middle Slope start (572 m); the middle piece runs through the closed cliffs on the aerial photos and is hidden in tools/official/solitude.json. The edge cannot be read to a few metres, so the whole stretch between the two junctions is cut (safe side)."
+ "split_ways_note": "Cathedral Cirque (way 618358881): the 2025-26 and 2026-27 trail map (skimap 46359, read 2026-12-20) draws a 'permanent area closure' over the upper cirque, between the Summit Express and the Buckeye Junior and Black Forest trees. The way is cut where Buckeye Junior leaves it (243 m from the top) and where Black Forest and Middle Slope start (572 m); the middle piece runs through the closed cliffs on the aerial photos and is hidden in tools/official/solitude.json. The edge cannot be read to a few metres, so the whole stretch between the two junctions is cut (safe side).",
+ "way_tags": {
+  "137770109": {
+   "aerialway:detachable": "no"
+  }
+ },
+ "way_tags_note": "The resort's lift feed marks its high-speed chairs and has Powderhorn II as \"Quad Chair\"; the figures page counts 2 ordinary quads, which are this one and Honeycomb Return (https://www.solitudemountain.com/mountain-and-village/mountain-information/solitude-by-the-numbers, read 2026-12-30). The page does not itself say \"fixed-grip\". (#841)"
 }

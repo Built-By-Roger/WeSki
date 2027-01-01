@@ -102,5 +102,14 @@
    "len": 954,
    "why": "terrain: the drawn line climbs 22 m"
   }
- }
+ },
+ "way_tags": {
+  "242170263": {
+   "aerialway:duration": "8.78"
+  },
+  "105241452": {
+   "aerialway:detachable": "yes"
+  }
+ },
+ "way_tags_note": "The resort's hybrid lift carries chairs for six and gondola cabins on one rope (montorford.com, Télécabine page, read 2026-12-25). Chairs and cabins mixed on one rope are built only as a detachable lift, so it gets the speed of one; the resort prints no ride time. The Alfred-Desrochers quad is a \"quadruple fixe\": \"Durée du trajet, de la base au sommet : 8,78 minutes\" (https://montorford.com/fr-ca/hiver/nouvelle-remontee-alfred-desrochers/, read 2026-12-30). (#841)"
 }

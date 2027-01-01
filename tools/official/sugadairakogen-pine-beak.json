@@ -13,5 +13,10 @@
   "富士見コース": 2
  },
  "scheme": "colour",
- "kept_note": "2026-12-23: on the Pine Beak map blue means advanced."
+ "kept_note": "2026-12-23: on the Pine Beak map blue means advanced.",
+ "way_ratings": {
+  "1257259822": 0
+ },
+ "way_ratings_note": "1257259822 is GOの原 (初級 in the list), pinned because it had another run's name until 2026-12-27",
+ "full_check": "2026-12-27: names, levels, lines and lifts compared with the resort's own course list (sugadaira-snowresort.com/condition/), its course map (sugadaira-snowresort.com/wp2/wp-content/uploads/2025/10/sugadaira_map.pdf) and pinebeak.jp/20map/: every level is the same or harder on ours. Without a name: 1257259828 (red; Champion or Celine on the Tsubakuro side) and short links. Not on ours: 新富士見, ホワイトバレー, パノラマ, 7番. The map prints telephone numbers beside its patrol centres, but it was drawn before the lifts were renamed and the resort's page gives one of them to a rental shop: no number used"
 }

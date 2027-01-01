@@ -42,5 +42,7 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "two_way_lifts": ["156517384"],
+ "two_way_lifts_note": "skijuwel.com, winter: 'letzte Talfahrt' for each lift in the opening hours, with pedestrian prices for the Markbachjochbahn; read 2026-12-24"
 }

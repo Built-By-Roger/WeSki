@@ -4,14 +4,17 @@
  "trail_map": {
   "season": null,
   "year": null,
-  "source": null,
-  "url": null,
+  "source": "the resort's course list with a level for each course and its course map (slopemap.png) on www.sapporo-kokusai.jp/slopes/, read 2026-12-24; robots.txt open",
+  "url": "https://www.sapporo-kokusai.jp/",
   "skimap_area": "1305",
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2026-12-27"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "source": "the resort's course list with a level for each course and its course map (slopemap.png) on www.sapporo-kokusai.jp/slopes/, read 2026-12-24; robots.txt open",
+  "fetched": "2026-12-24"
+ },
  "osm": {
   "built": "2026-12-13"
  },
@@ -19,12 +22,12 @@
   "source": "GSI Japan 5 m DEM (other 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-27",
   "source": "gsi"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-27",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-world-8.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

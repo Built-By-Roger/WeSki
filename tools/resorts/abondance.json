@@ -38,5 +38,7 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "two_way_lifts": ["55037927"],
+ "two_way_lifts_note": "haute-savoie-tourisme.org, Télécabine de l'Essert, 19/12/2026 to 30/03/2027: 'Aller retour adulte', open to pedestrians; read 2026-12-24"
 }

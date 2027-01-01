@@ -51,7 +51,7 @@
   "387739793": 1,
   "387739794": 1
  },
- "way_ratings_note": "Teufelsegg: OpenStreetMap numbers these runs differently from the resort, so each is matched by its line. 849308405, named Teufelsegg 2 there, is the long red loop the resort calls R1 Teufelsegg 1; its R2 (black) is 1321681979 and its R3 (black) is 245191315. The upper pieces 245191314 and 1321681981 are drawn red by the resort but stay black here, the harder. Hintereis 2 is red in the list and on both maps. 387739793 and 387739794 lead from the Grawand top station, where the resort has no green runs and draws blue.",
+ "way_ratings_note": "Teufelsegg: OpenStreetMap numbers these runs differently from the resort, so each is matched by its line. 849308405 is the long red R1 Teufelsegg 1; 245191314 and 245191944 are the black R2 (its upper part is drawn red and stays black here, the harder); 245191315 is the black R3. 1321681979 and 849308407 are not on the map and are hidden since 2026-12-26. 387739793 and 387739794 lead from the Grawand top station, where the resort has no green runs and draws blue.",
  "not_on_list_note": "S2 Gletschersee 2 (390539962) is not in the list; both maps draw a second branch of S1 near its lower half, so it is not hidden and stays red. Teufelsegg 2 Variante (849308407) and the lower Teufelsegg R1 (245191944), both black, are on neither map nor list by those names: kept black and left for the owner.",
  "changes": [
   {
@@ -77,5 +77,7 @@
   "Lazaun",
   "Kinderland"
  ],
- "signs_note": "The resort uses blue, red and black pistes and the map draws the same signs (checked 2026-12-22)."
+ "signs_note": "The resort uses blue, red and black pistes and the map draws the same signs (checked 2026-12-22).",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: R1 is 849308405, R2 is 245191314 with 245191944, R3 is 245191315; 1321681979 and 849308407 are not on the map; Hintereis 1 and 2 are the other way round than in OpenStreetMap; 1321681981 was not found either and stays shown, because an earlier reading saw a red line there",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own winter flyer 2026/27, map and list (www.schnalstal.com, read 2026-12-26); every level is the same or harder on ours. Hidden: 1321681979 and 849308407. The flyer prints 112 only"
 }

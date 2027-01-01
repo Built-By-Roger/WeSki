@@ -44,5 +44,15 @@
  ],
  "isolated_notes": {
   "Jeizinen - Uflänge": "rule: not joined to the rest of the lifts on the map"
+ },
+ "lift_unloading": {
+  "333492407": {
+   "at": [
+    7.719813,
+    46.346155
+   ],
+   "end": true,
+   "why": "its onward runs (Fäsilalpu Rot, Fäsilalpu Blau) all start on the lift's line 49 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

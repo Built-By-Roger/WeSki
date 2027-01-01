@@ -2,7 +2,15 @@
  "source": "www.isosyote.fi/fi/avoimet-rinteet-ja-hissit: the slope descriptions (Rinnekuvaukset) and the slope map the page embeds from www.panoraama.com/isosyote/rinnekartta (runs 1 to 18 in blue, red, black, green and orange for parks), read 2026-12-23; robots.txt of the first open, the second has none (404)",
  "fetched": "2026-12-23",
  "scheme": "colour",
- "runs": {},
+ "runs": {
+  "1": 1,
+  "2": 1,
+  "4": 2,
+  "5": 3,
+  "6": 2,
+  "7": 2,
+  "8": 3
+ },
  "way_ratings": {
   "116017805": 1,
   "116017807": 1,
@@ -30,5 +38,7 @@
   "116017807: green to blue",
   "32563028: red to black"
  ],
- "not_on_map_note": "11 (black, snow park) and 15 (freeride area) are not on our map."
+ "not_on_map_note": "11 (black, snow park) and 15 (freeride area) are not on our map.",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 1, 2, 6, 7 and 8 as named here, sure, 4 and 5 likely; 218496304 is the park run 13, which has no level; 116017805 and 116017807 unsure",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own page and slope map (www.isosyote.fi, avoimet-rinteet-ja-hissit, and www.panoraama.com, is_rin_1706.jpg, read 2026-12-26); every level is the same or harder on ours. Not on ours: the six-seat chair, the park runs 11 and 12, and 14 to 17. The lift 32563023 is neither on the map nor in the page's nine lifts. No rescue number found"
 }

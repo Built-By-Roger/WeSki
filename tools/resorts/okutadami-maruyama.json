@@ -30,11 +30,80 @@
   "skimap": "1529",
   "web": "https://www.okutadami.co.jp/"
  },
+ "way_pts": {
+  "627205974": {
+   "pts": [
+    [139.233835, 37.163151],
+    [139.234398, 37.163142],
+    [139.235095, 37.162967],
+    [139.235658, 37.162707],
+    [139.235739, 37.16269],
+    [139.236033, 37.162705],
+    [139.236294, 37.162644],
+    [139.236442, 37.162524],
+    [139.236619, 37.162419],
+    [139.236836, 37.162217],
+    [139.236875, 37.162029],
+    [139.236852, 37.161689],
+    [139.236903, 37.161531],
+    [139.237241, 37.161184],
+    [139.237568, 37.160928]
+   ],
+   "len": 457,
+   "why": "Hand check with the aerial photo 2026-12-28 (#837): this forest track lay up to 12 m beside its road on the GSI photo of 2014, between about 180 and 230 m and between 275 and 365 m from its top, and now follows it (score 0.37 to 0.47; climb and steepest 30 m unchanged)."
+  },
+  "627205980": {
+   "pts": [
+    [139.233835, 37.163151],
+    [139.233953, 37.163484],
+    [139.234178, 37.163681],
+    [139.234372, 37.163754],
+    [139.235411, 37.16398],
+    [139.236056, 37.163972],
+    [139.236724, 37.163893],
+    [139.237005, 37.163893],
+    [139.237189, 37.163868],
+    [139.237539, 37.163786],
+    [139.237738, 37.163728],
+    [139.238326, 37.163489],
+    [139.238769, 37.163053],
+    [139.239041, 37.162679],
+    [139.239178, 37.162362],
+    [139.239212, 37.162256],
+    [139.239241, 37.162045],
+    [139.239371, 37.161766],
+    [139.239499, 37.16127]
+   ],
+   "len": 712,
+   "why": "Hand check with the aerial photo 2026-12-28 (#837): between about 300 and 620 m from its top the line lay up to 15 m inside the trees beside its lane on the GSI photo of 2014 and now follows the lane (score 0.22 to 0.29; climb 2.0 to 2.8 m, steepest 30 m 13 to 14 degrees)."
+  }
+ },
  "area_name": "奥只見丸山スキー場",
  "area_buffer": 300,
  "terrain_source": "GSI Japan 5 m DEM (other 100%)",
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "627205970": "カモシカAコース",
+  "627205971": "カモシカBコース",
+  "627205972": "カモシカCコース",
+  "627205976": "カモシカDコース",
+  "627205980": "ブナ平Cコース",
+  "627205979": "八崎ゲレンデ",
+  "627205978": "八崎ゲレンデ"
+ },
+ "way_names_note": "the resort's own course map of winter 2026 (www.okutadami.co.jp/ski/gelande.html, map-japan_winter2026), read 2026-12-27",
+ "split_ways": {
+  "627205970": [
+   [
+    139.232097,
+    37.158615
+   ],
+   "カモシカAコース",
+   "カモシカAコース"
+  ]
+ },
+ "split_ways_note": "cut where the course crosses under the 2nd lift: the map turns from red to black there"
 }

@@ -15,10 +15,14 @@
   "x67y494"
  ],
  "skip_pois": [
-  "Stowe Mountain Resort"
+  "Stowe Mountain Resort",
+  "Barnes Camp Trailhead",
+  "Enchanted Forest Playground",
+  "Stowe Ski Resort",
+  "Spruce Peak"
  ],
  "two_way_lifts": [
-  "Over Easy Transfer Gondola"
+  "Over Easy Gondola"
  ],
  "way_names": {
   "84506951": "Main Street Race"
@@ -41,5 +45,15 @@
    "Upper Toll Road"
   ]
  ],
- "shared_runs_note": "OpenStreetMap starts Upper Toll Road along Ridgeview from the Cliff House for about 300 m (two lines 5-11 m apart): Ridgeview keeps that stretch, which also carries the Toll Road's name, and Upper Toll Road starts where it leaves it (2026-11-23)."
+ "shared_runs_note": "OpenStreetMap starts Upper Toll Road along Ridgeview from the Cliff House for about 300 m (two lines 5-11 m apart): Ridgeview keeps that stretch, which also carries the Toll Road's name, and Upper Toll Road starts where it leaves it (2026-11-23).",
+ "rename": {
+  "Sunrise": "Sunrise Six",
+  "Over Easy Transfer Gondola": "Over Easy Gondola"
+ },
+ "rename_note": "the lift names on the resort's 2026-27 winter trail map. The summit gondola stays Gondola Skyride (gostowe.com's name; the map says Gondola)",
+ "skip_pois_note": "2026-12-24: a summer trailhead, a playground, the resort's own name and the village's name on a second mark. The summit Spruce Peak stays (skip_pois never drops a peak)",
+ "poi_kinds": {
+  "The Octagon": "food"
+ },
+ "poi_kinds_note": "Octagon Cafe at the top of the FourRunner Quad (skivermont.com, read 2026-12-24)"
 }

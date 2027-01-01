@@ -1,0 +1,106 @@
+{
+ "source": "the resort's course map (map_26.pdf, www.gp-onuma.com/winter/), read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "partial": "506240693 is パノラマ, 初・中級, by two readings of 2026-12-27; from black that is two steps easier and only one drawing of the resort says so: it stays black with the guess mark",
+ "runs": {
+  "コスミックコース": 3,
+  "スカイウェイ": 3,
+  "ロマンスコース": 0,
+  "ミルキーウェイ": 1,
+  "ファミリーロード": 1
+ },
+ "way_ratings": {
+  "506240690": 3,
+  "506240689": 3,
+  "506240699": 1,
+  "506240698": 1,
+  "506240697": 1,
+  "506240696": 1,
+  "506240694": 1,
+  "506240692": 0,
+  "506240691": 1
+ },
+ "way_ratings_note": "read by place on a true plan by two readers, the second blind",
+ "runs_note": "506240692 is ロマンス, 初級. Its lower end is shared with パノラマ, 初・中級",
+ "changes": [
+  {
+   "run": "",
+   "way": "506240690",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's course map (map_26.pdf, www.gp-onuma.com/winter/), read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "read by place on a true plan by two readers, the second blind: 中・上級, black by our rule for Japan"
+  },
+  {
+   "run": "",
+   "way": "506240689",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's course map (map_26.pdf, www.gp-onuma.com/winter/), read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "read by place on a true plan by two readers, the second blind: 中・上級, black by our rule for Japan; the place is probable"
+  },
+  {
+   "run": "",
+   "way": "506240699",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's course map (map_26.pdf, www.gp-onuma.com/winter/), read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "read by place on a true plan by two readers, the second blind: 初・中級, blue by our rule for Japan"
+  },
+  {
+   "run": "",
+   "way": "506240698",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's course map (map_26.pdf, www.gp-onuma.com/winter/), read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "read by place on a true plan by two readers, the second blind: 初・中級, blue by our rule for Japan"
+  },
+  {
+   "run": "",
+   "way": "506240697",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's course map (map_26.pdf, www.gp-onuma.com/winter/), read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "read by place on a true plan by two readers, the second blind: 初・中級, blue by our rule for Japan"
+  },
+  {
+   "run": "",
+   "way": "506240696",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's course map (map_26.pdf, www.gp-onuma.com/winter/), read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "read by place on a true plan by two readers, the second blind: 初・中級, blue by our rule for Japan"
+  },
+  {
+   "run": "",
+   "way": "506240694",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's course map (map_26.pdf, www.gp-onuma.com/winter/), read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "read by place on a true plan by two readers, the second blind: 初・中級, blue by our rule for Japan"
+  },
+  {
+   "run": "パノラマコース (upper part)",
+   "way": "506240691",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's course map (https://www.gp-onuma.com/wp/wp-content/themes/gp-onuma_ver2/img/ski/map_26.pdf): 初・中級, blue by our rule for Japan",
+   "date": "2026-12-27",
+   "method": "by name and place, two readings; steepest 30 m 16 degrees"
+  }
+ ],
+ "unconfirmed": {
+  "506240693": "パノラマ (初・中級) on the map by two readings; two levels easier needs a second source of the resort"
+ },
+ "not_on_our_map": "超上級者コース",
+ "source_check": "2026-12-27: every line compared again with the map",
+ "second_reading": "2026-12-27: a second AI reader who saw the map and a plain plan of our lines, without our names or levels: コスミック, both pieces of パノラマ, スカイウェイ, the loop of ロマンス, ミルキーウェイ and the upper ファミリーロード sure"
+}

@@ -35,5 +35,14 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "270877824": "Кулуар",
+  "555469373": "Кулуар",
+  "555469370": "Новый кулуар",
+  "555469372": "Новый кулуар",
+  "270877818": "Основной склон",
+  "270877820": "Слоуп-стайл"
+ },
+ "way_names_note": "1, 11, 4 and 3 on the resort's own map and run pages (intermap.krasnoeozero.ru, krasnoeozero.ru, read 2026-12-26); two readings, the second blind, agree"
 }

@@ -30,7 +30,7 @@ describe('what may follow the account', () => {
   it('keeps known keys with valid values and drops everything else', () => {
     const v = cleanSettings({
       profile: { id: 'member-7', name: '  Sam\u0007 ', avatar: 'girl-board~k1h2t3', color: '#0A84FF', email: 'x@y.z' },
-      lang: 'fr', units: 'metric', theme: 'light', maxDiff: 2, uphill: 'high', voice: true, smoothEdges: null,
+      lang: 'fr', units: 'metric', theme: 'light', maxDiff: 2, uphill: 'high', voice: true, smoothEdges: null, landscape: false,
       contrib: T, contribW: false, contribAsked: T,
       // not allowed: unknown keys, saved days, positions, tokens, bad values
       sessions: [{ id: 1 }], lastResort: 'jay-peak', group: { code: 'ABC123' }, installId: 'x', session: 'tok',
@@ -38,7 +38,7 @@ describe('what may follow the account', () => {
     });
     expect(v).toEqual({
       profile: { name: 'Sam', avatar: 'girl-board~k1h2t3', color: '#0a84ff' },
-      lang: 'fr', units: 'metric', theme: 'light', maxDiff: 2, uphill: 'high', voice: true, smoothEdges: null,
+      lang: 'fr', units: 'metric', theme: 'light', maxDiff: 2, uphill: 'high', voice: true, smoothEdges: null, landscape: false,
       contrib: T, contribW: false, contribAsked: T,
     });
     expect(cleanSettings({ lang: 'xx', units: 'furlongs', maxDiff: 9, voice: 'yes', contrib: true, contribW: 5, profile: { avatar: '<script>', color: 'red' } })).toEqual({});

@@ -43,5 +43,14 @@
  ],
  "isolated_notes": {
   "Téléski du Gust": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "drop_ways": {
+  "205417829": "Téléski du Gust: neither on the resort's own piste map of December 2024, published for 2025-26 (www.chamberymontagnes.com, Plan-des-pistes-Alpin-La-Feclaz.pdf, read 2026-12-26), found so by two readers, nor in the tariff 2026-27",
+  "205417827": "Campanule: not on the resort's own piste map of December 2024, published for 2025-26 (www.chamberymontagnes.com, Plan-des-pistes-Alpin-La-Feclaz.pdf, read 2026-12-26), found so by two readers; the lift that serves it, Téléski du Gust, is on neither that map nor the tariff 2026-27",
+  "205417908": "Myosotis: not on the resort's own piste map of December 2024, published for 2025-26 (www.chamberymontagnes.com, Plan-des-pistes-Alpin-La-Feclaz.pdf, read 2026-12-26), found so by two readers; the lift that serves it, Téléski du Gust, is on neither that map nor the tariff 2026-27"
+ },
+ "one_way_lifts": [
+  "86885072"
+ ],
+ "one_way_lifts_note": "Télésiège de l'Orionde: the resort's page says \"Descente à pied obligatoire\" and its tariff \"Télésiège de l'Orionde - Aller simple (pas de descente en télésiège)\" (www.chamberymontagnes.com, read 2026-12-26)"
 }

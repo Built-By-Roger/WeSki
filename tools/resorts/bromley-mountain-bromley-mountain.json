@@ -61,5 +61,11 @@
  "keep_traced": [
   "Lower East Meadow"
  ],
- "extra_note": "2026-12-20 (#487), from the resort's 2026-27 trail map (skimap.org map 47589): the map puts Finish Line (green) between the Alpine chair and the tree island above the base, and Lower East Meadow (green) next to the East Meadow chair. OpenStreetMap has no Finish Line and draws Lower East Meadow down the island's west side, Finish Line's slope. So that line is split where Upper East Meadow ends: the lower part is named Finish Line (split_ways), and the lower part of Lower East Meadow is drawn by hand, approximate, down the open strip between the island and the East Meadow chair on the NAIP aerial photo."
+ "extra_note": "2026-12-20 (#487), from the resort's 2026-27 trail map (skimap.org map 47589): the map puts Finish Line (green) between the Alpine chair and the tree island above the base, and Lower East Meadow (green) next to the East Meadow chair. OpenStreetMap has no Finish Line and draws Lower East Meadow down the island's west side, Finish Line's slope. So that line is split where Upper East Meadow ends: the lower part is named Finish Line (split_ways), and the lower part of Lower East Meadow is drawn by hand, approximate, down the open strip between the island and the East Meadow chair on the NAIP aerial photo.",
+ "way_tags": {
+  "171655467": {
+   "aerialway:detachable": "no"
+  }
+ },
+ "way_tags_note": "\"1 Doppelmayr high-speed detachable quad, 1 Poma fixed grip quad\"; the fast one is the Sun Mountain Express, so Blue Ribbon is the fixed one (https://bromley.com/about, read 2026-12-30). (#841)"
 }

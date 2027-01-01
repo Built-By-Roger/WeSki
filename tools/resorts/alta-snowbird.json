@@ -1,6 +1,6 @@
 {
  "id": "alta-snowbird",
- "name": "Alta \u2013 Snowbird",
+ "name": "Alta – Snowbird",
  "region": "Utah, USA",
  "tz": "America/Denver",
  "area_name": "Alta Ski Area",
@@ -153,7 +153,7 @@
   "trail:High Baldy Traverse -> trail:Livin' the Dream (hike)": "2026-11-23: Mount Baldy hike-to terrain; the terrain climbs 23-48 m from the High Baldy Traverse to its top (the hike)"
  },
  "rename": {
-  "180\u00b0 Bend": "180 Bend",
+  "180° Bend": "180 Bend",
   "Nina's Curve": "Nina's",
   "Patsy Marley": "Patsey Marley",
   "Pine Glade": "Piney Glade",
@@ -276,9 +276,9 @@
     [-111.65561, 40.57721],
     [-111.65587, 40.57759],
     [-111.65605, 40.57801],
-    [-111.65685, 40.57928]
+    [-111.65633, 40.57845]
    ],
-   "why": "Snowbird 2026-27 trail map (skimap.org 45644): between Route 4 Gully and Lower Mach Schnell down to Bass Highway; placed from 8 control points (median leave-one-out error 116 m), upper part moved onto the open strip in the 1 m canopy height map (Meta/WRI; tree cover 4% against 32%). Lower end approximate"
+   "why": "Snowbird 2026-27 trail map (skimap.org 45644): between Route 4 Gully and Lower Mach Schnell down to Bass Highway; placed from 8 control points (median leave-one-out error 116 m), upper part moved onto the open strip in the 1 m canopy height map (Meta/WRI; tree cover 4% against 32%). 2026-12-28: ends where it meets Bass Highway, as the map draws it (read 2026-12-24); 102 m beyond it cut off"
   },
   {
    "name": "Old Hollywood",
@@ -298,6 +298,9 @@
   {
    "name": "Creek Road",
    "pts": [
+    [-111.65585, 40.58003],
+    [-111.65628, 40.58013],
+    [-111.65663, 40.58002],
     [-111.65723, 40.5802],
     [-111.65746, 40.58023],
     [-111.6577, 40.58024],
@@ -344,7 +347,7 @@
     [-111.66684, 40.57841],
     [-111.6669, 40.57839]
    ],
-   "why": "Snowbird 2026-27 trail map (skimap.org 45644): green road along the foot of the slopes from the Tram base toward the Wilbere and Gadzoom bases; placed from 8 control points (median error 116 m), then moved onto the open strip in the canopy height map (Meta/WRI): tree cover 0% (37% before), moved 23 m on average",
+   "why": "Snowbird 2026-27 trail map (skimap.org 45644): green road along the foot of the slopes from the Tram base toward the Wilbere and Gadzoom bases; placed from 8 control points (median error 116 m), then moved onto the open strip in the canopy height map (Meta/WRI): tree cover 0% (37% before), moved 23 m on average. 2026-12-28: first 124 m added from the end of Bass Highway at the foot of the Aerial Tram, where the same map starts it (read 2026-12-24); bent so that no 30 m are steeper than 15 degrees",
    "fitted": "terrain: never climbs, moved 3 m on average"
   },
   {
@@ -474,17 +477,41 @@
    ],
    "why": "last 81 m of way 994105784: the resort's 2026-27 trail map draws Miner's Road down to Creek Road (read 2026-12-23). Leave out if OpenStreetMap has the piece"
   },
-  {"name": "Crooked Mile", "pts": [[-111.616564, 40.583219], [-111.615396, 40.583829], [-111.615254, 40.58391]], "piece": true, "why": "135 m between ways 1304917769 and 564199055, past the start of Patsey Marley: the resort's 2026-27 trail map draws Crooked Mile as one line (read 2026-12-24). Leave out if OpenStreetMap has the piece"}
+  {
+   "name": "Crooked Mile",
+   "pts": [
+    [-111.616564, 40.583219],
+    [-111.615396, 40.583829],
+    [-111.615254, 40.58391]
+   ],
+   "piece": true,
+   "why": "135 m between ways 1304917769 and 564199055, past the start of Patsey Marley: the resort's 2026-27 trail map draws Crooked Mile as one line (read 2026-12-24). Leave out if OpenStreetMap has the piece"
+  }
  ],
- "keep_traced": ["Lower Chip's", "Wilbere Cutoff", "Miner's Road", "Crooked Mile"],
+ "keep_traced": [
+  "Lower Chip's",
+  "Wilbere Cutoff",
+  "Miner's Road",
+  "Crooked Mile"
+ ],
  "way_names": {
-  "1336352540": "Mozzarella Bowl"
+  "1246996010": "Baldy Chutes",
+  "1380440281": "Baldy Chutes",
+  "1336352540": "Mozzarella Bowl",
+  "557342082": "Figure 8 Bowl",
+  "557341991": "West Baldy"
  },
+ "way_names_note": "2026-12-24: OpenStreetMap's Figure 8 Gully (557342082) and High Ridge 3 (557341991) are on neither Snowbird's map nor its list; the map names the slopes they run in Figure 8 Bowl and West Baldy, both double black. The level stays double black.",
  "split_ways": {
   "557341960": [
    [-111.66953, 40.56533],
    "High Saddle",
    "Thunder Bowl"
+  ],
+  "564199044": [
+   [-111.60759, 40.57242],
+   "Upper Sleepy Hollow",
+   "Sleepy Hollow"
   ]
  },
  "shared_runs": [
@@ -498,7 +525,11 @@
   "Unified Fire Authority Station 113",
   "Snowbird / Alta Access",
   "Mineral Basin Express",
-  "Alta Toll Booth"
+  "Alta Toll Booth",
+  "Alta Ski Area",
+  "Snowbird Ski & Summer Resort",
+  "View Condominiums",
+  "Blackjack Lodge Condominiums"
  ],
  "way_pts": {
   "265142722": {
@@ -567,5 +598,21 @@
    "len": 350,
    "why": "naip photo: drawn 53.6 m beside the cut run"
   }
- }
+ },
+ "drop_ways": {
+  "1593716580": "White Squaw Area: on neither the resort's 2026-27 trail map nor its own run list (alta.com/lift-terrain-status), read 2026-12-23/24, the map by two readers; the map draws no line or name there",
+  "266494885": "Pearly Gates: on neither the resort's 2026-27 trail map nor its own run list (Snowbird's trail list for assistants, api.snowbird.com), read 2026-12-23/24, the map by two readers; the map draws no line or name there",
+  "557342018": "Round the World Traverse: on neither Snowbird's 2026-27 trail map nor its trail list, read 2026-12-24, by two readers",
+  "1378431437": "Pipeline Couloir: on neither Snowbird's 2026-27 trail map nor its trail list, read 2026-12-24, by two readers"
+ },
+ "two_way_lifts": [
+  "Aerial Tram"
+ ],
+ "two_way_lifts_note": "Aerial Tram, read 2026-12-24 on www.snowbird.com: the winter activities page offers 'Winter Scenic Tram Rides'; the safety page says guests with a service animal or a child in a pack ride the Tram back down",
+ "way_tags": {
+  "1374872808": {
+   "aerialway:duration": "5.9"
+  }
+ },
+ "way_tags_note": "The resort's own pages: Supreme is a \"high-speed detachable quad\" (alta.com/stories/supreme-realignment) with \"a ride time of just under six minutes\" (alta.com/stories/november-update-from-altas-gm, written before the line was straightened in 2025), both read 2026-12-25"
 }

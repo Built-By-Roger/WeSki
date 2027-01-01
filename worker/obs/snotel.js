@@ -19,7 +19,9 @@
 //   because the phase is then unknown. The gauge reads to 0.1 in (2.5 mm) and wobbles by one step, so: a fall from
 //   one hour to the next is null (a wobble, or a gauge emptied / the water-year reset), never 0; a rise counts only
 //   above the highest total already read in the window (a rise that merely recovers an earlier wobble is 0, the gauge
-//   holding no more water than before). A fall of more than RESET_IN is a reset: the highest total starts again there.
+//   holding no more water than before). A fall of more than RESET_IN is a reset: the highest total starts again there,
+//   unless the total comes back within a day; then the low readings were a fault and the highest total stays. A rise of
+//   more than RESET_IN in one hour is a fault too: null.
 //   Either end of the hour missing: null. SCAN stations report PREC only once a day (00:00), so their hours have no
 //   precipitation; their hourly PRCP (tipping bucket, unheated, reads 0 while it snows) is not used.
 // - depth: SNWD (in) at the end of the hour → cm. A negative reading is null.
@@ -33,6 +35,7 @@ const BASE = 'https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1';
 const DATA_TTL = 1800;
 const META_TTL = 7 * 86400;
 const RESET_IN = 2;
+const BACK_IN = 0.5;
 const FT = 0.3048;
 const IN_MM = 25.4;
 
@@ -87,6 +90,12 @@ async function readings(station, now, io) {
   return out;
 }
 
+/** True when the total is back at (nearly) `level` within a day of `ms`: the low reading was a fault, not a reset. */
+function comesBack(prec, ms, level) {
+  for (let h = 1; h <= 24; h++) if (prec.get(ms + h * HOUR) >= level - BACK_IN) return true;
+  return false;
+}
+
 /** Hourly precipitation (mm) keyed by hour start, by the rules in the header. */
 function precipByHour(prec, from, to) {
   const out = new Map();
@@ -97,10 +106,12 @@ function precipByHour(prec, from, to) {
     if (b == null) continue;
     if (a == null) { top = top == null ? b : Math.max(top, b); continue; }
     if (b < a) {
-      if (a - b > RESET_IN) top = b;
+      if (a - b > RESET_IN && !comesBack(prec, ms + HOUR, a)) top = b;
       out.set(ms, null);
       continue;
     }
+    // more than any hour brings (a fault), or still inside a run of low readings: unknown
+    if (b - Math.max(top, a) > RESET_IN || top - b > RESET_IN) { out.set(ms, null); top = Math.max(top, b); continue; }
     out.set(ms, Math.max(0, b - Math.max(top, a)) * IN_MM);
     top = Math.max(top, b);
   }

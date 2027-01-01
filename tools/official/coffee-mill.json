@@ -1,5 +1,5 @@
 {
- "source": "Coffee Mill trail map 2026",
+ "source": "Coffee Mill trail map 2026 (address not recorded)",
  "fetched": "2026-12-14",
  "runs": {
   "Auggie's Chute": 2,
@@ -14,5 +14,6 @@
   "Run of the Mill": 1,
   "Wind Down": 2
  },
- "blue_black": []
+ "blue_black": [],
+ "second_reading": "2026-12-30 (#836), read again without our levels in view, then compared by script with this list and the live map: the two maps on the resort's own site (coffeemillskiarea.com/pages/trail-map), 12 names, all agree"
 }

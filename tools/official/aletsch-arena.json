@@ -323,5 +323,10 @@
   }
  },
  "signs_note": "Checked against the plan's key: blue, red and black pistes, and yellow ski routes.",
- "missing_note": "Still without a resort source: Schweibuflüe (473997351, OpenStreetMap number 19; the plan prints no 19), the names of the small surface lifts, and the short pieces OpenStreetMap has without name or number. Their ratings are OpenStreetMap's."
+ "missing_note": "Still without a resort source: Schweibuflüe (473997351, OpenStreetMap number 19; the plan prints no 19), the names of the small surface lifts, and the short pieces OpenStreetMap has without name or number. Their ratings are OpenStreetMap's.",
+ "unconfirmed": {
+  "102454607": "not drawn on the resort's own map (www.aletscharena.ch) (2026-12-24)",
+  "1508000648": "not drawn on the resort's own map (www.aletscharena.ch) (2026-12-24)",
+  "31892376": "not drawn on the resort's own map (www.aletscharena.ch) (2026-12-24)"
+ }
 }

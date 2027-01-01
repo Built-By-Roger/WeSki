@@ -4,11 +4,11 @@
  "trail_map": {
   "season": null,
   "year": null,
-  "source": null,
-  "url": null,
+  "source": "the club's map",
+  "url": "https://www.skitaranaki.co.nz/",
   "skimap_area": "1097",
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2026-12-27"
  },
  "feed": [],
  "ratings": null,
@@ -23,8 +23,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-27",
+  "note": "Full check (#837): one name. See tools/bulk/full-checks-world-6.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

@@ -35,5 +35,13 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "297005735": "Shirley Chute",
+  "297005736": "Wagon Trail",
+  "297005738": "Wagon Flat",
+  "297005740": "Tekapo Trail",
+  "297005741": "Kimbell Crossing"
+ },
+ "way_names_note": "by place on the resort's own trail map (mtdobson.co.nz/wp-content/uploads/2021/03/Mt-Dobson-Trailmap.jpg, read 2026-12-27); two readings, the second without knowing our names. The names before are not on that map"
 }
