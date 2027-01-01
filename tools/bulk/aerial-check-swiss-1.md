@@ -1,4 +1,4 @@
-# Aerial photo check, Switzerland, part 1: Zermatt (Swiss side), 4 Vallées and Arosa-Lenzerheide (2027-01-01, #837)
+# Aerial photo check, Switzerland, part 1: Zermatt (Swiss side), 4 Vallées, Arosa-Lenzerheide and Adelboden-Lenk (2027-01-01, #837)
 
 ## Zermatt, Swiss side
 
@@ -33,6 +33,14 @@ The five places were looked at again on that build before anything was moved. Bo
 
 - Stafelalp climbs 2.9 m more, which is beyond the usual 0.3 m. The line follows a built track, and our ground heights are a grid of 26 m that cannot show a track cut into a slope.
 - **The second, smaller Stafelalp piece (x 7462 to 7718) stays as live:** it is under about 15 m off, and on the track our ground heights would show a false climb of 11.6 m.
+- Part of Stafelalp's climb of 6.1 m may therefore come from our ground grid and not from the track.
+
+### Kelle: red above the fork, black below it
+
+- The upper part (22941637) goes from black to red. The lower part (53764523) stays black and is now called Kelle Schwarz. Sources: the printed map of 2026-27 and the operator's live map, each read on 2027-01-01, and a second reader who did not know our level (`docs/TWO_COLOUR_CHECK.md`).
+- **Our fork lies where the printed map's fork lies.** The printed map of 2026-27 (Cervino Ski Paradise, linked from www.cervinia.it) was opened again on 2027-01-01 to check this. It draws number 29 red from Gifthittli down to a tight double bend. Right after that bend it splits: black 29 to one side, red 29a to the other. White Hare (28) joins 29a, and then the black piece comes back in. From there 29 is red down to Breitboden.
+- Our map has the same order: Kelle red from Gifthittli, the double bend at about (12310, 12550), the fork at (12196, 12613), White Hare joining Umfahrung Kelle at (12620, 12970), and the black piece coming back in at (12387, 13132).
+- The swisstopo photo shows a track under both branches at the fork.
 
 ## Found on the first build (queue rows 1921 to 1923)
 
@@ -71,6 +79,7 @@ Findings only, no line moved. Live map, build 65b6a4a3b4f8, pulled fresh before 
 | --- | --- | --- | --- | --- |
 | 4 Vallées (`4-vallees-verbier-la-tzoumaz-nendaz-veys`) | 65b6a4a3b4f8 | 75 / 75 | 122 of 150 | 7 |
 
+- The live map is now build e96919c13db8. All 491 runs and 75 lifts have the same points as on the build looked at.
 - "Needed" is every square with a shown run below 2,200 m. The open ground above it was not looked at, and neither were the 28 lift ends there.
 - **Nothing to move:** nowhere does a clear lane lie more than about 10 m beside a line that is in trees.
 - **Four runs go through trees with no cut under them (rows 1934 to 1937).** The photo does not show where they really go, so they stay as live.
@@ -90,6 +99,24 @@ Findings only, no line moved. Live map, build 9c060b1a9e65, pulled fresh before 
 - "Needed" is every square with a shown run below 2,100 m. The open ground above it was not looked at, and neither were the 15 lift ends there.
 - **Nothing to move:** nowhere does a clear lane lie more than about 10 to 12 m beside a line that is in trees. One corner of the Heimfahrtpiste (733757931) cuts a bend of the forest road by about 15 m, at (13455, 7497).
 - **Traxloch-Kreuzung Hintere Hütte (32819535) is drawn over the corner of a terrace beside a building (row 1938).**
+- The live map is now build 413dc20ac524. All 369 runs and 48 lifts have the same points as on the build looked at.
 - The Bananen Wald ski route goes through open wood without a cut, as ski routes may. Nothing to do.
 - On the photo the slope of LAW Mittelstation (31112364) is a building site. Our line follows the strip being built.
 - No run was seen to cross a lake or a reservoir; those beside the ponds go round them.
+
+## Adelboden-Lenk
+
+Findings only, no line moved. Live map, build 134308c83be1, pulled fresh before the photos were looked at. Same photo source and the same way of working. No picture was refused and none was missing.
+
+**No offset of the whole map was found.** Tracks, roofs, cable lines and towers fit within a few metres, on both the Lenk and the Adelboden side.
+
+| Mountain | Live build | Squares of 1 km needed / opened | Lift ends inside those squares | Enlarged pictures opened |
+| --- | --- | --- | --- | --- |
+| Adelboden-Lenk (`adelboden-lenk`) | 134308c83be1 | 25 / 25 | 33 of 42 | 4 |
+
+- "Needed" is every square with a shown run below 2,050 m. The open ground above it was not looked at, and neither were the 9 lift ends there.
+- **Nothing to move:** nowhere does a clear lane lie more than about 10 m beside a line that is in trees. The nearest case is Rehbockpiste (148806205), up to about 10 m above the forest road at (5375, 5340).
+- **Lägerpiste (148806213) is drawn over about 17 m of a small overgrown pond (row 1939).**
+- **Two joins at Bergläger, 236781076 and 475945599, cross the bed of a mountain stream where the summer photo shows no bridge (row 1940).** The road bridge is about 20 to 30 m from the first of them.
+- A way down to the valley runs over a farm yard at (4240, 1885), between the buildings. It stays.
+- The Guetfläck chair (B04) still stands on the photo. The resort lists it as out of service, so it is rightly not drawn.
