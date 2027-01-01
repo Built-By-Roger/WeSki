@@ -49,6 +49,10 @@
  },
  "two_way_lifts": ["37088200"],
  "two_way_lifts_note": "davosklostersmountains.ch, winter rates for pedestrians: 'Glaris valley station until Rinerhorn mountain station (both ways)'; read 2026-12-24",
+ "extra_trails": [
+  {"name": "Standard", "pts": [[9.8154981, 46.7291396], [9.8138157, 46.7285914]], "piece": true, "why": "142 m (steepest 30 m: 14.8 degrees) from the top of the Nüllisch lifts to way 51564636: the Davos Klosters piste map 2026/27 (api.davos.ch/fileadmin/user_upload/dokumente/informieren/Karte_Broschueren/Pistenplan-DKM.pdf, page 2, read 2027-01-01) draws blue 8 Standard as a line of its own from the lift top, beside red 9 Nülli. Leave out if OpenStreetMap has the piece"}
+ ],
+ "keep_traced": ["Standard"],
  "way_names": {
   "154483815": "1 Zün",
   "478619601": "4b Spina",

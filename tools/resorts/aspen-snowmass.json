@@ -138,6 +138,14 @@
   "Snowmass center": "Snowmass Center"
  },
  "poi_names_note": "Spellings as the 2026-27 trail map labels them (Elk Camp, Up 4, Wildlife Center, Treehouse Kids Adventure Center) or as each place's own website in OpenStreetMap gives them (tosv.com: Town of Snowmass Village; mawita.com; basecampsnowmass.com; rangerstation.org; snowmasscenter.com); the rest only capitalised (2026-12-22). Skipped: The Ridge Condominiums and Palisades (OpenStreetMap building=apartments), condo blocks, not places to ski to.",
+ "split_ways": {
+  "556749631": [
+   [-106.962075, 39.192186],
+   "Lunchline (Upper)",
+   "Lunchline (Upper)"
+  ]
+ },
+ "split_ways_note": "2027-01-01: on the 2026-27 trail map the green Lunchline begins in the bend just above Ullrhof; the line above it, down from Max Park, is blue.",
  "way_names": {
   "1451781845": "Cassidy's"
  },

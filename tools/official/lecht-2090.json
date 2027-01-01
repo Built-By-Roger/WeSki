@@ -1,0 +1,18 @@
+{
+ "source": "no list from the resort read yet",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "partial": "only the runs named here, as guesses, because our terrain is steeper than their colour allows: raised one level, or colour kept where the reason says so. Replace this file when the resort's own list is read",
+ "runs": {},
+ "way_ratings": {
+  "1119250753": 2,
+  "1119250752": 1,
+  "1119250750": 1
+ },
+ "unconfirmed": {
+  "1119250753": "up to 22.8 degrees over 60 m, too steep for blue; no resort rating tied to it",
+  "1119250752": "up to 21.8 degrees over 60 m, a little steep for blue; no resort rating tied to it",
+  "1119250750": "up to 21.1 degrees over 60 m, a little steep for blue; no resort rating tied to it"
+ },
+ "way_ratings_note": "2026-12-24: unnamed 1119250753: steepest 60 m 22.8 degrees on our terrain, blue to red as a guess. unnamed 1119250752: steepest 60 m 21.8 degrees on our terrain, 1.8 over the limit for blue. Colour kept, as a guess. unnamed 1119250750: steepest 60 m 21.1 degrees on our terrain, 1.1 over the limit for blue. Colour kept, as a guess."
+}

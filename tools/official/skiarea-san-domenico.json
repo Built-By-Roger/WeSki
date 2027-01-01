@@ -1,50 +1,52 @@
 {
-  "source": "San Domenico winter map 2026-27, PDF with its typed run list (www.san-domenico.com/wp-content/uploads/2026/10/CARTINA-INVERNO-SAN-DOMENICO-2026-27.pdf), compared run by run 2026-12-23: 18 runs; every run both name agrees. First read from: resort trail map (skimap.org 49659), colour scheme",
-  "fetched": "2026-12-23",
-  "runs": {
-    "Bondolero 1": 3,
-    "Bondolero 2": 3,
-    "Bondolero 3": 2,
-    "Campo Scuola": 1,
-    "Campo scuola": 1,
-    "Salarioli": 1,
-    "Sella": 2,
-    "Valletta": 3,
-    "Diei uno": 3,
-    "Diei uno variante": 3,
-    "Diei quattro": 3,
-    "Baby": 1
+ "source": "San Domenico winter map 2026-27, PDF with its typed run list (www.san-domenico.com/wp-content/uploads/2026/10/CARTINA-INVERNO-SAN-DOMENICO-2026-27.pdf), compared run by run 2026-12-23: 18 runs; every run both name agrees. First read from: resort trail map (skimap.org 49659), colour scheme",
+ "fetched": "2026-12-23",
+ "runs": {
+  "Bondolero 1": 3,
+  "Bondolero 2": 3,
+  "Bondolero 3": 2,
+  "Campo Scuola": 1,
+  "Campo scuola": 1,
+  "Salarioli": 1,
+  "Sella": 2,
+  "Valletta": 3,
+  "Diei uno": 3,
+  "Diei uno variante": 3,
+  "Diei quattro": 3,
+  "Baby": 1
+ },
+ "scheme": "colour",
+ "way_ratings": {
+  "465409556": 3,
+  "465409555": 2,
+  "915416518": 2,
+  "299978774": 3,
+  "1492121058": 3,
+  "872330621": 1,
+  "872330620": 1
+ },
+ "way_ratings_note": "The two Bondolero variants are not named on the resort's map (skimap.org 49659), but it draws only red and black lines around the Bondolero lift, none blue: red is the least they can be. 2026-12-23: Casa Rossa 299978774: run 1 Diei uno (black, 315 m of descent on the resort's list) is the only run from the old Casa Rossa station to the village; this line falls 325 m there; unnamed 1492121058: run 2 Diei uno variante (black, 103 m of descent) leaves run 1 above the village and ends at the gondola; this line falls 117 m there",
+ "changes": [
+  {
+   "run": "Casa Rossa",
+   "way": "299978774",
+   "from": 2,
+   "to": 3,
+   "source": "San Domenico winter map 2026-27, PDF with its typed run list (www.san-domenico.com/wp-content/uploads/2026/10/CARTINA-INVERNO-SAN-DOMENICO-2026-27.pdf): run 1 Diei uno (black, 315 m of descent on the resort's list) is the only run from the old Casa Rossa station to the village; this line falls 325 m there",
+   "date": "2026-12-23",
+   "method": "list"
   },
-  "scheme": "colour",
-  "way_ratings": {
-    "465409555": 2,
-    "915416518": 2,
-    "299978774": 3,
-    "1492121058": 3,
-    "872330621": 1,
-    "872330620": 1
-  },
-  "way_ratings_note": "The two Bondolero variants are not named on the resort's map (skimap.org 49659), but it draws only red and black lines around the Bondolero lift, none blue: red is the least they can be. 2026-12-23: Casa Rossa 299978774: run 1 Diei uno (black, 315 m of descent on the resort's list) is the only run from the old Casa Rossa station to the village; this line falls 325 m there; unnamed 1492121058: run 2 Diei uno variante (black, 103 m of descent) leaves run 1 above the village and ends at the gondola; this line falls 117 m there",
-  "changes": [
-    {
-      "run": "Casa Rossa",
-      "way": "299978774",
-      "from": 2,
-      "to": 3,
-      "source": "San Domenico winter map 2026-27, PDF with its typed run list (www.san-domenico.com/wp-content/uploads/2026/10/CARTINA-INVERNO-SAN-DOMENICO-2026-27.pdf): run 1 Diei uno (black, 315 m of descent on the resort's list) is the only run from the old Casa Rossa station to the village; this line falls 325 m there",
-      "date": "2026-12-23",
-      "method": "list"
-    },
-    {
-      "run": "unnamed",
-      "way": "1492121058",
-      "from": 2,
-      "to": 3,
-      "source": "San Domenico winter map 2026-27, PDF with its typed run list (www.san-domenico.com/wp-content/uploads/2026/10/CARTINA-INVERNO-SAN-DOMENICO-2026-27.pdf): run 2 Diei uno variante (black, 103 m of descent) leaves run 1 above the village and ends at the gondola; this line falls 117 m there",
-      "date": "2026-12-23",
-      "method": "list"
-    }
-  ],
-  "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 299978774 is the black 1 Diei uno, 1492121058 its variant, the runs beside the two belts are the blue 7 Baby; the chairlift to Casa Rossa is not on the map; the Bondolero area is drawn turned over there, so its runs were matched only as probable and keep their names; Valletta, Valletta Bis and Intermedia are not certain and stay as they are",
-  "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own winter map 2026-27 and its list (www.san-domenico.com, read 2026-12-26); every level is the same or harder on ours. Hidden: the chairlift San Domenico - Casa Rossa. The map prints no rescue number"
+  {
+   "run": "unnamed",
+   "way": "1492121058",
+   "from": 2,
+   "to": 3,
+   "source": "San Domenico winter map 2026-27, PDF with its typed run list (www.san-domenico.com/wp-content/uploads/2026/10/CARTINA-INVERNO-SAN-DOMENICO-2026-27.pdf): run 2 Diei uno variante (black, 103 m of descent) leaves run 1 above the village and ends at the gondola; this line falls 117 m there",
+   "date": "2026-12-23",
+   "method": "list"
+  }
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 299978774 is the black 1 Diei uno, 1492121058 its variant, the runs beside the two belts are the blue 7 Baby; the chairlift to Casa Rossa is not on the map; the Bondolero area is drawn turned over there, so its runs were matched only as probable and keep their names; Valletta, Valletta Bis and Intermedia are not certain and stay as they are",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own winter map 2026-27 and its list (www.san-domenico.com, read 2026-12-26); every level is the same or harder on ours. Hidden: the chairlift San Domenico - Casa Rossa. The map prints no rescue number",
+ "not_shown_note": "Names from the resort's 2026-27 winter map with its typed run list (www.san-domenico.com, CARTINA-INVERNO-SAN-DOMENICO-2026-27.pdf, read 2026-12-24, the map by two readers): La Rossa in OpenStreetMap is run 6, Diei tre (red); Ciamporino is run 3, Diei due (red); Intermedia (465409556) is the lower part of run 12, Il Dosso, on the side of the Ciamporino - Dosso lift away from the CF4 lift, joining Diei due below the lift. Run 12 is black, so 465409556 goes from red to black; its last part, shared with Diei due, keeps the harder colour. Diei Bis, Valletta Bis, Bondolero 3 bis and the short upper Intermedia are not printed there; they stay, because the list and the map are one document."
 }

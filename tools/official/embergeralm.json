@@ -3,5 +3,11 @@
  "fetched": "2026-12-22",
  "runs": {},
  "scheme": "colour",
- "partial": "no permitted source for the runs; no run is rated from here"
+ "partial": "no permitted source for the runs; no run is rated from here",
+ "way_ratings": {
+  "1054820324": 1
+ },
+ "unconfirmed": {
+  "1054820324": "up to 20.7 degrees over 60 m, a little steep for blue; no resort rating tied to it"
+ }
 }

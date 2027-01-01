@@ -53,9 +53,10 @@
   }
  },
  "way_ratings": {
+  "1035416205": 1,
   "151074357": 2
  },
- "way_ratings_note": "The top of the valley run at the Ämpächli station: the 2026-27 map draws only the red Talabfahrt Stalden (12) there. OpenStreetMap names it Talabfahrt Berg, blue. The way is split where Stalden turns off (split_ways), and the rest of Berg is left out. Leave the Berg pieces out only together with the split, or Talabfahrt Stalden is cut off.",
+ "way_ratings_note": "1035416205 (2027-01-01): the map draws this stretch, from Rietboden (8) to where Burstplangge (7) turns off, as the blue 6a Verbindungspiste; two readers, the second blind. The top of the valley run at the Ämpächli station: the 2026-27 map draws only the red Talabfahrt Stalden (12) there. OpenStreetMap names it Talabfahrt Berg, blue. The way is split where Stalden turns off (split_ways), and the rest of Berg is left out. Leave the Berg pieces out only together with the split, or Talabfahrt Stalden is cut off.",
  "changes": [
   {
    "run": "Talabfahrt Stalden",

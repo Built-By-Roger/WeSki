@@ -93,8 +93,22 @@
   "Lower Engens": "Engens",
   "Upper Engens": "Engens"
  },
- "runs_note": "Re-read 2026-12-22 by a second reader against the same 2026 map: 69 of 71 agree. Pathfinder is a blue label at a tree Adventure Zone on the map (was stored green; it has no line on our map); Engens is the map's Upper and Lower Engens (same_as). Giant Steps (checked 2026-12-22 with a second reader): the map draws Giant Steps 1 and 2 black for about the top 55 to 60% of the lift and Giant Steps 3 blue below Wildflower Access; OpenStreetMap draws it as two pieces split at about half way (black 776593061 above, blue 776593060 below), within the map's perspective error of that change, so both are left as drawn. Navajo Loop (a near-flat 33 m drop piece low on Navajo) is not the map's blue Navajo Connector from the Navajo top, so it keeps its own green rating; Moonboogle is the map's green Moon Boggle.",
+ "runs_note": "Re-read 2026-12-22 by a second reader against the same 2026 map: 69 of 71 agree. Pathfinder is a blue label at a tree Adventure Zone on the map (was stored green; it has no line on our map); Engens is the map's Upper and Lower Engens (same_as). Giant Steps (checked 2026-12-22 with a second reader): the map draws Giant Steps 1 and 2 black for about the top 55 to 60% of the lift and Giant Steps 3 blue below Wildflower Access; OpenStreetMap draws it as two pieces split at about half way (black 776593061 above, blue 776593060 below), within the map's perspective error of that change, so both are left as drawn. Navajo Loop is the map's blue Navajo Connector (corrected 2027-01-01, see changes); Moonboogle is the map's green Moon Boggle.",
  "changes": [
+  {
+   "run": "Navajo Connector (380746653, Navajo Loop on OpenStreetMap)",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own map 2026-27 (www.brianhead.com): Navajo Connector, blue, goes from the end of Kodachrome round the outside of the Navajo Express top and ends on Navajo, as this line does",
+   "date": "2027-01-01"
+  },
+  {
+   "run": "unnamed, from the turn of Kodachrome to the top of Fremont (1464505486)",
+   "from": 0,
+   "to": 1,
+   "source": "the same map draws this piece blue",
+   "date": "2027-01-01"
+  },
   {
    "run": "George's Rock Run",
    "from": 1,
@@ -108,7 +122,9 @@
  ],
  "way_ratings": {
   "776593061": 2,
-  "776593060": 1
+  "776593060": 1,
+  "380746653": 1,
+  "1464505486": 1
  },
  "way_ratings_note": "776593061, 776593060: matched by place, not by name, to the resort's own map or list; the reason is in the notes of this file, source and date as above."
 }

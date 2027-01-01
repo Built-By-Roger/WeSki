@@ -86,8 +86,8 @@ describe('the way on from a destination (#665)', () => {
     expect(at(11).text).toContain('11 m above your limit');
   });
   it('riding a two-way chair down is no easy way on, riding a gondola down is', () => {
-    const two = (kind, rise) => { const M = map(false); if (rise) M.graph.nodes[1][2] = M.graph.nodes[0][2] + rise; Object.assign(M.lifts[0], { kind }); M.graph.edges[0].bi = true; return new Router(M).wayOn({ node: 1 }, green).over.map((s) => s.name); };
-    expect(two('chair')).toEqual(['Wall']);
+    const two = (kind, rise) => { const M = map(false); if (rise) M.graph.nodes[1][2] = M.graph.nodes[0][2] + rise; Object.assign(M.lifts[0], { kind }); M.graph.edges[0].bi = true; const w = new Router(M).wayOn({ node: 1 }, green); return w.ride ? 'ride ' + w.ride : w.over; };
+    expect(two('chair')).toBe('ride Summit Chair');                              // the warning says so
     expect(two('gondola')).toEqual([]);
     expect(two('chair', 5)).toEqual([]);                                        // nearly level: a link, as Park City's Flatiron
   });
@@ -103,7 +103,9 @@ describe('the way on from a destination (#665)', () => {
     const M = map(false), off = { k: 'l', r: 0, len: 500, bi: false, f: 0.5, off: true, pts: [0, 1000, 0, 500] };
     M.lifts[0].kind = 'chair'; M.graph.edges[0].bi = true;
     M.graph.nodes.push([0, 500, 1200]); M.graph.edges.push({ ...off, a: 1, b: 3 });
-    expect(new Router(M).wayOn({ node: 1 }, green).over.map((s) => s.name)).toEqual(['Wall']);
+    const w = new Router(M).wayOn({ node: 1 }, green);
+    expect(w.ride).toBe('Summit Chair');
+    expect(w.other.over.map((s) => s.name)).toEqual(['Wall']);
   });
   // the way on is a made-up join (#657), 70 m long and as steep as a black
   const joined = (easy, extra = {}, drop = 50) => {

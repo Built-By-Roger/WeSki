@@ -118,15 +118,31 @@ the same level; a harder piece is its own step, so its "above your limit" warnin
 easier one, and a step above the limit is never dropped as too short. A route that ends on a place whose easiest way on
 to a lift (with the same limit, closures and uphill setting, `Router.wayOn`) is above the limit says so before the start,
 with the metres and the runs, and the voice says it once (#665). Before it warns, it asks once more for a way that stays
-inside the limit, however long, but with at most 10 m of climbing and 100 m on foot. Less than 10 m above the limit is no warning, riding a two-way chair down is no way on (unless it is nearly level; the runs to one are still named when nothing else is left), and
-the warning stays on screen at the destination; it is asked again only when the destination, the limit
-or the closures change. When no lift can be reached at all (a run that ends in a valley, say) it says that instead, with
-the reason `Router.whyNoWayOn` finds: closures alone, the skier's settings (perhaps with closures), or the map itself.
+inside the limit, however long, but with at most 10 m of climbing and 100 m on foot. Less than 10 m above the limit is
+no warning. Riding a two-way chair down is no easy way on (unless it is nearly level): where it is the only one within
+the limit, the warning says so, asks to check with the lift staff first, and names the runs above the limit that are
+left, if any. A step that rides a chairlift down says the same, on screen and once aloud. The warning stays on screen
+at the destination; it is asked again only when the destination, the limit or the closures change. When no lift can be
+reached at all (a run that ends in a valley, say) it says that instead, with the reason `Router.whyNoWayOn` finds:
+closures alone, the skier's settings (perhaps with closures), or the map itself.
 
 **Steep walks.** A walk inside a route is measured along its line (`Router._steepOn`, steepest 30 m, up or down, walks of
 20 m and more). From 30 degrees on, or 25 with a green limit, the step says so in the list and aloud: "steep walk" when
 the steep part lies on a straight link the build made up, "may be steep in places" when it lies on a mapped path only,
 because the heights beside a building or a road cut can deceive. No way is refused or changed for it.
+
+Every walk also says "steep ground close beside" when 20 m or more of it has ground of 30 degrees or more on it or within
+about 35 m beside it (`Router._walkFacts`); on a mapped path that is not steep itself it says "may be steep ground beside it".
+
+**Hikes.** A walking link the config marks as a hike (`"hike"`, `"hike gate"`) and that climbs 30 m or more in all on its way to
+the run carries `hike` on its graph edge; one that climbs less stays a "Walk". `gate` is put on either and always told. `tools/build_data.py` puts the mark on,
+and `python3 tools/hike_marks.py --write <map folder>` puts it on a built map without changing anything else. It is its
+own step, "Hike 670 m, 77 m up" (the climb along its line), with a warning before the start, once aloud: how long, how
+many metres up and (from 10 m) down, the resort's gate, and steep ground on the way or beside it. Hiking back is no easy way on from there: the runs above the limit are
+told (`wayOn`). No way is changed for any of it, and a map without the mark says "Walk".
+
+**On foot.** The card tells the distance on foot (walks, and what is climbed back on a run) and the climb beside it from
+5 m on (`onFoot` in `src/routesteps.js`).
 
 **Ski joins (#657).** Where a run stops short of the next run or lift, the build adds a straight "ski join" (graph
 edge `k: 'x'`). Directions measure each join on the terrain along its whole line (`Router._joinProfile`: height every

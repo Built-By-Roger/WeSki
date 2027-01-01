@@ -81,6 +81,10 @@
  "drop_ways": {
   "38939495": "8.1 km mountain road (highway=unclassified) from Pinzolo up to Prà Rodont, beside the Pinzolo - Prà Rodont gondola: not a walk a skier would take, and directions could send people on an hour-long walk"
  },
+ "extra_trails": [
+  {"name": "Boch", "pts": [[10.8481167, 46.223134], [10.849723, 46.2230865]], "piece": true, "why": "124 m (steepest 30 m: 13.1 degrees) from the lift tops on Monte Spinale to way 45791958: the resort's ski map 2026-27 (www.ski.it/ski/documenti-file/live/Ski_Map_Skiarea.pdf, made 2026-11-20, read 2027-01-01) draws blue Boch as a line of its own from the station, beside red 73 Spinale diretta. Leave out if OpenStreetMap has the piece"}
+ ],
+ "keep_traced": ["Boch"],
  "way_names": {
   "168515230": "Fevri",
   "1595276917": "Carlo Magno",

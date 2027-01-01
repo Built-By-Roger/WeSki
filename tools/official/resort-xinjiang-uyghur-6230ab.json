@@ -60,11 +60,15 @@
   "W21": 2
  },
  "way_ratings": {
+  "1127891895": 1,
+  "1127891929": 1,
   "1127891883": 2,
   "1127891900": 1
  },
  "way_ratings_note": "1127891883, 1127891900: 2026-12-23: far too steep for its colour on our terrain; no resort source read, so one level harder, as a guess (steep-missed-ne2.md)",
  "unconfirmed": {
+  "1127891895": "up to 23 degrees over 60 m, too steep for green; no resort rating tied to it",
+  "1127891929": "the resort's map prints a green circle on a blue line (中级, intermediate): the harder of the two; its steepest 60 m, 23 degrees, fits",
   "1127891883": "too steep for its colour; no resort source read yet",
   "1127891900": "too steep for its colour; no resort source read yet"
  },

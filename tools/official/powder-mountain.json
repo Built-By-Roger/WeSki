@@ -361,12 +361,24 @@
     "by": "independent reader agent given only the map crop and the legend",
     "date": "2026-12-20"
    }
+  },
+  {
+   "run": "Lay of the Land (way 1132346824, the ridge from Eden to Paradise to Bluebell)", "from": 0, "to": 1,
+   "source": "Powder Mountain 2026-27 trail map (https://images.prismic.io/powdermountain/ps1zaf5sDX0Bq3ki_PM_2627_TrailMap_Web.jpg, shown on powdermountain.com/trail-map): solid blue line above the tops of Yin and Yang, green only from Bluebell on", "date": "2027-01-01", "method": "eye",
+   "second_read": {"to": 1, "by": "a second AI reader given only the map crop", "date": "2027-01-01"}
+  },
+  {
+   "run": "Rod's Run (way 1385659526, the first 198 m from Cat Walk, before Sanctuary)", "from": 2, "to": 1,
+   "source": "Powder Mountain 2026-27 trail map (https://images.prismic.io/powdermountain/ps1zaf5sDX0Bq3ki_PM_2627_TrailMap_Web.jpg, shown on powdermountain.com/trail-map): dashed blue from the end of Cat Walk to the fork, where Sanctuary's own black line starts; steepest 30 m 11.2 degrees", "date": "2027-01-01", "method": "eye",
+   "second_read": {"to": 1, "by": "a second AI reader given only the map crop", "date": "2027-01-01"}
   }
  ],
  "way_ratings": {
   "766578659": 1,
-  "1385659525": 1
+  "1385659525": 1,
+  "1385659526": 1,
+  "1132346824": 1
  },
- "way_ratings_note": "Two runs drawn in two colours on the Powder Mountain 2026-27 trail map (https://images.prismic.io/powdermountain/ps1zaf5sDX0Bq3ki_PM_2627_TrailMap_Web.jpg, shown on powdermountain.com/trail-map): Burntwood is blue (square) on its upper part and green below Amy's 3 Mile (way 766578659, the upper way, OpenStreetMap intermediate, rated 1); Sunrise is green from the Sunrise lift and blue (square) below Amy's 3 Mile down to the Hidden Lake Express base (way 1385659525, OpenStreetMap intermediate, rated 1). the resort's conditions page (powdermountain.com/conditions, 'Updated 05:50 AM MST' 2026-12-20) lists Upper and Lower Burntwood, Sunrise and Lower Sunrise separately. Read 2026-12-20.",
+ "way_ratings_note": "2027-01-01, from the same map: the ridge from Eden to Paradise past Yin and Yang to Bluebell is a solid blue line, green only from Bluebell on (way 1132346824, 622 m, was green); the first 198 m of way 1385659526 from Cat Walk to the fork are dashed blue and belong to Rod's Run (was black with Sanctuary). Two runs drawn in two colours on the Powder Mountain 2026-27 trail map (https://images.prismic.io/powdermountain/ps1zaf5sDX0Bq3ki_PM_2627_TrailMap_Web.jpg, shown on powdermountain.com/trail-map): Burntwood is blue (square) on its upper part and green below Amy's 3 Mile (way 766578659, the upper way, OpenStreetMap intermediate, rated 1); Sunrise is green from the Sunrise lift and blue (square) below Amy's 3 Mile down to the Hidden Lake Express base (way 1385659525, OpenStreetMap intermediate, rated 1). the resort's conditions page (powdermountain.com/conditions, 'Updated 05:50 AM MST' 2026-12-20) lists Upper and Lower Burntwood, Sunrise and Lower Sunrise separately. Read 2026-12-20.",
  "notes_2026_27": "2026-12-20, from the 2026-27 map and the resort's list: the DMI lift (new) and its runs and the James Peak runs are now on the map and in OpenStreetMap (added with their map ratings). 30 Below and Slow-Mo were on the 2026 list but never drawn; neither is on the 2026-27 map or the resort's list, so they are taken off. Shug'r Bowl is now Shug's, and Lefty's Right is Lefty's Left on the resort's list (same run, same rating). On the resort's list but not named on the 2026-27 map, so not placed: Bootleg, Hooch and Moonshine Bowl (DMI), Short Fuse, Hidden Lake (a groomed run), Sidewinder Connector. The black 'Lightning Ridge' along the ridge east of the Lightning Ridge top is drawn in OpenStreetMap as the top of Lumber Yard (black), where Cache Bowl, Coup d'etat, Waterfall and Big Middle start; the blue 'Lightning Ridge' down to Sundown is the run of that name. Tiger (OpenStreetMap rope tow at the Sundown base) is kept: it is most likely the resort's Sun Tunnel, which has Sundown's hours. Horizon Run is kept (1, its 2026 rating): Cloud Kicker, Spring Creek and Colt 45, which the resort lists today (powdermountain.com/conditions, 2026-12-20, with 'Lefty's Canyon'), start from it, and it leads to the uptracks out of the canyon. The 2026-27 map draws the canyon without run names, so it is kept under its 2026 name and rating rather than hidden (2026-12-20)"
 }

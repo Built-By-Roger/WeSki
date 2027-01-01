@@ -458,8 +458,8 @@ def lift_ends_stuck(R):
 
 
 # the same words as NOT_FOR_SKIERS in src/routing.js; "Tube" alone is not enough (Snowbird's Thunder Tube is a tunnel)
-TUBING = re.compile(r"tubing|\btubes?\s+(tow|lift|carpet|park|hill|conveyor|run|ride)\b|sled|snow ?coaster|luge|(\b|sommer)rodel|toboggan", re.I)
-ALSO_SKIERS = re.compile(r"ski|connect|beginner|verbindung|anfänger|übungs", re.I)   # shared lifts stay (src/routing.js)
+TUBING = re.compile(r"tubing|snow ?tube|\btubes?\s+(tow|town|time|express|lifts?|carpet|park|hill|conveyor|run|ride)\b|sled|snow ?coaster|luge|(\b|sommer)rodel|toboggan|slittin|t[ée]l[ée]bob|тюбинг", re.I)
+ALSO_SKIERS = re.compile(r"ski|connect|beginner|verbindung|anfänger|übungs|lava tube", re.I)   # shared lifts stay (src/routing.js)
 
 
 def isolate_cut_off(rid, R):

@@ -100,5 +100,40 @@
   "330954801": "nothing in this file shows that the resort uses this name; the entry only carries the rating",
   "330954802": "nothing in this file shows that the resort uses this name; the entry only carries the rating",
   "330954803": "nothing in this file shows that the resort uses this name; the entry only carries the rating"
- }
+ },
+ "way_ratings": {
+  "1552342933": 1,
+  "1552350912": 1,
+  "1552350975": 1
+ },
+ "way_ratings_note": "1552342933 Six Road, 1552350912 Log Road, 1552350975 Comeback Trail: blue on the resort's 2026 Snow Summit winter trail map (www.bigbearmountainresort.com/mountain-information/trail-maps, read 2027-01-01): a blue line, blue squares beside Log Road and Comeback Trail.",
+ "changes": [
+  {
+   "run": "6 Road Trail",
+   "way": "1552342933",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's 2026 Snow Summit winter trail map (www.bigbearmountainresort.com/mountain-information/trail-maps, read 2027-01-01): a blue line, blue squares beside Log Road and Comeback Trail",
+   "date": "2027-01-01",
+   "method": "read from enlarged crops; harder, so no second reader"
+  },
+  {
+   "run": "Log Road Trail",
+   "way": "1552350912",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's 2026 Snow Summit winter trail map (www.bigbearmountainresort.com/mountain-information/trail-maps, read 2027-01-01): a blue line, blue squares beside Log Road and Comeback Trail",
+   "date": "2027-01-01",
+   "method": "read from enlarged crops; harder, so no second reader"
+  },
+  {
+   "run": "Comeback Trail",
+   "way": "1552350975",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's 2026 Snow Summit winter trail map (www.bigbearmountainresort.com/mountain-information/trail-maps, read 2027-01-01): a blue line, blue squares beside Log Road and Comeback Trail",
+   "date": "2027-01-01",
+   "method": "read from enlarged crops; harder, so no second reader"
+  }
+ ]
 }

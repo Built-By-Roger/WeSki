@@ -12,7 +12,7 @@
   "1238347548": 2,
   "1238347549": 3,
   "504419760": 3,
-  "1238347534": 0,
+  "1238347534": 3,
   "1238347540": 2,
   "1238347541": 2,
   "1238347542": 0,
@@ -25,7 +25,7 @@
   "504419762": 0,
   "504419763": 0
  },
- "way_ratings_note": "226377015, 226377113, 226377144, 226378920 and 592152126 are Panorama and the top of Cosmos, beginner; 1238347549 Aoi Keshi and 504419760, 226378896, 504419759 Komakusa advanced; 1238347548 Kisuge intermediate; 504419761 Family beginner. All as on live. 1238347541 (464 m) was green and is red as a guess: its first 206 m, down to where 1238347545 joins, on the lift side of the wood, are a short red line on the map (read by two readers, the second blind, fairly sure). Below that the resort's green Suzuran course begins (500 m, 70 m of drop, 7 degrees at most, a way round the steep part), but our line is 257 m long with 34 % over 202 m, so it is not drawn where Suzuran runs and the green does not belong to it. For the rebuild: cut at 206 m and draw the real Suzuran course; until then beginners get no way to the Express lift 404929198. The Romance lift 404929201 and its run 504419764 are on neither the map nor the lists, but 504419763, whose lower part is the green end of Komakusa on the map, starts at that lift: all three stay as on live, 504419764 not read.",
+ "way_ratings_note": "226377015, 226377113, 226377144, 226378920 and 592152126 are Panorama and the top of Cosmos, beginner; 1238347549 Aoi Keshi and 1238347534 (the first 74 m, flat), 504419760, 226378896, 504419759 Komakusa advanced; 1238347548 Kisuge intermediate; 504419761 Family beginner. All as on live. 1238347541 (464 m) was green and is red as a guess: its first 206 m, down to where 1238347545 joins, on the lift side of the wood, are a short red line on the map (read by two readers, the second blind, fairly sure). Below that the resort's green Suzuran course begins (500 m, 70 m of drop, 7 degrees at most, a way round the steep part), but our line is 257 m long with 34 % over 202 m, so it is not drawn where Suzuran runs and the green does not belong to it. For the rebuild: cut at 206 m and draw the real Suzuran course; until then beginners get no way to the Express lift 404929198. The Romance lift 404929201 and its run 504419764 are on neither the map nor the lists, but 504419763, whose lower part is the green end of Komakusa on the map, starts at that lift: all three stay as on live, 504419764 not read.",
  "changes": [
   {
    "run": "",
@@ -35,6 +35,22 @@
    "source": "the resort's course map (top 206 m red) and its course page (Suzuran 500 m, 7 degrees at most)",
    "date": "2026-12-24",
    "method": "By place and slope; shown as a guess. Harder than live, in the corrected live copy"
+  },
+  {
+   "run": "Komakusa, first 74 m",
+   "way": "1238347534",
+   "from": 0,
+   "to": 3,
+   "source": "the resort's course map (No Service note for 2026-27) and its typed list of lifts and courses with levels on www.yuzawakogen.com, read 2026-12-24; robots.txt open",
+   "date": "2026-12-26",
+   "method": "line colour: the resort draws Komakusa black from its start by the ropeway station; this piece leads only into it",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 3,
+    "by": "a helper given only the map and a plan without levels, not told the first reading",
+    "date": "2026-12-26",
+    "read": "Komakusa, black, sure"
+   }
   }
  ],
  "unconfirmed": {

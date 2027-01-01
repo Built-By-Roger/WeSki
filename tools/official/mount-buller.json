@@ -34,6 +34,7 @@
   "Hogg's Back": 2,
   "Home Trail": 1,
   "Howqua": 2,
+  "Laurie's Way": 2,
   "Laycocks Lane": 1,
   "Little Buller Spur": 1,
   "Lower Boggy Creek Trail": 1,
@@ -109,5 +110,5 @@
    "method": "list"
   }
  ],
- "runs_note": "Canyons and Hangmans Drop are unlabelled lines in the map's Expert Only zone between Cut 73 and lower Chamois, so both are double black. Lydia's Access is the unlabelled blue run along the bottom to the foot of Lydia's; Rossignol Racecourse in OpenStreetMap is the map's blue Skyline Racecourse, and Cross Cut Drop is the map's blue Cross Cut (same place, by Family Run and Boomerang). Chute 1, Chute 2 and Frenchmans (OpenStreetMap double black, off the summit) and the access tracks (Village Access, Gliders, Shakey Knees Access, Windless Marissa, Little Downhill, Wombat, Summit Nature Walk, Lower Men's Traverse, Fall Line, Lois Run) are not named on the map and keep their OpenStreetMap rating. Happy Feet Carpet is not drawn on the 2026 map (a learners' carpet by the Northside ski school icons); kept, for the owner to decide."
+ "runs_note": "Canyons and Hangmans Drop are unlabelled lines in the map's Expert Only zone between Cut 73 and lower Chamois, so both are double black. Lydia's Access is the unlabelled blue run along the bottom to the foot of Lydia's; Rossignol Racecourse in OpenStreetMap is the map's blue Skyline Racecourse, and Cross Cut Drop is the map's blue Cross Cut (same place, by Family Run and Boomerang). Chute 1, Chute 2 and Frenchmans (OpenStreetMap double black, off the summit) and the access tracks (Village Access, Gliders, Shakey Knees Access, Windless Marissa, Little Downhill, Wombat, Summit Nature Walk, Lower Men's Traverse, Lois Run) are not named on the map and keep their OpenStreetMap rating. Happy Feet Carpet is not drawn on the 2026 map (a learners' carpet by the Northside ski school icons); kept, for the owner to decide. Laurie's Way is OpenStreetMap's Fall Line (way 212937499): the resort's 2026 map and its winter list (2027-01-01) have it at this place, black."
 }

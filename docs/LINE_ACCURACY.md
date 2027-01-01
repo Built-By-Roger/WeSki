@@ -27,8 +27,13 @@ Photo cells are cached in `$ALIGN_CACHE`.
   a metre grid. Never stretch one photo between two corners of a box: our maps are turned by up to about 2 degrees, so
   points read from such a picture are 7 to 34 m off. The tool looks up every pixel on its own, and
   `tools/test_map_picture.py` checks that a dot at a known lift station shows up within 1 m of it.
-- **Do not run the photo step for now** (2026-12-24): `imagery.nationalmap.gov`, the host of the USGS photos, refused its
-  robots.txt (403), which counts as a no. Nobody runs it until someone has read the host's terms.
+- **US and Swiss photos may be downloaded** (owner, 2027-01-01, after both hosts' terms were read that day): one picture at a
+  time, at least 2 seconds apart, and the run stops at the first refusal. They were paused on 2026-12-24 because
+  `imagery.nationalmap.gov` refuses its robots.txt (403). The USGS says its map services and data are in the public domain
+  with "no restrictions"
+  (https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map); swisstopo allows commercial
+  use with the source named and asks for moderate use, no bots "with high query intensities"
+  (https://www.geo.admin.ch/en/general-terms-of-use-fsdi).
 - Safety rules for `--write`: only with clear evidence (strip found on 60% of the run, forest on both sides); never
   more than 70 m (beyond that it can be the neighbouring run); never onto a strip that is already another mapped run;
   never for glades or tree runs (their nearby strips are other runs).
@@ -183,8 +188,12 @@ mountain are in `tools/official/snapshot_sources.json` (`--source kind:arg` for 
   a drawn trail map, which are then used for order only).
 - `intermaps:<map>`: written, but not used. See the rule below.
 - **The rule for reading a site: its robots.txt decides**, read first, with the User-Agent `weski-build`
-  (`node tools/dev/robots.mjs <host>`, in a command of its own; it says STOP when the site names Claude or Anthropic, or
-  when robots.txt could not be read). Fetch each page, map or leaflet with
+  (`node tools/dev/robots.mjs <host>`, in a command of its own; it says STOP when the site names Claude or Anthropic
+  and closes anything to them, or when robots.txt could not be read; a robots.txt that sends on to the same site with or
+  without "www" is followed by `fetch_allowed.mjs`, one that sends on to another site is a stop). Our own notes come before that: both tools look the address up in
+  `tools/bulk/own-site-opened.md` and the check records first and hold when a note speaks of a refusal; read the note, and
+  add `--note-read` only when it leaves the site open (`node tools/dev/site_notes.mjs <address or id>` shows them alone,
+  also by mountain). Fetch each page, map or leaflet with
   `node tools/dev/fetch_allowed.mjs <https address> <file>`: it compares the whole address, folder and file name
   included, with robots.txt of the site with and without "www", and refuses a closed one. A path it
   closes is not fetched and the source is recorded as skipped with the reason; so is any 401, 403 or 429. Never a

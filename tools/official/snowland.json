@@ -1,0 +1,20 @@
+{
+ "source": "the resort's trail map on the Ski Utah site (skiutah.com), read by eye, number by number, read 2026-12-24",
+ "fetched": "2026-12-24",
+ "runs": {
+  "Aspen Grove": 1,
+  "Bear Claw (Not Groomed)": 2,
+  "Cottonwood Road": 0,
+  "Free Floatin'": 1,
+  "Heaven '67": 1,
+  "Main Street": 0,
+  "Marmot Cutoff": 0,
+  "Rachel's Woods (Not Groomed)": 2,
+  "Secret Step": 2,
+  "Snow Hollow Road": 0,
+  "Snow Tow (Limited Skiing Area)": 1,
+  "Walker's": 1,
+  "Walker's Bypass": 0
+ },
+ "runs_note": "Green circle 0, blue square 1, black diamond 2. The beginner area is on the map as coming soon."
+}

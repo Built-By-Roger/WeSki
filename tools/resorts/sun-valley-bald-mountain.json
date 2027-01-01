@@ -60,5 +60,14 @@
    "aerialway:duration": "4.5"
   }
  },
- "way_tags_note": "2026-12-25, from the resort's own pages: Challenger 8 minutes (www.futureofsunvalley.com); Lookout Express, a new six-person chair for 2026-27, about 8.5 minutes, and Christmas, a new quad, about 4.5 minutes (www.sunvalley.com/blog/news/sun-valley-opening-day-2026). The gondola and Christmas carry foot passengers down in winter: 'One round trip to the top of Christmas Chair, returning via Gondola to River Run base', winter scenic tickets (www.sunvalley.com/things-to-do/scenic-gondola-rides/)."
+ "way_tags_note": "2026-12-25, from the resort's own pages: Challenger 8 minutes (www.futureofsunvalley.com); Lookout Express, a new six-person chair for 2026-27, about 8.5 minutes, and Christmas, a new quad, about 4.5 minutes (www.sunvalley.com/blog/news/sun-valley-opening-day-2026). The gondola and Christmas carry foot passengers down in winter: 'One round trip to the top of Christmas Chair, returning via Gondola to River Run base', winter scenic tickets (www.sunvalley.com/things-to-do/scenic-gondola-rides/).",
+ "drop_ways": {
+  "1348055323": "International Ridge: on neither the resort's 2026-27 map nor its mountain report's list of runs (sunvalley.com, read 2026-12-24, the map by two readers); the map draws no run between International and the boundary above Upper Hemingway and Upper Cozy",
+  "1348055327": "International Trees: on neither the resort's 2026-27 map nor its mountain report's list of runs (sunvalley.com, read 2026-12-24, the map by two readers); the map draws no run between International and the boundary above Upper Hemingway and Upper Cozy",
+  "1348055328": "International Trees: on neither the resort's 2026-27 map nor its mountain report's list of runs (sunvalley.com, read 2026-12-24, the map by two readers); the map draws no run between International and the boundary above Upper Hemingway and Upper Cozy",
+  "1348055329": "International Trees: on neither the resort's 2026-27 map nor its mountain report's list of runs (sunvalley.com, read 2026-12-24, the map by two readers); the map draws no run between International and the boundary above Upper Hemingway and Upper Cozy",
+  "1348055330": "International Trees: on neither the resort's 2026-27 map nor its mountain report's list of runs (sunvalley.com, read 2026-12-24, the map by two readers); the map draws no run between International and the boundary above Upper Hemingway and Upper Cozy",
+  "1348055331": "International Trees: on neither the resort's 2026-27 map nor its mountain report's list of runs (sunvalley.com, read 2026-12-24, the map by two readers); the map draws no run between International and the boundary above Upper Hemingway and Upper Cozy",
+  "1348055332": "International Trees: on neither the resort's 2026-27 map nor its mountain report's list of runs (sunvalley.com, read 2026-12-24, the map by two readers); the map draws no run between International and the boundary above Upper Hemingway and Upper Cozy"
+ }
 }

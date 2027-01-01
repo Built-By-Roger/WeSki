@@ -26,5 +26,11 @@
  "kept_note": "2026-12-23: 岩戸コース is for race training and has no level in the list; the map draws it red. 中社中央バーン has no level in either and falls 30 to 40 % in its first 100 m; it is not in this file.",
  "notes": [
   "2026-12-26: しゃくなげコース (intermediate on the course list, red on the map) is our 455562646, unnamed before. 林間コース (beginner, 800 m) and 越水中央バーン (220 m) are not on our map (rebuild queue row 1088)."
- ]
+ ],
+ "way_ratings": {
+  "1560647759": 0
+ },
+ "unconfirmed": {
+  "1560647759": "up to 20.5 degrees over 60 m, a little steep for green; no resort rating tied to it"
+ }
 }

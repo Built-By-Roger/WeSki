@@ -1,0 +1,21 @@
+{
+ "source": "the resort's own map (rhemesvacanze.it), read by eye, read 2026-12-24",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "1421726071": 3,
+  "1421726072": 3,
+  "1421726073": 3,
+  "1421726075": 3,
+  "1421726079": 3,
+  "1421726070": 2,
+  "1421726074": 2,
+  "1421726076": 2,
+  "1421726077": 2,
+  "1421726069": 1,
+  "1421726078": 1,
+  "1421726080": 1
+ },
+ "way_ratings_note": "Unnamed in OpenStreetMap, placed on the map."
+}

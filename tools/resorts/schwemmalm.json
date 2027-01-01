@@ -38,5 +38,18 @@
  },
  "two_way_lifts": [
   "Schwemmalmbahn - Cabinovia Malga Guazza"
- ]
+ ],
+ "way_names": {
+  "33684022": "Sinkmoos"
+ },
+ "split_ways": {
+  "33684008": [
+   [
+    10.911644,
+    46.53744
+   ],
+   "Freeride Mutegg",
+   "Asmol"
+  ]
+ }
 }

@@ -55,5 +55,12 @@
   "772456997": "8 Slapeur - Bosco 3 Pali",
   "755636797": "9 Variante Slapeur - Bosco 3 Pali"
  },
- "way_names_note": "as printed on the resort's own leaflet 2026-27 with map and list of runs (lemelette.it, read 2026-12-26)"
+ "way_names_note": "as printed on the resort's own leaflet 2026-27 with map and list of runs (lemelette.it, read 2026-12-26)",
+ "split_ways": {"755636800": [[11.5786982, 45.9211567], "2 Meletta Davanti", ""], "20755636800": [[11.5785356, 45.923659], "", "5 Raccordo Strada del Bosco"]},
+ "split_ways_note": "on the resort's leaflet 2026-27 (read 2027-01-01) the first 224 m are the top of red 2 and the last 340 m the end of blue 5",
+ "drop_ways": {
+  "20755636800": "the middle 280 m of the old black run '7 Nera 3 Pali': not on the resort's leaflet 2026-27 and not in its list of runs (read 2026-12-26 and 2027-01-01); a second reader with only the picture found no line there"
+ },
+ "two_way_lifts": ["110801151"],
+ "two_way_lifts_note": "six-seat chair Busa Fonda - Meletta: the resort's price list 2026-27 has 'Seggiovia 6 posti, risalita pedoni, andata e ritorno' (www.lemelette.it, LEAFLET-2026_2027_LE-MELETTE.pdf, page 1, read 2027-01-01)"
 }
