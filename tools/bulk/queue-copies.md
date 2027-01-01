@@ -469,6 +469,9 @@ Found by reading the resorts' own maps for runs printed in two colours (`docs/TW
 Hirmentaz: of 2,812 trips none is lost, longer or harder, with today's directions and with v.1.3.0.
 Ylläs: of 1,984 trips none is lost, longer or harder, with today's directions and with v.1.3.0.
 Sierra Nevada: of 4,140 trips none is lost, longer or harder, with today's directions and with v.1.3.0.
+4 Vallées: of 44,700 trips none is lost, longer or harder, 256 cross less ground above the skier's level, with today's
+directions and with v.1.3.0.
+Val Gardena: of 54,780 trips none is lost, longer or harder, with today's directions and with v.1.3.0.
 Zermatt: of 34,584 trips none is lost. Trips that used the five routes as red runs now count them as ski routes or go round
 them: 307 get more ground above the skier's level (33 with v.1.3.0, all blue skiers), and every one of them already had some
 before. 31 trips (v.1.3.0: 33) are more than 5 minutes longer. The same five routes are in the ratings file since #1117.
