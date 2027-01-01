@@ -379,7 +379,7 @@ On every copy, with both kinds of directions: 0 trips lost, no run lost; tests/r
 
 | Mountain | Live before | Copy | Rows | New node on a run | Trips, both kinds of directions |
 | --- | --- | --- | --- | --- | --- |
-| Jackson Hole (`jackson-hole`) | bc60009f4df6 | 0e0ec42038a3 | 885 | none; cut at node 234 | 2,244, nothing changed |
+| Jackson Hole (`jackson-hole`) | bc60009f4df6 | a75267d4237b | 885 | none; cut at node 234 | 2,244, nothing changed |
 | Killington (`killington`) | 12c961449fd6 | 9be475fcd119 | 975 | none | 3,120, nothing changed |
 | Bretton Woods (`bretton-woods`) | 754a518b173d | none | 353, live is right | | |
 | Purgatory (`purgatory`) | 1c44e92669d3 | none | 486, 964 | | |
@@ -387,7 +387,7 @@ On every copy, with both kinds of directions: 0 trips lost, no run lost; tests/r
 
 On both copies, with both kinds of directions: 0 trips lost, 0 on harder ground, 0 more than 5 minutes longer, no run lost; tests/resorts, tests/connections and tests/run-ends pass.
 
-- **Jackson Hole:** the way from just below the top of the Apres Vous chair to Upper Werner is called Easiest Way, as on the resort's map; the rest stays Togwotee Pass Traverse. Both are blue as before. The app counts 147 runs instead of 146.
+- **Jackson Hole:** the way from just below the top of the Apres Vous chair to Upper Werner is called Easiest Way, as on the resort's map; the rest stays Togwotee Pass Traverse. Both are blue as before. The same copy hides the ten ways beyond the boundary that an owner agreed to (#1117, #1118): Rock Springs Bowl, Cody Bowl, Powder 8, Pucker Face, Four Shadows and No Shadows. No other run loses its way in or out, South Hoback included. The app counts 141 runs.
 - **Killington:** the Snowdon Quad has four seats, not three. Its ride time was not changed.
 - **Bretton Woods:** the planned cut of Peppersass is not needed; our line ends where the resort's map ends it.
 - **Purgatory:** the upper part of Deadspike is blue on the map, but the blue way on from it is missing on ours, and the map does not show where Lower Paul's Park begins. Both stay black.
@@ -603,6 +603,7 @@ Which maps were read, and the count behind the list: `docs/TWO_COLOUR_CHECK_WORL
 | Red River (`red-river`) | 47c63f7723ae | 910565c514a2 | Hollywood, 621 m, guess green → guess blue: **harder**, still marked as a guess | none | 364, no change |
 | Snow Summit (`snow-summit`) | cb6fa54d6e23 | 0cc2262c43bf | Log Road Trail, Comeback Trail and 6 Road Trail, 885 m, green → blue: **harder** | none | 1,740: 69 with more blue for green skiers, at most 185 m, 9 over 5 minutes longer, see below |
 | Teton Pass (`teton-pass`) | 834f024cb934 | 5443f718b460 | No-Name Lift hidden for this winter; not a harder piece, found on the way | none | 60: 8 lost, all to the top of the hidden lift; 4 with more hard ground, all from its foot, see below |
+| Muju Deogyusan (`muju-deogyusan-muju-deogyusan`) | fde5f39978ea | 8fa5182fda28 | Eastern, upper part (이스턴 상단), 368 m, green → blue: **harder** | none | 924: 130 with more blue for green skiers, at most 363 m, none with more black, none over 5 minutes longer |
 
 On every copy but Teton Pass: 0 trips lost, no shown run lost, cards as before. tests/resorts, tests/connections and tests/run-ends pass on all of them.
 
@@ -613,6 +614,9 @@ On every copy but Teton Pass: 0 trips lost, no shown run lost, cards as before. 
 - **Teton Pass (map of 2026):** "No-Name Lift, not operating", and the mountain page counts two lifts, Big Bear Chair and a conveyor; a second AI reader read the same words. Card: lifts 3 to 2. The map still draws the 11 runs that start beyond that lift, and no page of the resort says how people get to them. So they stay drawn, and `tests/fixtures/connections/teton-pass.json` says "no way", as for the summit runs of Mount Racey, whose gondola is closed this winter.
   **Push this map only after that file is on main.** From the foot of the closed lift a green skier now has 114 m two levels above, a blue one 289 m one level above; that spot is itself reached over the black North Gully Escape.
   Every level agrees with the map. Tomahawk (black) is on the map and missing on ours.
+- **Muju Deogyusan (the resort's Slope Map, read 2027-01-01):** it draws Eastern blue from the top of the Yacht lift to the top
+  of the Boat lift, and green below. The typed list counts the whole run as beginner, so the two disagree and the harder level
+  holds. Green skiers keep the lower part, from the Boat lift.
 
 ## Eight European mountains from the open rows (2027-01-01)
 

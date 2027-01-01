@@ -37,16 +37,17 @@ function rules(text) {
 // %69mages and images are the same folder; an escape that is not text stays as it is.
 const plain = s => { try { return decodeURIComponent(s); } catch { return s; } };
 
-function matches(rule, path) {
+/** A closed folder stays closed when a link spells it with other capitals (/CMS/Servidor/ for /CMS/servidor/); Allow does not. */
+function matches(rule, path, allow) {
   const end = rule.endsWith("$"), body = plain(end ? rule.slice(0, -1) : rule);
   const re = body.split("*").map(p => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join(".*");
-  return new RegExp(`^${re}${end ? "$" : ""}`, "s").test(path);
+  return new RegExp(`^${re}${end ? "$" : ""}`, allow ? "s" : "si").test(path);
 }
 
 /** The Disallow line that closes this address for us, or null. In each group the longest line decides, Allow on a tie. */
 export function closedBy(text, url) {
   const u = new URL(url), path = plain(u.pathname + u.search), groups = new Map();
-  for (const r of rules(text)) if (matches(r.path, path)) groups.set(r.group, [...(groups.get(r.group) || []), r]);
+  for (const r of rules(text)) if (matches(r.path, path, r.allow)) groups.set(r.group, [...(groups.get(r.group) || []), r]);
   for (const hits of groups.values()) {
     const best = hits.sort((a, b) => b.path.length - a.path.length || b.allow - a.allow)[0];
     if (!best.allow) return best.path;

@@ -61,6 +61,12 @@ describe("plan: may this address be fetched?", () => {
     const get = site({ "https://a.example/robots.txt": robots("User-agent: *\nContent-Signal: search=yes, ai-input=no\nAllow: /\n") });
     expect(plan("https://a.example/", get)).toMatchObject({ ok: false, why: expect.stringContaining("ai-input=no") });
   });
+  it("keeps a closed folder closed when the link spells it with other capitals", () => {
+    const t = "User-agent: *\nDisallow: /CMS/servidor/\nAllow: /CMS/servidor/open/\n";
+    expect(closedBy(t, "https://a.example/CMS/Servidor/map.jpg")).toBe("/CMS/servidor/");
+    expect(closedBy(t, "https://a.example/CMS/Servidor/Open/map.jpg")).toBe("/CMS/servidor/");
+    expect(closedBy(t, "https://a.example/CMS/servidor/open/map.jpg")).toBe(null);
+  });
   it("takes only https addresses", () => {
     expect(plan("http://a.example/", site({})).ok).toBe(false);
   });
