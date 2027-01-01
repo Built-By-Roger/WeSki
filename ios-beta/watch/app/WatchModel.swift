@@ -3,6 +3,7 @@
 import Foundation
 import SwiftUI
 import UIKit
+import UserNotifications
 import WatchConnectivity
 import WatchKit
 import WidgetKit
@@ -28,6 +29,7 @@ final class WatchModel: NSObject, ObservableObject {
     private var queued: [[String: Any]] = []
     private var activated = false
     private var lastCue = ""
+    private var lastCuePlayed = false
     private var lastWidgetKey = ""
     private var lastWidgetReload = Date.distantPast
 
@@ -47,6 +49,7 @@ final class WatchModel: NSObject, ObservableObject {
         checkMap()
         loadFaces()
         lastCue = snap?.nav?.cue?.id ?? ""   // never tap again for a cue already felt before the app restarted
+        UNUserNotificationCenter.current().delegate = self
         if WCSession.isSupported() {
             WCSession.default.delegate = self
             WCSession.default.activate()
@@ -95,7 +98,7 @@ final class WatchModel: NSObject, ObservableObject {
         snap = new
         checkMap()
         loadFaces()
-        tapForDirections(new.nav?.cue)
+        if let cue = new.nav?.cue, cue.asked != true { play(cue.id, cue.kind) }
         reloadWidgetIfNeeded(new)
     }
 
@@ -140,17 +143,28 @@ final class WatchModel: NSObject, ObservableObject {
     }
 
     /// One tap per cue from the phone (src/watchlink.js TurnCues, the spoken directions' timing): a light one when a turn
-    /// is coming, a strong one at the turn, and distinct ones for a new route and for arriving.
-    private func tapForDirections(_ cue: TurnCue?) {
-        guard let cue, cue.id != lastCue else { return }
-        lastCue = cue.id
+    /// is coming, a strong one at the turn, and distinct ones for a new route and for arriving. False when it could not be
+    /// felt: the system plays nothing for an app that is not active (wrist down).
+    @discardableResult
+    private func play(_ id: String, _ kind: String) -> Bool {
+        guard id != lastCue else { return lastCuePlayed }
+        lastCue = id
+        lastCuePlayed = WKApplication.shared().applicationState == .active
+        guard lastCuePlayed else { return false }
         let device = WKInterfaceDevice.current()
-        switch cue.kind {
+        switch kind {
         case "prep": device.play(.click)
         case "turn": device.play(.directionUp)
         case "arrive": device.play(.success)
         default: device.play(.start)
         }
+        return true
+    }
+
+    /// The phone asks for a tap and waits 1.5 s for the answer before it shows a notification instead, so one that took
+    /// more than a second to get here is not played.
+    private func tap(_ id: String, _ kind: String, sent: Double) -> Bool {
+        Date().timeIntervalSince1970 - sent < 1 && play(id, kind)
     }
 
     /// The watch face only needs a fresh picture when what it shows changes, and the system limits reloads.
@@ -211,6 +225,24 @@ extension WatchModel: WCSessionDelegate {
     nonisolated func session(_ session: WCSession, didReceiveMessage message: [String: Any]) {
         guard let json = message["s"] as? String else { return }
         Task { @MainActor in self.apply(json: json) }
+    }
+
+    nonisolated func session(_ session: WCSession, didReceiveMessage message: [String: Any], replyHandler: @escaping ([String: Any]) -> Void) {
+        guard let id = message["tap"] as? String, let kind = message["kind"] as? String, let sent = message["at"] as? Double else {
+            replyHandler([:])
+            return
+        }
+        Task { @MainActor in replyHandler(["played": self.tap(id, kind, sent: sent)]) }
+    }
+}
+
+extension WatchModel: UNUserNotificationCenterDelegate {
+    /// With this app in front, also with the wrist down, the system silences the phone's notifications unless told
+    /// otherwise here. A turn already played by `play` stays silent.
+    nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
+                                            withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+        let cue = notification.request.content.userInfo["cue"] as? String
+        Task { @MainActor in completionHandler(cue != nil && cue == self.lastCue && self.lastCuePlayed ? [] : [.banner, .list, .sound]) }
     }
 }
 
