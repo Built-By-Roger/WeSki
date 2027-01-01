@@ -25,8 +25,8 @@ const WALK_COST = 2;                // a walk in ski boots counts double, so the
 // "Tube" alone is not enough: Snowbird's Thunder Tube is a carpet skiers ride through a tunnel. A lift whose name also
 // says it is for skiing, for beginners or a connection ("Ski und Rodelteppich", Jasná's "Connecting and Sledding Lift")
 // is shared, and stays.
-export const NOT_FOR_SKIERS = /tubing|\btubes?\s+(tow|lift|carpet|park|hill|conveyor|run|ride)\b|sled|snow ?coaster|luge|(\b|sommer)rodel|toboggan/i;
-const ALSO_SKIERS = /ski|connect|beginner|verbindung|anfänger|übungs/i;
+export const NOT_FOR_SKIERS = /tubing|snow ?tube|\btubes?\s+(tow|town|time|express|lifts?|carpet|park|hill|conveyor|run|ride)\b|sled|snow ?coaster|luge|(\b|sommer)rodel|toboggan|slittin|t[ée]l[ée]bob|тюбинг/i;
+export const ALSO_SKIERS = /ski|connect|beginner|verbindung|anfänger|übungs|lava tube/i;
 const SURFACE_KINDS = new Set(['carpet', 'surface']);
 const DRAG_DOWN_GRADE = 0.1;
 const LEVEL_RISE = 25, LEVEL_GRADE = 0.05;   // a two-way chairlift below both is a link (Park City's Flatiron), not a ride down
