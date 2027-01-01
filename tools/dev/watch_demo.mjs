@@ -55,11 +55,12 @@ function pictures(out) {
   const anna = on(0, spot(110, 50)), ben = on(1, spot(1100, 420));
   const shot = (name, snap, view = {}) => write(name, { snap: watchSnapshot({ ...base, ...snap }), ...view });
   const two = group([anna, ben]);
+  const apart = group([on(0, spot(-230, 110)), ben]);   // far enough off for the dotted line to show
 
   shot('1-map', { group: two });
   shot('2-zooming-out', { group: two }, { zoom: 0.55 });
   shot('3-whole-mountain', { group: two }, { zoom: 1 });
-  shot('4-find-friend', { group: two }, { find: 'a' });
+  shot('4-find-friend', { group: apart }, { find: 'a' });
   shot('5-friend-out-of-view', { group: two }, { find: 'b' });
   const many = [on(0, spot(900, 500)), on(2, spot(1000, 480)), on(3, spot(850, 560)), on(1, spot(-150, -60))];
   shot('6-several-friends', { group: group(many) });
@@ -79,7 +80,7 @@ function pictures(out) {
   // the longest words, and letters of another kind
   for (const lang of ['de', 'ja']) {
     shot(`16-map-${lang}`, { group: two, lang, stats: { ...day, vert: '2.566 m', dist: '15,8 km' } });
-    shot(`17-find-${lang}`, { group: two, lang }, { find: 'a' });
+    shot(`17-find-${lang}`, { group: apart, lang }, { find: 'a' });
     shot(`18-directions-${lang}`, { group: two, nav: turn, lang }, { screen: 'directions' });
     shot(`19-emergency-${lang}`, { lang }, { screen: 'sos' });
   }

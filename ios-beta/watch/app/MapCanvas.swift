@@ -160,7 +160,7 @@ struct MapCanvas: View, Animatable {
             // from the arrow's side to the ring around them, in whole dots
             let dx = link.x - here.x, dy = link.y - here.y, d = hypot(dx, dy), step = 5.2
             var at = 10.0 * size
-            while at < d - r - 2 {
+            while at < d - r - 4.5 {   // clear of the orange ring
                 let p = CGPoint(x: here.x + dx / d * at, y: here.y + dy / d * at)
                 let dot = Path(ellipseIn: CGRect(x: p.x - 1.6, y: p.y - 1.6, width: 3.2, height: 3.2))
                 context.stroke(dot, with: .color(.black.opacity(0.55)), lineWidth: 1)

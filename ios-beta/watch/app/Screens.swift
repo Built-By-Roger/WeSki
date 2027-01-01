@@ -85,7 +85,7 @@ struct DirectionsView: View {
                             Text(words).font(.system(size: 13)).foregroundStyle(Color(white: 0.8))
                             HStack(spacing: 6) {
                                 RatingChip(here: onto, size: 20)
-                                Text(onto.name).font(.system(size: 18, weight: .heavy)).lineLimit(2).minimumScaleFactor(0.7)
+                                Text(onto.name).font(.system(size: 17, weight: .heavy)).lineLimit(2).minimumScaleFactor(0.7)
                             }
                         } else {
                             Text(nav.next).font(.system(size: 15, weight: .bold)).multilineTextAlignment(.center)
