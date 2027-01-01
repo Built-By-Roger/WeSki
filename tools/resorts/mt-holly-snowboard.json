@@ -43,5 +43,16 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
- }
+ },
+ "drop_ways": {
+  "256921349": "Rope 8: not on the resort's lift list of 2026-27 (skimtholly.com/snow-report/) nor on its trail map of December 2025 (skimtholly.com/trail-map/), read 2027-01-01",
+  "49233046": "an unnamed 43 m surface lift: not on the resort's lift list of 2026-27 (skimtholly.com/snow-report/) nor on its trail map of December 2025 (skimtholly.com/trail-map/), read 2027-01-01"
+ },
+ "way_names": {
+  "49089909": "Mach 1 Express"
+ },
+ "way_tags": {
+  "49089909": {"aerialway:detachable": "no"}
+ },
+ "way_tags_note": "Mach 1 Express (chair 3): the resort's map calls it a high-speed quad, but it keeps the slow time on purpose (\"no\"): with the fast time nine green trips have 82 m more blue ground (trip count of 2027-01-01, queue row 2222)"
 }

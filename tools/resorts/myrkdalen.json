@@ -40,5 +40,9 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_tags": {
+  "323007736": {"aerialway:detachable": "yes", "aerialway:occupancy": "6"}
+ },
+ "way_tags_note": "Storhaugekspressen: one of the \"2 six-seater express lifts\" (www.norwaysbest.com/en/myrkdalen/ski-resort/opening-hours-and-trail-map, read 2027-01-01). Its time is counted with our usual 5 m/s for an express chair; the resort gives no speed"
 }

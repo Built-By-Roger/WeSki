@@ -50,5 +50,13 @@
  ],
  "isolated_notes": {
   "Falkfångarliften": "rule: not joined to the rest of the lifts on the map"
+ },
+ "drop_ways": {
+  "261279642": "Falkfångarliften: neither on the resort's piste map of September 2026 nor on its lift and piste status page (www.bydalsfjallen.se), read 2027-01-01",
+  "298298822": "Falkfångarbacken: neither on the resort's piste map of September 2026 nor on its lift and piste status page (www.bydalsfjallen.se), read 2027-01-01",
+  "298298823": "Skogsbacken: neither on the resort's piste map of September 2026 nor on its lift and piste status page (www.bydalsfjallen.se), read 2027-01-01"
+ },
+ "way_names": {
+  "786596854": "K - Transportliften"
  }
 }
