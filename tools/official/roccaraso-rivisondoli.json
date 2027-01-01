@@ -130,7 +130,7 @@
    "to": 1,
    "source": "the ski area's map of November 2026 with its typed list (read 2026-12-23): 64 Paradiso, blue, drawn blue below the junction with 69 and 79",
    "date": "2026-12-23",
-   "method": "Read twice, the second time by a reader who had only the map picture and a plain plan; both agree. Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Way cut in two in the config (split_ways)"
+   "method": "Read twice, the second time by a reader who had only the map picture and a plain plan; both agree. Read again 2027-01-01; the live map is cut and blue below from copy c2e34d2cc89c on. Way cut in two in the config (split_ways)"
   },
   {
    "run": "",
