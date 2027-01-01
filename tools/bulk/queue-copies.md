@@ -337,6 +337,25 @@ On every copy, with both kinds of directions: 0 trips lost, 0 on harder ground, 
 
 **Not checked:** no resort page was opened for this group; the sites of The Remarkables and Mount Hutt are closed to us. Nothing was tried on a real phone.
 
+## Rows that waited for the resort, outside Europe, group 4 (2027-01-01)
+
+| Mountain | Live before | Copy | Rows | New node on a run | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- | --- |
+| Black River Basin (`black-river-basin`) | 754e3f21c80a | 675e62b39ca5 | 1016 in part | none; cut at node 56 | 112, nothing changed |
+| Mount Washington Alpine (`mount-washington-alpine`) | ed938f895636 | none | 519, live is right | | |
+| The Summit at Snoqualmie (`three-summits`) | d317195f5d11 | none | 269, live stays | | |
+| Eaglecrest (`eaglecrest`) | b31e5c42ab6b | none | 691, a question | | |
+
+On the copy, with both kinds of directions: 0 trips lost, 0 on harder ground, 0 more than 5 minutes longer, no run lost; tests/resorts, tests/connections and tests/run-ends pass.
+
+- **Black River Basin:** the old name Steiger's Mill is gone. The run is Draw Stroke down to the crossing with the lift and Yooperlite below, both black as before. The app counts 20 runs instead of 19.
+- **Mount Washington Alpine:** the way along the ridge is joined on today's map, and the resort's map shows it blue.
+- **The Summit at Snoqualmie:** the cut that the row planned was wrong. The lower part of Wildside Cat Track is blue on the resort's map. Its first 341 m from the top of the chair may be black there, but the map does not show it clearly; black would send blue skiers over 149 m more black ground.
+- **Eaglecrest:** the gentler way up to Vertigo follows a run that the resort's map shows only downhill.
+- Rows 1012, 1017, 1018, 1104 and 1105 only wait for new map data: their word is "extract" now.
+
+**Not checked:** the map of Black River Basin was not opened again today. Nothing was tried on a real phone.
+
 ## Eight European mountains from the open rows (2027-01-01)
 
 | Mountain | Live before | Copy | Rows | New node on a run | Trips, both kinds of directions |
