@@ -88,8 +88,12 @@
   }
  ],
  "way_ratings": {
+  "48348681": 1,
   "48356197": 4
  },
  "way_ratings_note": "48356197 is the resort's ski route 32 Pfeiferköpfl.",
- "source_check": "2026-12-24: every named or numbered run on the live map compared with the resort's own list of open pistes with number, name and level (www.wildkogel-arena.at/de/bergbahnen-wildkogel/anlagen-pisten.html, 2026-12-24). No run we show was easier than the list. The resort's own site shows its map only as an Intermaps frame (not read); the numbers with two levels stay as placed with the 2025 panorama."
+ "source_check": "2026-12-24: every named or numbered run on the live map compared with the resort's own list of open pistes with number, name and level (www.wildkogel-arena.at/de/bergbahnen-wildkogel/anlagen-pisten.html, 2026-12-24). No run we show was easier than the list. The resort's own site shows its map only as an Intermaps frame (not read); the numbers with two levels stay as placed with the 2025 panorama.",
+ "unconfirmed": {
+  "48348681": "up to 20.3 degrees over 60 m, a little steep for blue; no resort rating tied to it"
+ }
 }

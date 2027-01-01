@@ -44,5 +44,9 @@
   "360380368": "Pierre-Ling",
   "397546853": "Victoriaville"
  },
- "way_names_note": "as printed on the resort's own trail map of February 2026 (www.montgleason.ca, file 4x8_CARTE_ILLUSTRATOR_26.jpg, read 2026-12-26); 397546853 was \"2b\", an old name: the map draws it as the upper part of Victoriaville"
+ "way_names_note": "as printed on the resort's own trail map of February 2026 (www.montgleason.ca, file 4x8_CARTE_ILLUSTRATOR_26.jpg, read 2026-12-26); 397546853 was \"2b\", an old name: the map draws it as the upper part of Victoriaville",
+ "drop_ways": {
+  "397636237": "Surface lift: the magic carpet of the tubing area Le Tube, not a ski lift: number 4 Tapis-magique Le Tube on the resort's 2026 map, and its fact sheet counts two carpets, one for the ski school slope and one for tubing; montgleason.ca, read 2026-12-24",
+  "258775868": "3-Double: the resort no longer has this double chair: its 2026 map lists two quads and two carpets, and its fact sheet counts the same; montgleason.ca, read 2026-12-24"
+ }
 }

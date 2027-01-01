@@ -4,11 +4,12 @@
  "scheme": "colour",
  "runs": {},
  "way_ratings": {
+  "20627383005": 0,
   "627382999": 3,
   "627383002": 3,
   "627383003": 2,
   "627383004": 2,
-  "627383005": 0,
+  "627383005": 2,
   "627383006": 3,
   "627383008": 2,
   "627383009": 2,
@@ -17,7 +18,25 @@
   "627383012": 0,
   "627383013": 0
  },
- "way_ratings_note": "627382999 is Expert and Challenge, 627383002 Giant, 627383006 Panorama and 627383010 the ungroomed slope at the 3rd pair lift: advanced; 627383003 and 627383004 Romance, 627383008, 627383009 and 627383011 the runs at the 5th pair lift and Paradise: intermediate; 627383005 Family, 627383012 and 627383013 Utopia: beginner. All as on live.",
+ "way_ratings_note": "627382999 is Expert and Challenge, 627383002 Giant, 627383006 Panorama and 627383010 the ungroomed slope at the 3rd pair lift: advanced; 627383003 and 627383004 Romance, 627383008, 627383009 and 627383011 the runs at the 5th pair lift and Paradise: intermediate; 20627383005 Family, 627383012 and 627383013 Utopia: beginner. 2026-12-26: 627383005 is cut at the top of Quad 1: above it the end of Romance, red (green on live before); below it Family, green.",
  "not_on_map_note": "The black upper part of Paradise, from the top of the 3rd pair lift (Gokurakuzaka) to Raicho Valley, is not on our map.",
- "changes": []
+ "changes": [
+  {
+   "run": "no name, end of the Romance course above Quad 1",
+   "way": "627383005",
+   "from": 0,
+   "to": 2,
+   "source": "the resort's own course map of November 2026 (tateyama36.co.jp/course)",
+   "date": "2026-12-26",
+   "method": "line colour; cut at the top of Quad 1, where red ends and green begins",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 2,
+    "by": "a helper given only the map and a plan without levels, not told the first reading",
+    "date": "2026-12-26",
+    "read": "red, then green (likely)"
+   }
+  }
+ ],
+ "not_shown_note": "The gondola (way 503448987) and the second chair at the foot of Gokurakuzaka (way 627383015) are not shown: the resort's lift status, its price list and its map of November 2026 have three chairs at Gokurakuzaka and four at Raicho Valley and no gondola (tateyama36.co.jp, read 2026-12-24, the map also by a second reader). The other lifts carry the names of that list."
 }

@@ -92,5 +92,11 @@
   "The map's stats give 3 surface lifts: the Half Hitch Handle Tow, the Sunkid Conveyor at Lodge 2, and an unlabelled carpet by the tubing area at Lodge 1 (not in OpenStreetMap; tubing, not a ski lift on the trail report).",
   "Half Hitch (on the trail report under Hidden Treasure, groomed) is the green line beside the Half Hitch Terrain Park on the 2026-27 map, from the Mountain Tap House down past the park; OpenStreetMap rates it easy too.",
   "Main Chair 4 Woods, West Chair 4 Woods and Northwood Woods are OpenStreetMap's names for tree areas the map draws as forest between its runs (in bounds, no label); they join listed runs at both ends and are shown as connecting pieces, not as named runs of the resort."
- ]
+ ],
+ "way_ratings": {
+  "1572085396": 2
+ },
+ "unconfirmed": {
+  "1572085396": "Northwood Woods: OpenStreetMap's name for forest the resort's map does not name; as steep as its two sister woods, which are black"
+ }
 }

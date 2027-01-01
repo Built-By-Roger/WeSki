@@ -236,6 +236,7 @@
   "Sliver Lining": "2026-12-20: drawn by hand as an approximate line from the 2026-27 trail map, halfway between My Blue Heaven and Cloud Nine (extra_trails in the config); rated as the resort rates it"
  },
  "way_ratings": {
+  "165806744": 1,
   "316623715": 2,
   "86573430": 1,
   "86573622": 0

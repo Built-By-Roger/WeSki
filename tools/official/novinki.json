@@ -1,0 +1,17 @@
+{
+ "source": "the resort's own scheme of slopes and its descriptions (novinki-nn.ru/shema-glk), read 2026-12-24",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {
+  "Детская": 0,
+  "Учебная №1": 0,
+  "Учебная трасса №2": 1,
+  "Новая": 1,
+  "Восточная": 2,
+  "Центральная": 3,
+  "Чёрная": 4,
+  "Широкая": 3,
+  "Западная": 4
+ },
+ "runs_note": "Центральная and Широкая are red on the scheme but have the steepest gradient, for experts, in the words: the harder is kept. Новая is green on the scheme and Восточная blue; the words say beginner to intermediate, steeper in the second half: live is as hard or harder and stays. Западная and Чёрная are for freeride. Учебная трасса №2 is green on the scheme and blue on the live map: blue is kept until a second source agrees."
+}

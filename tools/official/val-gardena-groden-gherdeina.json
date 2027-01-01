@@ -315,6 +315,7 @@
  },
  "missing_note": "Not separate lines in OpenStreetMap: mostly short connections (Connection Freina - Costabella, Connection Saslong - Sochers, Verbindung ... and others), Ciampinoi 5 - variant, Speedtrap Goldknopf (a timed track), the Kastelruth village lift slope, and the Passo Sella runs Passo Sella and Sasso Levante",
  "way_ratings": {
+  "95423750": 1,
   "42439059": 2,
   "690193672": 2,
   "814912656": 1,
@@ -346,5 +347,6 @@
    "method": "the first 162 m of the same run"
   }
  ],
- "source_check": "2026-12-24: list read again, 184 names, every grade as in this file. Site opened for a piste map: none found (the only picture is a travel map), so the names the list gives twice (Dantercepies, Sef, Piz Sella 5, Mezdì / Mezdí) are still not settled by place."
+ "source_check": "2026-12-24: list read again, 184 names, every grade as in this file. Site opened for a piste map: none found (the only picture is a travel map), so the names the list gives twice (Dantercepies, Sef, Piz Sella 5, Mezdì / Mezdí) are still not settled by place.",
+ "not_shown_note": "The gondola from Passo Sella to the Langkofelscharte / Forcella del Sassolungo (way 172645946) is not shown: the resort's summer lift list has it as no. 90, open 30.05 to 11.10.2026, and its winter 2026/27 lift list, with dates for every lift, does not (valgardena.it, both read 2026-12-24). No run on our map starts at its top."
 }

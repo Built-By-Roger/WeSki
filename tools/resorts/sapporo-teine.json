@@ -57,5 +57,8 @@
  ],
  "isolated_notes": {
   "Lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "drop_ways": {
+  "506729440": "Lift: not on the resort's live lift list (at Seikadai only lift 1) and not on its course map of November 2026; sapporo-teine.com, read 2026-12-24"
  }
 }

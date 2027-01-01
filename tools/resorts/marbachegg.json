@@ -33,5 +33,9 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "way_names": {
+  "662318163": "Abfahrt Obersidenmoos",
+  "662318164": "Abfahrt Sidenmoos"
  }
 }

@@ -206,6 +206,8 @@
   "Piste luge - Courchevel 1850 à Courchevel Village": "racing stadium, slalom zone or sledge run on the live list (2026-12-15), not a separate run to draw"
  },
  "way_ratings": {
+  "199361314": 2,
+  "1463994308": 1,
   "1435609118": 2,
   "73410837": 2,
   "201295566": 2,
@@ -365,6 +367,8 @@
   "Speedy Run - Bump'N'Jump": "Speedy Run"
  },
  "unconfirmed": {
+  "199361314": "up to 25 degrees over 60 m, too steep for blue; no resort rating tied to it",
+  "1463994308": "up to 21.6 degrees over 60 m, a little steep for blue; no resort rating tied to it",
   "1592814867": "not drawn on the resort's map, read 2026-12-24",
   "108006192": "Stade Emile Allais: red on the 3 Vallées live list, drawn as a closed race stadium on the map; black is kept (one source for easier), read 2026-12-24"
  },

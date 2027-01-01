@@ -75,5 +75,12 @@
   "R3 Rullbandet Hamra",
   "S1 Stormlift 1",
   "S2 Stormlift 2"
- ]
+ ],
+ "way_ratings": {
+  "901929452": 1
+ },
+ "unconfirmed": {
+  "901929452": "up to 20.2 degrees over 60 m, a little steep for blue; no resort rating tied to it"
+ },
+ "not_shown_note": "Lift names from the resort's 2026-27 trail map (PDF on tanndalen.com) and its lift list (read 2026-12-24, the map by two readers): Poman in OpenStreetMap is S1 Stormlift 1, Skogsliften is S2 Stormlift 2, Familjeliften is L5 Parkliften, and Fädboknappen is spelt Fäbodknappen. The resort runs the storm lifts only in bad weather or storm. On its map and not on ours: S3 Stormlift 3, beside Valliften."
 }

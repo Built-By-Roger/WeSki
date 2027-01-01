@@ -36,5 +36,9 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
+ },
+ "drop_ways": {
+  "965853705": "Cherry Bowl: on neither the resort's 2026-27 trail map nor its snow report's list of runs (timberlinemountain.com/trail-map and /snow-report, read 2026-12-24, the map by two readers); the map shows woods between Off The Wall and Salamander",
+  "392493983": "Upper Thunder Draft: on neither the resort's 2026-27 trail map nor its snow report's list of runs (timberlinemountain.com/trail-map and /snow-report, read 2026-12-24, the map by two readers); the map shows only the 6-Person Chair there, between White Lightning and Thunder Struck"
  }
 }

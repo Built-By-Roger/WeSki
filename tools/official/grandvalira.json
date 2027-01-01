@@ -264,5 +264,11 @@
   "way 1450955756": "La Burna: on the resort's piste map of February 2026 (MAPA_GV_ANG.pdf) and its Lumiplan bulletin, read 2026-12-24. Our rating stays.",
   "way 758302039": "Kid's Forest: on the resort's piste map of February 2026 (MAPA_GV_ANG.pdf) and its Lumiplan bulletin, read 2026-12-24. Our rating stays.",
   "way 749599550": "Forest Pas: on the resort's piste map of February 2026 (MAPA_GV_ANG.pdf) and its Lumiplan bulletin, read 2026-12-24. Our rating stays."
+ },
+ "way_ratings": {
+  "398297650": 2
+ },
+ "unconfirmed": {
+  "398297650": "up to 22.6 degrees over 60 m, too steep for blue; no resort rating tied to it"
  }
 }

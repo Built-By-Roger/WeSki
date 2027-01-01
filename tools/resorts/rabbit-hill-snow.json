@@ -41,6 +41,7 @@
   "1m": 100.0
  },
  "way_names": {
+  "673462857": "Beginner East",
   "673462845": "Avalanche",
   "673462846": "Bay Street",
   "673462854": "Bunny Hill East",
@@ -52,5 +53,8 @@
   "257978005": "T-Bar A",
   "257978008": "Mountain Rope"
  },
- "way_names_note": "as printed on the resort's own list on its conditions page and its trail map 2025-26 (www.rabbithill.com, read 2026-12-26); T-Bar A is the left one of the two seen from the base"
+ "way_names_note": "as printed on the resort's own list on its conditions page and its trail map 2025-26 (www.rabbithill.com, read 2026-12-26); T-Bar A is the left one of the two seen from the base",
+ "drop_ways": {
+  "673462853": "Cross Track: on neither the resort's 2025-26 trail map nor its conditions page's list of runs (rabbithill.com/conditions, read 2026-12-24, the map by two readers); the map shows only Bunny Hop and Easter Bowl on that side"
+ }
 }

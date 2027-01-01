@@ -4,6 +4,7 @@
  "scheme": "colour",
  "runs": {},
  "way_ratings": {
+  "167406886": 0,
   "503411266": 2,
   "503411267": 2,
   "503411268": 0,
@@ -27,5 +28,8 @@
    "method": "read by two readers, the second blind; the typed list and the map agree. On the live map since 2026-12-24 (corrected copy)"
   }
  ],
- "full_check": "2026-12-27: names, levels, lines and lifts compared with the resort's own field map 2026 and course list (togari.jp/winter/gelande): the levels hold. The map draws the first metres of 3 テールライン red and 2 スケールライン as the green way round them; the list calls テールライン 初級, and our line goes round to the left there, so it stays green. 503411275 is 10 ブレスライン or 12 ドラゴンボウル: no name, black kept. Not on ours: 1 スパイクテール, 2 スケールライン, 9 ネックライン, the zigzag of 15 ウィスカーライン"
+ "full_check": "2026-12-27: names, levels, lines and lifts compared with the resort's own field map 2026 and course list (togari.jp/winter/gelande): the levels hold. The map draws the first metres of 3 テールライン red and 2 スケールライン as the green way round them; the list calls テールライン 初級, and our line goes round to the left there, so it stays green. 503411275 is 10 ブレスライン or 12 ドラゴンボウル: no name, black kept. Not on ours: 1 スパイクテール, 2 スケールライン, 9 ネックライン, the zigzag of 15 ウィスカーライン",
+ "unconfirmed": {
+  "167406886": "up to 21.5 degrees over 60 m, a little steep for green; no resort rating tied to it"
+ }
 }

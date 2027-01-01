@@ -98,5 +98,11 @@
  "lifts_source": "the resort's snow report (lift list, 2026-12-22) and the 2025 trail map",
  "lifts_explained": {
   "Rug Rat": "the snow report's Rug Rat lift; on our map as OpenStreetMap's Magic carpet (28 m) beside the Youth Center"
+ },
+ "way_ratings": {
+  "331312361": 0
+ },
+ "unconfirmed": {
+  "331312361": "up to 20.1 degrees over 60 m, a little steep for green; no resort rating tied to it"
  }
 }

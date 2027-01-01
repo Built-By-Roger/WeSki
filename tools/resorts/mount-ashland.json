@@ -41,5 +41,11 @@
   "Chute 4": "4th Chute",
   "Chute 5": "5th Chute",
   "Second Bowl": "2nd Bowl"
+ },
+ "drop_ways": {
+  "1579109003": "Wormhole: Wormhole: on neither the resort's trail map (mtashland.com/trail-maps, WF71555) nor its Mountain Report run list (read 2026-12-24, the map by two readers); the map draws no line there",
+  "1579117587": "Dream Traverse: Dream Traverse: on neither the resort's trail map (mtashland.com/trail-maps, WF71555) nor its Mountain Report run list (read 2026-12-24, the map by two readers); the map draws no line there",
+  "1579119806": "Caliban Crossover: Caliban Crossover: on neither the resort's trail map (mtashland.com/trail-maps, WF71555) nor its Mountain Report run list (read 2026-12-24, the map by two readers); the map draws no line there",
+  "1579119807": "Lower Boundary Line: Lower Boundary Line (the piece from Caliban): on neither the resort's trail map (mtashland.com/trail-maps, WF71555) nor its Mountain Report run list (read 2026-12-24, the map by two readers); the map draws no line there"
  }
 }

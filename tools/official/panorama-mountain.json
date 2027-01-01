@@ -233,5 +233,11 @@
    "method": "list"
   }
  ],
- "list_note": "2026-12-25: the daily snow report (145 rated entries) compared run by run: no run is easier here. Schober's Glade is blue there and black on the map: black stays."
+ "list_note": "2026-12-25: the daily snow report (145 rated entries) compared run by run: no run is easier here. Schober's Glade is blue there and black on the map: black stays.",
+ "way_ratings": {
+  "819989100": 1
+ },
+ "unconfirmed": {
+  "819989100": "unnamed link from the top of Mile 1 Express: steep for green, and the resort's map draws no run line there"
+ }
 }

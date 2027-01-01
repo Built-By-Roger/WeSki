@@ -113,5 +113,11 @@
   "spellings": "the live list writes some names without accents or articles; they are the same runs: 3 Fournéous = 3 Fourneous; Baïsses = Baisses; Chauvet = Chauvet noire (réservée compétition); La Crête = La Crete; La Doire = Doire; La Jauffret = Jauffret; La Reserve = Reserve; La Treversée = Traversee; La Vallon = Vallon; Le Bois = Bois; Le Querelay = Querelay; Le Sentier = Sentier; Les Chamois = Chamois; Les Poussins = Poussins; Les Prés = Pres; Les Rhodos = Rhodos; Les Sources = Sources; L’Observatoire = Observatoire; Pharo = Pharo bleue; Pré Charé = Pre Chare; Souréous = Soureou; 99 Golf = 99 golf (CLAVIERE section); 100 alta bis = 100 alta bis (CLAVIERE section)"
  },
  "changes": [],
- "hide": {}
+ "hide": {},
+ "way_ratings": {
+  "1124492000": 1
+ },
+ "unconfirmed": {
+  "1124492000": "up to 20.4 degrees over 60 m, a little steep for blue; no resort rating tied to it"
+ }
 }

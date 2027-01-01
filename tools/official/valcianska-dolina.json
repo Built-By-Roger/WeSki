@@ -8,5 +8,11 @@
   "Výuková": 1
  },
  "scheme": "colour",
- "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own map of 2026 and its list (www.snowland.sk, read 2026-12-26); every level is the same or harder on ours. Turistická stays red as a guess, its steepest 30 m are 27 degrees. No rescue number found"
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own map of 2026 and its list (www.snowland.sk, read 2026-12-26); every level is the same or harder on ours. Turistická stays red as a guess, its steepest 30 m are 27 degrees. No rescue number found",
+ "way_ratings": {
+  "1576151021": 2
+ },
+ "unconfirmed": {
+  "1576151021": "up to 24 degrees over 60 m, too steep for blue; no resort rating tied to it"
+ }
 }

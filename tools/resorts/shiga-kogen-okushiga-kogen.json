@@ -80,5 +80,9 @@
  "two_way_lifts": [
   "奥志賀ゴンドラ"
  ],
- "two_way_lifts_note": "price rows on https://okushigakogenresort.com/winter/ski/: \"ゴンドラ片道 1,800\", \"ゴンドラ往復 2,500\" (one way, return), read 2026-12-27"
+ "two_way_lifts_note": "price rows on https://okushigakogenresort.com/winter/ski/: \"ゴンドラ片道 1,800\", \"ゴンドラ往復 2,500\" (one way, return), read 2026-12-27",
+ "drop_ways": {
+  "92190497": "第6ペア: the resort says lift 6 does not run (okushigakogenresort.com/winter/ski, season to 5 May 2027), it is not on its course map and not in its safety report of November 2025; read 2026-12-24",
+  "781604538": "None: 66 m link that only leads to the foot of lift 6, which does not run (okushigakogenresort.com/winter/ski, read 2026-12-24)"
+ }
 }

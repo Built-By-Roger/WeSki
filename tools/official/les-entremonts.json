@@ -4,6 +4,8 @@
  "scheme": "colour",
  "runs": {},
  "way_ratings": {
+  "204768477": 2,
+  "204768478": 1,
   "1028509354": 3,
   "204769426": 2,
   "20204769426": 3,
@@ -19,5 +21,9 @@
  "partial": "The two runs at the Prés lift (204768477 and 204768478) are not on the plan, which shows at most a beginners' area there: they keep the level on live, as guesses. 204768478 falls 27.9 degrees on its steepest 30 m; one level harder it would close the only way from that lift for skiers who keep to red",
  "changes": [],
  "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every line placed the same way with the same colour",
- "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste plan (www.entremonts.fr, PDF of 2023, read 2026-12-26); every level is the same. The plan prints the number of the first-aid post at Le Mollard, see src/emergency.json"
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste plan (www.entremonts.fr, PDF of 2023, read 2026-12-26); every level is the same. The plan prints the number of the first-aid post at Le Mollard, see src/emergency.json",
+ "unconfirmed": {
+  "204768477": "up to 24 degrees over 60 m, too steep for blue; no resort rating tied to it",
+  "204768478": "up to 23.3 degrees over 60 m, too steep for blue; colour kept because it is the only easy way"
+ }
 }

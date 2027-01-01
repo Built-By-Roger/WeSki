@@ -1,0 +1,14 @@
+{
+ "source": "no list from the resort read yet",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "partial": "only the runs named here: colour kept, shown as a guess because our terrain is too steep for it. Replace this file when the resort's own list is read",
+ "runs": {},
+ "way_ratings": {
+  "322495809": 0
+ },
+ "unconfirmed": {
+  "322495809": "up to 24 degrees over 60 m, too steep for green; colour kept because it is the only easy way"
+ },
+ "way_ratings_note": "2026-12-24: unnamed 322495809: steepest 60 m 24 degrees on our terrain, too steep for green. Colour kept, as a guess: a harder one would cut off the only easy way."
+}

@@ -166,5 +166,8 @@
    "aerialway:detachable": "no"
   }
  },
- "way_tags_note": "\"4 high-speed quad chairlifts, 4 quad chairlifts\": the four fast ones are those named Express (https://www.sunpeaksresort.com/ski-ride/the-mountain/trail-maps-stats, read 2026-12-30). The page does not itself say \"fixed-grip\". (#841)"
+ "way_tags_note": "\"4 high-speed quad chairlifts, 4 quad chairlifts\": the four fast ones are those named Express (https://www.sunpeaksresort.com/ski-ride/the-mountain/trail-maps-stats, read 2026-12-30). The page does not itself say \"fixed-grip\". (#841)",
+ "drop_ways": {
+  "372682834": "Sacred Line: on neither the resort's 2026-27 trail map nor its lift and trail status page (sunpeaksresort.com, read 2026-12-24, the map by two readers); the map shows no run between Headwalls and Hat Trick"
+ }
 }
