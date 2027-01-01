@@ -19,6 +19,7 @@ const WALK_CLIMB = 6;               // seconds per metre climbed on foot
 // The straight walk between a place off the runs and the runs crosses ground nobody has checked. It counts as steep when
 // STEEP_MIN metres or more of it lie on ground of STEEP_DEG or more (about where avalanche ground begins).
 const STEEP_DEG = 30, STEEP_MIN = 20;
+const BESIDE = [0, 12, -12, 24, -24];   // metres to the sides of a hike where the ground is looked at (each over 24 m)
 const STEEP_EXTRA = 300;            // a gentler walk may be this many metres longer than the shortest one
 const STEEP_TIME = 600;             // and the whole way there this many seconds longer
 const STEEP_SLACK = 8;
@@ -246,6 +247,24 @@ export class Router {
     return on;
   }
 
+  /** What a marked hike (graph edge: hike) says beyond its length: rise, the metres it climbs along its line, and beside, the
+   *  metres of it with ground of STEEP_DEG or more under it or close to its sides. */
+  _hikeFacts(pts, bits) {
+    if (!this.geo) return {};
+    const g = this.geo, lim = Math.tan((STEEP_DEG * Math.PI) / 180) * 24, line = [];
+    for (const b of bits) line.push(...pts.slice(b.i0 + (line.length ? 2 : 0), b.i1));
+    const total = lineLength(line), n = Math.max(1, Math.ceil(total / JOIN_STEP));
+    let beside = 0;
+    for (let i = 0; i < n; i++) {
+      const [ax, ay] = pointAlong(line, (i * total) / n), [bx, by] = pointAlong(line, ((i + 1) * total) / n), d = Math.hypot(bx - ax, by - ay) || 1;
+      if (BESIDE.some((o) => {
+        const x = (ax + bx) / 2 - ((by - ay) / d) * o, y = (ay + by) / 2 + ((bx - ax) / d) * o;
+        return Math.hypot(g.elev(x + 12, y) - g.elev(x - 12, y), g.elev(x, y + 12) - g.elev(x, y - 12)) >= lim;
+      })) beside += total / n;
+    }
+    return { rise: this._joinProfile({ pts: line })?.up ?? 0, ...(beside >= STEEP_MIN ? { beside } : {}) };
+  }
+
   /** A run's steepest 30 m in degrees, measured like a join's (memoised). */
   _runPitch(r) {
     this._pitch ??= new Map();
@@ -333,6 +352,7 @@ export class Router {
     // runs not on the resort's own map (often ungroomed, unpatrolled) only when the skier asks for them
     if (e.k === 'p' && !opts.unofficial && this.resort.trails[e.r]?.unof) return 'unofficial';
     if (opts.within && this.over(e, opts)) return 'above the limit';   // only wayOn() asks for this
+    if (opts.noHike && e.hike) return 'a hike';   // and for this: the way on without hiking back
     return null;
   }
 
@@ -651,7 +671,11 @@ export class Router {
       const top = this._withinClimb(place, { anyLift: true, chairTops: true }, opts);
       return top.ok ? { ...top, chairTop: true } : null;
     }
-    if (!r.over.length) return r;
+    if (!r.over.length) {
+      // hiking back the way one came is no easy way on: the runs up there are what the hike is for, so their level is told
+      const ski = r.steps.some((s) => s.hike) && this._withinClimb(place, { anyLift: true }, { ...opts, noHike: true });
+      return ski && ski.ok && overMetres(ski) >= WAY_ON_MIN ? ski : r;
+    }
     // the quickest way can take a short harder run where a long easy one goes round: ask once more for that one
     const easy = this._withinClimb(place, { anyLift: true }, { ...opts, within: true });
     const walk = easy.ok ? easy.steps.reduce((n, s) => n + (s.kind === 'walk' || s.kind === 'offwalk' ? s.dist : 0), 0) : 0;
@@ -951,7 +975,13 @@ export class Router {
         if (st.wait != null && opts.live?.[e.r]) st.live = opts.live[e.r];   // reported by this many skiers in the last half hour
         if (opts.group > 1 && this.resort.lifts[e.r].seats > 0) { st.seats = this.resort.lifts[e.r].seats; st.split = this.splits(e.r, opts); }
       }
-      else { push('walk', null, -1, -1, len, m, seg); onFoot(seg, e.pts.length === 4); }   // two points: a straight link, not a mapped path
+      else {
+        push('walk', null, -1, -1, len, m, seg, undefined, last?.kind === 'walk' && !!last.hike !== !!e.hike);   // a hike is its own step
+        onFoot(seg, e.pts.length === 4);   // two points: a straight link, not a mapped path
+        const st = steps[steps.length - 1];
+        if (e.hike) st.hike = true;
+        if (e.gate) st.gate = true;
+      }
       if (link > max) { const st = steps[steps.length - 1]; st.named = Math.max(st.named ?? -1, this.joinLevelOf(e, rev)); }   // for overNames()
     }
     // Fold tiny leftover fragments into their neighbours so the list reads cleanly.
@@ -959,7 +989,7 @@ export class Router {
     const list = tidy.length ? tidy : steps;
     list.forEach((s, i) => {
       s.over = s.lvl > max && s.dist >= TOUCH;
-      if (s.bits) { const on = this._steepOn(pts, s.bits, max); if (on) s.steepOn = on; delete s.bits; }
+      if (s.bits) { const on = this._steepOn(pts, s.bits, max); if (on) s.steepOn = on; if (s.hike) Object.assign(s, this._hikeFacts(pts, s.bits)); delete s.bits; }
       // a cut-across is described by the trail (or lift) it brings you to
       if (s.kind === 'cross') s.to = list.slice(i + 1).find((n) => n.name)?.name || null;
       // a walk off the trails at the start leads to the first trail or lift; at the end it leads to the destination

@@ -1071,9 +1071,9 @@ def main():
         return T["name"] == ref or (ref.startswith("#") and T.get("osm") is not None and str(T["osm"]) == ref[1:])
 
     ends = {P["name"]: P for P in pois if P["kind"] in ("lift", "lifttop")}
-    via, made_up = {}, len(links)
+    via, made_up, marks = {}, len(links), {}
     for a_name, b_name, *how in cfg.get("links", []):
-        if how[:1] == ["hike"]:
+        if how[:1] in (["hike"], ["hike gate"]):
             # hike-to terrain: walk from a lift end (or a run's top) to where a run starts, e.g. a bowl
             # reached on foot along a ridge. Directions show it as a walk, in both directions.
             cb = [w for w in gw if w["k"] == "p" and run_is(w, b_name[6:])]
@@ -1089,6 +1089,7 @@ def main():
             top = wb["line"].coords[0][:2]
             start = cut(wa, top) if wa else A["n"]
             links.append((start, cut(wb, top), "w", True))
+            marks[frozenset(links[-1][:2])] = {"hike": 1, **({"gate": 1} if how[0] == "hike gate" else {})}   # directions say so
             if len(how) > 1:      # points in between: round a lake
                 e_n = [tf.transform(lon, lat) for lon, lat in how[1]]
                 via[links[-1][:2]] = [(e - x0, n - y0) for e, n in e_n]
@@ -1198,6 +1199,9 @@ def main():
             made.append(edges[-1])
         if what := next(filter(None, (bar.between(p, q) for p, q in zip(way, way[1:]))), None):
             print(f"LOOK: a link of the config leads through a {what}: {link_text(a, b_)}")
+    for e in edges:
+        if e["k"] == "w" and e["r"] < 0:
+            e.update(marks.get(frozenset((e["a"], e["b"])), {}))
 
     # A join through water, over a railway or a cliff goes along a mapped path when one leads there: over its bridge, round the lake
     cand, by_path = {}, 0

@@ -2,7 +2,7 @@
 // {0}, {1}… are filled in by the app (a name, a number). Keep the numbers stable: change the
 // English text of a number only together with every language file.
 // Used only through t() in code (spoken directions, step text): never matched against page text.
-export const CODE_ONLY = [[135, 138], [177, 188], [567, 598], [804, 999], [2764, 2765], [2809, 2809], [2900, 2999], [3000, 3099], [3600, 3639], [3720, 3759]];
+export const CODE_ONLY = [[135, 138], [177, 188], [567, 598], [804, 999], [2764, 2765], [2809, 2809], [2811, 2814], [2819, 2819], [2900, 2999], [3000, 3099], [3600, 3639], [3720, 3759]];
 // Names of badges, which a run or a lift may have too ("Explorer"): translated only through t().
 export const CODE_NAMES = [[2911, 2938]];
 export default {
@@ -1718,6 +1718,17 @@ export default {
   2807: "Caution: part of the way is off the runs, over steep ground. The app does not know a safe way.",
   2808: "Caution: steep ground, no known safe way.",
   2809: "At the bottom, {0}.",
+  2810: "{0} on foot, {1} up",
+  2811: "Hike {0}, {1} up",
+  2812: "Hike {0}",
+  2813: "hike {0}, {1} up",
+  2814: "hike {0}",
+  2815: "Through the resort’s gate: check that it is open.",
+  2816: "steep ground close beside",
+  2817: "Caution: steep ground close beside the way.",
+  2818: "Part of the way is a hike",
+  2819: "Part of the way is a hike: {0}.",
+  2820: "There is steep ground on the way or close beside it. Follow the resort’s signs and ask ski patrol.",
   2850: "Snow and rain",
   2851: "Steepness",
   2852: "Sun and shade",

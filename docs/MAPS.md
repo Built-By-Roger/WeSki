@@ -131,6 +131,15 @@ closures alone, the skier's settings (perhaps with closures), or the map itself.
 the steep part lies on a straight link the build made up, "may be steep in places" when it lies on a mapped path only,
 because the heights beside a building or a road cut can deceive. No way is refused or changed for it.
 
+**Hikes.** A walking link the config marks as a hike (`"hike"`, `"hike gate"`) carries `hike` (and `gate`) on its graph edge. It is its
+own step, "Hike 670 m, 77 m up" (the climb along its line), with a warning before the start, once aloud: how long, how
+high, the resort's gate, and ground of 30 degrees or more on the way or within about 35 m beside it
+(`Router._hikeFacts`, 20 m of the way or more). Hiking back is no easy way on from there: the runs above the limit are
+told (`wayOn`). No way is changed for any of it, and a map without the mark reads as before.
+
+**On foot.** The card tells the distance on foot (walks, and what is climbed back on a run) and the climb beside it from
+5 m on (`onFoot` in `src/routesteps.js`).
+
 **Ski joins (#657).** Where a run stops short of the next run or lift, the build adds a straight "ski join" (graph
 edge `k: 'x'`). Directions measure each join on the terrain along its whole line (`Router._joinProfile`: height every
 5 m, climb each way, steepest 30 m as `tools/steepness.py` measures a run) and never treat it as a listed run:

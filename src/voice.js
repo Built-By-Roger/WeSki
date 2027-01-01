@@ -6,7 +6,7 @@ export const GPS_SLACK = 15;    // metres: GPS fixes arrive about a second late 
 export const PREP_S = 25;       // early "in 300 feet…" heads-up
 
 import { t, nameText, speechLang, onLangChange } from './i18n.js';
-import { walkNote, downNote } from './routesteps.js';
+import { walkNote, downNote, gateNote, hikeText, onFoot, footText } from './routesteps.js';
 
 /** A lift step's text, with where to get off when that is not the top (config lift_unloading). */
 export const getOff = (s, ride) => (s.off ? t('{0}, get off at the middle station', ride) : ride);
@@ -22,6 +22,7 @@ export function phrase(s, fmtDist, withTurn = false) {
       : (left ? t('turn left onto {0}', name) : t('turn right onto {0}', name));
   }
   if (s.kind === 'lift') return getOff(s, /^the /i.test(name) ? t('ride {0}', name) : t('ride the {0}', name));
+  if (s.kind === 'walk' && s.hike) return hikeText(s, fmtDist, fmtDist, true);
   if (s.kind === 'walk') return t('walk {0}', fmtDist(s.dist));
   if (s.kind === 'join') return t('link {0} off the marked runs', fmtDist(s.dist));
   if (s.kind === 'offwalk') return to ? t('walk {0} off the trail to {1}', fmtDist(s.dist), to) : t('walk {0} off the trail to the finish', fmtDist(s.dist));
@@ -61,6 +62,9 @@ export class Guide {
     const cur = steps[0], next = steps[1], left = cur.dist, v = Math.max(speed || 0, 1);
     // a walk off the runs over steep ground, at the start or the end: said once, as soon as the way includes one
     const steepWalk = r.steepWalk && once('steep walk:' + nav.name) ? t('Caution: part of the way is off the runs, over steep ground. The app does not know a safe way.') : '';
+    // a marked hike: how long and how high, once as soon as the way includes it (not the numbers when it is the step said now), and its gate
+    const hikes = steps.filter((s) => s.hike), total = onFoot({ steps: hikes });
+    const hike = hikes.length && once('hike:' + nav.name) ? [nav.fresh && cur.hike ? '' : t('Part of the way is a hike: {0}.', footText(total, this.fmt, this.fmt)), gateNote(hikes.find((s) => s.gate))].filter(Boolean).join(' ') : '';
     const caution = (s) => {
       const w = s.steep && steepWalk ? null : walkNote(s), down = downNote(s);
       return (s.over ? ' ' + t('Caution: that is above your limit.') : '') + (w ? ' ' + w.say : '') + (down && once('down:' + s.ref) ? ' ' + down : '');   // once per lift
@@ -73,6 +77,7 @@ export class Guide {
       const time = mins === 1 ? t('1 minute to {0}.', name) : t('{0} minutes to {1}.', mins, name);
       out.push(`${nav.rerouted ? t('Rerouting.') + ' ' : ''}${what} ${time}${caution(cur)}`);
       if (steepWalk) out.push(steepWalk);
+      if (hike) out.push(hike);
       // the way on from the destination is above the limit (#665), or there is none: said once, when spoken directions start
       if (nav.wayOn && once('way on:' + nav.name)) {
         out.push(nav.wayOn.none ? t('Caution: the app finds no way on from {0} to a lift.', name)
@@ -82,6 +87,7 @@ export class Guide {
       return out;
     }
     if (steepWalk) out.push(steepWalk);
+    if (hike) out.push(hike);
     const lead = Math.min(160, Math.max(35, v * LEAD_S + GPS_SLACK));
     if (!next) {
       if (left <= lead && once('final')) out.push(t('{0} is just ahead.', name));
