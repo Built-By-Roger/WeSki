@@ -1,0 +1,11 @@
+# Two small UI test bundles that touch the installed apps (XCUITest). They have no app of their own.
+name: Agents
+options: { bundleIdPrefix: org.example.watchvideo, createIntermediateGroups: true }
+settings:
+  base: { SWIFT_VERSION: "5.0", CODE_SIGN_IDENTITY: "-", CODE_SIGN_STYLE: Manual, GENERATE_INFOPLIST_FILE: "YES", CURRENT_PROJECT_VERSION: "1", MARKETING_VERSION: "1.0" }
+targets:
+  PhoneAgent: { type: bundle.ui-testing, platform: iOS, deploymentTarget: "17.0", sources: [Agent.swift] }
+  WatchAgent: { type: bundle.ui-testing, platform: watchOS, deploymentTarget: "10.0", sources: [Agent.swift] }
+schemes:
+  PhoneAgent: { build: { targets: { PhoneAgent: [test] } }, test: { targets: [PhoneAgent] } }
+  WatchAgent: { build: { targets: { WatchAgent: [test] } }, test: { targets: [WatchAgent] } }

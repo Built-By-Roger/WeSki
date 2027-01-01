@@ -1,0 +1,59 @@
+name: Watch and phone video
+# Films the real iPhone app and the real Apple Watch app together in two paired simulators (tools/watch-video/). Runs only
+# on its own branch. Nothing is signed, deployed or uploaded but the films as a download.
+on:
+  push:
+    branches: ['claude/watch-demo-video']
+    paths: ['tools/watch-video/**', 'ios-beta/**', '.github/workflows/watch-demo-video.yml']
+permissions:
+  contents: read
+concurrency:
+  group: watch-demo-video
+  cancel-in-progress: true
+jobs:
+  film:
+    runs-on: macos-26
+    timeout-minutes: 75
+    env:
+      SKIWITHME_WATCH: '1'
+      APP_VERSION: '1.0.0'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - name: The apps built before, if nothing in them changed
+        id: built
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ runner.temp }}/built
+          key: watch-video-${{ hashFiles('ios-beta/**', 'src/**', 'index.html', 'tools/watch-video/build.sh', 'tools/watch-video/uitest/**') }}
+      - run: npm ci --no-audit --no-fund
+      - name: Build the apps and the two fingers
+        if: steps.built.outputs.cache-hit != 'true'
+        run: bash tools/watch-video/build.sh "$RUNNER_TEMP/built"
+      - uses: actions/cache/save@v6
+        if: steps.built.outputs.cache-hit != 'true'
+        with:
+          path: ${{ runner.temp }}/built
+          key: ${{ steps.built.outputs.cache-primary-key }}
+      - name: Film
+        run: |
+          command -v xcodegen >/dev/null || HOMEBREW_NO_AUTO_UPDATE=1 brew install -q xcodegen
+          (cd tools/watch-video/uitest && xcodegen generate)
+          set -o pipefail
+          sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize
+          export SERVER_LOG="$RUNNER_TEMP/out/server.log"
+          mkdir -p "$RUNNER_TEMP/out"
+          node "tools/watch-video/$(cat tools/watch-video/run.txt).mjs" "$RUNNER_TEMP/built" "$RUNNER_TEMP/out" 2>&1 | tee "$RUNNER_TEMP/out/run.log"
+      - name: Leave out what is large
+        if: always()
+        run: rm -rf "$RUNNER_TEMP"/out/*.xcresult; ls -la "$RUNNER_TEMP/out" || true
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: watch-and-phone
+          path: ${{ runner.temp }}/out/
+          retention-days: 7
+          if-no-files-found: ignore

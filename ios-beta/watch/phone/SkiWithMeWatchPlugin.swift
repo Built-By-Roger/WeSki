@@ -76,6 +76,9 @@ public class SkiWithMeWatchPlugin: CAPPlugin, CAPBridgedPlugin, WCSessionDelegat
             let url = FileManager.default.temporaryDirectory.appendingPathComponent("watch-\(kind)-\(key)")
             do {
                 try Data(text.utf8).write(to: url, options: .atomic)
+                #if targetEnvironment(simulator)
+                SimulatorFiles.put(Data(text.utf8), kind: kind, key: key)
+                #endif
                 session.transferFile(url, metadata: ["kind": kind, "key": key])
                 call.resolve()
             } catch {
@@ -144,6 +147,9 @@ public class SkiWithMeWatchPlugin: CAPPlugin, CAPBridgedPlugin, WCSessionDelegat
     }
 
     private func handle(_ message: [String: Any]) {
+        #if targetEnvironment(simulator)
+        NSLog("SWMLINK phone got \(message)")
+        #endif
         guard let cmd = message["cmd"] as? String, cmd.count <= 16 else { return }
         var data: [String: Any] = ["cmd": cmd]
         if let id = message["id"] as? String, id.count <= 64 { data["id"] = id }
@@ -151,6 +157,17 @@ public class SkiWithMeWatchPlugin: CAPPlugin, CAPBridgedPlugin, WCSessionDelegat
         DispatchQueue.main.async { self.notifyListeners("command", data: data, retainUntilConsumed: true) }
     }
 }
+
+#if targetEnvironment(simulator)
+/// Files do not travel between two simulators (messages do), so in the simulator they also go through a folder on the Mac.
+enum SimulatorFiles {
+    static func put(_ data: Data, kind: String, key: String) {
+        let folder = URL(fileURLWithPath: "/tmp/skiwithme-simulator-files")
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        try? data.write(to: folder.appendingPathComponent("\(kind)_\(key)"), options: .atomic)
+    }
+}
+#endif
 
 /// The app's screen, with the watch plugin registered (Capacitor finds npm plugins by itself, not this one).
 class MainViewController: CAPBridgeViewController {

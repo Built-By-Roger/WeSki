@@ -51,6 +51,9 @@ final class WatchModel: NSObject, ObservableObject {
             WCSession.default.delegate = self
             WCSession.default.activate()
         }
+        #if targetEnvironment(simulator)
+        watchSimulatorFolder()
+        #endif
     }
 
     // MARK: buttons
@@ -193,6 +196,9 @@ extension WatchModel: WCSessionDelegate {
 
     nonisolated func session(_ session: WCSession, didReceiveApplicationContext applicationContext: [String: Any]) {
         guard let json = applicationContext["s"] as? String else { return }
+        #if targetEnvironment(simulator)
+        NSLog("SWMLINK watch got context \(json.count)")
+        #endif
         Task { @MainActor in self.apply(json: json) }
     }
 
@@ -200,6 +206,13 @@ extension WatchModel: WCSessionDelegate {
     nonisolated func session(_ session: WCSession, didReceive file: WCSessionFile) {
         guard let kind = file.metadata?["kind"] as? String, let key = file.metadata?["key"] as? String,
               let data = try? Data(contentsOf: file.fileURL) else { return }
+        #if targetEnvironment(simulator)
+        NSLog("SWMLINK watch got a real file \(kind)")
+        #endif
+        keep(data, kind: kind, key: key)
+    }
+
+    nonisolated private func keep(_ data: Data, kind: String, key: String) {
         switch kind {
         case "map": WatchFiles.write(data, WatchFiles.map)
         case "face": if let png = Data(base64Encoded: data) { WatchFiles.write(png, WatchFiles.face(key)) }
@@ -210,9 +223,35 @@ extension WatchModel: WCSessionDelegate {
 
     nonisolated func session(_ session: WCSession, didReceiveMessage message: [String: Any]) {
         guard let json = message["s"] as? String else { return }
+        #if targetEnvironment(simulator)
+        NSLog("SWMLINK watch got message \(json.count)")
+        #endif
         Task { @MainActor in self.apply(json: json) }
     }
 }
+
+#if targetEnvironment(simulator)
+/// Files do not travel between two simulators, so there the phone also leaves them in a folder on the Mac
+/// (SimulatorFiles in SkiWithMeWatchPlugin.swift). From here on they take the same way as a file from a real phone.
+extension WatchModel {
+    private func watchSimulatorFolder() {
+        Task { @MainActor in
+            let folder = URL(fileURLWithPath: "/tmp/skiwithme-simulator-files")
+            var seen: [String: Date] = [:]
+            while true {
+                for url in (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? [] {
+                    let name = url.lastPathComponent
+                    let date = (try? FileManager.default.attributesOfItem(atPath: url.path))?[.modificationDate] as? Date ?? .distantPast
+                    guard seen[name] != date, let cut = name.firstIndex(of: "_"), let data = try? Data(contentsOf: url) else { continue }
+                    seen[name] = date
+                    keep(data, kind: String(name[..<cut]), key: String(name[name.index(after: cut)...]))
+                }
+                try? await Task.sleep(nanoseconds: 500_000_000)
+            }
+        }
+    }
+}
+#endif
 
 /// The phone's files on the watch. The system may clear them; the phone then sends them again.
 enum WatchFiles {

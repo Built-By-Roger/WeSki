@@ -1,0 +1,107 @@
+// The two simulators on the Mac runner: pair, start, install, touch (uitest/Agent.swift), move (simulated GPS) and film.
+import { execFileSync, spawn } from 'node:child_process';
+import { existsSync, mkdirSync, openSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { length, latLon, part, wait } from './world.mjs';
+
+export const PHONE_APP = 'app.builtbyroger.skiwithme', WATCH_APP = `${PHONE_APP}.watchkitapp`;
+export const simctl = (...a) => execFileSync('xcrun', ['simctl', ...a], { encoding: 'utf8', maxBuffer: 1 << 28 });
+const quiet = (...a) => { try { return simctl(...a); } catch (e) { console.log(`simctl ${a.join(' ')}: ${String(e.stderr || e.message).slice(0, 300)}`); return ''; } };
+const LINK = '/tmp/watch-video';
+export const t0 = Date.now();
+export const say = (s) => console.log(`[${((Date.now() - t0) / 1000).toFixed(1)}] ${s}`);
+
+export function devices() {
+  const all = JSON.parse(simctl('list', '-j'));
+  const newest = (platform) => all.runtimes.filter((r) => r.platform === platform && r.isAvailable).sort((a, b) => b.version.localeCompare(a.version, 'en', { numeric: true }))[0];
+  const ios = newest('iOS'), watchos = newest('watchOS');
+  const kind = (rt, ...want) => { for (const w of want) { const t = rt.supportedDeviceTypes.find((d) => w.test(d.name)); if (t) return t; } throw new Error(`no device on ${rt.name}: ${rt.supportedDeviceTypes.map((d) => d.name)}`); };
+  const p = kind(ios, /^iPhone 17$/, /^iPhone 16$/, /^iPhone/), w = kind(watchos, /Series 11 \(46mm\)/, /Series 10 \(46mm\)/, /Series/);
+  const phone = simctl('create', 'Video phone', p.identifier, ios.identifier).trim(), watch = simctl('create', 'Video watch', w.identifier, watchos.identifier).trim();
+  say(`${p.name} on ${ios.name}, ${w.name} on ${watchos.name}`);
+  simctl('pair', watch, phone);
+  for (const d of [phone, watch]) simctl('boot', d);
+  for (const d of [phone, watch]) { execFileSync('xcrun', ['simctl', 'bootstatus', d, '-b'], { stdio: 'ignore', timeout: 600000 }); say(`${d === phone ? 'phone' : 'watch'} is up`); }
+  say(simctl('list', 'pairs').trim());
+  return { phone, watch };
+}
+
+export function install({ phone, watch }, built) {
+  simctl('install', phone, join(built, 'App.app'));
+  simctl('install', watch, join(built, 'SkiWithMeWatch.app'));
+  for (const what of ['location-always', 'location', 'motion']) quiet('privacy', phone, 'grant', what, PHONE_APP);
+  quiet('status_bar', phone, 'override', '--time', '9:41', '--batteryState', 'charged', '--batteryLevel', '100', '--cellularBars', '4', '--wifiBars', '3');
+}
+
+/** The finger on one device. Each call is one real touch; the answer says where and when it was. */
+export class Hand {
+  constructor(who, udid, built, out) {
+    this.who = who; this.n = 0; this.dir = join(LINK, who); this.log = [];
+    rmSync(this.dir, { recursive: true, force: true }); mkdirSync(this.dir, { recursive: true });
+    const scheme = who === 'phone' ? 'PhoneAgent' : 'WatchAgent', log = openSync(join(out, `${who}-agent.log`), 'w');
+    this.child = spawn('xcodebuild', ['-project', 'tools/watch-video/uitest/Agents.xcodeproj', '-scheme', scheme, '-destination', `id=${udid}`, '-derivedDataPath', join(built, 'agents'), '-resultBundlePath', join(out, `${who}.xcresult`), 'test-without-building'], { stdio: ['ignore', log, log] });
+    this.child.on('exit', (c) => { this.gone = true; say(`${who} agent ended (${c})`); });
+  }
+  async ready(ms = 300000) {
+    const end = Date.now() + ms;
+    while (!existsSync(join(this.dir, 'ready'))) { if (this.gone || Date.now() > end) throw new Error(`the ${this.who} agent did not start`); await wait(200); }
+    say(`${this.who} agent ready`);
+  }
+  async do(op, args = {}, ms = 60000) {
+    const n = ++this.n, file = join(this.dir, `${n}.cmd`), done = join(this.dir, `${n}.done`), end = Date.now() + ms;
+    writeFileSync(`${file}.tmp`, JSON.stringify({ op, ...args })); renameSync(`${file}.tmp`, file);
+    while (!existsSync(done)) { if (this.gone || Date.now() > end) throw new Error(`${this.who} ${op} ${JSON.stringify(args)}: no answer`); await wait(20); }
+    const r = JSON.parse(readFileSync(done, 'utf8'));
+    if (op !== 'dump') say(`${this.who} ${op} ${JSON.stringify(args)} -> ${JSON.stringify(r)}`);
+    if (r.t0) this.log.push({ who: this.who, ...r });
+    return r;
+  }
+  async must(op, args, ms) { const r = await this.do(op, args, ms); if (!r.ok) throw new Error(`${this.who} ${op} ${JSON.stringify(args)}: ${r.why}`); return r; }
+  tap(text, more = {}) { return this.must('tap', { text, ...more }); }
+  tapAt(x, y) { return this.must('tap', { x, y }); }
+}
+
+/** Simulated GPS on the phone, along map lines. */
+export class Gps {
+  constructor(udid) { this.udid = udid; }
+  stand([x, y]) { this.stop(); this.at = [x, y]; const [lat, lon] = latLon([x, y]); simctl('location', this.udid, 'set', `${lat.toFixed(7)},${lon.toFixed(7)}`); }
+  stop() { if (this.child && this.child.exitCode == null) this.child.kill('SIGINT'); this.child = null; }
+  /** Follow `pts` at `speed` m/s; resolves when the end is reached (the caller may also just wait less). */
+  async follow(pts, speed) {
+    this.stop();
+    const at = pts.map((p) => latLon(p).map((v) => v.toFixed(7)).join(','));
+    say(`gps: ${Math.round(length(pts))} m at ${speed} m/s`);
+    this.child = spawn('xcrun', ['simctl', 'location', this.udid, 'start', `--speed=${speed}`, '--interval=1', ...at], { stdio: 'inherit' });
+    this.at = pts.at(-1);
+    await wait((length(pts) / speed) * 1000);
+  }
+  /** Ski down `pts`: speeds up, slows at the end, and comes to a stop. */
+  async ski(pts, speed) {
+    const len = length(pts);
+    await this.follow(part(pts, 0, 20), 4);
+    await this.follow(part(pts, 20, len - 45), speed);
+    await this.follow(part(pts, len - 45, len - 12), 5);
+    await this.follow(part(pts, len - 12, len - 5), 2);
+    await this.follow(part(pts, len - 5), 0.7);
+  }
+}
+
+/** Films both screens from now on. stop() gives each film's start time, for laying them side by side in step. */
+export async function film({ phone, watch }, out) {
+  const one = async (who, udid) => {
+    const file = join(out, `${who}.mov`), child = spawn('xcrun', ['simctl', 'io', udid, 'recordVideo', '--codec=h264', '--force', file], { stdio: ['ignore', 'pipe', 'pipe'] });
+    let text = '';
+    const start = await new Promise((ok, no) => {
+      const hear = (d) => { text += d; if (/Recording started/.test(text)) ok(Date.now()); };
+      child.stdout.on('data', hear); child.stderr.on('data', hear);
+      child.on('exit', () => no(new Error(`${who} film: ${text}`))); setTimeout(() => no(new Error(`${who} film did not start: ${text}`)), 60000).unref();
+    });
+    say(`filming the ${who}`);
+    return { who, start, stop: () => new Promise((ok) => { child.removeAllListeners('exit'); child.on('exit', ok); child.kill('SIGINT'); setTimeout(ok, 60000).unref(); }) };
+  };
+  const both = await Promise.all([one('phone', phone), one('watch', watch)]);
+  return { starts: Object.fromEntries(both.map((b) => [b.who, b.start])), async stop() { const end = Date.now(); await Promise.all(both.map((b) => b.stop())); return end; } };
+}
+
+export const shot = (udid, file) => quiet('io', udid, 'screenshot', file);
+export const linkLog = (udid, mins = 30) => quiet('spawn', udid, 'log', 'show', '--last', `${mins}m`, '--style', 'compact', '--predicate', 'eventMessage CONTAINS "SWMLINK" OR (process == "App" AND eventMessage CONTAINS "⚡️") OR (process == "SkiWithMeWatch" AND subsystem == "com.apple.watchconnectivity")');
