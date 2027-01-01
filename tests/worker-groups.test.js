@@ -1124,36 +1124,36 @@ describe('groups and their creator\'s pass', () => {
       await ws.say({ t: 'hello', id: 'member-0001', name: 'Ann', resort: 'stowe' });
       return { code, ws, f, room };
     };
-    const directions = async (code) => (await call(env, '/data/stowe/graph.json', '1.1.1.1', { 'x-group': code, 'x-member': 'member-0001' })).status;
+    const spoken = async (code) => (await (await call(env, '/api/groups/voice/stowe', '1.1.1.1', { 'x-group': code, 'x-member': 'member-0001' })).json()).voice;
     const listed = () => store.rows('SELECT code FROM made_groups').map((r) => r.code);
-    return { env, store, session, account, pay, create, group, directions, listed, at };
+    return { env, store, session, account, pay, create, group, spoken, listed, at };
   };
 
-  it('members have directions while the creator\'s pass lasts; the group itself goes on after it', async () => {
+  it('members have spoken directions while the creator\'s pass lasts; the group itself goes on after it', async () => {
     const w = await world();
     w.pay(START + 6 * HOUR);
     const { code, ws, room } = await w.group();
     vi.setSystemTime(START + 6 * HOUR - 1);
-    expect(await w.directions(code)).toBe(200);
+    expect(await w.spoken(code)).toBe(true);
     vi.setSystemTime(START + 6 * HOUR);
-    expect(await w.directions(code)).toBe(402);
+    expect(await w.spoken(code)).toBe(false);
     await ws.say({ t: 'share', on: true });
     await ws.say({ t: 'pos', lat: 44, lon: -72 });
     await ws.say({ t: 'meet', point: { lat: 44, lon: -72, name: 'Lodge' } });
     expect(room.room.members['member-0001'].pos.lat).toBe(44);
     expect(room.room.meet.name).toBe('Lodge');
-    w.pay(START + 30 * DAY);                                                       // renewed: directions come back
-    expect(await w.directions(code)).toBe(200);
+    w.pay(START + 30 * DAY);                                                       // renewed: the voice comes back
+    expect(await w.spoken(code)).toBe(true);
   });
 
-  it('an account without a pass creates groups, but gives no directions until it has one (owners, 2026-12-29)', async () => {
+  it('an account without a pass creates groups, but gives no spoken directions until it has one (owners, 2026-12-29)', async () => {
     const w = await world();
     const { code, ws, room } = await w.group();
     await ws.say({ t: 'meet', point: { lat: 44, lon: -72, name: 'Lodge' } });
     expect(room.room.meet.name).toBe('Lodge');
-    expect(await w.directions(code)).toBe(402);
+    expect(await w.spoken(code)).toBe(false);
     w.pay(START + 5 * DAY);
-    expect(await w.directions(code)).toBe(200);
+    expect(await w.spoken(code)).toBe(true);
   });
 
   it('without a pass the limits per account still hold, and signed out no group is made', async () => {
@@ -1174,35 +1174,35 @@ describe('groups and their creator\'s pass', () => {
     const { code } = await w.group();
     vi.setSystemTime(START + 20 * HOUR);
     w.pay(START + 5 * DAY);
-    for (const t of [23, 25, 60, 119]) { vi.setSystemTime(START + t * HOUR); expect(await w.directions(code), `${t} h`).toBe(200); }
+    for (const t of [23, 25, 60, 119]) { vi.setSystemTime(START + t * HOUR); expect(await w.spoken(code), `${t} h`).toBe(true); }
     vi.setSystemTime(START + 5 * DAY);
-    expect(await w.directions(code)).toBe(402);
+    expect(await w.spoken(code)).toBe(false);
   });
 
-  it('an owner account has no end; a group of a deleted account keeps directions for at most a day', async () => {
+  it('an owner account has no end; a group of a deleted account keeps spoken directions for at most a day', async () => {
     const w = await world({ COMP_EMAILS: 'ski@example.com' });
     const { code } = await w.group();
     vi.setSystemTime(START + 30 * DAY);
-    expect(await w.directions(code)).toBe(200);
+    expect(await w.spoken(code)).toBe(true);
     expect(w.listed()).toEqual([code]);
     await w.store.deleteAccount(w.session);
     expect(w.listed()).toEqual([]);
     vi.setSystemTime(START + 30 * DAY + PASS_CHECK_MS);
-    expect(await w.directions(code)).toBe(402);
+    expect(await w.spoken(code)).toBe(false);
   });
 
-  it('a group with no record of its creator\'s pass has directions for a week, also when its room slept in between', async () => {
+  it('a group with no record of its creator\'s pass has spoken directions for a week, also when its room slept in between', async () => {
     const w = await world(), { f, room } = w.at('ABCDEF');
     await room.create('ABCDEF');
     const ws = f.connect(room);
     await ws.say({ t: 'hello', id: 'member-0001', name: 'Ann', resort: 'stowe' });
-    expect(await w.directions('ABCDEF')).toBe(200);
+    expect(await w.spoken('ABCDEF')).toBe(true);
     const again = () => f.wake(w.env).isMember('member-0001', 'stowe');             // a room that just woke up
     vi.setSystemTime(START + OLD_GROUP_PASS_MS - 1);
     expect(await again()).toBe(true);
     vi.setSystemTime(START + OLD_GROUP_PASS_MS);
     expect(await again()).toBe(false);
-    expect(await w.directions('ABCDEF')).toBe(402);
+    expect(await w.spoken('ABCDEF')).toBe(false);
   });
 
   it('a group made while everything is free is not bound to its creator\'s pass', async () => {
@@ -1210,10 +1210,10 @@ describe('groups and their creator\'s pass', () => {
     w.env.PAYWALL = 'off';
     const { code } = await w.group();
     w.env.PAYWALL = 'on';
-    expect(await w.directions(code)).toBe(200);
+    expect(await w.spoken(code)).toBe(true);
   });
 
-  it('a group that closes while its creator\'s pass is being checked gives no directions', async () => {
+  it('a group that closes while its creator\'s pass is being checked gives no spoken directions', async () => {
     const w = await world();
     w.pay(START + 30 * DAY);
     const { code, ws, f, room } = await w.group(), pass = w.store.groupPass;
@@ -1221,10 +1221,10 @@ describe('groups and their creator\'s pass', () => {
     w.store.groupPass = async (c) => { const until = pass.call(w.store, c); await ws.say({ t: 'close' }); return until; };
     expect(await room.isMember('member-0001', 'stowe')).toBe(false);
     expect(f.stored.has('room')).toBe(false);
-    expect(await w.directions(code)).toBe(402);
+    expect(await w.spoken(code)).toBe(false);
   });
 
-  it('only a member\'s own number gets directions', async () => {
+  it('only a member\'s own number gets spoken directions', async () => {
     const w = await world();
     w.pay(START + 30 * DAY);
     const { room } = await w.group();
@@ -1232,7 +1232,7 @@ describe('groups and their creator\'s pass', () => {
     expect(await room.isMember('member-0001', 'stowe')).toBe(true);
   });
 
-  it('groups asked for at the same moment share the three places, and those made keep their directions', async () => {
+  it('groups asked for at the same moment share the three places, and those made keep their spoken directions', async () => {
     const w = await world(), get = w.env.GROUPS.get;
     w.pay(START + 30 * DAY);
     let open, refused = 0;
@@ -1247,7 +1247,7 @@ describe('groups and their creator\'s pass', () => {
     expect(w.listed().sort()).toEqual([...made].sort());
     for (const code of made) await w.at(code).f.connect(w.at(code).room).say({ t: 'hello', id: 'member-0001', name: 'Ann', resort: 'stowe' });
     vi.setSystemTime(START + PASS_CHECK_MS + HOUR);
-    for (const code of made) expect(await w.directions(code)).toBe(200);
+    for (const code of made) expect(await w.spoken(code)).toBe(true);
   });
 
   it('a place whose room was never made is given back after a minute', async () => {

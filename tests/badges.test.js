@@ -1,7 +1,7 @@
 // Badges, totals for comparing in a group, and the picture of a day (#1015).
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, it, expect, vi } from 'vitest';
-import { BADGES, badgeState, badgesFrom, countryOf, localTime, seasonStart, sessionSummary, totalsOf } from '../src/badges.js';
+import { BADGES, TIERS, badgeState, badgesFrom, countryOf, localTime, seasonStart, sessionSummary, totalsOf } from '../src/badges.js';
 import { compareRows, createCompare, SEND_EVERY_MS } from '../src/compare.js';
 import { createDayPicture, creditLines, layTrack, sharePicture, trackParts, wrap } from '../src/daypic.js';
 import { createBadges } from '../src/badgesui.js';
@@ -23,6 +23,10 @@ describe('badges', () => {
     expect(BADGES.length).toBeLessThanOrEqual(30);
     expect(new Set(BADGES.map((b) => b.id)).size).toBe(BADGES.length);
     expect([...new Set(BADGES.map((b) => b.metric))].sort()).toEqual(['countries', 'days', 'dist', 'early', 'full', 'mountains', 'row', 'runs', 'seasons', 'vert']);
+  });
+  it('gives every badge a tier, and a harder badge of the same kind a higher one', () => {
+    expect(new Set(BADGES.map((b) => b.tier))).toEqual(new Set(TIERS));
+    for (const b of BADGES) for (const c of BADGES) if (b.metric === c.metric && b.need < c.need) expect(TIERS.indexOf(b.tier), `${b.id}, ${c.id}`).toBeLessThan(TIERS.indexOf(c.tier));
   });
   it('gives nothing for no days, simulated days, days without a run and damaged days', () => {
     expect(badgeState([])).toMatchObject({ earned: 0 });

@@ -79,6 +79,14 @@ jobs:
         run: |
           ./gradlew --no-daemon assembleDebug
           cp app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/SkiWithMe-test.apk"
+      # The same code as the Play Store file, shrunk by R8, signed with the test key: a pull request can start it too (#1090).
+      - name: Shrink the app as for Google Play, and check it against Google's 25%
+        working-directory: ios-beta/android
+        run: |
+          ./gradlew --no-daemon assembleMinified bundleMinified
+          cp app/build/outputs/apk/minified/app-minified.apk "$RUNNER_TEMP/SkiWithMe-minified.apk"
+          cp app/build/outputs/mapping/minified/mapping.txt "$RUNNER_TEMP/SkiWithMe-mapping.txt"
+          python3 ../check_dex.py app/build/outputs/bundle/minified/app-minified.aab
       # Only main and release tags see the upload key: a pull request builds and starts the unsigned test version above (#324).
       - name: Build the Play Store file (only on main or a release, once the upload key exists)
         id: play-file
@@ -99,7 +107,9 @@ jobs:
           printf '%s' "$KEYSTORE" | base64 -d > "$key"
           unset KEYSTORE
           ANDROID_KEYSTORE="$key" ./gradlew --no-daemon bundleRelease
+          python3 ../check_dex.py app/build/outputs/bundle/release/app-release.aab
           cp app/build/outputs/bundle/release/app-release.aab "$RUNNER_TEMP/SkiWithMe-play.aab"
+          cp app/build/outputs/mapping/release/mapping.txt "$RUNNER_TEMP/SkiWithMe-mapping.txt"
           echo 'built=true' >> "$GITHUB_OUTPUT"
       - name: Allow the emulator to use hardware acceleration
         run: |
@@ -115,11 +125,18 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
-          script: bash ios-beta/launch_test.sh "$RUNNER_TEMP/SkiWithMe-test.apk" "$RUNNER_TEMP"
+          # each line runs by itself, and the first that fails ends the step
+          script: |
+            bash ios-beta/launch_test.sh "$RUNNER_TEMP/SkiWithMe-test.apk" "$RUNNER_TEMP"
+            node ios-beta/plugin_test.mjs "$RUNNER_TEMP/SkiWithMe-plugins-test.json"
+            adb uninstall app.builtbyroger.skiwithme
+            mkdir -p "$RUNNER_TEMP/minified"
+            bash ios-beta/launch_test.sh "$RUNNER_TEMP/SkiWithMe-minified.apk" "$RUNNER_TEMP/minified"
+            node ios-beta/plugin_test.mjs "$RUNNER_TEMP/SkiWithMe-plugins-minified.json" "$RUNNER_TEMP/SkiWithMe-plugins-test.json"
       - name: Send the Play Store file to Google Play's Internal testing (only once the Play key exists)
         if: steps.play-file.outputs.built == 'true' && github.event_name == 'release' && env.HAVE_PLAY_KEY == 'true'
         uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5 # v1.1.5
-        # Release minification is turned off by ios-beta/configure_android.py, so there is no mapping.txt to send.
+        # No mappingFile: the .aab itself carries R8's mapping.txt, and Google Play reads it from there (#1090).
         with:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
           packageName: app.builtbyroger.skiwithme
@@ -136,3 +153,6 @@ jobs:
             ${{ runner.temp }}/SkiWithMe-play.aab
             ${{ runner.temp }}/SkiWithMe-android-launch.png
             ${{ runner.temp }}/SkiWithMe-android-log.txt
+            ${{ runner.temp }}/SkiWithMe-mapping.txt
+            ${{ runner.temp }}/SkiWithMe-plugins-*.json
+            ${{ runner.temp }}/minified/*

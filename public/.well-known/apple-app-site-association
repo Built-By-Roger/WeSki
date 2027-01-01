@@ -1,0 +1,17 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "7AL3D49RJ5.app.builtbyroger.skiwithme"
+        ],
+        "components": [
+          {
+            "/": "/join",
+            "comment": "an invite link to a group; the code after # stays on the phone"
+          }
+        ]
+      }
+    ]
+  }
+}

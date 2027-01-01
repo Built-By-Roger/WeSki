@@ -60,7 +60,7 @@ import { COMING_SOON } from './resorts.js';
 import { Clouds } from './clouds.js';
 import { runCard, runRating, ratingNotes, pinPieces } from './runcard.js';
 import { dragPanel, dragStops } from './drag.js';
-import { parseLook, lookString, shownLook, funUnlocked, hasFun, isBasic, SKIN, HAIR_COLORS, LENS, HAT_COLORS, PANTS, GEAR, HEADS, HAIRS, OUTFITS, TOPPERS, EYES, BACKS } from './look.js';
+import { parseLook, lookString, shownLook, hasFun, isBasic, SKIN, HAIR_COLORS, LENS, HAT_COLORS, PANTS, GEAR, HEADS, HAIRS, OUTFITS, TOPPERS, EYES, BACKS } from './look.js';
 import { t, getLang, setLang, initialLang, watchPage, onLangChange, LANGS } from './i18n.js';
 import { localizePlaces } from './mountainnames.js';
 import { watchUpdates } from './update.js';
@@ -68,7 +68,7 @@ import { placeTr } from './placenames.js';
 import { watchClearButtons, syncClear, scan as addClearButtons } from './clearfield.js';
 import * as acct from './account.js';
 import { createSettingSync } from './settingsync.js';
-import { FREE_FORECAST_DAYS, canDownload, mountainFiles, mountainOfPath, tidyCache, localDay, planChoices, graphRequest } from './passrules.js';
+import { FREE_FORECAST_DAYS, canDownload, mountainFiles, mountainOfPath, tidyCache, localDay, planChoices, graphUrl, groupRoute, voiceOpen, voiceRequest } from './passrules.js';
 import { say, setBehindInert, escapeAction, pillState, openDialog } from './a11y.js';
 import { FC_SHEETS } from './forecast/sheets.js';
 import { isUprightTablet } from './tablet.js';
@@ -204,7 +204,7 @@ function settingsArrived(keys) {
   const has = (k) => keys.includes(k);
   if (has('profile')) {
     S.profile = prefs.get('profile', S.profile);
-    S.group?.client.updateProfile(S.group.state?.kid && S.group.client.profile?.name ? { ...S.profile, name: S.group.client.profile.name } : S.profile);
+    S.group?.client.updateProfile(sentProfile(S.group.state?.kid && S.group.client.profile?.name));
     if (S.me && S.map?.me) S.map.setMe({ ...S.map.me, avatar: myAvatar(), color: S.profile.color });
   }
   for (const [k, f] of [['units', 'units'], ['maxDiff', 'maxDiff'], ['uphill', 'uphill'], ['voice', 'voice'], ['unofficial', 'unofficial'], ['showFps', 'showFps'], ['fps120', 'fps120'], ['smoothEdges', 'smooth'], ['landscape', 'landscape']]) {
@@ -397,7 +397,7 @@ function initMap(id) {
     S.place = pl;
     S.resort = resort;
     S.geo = geo;
-    S.router = null; S.graphLocked = false;
+    S.router = null;
     S.graphP = loadGraph(id, pre || undefined);
     S.closures = new Set(prefs.get(pkey('closures'), id === 'jay-peak' ? prefs.get('closures', []) : []));
     S.me = null; S.pose.reset(); S.height.reset(); S.pin = null; S.nav = null; S.wx = null; S.history = null; S.historyLoaded = false; S.crumbRec = null;
@@ -434,25 +434,21 @@ function initMap(id) {
   })().catch((e) => { if (mapBuild === build) { mapP = null; mapId = null; } throw e; }));
 }
 
-/** Ask the server for a mountain's directions data: {graph}, or {locked: true} without a pass. Throws when it fails. */
+/** Ask the server for a mountain's directions data: {graph}. Throws when it fails. */
 async function fetchGraph(id) {
-  const { url, headers } = graphRequest(id, { pass: acct.hasPass(), group: S.group?.code, member: myId() });
-  const r = await fetch(url, { credentials: 'same-origin', headers });
-  if (r.status === 402) return { locked: true };
+  const r = await fetch(graphUrl(id), { credentials: 'same-origin' });
   if (!r.ok) throw new Error(String(r.status));
   return { graph: await r.json() };
 }
 
-/** Directions data. Part of the pass: the server sends it only to a phone signed in with a pass.
+/** Directions data, free for everyone.
  *  pre: an answer from fetchGraph already in hand (opening a mountain asks for it with the map files). */
 async function loadGraph(id, pre) {
   const R = S.resort;
   if (R.graph) { S.router = new Router(R, S.geo); return; }        // local preview: the map file still holds it
   try {
     const got = pre || await fetchGraph(id);
-    if (got.locked) { S.router = null; S.graphLocked = true; return; }
     if (S.resort !== R) return;                                       // another mountain was opened meanwhile
-    S.graphLocked = false;
     if (!sameBuild(R, got.graph)) {
       // The map on screen and the directions data are from different builds (the mountain was rebuilt while it was
       // open): never combine them. Refresh the saved map, so the mountain opens with the new one next time.
@@ -465,24 +461,22 @@ async function loadGraph(id, pre) {
   } catch { S.router = null; }
 }
 
-/** Paid feature check on this phone. The server checks again for the parts that matter.
- *  kind 'group': meeting points and directions to them or to a friend, free for everyone in a group while its creator has a pass. */
-async function needRouter(kind) {
-  if (!(kind === 'group' && S.group) && !acct.hasPass()) { upsell('directions'); return false; }
+/** Is the directions data here? Tries once more when it did not load, and says so when it still does not. */
+async function needRouter() {
   if (!S.router) await S.graphP;
-  if (!S.router && (!S.graphLocked || S.group)) { S.graphP = loadGraph(S.place.id); await S.graphP; }
+  if (!S.router) { S.graphP = loadGraph(S.place.id); await S.graphP; }
   if (S.router) return true;
-  if (S.graphLocked) upsell(kind === 'group' && S.group ? 'friend' : 'directions');
-  else if (S.mapOutdated) toast(t('This mountain’s map was just updated. Leave and open the mountain again to use directions.'), 6000);
+  if (S.mapOutdated) toast(t('This mountain’s map was just updated. Leave and open the mountain again to use directions.'), 6000);
   else toast('Directions could not load. Check your connection and try again.');
   return false;
 }
 
-/** After signing in or out, or buying: ask the server again and reload what the pass unlocks. */
+/** "Simulate free tier": this phone acts as if it had no pass. */
 function setSimFree(on) {
   S.simFree = !!on; acct.setSimFree(S.simFree);
   try { if (S.simFree) sessionStorage.setItem('weski:simFree', '1'); else sessionStorage.removeItem('weski:simFree'); } catch { /* private mode */ }
-  if (S.simFree && S.nav && !['meet', 'friend'].includes(S.nav.target.type)) endNav();
+  if (!voiceOn()) speaker.stop();   // the route itself stays
+  lookChanged();
   const rc = $('#resort-card'), rp = rc?.dataset.id && placeById(rc.dataset.id);
   if (rp) rc.innerHTML = resortCard(rp);   // its Download button carries the Pass badge
   renderChrome(); renderAcctChip(); renderSheet();
@@ -499,20 +493,21 @@ async function afterProvider(r, mode) {
   if (plan && !r.linkOffer) { S.buyAfter = null; buyPlan(plan); } else if (!r.linkOffer) backToGroup();
 }
 
+/** After signing in or out, or buying: ask the server again and show what the pass unlocks. */
 async function afterPassChange() {
   await acct.refreshMe();
   settingSync.sync().catch(() => {});   // just signed in: take the account's settings, or give it this phone's
   if (S.simFree && acct.account()?.pass?.active) setSimFree(false);   // a pass just bought or redeemed is never hidden
-  if (S.resort && (!S.router || !acct.hasPass())) { S.graphP = loadGraph(S.place.id); await S.graphP; }
-  if (S.nav && !S.router) endNav();
   if (S.wx?.data && acct.hasPass() && !('outlook' in S.wx.data)) refreshWeather(false).catch(() => {});   // days 8 to 15 come with the pass
   watchPassEnd();
   powder.sync().catch(() => {});   // signed out: the evening notification stops here too
 }
 
-/** When a pass ends while the app is open (a Day pass at midnight), go back to the free tier at that moment. */
+/** When a pass ends while the app is open (a Day pass at midnight), go back to the free tier at that moment.
+ *  Called whenever the server has answered about the pass, so my rider follows that answer here too. */
 let passEndTimer = 0;
 function watchPassEnd() {
+  lookChanged();
   clearTimeout(passEndTimer);
   const me = acct.account(), until = me?.pass?.until;
   if (!acct.config().paywall || !acct.passActive(me) || !until) return;
@@ -553,7 +548,7 @@ function showConsent() {
       <img src="/icons/icon-192.png" alt="" class="consent-logo" />
       <h2 id="consent-h">Before you ski</h2>
       <p>SkiWithMe is a guide, not a safety device. Maps, ratings, closures and directions can be wrong or out of date, and GPS can be off by tens of metres.</p>
-      <ul class="ticks"><li>Resort signs, ropes, closures and ski patrol always come first.</li><li>Ski only terrain within your ability. A route can include runs harder than you chose when there is no other way.</li><li>Do not look at your phone while moving. Use spoken directions and stop in a safe place to check the map.</li><li>Your battery and signal can fail: know how to get down without the app.</li></ul>
+      <ul class="ticks"><li>Resort signs, ropes, closures and ski patrol always come first.</li><li>Ski only terrain within your ability. A route can include runs harder than you chose when there is no other way.</li><li>${phoneRule()}</li><li>Your battery and signal can fail: know how to get down without the app.</li></ul>
       <p>Phone sensors (motion, compass, barometer and battery) are on from the start to make your tracking more accurate. Their readings stay on this phone; your group sees only a “battery low” warning. Turn any of them off in More → Appearance &amp; advanced.</p>
       <p class="consent-links"><a href="/legal/terms" target="_blank" rel="noopener noreferrer">Terms</a> · <a href="/legal/privacy" target="_blank" rel="noopener noreferrer">Privacy policy</a> · <a href="/legal/refunds" target="_blank" rel="noopener noreferrer">Refunds</a> · <a href="/about" target="_blank" rel="noopener noreferrer">About</a> · <a href="mailto:hello@builtbyroger.app" translate="no">hello@builtbyroger.app</a></p>
       <label class="consent-tick"><input type="checkbox" id="f-consent" /><span>I have read and agree to the Terms of Use and the Privacy Policy, including the assumption of risk.</span></label>
@@ -652,7 +647,7 @@ async function restoreAfterReload(back, acctReady) {
   if (tg.type === 'poi' && !S.resort.pois[tg.id]) return;
   if (tg.type === 'pin' && !S.pin && !Number.isFinite(tg.x)) return;
   if ((tg.type === 'meet' || tg.type === 'friend') && !S.group) return;
-  await acctReady.catch(() => {});            // directions need to know about the pass
+  await acctReady.catch(() => {});            // the voice needs to know about the pass
   if (!S.nav && S.place?.id === back.resort) startNav(tg);
 }
 
@@ -1099,6 +1094,13 @@ function startJoinAsk(link = null) {
 function openJoinLink() {
   const link = (globe || S.map) && takeJoinLink();
   if (link) startJoinAsk(link);
+}
+/** A link tapped while the phone app is open (ios-beta/native.js) waits until no other box is open and no mountain is loading. */
+let joinLinkWait = 0;
+function joinLinkWhenFree() {
+  clearTimeout(joinLinkWait);
+  const busy = !(globe || S.map) || S.joining || !isHidden('#modal') || $('#consent') || document.body.classList.contains('flying');
+  if (busy) joinLinkWait = setTimeout(joinLinkWhenFree, 1000); else openJoinLink();
 }
 
 async function startJoinGo(btn) {
@@ -1713,6 +1715,7 @@ const lockFriendsOn = () => prefs.get('lockFriends', true) !== false;
 let lockStats = null;   // the stats run through every point of the day: worked out again after 5 s at the earliest
 const booted = boot();
 booted.then(openJoinLink);
+window.SkiWithMeLinks?.onJoin(() => booted.then(joinLinkWhenFree));
 // a tapped notification in the phone apps (#1057, ios-beta/native.js), also the one that started the app
 window.SkiWithMePush?.onTap((at) => booted.then(() => S.acctReady).catch(() => {}).then(() => { if (isHidden('#modal') && !S.nav) openForecastFromAlert(at); }));
 
@@ -2120,7 +2123,7 @@ async function joinGroup(code, sharing = false, silent = false, resume = false, 
   const savedGrp = prefs.get('group', null);
   const kid = !!family?.invite || (savedGrp?.code === code && !!savedGrp?.kid);
   const kidNick = family?.nick || (kid && savedGrp?.code === code ? savedGrp.nick || '' : '');
-  g.client = new GroupClient(code, kidNick ? { ...S.profile, name: kidNick } : S.profile, {
+  g.client = new GroupClient(code, sentProfile(kidNick), {
     status: (st) => { g.status = st; renderChrome(); refreshGroupSheet(); },
     sharing: follow,
     saved: () => { if (!g.stored) return null; const s = prefs.get('group', null); return s?.code === code ? !!s.sharing : 'left'; },
@@ -2171,7 +2174,6 @@ async function leaveGroup(closeForAll) {
   g.client.leave();
   compare.forget(g.code);
   S.group = null; S.groupFresh = null; S.sharing = false; prefs.set('group', null);
-  if (!acct.hasPass()) { if (S.nav) endNav(); S.router = null; S.graphLocked = false; S.graphP = Promise.resolve(); }
   S.map.setFriends([]); S.map.setMeet(null);
   if (S.nav && ['friend', 'meet'].includes(S.nav.target.type)) endNav();
   await endSession('You left the group.');
@@ -2335,7 +2337,7 @@ function liftNote(s) {
 }
 
 async function startNav(target) {
-  if (!(await needRouter(target.type === 'meet' || target.type === 'friend' ? 'group' : undefined))) return;
+  if (!(await needRouter())) return;
   S.nav = { target, route: null, problem: null, lastCalc: 0, key: '', fresh: true };
   S.map.setNavPin(target.type === 'pin' && Number.isFinite(target.x) ? target : null);
   guide.reset();
@@ -2343,6 +2345,7 @@ async function startNav(target) {
   closeSheet();
   recalcNav(true);
   if (S.nav?.route) S.map.fit(S.nav.route.pts);
+  askGroupVoice();
 }
 
 function endNav() {
@@ -2439,11 +2442,42 @@ const spokenDist = (m) => {
 };
 const guide = new Guide(spokenDist);
 
+/** The voice is the part of directions that needs a pass, or the pass of the group's creator (src/passrules.js). */
+/** The safety screen's rule about the phone: spoken directions are named only to someone who has them (owner, 2027-01-01). */
+function phoneRule() { return acct.hasPass() ? t('Do not look at your phone while moving. Stop in a safe place to check the map, or use spoken directions.') : t('Do not look at your phone while moving. Stop in a safe place to check the map.'); }
+const voiceAllowed = () => voiceOpen(acct.hasPass(), { target: S.nav?.target, inGroup: !!S.group, groupVoice: S.group?.voice });
+/** Is the voice switched on, and allowed? The switch itself is kept for when a pass arrives. */
+const voiceOn = () => S.voice && voiceAllowed();
+const voiceBadge = () => (voiceAllowed() ? '' : passBadge());
+
+/** Start again from the first sentence: the way, the time and any caution about it. */
+function speakAgain() { guide.reset(); S.nav.fresh = true; speakNav(); }
+
+/** Without a pass, on the way to a friend or the meeting point: ask the server whether the group's creator has one.
+ *  With no answer the last one stays. */
+async function askGroupVoice() {
+  const g = S.group, before = voiceOn();
+  if (acct.hasPass() || !groupRoute(S.nav?.target, !!g)) return;
+  const { url, headers } = voiceRequest(S.place.id, { group: g.code, member: myId() });
+  const r = await fetch(url, { headers, cache: 'no-store' }).then((x) => (x.ok ? x.json() : null)).catch(() => null);
+  if (!r || S.group !== g) return;
+  g.voice = r.voice === true;
+  if (voiceOn() && !before && S.nav?.route) speakAgain();
+  renderChrome();
+}
+
+/** The voice button or switch: on needs a pass, and shows the pass pop-up without one. */
+async function switchVoice(on) {
+  if (on && !voiceAllowed() && groupRoute(S.nav?.target, !!S.group)) { speaker.unlock(); await askGroupVoice(); }
+  if (on && !voiceAllowed()) { upsell('voice'); return; }
+  setVoice(on);
+}
+
 /** Say whatever is due for the current position (called after every route update). */
 function speakNav() {
   const nav = S.nav;
   if (!nav || !nav.route) return;
-  if (S.voice) for (const line of guide.update(nav, S.me?.speed || 0)) speaker.say(line, nav.fresh);
+  if (voiceOn()) for (const line of guide.update(nav, S.me?.speed || 0)) speaker.say(line, nav.fresh);
   nav.fresh = false; nav.rerouted = false;
 }
 
@@ -2452,7 +2486,7 @@ function setVoice(on) {
   if (on) {
     speaker.unlock();
     if (!speaker.ok) toast('This browser has no speech voice.');
-    else if (S.nav?.route) { guide.reset(); S.nav.fresh = true; speakNav(); }
+    else if (S.nav?.route) speakAgain();
     else speaker.say('Spoken directions are on.');
     wakeLock();
   } else { speaker.stop(); setPocket(false); }
@@ -2470,6 +2504,7 @@ function setPocket(on) {
   const el = $('#pocket');
   if (!el) return;
   el.classList.toggle('hidden', !on);
+  if (on) el.querySelector('span').firstChild.data = t(voiceOn() ? 'Voice directions and GPS stay on.' : 'GPS stays on.');
   if (on) { wakeLock(); el.focus({ preventScroll: true }); }
 }
 {
@@ -2502,6 +2537,7 @@ function setMotionLock(on) {
   mlockReset();
   if (on) {
     mlockSpeed();
+    el.querySelector('.mlock-sub').textContent = t(voiceOn() ? 'Spoken directions, tracking and group sharing keep going.' : 'Tracking and group sharing keep going.');
     S.mlockDlg = openDialog(el, { focus: $('#mlock-h'), keep: ['pocket'] });
   } else {
     S.mlockDlg?.close();
@@ -2573,7 +2609,7 @@ function recordRoute(name, r) {
 
 /** Offer a shared meeting point both people can reach, and share it with the group. */
 async function proposeMeet() {
-  if (!(await needRouter('group'))) return;
+  if (!(await needRouter())) return;
   const f = S.nav?.target.type === 'friend' ? friends().find((m) => m.id === S.nav.target.id) : null;
   const me = S.me && S.router.snap(S.me.x, S.me.y) ? { x: S.me.x, y: S.me.y } : null;
   const fr = f?.has && S.router.snap(f.x, f.y) ? { x: f.x, y: f.y } : null;
@@ -2717,7 +2753,10 @@ function renderChrome() {
   nb.classList.remove('hidden');
   const r = nav.route, p = nav.problem, w = nav.warn;
   const box = (b) => `<div class="warnbox"><b>${esc(b.title)}</b>${esc(b.text)}</div>`;
-  let html = `<div class="row"><div class="to">To ${esc(nav.name || nav.target.name || 'destination')}</div><button class="${S.voice ? 'voice on' : 'voice'}" data-act="voice" aria-label="Spoken directions ${S.voice ? 'on' : 'off'}">${S.voice ? '🔊 Voice on' : '🔇 Voice off'}</button><button class="end" data-act="end-nav">End</button></div>`;
+  const voiceButton = () => (voiceAllowed()
+    ? `<button class="${S.voice ? 'voice on' : 'voice'}" data-act="voice" aria-label="Spoken directions ${S.voice ? 'on' : 'off'}">${S.voice ? '🔊 Voice on' : '🔇 Voice off'}</button>`
+    : `<button class="voice" data-act="voice" aria-label="${esc(t('Spoken directions, part of the SkiWithMe Pass'))}">🔇 ${t('Voice')}${passBadge()}</button>`);
+  let html = `<div class="row"><div class="to">To ${esc(nav.name || nav.target.name || 'destination')}</div>${voiceButton()}<button class="end" data-act="end-nav">End</button></div>`;
   if (r) {
     html += `<div class="meta">${nav.arrived ? "You've arrived" : `${fmtDur(r.time)} · ${fmtDist(r.dist)} · ↓${fmtVert(r.vertDown)} ↑${fmtVert(r.vertUp)}${r.climb >= 1 ? ` · ${fmtVert(r.climb)} on foot` : ''}`}</div>`;
     const s = r.steps[0];
@@ -2730,7 +2769,7 @@ function renderChrome() {
   html += '<div class="btns">';
   if (r) html += `<button data-act="steps">Steps (${r.steps.length})</button>`;
   if ((p?.meet || w?.meet)) html += `<button class="primary" data-act="meet">Set a shared meeting point</button>`;
-  if (POCKET && S.voice && r) html += `<button data-act="pocket">Pocket mode</button>`;
+  if (POCKET && voiceOn() && r) html += `<button data-act="pocket">Pocket mode</button>`;
   if (S.testMode && r && !nav.arrived) html += `<button data-act="sim-go">▶ Simulate skiing it</button>`;
   html += '</div>';
   if (html !== S.navHtml) { S.navHtml = html; nb.innerHTML = html; } // don't replace buttons mid-tap
@@ -2914,10 +2953,16 @@ function loadAvatarView() {
   return avatarP;
 }
 
-/** Fun items show in a group (its creator has a pass) or with your own pass; alone without one, the basic rider (#477). */
-const funAccess = () => ({ pass: acct.hasPass(), inGroup: !!S.group });
-/** Your rider as you and others see it now (the saved look keeps the fun items for later). */
-const myAvatar = () => lookString(shownLook(parseLook(S.profile.avatar), funAccess()));
+/** Your rider as you and others see it now: fun items only with a pass (the saved look keeps them for later). */
+const myAvatar = () => lookString(shownLook(parseLook(S.profile.avatar), acct.hasPass()));
+/** The profile the group gets: the look others may see, and a child's nickname in place of the name. */
+const sentProfile = (nick) => ({ ...S.profile, avatar: myAvatar(), ...(nick && { name: nick }) });
+/** A pass came or went: my rider on the map and in the group follows. */
+function lookChanged() {
+  const avatar = myAvatar(), c = S.group?.client;
+  if (c && c.profile.avatar !== avatar) c.updateProfile({ ...c.profile, avatar });
+  if (S.me && S.map?.me && S.map.me.avatar !== avatar) S.map.setMe({ ...S.map.me, avatar });
+}
 
 function profileFields() {
   const p = S.profile;
@@ -2934,9 +2979,9 @@ const chips = (k, list, cur) => `<div class="seg wrap">${list.map(([, n], i) => 
 const CUST_TABS = [['rider', 'Rider'], ['outfit', 'Costumes'], ['topper', 'Hats'], ['eyes', 'Eyes'], ['back', 'Back']];
 const FUN_LISTS = { outfit: OUTFITS, topper: TOPPERS, eyes: EYES, back: BACKS };
 function funPanel(k, L, color) {
-  const open = funUnlocked(funAccess());
+  const open = acct.hasPass();
   const note = open ? (S.group ? 'Everyone in your group sees your costume.' : 'With your pass, your costume shows everywhere.')
-    : 'Costumes show while you are in a group. With a pass you can wear them any time, also skiing on your own.';
+    : 'Costumes are part of the SkiWithMe Pass. With one, you wear yours everywhere and your group sees it too.';
   // free items (No goggles) sit right after the first one; the saved number stays the same
   const order = FUN_LISTS[k].map((_, i) => i).sort((a, b) => (a > 0 && !isBasic(k, a)) - (b > 0 && !isBasic(k, b)) || a - b);
   const tiles = order.map(i => {
@@ -2944,7 +2989,7 @@ function funPanel(k, L, color) {
     const lockedItem = !open && i > 0 && !isBasic(k, i);
     return `<button data-act="${lockedItem ? 'fun-locked' : 'look'}" data-k="${esc(k)}" data-v="${i}" class="${L[k] === i ? 'on' : ''}${lockedItem ? ' locked' : ''}">${riderPic(lookString({ ...L, [k]: i }), color, 72)}<span>${esc(n)}</span>${lockedItem ? `<i class="lock">${ICON.lock}</i>` : ''}</button>`;
   }).join('');
-  return `<div class="card"><p class="sub" style="margin-top:0">${note}</p>${!open && hasFun(L) ? `<p class="sub">${t('Your costume is saved and comes back in a group.')}</p>` : ''}<div class="avatars chars fun" data-keep-x="fun-${esc(k)}">${tiles}</div></div>`;
+  return `<div class="card"><p class="sub" style="margin-top:0">${note}</p>${!open && hasFun(L) ? `<p class="sub">${t('Your costume is saved and comes back with a pass.')}</p>` : ''}<div class="avatars chars fun" data-keep-x="fun-${esc(k)}">${tiles}</div></div>`;
 }
 function sheetCustomize() {
   const p = S.profile, L = parseLook(p.avatar), tab = S.custTab || 'rider';
@@ -2978,7 +3023,7 @@ function setLook(k, v) {
 function saveProfile(change) {
   Object.assign(S.profile, change);
   prefs.set('profile', S.profile);
-  S.group?.client.updateProfile(S.group.state?.kid && !change.name && S.group.client.profile?.name ? { ...S.profile, name: S.group.client.profile.name } : S.profile);
+  S.group?.client.updateProfile(sentProfile(S.group.state?.kid && !change.name && S.group.client.profile?.name));
   if (S.me && S.map?.me) S.map.setMe({ ...S.map.me, avatar: myAvatar(), color: S.profile.color });
   renderSheet();
 }
@@ -2993,7 +3038,7 @@ function sheetGroup() {
     return ['Group', `<p class="note" style="text-align:center">Your location is shared with the group as soon as you create or join it. You can pause it any time.</p>
       <div class="card"><h4>Create a private group</h4><p class="sub">Up to 20 people. Share the code with friends; everyone in the group sees where the others are.</p>
         <div class="rowf" style="margin:4px 0 10px"><div class="grow"><b>${t('This group includes a child under 13')}</b><div class="sub">${t('Only you will see your child. You let in everyone else who joins.')}</div></div><label class="switch"><input type="checkbox" id="f-family" aria-label="${t('This group includes a child under 13')}" ${S.familyOn ? 'checked' : ''} /><i></i></label></div>
-        <button class="btn" data-act="create-group">Create Group</button>${acct.hasPass() ? '' : `<p class="note">${t('Free with an account. Directions to friends and to the meeting point work for the whole group while you have a pass.')}</p>`}</div>
+        <button class="btn" data-act="create-group">Create Group</button>${acct.hasPass() ? '' : `<p class="note">${t('Free with an account. While you have a pass, everyone in your group also gets spoken directions to friends and to the meeting point.')}</p>`}</div>
       <div class="card"><h4>Join with a code</h4><input class="field code" id="f-code" maxlength="13" placeholder="CODE" autocapitalize="characters" autocomplete="off" /><button class="btn outline" data-act="join-group" style="margin-bottom:2px">Join Group</button></div>
       <div class="plain"><div class="sec-title">Profile <small>(optional)</small></div>${profileFields()}</div>`];
   }
@@ -3239,7 +3284,7 @@ function sheetMore() {
     <div class="card sos-row"><button class="row-link" data-act="sos">${ICON.sos}<div class="grow">Emergency<small>Ski patrol and emergency numbers, your position</small></div><span class="chev">›</span></button></div>
     <div class="card"><button class="row-link" data-act="open-sheet" data-s="pass">${ICON.ticket}<div class="grow">SkiWithMe Pass<small>${acct.config().paywall ? (me?.signedIn ? esc(passStatus(me)) : 'Sign in, plans and prices') : 'Free during the preview · plans and prices'}</small></div><span class="chev">›</span></button></div>
     <div class="card"><button class="row-link" data-act="open-sheet" data-s="routeprefs">${ICON.route}<div class="grow">Route preferences<small>Hardest trail: ${esc(levelName(S.resort, S.maxDiff))} · Uphill: ${esc(TOLERANCE[S.uphill].label)}</small></div><span class="chev">›</span></button></div>
-    <div class="card"><div class="rowf"><div class="grow"><h4>Spoken directions</h4><div class="sub">Turn-by-turn voice through the speaker or headphones, timed ahead of each turn for your speed.</div></div><label class="switch"><input type="checkbox" id="f-voice" ${S.voice ? 'checked' : ''} /><i></i></label></div>
+    <div class="card"><div class="rowf"><div class="grow"><h4>Spoken directions${voiceBadge()}</h4><div class="sub">Turn-by-turn voice through the speaker or headphones, timed ahead of each turn for your speed.</div></div><label class="switch"><input type="checkbox" id="f-voice" ${voiceOn() ? 'checked' : ''} /><i></i></label></div>
       <div class="rowf sub" style="margin-top:10px;gap:12px">${ICON.phone}<span>${POCKET ? 'Keep screen on for directions • Use Pocket mode while riding.' : 'Keep the screen on for directions.'}</span></div></div>
     <div class="card"><div class="rowf"><div class="grow"><h4>Closures</h4><div class="sub">${n.length ? `${n.length} marked closed: ${esc(n.slice(0, 4).join(', '))}${n.length > 4 ? '…' : ''}` : 'Avoid trails and lifts you mark closed.'}</div></div><button class="btn sm" data-act="open-closures">Edit</button></div>${S.group ? '<p class="note">Closures are shared with your group.</p>' : ''}</div>
     <div class="card"><button class="row-link" data-act="open-sheet" data-s="livestatus">${ICON.info}<div class="grow">Lift &amp; run status<small>${esc(liveSummary())}</small></div><span class="chev">›</span></button></div>
@@ -3258,8 +3303,8 @@ function sheetMore() {
 const PLAN_TEXT = { day: '24 hours', week: '7 days in a row', season: 'A full year. Renews each year; cancel any time.' };
 /** How many friends a Crew Pass covers besides its buyer (seats in PLANS, worker/accounts.js); 0 until the plans are in. */
 const crewFriends = () => (acct.config().plans?.crew?.seats || 1) - 1;
-const freeList = () => ['3D map of every mountain', 'The map you open stays on your phone that day, even without signal', 'Where you are and which run you are on', 'Search, mountain weather, map legend', t('Ski forecast for {0} days starting today, at any mountain, one at a time', FREE_FORECAST_DAYS), 'Today’s snow, rain, freezing level, temperature and wind on the 3D map', 'Create or join a group and share locations', 'Group meeting points; directions there or to friends while the group’s creator has a pass', 'Track and save every ski day, with stats and replays', 'Emergency numbers, offline'];
-const passList = () => ['Turn-by-turn and spoken directions anywhere on the mountain', 'The full ski forecast: all your mountains in one calendar and the later days', '15 days of forecast, with an estimated score for the later days', 'Every map layer: the days ahead, steepness, sun and shade', 'Download mountains for offline use', 'Costumes any time, also skiing on your own',
+const freeList = () => ['3D map of every mountain', 'The map you open stays on your phone that day, even without signal', 'Where you are and which run you are on', 'Search, mountain weather, map legend', t('Ski forecast for {0} days starting today, at any mountain, one at a time', FREE_FORECAST_DAYS), 'Today’s snow, rain, freezing level, temperature and wind on the 3D map', 'Create or join a group and share locations', 'Directions to any run, lift, place, friend or meeting point: the route, the steps, distance and time', 'In a group whose creator has a pass: spoken directions to friends and to the meeting point', 'Track and save every ski day, with stats and replays', 'Emergency numbers, offline'];
+const passList = () => ['Spoken directions, turn by turn, anywhere on the mountain', 'The full ski forecast: all your mountains in one calendar and the later days', '15 days of forecast, with an estimated score for the later days', 'Every map layer: the days ahead, steepness, sun and shade', 'Download mountains for offline use', 'Costumes for your rider, which your group sees too',
   // the evening message only where this browser and the server can do it (docs/POWDER_ALERTS.md)
   powder.offered() ? t('Powder alerts: a message the evening before fresh snow') : t('Powder alerts: see when fresh snow is coming as you open the app')];
 const fmtDay = (x) => new Date(x).toLocaleDateString(locale(), { month: 'short', day: 'numeric', year: 'numeric' });
@@ -3278,11 +3323,10 @@ function passStatus(me) {
 // Paid features stay visible to everyone; tapping one without a pass opens this short pop-up.
 const UPSELL = {
   layers: ['Every map layer, every day', 'See snow, rain, freezing level, temperature and wind on the mountain for the days ahead, plus steepness and sun and shade.'],
-  directions: ['Directions anywhere on the mountain', 'Turn-by-turn and spoken directions to any run, lift, lodge or dropped pin, along runs at your level.'],
-  friend: ['Directions anywhere on the mountain', 'Directions to friends and meeting points work while the group’s creator has a pass.'],
+  voice: ['Spoken directions', 'Hear every turn through the speaker or your headphones, anywhere on the mountain. The route, the steps and the warnings on the screen stay free.'],
   forecast: ['The full ski forecast', 'With a pass you see all your mountains in one calendar, with the later days and sorting by day.'],
   offline: ['Download mountains for offline', 'Save whole mountains on your phone ahead of time, so the map opens with no signal on any day.'],
-  costume: ['Costumes any time', 'In a group everyone can wear costumes. With a pass you wear yours any time, also skiing on your own.'],
+  costume: ['Costumes for your rider', 'With a pass you wear costumes, hats, glasses and back items everywhere, and your group sees them too. Your rider’s colors, hair and clothes stay free.'],
 };
 const passBadge = () => (acct.hasPass() ? '' : ` <span class="pass-badge">${ICON.ticket}${t('Pass')}</span>`);
 /** Ask the phone's store for its prices, once; the pass screen is drawn again when they arrive. */
@@ -3292,7 +3336,7 @@ function loadStorePrices(store) {
   store.prices().then((p) => { S.storePrices = p || {}; if (S.sheet === 'pass') renderSheet(); }).catch(() => {});
 }
 function upsell(why) {
-  const [title, text] = UPSELL[why] || UPSELL.directions;
+  const [title, text] = UPSELL[why] || UPSELL.voice;
   const c = acct.config(), me = acct.account(), P = c.plans || {};
   // in the phone apps only the store's own price, or none until it has answered: that is what gets charged
   const store = acct.nativeStore();
@@ -3400,7 +3444,7 @@ const SIGNIN_BACK = { cancelled: 'Sign-in cancelled.', failed: 'That sign-in cou
 
 function sheetPass(why) {
   const c = acct.config(), me = acct.account(), P = c.plans || {};
-  const reason = { directions: 'Directions are part of the SkiWithMe Pass.', friend: UPSELL.friend[1], group: 'Creating a group is free, but it needs an account. Sign in here first.', forecast: t('The full ski forecast is part of the SkiWithMe Pass. {0} days starting today, at any mountain, one at a time, stay free.', FREE_FORECAST_DAYS), offline: t('Downloading mountains for offline use is part of the SkiWithMe Pass. The map you open stays on your phone that day, free.') }[why];
+  const reason = { voice: UPSELL.voice[1], costume: UPSELL.costume[1], group: 'Creating a group is free, but it needs an account. Sign in here first.', forecast: t('The full ski forecast is part of the SkiWithMe Pass. {0} days starting today, at any mountain, one at a time, stay free.', FREE_FORECAST_DAYS), offline: t('Downloading mountains for offline use is part of the SkiWithMe Pass. The map you open stays on your phone that day, free.') }[why];
   const open = !c.paywall && !acct.simulatingFree();
   let who;
   if (me?.signedIn) {
@@ -3580,7 +3624,7 @@ function knownProblemCard(p) {
 
 function sheetSafety() {
   return ['Before you ski', `<div class="card"><p>SkiWithMe is a guide, not a safety device. Maps, ratings, closures and directions can be wrong or out of date, and GPS can be off by tens of metres.</p>
-    <ul class="ticks"><li>Resort signs, ropes, closures and ski patrol always come first.</li><li>Ski only terrain within your ability. A route can include runs harder than you chose when there is no other way.</li><li>Do not look at your phone while moving. Use spoken directions and stop in a safe place to check the map.</li><li>Your battery and signal can fail: know how to get down without the app.</li></ul>
+    <ul class="ticks"><li>Resort signs, ropes, closures and ski patrol always come first.</li><li>Ski only terrain within your ability. A route can include runs harder than you chose when there is no other way.</li><li>${phoneRule()}</li><li>Your battery and signal can fail: know how to get down without the app.</li></ul>
     <p class="sub"><a href="/legal/terms" target="_blank" rel="noopener noreferrer">By continuing you agree to the Terms of Use.</a></p>
     <button class="btn" data-act="safety-ok">I understand</button></div>`];
 }
@@ -3667,7 +3711,7 @@ function sheetRoutePrefs() {
     <div class="card"><h3>Uphill tolerance</h3><div class="seg">${Object.entries(TOLERANCE).filter(([k]) => k !== 'none').map(([k, t]) => `<button data-act="uphill" data-v="${k}" class="${S.uphill === k ? 'on' : ''}">${t.label}</button>`).join('')}</div>
       <p class="note" style="font-size:14.5px">${UPHILL_TEXT[S.uphill]}</p></div>
     <div class="card"><div class="rowf"><div class="grow"><h4 style="margin:0">Runs not on the resort map</h4><div class="sub">Use them in directions. They can be ungroomed and unpatrolled.</div></div><label class="switch"><input type="checkbox" id="f-unofficial" ${S.unofficial ? 'checked' : ''} /><i></i></label></div></div>
-    <div class="card"><div class="rowf" style="gap:14px">${ICON.mic}<div class="grow"><h4 style="margin:0">Spoken directions</h4></div><label class="switch"><input type="checkbox" id="f-voice" ${S.voice ? 'checked' : ''} /><i></i></label></div></div>
+    <div class="card"><div class="rowf" style="gap:14px">${ICON.mic}<div class="grow"><h4 style="margin:0">Spoken directions${voiceBadge()}</h4></div><label class="switch"><input type="checkbox" id="f-voice" ${voiceOn() ? 'checked' : ''} /><i></i></label></div></div>
     <div class="card"><div class="rowf" style="gap:14px">${ICON.ban}<div class="grow"><h4 style="margin:0">Closures</h4><div class="sub">Manage marked closures.</div></div><button class="btn sm" data-act="open-closures">Edit</button></div></div>
     <button class="btn alt" data-act="tab" data-tab="more">Back to More</button>`];
 }
@@ -3902,7 +3946,7 @@ function sheetPlace(ev) {
     const means = placeTr(p.name);
     const L = p.kind === 'lift' || p.kind === 'lifttop' ? S.resort.lifts.find((l) => !l.hide && `${l.name} (${p.kind === 'lift' ? 'base' : 'top'})` === p.name) : null;
     const live = L ? liveNote(liveFor('lift', L.id)) : '';
-    return [p.name, `${means ? `<p class="means" translate="no">(${esc(means)})</p>` : ''}<p class="sub">${kind} · Elevation ${fmtVert(S.geo.elev(p.x, p.y))}</p>${live ? `<p class="sub"><b>${esc(live)}</b></p>` : ''}<button class="btn go" data-act="nav-poi" data-id="${esc(p.id)}">Directions${passBadge()}</button>`, true];
+    return [p.name, `${means ? `<p class="means" translate="no">(${esc(means)})</p>` : ''}<p class="sub">${kind} · Elevation ${fmtVert(S.geo.elev(p.x, p.y))}</p>${live ? `<p class="sub"><b>${esc(live)}</b></p>` : ''}<button class="btn go" data-act="nav-poi" data-id="${esc(p.id)}">Directions</button>`, true];
   }
   if (ev.type === 'friend') {
     const f = friends().find((m) => m.id === ev.id);
@@ -3918,7 +3962,7 @@ function sheetPlace(ev) {
   const where = p.kind === 'trail' ? [...rated.signs, 'Top of the run', `Elevation ${fmtVert(S.geo.elev(p.x, p.y))}`, ...rated.notes].join(' · ') : p.kind === 'lift' ? `Bottom of the lift · Elevation ${fmtVert(S.geo.elev(p.x, p.y))}` : describeSpot(p.x, p.y);
   const pm = p.name && placeTr(p.name);
   const canMeet = S.group && !S.group.state?.kid && !S.group.state?.waiting;
-  return [p.name || t('Dropped pin'), `${pm ? `<p class="means" translate="no">(${esc(pm)})</p>` : ''}<p class="sub">${/* safe: our own words, signs and escaped notes */ where}</p><button class="btn go" data-act="nav-pin">Directions${passBadge()}</button>
+  return [p.name || t('Dropped pin'), `${pm ? `<p class="means" translate="no">(${esc(pm)})</p>` : ''}<p class="sub">${/* safe: our own words, signs and escaped notes */ where}</p><button class="btn go" data-act="nav-pin">Directions</button>
     ${run ? /* safe: escaped in src/runcard.js */ runCard({ resort: S.resort, geo: S.geo, place: S.place, run, ...(found.length && { name: p.name, above: found }), fmt: { dist: fmtDist, height: fmtVert, dur: fmtDur, clock: radarClock } }) : ''}
     ${canMeet ? '<button class="btn alt" data-act="meet-here">Make this the group meeting point</button>' : ''}
     ${S.testMode ? '<button class="btn alt" data-act="sim-here">Put me here (test mode)</button>' : ''}
@@ -4159,14 +4203,14 @@ async function storageUsed() {
   try { const e = await navigator.storage?.estimate?.(); S.storage = e ? { used: e.usage || 0, quota: e.quota || 0 } : { used: null }; } catch { S.storage = { used: null }; }
   if (S.sheet === 'more') renderSheet();
 }
-/** The whole mountain (the app, the map, terrain, tree cover, and directions with a pass), stored ahead of time. */
+/** The whole mountain (the app, the map, terrain, tree cover and directions), stored ahead of time. */
 async function downloadMountain(id, box) {
   if (!canDownload(acct.hasPass())) { upsell('offline'); return false; }
   const pl = placeById(id);
   const say = (html) => { if (box()) box().innerHTML = html; };
   try {
     const app = await (await fetch('/offline.json', { cache: 'no-store' })).json();
-    const files = mountainFiles(id, { z16: typeof DecompressionStream !== 'undefined', pass: acct.hasPass(), graphInline: !!(S.place?.id === id && S.resort?.graph) });
+    const files = mountainFiles(id, { z16: typeof DecompressionStream !== 'undefined', graphInline: !!(S.place?.id === id && S.resort?.graph) });
     const required = new Set([...app, ...files.required]), list = [...required, ...files.optional];
     const store = await caches.open(MAP_CACHE);
     let done = 0, bytes = 0;
@@ -4178,7 +4222,7 @@ async function downloadMountain(id, box) {
         const blob = await res.clone().blob();
         bytes += blob.size;
         await store.put(at, res);
-      } else if (required.has(url)) throw new Error(url);   // canopy, the outer terrain and graph.json (402 without a pass) may be missing
+      } else if (required.has(url)) throw new Error(url);   // canopy, the outer terrain and the directions data may be missing
       done++;
       const n = box()?.querySelector('.dl-n'), pr = box()?.querySelector('.dl-p');
       if (n) n.textContent = done;
@@ -4230,7 +4274,7 @@ function onInput(e) {
   if (t.id === 'f-vmin') { S.mf.vmin = +t.value * vertSlider().unit; renderResortList(); return; }
   if (t.id === 'f-resort') { if (e.type === 'input') redrawResortList(); return; } // not on blur: that would redraw under the tap
   if (t.id === 'f-lang') { if (e.type === 'change') setLang(t.value).catch(() => showUpdateBar()); return; }
-  if (t.id === 'f-name') { S.profile.name = t.value.trim().slice(0, 20); prefs.set('profile', S.profile); if (e.type === 'change' && S.group) S.group.client.updateProfile(S.profile); }
+  if (t.id === 'f-name') { S.profile.name = t.value.trim().slice(0, 20); prefs.set('profile', S.profile); if (e.type === 'change' && S.group) S.group.client.updateProfile(sentProfile()); }
   else if (t.id === 'f-share' && e.type === 'change') setSharing(t.checked);
   else if (t.id === 'f-crumbs' && e.type === 'change') {
     S.crumbsOn = t.checked; prefs.set('crumbsOn', S.crumbsOn);
@@ -4240,7 +4284,7 @@ function onInput(e) {
   }
   else if (t.dataset.look && e.type === 'change') setLook(t.dataset.look, t.checked ? 1 : 0);
   else if (t.id === 'f-tracknote' && e.type === 'change') prefs.set('trackNoteOff', t.checked);
-  else if (t.id === 'f-voice' && e.type === 'change') { setVoice(t.checked); renderSheet(); }
+  else if (t.id === 'f-voice' && e.type === 'change') switchVoice(t.checked).then(() => { t.checked = voiceOn(); renderSheet(); });
   else if (t.id === 'f-contribw' && e.type === 'change') {
     prefs.set('contribW', t.checked ? Date.now() : false);
     toast(t.checked ? 'Thank you. Your lift waits will help everyone pick the quicker lift.' : 'Lift waits are off. None will be sent.');
@@ -4722,7 +4766,7 @@ async function onClick(e) {
     case 'play-rate': { const P = S.player, r = [5, 20, 60, 180]; P.rate = r[(r.indexOf(P.rate) + 1) % r.length]; b.textContent = P.rate + '×'; break; }
     case 'play-close': stopReplay(); break;
     case 'uphill': S.uphill = d.v; prefs.set('uphill', S.uphill); if (S.nav) recalcNav(true); renderSheet(); break;
-    case 'voice': setVoice(!S.voice); break;
+    case 'voice': switchVoice(!voiceOn()); break;
     case 'pocket': setPocket(true); break;
     case 'max-diff': S.maxDiff = +d.v; prefs.set('maxDiff', S.maxDiff); if (S.nav) recalcNav(true); renderSheet(); break;
     case 'units': S.units = d.v; prefs.set('units', S.units); powder.refresh(); showUnits(); renderSheet(); renderChrome(); break;
