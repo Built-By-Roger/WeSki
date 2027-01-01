@@ -40,5 +40,9 @@
  "way_names": {
   "25332714": "Sessellift"
  },
- "lift_names_source": "the resort's page about it (www.vigiljoch.com/de/sessellift/), read 2026-12-24"
+ "lift_names_source": "the resort's page about it (www.vigiljoch.com/de/sessellift/), read 2026-12-24",
+ "way_tags": {
+  "25332714": {"aerialway:duration": "15"}
+ },
+ "way_tags_note": "Sessellift: the ride takes about 15 minutes by the resort's page (www.vigiljoch.com/de/sessellift/, read 2027-01-01)"
 }

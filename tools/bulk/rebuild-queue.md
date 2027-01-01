@@ -6,13 +6,13 @@ Compared with the live maps of 2026-12-28 (`queue-copies.md`, "Cleaning the queu
 | --- | --- | --- | --- |
 | copy | can be done now on a corrected copy of the live map: the place and the level are known | 5 | 1 |
 | rebuild | right on the live map, changed there by hand: repeat it, or check that it held, after a rebuild (cut points stay in the row) | 198 | 1 |
-| extract | a new OpenStreetMap extract | 547 | 363 |
-| resort | the resort: its map, its list or its word | 427 | 84 |
+| extract | a new OpenStreetMap extract | 550 | 363 |
+| resort | the resort: its map, its list or its word | 428 | 84 |
 | photo | an aerial photo or laser picture we may use | 59 | 14 |
 | release | a change to the app or the build, or its next release | 106 | 6 |
-| season | a date: look again when the season or the page changes | 17 | 1 |
+| season | a date: look again when the season or the page changes | 21 | 3 |
 | owner | a decision of the owner | 3 | 0 |
-| **all** | | **1362** | **470** |
+| **all** | | **1370** | **472** |
 
 **High** means: the resort shows a run or lift that we lack, a level may be too easy, or directions lead wrong or find no way.
 Every other row is closed; its State says why. When you change a word, change the count above too (`grep -c` on the word).
@@ -131,7 +131,7 @@ something is unclear, so the errors in the first two parts are on the safe side.
 | 81 | Bittersweet (`bittersweet`) | Poison Ivy (1252352828, 219 m): shows black | blue | ratings file | Michigan, USA | the extract | done: live since 2026-12-24 (corrected copy); the entries stay for the next rebuild |
 | 82 | OC Bjelašnica ZOI '84 (`oc-bjelasnica-zoi-84`) | Olimpijski spust/cilj (1121650304, 283 m): shows red | blue | ratings file | Sarajevo, BA | the extract | ready already, nothing to write |
 | 83 | Brandnertal – Brand/​Bürserberg (`brandnertal-brand-burserberg`) | Loischbahn Berg - Tal (122579309, 983 m): shows red | blue | ratings file | Vorarlberg, Austria | a "changes" entry (from "Loischbahn Berg - Tal": check the place) | done: right on the live map 4cc97bb386e0 (2026-12-28), and the entry is in the repository |
-| 84 | L'Audibergue (`l-audibergue`) | L'Aiglon (549563250, 587 m) shows red all the way | cut 326 m from the top: red above, blue below. Red J down to the foot of the Lavandes lift line, blue E below it | ratings file | Alpes-Maritimes, France | the extract | **resort**: stays red. The cut needs the letter E on the lower part; the operator's page no longer shows its map, and our reading told that part by its place (2027-01-01) |
+| 84 | L'Audibergue (`l-audibergue`) | L'Aiglon (549563250, 587 m) shows red all the way | cut 326 m from the top: red above, blue below. Red J down to the foot of the Lavandes lift line, blue E below it | ratings file | Alpes-Maritimes, France | the extract | **resort**: stays red. The cut needs the letter E on the lower part; on the map on the operator's page (stations-greolieres-audibergue.com, 2027-01-01) J joins E near the foot of the lift L'Aups, and our reading told that part by its place |
 | 85 | Mont Ripley (`mont-ripley`) | That Road (997586590, 148 m): shows blue | green | the resort's run list and trail map: green | Michigan, USA | the extract | **resort**: also row 997; entries written |
 | 86 | Geilo (`geilo-viken-5acf20`) | Bjødnastigen (1536589024, 247 m): shows blue | green | the resort's run list: 50 Bjødnastigen, meget lett (green), and its trail map: green 50 | Viken, Norway | the extract | done: live since 2026-12-24 (corrected copy); the entries stay for the next rebuild |
 | 87 | Lagazuoi - 5 Torri (`lagazuoi-5-torri`) | Limedes, upper part (32127095) shows red | the list says red, the map blue | resort list and map | Belluno, Italy | a source that settles it; red stays until then | **resort** |
@@ -2009,3 +2009,11 @@ the other one is harder. A third reading of the resort's own map decides. Until 
 | 2232 | Soszów (`soszow`) | the drag lift H2 (591427284) is not in this winter's lift list, but on the map of January 2023, which the page still shows | hide it once a second page lacks it or says it is gone; look again in January | wislaskiarena.pl/trasy-i-wyciagi/, 2027-01-01 | **resort** |
 | 2233 | Schöneck (`skiwelt-schoneck`) | an unnamed drag lift of 125 m beside Streugrün (48491806) is not in the resort's status list, which has the chair, Streugrün, Schießhausberg and a magic carpet | a second page of the resort; until then it stays | schoeneck-vogtland.de, 2027-01-01 | **resort** |
 | 2234 | Mladé Buky (`mlade-buky`) | the School Buky lift with its slope 5 is missing | compare with a new extract | the resort's winter map, mladebuky.cz, 2027-01-01 | **extract** |
+| 2235 | Kolašin 1600 (`kolasin-1600`) | three lifts are missing: the anchor lift Sidro (2025, 753 m, 1,580 to 1,785 m, 3:39 minutes, 1,200 an hour), the plate lift Tanjir (2025, 429 m, 1,580 to 1,670 m, 2:35 minutes, 800 an hour) and a beginners' belt of 90 m | compare with a new extract | the operator's page, skijalista.me/ski-info, 2027-01-01 | **extract** |
+| 2236 | GrandValira (`grandvalira`) | the drag lifts Eslàlom (S20, from Soldeu's base up beside the chair Soldeu) and Bordes (P2, Peretol) are missing | compare with a new extract | the resort's trail map of February 2026 and its live list, www.grandvalira.com, 2027-01-01 | **extract** |
+| 2237 | Isola 2000 (`isola-2000`) | the gondola Pelevos (23079743) was on the resort's bulletin of 2026-12-22 and is gone from that of 2027-01-01, which counts 17 lifts. No notice and no press found | read the bulletin again about 2027-01-08; if it is still missing, look for a second source, then hide it | bulletinv3.lumiplan.pro, 2027-01-01 | **season, high** |
+| 2238 | Espace Diamant (`espace-diamant`) | the chair Lachat (246098339, Crest-Voland) was on the bulletin of 2026-12-20 and is on the map of 2026-27, but gone from the bulletin of 2027-01-01 | read the bulletin again about 2027-01-08; if it is still missing, look for a second source, then hide it | bulletinv3.lumiplan.pro, 2027-01-01 | **season, high** |
+| 2239 | Pal-Arinsal (`pal-arinsal`) | five lifts are not on the resort's status page (25 lifts), but its map of 2026-27 draws all five: the drag lifts El Cubil (52114939), Els Coms (52114942) and La Capa (52121995), the chairs La Tossa (52692961) and Els Planells (52692965) | they stay, the two pages disagree; read the status page again in February | www.palarinsal.com, 2027-01-01 | **season** |
+| 2240 | Valberg (`valberg`) | nine lifts in the sectors Barzès and Beuil - Les Launes are "out of period" on the bulletin, and so are all their runs | read the bulletin again in the second half of January; hide them only if the resort then says it is for the winter (`docs/CLOSED_THIS_WINTER.md`) | bulletinv3.lumiplan.pro, 2027-01-01 | **season** |
+| 2241 | L'Audibergue (`l-audibergue`) | the short lift École (261580396) is not on the map on the operator's page | a second source; until then it stays | stations-greolieres-audibergue.com, 2027-01-01 | **resort** |
+| 2242 | Several mountains | small practice lifts are missing: Kristberg (`kristberg-silbertal`) a belt, Stöten (`stoten-i-salen`) Snurris, Pontechianale (`pontechianale`) a belt of 50 m, Les Angles (`les-angles-els-angles`) the belt Faon | compare with new extracts | the resorts' own lists, 2027-01-01 | **extract** |

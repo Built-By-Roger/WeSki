@@ -85,5 +85,6 @@
   }
  ],
  "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)",
- "full_check": "2026-12-27: names and levels compared with the operator's own list (skijalista.me/ski-info, read 2026-12-27): 17 runs; only one of them, Staza 1 Jagančar, stands there with a level today, blue as on ours. No map found. No rescue number found"
+ "full_check": "2026-12-27: names and levels compared with the operator's own list (skijalista.me/ski-info, read 2026-12-27): 17 runs; only one of them, Staza 1 Jagančar, stands there with a level today, blue as on ours. No map found. No rescue number found",
+ "lifts_note": "2027-01-01: lifts compared with the operator's page (skijalista.me/ski-info): K7 and K8 are there; the anchor lift Sidro, the plate lift Tanjir and a beginners' belt are missing on ours, row 2235. All 17 levels agree."
 }

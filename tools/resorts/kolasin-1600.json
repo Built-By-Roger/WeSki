@@ -33,5 +33,10 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_tags": {
+  "775733421": {"aerialway:detachable": "yes", "aerialway:duration": "5", "aerialway:capacity": "2600"},
+  "775733424": {"aerialway:detachable": "yes", "aerialway:duration": "5", "aerialway:capacity": "2600"}
+ },
+ "way_tags_note": "K7 and K8: the operator's page, \"Doppelmayr 6-CLD\" (six-seat detachable), 5 minutes, 2,600 people an hour (skijalista.me/ski-info, read 2027-01-01)"
 }
