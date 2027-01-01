@@ -29,3 +29,28 @@ lacks it too. Nothing here was tried on a real phone.
 | `zieleniec` | no list may be read | robots.txt names our kind of client |
 | `hochzillertal-hochfugen` | no list may be read | robots.txt could not be read |
 | `orcieres-merlette` | no list may be read | the plan comes from a supplier's data service, left alone |
+
+## Second twenty, 2027-01-01
+
+| Mountain | The resort's list | Result |
+| --- | --- | --- |
+| `tahko` | lift table on www.tahko.com; www.tahkomountain.fi on the new chair | **The covered six-seat chair Tahko Mountain Express stands where our two front T-bars were** (taken down in summer 2026). Corrected on copy edb585f3f886 (base 05eebe9a8909): one chair instead of the two T-bars, and the names of the table on all lifts |
+| `auron` | its piste map 2026-27; hiver.auron.com counts three drag lifts and names them | **The drag lift Colombier (1015028041) is on neither.** Hidden on copy 56bbb69a1f3a (base d0d735bcadc2). The rest matches |
+| `pamporovo` | srv.pamporovo.me and the winter 2026 map | **Lift 3 Malina - Studenets has four seats, not one.** Corrected on copy 9509503e5efc (base 3c2baf2d7fa0). The drag lift Akademik is missing on ours: row 957. Mechi Chal is a separate area |
+| `hundfjallet` | www.skistar.com, 21 | all match. Our Glidarn (47824430) is its Förbindelseliften; the double T-bar Ravinliften is one line on ours |
+| `murren-schilthorn` | its piste map 2026-27 | all match |
+| `riserva-bianca` | riservabianca.it, 17 | all match. Ours alone: a 97 m carpet (1119863476), kept, one source only. The page said that day that people ride the Cabanaira chair down to 1400 m: a note for one day, nothing changed |
+| `katschberg-aineck` | www.katschberg.at, 16 | all match |
+| `san-pellegrino-falcade` | www.skiareasanpellegrino.it | all match |
+| `turracher-hohe` | www.turracherhoehe.at, 15 | all match |
+| `areches-beaufort` | its piste map 2026-27 | all match. Its live list is on a supplier's host that is closed to us |
+| `stoos` | its winter price pages | the lifts named there are all on ours; no full list may be read |
+| `yllas-akaslompolo` | the text on ski.yllas.fi, no typed list | the lifts named there are on ours; the gondola belongs to `yllas-yllasjarvi` |
+| `melchsee-frutt` | frutt.ch, 16 lifts A to Q | all ours match. Two are missing on ours: row 956 |
+| `hirmentaz-les-haberes` | its plan of 2024-25, none newer | all ours match. Missing on ours: the Frastaz chair (row 421) and the Fougère practice tow (row 958) |
+| `feldberg` | no list may be read (Intermaps only) | the resort's text counts three chairs and seven drag lifts, ours has four and nine. Which ones are gone it does not say, and its map picture is too small and undated: nothing changed, row 1503 |
+| `jarvsobacken` | no list may be read | robots.txt did not answer, twice. Its map was read in December 2026 |
+| `dombay` | no list may be read | robots.txt does not answer |
+| `czarna-gora` | no list may be read | robots.txt names our kind of client |
+| `tarvisio-tarvis` | no list may be read | one site is closed to us, the other does not answer |
+| `kals-matrei` | no list may be read | robots.txt did not answer, three times |
