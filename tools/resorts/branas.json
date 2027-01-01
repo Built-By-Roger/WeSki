@@ -79,5 +79,7 @@
   }
  },
  "way_tags": {"204869735": {"aerialway:detachable": "yes"}, "1161734979": {"aerialway:detachable": "yes"}},
- "way_tags_note": "Sjöexpressen and Toppexpressen: the resort's own names for its two express chairs (https://www.branas.se/skidakning-i-branas/backar-och-vader/, read 2026-12-25); no ride time given"
+ "way_tags_note": "Sjöexpressen and Toppexpressen: the resort's own names for its two express chairs (https://www.branas.se/skidakning-i-branas/backar-och-vader/, read 2026-12-25); no ride time given",
+ "split_ways": {"1037437594": [[12.9586967, 60.6469106], "Mattesgapet", "Mattesgapet"], "204869733": [[12.9630116, 60.6535794], "Säterbacken", "Säterbacken"], "20204869733": [[12.9630388, 60.6566541], "Säterbacken", "Säterbacken"], "1161734996": [[12.9647039, 60.6523343], "Ekorrbacken", "Ekorrbacken"]},
+ "split_ways_note": "The resort's live piste map (live.reintzmap.com, shown on www.branas.se/pistkarta/, read 2027-01-01) turns 16 from black to blue and 10 and 11 from red to blue part-way down, where nothing joins. Each is cut at the first junction that two readers agree lies below the change: 16 where the blue line from the top of Parkliften joins, 10 at the crossing with 3 Mattesstigen, 11 where 33 Långsvängen joins. The end of 10 below 23 Säterdalen stays red: the map merges it into 33."
 }

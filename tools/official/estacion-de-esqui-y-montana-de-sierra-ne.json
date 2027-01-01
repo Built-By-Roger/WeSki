@@ -123,7 +123,7 @@
   "Tubo del Veleta": 2,
   "Universiada": 2,
   "Variante El Puente": 2,
-  "Variante Loma Dilar": 1,
+  "Variante Loma Dilar": 2,
   "Variante Morillas": 2,
   "Variante de Paco": 2,
   "Variante de Rienda": 2,
@@ -201,6 +201,15 @@
   "Águila": "Aguila"
  },
  "changes": [
+  {
+   "run": "Variante Loma Dílar",
+   "way": "1594236402",
+   "from": 1,
+   "to": 2,
+   "source": "the run table printed on the resort's 2026-27 piste map (umb.sierranevada.es/media/bwao41ub/plano-de-pistas-actualizado01122026.pdf, read 2027-01-01): M-35 Variante Loma Dílar has a red triangle",
+   "date": "2027-01-01",
+   "method": "the signs of the table stand a little lower than the names, so they are counted from the top: 41 names and 41 signs in this part. The painted line on the same map and the interactive map show it blue; the harder is kept (steepest 30 m: 18.4 degrees). M-39 La Pradera is the other way round, blue in the table and red as painted, and is red already"
+  },
   {
    "run": "Villén",
    "from": 1,

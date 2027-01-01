@@ -1,0 +1,81 @@
+# Our lifts against the resorts' own lift lists, Europe (from 2027-01-01)
+
+Mountains whose lifts had never been compared with the resort's own current list, most popular first, twenty at a time.
+Every lift on the live map was looked for on the resort's list and the other way round. A lift that was only shut on the
+day of reading is not a difference. As in `lifts-not-listed.md`, a lift is hidden only when a second source of the resort
+lacks it too. Nothing here was tried on a real phone.
+
+## First twenty, 2027-01-01
+
+| Mountain | The resort's list | Result |
+| --- | --- | --- |
+| `groarltal-dorfgastein` | lift status, www.grossarltal.info, 17 lifts | **The chair 4er Sonnenbahn (23028825) is not on it**, and the ski map page counts the same 17. Hidden for this winter on copy 1b7377a17f26 (base 6e86061de7ae). The rest matches |
+| `branas` | www.branas.se, 33 | all match |
+| `klappen` | www.klappen.se | all match |
+| `bukowina` | bukovel.com, 19 numbered lifts | all match. 3, 6, 16, 17 and 22 are marked closed, without an opening date: look again in January |
+| `folgarida-marilleva` | www.ski.it, 23 | all match, ride times too |
+| `san-martino-di-castrozza-passo-rolle` | www.sanmartino.com | all match |
+| `obergurgl-hochgurgl` | www.gurgl.com, 25 | all match |
+| `wildkogel` | www.wildkogel-arena.at, 20 | all match |
+| `les-orres` | www.lesorres.com, 16 and the carpets | all match |
+| `font-romeu-pyrenees-2000-font-romeu` | www.altiservice.com, 24 | all match |
+| `juwel-alpbachtal-wildschonau` | www.skijuwel.com | all on ours. Our Böglerlift (298884597, Alpbach village, joined to nothing) is not on the list: kept, one source only |
+| `snow-space-salzburg` | www.snow-space.com | all on ours. Ours alone: an unnamed drag lift in Flachau (170144615) and the two lifts of the separate hill at St. Johann (Hahnbaum, Hetzenbichl): kept, one source only |
+| `rukatunturi-ruka` | www.ruka.fi, 22 lifts A to V, with their kind | all match in name and kind. Ours alone: the two small lifts beside the ski jumps (448857070, 448857071), already known |
+| `nassfeld-mokrine` | www.nassfeld.at | all large lifts match. Two practice lifts are missing on ours: row 954 |
+| `idre-fjall` | the resort's piste map of last winter (2025-26), lifts A to X | all on ours, four under other names: row 955 |
+| `le-grand-domaine` | bulletinv3.lumiplan.pro, the Saint-François-Longchamp side only | that side matches. Valmorel side: no list may be read (it comes over a live data connection) |
+| `serre-chevalier` | no list may be read | the page takes it from api.websenso.com, which is closed to us |
+| `zieleniec` | no list may be read | robots.txt names our kind of client |
+| `hochzillertal-hochfugen` | no list may be read | robots.txt could not be read |
+| `orcieres-merlette` | no list may be read | the plan comes from a supplier's data service, left alone |
+
+## Second twenty, 2027-01-01
+
+| Mountain | The resort's list | Result |
+| --- | --- | --- |
+| `tahko` | lift table on www.tahko.com; www.tahkomountain.fi on the new chair | **The covered six-seat chair Tahko Mountain Express stands where our two front T-bars were** (taken down in summer 2026). Corrected on copy edb585f3f886 (base 05eebe9a8909): one chair instead of the two T-bars, and the names of the table on all lifts |
+| `auron` | its piste map 2026-27; hiver.auron.com counts three drag lifts and names them | **The drag lift Colombier (1015028041) is on neither.** Hidden on copy 56bbb69a1f3a (base d0d735bcadc2). The rest matches |
+| `pamporovo` | srv.pamporovo.me and the winter 2026 map | **Lift 3 Malina - Studenets has four seats, not one.** Corrected on copy 9509503e5efc (base 3c2baf2d7fa0). The drag lift Akademik is missing on ours: row 957. Mechi Chal is a separate area |
+| `hundfjallet` | www.skistar.com, 21 | all match. Our Glidarn (47824430) is its Förbindelseliften; the double T-bar Ravinliften is one line on ours |
+| `murren-schilthorn` | its piste map 2026-27 | all match |
+| `riserva-bianca` | riservabianca.it, 17 | all match. Ours alone: a 97 m carpet (1119863476), kept, one source only. The page said that day that people ride the Cabanaira chair down to 1400 m: a note for one day, nothing changed |
+| `katschberg-aineck` | www.katschberg.at, 16 | all match |
+| `san-pellegrino-falcade` | www.skiareasanpellegrino.it | all match |
+| `turracher-hohe` | www.turracherhoehe.at, 15 | all match |
+| `areches-beaufort` | its piste map 2026-27 | all match. Its live list is on a supplier's host that is closed to us |
+| `stoos` | its winter price pages | the lifts named there are all on ours; no full list may be read |
+| `yllas-akaslompolo` | the text on ski.yllas.fi, no typed list | the lifts named there are on ours; the gondola belongs to `yllas-yllasjarvi` |
+| `melchsee-frutt` | frutt.ch, 16 lifts A to Q | all ours match. Two are missing on ours: row 956 |
+| `hirmentaz-les-haberes` | its plan of 2024-25, none newer | all ours match. Missing on ours: the Frastaz chair (row 421) and the Fougère practice tow (row 958) |
+| `feldberg` | no list may be read (Intermaps only) | the resort's text counts three chairs and seven drag lifts, ours has four and nine. Which ones are gone it does not say, and its map picture is too small and undated: nothing changed, row 1503 |
+| `jarvsobacken` | no list may be read | robots.txt did not answer, twice. Its map was read in December 2026 |
+| `dombay` | no list may be read | robots.txt does not answer |
+| `czarna-gora` | no list may be read | robots.txt names our kind of client |
+| `tarvisio-tarvis` | no list may be read | one site is closed to us, the other does not answer |
+| `kals-matrei` | no list may be read | robots.txt did not answer, three times |
+
+## Third twenty, 2027-01-01
+
+| Mountain | The resort's list | Result |
+| --- | --- | --- |
+| `bormio` | www.bormioski.eu, 12 | all match. The two planned chairs Ciuk - La Rocca are not on it and are already hidden on ours |
+| `jakobshorn` | www.davos.ch, 10 and the three valley lifts | all match. Ours alone: four small practice lifts at the valley station |
+| `grachen` | graechen.ch, 10 | all match. Ours alone: four carpets |
+| `center-lavarone` | www.alpecimbra.it, 14 numbered 1 to 15 | all match. Ours alone: the Baby tow and the 23 m carpet Lait; number 12 is missing on the list, perhaps one of them. Kept, one source only |
+| `espace-cambre-d-aze` | its piste map 2026-27, 11 | all match. Ours alone: four small practice tows |
+| `sonnenkopf` | winter report on www.walsertal.at, 9 lifts A to I and Fuchslochbühel | all match. Ours alone: two carpets |
+| `pralognan-la-vanoise` | www.pralognan.com, 12 | all match |
+| `raurisertal` | its winter folder 2026/27, lifts A to H | all match |
+| `kappl` | www.kappl-see.com, 10 lifts A to J | all match. Ours alone: two carpets of about 10 m |
+| `spitzingsee-tegernsee` | www.alpenbahnen-spitzingsee.de, 11 | all match. Taubenstein, a separate hill, is closed |
+| `niederau-wildschonau` | www.skijuwel.com, M1 to M11 | all match |
+| `oberwiesenthal` | othal.de, 7 | all match. Ours alone: five short carpets |
+| `skimore-oslo` | www.skimore.no, 8 | all match; its Big Air Arena lift is our Superpipe, by its place. Ours alone: small lifts of the children's area |
+| `skeikampen` | skeikampen.no gives only a count, 11 | ours has 11 too; no names to compare |
+| `resort-leningrad` | no list may be read | one of its two sites names our kind of client; the other has only text about its slopes |
+| `leysin` | no list may be read | the map is on a host that refuses us, and the village's site does not answer |
+| `gausta-skisenter` | no list may be read | the lift status is filled in by a supplier, the map is on a host that refuses us |
+| `bergbahnen-disentis` | no list may be read | the lift status comes over a supplier's data service, left alone. Its map of 2026/27 was read for the levels in December |
+| `spieljoch-fugen` | no list may be read | robots.txt did not answer on most tries |
+| `sirdal-skisenter` | no list may be read | its address is for sale |

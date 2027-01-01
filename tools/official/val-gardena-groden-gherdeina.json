@@ -155,7 +155,7 @@
   "Leo Demetz": 2,
   "Al Sole": 1,
   "Al Sole - Mezdí": 1,
-  "Sanon 1": 1,
+  "Sanon 1": 2,
   "Sanon 2": 2,
   "Monte Piz": 2,
   "Steger": 2,
@@ -328,6 +328,15 @@
  },
  "way_ratings_note": "2026-12-24: Sef 42439059 and 690193672 are blue on OpenStreetMap and 690227910 is red; the list names an easy and a medium Sef without a place, so all three are red until a map settles it.",
  "changes": [
+    {
+      "run": "Sanon 1",
+      "way": "52331809",
+      "from": 1,
+      "to": 2,
+      "source": "Val Gardena's open-slopes list in German (www.valgardena.it/de/winterurlaub-dolomiten/pisten-lifte-groeden/offene-pisten/) and Italian (www.valgardena.it/it/vacanze-invernali-dolomiti/piste-e-impianti/piste-aperte/), read 2027-01-01",
+      "date": "2027-01-01",
+      "method": "both give Sanon 1 as medium and Sanon 2 as easy; the English page has the two names the other way round. Our line has the Italian name (steepest 30 m: 13.3 degrees). Sanon 2 (814912659) stays red, because the pages disagree and the harder is kept"
+    },
   {
    "run": "Leo Demetz - Mezdí",
    "way": "814912656",
