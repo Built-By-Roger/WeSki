@@ -34,5 +34,8 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
+ },
+ "drop_ways": {
+  "1184001496": "Backside: on neither the resort's trail map nor its list of runs (www.skithebeav.com/mountain/ and /mountain/conditions/, read 2026-12-24, the map by two readers); it lies outside the boundary the map draws and ends with no way on"
  }
 }

@@ -25,9 +25,10 @@
  "scheme": "colour",
  "way_ratings": {
   "200810451": 2,
-  "323007731": 1
+  "323007731": 1,
+  "323007706": 1
  },
- "way_ratings_note": "200810451 is the short piece from the Vetlebotn lodge down to the main run: red on the map, at the top of run 5. The rest of Myrkdalsløypo is blue.",
+ "way_ratings_note": "200810451 is the short piece from the Vetlebotn lodge down to the main run: red on the map, at the top of run 5. The rest of Myrkdalsløypo is blue. 2026-12-27: 323007706 is run 8, blue in the text, in the legend and on the line.",
  "map_names": {
   "Huldreskogen": "Eventyrskogen"
  },
@@ -56,9 +57,24 @@
    "source": "the resort's trail map with its run list (norwaysbest.com, løypekart, read 2026-12-22) (run 8, blue) and the 2025 map",
    "date": "2026-12-22",
    "method": "run list and map; read twice, the second time by someone who did not know the first result"
+  },
+  {
+   "run": "8 Fessarholeløypo",
+   "way": "323007706",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own run descriptions (www.norwaysbest.com/en/myrkdalen/ski-resort/opening-hours-and-trail-map, read 2026-12-27) and the trail map on that page: 'Slope 8 - Fessarholeløypo ... A blue slope that runs from the top of Kråni ski lift down to Vetlebotn'",
+   "date": "2026-12-27",
+   "method": "typed text, legend and line; read twice, the second time blind (2026-12-22); steepest 30 m: 16 degrees",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
   }
  ],
  "not_on_list": {
   "678235505": "nothing in this file shows that the resort uses this name; the entry only carries the rating"
- }
+ },
+ "full_check": "2026-12-27: names, levels, lines and lifts compared with the resort's own run descriptions (www.norwaysbest.com/en/myrkdalen/ski-resort/opening-hours-and-trail-map, read 2026-12-27) and the trail map on that page; 323007706 is blue now, every other level is the same or harder on ours. 678235518, a ski route on ours, runs where the map draws the lower part of the black 16 Leinevegen and the freestyle arena: it stays. Not on ours: 15 Transporten, 22 Storhaugcrossen, 23 Hyrtacrossen, 24 Mørkvestøl. Lifts I and J are only planned. The ski patrol's number is in src/emergency.json"
 }

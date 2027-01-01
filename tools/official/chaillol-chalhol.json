@@ -1,6 +1,6 @@
 {
- "source": "the valley tourist office's copy of the resort's piste map (https://www.champsaur-valgaudemar.com/app/uploads/champsaur-valgaudemar/2019/01/plan-des-pistes-chaillol.jpg, linked as 'Plan des pistes' on its Chaillol page), image saved in December 2014, with a printed list of pistes A to L under Verte, Bleue and Rouge. The site's robots.txt leaves it open",
- "fetched": "2026-12-23",
+ "source": "the resort's own piste map (www.champsaur-valgaudemar.com, plan-des-pistes-chaillol.jpg, a file of 2019, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "scheme": "colour",
  "runs": {
   "Les Clots": 0,
@@ -27,5 +27,7 @@
  "way_ratings": {
   "277246491": 1,
   "539997657": 0
- }
+ },
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and every level the same; 539997655, 277347921 and 1033647297 have no line there",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map (www.champsaur-valgaudemar.com, plan-des-pistes-chaillol.jpg, a file of 2019, read 2026-12-26); every level is the same. 1006777635, the last piece to the Clot Chenu chair, is shared by blue, green and the red Le Stade. Drawn there and not on ours: the second arm of Les Clots to the Coustaouille lift (green), the red start of Le Forest off Clots Chenu"
 }

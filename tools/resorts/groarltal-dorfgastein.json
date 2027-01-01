@@ -2,6 +2,7 @@
  "id": "groarltal-dorfgastein",
  "name": "Großarltal-Dorfgastein",
  "region": "Salzburg, Austria",
+ "street_lines_note": "Changed by hand on 2026-12-28 in the built map (copy 6e86061de7ae from 0c9a2e8385f6), because the straight walk led through water or over a railway. The new line follows streets, paths and bridges as the official base map basemap.at draws them (read 2026-12-28), a few metres exact. Places with such a line: Speiswerk (201 m), Almsommer exklusice Trachtenmode (178 m). The build does not make these lines by itself: add them again after a rebuild.",
  "tz": "Europe/Vienna",
  "auto": true,
  "area_osm": "way/341992395",
@@ -51,5 +52,7 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_tags": {"23403970": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "Gipfelexpress Fulseck: the resort's own name for this chair (https://www.grossarltal.info/de/winter/skiurlaub/aktueller-lift-pistenstatus.html, read 2026-12-25); no ride time given"
 }

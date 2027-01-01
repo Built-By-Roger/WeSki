@@ -37,5 +37,14 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
- }
+ },
+ "way_tags": {
+  "199289110": {
+   "aerialway:detachable": "no"
+  },
+  "199289109": {
+   "aerialway:detachable": "no"
+  }
+ },
+ "way_tags_note": "Four quads: \"1 débrayable avec bulles | 1 fixe avec tapis d'embarquement | 2 fixes\"; the detachable one is La Tempête Express, so all the others are fixed (https://ski-stoneham.com/montagne/donnees-techniques/, read 2026-12-30). (#841)"
 }

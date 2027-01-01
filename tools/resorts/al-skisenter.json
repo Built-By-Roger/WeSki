@@ -36,5 +36,11 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "267562779": "Hallingen",
+  "267738324": "Hallingen",
+  "267738329": "Hallingen"
+ },
+ "way_names_note": "the three pieces above Hallingen are \"Hallingen (øvre del)\" on the resort's own 3D winter map (aalski.no/loypekart, which shows frolicking-rabanadas-80af58.netlify.app, read 2026-12-27)"
 }

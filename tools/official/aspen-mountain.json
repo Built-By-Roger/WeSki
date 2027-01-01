@@ -1,6 +1,6 @@
 {
- "source": "Aspen Mountain 2026-27 trail map (aspensnowmass.com, 2627aspenmain-maplayeredfinalweb.pdf, made 2026-11-18) and the resort's grooming list (aspensnowmass.com GroomingReport feed, read 2026-12-20); first read from skimap.org 49174",
- "fetched": "2026-12-20",
+ "source": "Aspen Mountain 2026-27 trail map (aspensnowmass.com, 2627aspenmain-maplayeredfinalweb.pdf, made 2026-11-18) and the resort's grooming list (aspensnowmass.com GroomingReport feed, read 2026-12-20); first read from skimap.org 49174; read again 2026-12-24, every run against list and map, the map a second time without knowing our ratings: nothing changed",
+ "fetched": "2026-12-24",
  "runs": {
   "1 & 2 Leaf": 1,
   "1A Lift Line": 3,
@@ -233,6 +233,8 @@
  "notes_trace": {
   "Pancake House Glade, Nose of Bell, Bonnie Bell": "2026-12-20: the resort's grooming list rates all three expert, so the double black kept before is now confirmed",
   "North Star": "2026-12-20: the grooming list has Northstar (Upper) intermediate and Northstar Steeps advanced; the map has one North Star label, so the harder (black) is kept for the whole run",
-  "Strawpile": "2026-12-20: OpenStreetMap draws its lower 200 m on the same line as America's Downhill (hidden); see the config way_names"
+  "Strawpile": "2026-12-20: OpenStreetMap draws its lower 200 m on the same line as America's Downhill (hidden); see the config way_names",
+  "Jim's": "2026-12-24: the list has Jim's twice (expert and intermediate) and the 2026-27 map draws it double black from the top of Hero's to Rideout and blue from Rideout to the bottom of Hero's. The lower part (way 1228342184) stays double black here all the same: its steepest 30 m, above Lud's Lane, are 32 degrees",
+  "Tower 7 Road, Beattie Way": "2026-12-24: the lower ends of OpenStreetMap's Summer Road and Tower Ten Road, see split_ways in the config"
  }
 }

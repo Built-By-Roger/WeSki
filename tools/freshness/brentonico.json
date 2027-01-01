@@ -4,16 +4,16 @@
  "trail_map": {
   "season": null,
   "year": 2022,
-  "source": "Brentonico Ski piste map 2022-25 (skimap.org 34153): numbered list with names in run colours",
+  "source": "Brentonico Ski's typed piste list (www.brentonicoski.com/it/skislopes/index, read 2026-12-22): number, name and colour of the pistes open to this season's list; and the resort's ski map (www.brentonicoski.com/images/skimapHD.jpg, read 2026-12-22), whose legend prints every piste's number and name in",
   "url": null,
   "skimap_area": "4416",
   "skimap_map": "34153",
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "Brentonico Ski piste map 2022-25 (skimap.org 34153): numbered list with names in run colours",
-  "fetched": "2026-12-15"
+  "source": "Brentonico Ski's typed piste list (www.brentonicoski.com/it/skislopes/index, read 2026-12-22): number, name and colour of the pistes open to this season's list; and the resort's ski map (www.brentonicoski.com/images/skimapHD.jpg, read 2026-12-22), whose legend prints every piste's number and name in",
+  "fetched": "2026-12-22"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-27",
+  "note": "Partly checked (#837): no open map or list with levels could be read on 2026-12-27; the levels stay as read before. See tools/bulk/full-checks-zzb.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

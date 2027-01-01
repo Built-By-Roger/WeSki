@@ -53,5 +53,46 @@
  "isolated_notes": {
   "10 - Egitim tesisi": "rule: not joined to the rest of the lifts on the map",
   "YB-4 escalator for beginners and sledge": "rule: tubing or sledding lift"
+ },
+ "split_ways": {
+  "602264099": [
+   [
+    35.464398,
+    38.573981
+   ],
+   "1",
+   "1b"
+  ]
+ },
+ "split_ways_note": "2026-12-25: 1 ends at the bottom station of the lift Hitit; from there to the Hacılar base the run is 1b, on the resort's own piste map (kayserierciyes.com.tr/kayak-haritasi) and piste table (kayserierciyes.com.tr/mekanik-tesisler-ve-pistler), read 2026-12-25; cut where the link to that station leaves",
+ "way_names": {
+  "472418331": "Lifos Gondol",
+  "472414436": "Hitit",
+  "396543661": "Karakulak",
+  "313778775": "Yalçın",
+  "472415035": "Sırt",
+  "472418328": "Divan",
+  "472415034": "Ottoman",
+  "472415031": "Keven",
+  "472418333": "Tekir Gondol",
+  "472417068": "Zümrüt",
+  "1353223006": "Kartın",
+  "149765108": "Kültepe",
+  "472416961": "Kaniş"
+ },
+ "way_names_notes": {
+  "472418331": "the lift's name on the resort's own piste map (kayserierciyes.com.tr/kayak-haritasi) and piste table (kayserierciyes.com.tr/mekanik-tesisler-ve-pistler), read 2026-12-25; the old numbers were not the ones on the map",
+  "472414436": "the lift's name on the resort's own piste map (kayserierciyes.com.tr/kayak-haritasi) and piste table (kayserierciyes.com.tr/mekanik-tesisler-ve-pistler), read 2026-12-25; the old numbers were not the ones on the map",
+  "396543661": "the lift's name on the resort's own piste map (kayserierciyes.com.tr/kayak-haritasi) and piste table (kayserierciyes.com.tr/mekanik-tesisler-ve-pistler), read 2026-12-25; the old numbers were not the ones on the map",
+  "313778775": "the lift's name on the resort's own piste map (kayserierciyes.com.tr/kayak-haritasi) and piste table (kayserierciyes.com.tr/mekanik-tesisler-ve-pistler), read 2026-12-25; the old numbers were not the ones on the map",
+  "472415035": "the lift's name on the resort's own piste map (kayserierciyes.com.tr/kayak-haritasi) and piste table (kayserierciyes.com.tr/mekanik-tesisler-ve-pistler), read 2026-12-25; the old numbers were not the ones on the map",
+  "472418328": "the lift's name on the resort's own piste map (kayserierciyes.com.tr/kayak-haritasi) and piste table (kayserierciyes.com.tr/mekanik-tesisler-ve-pistler), read 2026-12-25; the old numbers were not the ones on the map",
+  "472415034": "the lift's name on the resort's own piste map (kayserierciyes.com.tr/kayak-haritasi) and piste table (kayserierciyes.com.tr/mekanik-tesisler-ve-pistler), read 2026-12-25; the old numbers were not the ones on the map",
+  "472415031": "the lift's name on the resort's own piste map (kayserierciyes.com.tr/kayak-haritasi) and piste table (kayserierciyes.com.tr/mekanik-tesisler-ve-pistler), read 2026-12-25; the old numbers were not the ones on the map",
+  "472418333": "the lift's name on the resort's own piste map (kayserierciyes.com.tr/kayak-haritasi) and piste table (kayserierciyes.com.tr/mekanik-tesisler-ve-pistler), read 2026-12-25; the old numbers were not the ones on the map",
+  "472417068": "the lift's name on the resort's own piste map (kayserierciyes.com.tr/kayak-haritasi) and piste table (kayserierciyes.com.tr/mekanik-tesisler-ve-pistler), read 2026-12-25; the old numbers were not the ones on the map",
+  "1353223006": "the lift's name on the resort's own piste map (kayserierciyes.com.tr/kayak-haritasi) and piste table (kayserierciyes.com.tr/mekanik-tesisler-ve-pistler), read 2026-12-25; the old numbers were not the ones on the map",
+  "149765108": "the lift's name on the resort's own piste map (kayserierciyes.com.tr/kayak-haritasi) and piste table (kayserierciyes.com.tr/mekanik-tesisler-ve-pistler), read 2026-12-25; the old numbers were not the ones on the map",
+  "472416961": "the lift's name on the resort's own piste map (kayserierciyes.com.tr/kayak-haritasi) and piste table (kayserierciyes.com.tr/mekanik-tesisler-ve-pistler), read 2026-12-25; the old numbers were not the ones on the map"
  }
 }

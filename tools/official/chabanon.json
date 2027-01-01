@@ -1,15 +1,15 @@
 {
+ "map_file_note": "The map on the resort's site is called BAT_270918_SATOS_PLAN_PISTE_CHABANON.jpg, which reads like 2018. It is not an old map: its colours are those of the 2025 edition and the file is dated September 2026, so it counts as current (2026-12-26).",
  "source": "Chabanon's own piste map (skimap.org map 41659, 2025), compared line by line with the resort's earlier edition (skimap.org 21711, made 2019-12-29). The two have different drawings; where they disagree on a colour the newer map is used, which is the harder one every time.",
  "fetched": "2026-12-22",
  "runs": {
-  "Chabane vieille rouge": 3,
+  "Chabane Vieille": 3,
   "Chemin des Amoureux": 0,
   "Font Froide": 2,
   "La Croix": 1,
   "La Crête des Mélèzes": 2,
   "Le Cougneton": 1,
   "Le Jas du Sanglier": 3,
-  "Le Lièvre Blanc": 2,
   "Le Plateau": 0,
   "Le Relais": 2,
   "Le Réservoir": 1,
@@ -22,9 +22,11 @@
   "Pra Long": 0,
   "Pra Vert": 1,
   "Tête Grosse": 2,
-  "L'Ubarguet Noire": 3,
-  "L'Ubarguet Rouge": 3,
-  "Retour Télésiège": 0
+  "Retour Télésiège": 0,
+  "Le Berguet": 0,
+  "Retour Tête Grosse": 1,
+  "Les Bailles": 0,
+  "Espace Ubarguet": 3
  },
  "scheme": "colour",
  "runs_note": "Read by hand 2026-12-22 from enlarged crops of both maps. Every name of the first list was confirmed on both, with the same colour, except Chabane Vieille (red on the 2019 map, black on the 2025 map) and L'Ubarguet Rouge (red on the 2019 map; on the 2025 map the two lines there are both black and carry one name, Espace Ubarguet). The resort's own web address on the map (www.chabanon-selonnet.com, .fr) did not answer and no typed piste list was found.",
@@ -35,7 +37,8 @@
   "276649859": 0,
   "276649864": 2,
   "276649866": 2,
-  "276649870": 1
+  "276649870": 1,
+  "276649834": 3
  },
  "way_ratings_note": "276649874 is an unnamed 312 m branch off the lower part of Chabane Vieille to the foot of Pra Long (the 2019 map draws it as part of that run). It can only be reached from Chabane Vieille, which is black on the 2025 map. 2026-12-23: 276649870 is Retour Tête Grosse, blue on both maps, 2,027 to 1,946 m; the live map had it green. The other unnamed pieces by place, as in map_names_note, already have their colour.",
  "changes": [
@@ -63,6 +66,15 @@
    "source": "Chabanon's own piste maps of 2025 and 2019 (skimap.org maps 41659 and 21711, read before 2026-12-22)",
    "date": "2026-12-23",
    "method": "matched by place on 2026-12-22; found on 2026-12-23 that the live map still showed it green; made harder"
+  },
+  {
+   "run": "Les Trois Loups",
+   "way": "276649834",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own piste map and its list with colours (www.selonnetchabanon-tourisme.fr, read 2026-12-26): both lines right of the Tête Grosse drag lift are black, \"3 Loups (Espace liberté)\"; no Lièvre Blanc on the map or in the list",
+   "date": "2026-12-26",
+   "method": "read once; made harder"
   }
  ],
  "missing_note": "On the resort's maps, not on ours, to draw at the rebuild: La Source (espace liberté) beside the Valanchasses drag, black on the 2025 map and red on the 2019 map (rate it black); La Combe (espace liberté), red, from Le Serre down to Les Monges.",
@@ -81,5 +93,6 @@
   "Bassin",
   "Les Marmottons"
  ],
- "lifts_source": "both resort maps; Monges is the only chair, the others are drags or carpets"
+ "lifts_source": "both resort maps; Monges is the only chair, the others are drags or carpets",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map and its list with colours (www.selonnetchabanon-tourisme.fr, read 2026-12-26); every level is the same or harder on ours. The outer line beside the Tête Grosse drag lift (276649834) is black now. Not on ours: La Source (black) and La Combe (red). The rescue number is in src/emergency.json"
 }

@@ -36,5 +36,20 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "lift_unloading": {
+  "50197079": {
+   "at": [
+    11.871685,
+    47.396144
+   ],
+   "end": true,
+   "why": "its only onward run (Nissel Abfahrt) starts on the lift's line 17 m before the end wheel; read from the lines only, not from the resort's map"
+  }
+ },
+ "way_names": {
+  "419618914": "Familien Abfahrt Reitherkogel",
+  "1463401239": "Familien Abfahrt Reitherkogel"
+ },
+ "way_names_note": "71 on the resort's own list (www.skijuwel.com, lifte-und-pisten, read 2026-12-26); OpenStreetMap has Familienabfahrt Reitherkoel"
 }

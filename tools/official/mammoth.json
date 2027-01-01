@@ -1,6 +1,6 @@
 {
  "source": "Mammoth Mountain trail report (resort feed, mtnpowder.com resortId 60)",
- "fetched": "2026-11-17",
+ "fetched": "2026-12-24",
  "runs": {
   "Agee's Run": 2,
   "Andy's Double Gold": 2,
@@ -142,7 +142,7 @@
   "St. Anton (Lower)": 1,
   "St. Anton (Upper)": 1,
   "St. Moritz": 0,
-  "Starr Chutes": 2,
+  "Starr Chutes": 3,
   "Stump Alley": 1,
   "Sunset": 2,
   "Sunshine Glades": 2,
@@ -214,7 +214,8 @@
   "Back for More",
   "Downhill",
   "Roller Coaster",
-  "Solitude"
+  "Solitude",
+  "Ponderosa"
  ],
  "note_whole_runs": "Back for More, Downhill, Roller Coaster and Solitude are one way each in OpenStreetMap; the resort rates the upper part blue-black and the lower part blue (Back for More lower: green), so the whole run takes the harder rating.",
  "note_parks": "The resort's 2026-27 brochure (mammothmountain.com, read 2026-12-23) rates the Unbound parks: Main Park double black (its 22 ft halfpipe is listed under it), South Park black, Snake Run black, Jibs & More blue-black, Carousel Park and Forest Trail blue, the playgrounds green. It adds: \"Ratings are in relation to our Unbound Terrain Parks and not necessarily representative of the actual trail or surrounding trails.\" The trail report names the parks without a run rating, except the trail beside Jibs & More (blue). No other rating exists for these runs, so the harder reading is kept, and they stay marked as a guess. Jibs & More takes the harder of the two.",
@@ -230,15 +231,21 @@
   "20087096654": "the last 83 m of Main Park, below the park: the run-out it shares with Broadway and Forest Trail, both blue, down to Unbound Express",
   "87096650": "the halfpipe of Main Park: double black is the park rating from the resort's 2026-27 brochure, which says park ratings are \"not necessarily representative of the actual trail or surrounding trails\"",
   "87208034": "South Park: black is the park rating from the resort's 2026-27 brochure, which says park ratings are \"not necessarily representative of the actual trail or surrounding trails\"",
-  "87208090": "X-Course: not a name the resort uses now; it lies where the brochure has Snake Run (part x-course), a black park; kept black because we cannot tell which run it is"
- },
- "same_as": {
-  "Antin Alley / Chickadee": "Chickadee",
-  "The Snowflakes / Fascination": "Fascination",
-  "Sesame Street": "Sesame Street West"
- },
- "not_runs": {
-  "The Hemlocks": "hike-to terrain park on the back side (the trail map lists it under Unbound parks); parks carry no run rating"
+  "87208090": "X-Course: not a name the resort uses now; it lies where the brochure has Snake Run (part x-course), a black park; kept black because we cannot tell which run it is",
+  "769175918": "the resort's 2026-27 map prints a sign beside each name and draws no lines; this piece has no name or sign of its own there, read 2026-12-24",
+  "769175920": "the resort's 2026-27 map prints a sign beside each name and draws no lines; this piece has no name or sign of its own there, read 2026-12-24",
+  "769175921": "the resort's 2026-27 map prints a sign beside each name and draws no lines; this piece has no name or sign of its own there, read 2026-12-24",
+  "769175922": "the resort's 2026-27 map prints a sign beside each name and draws no lines; this piece has no name or sign of its own there, read 2026-12-24",
+  "769175924": "the resort's 2026-27 map prints a sign beside each name and draws no lines; this piece has no name or sign of its own there, read 2026-12-24",
+  "799071149": "the resort's 2026-27 map prints a sign beside each name and draws no lines; this piece has no name or sign of its own there, read 2026-12-24",
+  "799235064": "the resort's 2026-27 map prints a sign beside each name and draws no lines; this piece has no name or sign of its own there, read 2026-12-24",
+  "799235065": "the resort's 2026-27 map prints a sign beside each name and draws no lines; this piece has no name or sign of its own there, read 2026-12-24",
+  "799235066": "the resort's 2026-27 map prints a sign beside each name and draws no lines; this piece has no name or sign of its own there, read 2026-12-24",
+  "769175916": "the resort's 2026-27 map prints a sign beside each name and draws no lines; this piece has no name or sign of its own there, read 2026-12-24",
+  "1018878021": "the resort's 2026-27 map prints a sign beside each name and draws no lines; this piece has no name or sign of its own there, read 2026-12-24",
+  "1018878022": "the resort's 2026-27 map prints a sign beside each name and draws no lines; this piece has no name or sign of its own there, read 2026-12-24",
+  "1018878025": "the resort's 2026-27 map prints a sign beside each name and draws no lines; this piece has no name or sign of its own there, read 2026-12-24",
+  "1499653534": "East Bowl is not a name on the resort's 2026-27 map (Center, West, Saddle and others are), read 2026-12-24"
  },
  "lifts": [
   "Broadway Express 1",
@@ -466,5 +473,22 @@
    "Watertank",
    "Wazoo"
   ]
+ },
+ "way_levels": {
+  "20087096654": 3
+ },
+ "way_levels_note": "2026-12-24 (#651): the lower part of Main Park is double black on live, and the resort's 2026-27 brochure rates the park double black: the live level stays at a rebuild",
+ "source_check": "2026-12-24: every rating read again from the trail report (mtnpowder.com, resort 60) and the 2026-27 map (mammothmountain.com). They differ on two runs, and the harder one counts: Starr Chutes is 'Very Difficult' in the report and double black on both pictures of the map (a second reader, not told our reading, saw two black diamonds on both pictures too); Ponderosa is blue in the report and blue-black on the map (the same level here, shown as blue-black)",
+ "map_names": {
+  "Viva": "Viva (Upper)",
+  "Grizzly": "Grizzly (Upper)"
+ },
+ "confirm": {
+  "way 87174853": "on the resort's trail report and its 2026-27 map, read 2026-12-24: Road Runner Lower (Top Half), blue in the report, green on the map; the harder counts",
+  "way 103098413": "on the resort's trail report and its 2026-27 map, read 2026-12-24: Road Runner Lower (Bottom Half), green in both",
+  "Main Park": "on the resort's trail report and its 2026-27 map, read 2026-12-24, as a terrain park; the park's own rating, so still a guess",
+  "Main Pipe": "on the resort's trail report and its 2026-27 map, read 2026-12-24, as a halfpipe",
+  "South Park": "on the resort's trail report and its 2026-27 map, read 2026-12-24, as a terrain park; the park's own rating, so still a guess",
+  "Forest Trail": "on the resort's trail report and its 2026-27 map, read 2026-12-24, as a terrain park (blue)"
  }
 }

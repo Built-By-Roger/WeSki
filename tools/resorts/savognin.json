@@ -43,5 +43,118 @@
  ],
  "isolated_notes": {
   "Kleinskilift Tigignas": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "drop_ways": {
+  "902107486": "3 Parsonz-Riom is a winter walk, not a run: the leaflet draws no piste there, only paths, found so by two readers, and lists it as winter walk 3 'Tigignas – Parsonz – Riom' (the resort's own winter leaflet 2026/27 (www.valsurses.ch, Mountainguide_winter_low.pdf, read 2026-12-26))",
+  "1040574151": "3 Parsonz-Riom, see 902107486"
+ },
+ "keep_traced": [
+  "Tigia"
+ ],
+ "extra_trails": [
+  {
+   "name": "Tigia",
+   "piece": true,
+   "pts": [
+    [
+     9.567909,
+     46.580803
+    ],
+    [
+     9.568011,
+     46.580845
+    ],
+    [
+     9.568123,
+     46.580916
+    ],
+    [
+     9.568267,
+     46.581037
+    ],
+    [
+     9.568356,
+     46.581191
+    ],
+    [
+     9.568425,
+     46.581356
+    ],
+    [
+     9.568515,
+     46.581554
+    ],
+    [
+     9.568602,
+     46.581797
+    ],
+    [
+     9.568675,
+     46.582017
+    ],
+    [
+     9.568697,
+     46.582148
+    ],
+    [
+     9.568649,
+     46.582258
+    ],
+    [
+     9.568553,
+     46.58238
+    ],
+    [
+     9.568473,
+     46.5825
+    ],
+    [
+     9.568457,
+     46.582633
+    ],
+    [
+     9.568482,
+     46.58283
+    ],
+    [
+     9.568537,
+     46.583073
+    ],
+    [
+     9.568594,
+     46.583315
+    ],
+    [
+     9.56861,
+     46.583491
+    ],
+    [
+     9.568568,
+     46.583611
+    ],
+    [
+     9.568472,
+     46.583744
+    ],
+    [
+     9.568399,
+     46.583865
+    ],
+    [
+     9.568392,
+     46.583996
+    ],
+    [
+     9.568367,
+     46.584151
+    ],
+    [
+     9.568346,
+     46.584271
+    ]
+   ],
+   "long_ok": "2026-12-26: about 400 m, 1687 to 1656 m; one clear road on the aerial photo (swisstopo SWISSIMAGE), the same road that both parts of the run follow",
+   "why": "the blue run Radons - Tigignas is one unbroken line on the resort's own winter leaflet 2026/27 (www.valsurses.ch, Mountainguide_winter_low.pdf, read 2026-12-26); OpenStreetMap has a hole in it at Malmigiucr. The second reader, who did not know our line, also saw one blue piste going through, with no lift or other piste joining there"
+  }
+ ]
 }

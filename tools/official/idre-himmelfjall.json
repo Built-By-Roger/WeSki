@@ -38,6 +38,45 @@
   "Flingas barnland": "children's area, no rating"
  },
  "notes": [
-  "2026-12-22: the page's 31 runs agree with this list except 22 Torsfallet (now green on the page) and 44 Skogsstråket (blue on the page). The map's key gives both two badges: Torsfallet red and green, Skogsstråket blue and red; the map draws Torsfallet's upper part red. As the resort's sources disagree, both keep the harder red. Added Vajbranten (4) and Baldersbacken (14), green on both. The map lists 13 lifts, A to N without J (F Daltoppsliften is on the map but not in the page's status list)."
- ]
+  "2026-12-22: the page's 31 runs agree with this list except 22 Torsfallet (now green on the page) and 44 Skogsstråket (blue on the page). The map's key gives both two badges: Torsfallet red and green, Skogsstråket blue and red; the map draws Torsfallet's upper part red. As the resort's sources disagree, both keep the harder red. Added Vajbranten (4) and Baldersbacken (14), green on both. The map lists 13 lifts, A to N without J (F Daltoppsliften is on the map but not in the page's status list).",
+  "2026-12-26: Torsfallet and Skogsstråket are no longer red as a whole: list and map give both colours, the map draws each part in its own, and a number stands on each part."
+ ],
+ "way_ratings": {
+  "1593758026": 0,
+  "1520916438": 1,
+  "1590414866": 2
+ },
+ "way_ratings_note": "22 Torsfallet and 44 Skogsstråket have two colours each on the resort's map: Torsfallet red above and green below, where 14 comes in; Skogsstråket blue above and red below. Our pieces change at the same places",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 1593758026 is the green part of 22, the upper part red; 1520916438 is the blue part of 44, 1590414866 the red part; 1593771773 is 34 Bergvättebacken, blue",
+ "changes": [
+  {
+   "run": "Torsfallet (lower part)",
+   "way": 1593758026,
+   "from": 2,
+   "to": 0,
+   "source": "the resort's own piste map and live list (www.idrehimmelfjall.se, read 2026-12-26): 22 Torsfallet, red and green; the lower part green",
+   "date": "2026-12-26",
+   "method": "map, by the number on the line, both readers, list with both colours; EASIER; steepest 30 m 13 degrees",
+   "second_read": {
+    "to": 0,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "Skogsstråket (upper part)",
+   "way": 1520916438,
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own piste map and live list (www.idrehimmelfjall.se, read 2026-12-26): 44 Skogsstråket, blue and red; the upper part blue",
+   "date": "2026-12-26",
+   "method": "map, by the number on the line, both readers, list with both colours; EASIER; steepest 30 m 11 degrees",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ],
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map and live list (www.idrehimmelfjall.se, read 2026-12-26); every other level is the same or harder on ours (15 Långstigen stays blue)"
 }

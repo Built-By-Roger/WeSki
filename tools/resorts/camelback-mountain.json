@@ -130,5 +130,11 @@
    ]
   }
  ],
- "extra_note": "Five runs on the 2026-27 trail map and the resort's snow report are not in OpenStreetMap and are drawn by hand from the trail map over the aerial photo (approximate): Pokawachne Pass (beside the Stevenson Express lift from the summit to Pharaoh), Racer's Edge (from the foot of Pocono Raceway to the Raceway lift's base), Evergreen Alley (between Sullivan Trail and the Black Bear 6 lift, down to John Bailey), Rabbit Hole (from Upper Cleopatra down to Big Pocono) and Cold Shoulder (from Birches to Laurel Glade on the outer edge). Three map names are parts of longer OpenStreetMap runs, split where the trail map's markers sit: Trails End (the last part of Nile Mile, to the base), Kartrite's Connection (the top of Honeymoon, from the Julius Caesar and Upper Marc Antony junction past the start of Lower Marc Antony) and Home Again (the lower part of Lower Cleopatra, from its turn above the pond to the base)."
+ "extra_note": "Five runs on the 2026-27 trail map and the resort's snow report are not in OpenStreetMap and are drawn by hand from the trail map over the aerial photo (approximate): Pokawachne Pass (beside the Stevenson Express lift from the summit to Pharaoh), Racer's Edge (from the foot of Pocono Raceway to the Raceway lift's base), Evergreen Alley (between Sullivan Trail and the Black Bear 6 lift, down to John Bailey), Rabbit Hole (from Upper Cleopatra down to Big Pocono) and Cold Shoulder (from Birches to Laurel Glade on the outer edge). Three map names are parts of longer OpenStreetMap runs, split where the trail map's markers sit: Trails End (the last part of Nile Mile, to the base), Kartrite's Connection (the top of Honeymoon, from the Julius Caesar and Upper Marc Antony junction past the start of Lower Marc Antony) and Home Again (the lower part of Lower Cleopatra, from its turn above the pond to the base).",
+ "way_tags": {
+  "256640263": {
+   "aerialway:detachable": "yes"
+  }
+ },
+ "way_tags_note": "The resort's own page of 2023 (camelbackresort.com, enhancements for the 2023-24 season, read 2026-12-25) calls Black Bear 6 \"a new high-speed six-person, enclosed lift\"; it gives no ride time."
 }

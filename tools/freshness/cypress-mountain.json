@@ -12,8 +12,8 @@
  },
  "feed": [],
  "ratings": {
-  "source": "Cypress Mountain 2024-27 trail map (skimap.org map 30089), Black Mountain and Mount Strachan, read by hand",
-  "fetched": "2026-12-22"
+  "source": "Cypress Mountain 2024-27 trail map (skimap.org map 30089), Black Mountain and Mount Strachan, read by hand; compared 2026-12-24 with the trail list behind Cypress's own mountain report (www.cypressmountain.com/mountain-report, 61 downhill runs)",
+  "fetched": "2026-12-24"
  },
  "osm": {
   "built": "2026-12-22"
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": "2026-12-22",
-  "note": null
+  "date": "2026-12-24",
+  "note": "Levels compared run by run with the trail list behind Cypress's own mountain report (www.cypressmountain.com/mountain-report, 61 downhill runs): nothing too easy."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

@@ -8,7 +8,7 @@
   "Baby Bear": 3,
   "Bamboo Grove": 3,
   "Big Bad Wolf": 3,
-  "Big Dipper": 2,
+  "Big Dipper": 3,
   "Black Bart": 3,
   "Black Bear": 2,
   "Black Beard": 3,
@@ -49,7 +49,7 @@
   "Gandalf": 3,
   "Ghost Trail": 1,
   "Ghostly Godiva": 3,
-  "Ghoul": 2,
+  "Ghoul": 3,
   "Gobi Bear": 3,
   "Goblin": 3,
   "Goldilocks": 3,
@@ -69,7 +69,7 @@
   "Ice Fall": 3,
   "Jesse James": 3,
   "Jupiter": 3,
-  "Kangaroo": 2,
+  "Kangaroo": 3,
   "Kodiak Bear": 3,
   "Little Dipper": 3,
   "Lonesome Wolf": 3,
@@ -207,5 +207,28 @@
   "Widow Maker is OpenStreetMap's Winow Maker (misspelt there)",
   "Drawn by hand 2026-12-22, approximate, between their neighbours on the maps: Three Little Bears, Gobi Bear, Martian, Spaceman, Gummy Bear, Fireball, Big Dipper (resort config extra_trails). Vega's drawn line falls on the lower part of OpenStreetMap's Asteroid (below Shooting Star, where the map paints Vega), so that stretch is drawn once and carries both names",
   "Not drawn: Bony Skeleton, Cobweb, Crypt, Dundee, Ghoul, Goblin, Grim Reaper, Hades, Kangaroo, Macaw, Orion, Phantom, Tombstone, Toucan, Witch's Brew. On the back side OpenStreetMap already has unnamed glades between the Ghost Trail and the Long Traverse, fewer than the map's names (three lines between Crocodile and Screaming Banshee where the map paints eight runs; Down Under and Crocodile 25 m apart where the map paints Dundee and Kangaroo between them), so a drawn line would double one of those or cross it, and which unnamed line is which run cannot be told. Orion's place beside Neptune does not fit OpenStreetMap's lines either"
+ ],
+ "changes": [
+  {
+   "run": "Big Dipper",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's 2026 trail map (mtbohemia.com/wp-content/uploads/2026/06/2026-mb-scaled.jpg): two diamonds beside the name; it had been read as one",
+   "date": "2026-12-25"
+  },
+  {
+   "run": "Ghoul",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's 2026 trail map (mtbohemia.com/wp-content/uploads/2026/06/2026-haunted-valley-scaled.jpg): two diamonds beside the name; it had been read as one",
+   "date": "2026-12-25"
+  },
+  {
+   "run": "Kangaroo",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's 2026 trail map (mtbohemia.com/wp-content/uploads/2026/06/2026-haunted-valley-scaled.jpg): two diamonds beside the name; it had been read as one",
+   "date": "2026-12-25"
+  }
  ]
 }

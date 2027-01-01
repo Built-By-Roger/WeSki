@@ -102,9 +102,10 @@
   "47": 2,
   "48": 2,
   "49": 2,
-  "50": 2
+  "50": 2,
+  "24": 1
  },
- "numbers_note": "the resort's piste numbers (OpenStreetMap piste:ref). 'Piz Mundaun - Cuolm Sura' (20a blue, 21 black) and 'Piz Sezner - Wali' (13 and 14 blue, 16 red) are names the resort gives to numbered pieces of different colours, so they are matched by number only and left out of runs. 47 is red: the infosnow report says red ('Piz Sezner – Crusch'), the site and the 2024/25 trail map blue ('Piz Sezner - Vella'); the harder is taken. 24 (OpenStreetMap 'Tegia Dado - Valata') is split by the resort into 24a and 24b, both blue",
+ "numbers_note": "the resort's piste numbers (OpenStreetMap piste:ref). 'Piz Mundaun - Cuolm Sura' (20a blue, 21 black) and 'Piz Sezner - Wali' (13 and 14 blue, 16 red) are names the resort gives to numbered pieces of different colours, so they are matched by number only and left out of runs. 47 is red: the infosnow report says red ('Piz Sezner – Crusch'), the site and the 2024/25 trail map blue ('Piz Sezner - Vella'); the harder is taken. 24 (OpenStreetMap 'Tegia Dado - Valata') is split by the resort into 24a and 24b, both blue; '24' stands here for both",
  "same_as": {
   "Chummenbühl - Meierhof": "Chummenbühl Berg - Meierhof",
   "Piz Sezner – Crusch": "Piz Sezner - Vella",
@@ -182,5 +183,6 @@
   "Plitschès (29, OpenStreetMap blue, beside the B3 lift) is drawn blue on the 2024/25 trail map but is on neither list: kept as OpenStreetMap has it",
   "4a 'Stein-Verbindung Stein-Kartitscha' (black), 13 'Piz Sezner - Wali' (blue) and 46 'Skischulpiste' (blue) are on the infosnow report only, not on the resort's site list; kept with infosnow's colours",
   "Kinderland (OpenStreetMap run and three small lifts) and 'Übungslift Cummenbühl' are not on the resort's lists; small learner lifts, left as OpenStreetMap has them"
- ]
+ ],
+ "source_check": "2026-12-24: every numbered run on the live map compared with the piste numbers of the resort's reports read on 2026-12-22. None is easier than the list. 'Piz Sezner - Wali' and 'Piz Mundaun - Cuolm Sura' carry the level of their own number (13 and 14 blue, 16 red; 20a blue, 21 black), so the doubled names did no harm. Run 24 was marked as not on the resort's list although the list has it as 24a and 24b."
 }

@@ -32,5 +32,11 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "294865752": "Κεντρικό Καρέκλα",
+  "294865753": "Πισοδέρι Καρέκλα",
+  "294865754": "Συρρόμενο"
+ },
+ "lift_names_source": "the resort's slope map and slopes page (vigla-ski.com), read 2026-12-24"
 }

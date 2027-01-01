@@ -17,7 +17,26 @@
   "The Meadows": 0,
   "The Serpent": 2,
   "The Zone": 2,
-  "Way Back": 2
+  "Way Back": 2,
+  "Dante's Inferno": 1,
+  "Devil's Playground": 0
  },
- "blue_black": []
+ "blue_black": [],
+ "way_ratings": {
+  "20755068677": 2
+ },
+ "unconfirmed": {
+  "20755068677": "Dante's Cutoff: a terrain park without a level on the resort's map and list; black here as a guess (2026-12-26)"
+ },
+ "changes": [
+  {
+   "run": "Dante's Cutoff (lower part of Dante's Inferno)",
+   "way": "20755068677",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own trail map (www.devilsheadresort.com): a terrain park, no level printed",
+   "date": "2026-12-26",
+   "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess"
+  }
+ ]
 }

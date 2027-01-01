@@ -29,11 +29,60 @@
   "skimap": "1370",
   "web": "https://www.nposki.com/"
  },
+ "way_pts": {
+  "481606076": {
+   "pts": [
+    [140.503096, 38.071974],
+    [140.503237, 38.071909],
+    [140.503374, 38.071765],
+    [140.503467, 38.071613],
+    [140.503593, 38.07146],
+    [140.503788, 38.071298],
+    [140.504063, 38.071137],
+    [140.504383, 38.070986],
+    [140.504715, 38.070852],
+    [140.505023, 38.070691],
+    [140.505275, 38.070539],
+    [140.505511, 38.070359],
+    [140.505857, 38.070162],
+    [140.506578, 38.069897],
+    [140.506995, 38.069801],
+    [140.507417, 38.069718],
+    [140.507649, 38.069649]
+   ],
+   "len": 492,
+   "why": "Hand check with the aerial photo 2026-12-28 (#837): after the whole map moved 9 m east and 3 m north, the first 230 m or so still lay up to 14 m south-west of the cut on the GSI photo of 2023 and now follow it (score 0.12 to 0.41). The points are read from the photo and are already in their true place, so shift_m does not move them again."
+  }
+ },
  "area_name": "みやぎ蔵王白石スキー場",
  "area_buffer": 300,
  "terrain_source": "GSI Japan 5 m DEM (other 100%)",
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "481606056": "エプロン",
+  "481606059": "エプロン",
+  "481606053": "エプロン",
+  "481606062": "Pコース"
+ },
+ "way_names_note": "by the numbers on the map and in the list of the ski area's slope page (www.nposki.com/gerende/, read 2026-12-27): 1 Pコース, 7 and 8 エプロン. 481606056 was called Cコース, which there is an advanced run of 35 degrees; two readings, the second without knowing our names",
+ "way_tags": {
+  "481606106": {
+   "aerialway:occupancy": "2"
+  },
+  "481606103": {
+   "aerialway:occupancy": "2"
+  },
+  "481606111": {
+   "aerialway:occupancy": "2"
+  }
+ },
+ "way_tags_note": "seats: the lift list of the ski area's slope page (www.nposki.com/gerende/, read 2026-12-27)",
+ "shift_m": [
+  9,
+  3
+ ],
+ "shift_m_note": "Hand check with the aerial photo 2026-12-28 (#837): every OpenStreetMap line here lies about 9 m too far west and 3 m too far south on the GSI photo of 2023. With this move the outlines of all six buildings lie on their roofs and all eight lift ends on their stations."
 }

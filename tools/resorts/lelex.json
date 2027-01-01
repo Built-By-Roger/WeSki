@@ -50,5 +50,7 @@
  },
  "way_names": {
   "1579893415": "Rhodos"
- }
+ },
+ "way_tags": {"19105708": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "Loges: detachable chair on the resort's own lift bulletin (Lumiplan, https://bulletinv3.lumiplan.pro/bulletin.php?station=monts-jura&lang=fr, type DETACHABLE_CHAIRLIFT, read 2026-12-25); no ride time given"
 }

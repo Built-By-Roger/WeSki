@@ -34,13 +34,13 @@ describe('testing switches stay off the live app', () => {
     vi.stubEnv('DEV', dev); vi.stubEnv('VITE_TEST_TOOLS', tools);
     vi.stubGlobal('sessionStorage', { getItem: (k) => (k === 'weski:simFree' ? '1' : null) });
     const m = await import('../src/testtools.js');
-    return [m.TEST_TOOLS, m.savedTestMode({ get: (k, d) => (k === 'testMode' ? true : d) }), m.savedSimFree()];
+    return [m.TEST_TOOLS, m.savedTestMode({ get: (k, d) => (k === 'testMode' ? true : d) }), m.savedSimFree(), m.savedFullLandscape({ get: (k, d) => (k === 'fullLandscape' ? true : d) })];
   };
   it('only the preview build and local development turn them on, whatever the phone has saved', async () => {
-    expect(await build(false, undefined)).toEqual([false, false, false]);
-    expect(await build(false, '0')).toEqual([false, false, false]);
-    expect(await build(false, '1')).toEqual([true, true, true]);
-    expect(await build(true, undefined)).toEqual([true, true, true]);
+    expect(await build(false, undefined)).toEqual([false, false, false, false]);
+    expect(await build(false, '0')).toEqual([false, false, false, false]);
+    expect(await build(false, '1')).toEqual([true, true, true, true]);
+    expect(await build(true, undefined)).toEqual([true, true, true, true]);
   });
   it('are off when nothing is saved or the phone refuses storage', async () => {
     await build(false, '1');

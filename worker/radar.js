@@ -315,6 +315,25 @@ async function plan(src, count, now = Date.now(), key = '') {
   return { ...japanPlan(n1, n2, rasrf, now), tiles: true };
 }
 
+/**
+ * Ask a radar service. Now and then one leaves a request hanging while the next is answered at once, so after
+ * AGAIN_MS it is asked a second time and the first answer counts.
+ */
+const AGAIN_MS = 2500;
+async function ask(url, headers, count, twice) {
+  const stops = [], once = () => {
+    const stop = new AbortController(), n = stops.push(stop) - 1;
+    count?.('out:radar');
+    return fetch(url, { headers, signal: AbortSignal.any([stop.signal, AbortSignal.timeout(10000)]) }).then((res) => ({ res, n }));
+  };
+  if (!twice) return (await once()).res;
+  let timer;
+  const again = new Promise((ok) => { timer = setTimeout(ok, AGAIN_MS); }).then(once);
+  const { res, n } = await Promise.any([once(), again]).finally(() => clearTimeout(timer));
+  stops.forEach((stop, i) => { if (i !== n) stop.abort(); });
+  return res;
+}
+
 async function cached(url, ttl, type, count, guard, allow, headers = {}) {
   const cache = typeof caches !== 'undefined' ? caches.default : null;
   const key = new Request(url);
@@ -322,8 +341,7 @@ async function cached(url, ttl, type, count, guard, allow, headers = {}) {
   if (hit) return hit;
   if (allow && !(await allow())) throw Object.assign(new Error('radar budget used up'), { status: 429 });
   if (guard && !(await guard())) throw new Error('radar picture belongs to another model run');
-  count?.('out:radar');
-  const res = await fetch(url, { headers: { 'user-agent': UA, ...headers }, signal: AbortSignal.timeout(10000) });
+  const res = await ask(url, { 'user-agent': UA, ...headers }, count, !allow);   // a counted budget (Météo-France): asked once
   // the services report a mistake as an XML page with status 200: only keep what they were asked for
   if (!res.ok || !(res.headers.get('content-type') || '').includes(type)) throw Object.assign(new Error(`radar source ${res.status}`), { status: res.status });
   const out = new Response(await res.arrayBuffer(), { headers: { 'content-type': res.headers.get('content-type'), 'cache-control': `public, max-age=${ttl}` } });

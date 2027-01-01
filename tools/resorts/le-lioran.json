@@ -51,6 +51,9 @@
  "terrain_shares": {
   "other": 100.0
  },
+ "drop_ways": {
+  "667944782": "a narrow path by the chalets called Piquet in OpenStreetMap; the resort's 2025-26 piste map (https://www.lelioran.com/wp-content/uploads/Guide-Hiver-25-26.pdf, pages 4-5, read 2026-12-27 07:50 UTC) draws no run there and shows Piquet as one unbroken line elsewhere; a blind second reader found no run here either"
+ },
  "extra_trails": [
   {
    "name": "Piquet",
@@ -61,5 +64,17 @@
    "why": "48 m between ways 88279985 and 120324943: the resort's 2025-26 plan draws Piquet as one blue line from the top of the Rombière lift (read 2026-12-23). Leave out if OpenStreetMap has the piece"
   }
  ],
- "keep_traced": ["Piquet"]
+ "keep_traced": ["Piquet"],
+ "lift_unloading": {
+  "88280120": {
+   "at": [
+    2.748017,
+    45.071967
+   ],
+   "end": true,
+   "why": "its onward runs (Slalom, Dujon 5) all start on the lift's line 33 m before the end wheel; read from the lines only, not from the resort's map"
+  }
+ },
+ "way_tags": {"82757616": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "Plomb du Cantal: detachable chair on the resort's own lift bulletin (Lumiplan, https://bulletinv3.lumiplan.pro/bulletin.php?station=le-lioran&lang=fr, type DETACHABLE_CHAIRLIFT, read 2026-12-25); no ride time given"
 }

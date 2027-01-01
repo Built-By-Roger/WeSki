@@ -1,6 +1,6 @@
 {
- "source": "the resort's own site: (1) the winter status page, ramundberget.se/sv/information/liftstatus-vinter, whose page data gives every run a name and a difficulty (veryEasy green, easy blue, medium red, hard black, extraHard double black); (2) its piste map and legend, ramundberget.se/sv/information/pistkarta; both read 2026-12-22",
- "fetched": "2026-12-22",
+ "source": "the resort's own piste map and status page (www.ramundberget.se, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "scheme": "colour",
  "runs": {
   "Myhrsvängen": 2,
@@ -118,5 +118,6 @@
  "way_ratings": {
   "204838106": 1
  },
- "way_ratings_note": "204838106 Helags lower part (627 m, 815 to 705 m) blue: the resort's current piste map (read 2026-12-22) draws the line red down past the crossing with 5 Genvägen and blue from where 19 Kvarnbäcksleden joins, which is where this piece starts. The status page's one rating, medium, is the upper part's. Read twice, the second reader given only the crop."
+ "way_ratings_note": "204838106 Helags lower part (627 m, 815 to 705 m) blue: the resort's current piste map (read 2026-12-22) draws the line red down past the crossing with 5 Genvägen and blue from where 19 Kvarnbäcksleden joins, which is where this piece starts. The status page's one rating, medium, is the upper part's. Read twice, the second reader given only the crop.",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map and status page (www.ramundberget.se, read 2026-12-26); every one is the same or harder on ours: 204838107, the lower Kvarnbäcksleden, is blue here and beside the green 5 there. The runs not on ours are in left_untraced"
 }

@@ -33,5 +33,9 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "957174660": "3"
+ },
+ "way_names_note": "3 Kiental-Talabfahrt on the resort's winter map (www.kiental-sesselbahn.ch, Karte_Winter.jpg, read 2026-12-26); two readings, the second blind, agree"
 }

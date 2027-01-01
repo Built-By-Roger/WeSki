@@ -21,7 +21,7 @@ usage: python3 tools/pipeline.py <id> [<id> ...] [options]
 
 Steps, in the order docs/MOUNTAIN_CHECKLIST.md asks for:
   1. OpenStreetMap extract for the config's osm_bbox (tools/dev/osmget.py)
-  2. terrain: USA  -> USGS 1 m LiDAR, found with the National Map API and read straight from the
+  2. terrain: USA  -> USGS 1 m LiDAR, found in the listing of its file store (tools/usgs_tiles.py) and read from the
                       cloud tiles (only the resort's window is downloaded, tools/fetch_dem.py cog)
               else -> the config's "dem": {"source": "swiss"|"ign"|"gsi"} or
                       {"source": "cog", "epsg": 3035, "urls": [...]} (tools/fetch_dem.py)
@@ -49,12 +49,13 @@ import shutil
 import subprocess
 import sys
 import time
-import urllib.parse
-import urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import usgs_tiles  # noqa: E402
+from lift_tags import STAND_IN, in_config  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PY = sys.executable
-UA = {"User-Agent": "weski-build"}
 
 
 def args():
@@ -187,34 +188,6 @@ def is_usa(cfg):
     return cfg.get("region", "").endswith("USA")
 
 
-def tnm_tiles(b, dataset="Digital Elevation Model (DEM) 1 meter"):
-    """USGS DEM tiles over a bounding box, grouped by survey project, newest project first."""
-    q = urllib.parse.urlencode({"datasets": dataset, "prodFormats": "GeoTIFF",
-                                "bbox": ",".join(f"{v:.5f}" for v in b), "max": 200})
-    url = "https://tnmaccess.nationalmap.gov/api/v1/products?" + q
-    for k in range(4):
-        try:
-            items = json.loads(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120).read())["items"]
-            break
-        except Exception:
-            if k == 3:
-                raise
-            time.sleep(5 * (k + 1))
-    groups = {}
-    for it in items:
-        # "USGS 1 Meter 18 x67y459 CT_Statewide_C16" -> project CT_Statewide_C16
-        # older titles: "USGS one meter x73y434 CA NoCAL Wildfires B1 2018"
-        m = re.match(r"USGS 1 Meter (\d+) x\d+y\d+ (.+)", it["title"])
-        old = re.match(r"USGS one meter x\d+y\d+ (.+)", it["title"], re.I)
-        proj = m.group(2) if m else old.group(1) if old else it["title"]
-        g = groups.setdefault(proj, {"project": proj, "date": "", "tiles": []})
-        g["date"] = max(g["date"], it.get("publicationDate") or "")
-        bb = it["boundingBox"]
-        g["tiles"].append({"url": it["downloadURL"], "zone": int(m.group(1)) if m else None,
-                           "bb": [bb["minX"], bb["minY"], bb["maxX"], bb["maxY"]]})
-    return sorted(groups.values(), key=lambda g: g["date"], reverse=True)
-
-
 def coverage(tiles, b, n=24):
     inside = 0
     for i in range(n):
@@ -226,14 +199,12 @@ def coverage(tiles, b, n=24):
 
 
 def terrain_usa(b, out, log):
-    groups = [g for g in tnm_tiles(b)]
+    groups = usgs_tiles.surveys(b, work=os.path.dirname(os.path.abspath(log)))
     # the 10 m national model (1/3 arc-second) always comes last, to fill whatever the 1 m surveys leave empty
     # (a survey's tiles can claim the area and still be mostly empty, as at Crystal Mountain)
-    if True:
-        coarse = tnm_tiles(b, "National Elevation Dataset (NED) 1/3 arc-second Current")
-        if coarse:  # one 1x1 degree tile per group: put them together as one source
-            groups.append({"project": "10 m national elevation model (1/3 arc-second)", "date": "",
-                           "tiles": [t for g in coarse for t in g["tiles"]]})
+    coarse = usgs_tiles.coarse(b)
+    if coarse:
+        groups.append({"project": "10 m national elevation model (1/3 arc-second)", "date": "", "tiles": coarse})
     if not groups:
         raise StepFailed("no USGS terrain found for this area: give the config a \"dem\" source")
     # the newest survey that covers the whole area on its own; otherwise newest first, the rest filling gaps
@@ -497,19 +468,23 @@ def isolate_cut_off(rid, R):
     isolated_notes), as a person did by hand for village tows; tubing and sledding lifts always are. Returns the names
     newly marked (the build is then run again). The quality gate holds a map with more than a few such lifts."""
     lines = lift_ends_stuck(R)
-    kind = {l["name"]: l.get("kind") for l in R["lifts"]}
     # a village gondola whose bottom no run reaches but whose top is joined: skiers ride it down too (two_way_lifts,
     # as set by hand for Steamboat's and Telluride's gondolas)
-    two = sorted({s.split(" (")[0] for s in lines if s.endswith("(base): not reachable")
-                  and kind.get(s.split(" (")[0]) in ("gondola", "cable_car", "tram", "mixed_lift")
-                  and not any(x.startswith(s.split(" (")[0] + " (top)") for x in lines)})
+    two = {s.split(" (")[0] for s in lines if s.endswith("(base): not reachable")
+           and not any(x.startswith(s.split(" (")[0] + " (top)") for x in lines)}
     path = f"{ROOT}/tools/resorts/{rid}.json"
     disk = json.load(open(path))
-    if [n for n in two if n not in disk.get("two_way_lifts", [])]:
-        disk["two_way_lifts"] = sorted(set(disk.get("two_way_lifts", [])) | set(two))
+    # A stand-in name goes in by way number, or it would let skiers ride other lifts down. A shared name says nothing
+    # about which lift is stuck: that one is left for a person.
+    ways = {str(l["osm"]) if l["name"] in STAND_IN else l["name"]
+            for l in R["lifts"] if l["name"] in two and l.get("kind") in ("gondola", "cable_car", "tram", "mixed_lift")
+            and sum(x["name"] == l["name"] for x in R["lifts"]) == 1
+            and not in_config(disk, "two_way_lifts", l["osm"], l["name"])}
+    if ways:
+        disk["two_way_lifts"] = sorted(set(map(str, disk.get("two_way_lifts", []))) | ways)
         json.dump(disk, open(path, "w"), indent=1, ensure_ascii=False)
         open(path, "a").write("\n")
-        return [f"{n} (rides both ways)" for n in two]
+        return [f"{n} (rides both ways)" for n in sorted(ways)]
     stuck = {s.split(" (")[0] for s in lines}
     tub = {l["name"] for l in R["lifts"] if l.get("name") and TUBING.search(l["name"]) and not ALSO_SKIERS.search(l["name"])}
     have = set(disk.get("isolated_lifts", []))
@@ -581,6 +556,15 @@ def card(rid, cfg, logs, before, terrain_note, notes):
     except Exception as e:   # a check that cannot run is a line on the card, never a stopped build
         add(False, "line checks could not run", str(e)[:200])
 
+    # one name on the resort's list, two places on the map: a warning on the card, never a stopped build
+    try:
+        sys.path.insert(0, f"{ROOT}/tools/bulk")
+        import same_name
+        two = [f"{n} ({', '.join(str(t.get('osm')) for t in ts)}): {txt}" for k, n, _, ts, txt in same_name.look(R, same_name.load(rid) or {"runs": {}}) if k == "apart"]
+        add(not two, f"{len(two)} names rated once for places more than {same_name.FAR} m apart (two runs? then each needs its own way in way_ratings)", "; ".join(two)[:800])
+    except Exception as e:
+        add(False, "the check for two runs of one name could not run", str(e)[:200])
+
     guess = [t["name"] or "(no name)" for t in shown if t.get("u") and t.get("len", 0) > 100]
     add(not guess, f"{len(guess)} shown runs rated by guess", ", ".join(sorted(set(guess)))[:500])
 
@@ -601,6 +585,24 @@ def card(rid, cfg, logs, before, terrain_note, notes):
                 joins += [j.strip() for j in line[len(key):].split(";") if j.strip()]
     if joins:
         add(None, f"{len(joins)} joins made automatically (look at the longest ones on the map)", "; ".join(joins)[:700])
+
+    # ski joins measured along their whole line, by the rule of the directions (tools/ski_joins.py, #657)
+    try:
+        import ski_joins
+        found = ski_joins.look_at(f"{ROOT}/public/data/{rid}")
+        never, rest = [ski_joins.text(j) for j in found if j["never"]], [ski_joins.text(j) for j in found if not j["never"]]
+        if never:
+            add(False, f"{len(never)} ski joins climb so much that directions never use them (a line of links, or the only way between "
+                "two lifts: draw the real way, or take the join out)", "; ".join(never)[:700])
+        if rest:
+            add(None, f"{len(rest)} ski joins are long, steep or climbing (a wrong one: drop_links)", "; ".join(rest)[:700])
+    except Exception as e:
+        add(False, "the ski joins could not be measured", str(e)[:200])
+    for line in logs.get("build_data", "").splitlines():
+        if line.startswith(("LOOK: drop_links", "LOOK: runs cut off by a join", "LOOK: the only way between two lifts")):
+            add(False, line[6:700])
+        elif line.startswith(("joins taken out by hand", "ski joins left out, they climb")):
+            add(None, line[:700])
 
     ve = logs.get("verify", "")
     hidden = [l for l in ve.splitlines() if l.strip().startswith("run hidden:")]

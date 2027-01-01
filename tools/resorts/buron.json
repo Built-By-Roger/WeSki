@@ -33,5 +33,36 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "lift_unloading": {
+  "179266927": {
+   "at": [
+    10.456632,
+    47.594445
+   ],
+   "end": true,
+   "why": "its only onward run (run 643065892) starts on the lift's line 43 m before the end wheel; read from the lines only, not from the resort's map"
+  }
+ },
+ "drop_ways": {
+  "179266927": "the Blässe lift: not on the resort's 2026 map and not in its list (www.buron-familienspass.de/winterspass: 2 Schlepplifte und insgesamt 3 Abfahrten, the Tallift and the Happy Schleppi), read 2026-12-23 and 2026-12-26; a second blind reader did not find it",
+  "643065892": "the black run at the Blässe lift: not on the resort's 2026 map and not in its list (www.buron-familienspass.de/winterspass: 2 Schlepplifte und insgesamt 3 Abfahrten, the Tallift and the Happy Schleppi), read 2026-12-23 and 2026-12-26; a second blind reader did not find it",
+  "643065891": "the 42 m from the black run at the Blässe lift down to the top of the valley lift, nobody's way without that lift; not drawn on the resort's 2026 map, and a second blind reader did not find it"
+ },
+ "way_names": {
+  "643065890": "Buron-Abfahrt",
+  "643065889": "Reutele-Abfahrt"
+ },
+ "split_ways_note": "643065891: cut at the top of the valley lift; below it is 3 Schanzbach-Abfahrt, above it a hook of 42 m up to the hidden black run",
+ "way_names_note": "on the resort's own run list and 2026 map (www.buron-familienspass.de/winterspass, read 2026-12-26); two readings, the second blind, agree",
+ "split_ways": {
+  "643065891": [
+   [
+    10.458091,
+    47.597683
+   ],
+   "",
+   "Schanzbach-Abfahrt"
+  ]
  }
 }

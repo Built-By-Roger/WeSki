@@ -2,6 +2,7 @@
  "id": "kristberg-silbertal",
  "name": "Kristberg-Silbertal",
  "region": "Vorarlberg, Austria",
+ "street_lines_note": "Changed by hand on 2026-12-28 in the built map (copy 40ddffed2990 from 8ad3a4fad543), because the straight walk led through water or over a railway. The new line follows streets, paths and bridges as the official base map basemap.at draws them (read 2026-12-28), a few metres exact. Places with such a line: Gemsli (222 m). The build does not make these lines by itself: add them again after a rebuild.",
  "tz": "Europe/Vienna",
  "auto": true,
  "area_osm": "way/543868327",
@@ -34,5 +35,7 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "two_way_lifts": ["364555677"],
+ "two_way_lifts_note": "montafon.at/kristberg, timetable snow time 2026/27: 'The descents are approx. 5 minutes later'; read 2026-12-24"
 }

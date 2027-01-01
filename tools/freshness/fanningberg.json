@@ -4,14 +4,17 @@
  "trail_map": {
   "season": null,
   "year": null,
-  "source": null,
-  "url": null,
+  "source": "the resort's piste map (www.fanningberg.info, Skigebiet page, pistenplan.jpg, no season printed): blue, red, black and dashed red diamond for a ski route",
+  "url": "https://www.fanningberg.info/files/bilder/pistenplan/pistenplan.jpg",
   "skimap_area": "13533",
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2026-12-26"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "source": "the resort's piste map (www.fanningberg.info, Skigebiet page, pistenplan.jpg, no season printed): blue, red, black and dashed red diamond for a ski route",
+  "fetched": "2026-12-23"
+ },
  "osm": {
   "built": "2026-12-13"
  },
@@ -19,12 +22,12 @@
   "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-27",
   "source": "at"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zn.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

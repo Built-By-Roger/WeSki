@@ -155,7 +155,7 @@
    "to": 2,
    "source": "the operator's run list: Slalom, Advanced (red)",
    "date": "2026-12-23",
-   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+   "method": "On the live map since 2026-12-24 (corrected copy)"
   },
   {
    "run": "Panorama 1",
@@ -164,10 +164,16 @@
    "to": 3,
    "source": "the operator's run list and map: Panorama 1, black",
    "date": "2026-12-23",
-   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+   "method": "Prepared for the rebuild; the live map still shows the harder sign. Easier than live, allowed at the rebuild"
   }
  ],
  "held_changes": "Easier than live, for the rebuild: Slalom 1253645539 (508 m) is black on live, the resort lists Slalom as Advanced (red).",
  "not_on_map_note": "Lado, Oto, Tsakadze and the lower Ski Cross are on the resort's list and not on our map by name. Kokhta and Mitarbi, on the same page, are other areas.",
- "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)",
+ "way_levels": {
+  "1476597708": 3
+ },
+ "way_levels_note": "2026-12-24 (#651): Panorama 1. OpenStreetMap rates it expert and the live map has it at level 3. The resort's colours end at black, so its black does not say the run is easier: the harder level stays, the colour is the resort's",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 442469243 is Didveli 1 and 1253645536 the upper Ski Cross, sure. At the Half Pipe lift the two readings differ: 1349484636 (right of the lift) is Half Pipe 2, blue, or the top of Half Pipe 1, green. It stays blue without a name, and 1079519899 stays as it was. 1253645542 is perhaps Oto (red) and keeps no name",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the operator's run list and interactive map (mta.ski, read 2026-12-26); every level is the same or harder on ours. Not on ours: Lado, Tsakadze (black), the lower Ski Cross, the short second Panorama 2, Toboggan and the Panorama funicular. Only the general number 112 is given"
 }

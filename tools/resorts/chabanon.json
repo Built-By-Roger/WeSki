@@ -41,5 +41,15 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "276649822": "Chabane Vieille",
+  "276649834": "Les Trois Loups",
+  "276649827": "Espace Ubarguet",
+  "276649828": "Espace Ubarguet",
+  "276649857": "Le Berguet",
+  "276649870": "Retour Tête Grosse",
+  "276649859": "Les Bailles"
+ },
+ "way_names_note": "by the names on the resort's own piste map and its list with colours (www.selonnetchabanon-tourisme.fr, read 2026-12-26); OpenStreetMap has Chabane vieille rouge, Le Lièvre Blanc, L'Ubarguet Noire and L'Ubarguet Rouge, names the resort does not use now"
 }

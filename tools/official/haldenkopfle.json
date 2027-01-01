@@ -1,6 +1,6 @@
 {
- "source": "Haldenköpfle's own Pistenplan 2026/27 (skilifte-haldenkoepfle.de), legend read",
- "fetched": "2026-12-15",
+ "source": "the resort's own Pistenplan 2026/27 with its list (skilifte-haldenkoepfle.de, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "8 Skiroute": 4,
   "Haldenblick 2": 2,
@@ -8,7 +8,26 @@
   "Kanonenrohr": 2,
   "Panorama": 1,
   "Sonnenhang": 1,
-  "Steilhang": 2
+  "Steilhang": 2,
+  "6 Haldenblick 1": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every numbered line placed the same way and every level the same; the last piece of 91844338, below the point where 7 joins, is red",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own Pistenplan 2026/27 with its list (skilifte-haldenkoepfle.de, read 2026-12-26). 207433121 (at the rope lift) is not drawn; 50826771, 50826773, 663579590 and 663579589 belong to the Notschrei area, which that map does not show",
+ "changes": [
+  {
+   "run": "6 Haldenblick 1 (down to where 7 joins)",
+   "way": 91844338,
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own Pistenplan 2026/27 with its list (skilifte-haldenkoepfle.de, read 2026-12-26): 6 Haldenblick 1, blau, leicht",
+   "date": "2026-12-26",
+   "method": "map by number and place, list by name, both readers; easier",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ]
 }

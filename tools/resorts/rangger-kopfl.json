@@ -36,5 +36,9 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "two_way_lifts": ["26698910"],
+ "two_way_lifts_note": "rangger-koepfl.at/winter/tarife, winter 2026/27: 'GIPFELwandern / LANGLAUFticket \"rauf & runter\"'; read 2026-12-24",
+ "way_tags": {"26698984": {"aerialway:occupancy": "6"}},
+ "way_tags_note": "Peter Anich III: OpenStreetMap's tag holds two sizes, chairs and cabins on one rope; the smaller counts. The same two in the opening release: 'Sechser-Sesselliften und Achter-Kabinenbahnen' (https://presse.tirol.at/app/uploads/2024/12/241213_DE_Eroeffnung_PeterAnichBahn.docx, read 2026-12-27); no page of the resort names them"
 }

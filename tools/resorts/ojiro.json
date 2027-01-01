@@ -38,5 +38,14 @@
  },
  "two_way_lifts": [
   "おじろスキー場　ゴンドラリフト"
- ]
+ ],
+ "way_tags": {
+  "271989703": {
+   "aerialway:occupancy": "2"
+  },
+  "271989977": {
+   "aerialway:occupancy": "2"
+  }
+ },
+ "way_tags_note": "seats: the resort's safety report 2026 names 第2ペア and 第4ペア (www.ojiro.or.jp, read 2026-12-27)"
 }

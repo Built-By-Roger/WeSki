@@ -71,5 +71,11 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_tags": {
+  "1498304076": {
+   "piste:grooming": "no"
+  }
+ },
+ "way_tags_note": "2026-12-26: 1498304076: red dashed line without a number from 6 Ville, just below its crossing with 3 Daniel, down to the green dashed transport track by the Experium Express; only this upper half (221 m, down to the first Skidväg) is drawn. In OpenStreetMap backcountry lines without a name; drawn on the resort's own map, read 2026-12-26, two readings agree."
 }

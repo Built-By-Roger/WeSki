@@ -12,6 +12,9 @@
     "useLegacyBridge": true
   },
   "plugins": {
+    "App": {
+      "disableBackButtonHandler": true
+    },
     "SocialLogin": {
       "providers": {
         "google": true,

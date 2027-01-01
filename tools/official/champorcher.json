@@ -106,5 +106,6 @@
    "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Way cut in two in the config (split_ways)"
   }
  ],
- "rebuild_note": "2026-12-23: entries for the next rebuild are in this file and split_ways in the config; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file and split_ways in the config; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)",
+ "full_check": "2026-12-27: the area's own page (monterosaski.eu, read 2026-12-27) names eight runs, among them L5 Laris nera, black as on ours; it shows no map. The levels stay as read on 2026-12-22. No rescue number found"
 }

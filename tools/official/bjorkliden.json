@@ -23,7 +23,8 @@
   "Vintergatan": 1,
   "Växeln": 1,
   "Ängarna": 4,
-  "Äventyrsspåret": 1
+  "Äventyrsspåret": 1,
+  "Lilla Björn": 2
  },
  "scheme": "colour",
  "lifts": [
@@ -35,5 +36,40 @@
  ],
  "confirm": {
   "Björkliden Trouble Park": "fun park Q beside piste 15"
- }
+ },
+ "way_ratings": {
+  "691077393": 1,
+  "691077399": 1
+ },
+ "changes": [
+  {
+   "run": "Himlabacken",
+   "way": "691077393",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's piste map (pistkarta-bln.png, embedded on bjorkliden.com), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
+  },
+  {
+   "run": "Lilla Björn",
+   "way": 691077395,
+   "from": 4,
+   "to": 2,
+   "source": "the resort's own piste map (pistkarta-bln.png on bjorkliden.com, read 2026-12-26): 10, solid red; and the live list of bjorkliden.com/snorapport-fjallstatus, read 2026-12-26 17:58 UTC: Lilla Björn, under pistes, red",
+   "date": "2026-12-26",
+   "method": "two resort sources, by the number on the line (both readers) and by the name in the list; EASIER by two levels; steepest 30 m 23 degrees",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ],
+ "way_ratings_note": "691077393 is the inner branch of blue 8 Himlabacken, down to the base of Grytliften. 2026-12-26, by place: 691077399: blue on the resort's own piste map (pistkarta-bln.png on bjorkliden.com), read 2026-12-26, two readings agree.",
+ "unconfirmed": {
+  "691075643": "Björkliden Trouble Park is the fun park Q on the resort's map, drawn without a level (read 2026-12-24); kept as a guess"
+ },
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 691077395 is 10 Lilla Björn, solid red with the number on the line; Banvallen is off-piste; Hemvändaren, Karven, Teknikbacken and Himlabacken placed the same way; 691072853 (210 m, blue) was not found and stays shown",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map (pistkarta-bln.png on bjorkliden.com, read 2026-12-26) and its live list; Lilla Björn was a ski route here and is the red piste 10; every other level is the same or harder on ours"
 }

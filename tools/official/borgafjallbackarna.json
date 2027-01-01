@@ -1,6 +1,6 @@
 {
- "source": "Borgafjällbackarna's piste map with its printed run list (skimap.org 22424, 2020; same list on 16023, 2018), a third-party copy that may be out of date. Where it reads EASIER than OpenStreetMap the harder OSM rating is kept (not confirmed as the resort's own current list); only entries equal to or harder than the map are applied, 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "Borgafjällbackarna's own piste map with its printed run list (borgafjallbackarna.se, Pistkarta_Borgafjall_2023), read 2026-12-24 twice, the second time blind; robots.txt open. Before that the same list from a third-party copy of 2020",
+ "fetched": "2026-12-24",
  "runs": {
   "Alaska": 4,
   "Björnhotellet": 4,
@@ -13,10 +13,150 @@
   "Navet": 4,
   "Strålen": 4,
   "Trollskogen": 4,
-  "Vinkeln": 4
+  "Vinkeln": 4,
+  "Mårdsvängen": 3,
+  "Björnryggen": 3,
+  "Harhoppet": 2,
+  "Vargstupet": 2,
+  "Rävsmygen": 2,
+  "Logången": 1,
+  "Älgpasset": 1,
+  "Äventyrspist": 1,
+  "Renvägen": 0,
+  "Minkspåret": 0,
+  "Barnbacke": 0,
+  "Vargungen": 0
  },
  "scheme": "colour",
  "not_runs": {
   "Fun Park": "terrain park"
- }
+ },
+ "way_ratings": {
+  "1543322812": 0
+ },
+ "way_ratings_note": "Our Björnungen is Lilla Björn (N) on the resort's map, green. Read again 2026-12-26 with a plan that is not mirrored, two lifts matched first, a second reader blind: lifts Borgaliften and Avasjöliften. Björnungen 1543322812 lies where the map draws the green Lilla Björn; the levels of the other runs hold. Järvspåret 1543322813 starts higher than on the map (blue either way).",
+ "confirm": {
+  "way 1543322812": "Lilla Björn on the resort's own map"
+ },
+ "runs_note": "The resort's list is one step easier than live for most runs; live keeps the harder until the next rebuild. The skiroutes 1 to 10 are not on our map.",
+ "changes": [
+  {
+   "run": "Minkspåret",
+   "way": 1543062920,
+   "from": 1,
+   "to": 0,
+   "source": "the resort's own 2023 piste map with its printed run list (borgafjallbackarna.se)",
+   "date": "2026-12-24",
+   "method": "By name and place, read twice, the second time blind. On the live map since 2026-12-24 (corrected copy)"
+  },
+  {
+   "run": "Renvägen",
+   "way": 1543065885,
+   "from": 1,
+   "to": 0,
+   "source": "the resort's own 2023 piste map with its printed run list (borgafjallbackarna.se)",
+   "date": "2026-12-24",
+   "method": "By name and place, read twice, the second time blind. On the live map since 2026-12-24 (corrected copy)"
+  },
+  {
+   "run": "Älgpasset",
+   "way": 1543065887,
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own 2023 piste map with its printed run list (borgafjallbackarna.se)",
+   "date": "2026-12-24",
+   "method": "By name and place, read twice, the second time blind. On the live map since 2026-12-24 (corrected copy)"
+  },
+  {
+   "run": "Logången",
+   "way": 1543065889,
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own 2023 piste map with its printed run list (borgafjallbackarna.se)",
+   "date": "2026-12-24",
+   "method": "By name and place, read twice, the second time blind. On the live map since 2026-12-24 (corrected copy)"
+  },
+  {
+   "run": "Mårdsvängen",
+   "way": 1543065890,
+   "from": 4,
+   "to": 3,
+   "source": "the resort's own 2023 piste map with its printed run list (borgafjallbackarna.se)",
+   "date": "2026-12-24",
+   "method": "By name and place, read twice, the second time blind. On the live map since 2026-12-24 (corrected copy)"
+  },
+  {
+   "run": "Harhoppet",
+   "way": 1543065891,
+   "from": 3,
+   "to": 2,
+   "source": "the resort's own 2023 piste map with its printed run list (borgafjallbackarna.se)",
+   "date": "2026-12-24",
+   "method": "By name and place, read twice, the second time blind. On the live map since 2026-12-24 (corrected copy)"
+  },
+  {
+   "run": "Vargungen",
+   "way": 1543322811,
+   "from": 1,
+   "to": 0,
+   "source": "the resort's own 2023 piste map with its printed run list (borgafjallbackarna.se)",
+   "date": "2026-12-24",
+   "method": "By name and place, read twice, the second time blind. On the live map since 2026-12-24 (corrected copy)"
+  },
+  {
+   "run": "Björnungen",
+   "way": 1543322812,
+   "from": 1,
+   "to": 0,
+   "source": "the resort's own 2023 piste map with its printed run list (borgafjallbackarna.se)",
+   "date": "2026-12-24",
+   "method": "By name and place, read twice, the second time blind. On the live map since 2026-12-24 (corrected copy)"
+  },
+  {
+   "run": "Vargstupet",
+   "way": 1543065888,
+   "from": 3,
+   "to": 2,
+   "source": "the resort's own 2023 piste map with its printed run list (borgafjallbackarna.se)",
+   "date": "2026-12-24",
+   "method": "By name and place, read twice, the second time blind. On the live map since 2026-12-24 (corrected copy)"
+  },
+  {
+   "run": "Björnryggen",
+   "way": 1543065892,
+   "from": 4,
+   "to": 3,
+   "source": "the resort's own 2023 piste map with its printed run list (borgafjallbackarna.se)",
+   "date": "2026-12-24",
+   "method": "By name and place, read twice, the second time blind. On the live map since 2026-12-24 (corrected copy)"
+  },
+  {
+   "run": "Rävsmygen",
+   "way": 1543062919,
+   "from": 3,
+   "to": 2,
+   "source": "the resort's own 2023 piste map with its printed run list (borgafjallbackarna.se)",
+   "date": "2026-12-24",
+   "method": "By name and place, read twice, the second time blind. On the live map since 2026-12-24 (corrected copy)"
+  },
+  {
+   "run": "Barnbacke",
+   "way": 1543066351,
+   "from": 1,
+   "to": 0,
+   "source": "the resort's own 2023 piste map with its printed run list (borgafjallbackarna.se)",
+   "date": "2026-12-24",
+   "method": "By name and place, read twice, the second time blind. On the live map since 2026-12-24 (corrected copy)"
+  },
+  {
+   "run": "Äventyrspist",
+   "way": 1543322814,
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own 2023 piste map with its printed run list (borgafjallbackarna.se)",
+   "date": "2026-12-24",
+   "method": "By name and place, read twice, the second time blind. On the live map since 2026-12-24 (corrected copy)"
+  }
+ ],
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map (borgafjallbackarna.se, Pistkarta_Borgafjall_2023, read 2026-12-26); every level is the same. Not on ours: the ski routes 1 to 10. No rescue number found"
 }

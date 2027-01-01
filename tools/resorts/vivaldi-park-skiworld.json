@@ -40,5 +40,45 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "drop_ways": {
+  "996683268": "Rock: not operated since the 2024/25 season, says the resort's own slope list (www.sonohotelsresorts.com/skiboard/aboutus, read 24 Dec 2026)",
+  "1427700386": "the lift of the slope Rock: not operated since the 2024/25 season, says the resort's own slope list (www.sonohotelsresorts.com/skiboard/aboutus, read 24 Dec 2026)"
+ },
+ "way_names": {
+  "996683277": "Ballad",
+  "996685261": "Ballad",
+  "1427700383": "Gondola",
+  "1427700387": "Techno",
+  "1427700392": "Jazz",
+  "1427700388": "Hip-hop 2",
+  "1427700389": "Hip-hop 1",
+  "1427700390": "Ballad 1",
+  "1427700391": "Ballad 2"
+ },
+ "way_names_note": "lifts by their lengths and place, runs by the map: the resort's page of slopes and lifts (www.sonohotelsresorts.com/skiboard/aboutus) and its guide map 2026 (www.sonohotelsresorts.com/skiboard/guidemap), both, read 2026-12-27",
+ "way_tags": {
+  "1427700383": {
+   "aerialway:occupancy": "8"
+  },
+  "1427700387": {
+   "aerialway:occupancy": "8"
+  },
+  "1427700392": {
+   "aerialway:occupancy": "6"
+  },
+  "1427700388": {
+   "aerialway:occupancy": "4"
+  },
+  "1427700389": {
+   "aerialway:occupancy": "4"
+  },
+  "1427700390": {
+   "aerialway:occupancy": "4"
+  },
+  "1427700391": {
+   "aerialway:occupancy": "4"
+  }
+ },
+ "way_tags_note": "seats: the resort's page of slopes and lifts (www.sonohotelsresorts.com/skiboard/aboutus) and its guide map 2026 (www.sonohotelsresorts.com/skiboard/guidemap), both, read 2026-12-27"
 }

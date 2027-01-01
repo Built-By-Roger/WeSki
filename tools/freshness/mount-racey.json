@@ -2,18 +2,18 @@
  "id": "mount-racey",
  "name": "Mount Racey",
  "trail_map": {
-  "season": null,
-  "year": null,
-  "source": "mount-racey trail map (skimap.org), labels read by hand; Japanese scheme",
-  "url": null,
+  "season": "2025-26",
+  "year": 2025,
+  "source": "guide map 2025 and course list",
+  "url": "https://yubari-resort.co.jp/gm_c_guide/",
   "skimap_area": "1291",
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-27"
  },
  "feed": [],
  "ratings": {
-  "source": "mount-racey trail map (skimap.org), labels read by hand; Japanese scheme",
-  "fetched": "2026-12-15"
+  "source": "the resort's own guide map and course list (yubari-resort.co.jp/gm_c_guide/)",
+  "fetched": "2026-12-26"
  },
  "osm": {
   "built": "2026-12-13"
@@ -22,12 +22,12 @@
   "source": "GSI Japan 5 m DEM (other 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-28",
   "source": "gsi"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-27",
+  "note": "Full check (#837): no change. See tools/bulk/full-checks-world-6.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

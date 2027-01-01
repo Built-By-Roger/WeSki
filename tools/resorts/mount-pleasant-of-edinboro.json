@@ -38,5 +38,21 @@
  ],
  "isolated_notes": {
   "Tube Tow": "rule: tubing or sledding lift"
- }
+ },
+ "way_names": {
+  "736254644": "Upper Quaker",
+  "1024906834": "Lower Quaker",
+  "1024906835": "The Meadow",
+  "1125907295": "Lexington Glade",
+  "1125907289": "T-Bar Line",
+  "1024906833": "Morris Pass",
+  "1125907288": "Morris Pass",
+  "1125907286": "Poma J-Bar",
+  "1125907284": "Carpet"
+ },
+ "way_names_note": "as printed on the resort's own trail map (www.skimountpleasant.com/about/trails, file draft-trail-map-6-22, read 2026-12-26)",
+ "one_way_lifts": [
+  "Highlander Triple"
+ ],
+ "one_way_lifts_note": "OpenStreetMap has the chair as two-way; no page of the resort says that people ride down (trail map and run table, read 2026-12-26)"
 }

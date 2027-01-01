@@ -37,7 +37,6 @@ No place that could be reached before is lost on any of them.
 | Mountain | Lift | Routes | What is missing |
 |---|---|---|---|
 | Puy-Saint-Vincent | TSF Bruyères (320328225) | 160 of 1,236 | the only map found is an interactive app |
-| Formiguères | Calmazeille (87938102) | 19 of 259 | no trail map found on the resort's site |
 | Vars | Chabrières V4 | 52 of 1,265 | the map pictures are on a host that refuses us |
 | Les Deux Alpes | Champamé | 27 of 1,340 | the resort's site refuses us |
 | Le Sauze | 3 Mélèzes | 12 of 716 | second source |
@@ -50,9 +49,8 @@ No place that could be reached before is lost on any of them.
 
 Not ridden by any route tried, or not counted, also one source only: Les Deux Alpes Muretouse (0), Alpette and Gentianes;
 Puy-Saint-Vincent Puy and Exercice 1400; Roccaraso Baby Orsetto; Bad Kleinkirchheim Hirschsprunglift; Les Contamines
-Télébaby; Mijoux Mont-Rond; Les Sybelles Rogemont; Sudelfeld Oswaldlift; Tignes Snow Park; Brentonico Ancora (67883209);
-La Féclaz Gust (205417829); Kranjska Gora Slatna (451561255); Hakuba Happo-One Jumping Stadium Chair (820099808, a
-ski-jump stadium); Obersaxen practice lifts; Espace Cambre d'Aze (five lifts); White Pine Wrangler Rope Tow; Horseshoe C1;
+Télébaby; Mijoux Mont-Rond; Les Sybelles Rogemont; Sudelfeld Oswaldlift; Tignes Snow Park;
+La Féclaz Gust (205417829); Obersaxen practice lifts; White Pine Wrangler Rope Tow; Horseshoe C1;
 Homewood Madden (row 426 of `rebuild-queue.md`).
 
 ## Checked on the resort's own map: they exist
@@ -80,3 +78,24 @@ Poma, Vail Black Forest, Okemo The Pull, Grindelwald Pfingstegg.
 
 Roccaraso's gondola B2 Vallone - Crete Rosse is on the resort's list and map but seems missing from ours: row 445 of
 `rebuild-queue.md`.
+
+## Second look, mountains a to l (2026-12-24)
+
+234 mountains with a lift list, 3,821 lifts. Neither on the resort's own lift list nor on its own map, so hidden in its
+`tools/resorts/<id>.json` (`drop_ways`):
+
+| Mountain | Lift | With it | Trips lost |
+|---|---|---|---|
+| Brentonico (`brentonico`) | drag Ancora (67883209), 920 m | a walk of 97 m, flat, from the pass to Diretta Bucaneve: the drag was our only way on from there. At a rebuild `links` makes it 139 m, from the unnamed piece at the pass (tried in a build made from our own map, not from a fresh extract) | 0 |
+| Homewood (`homewood`) | Happy Platter (258140910), 155 m, and Alpine Platter (258140911), 166 m | nothing | 0 |
+| Hakuba Happo-One (`hakuba-happo-one`) | chair of the ski-jump stadium (820099808), 198 m | nothing | 0 |
+| Kranjska Gora (`kranjska-gora`) | drag Slatna (451561255), 234 m | its two slopes, 451561254 and 451561256, reached by nothing else | only those to and from the lift itself |
+
+They exist after all: Formiguères Calmazeille (on the bulletin again on 2026-12-24); Espace Cambre d'Aze, every lift over
+100 m is on the 2026-27 map (our "Sapinière" is printed "Orée"); Les Sybelles Rogemont is named by a ski guide as running in
+2025-26 and stays.
+
+Still one source: La Féclaz Gust (not on the map, no lift list found); Bad Kleinkirchheim Hirschsprunglift (not on the list, the
+map is from Intermaps); Les Contamines Télébaby (the bulletin's host refuses us by name, the site closes its PDFs); China Peak
+Firebowl (the map is on a host that refuses us); Le Sauze 3 Mélèzes (no map found); Janské Lázně Lučiny and Černá bouda (list
+and map are one file).

@@ -12,9 +12,46 @@
   "Могул": 4,
   "Объездная": 2,
   "Пологая": 1,
-  "Президенская": 4,
-  "Учебный склон": 0
+  "Учебный склон": 0,
+  "Президентская": 4,
+  "Сноупарк": 4,
+  "Западная": 1
  },
  "scheme": "colour",
- "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (sobolinaya.ru is an empty unfinished page, sobolinaya.com and www.baikalski.ru do not answer); the ratings stay as they are"
+ "source_check": "2026-12-27: compared with the resort's own site baikalski.net (list of runs, list of lifts and 2026 map): every other level agrees",
+ "way_ratings": {
+  "1471091060": 1,
+  "449058988": 4,
+  "146493426": 1
+ },
+ "way_ratings_note": "2026-12-27: from the resort's 2026 map (baikalski.net/wp-content/uploads/2026/02/2000h1200-infoczentr.png) and its list (baikalski.net/skating/tracks/). 1471091060 is 3 Западная, blue on the map and средней сложности in the list; steepest 30 m 14 degrees; a second AI reader read it blue too. 449058988 is 14 Сноупарк, with the dot of the routes for off-piste descents. 146493426 is a branch of 10 Пологая, blue.",
+ "changes": [
+  {
+   "run": "Западная",
+   "way": "1471091060",
+   "from": 2,
+   "to": 1,
+   "source": "resort's 2026 map and list (baikalski.net)",
+   "date": "2026-12-27",
+   "method": "two readings of the map, and the list"
+  },
+  {
+   "run": "Сноупарк",
+   "way": "449058988",
+   "from": 3,
+   "to": 4,
+   "source": "resort's 2026 map (baikalski.net)",
+   "date": "2026-12-27",
+   "method": "two readings of the map"
+  },
+  {
+   "run": "Выкат на БКД-6",
+   "way": "146493426",
+   "from": 0,
+   "to": 1,
+   "source": "resort's 2026 map and list (baikalski.net)",
+   "date": "2026-12-27",
+   "method": "two readings of the map, and the list"
+  }
+ ]
 }

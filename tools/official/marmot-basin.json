@@ -143,5 +143,9 @@
    "method": "shared stretch"
   }
  ],
- "runs_note": "Checked 2026-12-22 against the 2025 map. Spillway, Lift Line and Dromedary are black at the top and green near the base under the same number; Tranquilizer and Basin Run are blue above and green below. Each keeps its harder rating over its whole length."
+ "runs_note": "Checked 2026-12-22 against the 2025 map. Spillway, Lift Line and Dromedary are black at the top and green near the base under the same number; Tranquilizer and Basin Run are blue above and green below. Each keeps its harder rating over its whole length.",
+ "full_check": "2026-12-25: the 2025-26 trail map and the status list with its levels read: every run agrees, or ours is harder on purpose (Spillway, Lift Line, Dromedary black; Tranquilizer and Basin Run blue). Marmot 1 to 3, Saddle Left and Right and Kelttl are the double black Marmot Cirque of the resort's expert terrain page. Listed and not drawn: Diamond Glades, Grizzly Glades, Headwall, Little Chicago, Marmot Run, Power Line, South Glades, T-Bar Ridge, The Dell, Triple Access.",
+ "lifts_explained": {
+  "Magic Carpet": "on the resort's lift list (open 2026-12-25); not on our map, its line is not known from a source we may use"
+ }
 }

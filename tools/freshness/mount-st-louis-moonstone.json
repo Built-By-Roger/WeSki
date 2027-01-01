@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-25",
+  "note": "#837: levels, joins, lifts; levels against the stored list, joins and lifts, nothing changed; the resort's site answers us with a refusal, so nothing newer was read; no patrol number: site not readable"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

@@ -35,5 +35,10 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "278011079": "第1リフト",
+  "278011080": "第4リフト"
+ },
+ "lift_names_source": "the resort's course map with lift names and lengths (yawata191.com), read 2026-12-24; the twins 第2リフト and 第3リフト are not told apart"
 }

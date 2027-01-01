@@ -29,6 +29,62 @@
   "skimap": "1667",
   "web": "2in1.jp"
  },
+ "way_pts": {
+  "454290397": {
+   "pts": [
+    [138.263306, 36.091446],
+    [138.264041, 36.091672],
+    [138.264566, 36.091998],
+    [138.264666, 36.092101],
+    [138.26474, 36.092226],
+    [138.26475, 36.092268],
+    [138.264704, 36.092582],
+    [138.264622, 36.092777],
+    [138.26453, 36.092934],
+    [138.264457, 36.093104],
+    [138.264428, 36.093228],
+    [138.264349, 36.093688],
+    [138.264367, 36.093881],
+    [138.264164, 36.094255]
+   ],
+   "len": 395,
+   "why": "Photo of the national map agency (GSI), 2013, looked at 2026-12-27: moved up to 17 m into its lane."
+  },
+  "454290396": {
+   "pts": [
+    [138.264566, 36.091998],
+    [138.265029, 36.092158],
+    [138.265242, 36.092298],
+    [138.265316, 36.092385],
+    [138.265355, 36.092449],
+    [138.265368, 36.092598],
+    [138.265355, 36.092744],
+    [138.265406, 36.092899],
+    [138.265471, 36.092984],
+    [138.26549, 36.093195],
+    [138.265575, 36.093519],
+    [138.265177, 36.094226],
+    [138.264969, 36.094432]
+   ],
+   "len": 331,
+   "why": "Photo of the national map agency (GSI), 2013, looked at 2026-12-27: moved up to 18 m into its lane; the lower part through scattered trees is unchanged."
+  },
+  "1568250067": {
+   "pts": [
+    [138.256478, 36.094658],
+    [138.256049, 36.094945],
+    [138.25569, 36.094984],
+    [138.255477, 36.095046],
+    [138.255134, 36.095247],
+    [138.254699, 36.095416],
+    [138.254567, 36.095498],
+    [138.254498, 36.095588],
+    [138.254518, 36.095719]
+   ],
+   "len": 213,
+   "why": "GSI photo 2013: the line lay on the tree edge, up to about 7 m inside it. Written exception (the controller, 2026-12-27): the check refuses this line, because the lane is brown and shaded and the photo score stays 0.00 (0.00 before, 0.00 after); seen enlarged it is one continuous cut 20 to 24 m wide, no other shown run lies on it, and the steepest 30 m goes from 20 to 17 degrees (tools/bulk/aerial-check-japan-10.md)"
+  }
+ },
  "area_name": "白樺2in1スキー場",
  "area_buffer": 300,
  "terrain_source": "GSI Japan 5 m DEM (other 100%)",

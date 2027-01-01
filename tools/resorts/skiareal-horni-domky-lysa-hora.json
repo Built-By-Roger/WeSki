@@ -43,5 +43,11 @@
  ],
  "isolated_notes": {
   "Surface lift": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "way_names": {
+  "908912922": "4",
+  "987711479": "4",
+  "908965928": "5"
+ },
+ "way_names_note": "by number on the resort's piste map 2025-26 (rokytnice.nhr.cz, Rokytnice_mapa_25-26.jpg, read 2026-12-26); two readings, the second blind, agree"
 }

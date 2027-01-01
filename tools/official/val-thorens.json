@@ -1,5 +1,5 @@
 {
- "source": "Val Thorens piste map (les3vallees.com, plan-val-thorens.pdf), line colours read by hand; the Orelle side is not on this map; Orelle side from the Orelle piste map (les3vallees.com/media/download/plan-orelle.pdf), line colours read by hand (Combe Rosaël is printed without 'de')",
+ "source": "Val Thorens piste map (les3vallees.com, plan-val-thorens.pdf), line colours read by hand; the Orelle side is not on this map; Orelle side from the Orelle piste map (les3vallees.com/media/download/plan-orelle.pdf), line colours read by hand (Combe Rosaël is printed without 'de'); both plans are linked on https://www.les3vallees.com/fr/guide/le-plus-grand-domaine-skiable-du-monde/plan-du-domaine-skiable (the joint site of the Three Valleys)",
  "fetched": "2026-11-18",
  "scheme": "colour",
  "runs": {
@@ -22,7 +22,7 @@
   "Cairn": 1,
   "Campagnols": 0,
   "Cascades": 3,
-  "Chalets": 0,
+  "Chalets": 1,
   "Chamois": 1,
   "Chardons": 2,
   "Chasse": 2,
@@ -38,7 +38,7 @@
   "Cristaux": 3,
   "Croissant": 2,
   "Cumin": 1,
-  "Dalles": 0,
+  "Dalles": 1,
   "Espace Junior": 0,
   "Face Nord": 1,
   "Falaise": 2,
@@ -109,5 +109,77 @@
   "Thorens",
   "Télécabine d'Orelle"
  ],
- "lifts_source": "Les 3 Vallées live lift status (www.les3vallees.com/en/live/lifts-and-trails-opening), section 'Val Thorens - Orelle', the 29 lifts as printed (the page lists '3 Vallées' twice, a funitel and a chair), fetched 2026-11-23"
+ "lifts_source": "Les 3 Vallées live lift status (www.les3vallees.com/en/live/lifts-and-trails-opening), section 'Val Thorens - Orelle', the 29 lifts as printed (the page lists '3 Vallées' twice, a funitel and a chair), fetched 2026-11-23",
+ "confirm": {
+  "way 29419570": "4 Vents, red: on the 3 Vallées live list (les3vallees.com), read 2026-12-24. Our rating stays.",
+  "way 92165420": "Alpage Haut and Bas, red: on the 3 Vallées live list (les3vallees.com), read 2026-12-24. Our rating stays.",
+  "way 94334328": "Alpage Haut and Bas, red: on the 3 Vallées live list (les3vallees.com), read 2026-12-24. Our rating stays.",
+  "way 44421157": "Bd Lance, red: on the 3 Vallées live list (les3vallees.com), read 2026-12-24. Our rating stays.",
+  "way 98946672": "Bd Lance, red: on the 3 Vallées live list (les3vallees.com), read 2026-12-24. Our rating stays.",
+  "way 104717498": "Mont de la Chambre, blue: on the 3 Vallées live list (les3vallees.com), read 2026-12-24. Our rating stays.",
+  "way 1349553276": "Tourbière, green: on the 3 Vallées live list (les3vallees.com), read 2026-12-24. Our rating stays.",
+  "way 1454781090": "Tourbière, green: on the 3 Vallées live list (les3vallees.com), read 2026-12-24. Our rating stays.",
+  "way 99075720": "Musaraigne, green: on the 3 Vallées live list (les3vallees.com), read 2026-12-24. Our rating stays.",
+  "way 202995145": "Accès UCPA, blue: on the 3 Vallées live list (les3vallees.com), read 2026-12-24. Our rating stays.",
+  "way 329967630": "Accès UCPA, blue: on the 3 Vallées live list (les3vallees.com), read 2026-12-24. Green on ours, corrected.",
+  "way 22868336": "Bd Goitschel, blue: on the 3 Vallées live list (les3vallees.com), read 2026-12-24. Our rating stays.",
+  "way 100071336": "Retour Sud, blue: on the 3 Vallées live list (les3vallees.com), read 2026-12-24. Our rating stays.",
+  "way 102013106": "Stade Yannick Richard, black: on the 3 Vallées live list (les3vallees.com), read 2026-12-24. Our rating stays."
+ },
+ "way_ratings": {
+  "329967630": 1,
+  "47586797": 1
+ },
+ "way_ratings_note": "329967630 Accès UCPA: blue on the 3 Vallées live list (read 2026-12-24), green on ours; same level. 47586797: the blue line from the 3 Vallées, Pionniers and Plein Sud stations into Plein Sud. Chalets and Dalles were read green by hand in November; both the live list and the map plan-val-thorens.pdf (looked at again 2026-12-24) have them blue.",
+ "changes": [
+  {
+   "run": "Plein Sud",
+   "way": "47586797",
+   "from": 1,
+   "to": 1,
+   "source": "Val Thorens piste map (les3vallees.com, plan-val-thorens.pdf), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
+  },
+  {
+   "run": "Chalets",
+   "way": "27587219",
+   "from": 0,
+   "to": 1,
+   "source": "the 3 Vallées live list (www.les3vallees.com, live, ouverture des pistes), read 2026-12-24: blue; the resort's map plan-val-thorens.pdf draws it blue",
+   "date": "2026-12-24",
+   "method": "by name and place"
+  },
+  {
+   "run": "Dalles",
+   "way": "104720148",
+   "from": 0,
+   "to": 1,
+   "source": "the 3 Vallées live list (www.les3vallees.com, live, ouverture des pistes), read 2026-12-24: blue; the resort's map plan-val-thorens.pdf draws it blue",
+   "date": "2026-12-24",
+   "method": "by name and place"
+  },
+  {
+   "run": "Accès UCPA",
+   "way": "329967630",
+   "from": 0,
+   "to": 1,
+   "source": "the 3 Vallées live list (www.les3vallees.com, live, ouverture des pistes), read 2026-12-24: blue",
+   "date": "2026-12-24",
+   "method": "by name and place"
+  },
+  {
+   "run": "Peyron",
+   "way": "31091965",
+   "from": 2,
+   "to": 1,
+   "source": "the 3 Vallées live list (www.les3vallees.com, live, ouverture des pistes), read 2026-12-24: blue; the Orelle map plan-orelle.pdf draws it blue",
+   "date": "2026-12-24",
+   "method": "by name and place"
+  }
+ ],
+ "unconfirmed": {
+  "104717496": "Plan du Bouquet: on neither the Val Thorens map nor the 3 Vallées live list (602 names), read 2026-12-24"
+ },
+ "list_check": "2026-12-24: every shown run compared by colour with the piste status on www.les3vallees.com (98 runs): every run found on both has the same colour."
 }

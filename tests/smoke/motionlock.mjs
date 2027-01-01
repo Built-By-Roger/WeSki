@@ -98,6 +98,7 @@ try {
   });
   const [lat0, lon0] = await page.evaluate((p) => globalThis.window.skiwithme.geo.toLatLon(p[0], p[1]), run);
   await context.setGeolocation({ latitude: lat0, longitude: lon0, accuracy: 5 });
+  await page.locator('#fab-fold').click();   // the map buttons start folded
   await page.locator('#fabs [data-act="locate"]').click();
   await until(page, 'the first position to reach the app', () => globalThis.window.skiwithme.me);
 

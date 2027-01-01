@@ -155,5 +155,9 @@
   "Tussi",
   "Valleheisen"
  ],
- "lifts_source": "SkiStar's lift status list for Trysil, the same four area pages, 2026-12-22 (names in our map's spelling where they differ: Hygglo and Hygglo 2 are OpenStreetMap's two Hyggloheisene lines, Tolver´n is S4 Tolver'n)"
+ "lifts_source": "SkiStar's lift status list for Trysil, the same four area pages, 2026-12-22 (names in our map's spelling where they differ: Hygglo and Hygglo 2 are OpenStreetMap's two Hyggloheisene lines, Tolver´n is S4 Tolver'n)",
+ "unconfirmed": {
+  "1424869679": "not on the resort's slope list (www.skistar.com); 1424869679 is a transport trail (2026-12-24)",
+  "55097614": "not on the resort's slope list (www.skistar.com); 1424869679 is a transport trail (2026-12-24)"
+ }
 }

@@ -8,7 +8,7 @@ import { CSP, SECURITY_HEADERS } from '../../worker/headers.js';
  *  usage pages, map help, App Store and Google Play purchases) stays off. */
 const OWN = [
   /^\/api\/(config|me|consent|trial|crew|settings)$/, /^\/api\/auth\/[a-z-]+(\/[a-z-]+)?$/, /^\/api\/account\/delete$/, /^\/api\/pass\/upgrade$/,
-  /^\/api\/paddle\/webhook$/, /^\/api\/groups(\/|$)/, /^\/api\/family(\/|$)/,
+  /^\/api\/paddle\/webhook$/, /^\/api\/groups(\/|$)/, /^\/api\/family(\/|$)/, /^\/api\/strava\//,
 ];
 export const ownRoute = (path) => OWN.some((re) => re.test(path));
 
@@ -37,7 +37,8 @@ export function testEnv(env) {
     APPLE_SIGNIN_KEY: env.APPLE_SIGNIN_KEY, GOOGLE_WEB_CLIENT_ID: env.GOOGLE_WEB_CLIENT_ID, GOOGLE_IOS_CLIENT_ID: env.GOOGLE_IOS_CLIENT_ID,
     SIGNIN_ONLY: list,
   };
-  return { ACCOUNTS: env.ACCOUNTS, GROUPS: env.GROUPS, RESORTLOG: env.RESORTLOG, IP_SALT: env.IP_SALT, PAYWALL: 'on', ...signin, ...mail, ...sandboxPaddle(env) };
+  return { ACCOUNTS: env.ACCOUNTS, GROUPS: env.GROUPS, RESORTLOG: env.RESORTLOG, IP_SALT: env.IP_SALT, PAYWALL: 'on',
+    STRAVA_CLIENT_ID: env.STRAVA_CLIENT_ID, STRAVA_CLIENT_SECRET: env.STRAVA_CLIENT_SECRET, ...signin, ...mail, ...sandboxPaddle(env) };
 }
 
 /**
@@ -47,8 +48,8 @@ export function testEnv(env) {
  * sources measured).
  */
 export const weatherEnv = (env) => ({ RESORTLOG: env.RESORTLOG, IP_SALT: env.IP_SALT, ASSETS: env.ASSETS, MAPS: env.MAPS, MODELS_PREFIX: 'preview/forecast/models', SNOW_PREFIX: 'preview/forecast/snow' });
-// lift and run status (#656) too: it only reads the resort's public feed, so the branch's own code can answer it
-export const weatherRoute = (method, path) => method === 'GET' && (path === '/api/weather' || /^\/api\/(history|lift-status)\/[a-z0-9-]{1,40}$/.test(path));
+// lift and run status (#656) and the avalanche level (#1055) too: they only read public feeds, so the branch's own code can answer
+export const weatherRoute = (method, path) => method === 'GET' && (path === '/api/weather' || /^\/api\/(history|lift-status|avalanche|snowmap)\/[a-z0-9-]{1,40}$/.test(path));
 
 /** The same for the stores themselves, without email: a report about a group member would go to our real inbox. */
 export const storeEnv = (env) => ({ ...testEnv(env), RESEND_API_KEY: undefined, BREVO_API_KEY: undefined, MAIL_FROM: undefined });

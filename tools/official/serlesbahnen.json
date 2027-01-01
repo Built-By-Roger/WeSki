@@ -12,5 +12,7 @@
   "Kinderland": 1
  },
  "blue_black": [],
- "notes": "The resort has renumbered its runs (now 1 Waldrasteck, 2 Talabfahrt, 7 Kinderland; OpenStreetMap still has 1 Talabfahrt, 2 Waldrasteck, 6 Kinderland), so runs are matched by name only, never by number. 6 Lärchenschuss is on the list but not on the map yet."
+ "notes": "The resort has renumbered its runs: 1 Waldrasteck, 2 Talabfahrt, 6 Lärchenschuss, 7 Kinderland. Our map has the new numbers since 2026-12-26; OpenStreetMap still has the old ones",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 1, 2 and 6 as named here, all sure; every colour as on ours",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own list and winter panorama of 2026/27 (www.stubai.at, serlesbahnen_winter_2026_27.pdf, read 2026-12-26); every level is the same or harder on ours. Not on ours: 7 Kinderland with its lift. No rescue number found"
 }

@@ -38,5 +38,44 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "way_names": {
+  "1117075295": "Grøneløypa",
+  "1117075294": "Skareløypa",
+  "1117075292": "Raudeløypa",
+  "1117075288": "Alpinisten",
+  "1117075285": "Familieløypa",
+  "1117075283": "Familieløypa",
+  "1117075279": "Familieløypa",
+  "1117075280": "Familieløypa",
+  "1117075282": "Familieløypa",
+  "1117075286": "Familieløypa",
+  "1117075293": "Kuffertløypa",
+  "1117075289": "Kuffertløypa",
+  "1117075278": "Skitreffen",
+  "461126975": "Skitreffen",
+  "1117075275": "Mini alpinisten",
+  "1117075277": "Snøkvit",
+  "319728903": "Roaldsvegen",
+  "1117075258": "Roaldsvegen",
+  "1117075260": "Roaldsvegen",
+  "1117075272": "Fallet",
+  "1117075265": "Fallet",
+  "1117075256": "Fallet",
+  "1117075262": "Stien",
+  "1117075267": "World Cup Løypa",
+  "1117075268": "Meraftaløypa øvre"
+ },
+ "split_ways_note": "1117075269: 14 Turisten down to where 10 Meraftaløypa øvre joins it, then 11 Meraftaløypa nedre, both green; two readings, the second blind, agree",
+ "way_names_note": "on the resort's own map with its typed run list (www.strandafjellet.no, Løypekart_okt2021_2.jpg, read 2026-12-26); two readings, the second blind, agree",
+ "split_ways": {
+  "1117075269": [
+   [
+    6.865887,
+    62.305927
+   ],
+   "Turisten",
+   "Meraftaløypa nedre"
+  ]
  }
 }

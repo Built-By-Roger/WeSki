@@ -4,11 +4,11 @@
  "trail_map": {
   "season": null,
   "year": null,
-  "source": "Shiga Kogen lift association course data (the Shiga Kogen Navigator on shigakogen-ski.or.jp/lift/kumanoyu/, skg.jcld.jp/api/system.shigakogen/lift.json: 16 courses with level 1 to 3). Japanese scheme: beginner green, intermediate red, advanced black.",
-  "url": null,
+  "source": "the resort's own course map (2022, linked now)",
+  "url": "https://www.kumanoyu.co.jp/lift/f-index/map.pdf",
   "skimap_area": "1662",
   "skimap_map": null,
-  "read_on": "2026-12-17"
+  "read_on": "2026-12-27"
  },
  "feed": [],
  "ratings": {
@@ -22,12 +22,12 @@
   "source": "GSI Japan 5 m DEM (other 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-27",
   "source": "gsi"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-27",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-world-2.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

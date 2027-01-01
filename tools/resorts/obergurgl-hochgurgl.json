@@ -69,5 +69,15 @@
    ""
   ]
  },
- "split_ways_note": "Way 508236939 is black 11 for its first 209 m and blue 10a after it (the resort's winter 2026/27 piste map, read 2026-12-22)"
+ "split_ways_note": "Way 508236939 is black 11 for its first 209 m and blue 10a after it (the resort's winter 2026/27 piste map, read 2026-12-22)",
+ "lift_unloading": {
+  "348442296": {
+   "at": [
+    11.063613,
+    46.886497
+   ],
+   "end": true,
+   "why": "its only onward run (run 445888655) starts on the lift's line 58 m before the end wheel; read from the lines only, not from the resort's map"
+  }
+ }
 }

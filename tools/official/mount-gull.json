@@ -1,17 +1,19 @@
 {
- "source": "Mount Ski Gull trail map 2026",
- "fetched": "2026-12-14",
+ "source": "the resort's own trail map poster (www.mountskigull.com, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Breezy": 1,
   "Bunny Hill": 0,
-  "Cragun's Cutoff": 2,
-  "Iven's": 1,
-  "Kavanaugh's": 2,
-  "Madden's": 2,
+  "Craguns Cutoff": 2,
+  "Ivens": 1,
+  "Kavanaughs": 2,
+  "Maddens Chute": 2,
   "Nisswa": 2,
   "Paul Bunyan": 2,
-  "Quarterback": 1,
+  "Quarterdeck": 1,
   "Super 8": 0
  },
- "blue_black": []
+ "blue_black": [],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and every level the same",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the map; every level is the same. The surface lift 1318140689 is not printed and keeps showing. The top of our Breezy (blue) lies on the foot of Craguns Cutoff (black) there. Printed there and not on ours: Channel Inn (black), the parks Jacks Jumps, Terrain Park and Pump Track, and the upper High Speed Tow Rope"
 }

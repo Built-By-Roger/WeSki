@@ -1,0 +1,38 @@
+{
+ "source": "the resort's typed list of pistes with colours (www.fassa.com, Catinaccio), read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {
+  "Tomba": 3,
+  "Cigolade": 1,
+  "Prà Martin": 2,
+  "Campo Scuola Ciampedie": 1,
+  "Ciampedie - Pian Pecei": 1,
+  "Vajolet 2": 1,
+  "Vajolet 1": 1
+ },
+ "way_ratings": {
+  "208093057": 2,
+  "839380273": 2,
+  "904659816": 2
+ },
+ "way_ratings_note": "Thöni red, Tomba black, Cigolade, Vajolet 1 and 2, Ciampedie - Pian Pecei and Campo Scuola blue, Prà Martin red, by name on the list. 904659816 is the straight one of the two branches above the valley station of the cable car: the map draws both branches red and the list calls Thöni red, so it is red (it was kept black on 2026-12-24, before the map was read). 1025917606 and 1105216980 are short blue links on the map",
+ "changes": [
+  {
+   "run": "Thöni",
+   "way": "904659816",
+   "from": 3,
+   "to": 2,
+   "source": "the resort's list (Thöni, red) and the ski map of the Val di Fassa winter 2026-27 (www.fassa.com, area Catinaccio, read 2026-12-26): both branches red",
+   "date": "2026-12-26",
+   "method": "by its unique name and by the line on the map; read twice, the second time blind; steepest 30 m: 26 degrees",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 208093057 and 904659816 are the two branches at the valley station of the cable car 211, both red, sure",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the ski map of the Val di Fassa winter 2026-27 (www.fassa.com, area Catinaccio, read 2026-12-26); every other level is the same. The straight lower branch of Thöni was black and is red. Everything on the map is on ours. No rescue number found"
+}

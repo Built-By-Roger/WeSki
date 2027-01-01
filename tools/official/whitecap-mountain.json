@@ -65,5 +65,6 @@
  "lifts_explained": {
   "Tow Rope (1)": "rope tow by Mountain Meadows at the base on the trail map; OpenStreetMap has no lift there (checked 2026-12-22 on the live map), so it is not drawn"
  },
- "runs_note": "Hand check 2026-12-22: St. George, Dagger, Star-Dust, Southern Cross and The Dragon (the South Pole glades) are drawn on the map with a double black line, as the map draws its hardest runs (single black: Balzano, Kitzbuhel and others); OpenStreetMap rates them double black too. Four OpenStreetMap spellings are matched to the list (same ratings). Ore Chute, Schatzy's Way and South Pole Slide are in OpenStreetMap but not on the 2022 map; they keep OpenStreetMap's ratings (double black, blue, green), marked a guess, and are not hidden on one source."
+ "runs_note": "Hand check 2026-12-22: St. George, Dagger, Star-Dust, Southern Cross and The Dragon (the South Pole glades) are drawn on the map with a double black line, as the map draws its hardest runs (single black: Balzano, Kitzbuhel and others); OpenStreetMap rates them double black too. Four OpenStreetMap spellings are matched to the list (same ratings). Ore Chute, Schatzy's Way and South Pole Slide are in OpenStreetMap but not on the 2022 map; they keep OpenStreetMap's ratings (double black, blue, green), marked a guess, and are not hidden on one source.",
+ "list_check": "2026-12-24: every shown run compared with the resort's snow report (whitecapresort.com/winter/snow-report, 46 runs with levels): every run found on both has the same level."
 }

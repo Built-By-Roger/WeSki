@@ -30,9 +30,43 @@
    "to": 2,
    "source": "Hakuba Cortina and Norikura's current common map, as published by Hakuba Valley (www.hakubavalley.com, English map of December 2025, read by eye 2026-12-23)",
    "date": "2026-12-23"
+  },
+  {
+   "run": "Mt. Hieda Course 2",
+   "way": "454962216",
+   "from": "black",
+   "to": "expert",
+   "source": "Hakuba Cortina and Norikura's current common map, as published by Hakuba Valley (www.hakubavalley.com, file uploaded November 2025), read by eye 2026-12-26",
+   "date": "2026-12-26"
+  },
+  {
+   "run": "Mt. Hieda Course 3",
+   "way": "546853564",
+   "from": "black",
+   "to": "expert",
+   "source": "Hakuba Cortina and Norikura's current common map, as published by Hakuba Valley (www.hakubavalley.com, file uploaded November 2025), read by eye 2026-12-26",
+   "date": "2026-12-26"
+  },
+  {
+   "run": "Mt. Hieda Ridge Course",
+   "way": "454962217",
+   "from": "black",
+   "to": "expert",
+   "source": "Hakuba Cortina and Norikura's current common map, as published by Hakuba Valley (www.hakubavalley.com, file uploaded November 2025), read by eye 2026-12-26",
+   "date": "2026-12-26"
   }
  ],
  "notes": [
-  "2026-12-23 easier on the resort's map than here, kept: Warabidaira Slope (dotted green, beginner to intermediate; here black), Snake Course (dotted green, then green; here red). The Giant Course is drawn as an ultimate course (double diamond)."
- ]
+  "2026-12-23 easier on the resort's map than here, kept: Warabidaira Slope (dotted green, beginner to intermediate; here black), Snake Course (dotted green, then green; here red). The Giant Course is drawn as an ultimate course (double diamond).",
+  "2026-12-26: 1453336419 was read again by place, by us and by a blind second AI reader: it is the branch of Ipponmatsu to the foot of lift 6, dotted green on the map; it stays red, the harder."
+ ],
+ "way_levels": {
+  "454962216": 3,
+  "546853564": 3,
+  "454962217": 3
+ },
+ "way_levels_note": "2026-12-26: Hakuba Cortina and Norikura's current common map, as published by Hakuba Valley (www.hakubavalley.com, file uploaded November 2025), read by eye 2026-12-26, gives Mt. Hieda Course 2, Course 3 and the Ridge Course the expert sign (black with diamonds, the same as the Giant Course); they were plain black on ours. A blind second AI reader found the same on all three.",
+ "unconfirmed": {
+  "1453336420": "569 m, green, no name: the resort gives it no rating of its own and does not clearly draw it (2026-12-26)"
+ }
 }

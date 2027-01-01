@@ -1,0 +1,32 @@
+{
+ "source": "the resort's typed list of pistes with levels and its winter map 2026/27 on skipark.sk, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {
+  "Výhliadková": 2,
+  "Majstrovská": 3,
+  "Malá Mulda": 2,
+  "Hlavná - Malinô Brdo": 2,
+  "Pretekárska": 2
+ },
+ "way_ratings": {
+  "302353418": 1,
+  "321514426": 2,
+  "321514432": 2,
+  "302353414": 2,
+  "321514427": 3,
+  "321514430": 1,
+  "321514431": 1,
+  "538698153": 1,
+  "538698154": 1,
+  "538698155": 1,
+  "559825070": 1,
+  "1575912006": 1,
+  "1575912007": 1,
+  "538698156": 1
+ },
+ "way_ratings_note": "Hlavná (1a, 1b), Výhliadková (2), Malá Mulda (3), Majstrovská (4), Vlkolínska (5) and Pretekárska (6) as on live; 7 to 9 are the blue children's runs. The last part of 1b before the base is blue on the map, red on live: the harder kept. Vlkolínska is red above and black below on the map, as on live. 1575912008 is the freeride zone: not read.",
+ "changes": [],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: B is 48497088, C 49365536 and D 302353417, sure; the children's runs 7, 8 and 9 are probably 1575912007, 321514431 and 1575912006, all blue as on ours",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own winter map 2026/27 with its list of lifts and runs (skipark.sk, read 2026-12-26); every level is the same or harder on ours. Three lifts get the resort's names. The children's lift H (40 m) is not on ours. No rescue number found"
+}

@@ -141,8 +141,7 @@
   "72": 2,
   "Nord Abfahrt": 2,
   "73": 1,
-  "Nissel Abfahrt": 1,
-  "Baumgarten": 2
+  "Nissel Abfahrt": 1
  },
  "map_names": {
   "Skiroute 27 Thierbach": "Skiroute Thierbach",
@@ -151,7 +150,7 @@
   "Gernalmabfahrt": "Gernalm Abfahrt",
   "Schatzberg": "Schatzberg Abfahrt"
  },
- "runs_note": "First rating file, 2026-12-22, from the resort's own piste list (numbers, names, leicht blue / mittel red / schwer black, Skiroute). OpenStreetMap names most runs only by their number, so the list is keyed by number as well as by name; where one name covers numbers of two levels (Hahnkopf Abfahrt 7 and 8, Horn Abfahrt 53 and 54, Mulden Abfahrt 62 and 62b) it is matched by number only. OpenStreetMap's Baumgarten covers the list's 56 Baumgarten Abfahrt I and 57 Baumgarten Abfahrt II, both mittel, so it is rated red under that name; its Gernalmabfahrt is the list's 12 Gernalm Abfahrt. OpenStreetMap's 'Schatzberg' and 'Gipfelabfahrt' pieces are not matched to one number (the list has 2 Schatzberg Abfahrt, and Gipfel Abfahrt I, II and I+II (9 to 11, red) beside the black 16 Gipfel Abfahrt; Gipfelabfahrt lies by 10 and 11, so it is not taken for 16: not_same), and they keep OpenStreetMap's ratings. The 2025 panorama (skimap.org 41547) carries no numbers; it was used only to see that the lines exist.",
+ "runs_note": "First rating file, 2026-12-22, from the resort's own piste list (numbers, names, leicht blue / mittel red / schwer black, Skiroute). OpenStreetMap names most runs only by their number, so the list is keyed by number as well as by name; where one name covers numbers of two levels (Hahnkopf Abfahrt 7 and 8, Horn Abfahrt 53 and 54, Mulden Abfahrt 62 and 62b) it is matched by number only. OpenStreetMap's Baumgarten was first taken for the list's red 56 and 57 (Baumgarten Abfahrt I and II) by its name; that was wrong: it is 66 Skiroute Baumgarten (see way_ratings, 2026-12-24); its Gernalmabfahrt is the list's 12 Gernalm Abfahrt. OpenStreetMap's 'Schatzberg' and 'Gipfelabfahrt' pieces are not matched to one number (the list has 2 Schatzberg Abfahrt, and Gipfel Abfahrt I, II and I+II (9 to 11, red) beside the black 16 Gipfel Abfahrt; Gipfelabfahrt lies by 10 and 11, so it is not taken for 16: not_same), and they keep OpenStreetMap's ratings. The 2025 panorama (skimap.org 41547) carries no numbers; it was used only to see that the lines exist.",
  "not_same": [
   "Gipfelabfahrt"
  ],
@@ -191,6 +190,69 @@
    "source": "https://www.skijuwel.com/de/winter/lifte-und-pisten (the resort's own piste list, read 2026-12-22): 68 Skiroute Steilhang is listed as Skiroute, not a groomed piste",
    "date": "2026-12-22",
    "method": "list"
+  },
+  {
+   "run": "Skiroute Baumgarten",
+   "way": "672526672",
+   "from": 2,
+   "to": 4,
+   "source": "the resort's own interactive winter map (map.skijuwel.com, map wintermap-2023) and its piste list (www.skijuwel.com/de/winter/lifte-und-pisten), both read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour)"
+  },
+  {
+   "run": "Skiroute Baumgarten",
+   "way": "1467058052",
+   "from": 2,
+   "to": 4,
+   "source": "the resort's own interactive winter map (map.skijuwel.com, map wintermap-2023) and its piste list (www.skijuwel.com/de/winter/lifte-und-pisten), both read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour)"
+  },
+  {
+   "run": "Skiroute Baumgarten",
+   "way": "980712695",
+   "from": 2,
+   "to": 4,
+   "source": "the resort's own interactive winter map (map.skijuwel.com, map wintermap-2023) and its piste list (www.skijuwel.com/de/winter/lifte-und-pisten), both read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour)"
+  },
+  {
+   "run": "Skiroute Baumgarten",
+   "way": "980712696",
+   "from": 2,
+   "to": 4,
+   "source": "the resort's own interactive winter map (map.skijuwel.com, map wintermap-2023) and its piste list (www.skijuwel.com/de/winter/lifte-und-pisten), both read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour)"
+  },
+  {
+   "run": "Skiroute Baumgarten",
+   "way": "980712698",
+   "from": 2,
+   "to": 4,
+   "source": "the resort's own interactive winter map (map.skijuwel.com, map wintermap-2023) and its piste list (www.skijuwel.com/de/winter/lifte-und-pisten), both read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour)"
+  },
+  {
+   "run": "Skiweg Kafnerhäuselberg",
+   "way": "53375734",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own interactive winter map (map.skijuwel.com, map wintermap-2023) and its piste list (www.skijuwel.com/de/winter/lifte-und-pisten), both read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
   }
- ]
+ ],
+ "way_ratings": {
+  "672526672": 4,
+  "1467058052": 4,
+  "980712695": 4,
+  "980712696": 4,
+  "980712698": 4,
+  "53375734": 1
+ },
+ "way_ratings_note": "The five Baumgarten ways, from the bottom of Hornbahn 2000 to Inneralpbach, are 66 Skiroute Baumgarten, a ski route on the map and in the list. 53375734 is blue 47b Skiweg Kafnerhäuselberg (leicht in the list)."
 }

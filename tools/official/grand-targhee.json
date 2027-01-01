@@ -121,5 +121,6 @@
  "left_untraced_note": "On the resort's report but not on the map: Blackfoot Traverse Trees (advanced, tree skiing off the Blackfoot traverse), Mary's Nipple (advanced, a hike-to area above the lifts) and South Beach (beginner). The report gives no line, so they are not drawn yet (owner item: place them from the trail map)",
  "confirm": {
   "Screaming Cheetah": "Intermediate on the resort's Lifts & Trails Report, but a black diamond on the resort's 2026-27 trail map; kept black, the harder of the two (owner item: ask the resort which is right)"
- }
+ },
+ "full_check": "2026-12-25: the 2026-27 trail map read again by eye and the lift and trail report compared: all 93 runs agree. Screaming Cheetah stays black."
 }

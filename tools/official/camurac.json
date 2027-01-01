@@ -1,6 +1,6 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "the resort's piste map (www.station-camurac.com, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "La Combe": 1,
   "La Languedocienne": 1,
@@ -14,5 +14,7 @@
   "Les Rhodos": 2,
   "Piste École": 0
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and every level the same",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's piste map (www.station-camurac.com, read 2026-12-26); every level is the same. At the bottom of Les Myrtilles the map draws the blue run and the red Les Rhodos side by side to the lift; ours has one line there, the blue one"
 }

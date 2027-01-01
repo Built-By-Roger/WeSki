@@ -34,5 +34,40 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "way_names": {
+  "477685298": "Závodní",
+  "477685314": "Závodní",
+  "477685299": "Závodní",
+  "477685297": "Sportovní",
+  "477685308": "Marta",
+  "477685313": "Marta",
+  "891071579": "Marta",
+  "477685307": "Slunečná louka",
+  "477685310": "Nad pekárnou",
+  "477685311": "Yourpark",
+  "175938594": "Yourpark",
+  "477685300": "Zákoutí",
+  "477685302": "Zákoutí - spojovací"
+ },
+ "way_names_note": "on the resort's own interactive map and list (destne.cz/mapa, read 2026-12-26); two readings, the second blind, agree. OpenStreetMap has only the numbers",
+ "split_ways_note": "477685303 is three runs on the resort's own interactive map and list (destne.cz/mapa, read 2026-12-26): 4a Slunečná louka to the top of the Marta chairlift, 4 Marta to the join, then 3 Spojovací",
+ "split_ways": {
+  "477685303": [
+   [
+    16.366201,
+    50.292986
+   ],
+   "Slunečná louka",
+   "Marta"
+  ],
+  "20477685303": [
+   [
+    16.363743,
+    50.296201
+   ],
+   "Marta",
+   "Spojovací"
+  ]
  }
 }

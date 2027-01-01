@@ -28,8 +28,10 @@
    "to": 1,
    "source": "Martinky leaflet 2023 with piste map (martinky.com/zima/o-stredisku/mapa/): 6 has a red and a blue sign in the key; the line turns blue at the forest clearing, above the bottom of the Krížava lift",
    "date": "2026-12-23",
-   "method": "Read twice on the resort's own map, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign."
+   "method": "Read twice on the resort's own map, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. On the live map since 2026-12-24 (corrected copy)."
   }
  ],
- "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 185947768 and 339573960 are 21, 339573949 is 22, dashed red with a diamond, sure. The map does not explain the dashes and lists them with the marked runs, so they stay red",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own map with its list (www.martinky.com, mapa-strediska.jpg, read 2026-12-26); every level is the same or harder on ours. The links 21 and 22 get their names. Not on ours: 20 Odjazdová (dashed red, to the valley) and the last piece of 8. The number of the mountain rescue is in src/emergency.json"
 }

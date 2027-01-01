@@ -1,11 +1,109 @@
 {
- "source": "La Berra piste report on infosnow.ch (typed list xid=213 and panorama ?id=213&tab=map-wi, 2026-12-15): piste number, name and colour icon; six unnamed pieces placed on the panorama and named in the config",
- "fetched": "2026-12-15",
+ "source": "the resort's own piste panorama and list (infosnow.ch/~apgmontagne/?id=213&tab=map-wi, list of 2026-12-26, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Allières": 1,
   "Espace débutant": 1,
   "Gîte des Communs": 2,
   "Piste course": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "51571503": 2,
+  "315159506": 1,
+  "20315159506": 2,
+  "40315159506": 1,
+  "60315159506": 2,
+  "315073951": 2,
+  "20315073951": 1,
+  "522878449": 1,
+  "20522878449": 2,
+  "522878447": 1
+ },
+ "changes": [
+  {
+   "run": "",
+   "way": "51571503",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's piste panorama on infosnow.ch (?id=213&tab=map-wi), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
+  },
+  {
+   "run": "",
+   "way": "315159506",
+   "from": 1,
+   "to": 1,
+   "source": "the resort's piste panorama on infosnow.ch (?id=213&tab=map-wi), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour)"
+  },
+  {
+   "run": "",
+   "way": "20315159506",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's piste panorama on infosnow.ch (?id=213&tab=map-wi), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour)"
+  },
+  {
+   "run": "",
+   "way": "40315159506",
+   "from": 1,
+   "to": 1,
+   "source": "the resort's piste panorama on infosnow.ch (?id=213&tab=map-wi), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour)"
+  },
+  {
+   "run": "",
+   "way": "60315159506",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's piste panorama on infosnow.ch (?id=213&tab=map-wi), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour)"
+  },
+  {
+   "run": "",
+   "way": "315073951",
+   "from": 2,
+   "to": 2,
+   "source": "the resort's piste panorama on infosnow.ch (?id=213&tab=map-wi), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour)"
+  },
+  {
+   "run": "",
+   "way": "20315073951",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's piste panorama on infosnow.ch (?id=213&tab=map-wi), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour)"
+  },
+  {
+   "run": "Allières",
+   "way": "522878449",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's piste panorama on infosnow.ch (?id=213&tab=map-wi), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour)"
+  },
+  {
+   "run": "Gîte des Communs",
+   "way": "20522878449",
+   "from": 2,
+   "to": 2,
+   "source": "the resort's piste panorama on infosnow.ch (?id=213&tab=map-wi), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour)"
+  }
+ ],
+ "way_ratings_note": "1 Petite Berra 315159506, 3 Plan des Gouilles 40315159506 and 522878447, 4 Le Brand 20315073951, 11 La Gormanda 315073951, 12 Gîte des Communs 20315159506 and 20522878449, 14 La Tchaka 51571503, 15 Les Pointes 60315159506",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 1, 2, 3, 4, 11, 12, 13, 14 and 15 placed the same way with the same colour",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste panorama and list (infosnow.ch/~apgmontagne/?id=213&tab=map-wi, list of 2026-12-26, read 2026-12-26); every level is the same. No rescue number is printed"
 }

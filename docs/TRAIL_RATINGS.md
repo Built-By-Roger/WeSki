@@ -20,6 +20,15 @@ A wrong rating can send someone down a run above their level, so:
 - Runs with no rating anywhere are flagged `u` (guess). Directions count them one level harder.
   Blue-black runs (`bb`) count as half a level above blue.
 
+- **Open the resort's own site first, terrain comes last.** A run may be raised for its steepness only after the site named in
+  `tools/resorts/<id>.json` (`web`) was opened, or was found refusing or dead, and that is written beside the rating in
+  `tools/official/<id>.json` (`source` and `unconfirmed`): opened and no level found, refused, dead, or not read. "No source"
+  without that is not enough. On 2026-12-24 Tanay was a level or two too easy on 14 of 19 runs although its own site was open
+  all the time. What was opened and when: `tools/bulk/own-site-opened.md`.
+
+- **Japan, when the resort writes a range:** 初級 green, 初・中級 blue, 中級 red, 中・上級 and 上級 black. Blue and green are the same level
+  in directions. Where the resort's map draws a piece in one colour of its own, that colour stands for the piece.
+
 How many mountains are checked: count `checked` in `public/data/index.json`. The app says "not yet checked against the
 resort's own list" for the others.
 
@@ -44,6 +53,8 @@ The same holds in China, Korea and anywhere else outside Europe; where there is 
 black) the levels are 0, 1 and 2. In Asia the config then needs `"scheme": "us"`, because the build draws Asian maps in
 colours. Two Chinese files (Dongbeiya, Fulong) are colour files that store the intermediate blue as class 2, red, which
 gives the same level for directions. Say in `runs_note` what the legend reads.
+**Do not switch such a map to piste colours:** `tools/bulk/signs-red-runs.md` lists the twelve, with what it would do to
+directions.
 
 A colour file needs a map drawn in colours. The build takes that from the time zone (Europe and Asia in colours, all
 others with North American symbols), so a resort elsewhere whose blue does mean easy needs `"scheme": "eu"` in
@@ -60,33 +71,58 @@ makes a run easier: those runs are listed as left alone and wait for a normal re
 that the run before it still has a way on. Show the result on the preview
 (`node tools/preview/maps.mjs <id>`) before it goes live.
 
+**From colours to symbols without a rebuild:** `python3 tools/switch_signs.py <id>` draws a map in piste colours with green
+circles, blue squares and black diamonds instead, for a resort whose own map or list uses those. It changes no level, prints
+every run's sign before and after, and writes only with `--write`. It refuses unless the config says `"scheme": "us"` and
+the ratings file is by level and has a `signs_note`.
+
 **Before every live push:** `python3 tools/check_easier.py push <id> [<id> ...]` compares the preview's copy of each map
 with the live one and lists every run that would get easier. It fails unless `changes` in `tools/official/<id>.json`
 records that run with the new rating and the resort's source, so record an easier rating there first. A run nobody can
 record a resort source for stays at its live rating; `--ok <way id>` is for one looked at by hand and found right. A piece
 cut off a run has a number of its own ("now way ..."): the entry or `--ok` must name that number. Run
 it on the branch that holds the newest ratings file. Runs that are no longer on the map are listed, not counted: look at
-them too. `python3 tools/check_easier.py live` checks every live map against its ratings file; on a branch, maps pushed
+them too. It also stops a map where a run's colour and its level do not belong together (Changbaishan's S1 was drawn
+black while directions treated it as red, 2026-12-26); the resort tests check the same. `python3 tools/check_easier.py live` checks every live map against its ratings file; on a branch, maps pushed
 from another branch show up until both are merged, and the output says so. `live` also lists the named runs a ratings file does not have: it compares by name, so look there for a run the resort
 calls something else (`map_names` gives it the listed run's rating; `same_as` only explains the name, it does not rate the run).
 `python3 tools/check_easier.py names` shortens that listing to the runs shown easier than the most similar name in the
 same file, or than its run of the same number. Look at both runs, position included, before giving one the other's rating.
+`python3 tools/bulk/same_name.py` lists the runs whose level may have come from another run of nearly the same name (the
+black "Lacs" for the blue one). It only says where to look, and cannot see a name the file kept once of two.
+`python3 tools/bulk/live_vs_file.py` compares maps with their ratings files the other way round as well: runs shown harder than
+the file (readings that wait for a corrected copy or a rebuild), and runs marked "not on the resort's list" that are on it.
+
+**One name, two runs.** `runs` holds one level per name, so where two runs of a resort share a name both get the same
+one. At Tignes - Val d'Isère, Signal is blue at Tignes and black at Val d'Isère, and the black one stood blue on the
+live map until 2026-12-24. Areas that join two resorts are the usual place. **When a file rates by name and two
+separate runs share it, give each its own way entry**, by its OpenStreetMap way: `"way_ratings": {"47493504": 3}`,
+with a sentence in `way_ratings_note` that says which run is which (the lift beside it, the village). `same_name.py
+<id>` prints these as "apart" (more than 300 m from each other), with the average slope at each place, and the
+mountain's score card warns of them: a place much steeper than its colour is the first to look up on the resort's map.
 
 When one map run covers an upper and a lower part with different official ratings, the checker leaves it alone unless
 the official json names the whole run. Give the whole run the harder rating (see the note in `cannon-mountain.json`).
 
 **One colour on the list, several on the map.** A list that names a run's hardest part does not contradict a map that
-draws the same run part by part. A part may stay easier than the list's colour only when all four hold; otherwise the
-harder colour is kept:
+draws the same run part by part: when the list has one colour per run, that is the colour of its hardest part. A part
+may be easier than the list's colour only when all six hold; otherwise the harder colour is kept:
 
 1. The resort's current map draws the *line* itself in that colour there. A number badge in two colours is not enough.
 2. The colour changes at a place that can be found on our map (a junction, lift or road). Where it is unclear, the
    harder colour runs down to the next clear junction.
-3. At least one part carries the list's colour. If none does, the sources disagree: keep the harder.
+3. At least one part carries the list's colour. If none does, the sources disagree: keep the harder. That harder part is
+   identified on our map, or the ratings file says that it is missing there.
 4. Nothing else from the resort says otherwise.
+5. Both readers place the part the same way, the second without knowing our colour.
+6. Its steepest 30 m fit the easier colour: at most 25 degrees for blue.
 
 Such parts go in `way_ratings`, and `way_ratings_note` gives the map's year and where the colour changes. Each part
-easier than the list needs a blind second reading. Example: `bjornrike.json`.
+easier than the list needs a blind second reading. Examples: `bjornrike.json`, Bansko, and 7 Alakatti in
+`vuokatinrinteet.json` (the list has it red; the map draws a red 7 and a blue 7).
+
+**Two current resort sources disagree:** the harder counts, except where the trip comparison shows that raising the run
+sends people over ground that is really harder. Example: West to Central Lower Crossover in `three-summits.json`.
 
 Misspelled run names from OpenStreetMap are corrected with a `rename` entry in the resort config (see `saddleback.json`).
 
@@ -137,6 +173,11 @@ with no symbol of their own take the area's rating. Kids' adventure trails and t
 leave them out rather than guessing. The checker only applies a rating listed for "Lower X" to a map run called
 "Lower X", never to "X" or "Upper X".
 
+**Compare part by part.** A resort may rate the Upper and the Lower part of one name differently (Killington's Bear Trax:
+upper part blue, the rest green), so read its typed list for "Upper", "Middle" and "Lower" first and check that no
+piece of ours carries the easier part's colour over the harder part. The comparison was run over all live maps on
+2026-12-24: one hit, Snowbasin's Upper 119. It cannot see a part that our ratings file never wrote down.
+
 **Quebec maps in French:** go by the sign, not the word. Facile is a green circle (0), difficile a blue square (1), très
 difficile a black diamond (2) and extrême a double black diamond (3), so "difficile" is blue there, not black. On
 2026-12-23 Mont-Bellevue was shown black for a short time because of that mix-up. Exception: Ski Mont Blanc writes facile, inter,
@@ -157,6 +198,9 @@ resort's map name is in its website's map embed.
 `courchevel.com/robots.txt` closes `/api/`. `tools/resort_snapshot.py` therefore does not read them. Whether the rating
 files already made from Intermaps data stay as they are, or the owner asks Intermaps for permission, is an open
 question for the owner.
+
+**2026-12-24:** `lescontamines.net` (Les Contamines' live piste and lift list) refuses `anthropic-ai` by name in its robots.txt, and
+`lescontamines.com` closes its PDF files. Read neither again.
 
 Other resorts of the same owner may work the same way: try `official_ratings.py fetch mtnpowder <resortId> <id>` with
 nearby ids before reading a map by hand.
@@ -218,6 +262,12 @@ limit is warned. It only ever raises a level. `build_zones.py` applies it after 
 `tools/correct_live.py` reads it too. Put the reason in `way_levels_note`: the build stops without it, on a level
 outside 0 to 3, and on a way that is no longer on the map (a split run gets a new number: enter that one). First use: Madarao's twelve tree and powder runs (#650).
 
+**A run only OpenStreetMap rates "expert" or "extreme" keeps the hardest level (3), also in Japan (#651, 2026-12-24).**
+It is drawn black there, because the Japanese colours end at black, but directions and the filters treat it like a double
+black and warn a skier whose limit is black. A resort's black does not lower it by itself: a list with no grade above
+advanced cannot say that a run is easier than expert. So when such a run is added to `runs`, add its way to `way_levels`
+too. Level 2 needs two resort sources that tell advanced and expert apart and call this run advanced.
+
 ## A run we rate but the resort's list does not name (2026-12-23)
 
 An entry under `runs` also tells the app that the resort's list names the run. Where the entry only carries a colour (a
@@ -231,3 +281,8 @@ build stops on a way that is no longer on the map, as for `way_levels`.
 `"unconfirmed": {"<OpenStreetMap way id>": "reason"}` beside a `way_ratings` entry keeps the harder reading but shows the
 run as a guess (`u`) instead of confirmed: the app says so, and directions count it one level harder. Use it when the
 map does not draw the run, or draws it between two colours; without a `way_ratings` entry the run keeps its level. `build_zones.py` and `correct_live.py` both apply it.
+
+When the resort's map does show the run and only its rating is unclear, name the way under `"confirm"` as well:
+`"confirm": {"way <OpenStreetMap way id>": "where the resort shows it"}` (a run with a name of its own can stand there by
+name). `verify_exists.py` then does not hide it or call it a "connecting piece", which would be untrue, and it stays a
+guess. The live map takes this over at the next rebuild (#660).

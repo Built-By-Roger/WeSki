@@ -7,5 +7,6 @@
   "Nadeshiko Course": 0,
   "Tsutsuji Course": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "source_check": "2026-12-27: every level compared with the resort's own typed list and map (https://katashinakogen.co.jp/facility/): all agree"
 }

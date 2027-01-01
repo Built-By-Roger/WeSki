@@ -35,6 +35,8 @@
   "skimap": "1873",
   "web": "https://sinaiago.ro/"
  },
+ "skip_pois": ["Hotel Păltiniș ( abandonat)"],
+ "pois_note": "read 2026-12-26 on the live map (#837): abandoned, by its own name",
  "area_name": "Sinaia",
  "area_buffer": 300,
  "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
@@ -44,5 +46,7 @@
  },
  "two_way_lifts": [
   "Telecabina Sinaia - Cota 1400"
- ]
+ ],
+ "way_tags": {"242343794": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "Telescaun Expres: the name is the only sign that this chair is an express chair; no resort page read that says so, and no ride time found (2026-12-25)"
 }

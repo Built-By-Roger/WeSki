@@ -11,7 +11,7 @@ Why: "some trails extend past where they connect". No test guards it. All 1,188 
 - **Corrected:** the first list had 28 that go on too far. Five were wrong: Mur, Old Hollywood, The Fans, Setesdølen and 堀割コース. The run they meet stops at the same place, so cutting them would only make a dead end. Since then every cut is checked for that. Three were added: Freeriders at Winter Park, Trident at Big Sky and Peppersass at Bretton Woods, all drawn by us.
 - **Among the 117 that cannot be told:** at Mount Bohemia five runs (Asteroid, Meteor, Fireball, Gummy Bear, Tiny Bear) stop side by side in the open below Shooting Star, and Gollum stops alone further along, so there may be a road or a way out that the map lacks. La Cierne intermédiaire at Les Paccots and Rientro Capricorno at Scopello end on a lift line, perhaps at a middle station that the map lacks. At Morin-Heights two pieces of Accès stop 45 m from each other. The resorts' maps would tell.
 
-**The test:** `tests/run-ends.test.js` (since 2026-12-23) fails on a new one. The 318 ends on the maps after the big merge are its allow-list, `tests/fixtures/run-ends.json`: 25 too far, 132 last piece missing, 41 fine, 120 unclear. Ten of them were judged later than the list below, on the plan in the same way. Among them W 5th Ave at Aspen Mountain, "too far" before, is now unclear: it crossed Norway, which is hidden since the resort closed that area for the winter 2026-27. W 5th Ave now leads nowhere but to that area (rows 289 and 417 of the queue).
+**The test:** `tests/run-ends.test.js` (since 2026-12-23) fails on a new one. The 318 ends on the maps after the big merge were its allow-list, `tests/fixtures/run-ends.json`: 25 too far, 132 last piece missing, 41 fine, 120 unclear. 307 are left: 11 that went too far were cut the same day (last section). Ten of them were judged later than the list below, on the plan in the same way. Among them W 5th Ave at Aspen Mountain, "too far" before, is now unclear: it crossed Norway, which is hidden since the resort closed that area for the winter 2026-27. W 5th Ave now leads nowhere but to that area (rows 289 and 417 of the queue).
 
 ## Would a new limit for the trimming settle it? No
 
@@ -261,3 +261,33 @@ Metres are from the point where the line is 10 m clear of the junction, so up to
 - 491 more lower ends go on in the same way but stop near a lift station (342) or in a village (149); they were only counted.
 - 879 upper ends start above the first junction (432 of them in the open); only counted. A start above the first junction is often real: a ridge or a traverse.
 - Judged from the live maps alone. No resort map, aerial photo or OpenStreetMap was opened.
+
+## Cut off without a rebuild, live since 2026-12-23
+
+`tools/cut_ends.py`, each place looked at again. The run ends at the run it meets and stays joined to it; only its line,
+length and lowest height change. Whole map compared before and after: no run lost, and from no place fewer lifts or runs
+reached, at any level and uphill setting. All ten maps are live since 2026-12-23 with the new build below.
+
+| Map | Run | Cut | Length | Build before | Live build |
+| --- | --- | --- | --- | --- | --- |
+| `juwel-alpbachtal-wildschonau` | unnamed (779706831) | 97 m | 203 to 106 m | 632f3e676afc | 9477a47f1a91 |
+| `three-summits` | Milwaukee Ridge (1314733653) | 65 m | 186 to 121 m | e571ec19a4f4 | d317195f5d11 |
+| `aspen-snowmass` | Cabin (1566844038) | 62 m | 469 to 407 m | fa64e2b563ce | ca5ec83a7160 |
+| `hohwald-beatenberg` | unnamed (1081798357) | 55 m | 863 to 808 m | 4317e91c280d | e6e51b3e12f4 |
+| `boreal-mountain` | Juniper (332415930) | 49 m | 312 to 263 m | a3b977a7cd78 | 4e4ce3d445bc |
+| `boreal-mountain` | Ponderosa (332415933) | 44 m | 329 to 285 m | a3b977a7cd78 | 4e4ce3d445bc |
+| `snow-space-salzburg` | starjet 2 (449713484) | 42 m | 1512 to 1470 m | fd2427f6071e | 67f6ccf9d1a8 |
+| `mission-ridge` | Windy 6 (1484807628) | 41 m | 219 to 178 m | fdc3ba557335 | 085bfe1a3a6a |
+| `beitostlen-skisenter` | Parkløypa (1360097807) | 38 m | 178 to 140 m | b2f71958b8e7 | 4ec99036dabb |
+| `holiday-valley` | Explorer (256631106) | 33 m | 987 to 954 m | 4b2cce2257c6 | f92086a21cc3 |
+| `madarao-kogen-mountain` | Adventure Aisle (995347748) | 32 m | 538 to 506 m | 074c3edb6e5a | cb569f4ea1fc |
+
+Not cut, 14 ends:
+
+- **Something hangs on the end:** Homework at Alpental, Panorama at Owl's Head, Toura at Les Deux Alpes (a mapped path starts
+  there), Orbit and Trident at Big Sky (joined to each other and to Horseshoe Bowl), Secret Bowl at Whistler (joins to
+  Purple Haze), Transport at Kittelfjäll.
+- **No shared point at the junction:** Keres at Greek Peak, Ralphie's at Mammoth. They need a join made first.
+- **The resort's map must be read first, the run may go on:** Peppersass at Bretton Woods, Freeriders at Winter Park,
+  Montagnette at Espace Diamant (all three drawn by us).
+- **May really go on:** High Traverse at Alpental and Flute Bowls Access at Whistler, both ways into open ground.

@@ -45,5 +45,25 @@
  "isolated_notes": {
   "Auche": "rule: not joined to the rest of the lifts on the map",
   "Combettes": "rule: not joined to the rest of the lifts on the map"
+ },
+ "extra_trails": [
+  {"name": "Drayette", "pts": [[6.941666, 44.803774], [6.94103, 44.803082]], "piece": true, "why": "92 m between ways 1423942398 and 185131619: the resort's 2026-27 trail map (lequeyras.com) draws blue La Drayette as one line from the top of La Brune to the foot of Le Ruibon (read 2026-12-24). It lies beside the end of red way 698922430, which OpenStreetMap gives the same name. Leave out if OpenStreetMap has the piece"}
+ ],
+ "keep_traced": ["Drayette"],
+ "lift_unloading": {
+  "1040342339": {
+   "at": [
+    6.942952,
+    44.806544
+   ],
+   "end": true,
+   "why": "its onward runs (Rousine, Drayette) all start on the lift's line 16 m before the end wheel; read from the lines only, not from the resort's map"
+  }
+ },
+ "drop_ways": {
+  "277056380": "La Rousse: straight shortcuts across the bends of Roger Miegge; neither drawn on the resort's own piste map 2026-27 (plan-des-pistes-ski-alpin-abries, linked from lequeyras.com, read 2026-12-26), found so by two readers, nor in the resort's piste bulletin",
+  "426750109": "Les Marmottes, at Ristolas: neither drawn on the resort's own piste map 2026-27 (plan-des-pistes-ski-alpin-abries, linked from lequeyras.com, read 2026-12-26), found so by two readers, nor in the lift list of the resort's bulletin",
+  "426750105": "Auche, a short lift at Ristolas: neither drawn on the resort's own piste map 2026-27 (plan-des-pistes-ski-alpin-abries, linked from lequeyras.com, read 2026-12-26), found so by two readers, nor in the lift list of the resort's bulletin",
+  "426750106": "Combettes, a short lift at Ristolas: neither drawn on the resort's own piste map 2026-27 (plan-des-pistes-ski-alpin-abries, linked from lequeyras.com, read 2026-12-26), found so by two readers, nor in the lift list of the resort's bulletin"
  }
 }

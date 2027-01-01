@@ -114,5 +114,12 @@
  ],
  "lifts_explained": {
   "Kaninen": "button lift L26 on SkiStar list; not mapped in OpenStreetMap"
+ },
+ "way_ratings": {
+  "1498304076": 4
+ },
+ "way_ratings_note": "2026-12-26, by place: 1498304076: a red dashed line on SkiStar's own piste map of Lindvallen 2026-27 (skistar.com, piste maps for Sälen), a style its legend does not explain; stored as a ski route (4), read 2026-12-26, two readings agree.",
+ "unconfirmed": {
+  "1498304076": "drawn as a red dashed line without a number on SkiStar's map 2026-27; the legend does not say what red dashes mean, so the harder reading (ski route) as a guess"
  }
 }

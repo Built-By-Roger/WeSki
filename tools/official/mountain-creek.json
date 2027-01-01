@@ -96,5 +96,20 @@
    ],
    "kind": "not_on_list"
   }
- }
+ },
+ "way_ratings": {
+  "80572427": 1
+ },
+ "way_ratings_note": "2026-12-25: Arena is a terrain park at South Base; the map's line for it is blue with an orange edge, like the other South Peak parks, which are blue on ours. It was green, from OpenStreetMap. The map's key does not explain the colour inside the orange edge, so blue is the harder reading, not a rating.",
+ "changes": [
+  {
+   "run": "Arena",
+   "way": "80572427",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's 2026-27 trail map (MC_2627_TrailMap_newweb-scaled.jpg on mountaincreek.com)",
+   "date": "2026-12-25",
+   "method": "line colour on the map, two readers (the second without knowing our colour); made harder only"
+  }
+ ]
 }

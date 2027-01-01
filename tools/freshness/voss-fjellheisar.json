@@ -5,10 +5,10 @@
   "season": null,
   "year": 2025,
   "source": "Voss Resort's own 2025 piste map (vossresort.no, Løypekart, reintzmap2025), with a legend that lists every slope by number, name and colour; read by eye and again by a second reader who was not shown the first reading",
-  "url": null,
+  "url": "https://www.vossresort.no/wp-content/uploads/2026/02/reintzmap2025-w-desc.jpg",
   "skimap_area": "1859",
   "skimap_map": null,
-  "read_on": "2026-12-22"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zm.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

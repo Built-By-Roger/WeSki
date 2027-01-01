@@ -390,6 +390,7 @@
  "notes_2026_27": "2026-12-22: this source replaces the Intermaps map data used before. One rating changes: the last 190 m of 36 to the valley station at Alpendorf (ways 125064122, 125064125, 1157411636, 1157411637) go from blue to red, because the panorama draws the red 36 down to that station; blue strips join it there.",
  "unconfirmed": {
   "1527793056": "no source we may read gives this piece its own rating; the harder of the two levels its run name carries",
-  "120952383": "no source we may read gives this piece its own rating; the harder of the two levels its run name carries"
+  "120952383": "no source we may read gives this piece its own rating; the harder of the two levels its run name carries",
+  "30754016": "zur Weltcupstrecke: on the resort's piste panorama 2026-27 (www.snow-space.com) one reader sees the red run, a second one a blue connector from the base of lift 2 to run 1; not settled, so it stays red and marked as a guess (2026-12-24)"
  }
 }

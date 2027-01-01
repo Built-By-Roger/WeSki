@@ -52,5 +52,7 @@
  "isolated_notes": {
   "Jedermannlift": "rule: not joined to the rest of the lifts on the map",
   "Surface lift": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "two_way_lifts": ["23364501"],
+ "two_way_lifts_note": "ok-bergbahnen.com, winter prices 2026/27: 'Fußgängerkarte: Berg- und Talfahrt / Talfahrt' for the Walmendingerhornbahn; read 2026-12-24"
 }

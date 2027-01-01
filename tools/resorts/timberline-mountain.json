@@ -17,6 +17,12 @@
   -79.3761,
   39.05
  ],
+ "way_tags": {
+  "867797056": {
+   "aerialway:detachable": "yes"
+  }
+ },
+ "way_tags_note": "6-Person Chair (867797056): the resort's own home page, timberlinemountain.com, read 2026-12-26, calls it \"the first high speed 6-pack in the state\".",
  "openskimap": {
   "id": "d14a034493f9a3c6996be7b2e2d7aa988c0fe5f0",
   "cc": "US",

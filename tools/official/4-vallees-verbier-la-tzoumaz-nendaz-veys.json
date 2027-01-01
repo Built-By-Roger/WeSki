@@ -26,7 +26,7 @@
   "Etiértses": 1,
   "FIS": 3,
   "Fontaines - Prarion": 3,
-  "Fontanet": 1,
+  "Fontanet": 2,
   "Gentianes - Tortin": 4,
   "Gentianes téléski": 2,
   "Gentianes-Tortin": 4,
@@ -102,13 +102,13 @@
   "Vallon d'Arbi": 4,
   "Variante Pracondu": 1
  },
- "names_note": "The report's names differ from OpenStreetMap's: Chassoure - Tortin = Chassoure - Tortin (sometimes, rarely groomed, only this upper part); Chassoure - Tortin = Chassoure-Tortin; Chassoure - Tortin = Châssoure - Tortin; Chaux = La Chaux; Croix - de - coeur  -  Planards = Croix de coeur - Planards; Esserts = Les Esserts; Ethérolla = L'Etherolla; FIS  -  inférieure = FIS; FIS  -  intermédiaire = FIS; FIS  -  supérieure = FIS; Gentianes - Tortin = Gentianes-Tortin; Grand Tsai = Grand Tsaï; Grande Jean - Pierre = Grande Jean-Pierre; Greppon Blanc 1 & 2, partie inférieure = Greppon Blanc 1&2 inf.; Greppon Blanc 1 & 2, partie supérieure = Greppon Blanc 1&2 sup.; JOC = La Joc; L'Alpage = Alpage; Mont Fort = Mont-Fort; Mont Gelé - Chaux = Mt-Gelé - Chaux; Mont Gelé - Tortin (Grande Journée) = Grande Journée; Moulins = Les Moulins; Otanes = Les Otanes; Pasay = La Pasay; Pasay = La Pasay FIS; Petite Jean - Pierre = Petite Jean-Pierre; Piste des Profs = Les Profs; Plan du Fou  -  Siviez = Plan du Fou - Siviez; Plan du Fou – Prarion = Fontaines - Prarion; Plan du Fou – Prarion = Plan du Fou - Fontaines; Plan du Fou – Prarion = Plan du Fou - Fontaines - Prarion; Planards  -  Carrefour = Planards-Carrefour; Rouge = Le Rouge; Tracouet  -  Prarion = Tracouet - Prarion. Read differently from OpenStreetMap: Fontanet blue (OSM red), Clambin and Gentianes-Tortin itineraries (OSM blue, red), Les Masses red (OSM red and black pieces).",
+ "names_note": "The report's names differ from OpenStreetMap's: Chassoure - Tortin = Chassoure - Tortin (sometimes, rarely groomed, only this upper part); Chassoure - Tortin = Chassoure-Tortin; Chassoure - Tortin = Châssoure - Tortin; Chaux = La Chaux; Croix - de - coeur  -  Planards = Croix de coeur - Planards; Esserts = Les Esserts; Ethérolla = L'Etherolla; FIS  -  inférieure = FIS; FIS  -  intermédiaire = FIS; FIS  -  supérieure = FIS; Gentianes - Tortin = Gentianes-Tortin; Grand Tsai = Grand Tsaï; Grande Jean - Pierre = Grande Jean-Pierre; Greppon Blanc 1 & 2, partie inférieure = Greppon Blanc 1&2 inf.; Greppon Blanc 1 & 2, partie supérieure = Greppon Blanc 1&2 sup.; JOC = La Joc; L'Alpage = Alpage; Mont Fort = Mont-Fort; Mont Gelé - Chaux = Mt-Gelé - Chaux; Mont Gelé - Tortin (Grande Journée) = Grande Journée; Moulins = Les Moulins; Otanes = Les Otanes; Pasay = La Pasay; Pasay = La Pasay FIS; Petite Jean - Pierre = Petite Jean-Pierre; Piste des Profs = Les Profs; Plan du Fou  -  Siviez = Plan du Fou - Siviez; Plan du Fou – Prarion = Fontaines - Prarion; Plan du Fou – Prarion = Plan du Fou - Fontaines; Plan du Fou – Prarion = Plan du Fou - Fontaines - Prarion; Planards  -  Carrefour = Planards-Carrefour; Rouge = Le Rouge; Tracouet  -  Prarion = Tracouet - Prarion. Read differently from OpenStreetMap: Clambin and Gentianes-Tortin itineraries (OSM blue, red), Les Masses red (OSM red and black pieces).",
  "not_runs": {
   "Baby - lift Siviez": "beginner lift area listed among the pistes",
   "Tapis roulant Tracouet": "beginner lift area listed among the pistes"
  },
  "confirm": {
-  "Moneyeu": "on the report at Bruson with a non-colour icon (17); OpenStreetMap's blue kept"
+  "Moneyeu": "on the report at Bruson with a non-colour icon (17: it has a blue and a red part). The resort's interactive winter map draws the way from the Pasay top to Pissevache red (way_ratings), the rest blue (2026-12-24, two readers)"
  },
  "lifts": [
   "Alpage",
@@ -196,9 +196,26 @@
   "1375779129": 4,
   "1519056897": 4,
   "1519056898": 4,
-  "1578280900": 4
+  "1578280900": 4,
+  "28234453": 2,
+  "1410953761": 2,
+  "30121241": 2,
+  "354023428": 2,
+  "239184143": 2,
+  "303590047": 2,
+  "23153688": 2,
+  "230881968": 2,
+  "910556941": 2,
+  "23214323": 1,
+  "1053563775": 1,
+  "23214324": 1,
+  "40023214324": 1,
+  "23153669": 1,
+  "256281778": 1,
+  "20023214324": 3,
+  "23153667": 2
  },
- "way_ratings_note": "2026-12-22, 4 Vallées piste maps 2026-27 (skimap.org 50798 and 50674): Jean Blanc is on neither the maps nor the resort's report; its own name says itinerary, so the harder is kept.",
+ "way_ratings_note": "2026-12-22, 4 Vallées piste maps 2026-27 (skimap.org 50798 and 50674): Jean Blanc is on neither the maps nor the resort's report; its own name says itinerary, so the harder is kept. 2026-12-24, whole map read against the resort's own report and two maps. Moneyeu 28234453 and 1410953761 are the red double line from the Pasay top to the junction with Pissevache; the other Moneyeu ways are blue. Fontanet is red. 303590047 is Planards - Esserts, red. Lacs is three runs: blue (23214323, 1053563775, 23214324 to the fork, 23153669, 40023214324, 256281778), red (40892546) and black (314117000). 20023214324, the direct variant beside the blue loop, is not drawn and stays black. 23153667 is the red from the Attelas chair. 230881968 and 910556941 are the red run from the bottom of the Nord lift towards Les Etablons.",
  "changes": [
   {
    "run": "Jean Blanc (itineraire)",
@@ -235,10 +252,167 @@
    "source": "4 Vallées piste maps 2026-27 (skimap.org 50798 and 50674)",
    "date": "2026-12-22",
    "method": "rule: no readable resort source shows this run; its own name says itinerary, so the harder is kept"
+  },
+  {
+   "run": "Moneyeu",
+   "way": "28234453",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's piste report (infosnow.ch, id=36, 2026-12-24 17:30), its interactive winter map (infosnow.ch, map 45, linked from verbier4vallees.ch) and its itineraries map (PLAN_ITINERAIRES_22 on verbier4vallees.ch, which draws the pistes too)",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
+  },
+  {
+   "run": "Moneyeu",
+   "way": "1410953761",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's piste report (infosnow.ch, id=36, 2026-12-24 17:30), its interactive winter map (infosnow.ch, map 45, linked from verbier4vallees.ch) and its itineraries map (PLAN_ITINERAIRES_22 on verbier4vallees.ch, which draws the pistes too)",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour)"
+  },
+  {
+   "run": "Fontanet",
+   "way": "30121241",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's piste report (infosnow.ch, id=36, 2026-12-24 17:30), its interactive winter map (infosnow.ch, map 45, linked from verbier4vallees.ch) and its itineraries map (PLAN_ITINERAIRES_22 on verbier4vallees.ch, which draws the pistes too)",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour)"
+  },
+  {
+   "run": "Fontanet",
+   "way": "354023428",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's piste report (infosnow.ch, id=36, 2026-12-24 17:30), its interactive winter map (infosnow.ch, map 45, linked from verbier4vallees.ch) and its itineraries map (PLAN_ITINERAIRES_22 on verbier4vallees.ch, which draws the pistes too)",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour)"
+  },
+  {
+   "run": "Fontanet",
+   "way": "239184143",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's piste report (infosnow.ch, id=36, 2026-12-24 17:30), its interactive winter map (infosnow.ch, map 45, linked from verbier4vallees.ch) and its itineraries map (PLAN_ITINERAIRES_22 on verbier4vallees.ch, which draws the pistes too)",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour)"
+  },
+  {
+   "run": "Planards - Esserts",
+   "way": "303590047",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's piste report (infosnow.ch, id=36, 2026-12-24 17:30), its interactive winter map (infosnow.ch, map 45, linked from verbier4vallees.ch) and its itineraries map (PLAN_ITINERAIRES_22 on verbier4vallees.ch, which draws the pistes too)",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); our name Les Esserts is the short run beside the drag lift, so the level came by the wrong name"
+  },
+  {
+   "run": "Col Brunet",
+   "way": "23153688",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's piste report (infosnow.ch, id=36, 2026-12-24 17:30), its interactive winter map (infosnow.ch, map 45, linked from verbier4vallees.ch) and its itineraries map (PLAN_ITINERAIRES_22 on verbier4vallees.ch, which draws the pistes too)",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); red on the itineraries map, not drawn on the interactive map; the harder counts"
+  },
+  {
+   "run": "",
+   "way": "230881968",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's piste report (infosnow.ch, id=36, 2026-12-24 17:30), its interactive winter map (infosnow.ch, map 45, linked from verbier4vallees.ch) and its itineraries map (PLAN_ITINERAIRES_22 on verbier4vallees.ch, which draws the pistes too)",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour)"
+  },
+  {
+   "run": "",
+   "way": "910556941",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's piste report (infosnow.ch, id=36, 2026-12-24 17:30), its interactive winter map (infosnow.ch, map 45, linked from verbier4vallees.ch) and its itineraries map (PLAN_ITINERAIRES_22 on verbier4vallees.ch, which draws the pistes too)",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour)"
+  },
+  {
+   "run": "Lacs",
+   "way": "23214323",
+   "from": 3,
+   "to": 1,
+   "source": "the resort's piste report (infosnow.ch, id=36, 2026-12-24 17:30), its interactive winter map (infosnow.ch, map 45, linked from verbier4vallees.ch) and its itineraries map (PLAN_ITINERAIRES_22 on verbier4vallees.ch, which draws the pistes too)",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); two levels easier: blue in all three resort sources. The report has three runs called Lacs (blue, red, black) and the level came by name"
+  },
+  {
+   "run": "Lacs",
+   "way": "1053563775",
+   "from": 3,
+   "to": 1,
+   "source": "the resort's piste report (infosnow.ch, id=36, 2026-12-24 17:30), its interactive winter map (infosnow.ch, map 45, linked from verbier4vallees.ch) and its itineraries map (PLAN_ITINERAIRES_22 on verbier4vallees.ch, which draws the pistes too)",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); two levels easier: blue in all three resort sources. The report has three runs called Lacs (blue, red, black) and the level came by name. This piece is shared with the red Lacs; the blue run needs it, so the easier rating stands"
+  },
+  {
+   "run": "Lacs",
+   "way": "23214324",
+   "from": 3,
+   "to": 1,
+   "source": "the resort's piste report (infosnow.ch, id=36, 2026-12-24 17:30), its interactive winter map (infosnow.ch, map 45, linked from verbier4vallees.ch) and its itineraries map (PLAN_ITINERAIRES_22 on verbier4vallees.ch, which draws the pistes too)",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); two levels easier: blue in all three resort sources. The report has three runs called Lacs (blue, red, black) and the level came by name"
+  },
+  {
+   "run": "Lacs",
+   "way": "40023214324",
+   "from": 3,
+   "to": 1,
+   "source": "the resort's piste report (infosnow.ch, id=36, 2026-12-24 17:30), its interactive winter map (infosnow.ch, map 45, linked from verbier4vallees.ch) and its itineraries map (PLAN_ITINERAIRES_22 on verbier4vallees.ch, which draws the pistes too)",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); two levels easier: blue in all three resort sources. The report has three runs called Lacs (blue, red, black) and the level came by name"
+  },
+  {
+   "run": "Lacs",
+   "way": "23153669",
+   "from": 3,
+   "to": 1,
+   "source": "the resort's piste report (infosnow.ch, id=36, 2026-12-24 17:30), its interactive winter map (infosnow.ch, map 45, linked from verbier4vallees.ch) and its itineraries map (PLAN_ITINERAIRES_22 on verbier4vallees.ch, which draws the pistes too)",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); two levels easier: blue in all three resort sources. The report has three runs called Lacs (blue, red, black) and the level came by name"
+  },
+  {
+   "run": "Lacs",
+   "way": "256281778",
+   "from": 3,
+   "to": 1,
+   "source": "the resort's piste report (infosnow.ch, id=36, 2026-12-24 17:30), its interactive winter map (infosnow.ch, map 45, linked from verbier4vallees.ch) and its itineraries map (PLAN_ITINERAIRES_22 on verbier4vallees.ch, which draws the pistes too)",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); two levels easier: blue in all three resort sources. The report has three runs called Lacs (blue, red, black) and the level came by name"
+  },
+  {
+   "run": "Lacs",
+   "way": "20023214324",
+   "from": 3,
+   "to": 3,
+   "source": "the resort's piste report (infosnow.ch, id=36, 2026-12-24 17:30), its interactive winter map (infosnow.ch, map 45, linked from verbier4vallees.ch) and its itineraries map (PLAN_ITINERAIRES_22 on verbier4vallees.ch, which draws the pistes too)",
+   "date": "2026-12-24",
+   "method": "the direct variant beside the blue loop: the maps draw only one line here, so it stays black"
+  },
+  {
+   "run": "Lacs",
+   "way": "23153667",
+   "from": 3,
+   "to": 2,
+   "source": "the resort's piste report (infosnow.ch, id=36, 2026-12-24 17:30), its interactive winter map (infosnow.ch, map 45, linked from verbier4vallees.ch) and its itineraries map (PLAN_ITINERAIRES_22 on verbier4vallees.ch, which draws the pistes too)",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour)"
   }
  ],
  "map_names": {
   "Piste Les Planards": "Planards"
  },
- "map_names_note": "Piste Les Planards (1416936109), the 286 m to the base of the Les Esserts - Les Planards lift: the report has Planards and Planards - Esserts, both red. Which of the two this piece belongs to cannot be told; it is red either way."
+ "map_names_note": "Piste Les Planards (1416936109), the 286 m to the base of the Les Esserts - Les Planards lift: the report has Planards and Planards - Esserts, both red. Which of the two this piece belongs to cannot be told; it is red either way.",
+ "unconfirmed": {
+  "912543963": "not drawn on the resort's interactive winter map (infosnow.ch, map 45, linked from verbier4vallees.ch): only the blue Alpage run is drawn beside that lift (2026-12-24)"
+ },
+ "source_check": "2026-12-24: whole map read against the resort's piste report (infosnow.ch, id=36, 2026-12-24 17:30), its interactive winter map (infosnow.ch, map 45, linked from verbier4vallees.ch) and its itineraries map (PLAN_ITINERAIRES_22 on verbier4vallees.ch, which draws the pistes too). All yellow itineraries on them are ski routes on our map. Not on any of the three, not drawn as pistes: Itinéraire Bruson, Itinéraire Le Châble, Creblet, Jean Blanc and the unnamed blue ways 149880843, 472056414, 910556924 and 472051880 at Savoleyres"
 }

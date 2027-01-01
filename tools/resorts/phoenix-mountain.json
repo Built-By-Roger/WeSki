@@ -32,5 +32,27 @@
  "terrain_shares": {
   "1m": 0.0,
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "373410056": "Don's Gultch",
+  "373410066": "Skateboard",
+  "373410065": "Shields' Trail",
+  "373410053": "Glenside Trail"
+ },
+ "way_names_note": "as printed on the resort's own trail map of November 2023 (skiphoenix.ca/index.php/about-us/, file PhoenixMountainTrailMapNov-2023.jpg, read 2026-12-26)",
+ "split_ways_note": "Powerline (blue) turns off to the left at the bend; the way straight on down is Gold Drop (black): the resort's own trail map of November 2023 (skiphoenix.ca/index.php/about-us/, file PhoenixMountainTrailMapNov-2023.jpg, read 2026-12-26)",
+ "split_ways": {
+  "373410064": [
+   [
+    -118.587198,
+    49.105104
+   ],
+   "Powerline",
+   "Gold Drop"
+  ]
+ },
+ "extra_trails": [
+  {"name": "Powerline", "piece": true, "pts": [[-118.587198, 49.105104], [-118.587134, 49.105286], [-118.587004, 49.105495], [-118.586819, 49.105713], [-118.586621, 49.105914]], "why": "the resort's own trail map of November 2023 (skiphoenix.ca, read 2026-12-26) draws the blue Powerline on to the left at the bend, down to the junction of Upper and Lower Stemwinder; a second reader who did not know our names placed it the same way. Leave out if OpenStreetMap has the piece"}
+ ],
+ "keep_traced": ["Powerline"]
 }

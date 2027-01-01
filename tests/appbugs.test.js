@@ -10,15 +10,14 @@ import { sharedClosures, takeClosures } from '../src/mapstamp.js';
 const main = readFileSync('src/main.js', 'utf8');
 const fnBody = (name) => { const i = main.search(new RegExp(`(async )?function ${name}\\(`)); return main.slice(i, main.indexOf('\n}\n', i)); };
 
-describe('service worker: group directions data (#222)', () => {
-  it('does not save a group member\'s copy under the plain file name', async () => {
-    const sw = loadSw({ net: () => res('{"group":1}') });
+describe('service worker: directions data', () => {
+  it('is kept for use without signal, always under the plain file name (never with a group code from an older version)', async () => {
+    let online = true;
+    const sw = loadSw({ net: () => { if (!online) throw new TypeError('Failed to fetch'); return res('{"graph":1}'); } });
     await sw.get('/data/jay-peak/graph.json?g=ABCDEF&m=member-0001');
-    expect(sw.store.has('/data/jay-peak/graph.json')).toBe(false);
-    await sw.get('/data/jay-peak/graph.json', { headers: { 'x-group': 'ABCDEF', 'x-member': 'member-0001' } });
-    expect(sw.store.has('/data/jay-peak/graph.json')).toBe(false);
-    await sw.get('/data/jay-peak/graph.json');                 // the phone's own copy is still kept for offline use
-    expect(sw.store.has('/data/jay-peak/graph.json')).toBe(true);
+    expect([...sw.store.keys()]).toEqual(['/data/jay-peak/graph.json']);
+    online = false;
+    expect((await sw.get('/data/jay-peak/graph.json')).body).toBe('{"graph":1}');
   });
 });
 
@@ -48,6 +47,14 @@ describe('app screen fixes (#222)', () => {
       expect([0, 1, 2].map((i) => stepLevel(R, step(i)))).toEqual(['Green', 'Blue / Black', 'Blue, rating unconfirmed']);
       expect(stepLevel(R, { d: 2 })).toBe('Black');                                        // a step on no listed run
       expect(stepLevel({ scheme: 'eu', trails: [{ d: 1, c: 2 }] }, { ref: 0, d: 1 })).toBe('Red');
+    });
+    it('a run drawn black that counts as harder than black says so', () => {
+      const JP = { scheme: 'jp', trails: [{ name: 'Challenge', d: 3, c: 3 }, { name: 'Silky', d: 2, c: 3 }, { name: 'Off Piste', d: 3, c: 4 }, { name: 'Guess', d: 3, c: 3, u: true }] };
+      const on = (ref) => ({ kind: 'ski', ref, d: JP.trails[ref].d, name: JP.trails[ref].name, dist: 100 });
+      expect([0, 1, 2, 3].map((i) => stepLevel(JP, on(i)))).toEqual(['Black, expert', 'Black', 'Freeride', 'Black, expert, rating unconfirmed']);
+      const w = overWarning(JP, { over: [on(0)], steps: [on(1), on(0)] }, 2, dist);
+      expect([w.title, w.text]).toEqual(['No Black-only way there', 'The only route includes 100 m above your limit: Challenge (Black, expert). Everything else stays within it.']);
+      expect(stepLevel({ trails: [{ d: 3 }] }, { ref: 0, d: 3 })).toBe('Double black');
     });
     it('the warning says which runs, how far, and whether you are on one now', () => {
       const ridge = step(1), gully = step(2, 50);

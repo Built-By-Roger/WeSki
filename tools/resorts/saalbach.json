@@ -2,6 +2,7 @@
  "id": "saalbach",
  "name": "Saalbach Hinterglemm",
  "region": "Salzburg, Austria",
+ "street_lines_note": "Changed by hand on 2026-12-28 in the built map (copy 6be890e95f35 from 1a53cfd3feb0), because the straight walk led through water or over a railway. The new line follows streets, paths and bridges as the official base map basemap.at draws them (read 2026-12-28), a few metres exact. Places with such a line: MPREIS (198 m). Not to a place: two walks that led straight through the river now go over the road bridge beside them (134 and 55 m). The build does not make these lines by itself: add them again after a rebuild.",
  "tz": "Europe/Vienna",
  "terrain_source": "BEV Austria ALS DTM 1 m (CC BY 4.0)",
  "building_range": 150,
@@ -19,5 +20,7 @@
    "https://data.bev.gv.at/download/ALS/DTM/20230915/ALS_DTM_CRS3035RES50000mN2650000E4500000.tif"
   ]
  },
- "isolated_lifts_note": "2026-11-23: Schanteilift is new in OpenStreetMap: a short village lift (75 m rise) whose unnamed runs join nothing else on the ground."
+ "isolated_lifts_note": "2026-11-23: Schanteilift is new in OpenStreetMap: a short village lift (75 m rise) whose unnamed runs join nothing else on the ground.",
+ "way_tags": {"30042281": {"aerialway:occupancy": "6"}},
+ "way_tags_note": "B5: 'Zehner 6-seater' (https://www.saalbach.com/en/winter/ski-resort/operating-hours, read 2026-12-27); OpenStreetMap's tag made no sense"
 }

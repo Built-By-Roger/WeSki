@@ -2,9 +2,12 @@ import { Capacitor, CapacitorHttp, registerPlugin } from '@capacitor/core';
 import { NativePurchases } from '@capgo/native-purchases';
 import { AgeSignals } from '@capawesome/capacitor-age-signals';
 import { AppReview } from '@capawesome/capacitor-app-review';
-import { AGE_GATES, ageFromRange } from '../src/agesignal.js';
+import { AGE_GATES, ageFromRange, minorFromRange } from '../src/agesignal.js';
 import { Locator } from '../src/location.js';
+import { WatchBridge } from '../src/watchlink.js';
 import { gpsStep } from '../src/battery.js';
+import { App } from '@capacitor/app';
+import { catchPhoneLink } from '../src/joinlink.js';
 
 const background = registerPlugin('BackgroundGeolocation');
 /** The same file runs in the iPhone app and the Android app (ios-beta/prepare.mjs --android). */
@@ -57,6 +60,7 @@ function mapResponse(bytes, json) {
   return new Response(bytes, {headers: {'content-type': json ? 'application/json' : 'application/octet-stream'}});
 }
 const requestTimeout = 10000;
+const stravaTimeout = 40000;   // a whole ski day goes up, and our server waits for Strava's answer (worker/strava.js)
 const revalidateTimeout = 2500;
 function requestBody(body) {
   if (!body) return undefined;
@@ -79,10 +83,10 @@ window.fetch = async function(input, options = {}) {
       return new Response(ok ? Uint8Array.from(atob(result.data), c => c.charCodeAt(0)) : null,
         {status: ok ? 200 : (result.status === 200 ? 502 : result.status), headers: {'content-type': type}});
     }
-    const method = options.method || 'GET';
+    const method = options.method || 'GET', timeout = url.pathname.startsWith('/api/strava/') ? stravaTimeout : requestTimeout;
     const result = await CapacitorHttp.request({url: server + url.pathname + url.search, method,
       headers: options.headers || {}, data: requestBody(options.body), responseType: 'json',
-      connectTimeout: requestTimeout, readTimeout: requestTimeout});
+      connectTimeout: requestTimeout, readTimeout: timeout});
     return new Response(result.status === 204 ? null : JSON.stringify(result.data), {status: result.status, headers:{'content-type':'application/json'}});
   }
   const [, prefix, id, name] = url.pathname.split('/');
@@ -234,7 +238,7 @@ if (ANDROID) NativePurchases.addListener('transactionUpdated', tx => {
 
 if (!ANDROID) window.SkiWithMeStore = {
   name: 'apple',
-  /** Apple's own price for each plan, in the buyer's currency: {day: '$2.99', ...}. */
+  /** Apple's own price for each plan, in the buyer's currency: {day: '$1.99', ...}. */
   async prices() {
     const {products} = await NativePurchases.getProducts({productIdentifiers: Object.values(PRODUCT)});
     return Object.fromEntries(products.map(p => [planOf(p.identifier), p.priceString]).filter(([k]) => k));
@@ -280,9 +284,15 @@ window.SkiWithMeAge = {
     catch { return null; }
     if (!required) return null;
     const result = await AgeSignals.requestAgeRange(ANDROID ? undefined : {ageGates: AGE_GATES}).catch(() => null);
+    this.minor = minorFromRange(result);   // under 18? (src/main.js, comparing totals)
     return ageFromRange(result);
   },
 };
+
+// ---- Apple Watch (#312, docs/WATCH_PLAN.md). The plugin is in the iPhone app only when it was built with the watch app
+// (ios-beta/watch/add_watch.py); without it every call fails quietly and nothing is ever sent. src/main.js finds this
+// as window.SkiWithMeWatch, sends the watch a small snapshot every few seconds and obeys its buttons.
+if (!ANDROID) window.SkiWithMeWatch = new WatchBridge(registerPlugin('SkiWithMeWatch'));
 
 // Store rating (#537): Apple's StoreKit review request or Google Play's In-App Review, never a screen of our own. When
 // to ask is decided in src/rateprompt.js; the store then decides whether its pop-up actually shows (Apple at most 3 times
@@ -291,6 +301,23 @@ window.SkiWithMeAge = {
 window.SkiWithMeReview = {
   request: () => Promise.race([AppReview.requestReview(), new Promise((_, no) => setTimeout(() => no(new Error('review timeout')), 8000))]),
 };
+
+// The picture (#1015, src/daypic.js) and the video (#1026, src/dayvideo.js) of a ski day. Android's web view has no share sheet and cannot save a download, so our
+// own small plugin (ios-beta/SharePicturePlugin.java, added by configure_android.py) opens the phone's. The iPhone's web
+// view has navigator.share, which src/daypic.js uses by itself.
+if (ANDROID) {
+  const sharePicture = registerPlugin('SharePicture');
+  const PIECE = 1 << 20;   // base64 letters handed over at a time (a multiple of 4): a video is too long for one message
+  let last = Promise.resolve();   // one file at a time, so that the pieces of two never mix
+  const send = async (data, type) => {
+    for (let at = 0; at < data.length; at += PIECE) await sharePicture.add({data: data.slice(at, at + PIECE), type, first: at === 0});
+    return sharePicture.share({type});
+  };
+  window.SkiWithMeShare = {
+    /** data: the file in base64, type: image/jpeg or video/mp4. Resolves once the share sheet is open. */
+    picture(data, type) { return (last = last.catch(() => {}).then(() => send(data, type))); },
+  };
+}
 
 // Phone sensors (#552): the barometer, motion activity, the phone's heading and the battery, from our own small plugin
 // (ios-beta/PhoneSensorsPlugin.swift and .java, added by configure.py and configure_android.py). src/sensors.js starts
@@ -312,6 +339,106 @@ window.SkiWithMeSensors = {
   },
 };
 
+// Powder alerts as notifications (#1057, docs/POWDER_ALERTS.md), through @capacitor/push-notifications. Off until an owner
+// switches PHONE_PUSH on for the build (ios-beta/prepare.mjs): without it the plugin is not in the app and nothing here exists.
+// src/powderalerts.js uses it; the permission is asked only by ask(), when the skier turns the switch on.
+const pushBuilt = 'written by prepare.mjs';
+export function phonePush(plugin, platform) {
+  let asking = null;
+  const register = async () => {
+    const got = [];
+    let timer;
+    try {
+      return await new Promise((resolve, reject) => {
+        timer = setTimeout(() => reject(new Error('no answer from the notification service')), 15000);
+        got.push(plugin.addListener('registration', ({value}) => resolve(value)), plugin.addListener('registrationError', ({error}) => reject(new Error(error))));
+        Promise.all(got).then(() => plugin.register()).catch(reject);
+      });
+    } finally {
+      clearTimeout(timer);
+      for (const handle of got) handle.then(h => h.remove()).catch(() => {});
+    }
+  };
+  return {
+    platform,
+    permission: async () => (await plugin.checkPermissions()).receive,
+    ask: async () => (await plugin.requestPermissions()).receive,
+    /** This phone's address for notifications. channel: the name Android shows for them in its settings. */
+    async token(channel) {
+      if (platform === 'android') await plugin.createChannel({id: 'powder', name: channel, importance: 3});
+      return (asking ??= register().finally(() => { asking = null; }));
+    },
+    stop: () => plugin.unregister(),
+    /** cb({id, day}) for each tapped notification; one that started the app arrives here too. */
+    onTap(cb) {
+      plugin.addListener('pushNotificationActionPerformed', ({notification}) => {
+        const {resort, day} = notification?.data || {};
+        cb({id: String(resort || ''), day: String(day || '')});
+      }).catch(console.warn);
+    },
+  };
+}
+if (pushBuilt === 'on') window.SkiWithMePush = phonePush(registerPlugin('PushNotifications'), ANDROID ? 'android' : 'ios');
+
+// Invite links open the installed app (#1089, docs/STORE_RELEASE.md). The phone hands over the whole address; src/joinlink.js
+// keeps the group code, and the app shows the "Join a group" box. The address is never logged: its code is the group's key.
+const LAUNCH_LINK_READ = 'weski:launchlink';
+export const phoneLinks = (app, site, store) => ({
+  /** cb() for each invite link: the one that started the app, and those tapped while it is open. */
+  onJoin(cb) {
+    const open = address => { if (catchPhoneLink(address, site, store)) cb(); };
+    app.addListener('appUrlOpen', ({url}) => open(url)).catch(console.warn);
+    // the phone keeps answering with the launch link, so a page that loads again in the same app start does not ask
+    try { if (store.getItem(LAUNCH_LINK_READ)) return; store.setItem(LAUNCH_LINK_READ, '1'); } catch { /* storage off */ }
+    app.getLaunchUrl().then(launch => open(launch?.url)).catch(console.warn);
+  },
+});
+window.SkiWithMeLinks = phoneLinks(App, server, globalThis.sessionStorage);
+
+// Ski days saved as files (#1024, src/dayfilesui.js). Android's web view has no share sheet and cannot save a download, so our
+// own small plugin (ios-beta/ShareFilePlugin.java, added by configure_android.py) does; the file crosses in 1 MB pieces.
+// The iPhone's web view has navigator.share, which src/dayfilesui.js uses by itself.
+if (ANDROID) {
+  const shareFile = registerPlugin('ShareFile');
+  const PIECE = 3 * 2 ** 18;   // a multiple of 3 bytes, so each piece is whole base64
+  const base64 = blob => new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result).split(',')[1] || '');
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(blob);
+  });
+  window.SkiWithMeFile = {
+    /** Resolves once the share sheet is open. */
+    async save(blob, name) {
+      for (let at = 0; at < blob.size; at += PIECE) await shareFile.add({name, first: at === 0, data: await base64(blob.slice(at, at + PIECE))});
+      await shareFile.share({name});
+    },
+  };
+}
+
+// One ski day to Apple Health (#1056, src/sendday.js), through our own small plugin (ios-beta/HealthPlugin.swift). It is in the
+// app only when it was built with the switch APPLE_HEALTH (ios-beta/configure.py); without it the button does not show.
+if (!ANDROID && Capacitor.isPluginAvailable('SkiHealth')) {
+  const health = registerPlugin('SkiHealth');
+  window.SkiWithMeHealth = { save: day => health.save(day) };
+}
+
+// The card on the lock screen (#1083, src/livecard.js), through our own small plugin. iPhone: a Live Activity
+// (ios-beta/LiveCardPlugin.swift), only in an app built with the switch LOCK_CARD (docs/LOCK_SCREEN.md). Android: the
+// notification the app already shows while it records (ios-beta/LiveCardPlugin.java).
+if (Capacitor.isPluginAvailable('LiveCard')) {
+  const card = registerPlugin('LiveCard');
+  // the page was loaded anew: the card of the day before goes, unless nobody is looking (a phone in a pocket cannot start another)
+  if (globalThis.document?.visibilityState === 'visible') card.end().catch(console.warn);
+  window.SkiWithMeCard = {
+    /** Resolves to false when the phone does not show it now; then it is worth trying again. */
+    update: async content => (await card.update(content)).shown,
+    end: () => card.end().catch(console.warn),
+    /** cb('sos' | 'map') for a tapped button; one that started the app arrives here too. */
+    onOpen: cb => { card.addListener('open', ({what}) => cb(what)).catch(console.warn); },
+  };
+}
+
 // Sign in with Apple and Google (#625), through @capgo/capacitor-social-login. src/account.js asks our server for a
 // single-use nonce, then calls signIn here; the ID token goes back to our server (worker/signin.js), which checks it.
 // iPhone: Apple's own sheet and Google's own sign-in. Android: Google through the phone's Credential Manager; Apple has
@@ -330,6 +457,14 @@ function socialInit(ids) {
   })).catch(error => { socialReady = undefined; throw error; });
   return socialReady;
 }
+// Connecting Strava (#1056, src/sendday.js, worker/strava.js): its page opens in the phone's own browser sheet and comes back to
+// skiwithme://signin. Resolves what came back, or null when the sheet was closed.
+window.SkiWithMeStrava = {
+  async open(url) {
+    try { return new URL((await (await social()).openAuthSession({url, callbackURLScheme: 'skiwithme'})).callbackURL).searchParams; }
+    catch (error) { if (cancelled(error)) return null; throw error; }
+  },
+};
 window.SkiWithMeSignIn = {
   /** Whether this app can offer the provider with the server's ids (src/account.js providerWays). */
   can(provider, ids = {}) {

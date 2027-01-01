@@ -32,33 +32,39 @@ const b64url = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes))).re
 const enc = new TextEncoder();
 
 /** The signed request Google exchanges for an access token (RS256 JWT, valid 10 minutes). key: the parsed JSON key. */
-export async function serviceJwt(key, nowMs = Date.now()) {
+export async function serviceJwt(key, nowMs = Date.now(), scope = SCOPE) {
   const pem = String(key.private_key || '').replace(/-----[A-Z ]+-----/g, '').replace(/\s+/g, '');
   const der = Uint8Array.from(atob(pem), (c) => c.charCodeAt(0));
   const k = await crypto.subtle.importKey('pkcs8', der, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['sign']);
   const iat = Math.floor(nowMs / 1000);
   const head = b64url(enc.encode(JSON.stringify({ alg: 'RS256', typ: 'JWT' })));
-  const body = b64url(enc.encode(JSON.stringify({ iss: key.client_email, scope: SCOPE, aud: 'https://oauth2.googleapis.com/token', iat, exp: iat + 600 })));
+  const body = b64url(enc.encode(JSON.stringify({ iss: key.client_email, scope, aud: 'https://oauth2.googleapis.com/token', iat, exp: iat + 600 })));
   const sig = await crypto.subtle.sign('RSASSA-PKCS1-v1_5', k, enc.encode(`${head}.${body}`));
   return `${head}.${body}.${b64url(sig)}`;
 }
 
-let cached = null; // {token, until}: an access token lasts an hour; kept for this Worker instance only
+const cached = new Map(); // scope → {token, until}: an access token lasts an hour; kept for this Worker instance only
+/** A service account's JSON key file, parsed; null when missing or not one. */
+export function serviceKey(text) {
+  try { const key = JSON.parse(text || ''); return key?.client_email && key?.private_key ? key : null; } catch { return null; }
+}
 /** An access token for the Play Developer API, or null when the key is missing or Google refuses it. */
-export async function accessToken(env, fetcher = fetch, nowMs = Date.now()) {
-  if (cached && cached.until > nowMs + 60e3) return cached.token;
-  let key;
-  try { key = JSON.parse(env.GOOGLE_PLAY_KEY || ''); } catch { return null; }
-  if (!key?.client_email || !key?.private_key) return null;
+export const accessToken = (env, fetcher = fetch, nowMs = Date.now()) => googleToken(env.GOOGLE_PLAY_KEY, SCOPE, fetcher, nowMs);
+/** The same for any service account key and scope (notifications: worker/apppush.js). */
+export async function googleToken(keyText, scope, fetcher = fetch, nowMs = Date.now()) {
+  const had = cached.get(scope);
+  if (had && had.until > nowMs + 60e3) return had.token;
+  const key = serviceKey(keyText);
+  if (!key) return null;
   const r = await fetcher('https://oauth2.googleapis.com/token', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' },
-    body: `grant_type=${encodeURIComponent('urn:ietf:params:oauth:grant-type:jwt-bearer')}&assertion=${await serviceJwt(key, nowMs)}` });
+    body: `grant_type=${encodeURIComponent('urn:ietf:params:oauth:grant-type:jwt-bearer')}&assertion=${await serviceJwt(key, nowMs, scope)}` });
   if (!r.ok) return null;
   const j = await r.json();
   if (!j.access_token) return null;
-  cached = { token: j.access_token, until: nowMs + (Number(j.expires_in) || 3600) * 1000 };
-  return cached.token;
+  cached.set(scope, { token: j.access_token, until: nowMs + (Number(j.expires_in) || 3600) * 1000 });
+  return j.access_token;
 }
-export const forgetToken = () => { cached = null; };
+export const forgetToken = () => cached.clear();
 
 async function call(env, fetcher, path, method = 'GET') {
   const token = await accessToken(env, fetcher);

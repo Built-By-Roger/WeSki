@@ -46,7 +46,26 @@
    "source": "https://www.ruka.fi/en/slopes (slope 2, Front slope no. 2, 1 - Intermediate; fetched 2026-12-22); the 2024-25 trail map (skimap 36903) prints slope 2 red",
    "date": "2026-12-22",
    "method": "list"
+  },
+  {
+   "run": "Front Slope no. 2 (lower part)",
+   "from": 2,
+   "to": 3,
+   "way": "1332885055",
+   "source": "the resort's trail map 2024-25, the one its slope page links on 2026-12-25",
+   "date": "2026-12-25",
+   "method": "the map draws the upper part of 2 red and the part down to the village black; the list says intermediate for the whole slope; sources disagree, so the harder one"
   }
  ],
- "runs_note": "Checked 2026-12-22. The resort's list has three slopes called Treeride area (11c challenging, 17 easy, 25a intermediate); the name is not unique, so OpenStreetMap's red and black for the two drawn tree areas are kept. Ruka Park lines and the SuperPipe are parks, not drawn as runs. Finnish-named duplicates (Helppo reitti kylään, Reitti Kelolle, Reitti Mastolta) carry the same rating as their English names."
+ "runs_note": "Checked 2026-12-22. The resort's list has three slopes called Treeride area (11c challenging, 17 easy, 25a intermediate); the name is not unique, so OpenStreetMap's red and black for the two drawn tree areas are kept. Ruka Park lines and the SuperPipe are parks, not drawn as runs. Finnish-named duplicates (Helppo reitti kylään, Reitti Kelolle, Reitti Mastolta) carry the same rating as their English names.",
+ "way_ratings": {
+  "1332885055": 3
+ },
+ "way_ratings_note": "1332885055 (2026-12-25): the lower part of slope 2, down to the village, is black on the resort's trail map 2024-25, the one its slope page links on 2026-12-25, while its slope list has slope 2 as intermediate (red). The two disagree, so the harder one is kept, as a guess.",
+ "unconfirmed": {
+  "1332885055": "the resort's list says red, its map draws this part black; the harder one is shown"
+ },
+ "notes": [
+  "2026-12-25: all 41 slopes of the resort's list (ruka.fi/fi/hiihtokeskus/rinteet, that day) compared again: every level agrees except the lower part of slope 2 (see changes)."
+ ]
 }

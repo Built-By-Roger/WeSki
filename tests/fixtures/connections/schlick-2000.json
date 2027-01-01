@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-13",
+ "checked": "2026-12-26",
  "note": "problems tools/check_connections.py lists for this mountain that are known and left, with the reason; tests/connections.test.js fails on any other",
  "unreachable": {},
  "dead_end": {},
@@ -7,7 +7,8 @@
  "lift_end": {},
  "uphill": {},
  "doubled": {
-  "2 Sennjoch-Abfahrt ~ 4 Mitterjoch-Abfahrt": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
+  "2 Sennjoch-Abfahrt ~ 4 Mitterjoch-Abfahrt": "old name; can come out once the map with the new names is live",
+  "4 Mitterjoch-Abfahrt ~ 4 Mitterjoch-Abfahrt": "looked at on the resort's own panorama (www.stubai.at, read 2026-12-26): run 4 is drawn there as two strands beside the Sennjoch lift, each with its own number 4; ours lie up to 56 m apart",
   "3a Kanonenrohr ~ 5a Kanonenrohr": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"
  }
 }

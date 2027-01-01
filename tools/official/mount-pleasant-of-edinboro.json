@@ -1,20 +1,54 @@
 {
- "source": "Mount Pleasant of Edinboro trail map 2022",
- "fetched": "2026-12-14",
+ "source": "the resort's own trail map (www.skimountpleasant.com/about/trails, file draft-trail-map-6-22, read 2026-12-26); and its run table with a level for each run on the same page",
+ "fetched": "2026-12-26",
  "runs": {
   "Chestnut": 2,
   "Concord Glade": 2,
   "Laura's Lane": 0,
-  "Lexington glade": 2,
+  "Lexington Glade": 2,
   "Liberty": 1,
-  "Lower Quaker Run": 0,
-  "Meadow": 0,
+  "Lower Quaker": 0,
+  "The Meadow": 0,
   "Merrick's Patrol": 1,
-  "Morris pass": 0,
+  "Morris Pass": 1,
   "Revere's Ride": 2,
   "Spirit of '76": 1,
-  "T-Bar line": 2,
-  "Upper Quaker Run": 0
+  "T-Bar Line": 2,
+  "Upper Quaker": 0
  },
- "blue_black": []
+ "blue_black": [],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every line placed the same way and every level the same as on the map",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with map and table. The map shows Morris Pass green, the table Intermediate: the harder is taken. The printed Glade beside Spirit of '76 is blue above and black below without a clear place for the change; all of ours stays black. The 85 m link Glade (1125907293) and the green link 1125907292 have no name there",
+ "changes": [
+  {
+   "run": "Morris Pass",
+   "way": 1024906833,
+   "from": 0,
+   "to": 1,
+   "source": "its run table with a level for each run on the same page: Intermediate; the map draws it green, the harder is taken",
+   "date": "2026-12-26",
+   "method": "table by name; made harder",
+   "second_read": {
+    "to": 0,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26",
+    "note": "read from the map only, which shows green"
+   }
+  },
+  {
+   "run": "Morris Pass",
+   "way": 1125907288,
+   "from": 0,
+   "to": 1,
+   "source": "its run table with a level for each run on the same page: Intermediate; the map draws it green, the harder is taken",
+   "date": "2026-12-26",
+   "method": "table by name; made harder",
+   "second_read": {
+    "to": 0,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26",
+    "note": "read from the map only, which shows green"
+   }
+  }
+ ]
 }

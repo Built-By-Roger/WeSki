@@ -22,6 +22,7 @@
   "No. 1 Pait LIft": "No. 1 Pair Lift"
  },
  "base_link": 300,
- "shift_m": [12, 3],
- "shift_note": "OpenStreetMap lines here sit beside the cut runs on aerial photos (tools/align_trails.py --shift, 2026-11-20): the whole map is moved this many metres east and north"
+ "split_ways": {"1201570768": [[140.893333, 39.24245], "A6", "C4"]},
+ "split_ways_note": "2026-12-27: the resort's course page (www.getokogen.com/winter/01trail/) gives A6 1,410 m and C4 1,570 m, both beginner; our one line of 2,970 m is cut at the top of the quad into 1,400 m and 1,570 m",
+ "shift_note": "2026-12-27: the shift [12, 3] of 2026-11-20 is taken out again. OpenStreetMap was right: on the aerial photo of 2016 all eight building roofs, the lift stations and the roads fit without it (tools/bulk/aerial-check-japan-7.md). Do not set it again from the light/dark test"
 }

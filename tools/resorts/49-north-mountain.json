@@ -42,7 +42,11 @@
   "Hobbit Forrest": "Hobbit Forest",
   "Mineshaft": "Mine Shaft",
   "Silver Drife": "Silver Drift",
-  "Wolf Den": "Wolf's Den"
+  "Wolf Den": "Wolf's Den",
+  "Flying Dutchman": "Lost Dutchman",
+  "Tatanka": "Asgard",
+  "Gold Pan": "Gold Pan Alley",
+  "Payday #3": "Dreamer #3"
  },
  "split_ways": {
   "772029800": [
@@ -259,5 +263,30 @@
    "glade": false
   }
  ],
- "extra_note": "Approximate lines (2026-12-22) for runs on the resort's 2026-27 trail map that OpenStreetMap lacks, placed from the map against OpenStreetMap's neighbours and the terrain (each descends all the way): Gambler (green) from Beaver Slide just above Tamarack to Silver King; Tin Star, Gunslinger and Alpine Steel (black) from Silver Ridge across Beaver Slide down to Gambler and Silver King, in that order from Carpet Bagger's side; Double Jack (blue) from the Mahre's Gold / Single Jack junction to the Virtue end and Temptation top. Positions could be 50 m or more off."
+ "extra_note": "Approximate lines (2026-12-22) for runs on the resort's 2026-27 trail map that OpenStreetMap lacks, placed from the map against OpenStreetMap's neighbours and the terrain (each descends all the way): Gambler (green) from Beaver Slide just above Tamarack to Silver King; Tin Star, Gunslinger and Alpine Steel (black) from Silver Ridge across Beaver Slide down to Gambler and Silver King, in that order from Carpet Bagger's side; Double Jack (blue) from the Mahre's Gold / Single Jack junction to the Virtue end and Temptation top. Positions could be 50 m or more off.",
+ "way_tags": {
+  "6205507": {
+   "aerialway:duration": "7"
+  },
+  "6205510": {
+   "aerialway:duration": "9"
+  },
+  "6205514": {
+   "aerialway:duration": "4.75",
+   "aerialway:occupancy": "4"
+  },
+  "54673424": {
+   "aerialway:duration": "10"
+  },
+  "164662208": {
+   "aerialway:duration": "9.8"
+  },
+  "198237525": {
+   "aerialway:duration": "8.7"
+  },
+  "257544081": {
+   "aerialway:duration": "1"
+  }
+ },
+ "way_tags_note": "Ride times printed on the resort's 2026-27 trail map (ski49n.com), read 2026-12-25; the same map draws chair #3, Dreamer, as a quad"
 }

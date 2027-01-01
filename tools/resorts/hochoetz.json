@@ -46,7 +46,9 @@
   "30m": 100.0
  },
  "two_way_lifts": [
-  "Acherkogelbahn"
+  "Acherkogelbahn",
+  "30816450"
  ],
+ "two_way_lifts_note": "oetztal.com, winter hiking ticket: '1 return journey on the Ochsengartenbahn'; read 2026-12-24",
  "hold": "duplicate of hochoetz-kuhtai, which covers the Hochoetz and Kühtai sectors (2026-12-14)"
 }

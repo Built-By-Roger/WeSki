@@ -39,5 +39,8 @@
   "Ricochette": "Ricochet",
   "Irvine's Ravine": "Irving's Ravine",
   "Freds Folly": "Fred's Folly"
+ },
+ "drop_ways": {
+  "1089064581": "Bulldozer Hill (Pine Mountain Ski Jump): the ski jump, not a run. The resort's own site describes the Pine Mountain Ski Jump as a jumping hill, and its trail map does not show it as a run (www.pinemountainresort.com, both read 2026-12-26, the map also by a second reader who did not see our runs)"
  }
 }

@@ -1,5 +1,6 @@
 import { scoreForecast, roundHalfUp } from './score/index.js';
 import { sourceAge } from './score/explain.js';
+import { farDays } from './farscore.js';
 import { loadWeather, savedHistory } from '../weather.js';
 import { prefs } from '../store.js';
 import { forecastPoints } from './catalog.js';
@@ -48,8 +49,11 @@ export function scoreResort(resort, weather, { now = Date.now(), at = now, statu
   const opts = statusToScoreOpts(aged.status);
   if (aged.status?.hours?.assumed && opts.hours) opts.hours = { ...opts.hours, assumed: true };
   const ageHours = sourceAgeHours(weather, at, now);
-  const out = scoreForecast(resort, weather, { ...opts, today, ageHours, fetchAgeHours, ...(history ? { history } : {}) });
-  return { ...out, today, band: bandOfAges({ stale: weather?.stale, fetchAgeHours, ageHours }, aged.ageHours), days: out.days.filter((d) => d.date >= today) };
+  const all = { ...opts, today, ageHours, fetchAgeHours, ...(history ? { history } : {}) };
+  const out = scoreForecast(resort, weather, all), days = out.days.filter((d) => d.date >= today);
+  // the estimated days follow the last scored one: a clock change can leave one hour of a next day behind it
+  const far = farDays(resort, weather, days.filter((d) => d.status !== 'insufficient').at(-1)?.date, all);
+  return { ...out, today, band: bandOfAges({ stale: weather?.stale, fetchAgeHours, ageHours }, aged.ageHours), days, far };
 }
 
 const bandOfAges = (source, statusAge) => `${sourceAge(source)?.level ?? ''}|${isStale(statusAge)}`;
@@ -95,7 +99,7 @@ export async function loadForecast(resort, force = false, loader = loadWeather, 
   const quick = saved ? Promise.race([statusP, wait(STATUS_GRACE_MS).then(() => saved.status)]) : statusP;
   const [w, status] = await Promise.all([loader(place, force, { allowStale: true }), quick]);
   const serverStale = !!w.stale && !w.error;
-  const weather = { summit: w.summit, base: w.base, ageHours: w.ageHours ?? null, stale: serverStale, resolutionKm: w.resolutionKm ?? null, gridElevation: w.gridElevation, alerts: w.alerts ?? [], ...(w.ensemble ? { ensemble: w.ensemble } : {}), ...(w.snowpack ? { snowpack: w.snowpack } : {}), ...(w.modelSnow ? { modelSnow: w.modelSnow } : {}) };
+  const weather = { ...(w.outlook ? { outlook: w.outlook } : {}), summit: w.summit, base: w.base, ageHours: w.ageHours ?? null, stale: serverStale, resolutionKm: w.resolutionKm ?? null, gridElevation: w.gridElevation, alerts: w.alerts ?? [], ...(w.ensemble ? { ensemble: w.ensemble } : {}), ...(w.snowpack ? { snowpack: w.snowpack } : {}), ...(w.modelSnow ? { modelSnow: w.modelSnow } : {}) };
   const history = peekHistory(place, now)?.data ?? undefined;
   if (w.models?.length) weather.models = w.models; // second forecast models (issue #555): confidence only
   return { resort: place, at: w.at, source: w.source, fillSource: w.fillSource ?? null, stale: !!w.stale, serverStale, weather, status, history, scored: scoreResort(place, weather, { now, at: w.at, status, history }) };

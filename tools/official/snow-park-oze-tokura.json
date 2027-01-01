@@ -6,11 +6,11 @@
   "ダイナミックコース": 3,
   "パノラマ・かもしかコース": 2,
   "レッスンゲレンデ": 0,
-  "ロマンスコース": 0,
+  "ロマンスコース": 2,
   "十二平ゲレンデ": 2,
   "富士見コース": 2,
   "荒山コース": 3
  },
  "scheme": "colour",
- "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (oze-tokura.com answers with a web page instead of robots.txt); the ratings stay as they are"
+ "source_check": "2026-12-27: every level compared with the resort's own course list and map (https://ozetokura.co.jp/pages/cource, read again 21:30 UTC): all agree but one. ロマンスコース is 初級 (beginner) in the map's legend and 中級 (intermediate) in the course list on the same page; the harder one counts, so it is red"
 }

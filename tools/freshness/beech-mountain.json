@@ -4,16 +4,16 @@
  "trail_map": {
   "season": null,
   "year": 2025,
-  "source": "Beech Mountain Resort trail map (Bad Smith), skimap.org map 45675 (2025): printed trail legend with difficulty symbols; lifts are numbered, not named",
-  "url": null,
+  "source": "the resort's own run list, https://www.beechmountainresort.com/mountain/winter-trail-map/, read 2026-12-23; 16 of 19 runs agree with it. The rest from: Beech Mountain Resort trail map (Bad Smith), skimap.org map 45675 (2025): printed trail legend with difficulty symbols; lifts are numbered, not name",
+  "url": "https://www.beechmountainresort.com/mountain/winter-trail-map/",
   "skimap_area": "287",
   "skimap_map": "45675",
-  "read_on": "2026-11-24"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "Beech Mountain Resort trail map (Bad Smith), skimap.org map 45675 (2025): printed trail legend with difficulty symbols; lifts are numbered, not named",
-  "fetched": "2026-11-24"
+  "source": "the resort's own run list, https://www.beechmountainresort.com/mountain/winter-trail-map/, read 2026-12-23; 16 of 19 runs agree with it. The rest from: Beech Mountain Resort trail map (Bad Smith), skimap.org map 45675 (2025): printed trail legend with difficulty symbols; lifts are numbered, not name",
+  "fetched": "2026-12-23"
  },
  "osm": {
   "built": "2026-11-24"
@@ -26,8 +26,8 @@
   "source": "naip"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-s.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

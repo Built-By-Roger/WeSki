@@ -4,6 +4,7 @@ import contextlib
 import io
 import json
 import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -29,8 +30,10 @@ def height(x, y):
     return 1000 + 0.3 * x
 
 
-@unittest.skipUnless(build_data, "numpy, rasterio, shapely and pyproj are needed")
-class SmallResort(unittest.TestCase):
+class Invented(unittest.TestCase):
+    LIFTS = {1: ("Long Chair", "chair_lift", CHAIR)}
+    RUNS = RUNS
+
     @classmethod
     def setUpClass(cls):
         cls.tmp = tempfile.TemporaryDirectory()
@@ -43,8 +46,8 @@ class SmallResort(unittest.TestCase):
                            nodata=-999999, transform=rasterio.transform.from_origin(E0 + x0, N0 + y1, cell, cell)) as f:
             f.write(z, 1)
         nodes, ways, k = [], [], 0
-        for wid, tags, pts in [(1, {"aerialway": "chair_lift", "name": "Long Chair"}, CHAIR),
-                               *((w, {"piste:type": "downhill", "piste:difficulty": "easy", "name": n}, p) for w, (n, p) in RUNS.items())]:
+        for wid, tags, pts in [*((w, {"aerialway": k_, "name": n}, p) for w, (n, k_, p) in cls.LIFTS.items()),
+                               *((w, {"piste:type": "downhill", "piste:difficulty": "easy", "name": n}, p) for w, (n, p) in cls.RUNS.items())]:
             refs = []
             for x, y in pts:
                 k += 1
@@ -64,7 +67,7 @@ class SmallResort(unittest.TestCase):
         with open(f"{d}/cfg.json", "w") as f:
             json.dump({"id": "invented-hill", "name": "Invented Hill", "region": "Nowhere", "tz": "Europe/Rome", "summary": "", **extra}, f)
         with mock.patch.object(sys, "argv", ["build_data.py", f"{d}/cfg.json", f"{d}/map.osm", f"{d}/out", f"{d}/dem.tif"]), \
-                contextlib.redirect_stdout(io.StringIO()) as out:
+                mock.patch.dict(os.environ, {"WESKI_OFFLINE": "1"}), contextlib.redirect_stdout(io.StringIO()) as out:
             build_data.main()
         with open(f"{d}/out/resort.json") as f:
             return json.load(f), out.getvalue()
@@ -86,6 +89,9 @@ class SmallResort(unittest.TestCase):
                     todo.append(e["b"])
         return {name(e) for e in g["edges"] if e["k"] == "p" and e["a"] in seen}
 
+
+@unittest.skipUnless(build_data, "numpy, rasterio, shapely and pyproj are needed")
+class SmallResort(Invented):
     def test_a_lift_leads_to_the_run_at_the_middle_station(self):
         before, _ = self.build()
         after, said = self.build(**self.unload())
@@ -106,6 +112,109 @@ class SmallResort(unittest.TestCase):
                           (self.unload(y=100), "100 m from the lift line"),
                           (self.unload(x=10), "away from the stations"),
                           (self.unload(both=True), "one way only")):
+            with self.assertRaises(SystemExit) as e:
+                self.build(**cfg)
+            self.assertIn(text, str(e.exception))
+
+
+@unittest.skipUnless(build_data, "numpy, rasterio, shapely and pyproj are needed")
+class MovedStation(Invented):
+    """Two lifts of one line whose middle station has moved (config lift_meeting, #728)."""
+    LIFTS = {1: ("Lower Gondola", "gondola", [(0, 0), (500, 0), (1000, 0)]), 2: ("Upper Gondola", "gondola", [(1500, 0), (1000, 0)])}   # the upper one is drawn downhill
+    RUNS = {11: ("Front Side", [(1500, 10), (1400, -700), (300, -700), (20, -20)]), 12: ("Station Run", [(1500, 20), (1300, 500), (700, 400), (600, 5)])}
+
+    def move(self, x=600, y=0, lower="1", upper="2"):
+        return {"lift_meeting": {lower: {"upper": upper, "at": self.at(x, y), "why": "test"}}}
+
+    def ends(self, R):
+        return {L["name"]: (round(L["pts"][0], -1) - round(R["lifts"][0]["pts"][0], -1), round(L["len"], -1), L["bot"], L["top"]) for L in R["lifts"]}
+
+    def test_the_lifts_meet_at_the_new_station_and_a_run_ending_there_goes_on(self):
+        before, _ = self.build()
+        after, said = self.build(**self.move())
+        self.assertEqual(self.ends(before), {"Lower Gondola": (0, 1000, 1000, 1300), "Upper Gondola": (1000, 500, 1300, 1450)})
+        self.assertEqual(self.ends(after), {"Lower Gondola": (0, 600, 1000, 1180), "Upper Gondola": (600, 900, 1180, 1450)})
+        self.assertIn("lift meeting: Lower Gondola and Upper Gondola now meet 600 m along, not 1000 m", said)
+        g = after["graph"]
+        low, up = ([e for e in g["edges"] if e["k"] == "l" and e["r"] == i] for i in (0, 1))
+        self.assertEqual((len(low), len(up), low[0]["b"]), (1, 1, up[0]["a"]))
+        end = next(e["b"] for e in g["edges"] if e["k"] == "p" and after["trails"][e["r"]]["name"] == "Station Run" and not any(
+            o["k"] == "p" and o["a"] == e["b"] for o in g["edges"]))
+        self.assertTrue(end == up[0]["a"] or any(e["a"] == end and e["b"] == up[0]["a"] for e in g["edges"]))
+
+    def test_the_station_can_move_up_too(self):
+        after, _ = self.build(**self.move(x=1200))
+        self.assertEqual(self.ends(after), {"Lower Gondola": (0, 1200, 1000, 1360), "Upper Gondola": (1200, 300, 1360, 1450)})
+
+    def test_faults_in_the_config_stop_the_build(self):
+        for cfg, text in ((self.move(lower="7"), "not on the map: 7"), (self.move(upper="7"), "not on the map: 7"),
+                          (self.move(y=100), "100 m from the line"), (self.move(x=5), "away from the outer stations"),
+                          (self.move(upper="1"), "do not meet"), (self.move(lower="2", upper="1"), "is above")):
+            with self.assertRaises(SystemExit) as e:
+                self.build(**cfg)
+            self.assertIn(text, str(e.exception))
+
+
+@unittest.skipUnless(build_data, "numpy, rasterio, shapely and pyproj are needed")
+class DragLift(Invented):
+    """Skiers let go of a drag lift before its end wheel, where the runs start ("end": true)."""
+    LIFTS = {1: ("Glacier Drag", "platter", [(0, 0), (800, 0)]), 2: ("Upper Chair", "chair_lift", [(790, 40), (1500, 40)])}
+    RUNS = {11: ("Left Run", [(740, 1), (600, 200), (300, 200), (10, 10)]), 12: ("Right Run", [(740, 1), (600, -200), (300, -200), (10, -10)]),
+            13: ("High Run", [(1500, 45), (1300, 400), (780, 60)])}
+
+    def let_go(self, x=740, y=0, lift="1", **extra):
+        return self.unload(x, y, lift, end=True, **extra)
+
+    @staticmethod
+    def network(R):
+        """The network by places, not by numbers: lifts and joins one by one, runs as whole lengths; and the named places."""
+        g = R["graph"]
+        at = lambda n: tuple(round(v) for v in g["nodes"][n][:2])
+        runs = {}
+        for e in g["edges"]:
+            if e["k"] == "p":
+                runs[e["r"]] = runs.get(e["r"], 0) + e["len"]
+        return {"other": sorted((e["k"], e["r"], at(e["a"]), at(e["b"]), round(e["len"]), e["bi"], round(e.get("f", 1), 2)) for e in g["edges"] if e["k"] != "p"),
+                "runs": {r: round(v) for r, v in runs.items()},
+                "places": sorted((p["name"], round(p["x"]), round(p["y"]), at(p["n"])) for p in R["pois"]), "lifts": R["lifts"]}
+
+    def test_the_ride_and_the_top_end_where_the_runs_start(self):
+        before, _ = self.build()
+        R, said = self.build(**self.let_go())
+        self.assertIn("lift ride ends at the runs: Glacier Drag, 60 m before its end wheel", said)
+        ride, = [e for e in R["graph"]["edges"] if e["k"] == "l" and e["r"] == 0]
+        self.assertEqual((ride["f"], ride["bi"], "off" in ride, round(ride["len"])), (0.925, False, False, 740))
+        first = [e for e in R["graph"]["edges"] if e["k"] == "p" and e["r"] == 0][0]
+        self.assertEqual(ride["b"], first["a"])
+        self.assertEqual([p["n"] for p in R["pois"] if p["name"] == "Glacier Drag (top)"], [ride["b"]])
+        wheel = R["lifts"][0]["pts"][-2:]
+        self.assertFalse([e for e in R["graph"]["edges"] for n in (e["a"], e["b"]) if np.hypot(*np.subtract(R["graph"]["nodes"][n][:2], wheel)) < 5])
+        self.assertEqual(R["lifts"], before["lifts"])   # the drawn lift is the whole lift
+        self.assertLessEqual({"Left Run", "Right Run"}, self.reached(R))
+
+    def test_a_rebuild_gives_the_same_as_the_copy(self):
+        """tools/lift_let_go.mjs on the map built without the setting = the map built with it."""
+        d = self.tmp.name
+        self.build()
+        said = subprocess.run(["node", os.path.join(os.path.dirname(os.path.abspath(__file__)), "lift_let_go.mjs"), f"{d}/out", f"{d}/copy", "1"],
+                              check=True, capture_output=True, text=True).stdout
+        with open(f"{d}/copy/resort.json") as f:
+            copy = json.load(f)
+        entry = json.loads(said.splitlines()[-1])
+        self.assertAlmostEqual(entry["lift_unloading"]["1"]["at"][0], self.at(740, 1)[0], 5)
+        rebuilt, _ = self.build(**entry)   # with the very entry the tool prints
+        self.assertEqual(self.network(copy), self.network(rebuilt))
+
+    def test_faults_in_the_config_stop_the_build(self):
+        for cfg, text in ((self.let_go(lift="2", x=1440, y=40), "only for a drag lift"),
+                          (self.let_go(both=True), 'goes without "both"'),
+                          (self.let_go(reach=50), 'goes without "both"'),
+                          (self.let_go(y=30), "30 m from the lift line"),
+                          (self.let_go(x=600), "200 m before its end"),
+                          (self.let_go(x=795), "5 m before its end"),
+                          (self.let_go(x=760), "no run starts within 6 m"),
+                          (self.let_go(lift="9"), "not on the map: 9"),
+                          ({**self.let_go(), "lift_boarding": {"1": {"at": self.at(400, 0)}}}, "also in lift_boarding")):
             with self.assertRaises(SystemExit) as e:
                 self.build(**cfg)
             self.assertIn(text, str(e.exception))

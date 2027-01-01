@@ -103,7 +103,10 @@
  },
  "unconfirmed": {
   "1235756714": "not on the resort's trail map; much steeper than a green run (47 % over 50 m)",
-  "1238347532": "not on the resort's trail map; much steeper than a green run (37 % over 50 m)"
+  "1238347532": "not on the resort's trail map; much steeper than a green run (37 % over 50 m)",
+  "1364267714": "not drawn on the resort's own map (gala.co.jp) (2026-12-24)",
+  "1364267712": "not drawn on the resort's own map (gala.co.jp) (2026-12-24)",
+  "1364267713": "not drawn on the resort's own map (gala.co.jp) (2026-12-24)"
  },
  "changes": [
   {

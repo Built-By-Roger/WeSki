@@ -1,6 +1,6 @@
 {
- "source": "Furano Ski Resort map 2026-27 on the resort's own site (princehotels.com/en/ski/furano), read by eye 2026-12-22, matched by course code and position",
- "fetched": "2026-12-22",
+ "source": "Furano Ski Resort map 2026-27 on the resort's own site (princehotels.com/en/ski/furano/mountain_map.jpg), read by eye 2026-12-22 and 2026-12-25, matched by course code and position, and the resort's typed trail list on the same site, read 2026-12-25",
+ "fetched": "2026-12-25",
  "runs": {
   "Azeria": 0,
   "Dynamic": 2,
@@ -27,7 +27,8 @@
   "ロマンス": 2,
   "連絡C": 2,
   "K3": 3,
-  "Ladies Downhill": 2
+  "Ladies Downhill": 2,
+  "F3": 2
  },
  "scheme": "colour",
  "second_source": "resort map (skimap.org 47083, matched by code and position)",
@@ -38,10 +39,14 @@
  },
  "way_ratings": {
   "667069894": 3,
-  "20507322337": 3
+  "20507322337": 3,
+  "507273135": 0,
+  "667342805": 0,
+  "667047169": 0,
+  "667342800": 0
  },
- "way_ratings_note": "667069894 is the straight line to the right of the bends of K1; the map draws K3 there, black. The straight piece between the ends of the first bend (cut from way 507322337) is the top of K3.",
- "open": "The lower part of Spies is B1, green on the map; it stays at the harder intermediate because the map does not show clearly where A1 ends. K1 is Ladies Downhill, intermediate (blue square) on the 2026-27 map, as on the live map. The short stretch that K1 and K3 share between the two bends stays with K1.",
+ "way_ratings_note": "667069894 is the straight line to the right of the bends of K1; the map draws K3 there, black. The straight piece between the ends of the first bend (cut from way 507322337) is the top of K3. The three ways of B1 (507273135, 667342805 and 667047169, named Spies in OpenStreetMap below the first) and D1 (667342800, named Sailer) are green: the resort's typed trail list says Beginner for both (B1: 1,410 m, at most 25 degrees; D1: 795 m, 26 degrees), its 2026-27 map draws them green, and a second reader who did not see our map read the same (2026-12-25).",
+ "open": "K1 is Ladies Downhill, intermediate (blue square) on the 2026-27 map, as on the live map. The short stretch that K1 and K3 share between the two bends stays with K1. F3 is on the 2026-27 map (ungroomed, intermediate) but not in the typed list, which is older.",
  "colour_check": "Checked 2026-12-22: no run's colour on our map is easier than its level or than the resort's colour, apart from the K3 piece above.",
  "changes": [
   {
@@ -70,6 +75,66 @@
     "to": 3,
     "by": "second reader given only crops of the map",
     "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "B1",
+   "way": "507273135",
+   "from": 2,
+   "to": 0,
+   "source": "the resort's typed trail list (https://www.princehotels.com/en/ski/furano/) and its 2026-27 map (https://www.princehotels.com/en/ski/furano/mountain_map.jpg): B1 is Beginner",
+   "date": "2026-12-25",
+   "method": "list and map",
+   "first_read_by": "hand-check session",
+   "second_read": {
+    "to": 0,
+    "by": "second reader who saw only the resort's map",
+    "date": "2026-12-25"
+   }
+  },
+  {
+   "run": "Spies",
+   "way": "667342805",
+   "from": 2,
+   "to": 0,
+   "source": "the resort's typed trail list (https://www.princehotels.com/en/ski/furano/) and its 2026-27 map (https://www.princehotels.com/en/ski/furano/mountain_map.jpg): B1 is Beginner",
+   "date": "2026-12-25",
+   "method": "list and map",
+   "first_read_by": "hand-check session",
+   "second_read": {
+    "to": 0,
+    "by": "second reader who saw only the resort's map",
+    "date": "2026-12-25"
+   }
+  },
+  {
+   "run": "Spies",
+   "way": "667047169",
+   "from": 2,
+   "to": 0,
+   "source": "the resort's typed trail list (https://www.princehotels.com/en/ski/furano/) and its 2026-27 map (https://www.princehotels.com/en/ski/furano/mountain_map.jpg): B1 is Beginner",
+   "date": "2026-12-25",
+   "method": "list and map",
+   "first_read_by": "hand-check session",
+   "second_read": {
+    "to": 0,
+    "by": "second reader who saw only the resort's map",
+    "date": "2026-12-25"
+   }
+  },
+  {
+   "run": "Sailer",
+   "way": "667342800",
+   "from": 2,
+   "to": 0,
+   "source": "the resort's typed trail list (https://www.princehotels.com/en/ski/furano/) and its 2026-27 map (https://www.princehotels.com/en/ski/furano/mountain_map.jpg): D1 is Beginner",
+   "date": "2026-12-25",
+   "method": "list and map",
+   "first_read_by": "hand-check session",
+   "second_read": {
+    "to": 0,
+    "by": "second reader who saw only the resort's map",
+    "date": "2026-12-25"
    }
   }
  ]

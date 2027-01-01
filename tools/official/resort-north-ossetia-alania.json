@@ -1,0 +1,13 @@
+{
+ "source": "the resort's own list of runs with lengths, mamison-resort.ru/trails, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "partial": "the two longest runs. By length 1490288359 is probably 2B (hard), 1490288356 2E (very hard), 1490288354 and 1490288355 2F and 2G (medium), 1490288362 and 1490288363 2A (medium); all of these agree with ours. 1B, 2C and 2D could not be told apart from the other runs, which keep the level they have",
+ "runs": {},
+ "way_ratings": {
+  "1490288366": 0,
+  "1490288365": 2
+ },
+ "way_ratings_note": "by length and lift: 1490288366 = 3A, easy, 4,136 m; 1490288365 = 1A, hard, 3,660 m. Our runs have no names",
+ "changes": []
+}

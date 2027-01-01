@@ -46,5 +46,6 @@
   "257123699": 2,
   "257007064": 1
  },
- "keep_live_note": "2026-12-23: pinned at the rating the live map has. A plain rebuild from OpenStreetMap could have shown them easier, and no source allows that (tools/bulk/easier_at_rebuild.py). Take a pin out only with a clear reading of the resort's own map or list."
+ "keep_live_note": "2026-12-23: pinned at the rating the live map has. A plain rebuild from OpenStreetMap could have shown them easier, and no source allows that (tools/bulk/easier_at_rebuild.py). Take a pin out only with a clear reading of the resort's own map or list.",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own winter piste map of 2021 (www.semnoz.fr, read 2026-12-26); its newer map is for the summer. Every level is the same. Not on ours: Marmotte (blue, beside the Panoramique). Two dotted lines marked 'accès interdit DANGER / réservé service' are not on ours either. No rescue number found"
 }

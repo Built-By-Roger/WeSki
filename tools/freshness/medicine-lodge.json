@@ -4,16 +4,16 @@
  "trail_map": {
   "season": null,
   "year": 2020,
-  "source": "Medicine Lodge trail map 2020-22 (skimap 23426)",
-  "url": null,
+  "source": "the hill's own trail map of November 2020, the one its site still gives (www.medicinelodgeskihill.com, page prices--map, read 2026-12-26)",
+  "url": "https://www.medicinelodgeskihill.com/prices--map.html",
   "skimap_area": "2176",
   "skimap_map": null,
-  "read_on": "2026-12-14"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "Medicine Lodge trail map 2020-22 (skimap 23426)",
-  "fetched": "2026-12-14"
+  "source": "the hill's own trail map of November 2020, the one its site still gives (www.medicinelodgeskihill.com, page prices--map, read 2026-12-26)",
+  "fetched": "2026-12-26"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-s.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

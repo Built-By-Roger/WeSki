@@ -4,16 +4,16 @@
  "trail_map": {
   "season": null,
   "year": null,
-  "source": "resort interactive piste map (winter.intermaps.com/weinebene), lift-named pistes matched to the map's names",
-  "url": null,
+  "source": "Weinebene's own piste map (www.weinebene.at, images/weinebene/piste_karte.jpg, on its page Pistenzauber; undated, key: black difficult, red medium, blue easy), read 2026-12-22 by position on a true plan against the lifts. Replaces the Intermaps view used before",
+  "url": "https://www.weinebene.at/images/weinebene/piste_karte.jpg",
   "skimap_area": "13499",
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "resort interactive piste map (winter.intermaps.com/weinebene), lift-named pistes matched to the map's names",
-  "fetched": "2026-12-15"
+  "source": "Weinebene's own piste map (www.weinebene.at, images/weinebene/piste_karte.jpg, on its page Pistenzauber; undated, key: black difficult, red medium, blue easy), read 2026-12-22 by position on a true plan against the lifts. Replaces the Intermaps view used before",
+  "fetched": "2026-12-22"
  },
  "osm": {
   "built": "2026-12-13"
@@ -22,12 +22,12 @@
   "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-27",
   "source": "at"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zn.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

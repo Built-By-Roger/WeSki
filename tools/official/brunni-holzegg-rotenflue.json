@@ -120,5 +120,6 @@
  ],
  "confirm": {
   "way 328471738": "blue 21 on the Mythenregion winter map 2026-27 (skimap.org 48929). It comes in from the neighbouring Ibergeregg side, whose lifts are not on this map, so it cannot count as a listed run that a lift here reaches."
- }
+ },
+ "full_check": "2026-12-27: the resort's map is on siscontrol.ch and its winter leaflet in a closed folder; the levels stay as read. The number of the ski patrol is in src/emergency.json"
 }

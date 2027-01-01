@@ -1,5 +1,7 @@
 {
  "id": "san-bernadino-pian-cales",
+ "skip_pois": ["Ex Albergo Albarella"],
+ "pois_note": "read 2026-12-26 on the live map (#837): a former hotel, by its own name",
  "name": "San Bernadino - Pian Cales",
  "region": "Graubunden, Switzerland",
  "tz": "Europe/Zurich",

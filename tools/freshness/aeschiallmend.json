@@ -3,15 +3,18 @@
  "name": "Aeschiallmend",
  "trail_map": {
   "season": null,
-  "year": null,
-  "source": null,
-  "url": null,
+  "year": 2023,
+  "source": "the lift company's own run map (https://skilift-aeschiried.ch/skilift-details/, picture pistenplan of 2023), read 2026-12-23. Legend: blue easy, red medium. robots.txt leaves it open",
+  "url": "https://skilift-aeschiried.ch/wp-content/uploads/2023/08/pistenplan-1024x930.jpg",
   "skimap_area": "12874",
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2026-12-26"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "source": "the lift company's own run map (https://skilift-aeschiried.ch/skilift-details/, picture pistenplan of 2023), read 2026-12-23. Legend: blue easy, red medium. robots.txt leaves it open",
+  "fetched": "2026-12-23"
+ },
  "osm": {
   "built": "2026-12-13"
  },
@@ -23,8 +26,8 @@
   "source": "swiss"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zx.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

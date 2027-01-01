@@ -34,5 +34,12 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "52086703": "Kossuth 3",
+  "52086739": "Kossuth 4",
+  "52086706": "Kossuth 5",
+  "52086877": ""
+ },
+ "way_names_note": "3 black, 4 red and 5 blue on the resort's own list and map (harghitaski.ro, palyaterkep-nagy.jpg, read 2026-12-26); two readings, the second blind, agree. OpenStreetMap calls the same runs Kossuth 1, 2 and 3; the short 52086877 has no number on the map"
 }

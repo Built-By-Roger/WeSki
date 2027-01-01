@@ -45,5 +45,15 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "lift_unloading": {
+  "32653512": {
+   "at": [
+    13.428527,
+    47.300217
+   ],
+   "end": true,
+   "why": "its onward runs (Kogelalm, Flachauwinkl 6er-Highliner II) all start on the lift's line 49 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

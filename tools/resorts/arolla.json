@@ -37,5 +37,36 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "way_names": {
+  "1375037670": "Les Chottes"
+ },
+ "way_names_note": "by place on the ski region's own live piste map (infosnow.ch/~apgmontagne/?id=63&tab=map-wi, drawing of 4/2024, read 2026-12-26)",
+ "split_ways_note": "L'Alpe (red) runs from the crossing with Chemin des Marmottes to the top of the Fontanesses 2 lift; Chemin des Marmottes (blue) ends where the ski route n5 Pra-Gra comes in, and the way on is that ski route: the ski region's own live piste map (infosnow.ch/~apgmontagne/?id=63&tab=map-wi, drawing of 4/2024, read 2026-12-26)",
+ "split_ways": {
+  "1024172875": [
+   [
+    7.467594,
+    46.024933
+   ],
+   "Guitza",
+   "L'Alpe"
+  ],
+  "781307413": [
+   [
+    7.472177,
+    46.02043
+   ],
+   "Fontanesses 1",
+   "L'Alpe"
+  ],
+  "1024172876": [
+   [
+    7.477381,
+    46.030951
+   ],
+   "Chemin des Marmottes",
+   "Pra-Gra"
+  ]
  }
 }

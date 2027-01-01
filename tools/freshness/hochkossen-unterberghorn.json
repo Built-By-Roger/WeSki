@@ -5,10 +5,10 @@
   "season": null,
   "year": null,
   "source": "Hochkössen piste map (skimap.org 47720). PARTIAL: only the runs named here were checked (quick check of ski routes, 2026-12-22); the resort's other runs still carry OpenStreetMap's rating",
-  "url": null,
+  "url": "https://skisport.com/hochkoessen/en/winter/ski-area",
   "skimap_area": "12430",
   "skimap_map": "47720",
-  "read_on": "2026-12-22"
+  "read_on": "2026-12-27"
  },
  "feed": [],
  "ratings": {
@@ -22,12 +22,12 @@
   "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-27",
   "source": "at"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-27",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zza.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

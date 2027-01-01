@@ -59,10 +59,16 @@ export function saveList(prefs, list) {
 
 const CONFIDENCE_RANK = { High: 3, Medium: 2, Low: 1 };
 
+/** A forecast's day by date: one of the scored days, else an estimated one (farscore.js), which also replaces a last day of only an hour. */
+export function scoredDay(forecast, date) {
+  const s = forecast?.scored, day = s?.days.find((d) => d.date === date);
+  return day && day.status !== 'insufficient' ? day : s?.far?.find((d) => d.date === date) ?? day;
+}
+
 export function sortRows(rows, date) {
   if (!date) return rows;
   const key = (row) => {
-    const day = row.forecast?.scored?.days.find((d) => d.date === date);
+    const day = scoredDay(row.forecast, date);
     return day?.status === 'ok' ? day : null;
   };
   return rows
@@ -79,8 +85,8 @@ export function sortRows(rows, date) {
 
 export function topPickId(rows, date) {
   const first = sortRows(rows, date)[0];
-  const day = first?.forecast?.scored?.days.find((d) => d.date === date);
-  return day?.status === 'ok' ? first.resort.id : null;
+  const day = scoredDay(first?.forecast, date);
+  return day?.status === 'ok' && !day.estimate ? first.resort.id : null;
 }
 
 /**
@@ -90,7 +96,7 @@ export function topPickId(rows, date) {
  */
 export function closeCallIds(rows, date) {
   const [a, b] = sortRows(rows, date);
-  const day = (row) => row?.forecast?.scored?.days.find((d) => d.date === date);
+  const day = (row) => scoredDay(row?.forecast, date);
   const da = day(a), db = day(b);
   if (da?.status !== 'ok' || db?.status !== 'ok') return null;
   const u = Math.max(da.uncertainty ?? -1, db.uncertainty ?? -1);

@@ -45,7 +45,7 @@
   "Perseverence": "Perseverance"
  },
  "map_names_note": "OpenStreetMap spells it Perseverence; the resort writes Perseverance.",
- "not_on_list_note": "Backside trees, Bermuda triangle, Dragon's Back and SDN are on neither the resort's list nor its map: they keep OpenStreetMap's harder ratings.",
+ "not_on_list_note": "Backside trees, Bermuda triangle, Dragon's Back and SDN are on neither the resort's list nor its map (read again 2026-12-26, the map also by a second reader): hidden, see drop_ways in tools/resorts/willamette-pass.json. Two made-up joins without a way number that lead only into SDN are hidden with it by hand; a rebuild will not make them.",
  "changes": [
   {
    "run": "RTS",
