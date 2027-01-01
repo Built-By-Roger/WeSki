@@ -58,14 +58,16 @@ export function closedBy(text, url) {
 /** The same site under its other name: with "www." or without. */
 export const twin = host => host.startsWith("www.") ? host.slice(4) : `www.${host}`;
 
-/** robots.txt of `host` with `get(url)` → { status, type, next, text }; a redirect counts only between the two names. */
+/** robots.txt of `host` with `get(url)` → { status, type, next, text }. A redirect is followed (RFC 9309) only between
+    the two names of the site: the rules found there count for both. */
 function read(host, get) {
   let url = `https://${host}/robots.txt`;
   for (let hop = 0; hop < 6; hop++) {
     const a = get(url);
     if (a.status < 300 || a.status >= 400 || !a.next) return a;
     const to = new URL(a.next, url);
-    if (![host, twin(host)].includes(to.hostname) || to.protocol !== "https:") return { status: a.status, text: "", to: to.hostname };
+    if (![host, twin(host)].includes(to.hostname)) return { status: a.status, text: "", to: to.hostname };
+    to.protocol = "https:"; // some sites send on to http:// first; we ask the same address over https
     url = to.href;
   }
   return { status: 310, text: "" };

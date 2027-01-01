@@ -604,6 +604,7 @@ Which maps were read, and the count behind the list: `docs/TWO_COLOUR_CHECK_WORL
 | Snow Summit (`snow-summit`) | cb6fa54d6e23 | 0cc2262c43bf | Log Road Trail, Comeback Trail and 6 Road Trail, 885 m, green → blue: **harder** | none | 1,740: 69 with more blue for green skiers, at most 185 m, 9 over 5 minutes longer, see below |
 | Teton Pass (`teton-pass`) | 834f024cb934 | 5443f718b460 | No-Name Lift hidden for this winter; not a harder piece, found on the way | none | 60: 8 lost, all to the top of the hidden lift; 4 with more hard ground, all from its foot, see below |
 | Muju Deogyusan (`muju-deogyusan-muju-deogyusan`) | fde5f39978ea | 8fa5182fda28 | Eastern, upper part (이스턴 상단), 368 m, green → blue: **harder** | none | 924: 130 with more blue for green skiers, at most 363 m, none with more black, none over 5 minutes longer |
+| Montage Mountain (`montage-mountain`) | 1d13895c7064 | efb32e93fe55 | Spur, 83 m from Switch to Spike, and the last 105 m of Snake, from Spike to Mainline: both nameless, green → blue, and named: **harder** | 927 (part) | 264, nothing changed |
 
 On every copy but Teton Pass: 0 trips lost, no shown run lost, cards as before. tests/resorts, tests/connections and tests/run-ends pass on all of them.
 
@@ -614,6 +615,7 @@ On every copy but Teton Pass: 0 trips lost, no shown run lost, cards as before. 
 - **Teton Pass (map of 2026):** "No-Name Lift, not operating", and the mountain page counts two lifts, Big Bear Chair and a conveyor; a second AI reader read the same words. Card: lifts 3 to 2. The map still draws the 11 runs that start beyond that lift, and no page of the resort says how people get to them. So they stay drawn, and `tests/fixtures/connections/teton-pass.json` says "no way", as for the summit runs of Mount Racey, whose gondola is closed this winter.
   **Push this map only after that file is on main.** From the foot of the closed lift a green skier now has 114 m two levels above, a blue one 289 m one level above; that spot is itself reached over the black North Gully Escape.
   Every level agrees with the map. Tomahawk (black) is on the map and missing on ours.
+- **Montage Mountain (the resort's map of winter 2026, read 2027-01-01):** it draws both links blue. The app counts 23 runs instead of 22. The green link from the foot of Switch to the lodge (44670054) and the one between Lower Runaway and Cannonball (45777671, 61 m) are not on the map and stay as they are.
 - **Muju Deogyusan (the resort's Slope Map, read 2027-01-01):** it draws Eastern blue from the top of the Yacht lift to the top
   of the Boat lift, and green below. The typed list counts the whole run as beginner, so the two disagree and the harder level
   holds. Green skiers keep the lower part, from the Boat lift.
