@@ -228,7 +228,6 @@ export const LIVE_ALIASES = {
   },
   'bear-mountain': { 'Chair 5': 'Midway Chair 5' },
   'snow-summit': { 'Chair 1': 'Chair 1 East-Mountain Xpress', 'Chair 2': 'Chair 2 All-Mountain Xpress' },
-  'gressoney-saint-jean': { 'WEISSMATTEN prima tratta': 'Weissmatten', 'WEISSMATTEN seconda tratta': 'Weissmatten' },
   'oppdal-skisenter': { 'L. Barneheisen': 'Barneheis' },   // the one at Stølen (626 to 656 m), not Barneheisen at Vangslia
   'june-mountain': { Bodie: 'Bodle' },   // the map's spelling is a typo of the resort's
   'arapahoe-basin': {

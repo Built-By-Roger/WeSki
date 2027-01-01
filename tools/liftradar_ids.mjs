@@ -26,11 +26,13 @@ const CLOSED_HOSTS = ['intermaps.com'];
 const CLOSED_KEYS = ['fr/courchevel'];   // courchevel.com closes /api/, its Lumiplan data
 // Not added in #1028, for the same reason: each site's robots.txt was read on 2026-12-29
 const SKISTAR = 'www.skistar.com closes /_publicapi/, and it is not known whether LiftRadar reads that';
+const LOVEVDA = 'www.lovevda.it closes its site to us by name';
 const HELD_KEYS = {
-  'it/chamois': 'www.lovevda.it closes its site to us by name',
+  // the other four were shown until the owners took them off on 2027-01-01 (#1047)
+  'it/chamois': LOVEVDA, 'it/brusson': LOVEVDA, 'it/champorcher': LOVEVDA, 'it/gressoney-saint-jean': LOVEVDA, 'it/torgnon': LOVEVDA,
   'fr/chabanon': 'the robots.txt of www.selonnetchabanon-tourisme.fr could not be read',
   'it/bardonecchia': 'www.bardonecchiaski.com closes /AJAX/, where its lift states probably come from',
-  // Lindvallen and Tandådalen used this site before #1028: whether they stay is the owners' decision
+  // Lindvallen and Tandådalen used this site before #1028 and stay (owner, 2027-01-01)
   'se/bjornrike': SKISTAR, 'se/klovsjo': SKISTAR, 'se/vemdalsskalet': SKISTAR,
 };
 // LiftRadar fills in the lift names from OpenStreetMap where it has no list of lifts: our maps have the same names, so
