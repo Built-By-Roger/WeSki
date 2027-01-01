@@ -226,8 +226,11 @@ this season, for the members who switched on "Show my totals to this group". Off
 1 August (1 January south of the equator). What is sent and kept: "Groups" in `docs/PRIVACY_DATA.md`.
 
 **Picture of the day** (`src/daypic.js`, button on a saved day): a 1080 × 1920 picture drawn on the phone, with mountain,
-date, vertical, runs, distance, time and the runs and lifts ridden over the mountain's own ground heights, with the terrain
-credit. Only finished runs and lifts close to the resort's own lines are drawn, so the way from a car or a house never is. It
+date, vertical, runs, distance and time over the app's own 3D map, without its runs, lifts, labels, people, zones and
+map layers: only what was ridden is drawn (owner, 2027-01-01, issue #1094, `src/daymap.js`), by difficulty or, with the
+switch under the picture, all in one color. Where the GPS track follows a run or a lift, the map's own line is drawn as far as it was ridden;
+a run that was only crossed is left out, and ground away from every run keeps the track itself, in grey. The map's sources
+are credited in full. Where the 3D view is not to be had, the older drawing on white ground is made instead. Only finished runs and lifts close to the resort's own lines are drawn, so the way from a car or a house never is. It
 covers one recording. It opens the share sheet where there is one, else it is saved as a file; the Android app uses its own
 small plugin (`ios-beta/SharePicturePlugin.java`), since its web view has no share sheet.
 

@@ -1457,4 +1457,7 @@ export default {
   3739: "Apri SkiWithMe per aggiornare",
   3740: "SOS: apri la pagina di emergenza",
   3741: "1 discesa",
+  3820: "Colori delle piste",
+  3821: "Per difficoltà",
+  3822: "Un solo colore",
 };

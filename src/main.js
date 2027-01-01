@@ -54,7 +54,8 @@ import { createPowder } from './powderalerts.js';
 import { loadList } from './forecast/watchlist.js';
 import { canForecast } from './forecast/resorts.js';
 import { forecastPoints } from './forecast/catalog.js';
-import { createDayPicture, trackParts } from './daypic.js';
+import { FRAME, createDayPicture, trackParts } from './daypic.js';
+import { riddenLines, shootDay } from './daymap.js';
 import { loadWeather, loadHistory as loadSnowHistory, describeCode, hourIndex, skiNotes } from './weather.js';
 import { COMING_SOON } from './resorts.js';
 import { Clouds } from './clouds.js';
@@ -3178,12 +3179,19 @@ function sheetSession(id) {
     <button class="btn danger" data-act="delete-session" data-id="${esc(s.id)}">Delete session</button>`];
 }
 
+/** Every source of the 3D map, for a picture or a video of it. */
+function mapCredit() {
+  const src = S.resort?.sources || {};
+  return [src.map, src.map?.includes('OpenStreetMap') && 'openstreetmap.org/copyright', src.landcover, src.terrain, src.surround].filter(Boolean).join(' · ');
+}
+
 /** What the picture of a saved day shows (src/daypic.js): no speed, no names, only its track on the runs and lifts. */
 function dayPictureData(id) {
   const s = (S.history || []).find((x) => x.id === id);
   if (!s || s.origin) return null;   // an imported day from a mountain without a map here (#1024): not this mountain's positions
-  const v = vertParts(s.stats.vert), d = distParts(s.stats.skiDist);
-  return { mountain: S.place.name, date: fmtLongDay(s.start, S.place.tz), sim: s.sim ? t('Simulated location') : '', track: trackParts(s.points, s.stats, S.resort), geo: S.geo, credit: S.resort.sources?.terrain || '',
+  const v = vertParts(s.stats.vert), d = distParts(s.stats.skiDist), track = trackParts(s.points, s.stats, S.resort), R = S.resort;
+  return { mountain: S.place.name, date: fmtLongDay(s.start, S.place.tz), sim: s.sim ? t('Simulated location') : '', track, geo: S.geo, mapCredit: mapCredit(),
+    shoot: (style) => (S.map && track.length ? shootDay(S.map, track, riddenLines(track, R), R, style, FRAME) : null), credit: S.resort.sources?.terrain || '',
     facts: [[t('Vertical'), ...v], [t('Runs'), s.stats.runCount], [t('Distance'), ...d], [t('Ski time'), fmtDur(s.stats.skiTime)]],
     alt: t('Your ski day at {0}: {1} of vertical, {2} runs.', S.place.name, v.join(' '), s.stats.runCount) };
 }
@@ -3192,11 +3200,11 @@ const skiDayOf = (s) => new Date(s.start).toLocaleDateString('en-CA');
 
 /** What the video of a saved day shows (src/dayvideo.js): the picture's facts and track, on the 3D map. */
 function dayVideoData(id) {
-  const s = (S.history || []).find((x) => x.id === id), d = dayPictureData(id), src = S.resort?.sources || {};
+  const s = (S.history || []).find((x) => x.id === id), d = dayPictureData(id);
   if (!d || !S.map) return null;
   return { ...d, map: S.map, site: siteOrigin().replace(/^https?:\/\//, ''), path: dayPath(s.points, s.stats, S.resort), totals: [s.stats.vert, s.stats.runCount, s.stats.skiDist],
     facts: (vert, runs, dist) => [[t('Vertical'), ...vertParts(vert)], [t('Runs'), runs], [t('Distance'), ...distParts(dist)]],
-    credit: [src.map, src.map?.includes('OpenStreetMap') && 'openstreetmap.org/copyright', src.landcover, src.terrain, src.surround].filter(Boolean).join(' · '),
+    credit: mapCredit(),
     colour: S.profile.color, rider: ({ x, y, lift }) => ({ avatar: myAvatar(), lift: lift ? liftAt(x, y) : null }) };
 }
 
@@ -4682,6 +4690,7 @@ async function onClick(e) {
     case 'clear-tracks': if (confirm(t('Remove the saved location-only tracks from the map? Sessions in History are not affected.'))) { S.tracksSaved = []; await saveTracks(); S.map.crumbCount = -2; showTracks(); renderSheet(); } break;
     case 'cmp-span': compare.span(d.v); renderSheet(); break;
     case 'daypic': dayPicture.open(d.id); openSheet('daypic'); break;
+    case 'daypic-style': dayPicture.setStyle(d.v); break;
     case 'daypic-share': await dayPicture.share(); break;
     case 'dayvideo': if (S.player) endReplay(); openSheet('dayvideo'); dayVideo.open(d.id); renderSheet(); break;
     case 'dayvideo-share': await dayVideo.share(); break;

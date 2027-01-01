@@ -597,8 +597,9 @@ export class SkiMap {
     // depth bias (pickLods): the ground is pushed back a little in depth, never moved on screen, so a run line floating
     // above the snow is never hidden by a coarser far piece. x: share of the distance in 3D; y: metres in 2D.
     this.groundBias = { value: new THREE.Vector2() };
+    this.zonesShown = { value: 1 };      // 0: the ground without its slow, learning and other zones (src/daymap.js)
     const U = {
-      uBias: this.groundBias,
+      uBias: this.groundBias, uZones: this.zonesShown,
       uField: { value: fieldTex }, uZone: { value: zoneTex }, uCanopy: { value: canopyTex }, uHasCanopy: { value: cv ? 1 : 0 },
       uRelief: { value: reliefTex }, ...this.landUniforms(),
       uOrigin: { value: new THREE.Vector2(geo.W / 2, geo.H / 2) }, uSize: { value: new THREE.Vector2(W, H) },
@@ -627,6 +628,7 @@ ${LAYER_GLSL}
 uniform highp usampler2D uZone;
 uniform vec2 uOrigin, uSize, uGrid;
 uniform vec3 cGlade, cZone[8];
+uniform float uZones;
 // crisp but anti-aliased edge where a field crosses 0.5
 float edgeOf(float f, float fw) { float w = max(fw * 0.5, 0.002); return smoothstep(0.5 - w, 0.5 + w, f); }
 vec3 groundColour() {
@@ -654,7 +656,7 @@ vec3 groundColour() {
   c = mix(c, cGlade, glade * 0.7 * (1.0 - smoothstep(uLandTl + 30.0, uLandTl + 90.0, vGPos.y)));
   uint code = texture(uZone, uv).r;
   uint zn = code & 15u;
-  if (zn > 0u) {
+  if (zn > 0u && uZones > 0.5) {
     float tint = edgeOf(f.b, fw.b) * ((code & 16u) > 0u ? 1.0 : s);
     if (zn <= 2u) {            // freeride and extreme terrain: diagonal hatching
       float u = hu, w = min(hw * 0.6, 0.2);   // a stripe every ~6 m

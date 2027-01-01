@@ -1967,4 +1967,7 @@ export default {
   3739: "Open SkiWithMe to update",
   3740: "SOS: open the emergency page",
   3741: "1 run",
+  3820: "Run colors",
+  3821: "By difficulty",
+  3822: "One color",
 };

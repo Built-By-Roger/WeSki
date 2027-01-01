@@ -1457,4 +1457,7 @@ export default {
   3739: "Open SkiWithMe om bij te werken",
   3740: "SOS: noodpagina openen",
   3741: "1 afdaling",
+  3820: "Kleuren van de pistes",
+  3821: "Op moeilijkheid",
+  3822: "Eén kleur",
 };
