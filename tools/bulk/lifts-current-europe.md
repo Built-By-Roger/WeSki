@@ -79,3 +79,20 @@ lacks it too. Nothing here was tried on a real phone.
 | `bergbahnen-disentis` | no list may be read | the lift status comes over a supplier's data service, left alone. Its map of 2026/27 was read for the levels in December |
 | `spieljoch-fugen` | no list may be read | robots.txt did not answer on most tries |
 | `sirdal-skisenter` | no list may be read | its address is for sale |
+
+## Fourth round: new lifts of winter 2026/27, 2027-01-01
+
+Looked for by lift instead of by mountain: new and replaced lifts of the last three years, from the resorts' own news and the press, compared with our lifts.
+Already right on ours: about fifty, among them St. Johann (Jodlalmbahn), Montgenèvre (Chalvet, Fournéous), Font-Romeu (Carlit Express), Les Arcs (Télévillage), Gerlitzen (Kanzelbahn II), Serfaus (Planseggbahn) and Trysil.
+Changed on the live map; the line on the map stays the old lift's, the rows say where that matters:
+
+| Mountain | Changed | Source |
+| --- | --- | --- |
+| `la-clusaz` | Col de Balme: six-seat detachable chair, 679 to 326 s | the town's papers, www.laclusaz.org; the lift bulletin |
+| `kreischberg` | Rosenkranz: eight-seat detachable chair in place of the T-bar, 595 to 297 s (row 1437) | www.kreischberg.at |
+| `buffaure-ciampac` | Pozza - Buffaure: cabins for eight, not six | www.fassa.com |
+| `le-grand-bornand` | Taverne: four seats, not two; the ride time is not known (row 2202) | mairielegrandbornand.com, pass.legrandbornand.com |
+| `estacio-d-esqui-baqueira-beret` | TSD Mirador: six seats, 462 to 434 s; CT Rabadà a carpet (row 2201) | **press, not the resort:** nevasport.com, iloveski.org |
+| `strbske-pleso` | Medvedia Kopa: detachable, 417 to 200 s | tmr.sk, www.vt.sk |
+
+Still missing on ours: Scheidtobelbahn at the Fellhorn, which now runs every day (row 785), and Iso-Syöte Express (row 826).

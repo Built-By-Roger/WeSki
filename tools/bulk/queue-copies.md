@@ -821,3 +821,13 @@ All open rows in Europe that wait for the resort were read for a run that may be
 - **Didveli (189):** Half Pipe 1 stays green. The blue Half Pipe 2 is missing on ours and waits for a new extract.
 
 **Maps read on 2027-01-01:** Hafjell (www.alpinco.com), Valmorel (www.valmorel.com, 2026-27), Bakuriani (mta.ski) and Guzet (www.guzet.ski, 2025). The others rest on the readings of December. Nothing was tried on a real phone.
+
+## Evening of 2027-01-01: the end of the two-colour list outside Europe
+
+| Mountain | Live build before | Copy | What changed |
+| --- | --- | --- | --- |
+| Altay Alps (`altay-alps`) | 1f2f63502f60 | 7947a93a74e7 (`-eu`) | 542759159 gets the guess mark its two neighbours already have: one of the three is the black Могул (row 1834) |
+| Hida Nagareha (`hida-nagareha`) | 608efb81cbd2 | b52ea7514fd6 (`-eu`) | the resort's map lets people ride down the 1st quad and the 10th pair lift; the resort's lift names |
+| Tateyama Sanroku (`tateyama-sanroku`) | e0ce6b5b6ff2 | 420de6ffb132 (`-eu`) | 627383003 above 527 m and the link 627383004 are black, not red (row 1895) |
+
+Trips with today's directions and with v.1.3.0, the same result for both: Altay Alps 112, Hida Nagareha 264, Tateyama Sanroku 264; none lost, none with more ground above the skier's level. At Hida Nagareha 36 trips have less hard ground, and 26 of them take over 5 minutes longer for it. The three map test suites pass. Nothing was tried on a real phone.

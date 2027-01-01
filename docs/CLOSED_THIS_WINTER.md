@@ -16,6 +16,8 @@ row here. `tools/test_closed_this_winter.py` fails when a config says so and its
 | Mountain | Hidden | Why, and where the resort says so |
 | --- | --- | --- |
 | 365 Imajo (`365-imajo-365`) | two lifts 452644579, 452644580 and runs 452644566 to 452644573, all eight numbers | the course map calls the area 今季休業エリア (closed this season); two lifts and three courses run (imajyo365.jp, read 2026-12-24) |
+| Seven Springs (`seven-springs-mountain`) | chair Blitzen 248396958 | **not for the whole winter:** the old triple is gone, its new quad is to open "later this season" (wpxi.com, 2026-12-26; the resort's own site is closed to programs). Look in the press from mid January; when it runs, bring it back with four seats and count 16 lifts again in `public/data/index.json` |
+| Sir Sam's (`sir-sam-s`) | nothing hidden for the winter: its new quad on the site of Eagle View 365128233 is shown, but nobody has reported yet that it runs | two of five lifts were open on 2027-01-01, for lack of snow (www.sirsams.ca/resort-information). Look again in mid January |
 | Aspen Mountain (`aspen-mountain`) | E. 5th Ave 423694108, Norway 423694115 and 1049271290, Normandy 423698157, Lower Corkscrew 423700004 | inside "Closed area. Homeowner access. No entry. Winter season 26.27" on the 2026-27 trail map (aspensnowmass.com, read 2026-12-23). Look again when the 2027-28 map is out |
 | Brigels (`brigels-waltensburg-andiast-brigels-walt`) | chair Crest Falla - La Cauma 22920533 | closed for the whole winter |
 | Buffaure - Ciampac (`buffaure-ciampac`) | lift Pozza - Aloch 27255606 and its pistes 7 Aloch (328528000, 1156102426) and 8 Aloch Variante Checene (839380272) | open in the daytime for training only; the night opening is suspended for winter 2026-27 (www.fassa.com, page of the ski area, read 2026-12-26) |
@@ -32,6 +34,7 @@ row here. `tools/test_closed_this_winter.py` fails when a config says so and its
 | Winghills Shiratori (`winghills-shiratori`) | ペアリフト 452691964 | no operation planned this season (winghills.net, read 2026-12-24) |
 | Yongpyong (`yongpyong`) | runs Rainbow II 533260311, Silver 533239979, New Gold 533196096 | not open in the 2026-27 season. Of Rainbow II only the upper part is closed |
 | Yuzawa Kogen (`yuzawa-kogen`) | Landau 504457840, the ropeway to GALA | closed for the winter (gala.co.jp, notice of 2026-09-15, read 2026-12-23) |
+| Zao Onsen (`zao-onsen`) | 国体ペア (32 Onsen Zao Kokutai Pair) 309920436 | 今シーズン運休 (not running this season) on the resort's own map of 2026-27 (zaomountainresort.com, read 2027-01-01) |
 
 ## Opens during the winter
 

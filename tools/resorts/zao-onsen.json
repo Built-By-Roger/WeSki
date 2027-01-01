@@ -253,12 +253,6 @@
  "terrain_shares": {
   "other": 100.0
  },
- "isolated_lifts": [
-  "パラダイス第３ペア"
- ],
- "isolated_notes": {
-  "パラダイス第３ペア": "rule: not joined to the rest of the lifts on the map"
- },
  "split_ways": {
   "888270067": [
    [
@@ -272,6 +266,25 @@
  "split_ways_note": "the side branch of the Omori Giant Course changes from red to green at the bend on the resort's trail map; the lower part is rated by way 20888270067 in tools/official/zao-onsen.json (read 2026-12-23)",
  "two_way_lifts": ["309920444", "309920452"],
  "two_way_lifts_note": "zaoropeway.co.jp/winter: single and return fares (片道, 往復) to 樹氷高原駅 and 地蔵山頂駅; read 2026-12-24",
- "way_tags": {"309920450": {"aerialway:duration": "6"}},
- "way_tags_note": "大森クワトロ takes 6 minutes on the operator's own page (https://zaoropeway.co.jp/winter/guide.php, read 2026-12-25). The same page gives 黒姫第1クワトロ (309920447) 6 minutes too; it keeps its slow time (11 minutes) on purpose, because with the true one up to 70 trips get more ground above the level (row 989 of tools/bulk/rebuild-queue.md)"
+ "way_tags": {"309920450": {"aerialway:duration": "6"}, "309920441": {"name": "菖蒲沼第２ペア"}},
+ "way_tags_note": "大森クワトロ takes 6 minutes on the operator's own page (https://zaoropeway.co.jp/winter/guide.php, read 2026-12-25). The same page gives 黒姫第1クワトロ (309920447) 6 minutes too; it keeps its slow time (11 minutes) on purpose, because with the true one up to 70 trips get more ground above the level (row 989 of tools/bulk/rebuild-queue.md)",
+ "drop_ways": {
+  "309920454": "taken down before winter 2026-27: three lifts became one, the 横倉ペアリフト (the resort's notice of 2026-12-17, zaomountainresort.com, read 2027-01-01)",
+  "854826601": "taken down before winter 2026-27: three lifts became one, the 横倉ペアリフト (the resort's notice of 2026-12-17, zaomountainresort.com, read 2027-01-01)",
+  "309920456": "taken down before winter 2026-27: three lifts became one, the 横倉ペアリフト (the resort's notice of 2026-12-17, zaomountainresort.com, read 2027-01-01)",
+  "309920458": "taken down before winter 2026-27: three lifts became one, the 横倉ペアリフト (the resort's notice of 2026-12-17, zaomountainresort.com, read 2027-01-01)",
+  "27086487": "not on the resort's own map of 2026-27 nor in its live lift list (zaomountainresort.com, read 2027-01-01)",
+  "309920446": "not on the resort's own map of 2026-27 nor in its live lift list (zaomountainresort.com, read 2027-01-01)",
+  "309920448": "not on the resort's own map of 2026-27 nor in its live lift list (zaomountainresort.com, read 2027-01-01)",
+  "310636837": "not on the resort's own map of 2026-27 nor in its live lift list (zaomountainresort.com, read 2027-01-01)",
+  "309920442": "not on the resort's own map of 2026-27 nor in its live lift list (zaomountainresort.com, read 2027-01-01)",
+  "309920436": "this winter (2026-27) only, bring it back afterwards: the resort's own map of 2026-27 marks the Kokutai pair 今シーズン運休 (not running this season) (zaomountainresort.com, read 2027-01-01)",
+  "888270034": "not on the resort's own map of 2026-27: a slope of the Karamatsu lift, which is gone (zaomountainresort.com, read 2027-01-01)",
+  "27089384": "not on the resort's own map of 2026-27: a slope of the Karamatsu lift, which is gone (zaomountainresort.com, read 2027-01-01)",
+  "888270033": "not on the resort's own map of 2026-27: a slope of the Karamatsu lift, which is gone (zaomountainresort.com, read 2027-01-01)"
+ },
+ "extra_lifts": [{"name": "横倉ペアリフト", "kind": "chair_lift", "seats": 2, "minutes": 9, "pts": [[140.394739, 38.161097], [140.403178, 38.153295]], "why": "new for winter 2026-27 in place of the three old Yokokura and Astoria No. 1 chairs. PLACE ESTIMATED from the resort's map and its figures (1,093 m, 2 seats, 900 an hour, 2.0 m/s): one end may be up to about 75 m off. Take this entry out and use OpenStreetMap's line once it has one (row 2214 of tools/bulk/rebuild-queue.md)"}],
+ "lift_names_note": "way_tags, 309920441: the resort's map and live lift list of 2026-27 have only the second of the two Shobunuma chairs (read 2027-01-01)",
+ "links": [["trail:#488305005", "trail:#488305006"]],
+ "links_note": "on Utopia the join between the two slopes came from the top of Utopia No. 1, which is gone (2027-01-01)"
 }

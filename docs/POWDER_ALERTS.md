@@ -141,7 +141,7 @@ message; Apple keeps only one for a phone that is off.
 **Website:** make the key once. On a computer signed in to Cloudflare with wrangler, in this repository:
 `node tools/push_key.mjs`. It makes a key pair and stores it as the live Worker's secret `VAPID_KEYS` without showing it.
 No account and no payment. Do not make it again later: every notification switched on before would stop working. The
-option shows from the next start of the app.
+option shows from the next start of the app. An owner reads the privacy policy before the key is made.
 
 **Privacy policy:** it says what is stored and who delivers the messages, as applying from the day it is switched on.
 

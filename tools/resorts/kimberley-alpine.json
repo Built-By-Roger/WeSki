@@ -43,5 +43,13 @@
  ],
  "isolated_notes": {
   "Owl T-Bar": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "way_tags": {
+  "101303224": {
+   "aerialway:occupancy": "4",
+   "aerialway:duration": "8",
+   "aerialway:capacity": ""
+  }
+ },
+ "way_tags_note": "Tamarack: a fixed quad on the line of the old double, opened on 2026-12-23. Press, the resort's own site is closed to us: 1029rewindradio.ca (2026-12-23), kimberleybulletin.com (2026-12-15: eight minutes), read 2027-01-01"
 }

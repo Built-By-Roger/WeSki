@@ -52,7 +52,7 @@ Other platform rules the app and pages meet, checked against the code:
   recording, sharing with a group or following directions; group sharing is announced before creating or joining.
 - Attribution: OpenStreetMap (ODbL), MET Norway (CC BY 4.0), US National Weather Service, MapLibre and OpenFreeMap are credited
   on `/legal/credits`, linked from the app.
-- Privacy manifest: `PrivacyInfo.xcprivacy` declares no tracking and the seven data types.
+- Privacy manifest: `PrivacyInfo.xcprivacy` declares no tracking and the ten data types.
 
 ## SkiWithMe risks the terms address (section 3 unless noted)
 
@@ -246,6 +246,23 @@ without the entitlement (the workflow prints a warning) and only the year-of-bir
   are left out, so nothing in the apps points to buying outside the App Store or Google Play (App Review 3.1.1 and 3.1.3).
   The terms and refund policy still describe website purchases. They are legal text with no buy link, which is common.
 
+## Sixth pass (2026-12-30, texts for release 1.4.0, #1012)
+
+A draft for both owners to read, not legal advice. Where it differs from the passes above, this one applies.
+
+- **Terms** (`TERMS_V` 2026-12-30, so everyone agrees again): 3 (map layers, rough outlook, powder alerts, steepness is not avalanche
+  information, imported days, no risks for a badge), 4 (creating a group is free but needs an account), 5 (free and paid parts,
+  crew of 6, free day per email address, powder alerts), 7 and 8 (totals shown to a group, for people 18 and over, exported files, invite links). Apple's
+  notice, the under-13 rules, refunds, liability and disputes are unchanged.
+- **Privacy policy:** rows for ski totals and powder alerts, the notification services as recipients, files and pictures of a ski day.
+- **Store answers:** one new type, Apple "Fitness" (linked) and Google "Fitness info", for the totals shown to a group. The privacy
+  manifest lists ten data types. Powder alert notifications on the website change no store answer.
+- **Significant change (Texas), to decide:** our rule in the fourth pass calls an update significant when it "adds a way for users to
+  reach each other or share more data". Showing totals to a group is new data between users, so by that rule it may be one.
+  PermissionKit's significant-change flow is not built. Since 2026-12-30 comparing is for people 18 and over, and switching it on needs
+  an answer that says so (`setCompare` in `src/main.js`). Still to do before the release: an owner confirms that this settles it and
+  writes the reason here, or has the flow built first.
+
 ## What leaving countries out does, and does not do
 
 - Store availability follows the country of the person's Apple Account or Google Play account, not where they are standing. A
@@ -283,7 +300,7 @@ without the entitlement (the workflow prints a warning) and only the year-of-bir
    and accounts); Unrestricted Web Access No; User-Generated Content No; Social Media No; Messaging and Chat No; Shared Location
    **Yes**; Advertising No; every Mature Themes, Medical, Sexuality, Violence and Chance question **None**; Age Rating Override:
    **None**. Result 4+. Do not pick 13+: a parent can still let a child use the map, and the features that need 13 are age-checked.
-6. App Privacy: the table in `docs/STORE_RELEASE.md` (Name, Precise Location and Other User Content linked; no tracking;
+6. App Privacy: the table in `docs/STORE_RELEASE.md` (Name, Precise Location, Other User Content and, from 1.4.0, Fitness linked; no tracking;
    since #552 "Other Data Types" also covers the "battery low" flag (on by default since 2026-12-17, switchable off), and motion and barometer readings stay
    uncollected because they never leave the phone).
 7. Subscriptions → SkiWithMe Pass group: drag Crew Season Pass to **level 1** and Season Pass to **level 2** (level 1 is the

@@ -36,7 +36,13 @@
   "258657820": {
    "aerialway:detachable": "yes",
    "aerialway:duration": "0"
+  },
+  "258658038": {
+   "name": "Wild West Express",
+   "aerialway:occupancy": "4",
+   "aerialway:detachable": "yes",
+   "aerialway:duration": "6"
   }
  },
- "way_tags_note": "2026-12-25 (#837): powderhorn.com/about: 'the Flat Top Flyer high speed detachable quad lift'. The resort prints no ride time, so it gets the speed of a detachable lift; the 0 clears OpenStreetMap's 10 minutes (3 m/s)."
+ "way_tags_note": "2026-12-25 (#837): powderhorn.com/about: 'the Flat Top Flyer high speed detachable quad lift'. The resort prints no ride time, so it gets the speed of a detachable lift; the 0 clears OpenStreetMap's 10 minutes (3 m/s). Wild West Express: a detachable quad for 2026-27 in place of the West End double (www.powderhorn.com/wild-west-weekly/, read 2027-01-01); six minutes from snowbrains.com. Its top is said to be about 210 m short of the old one (row 2205)"
 }

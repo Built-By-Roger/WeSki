@@ -394,7 +394,7 @@ Groups (#328): the codes of the groups an account created and when (`made_groups
 3 going and a group's spoken directions follow its creator's pass. A code is removed when its group ends (if that message
 fails, the group's room sends it again every hour) and with the account. The group's room does not store the account, only a
 time up to which the pass is known to run (`passUntil`). While a group runs, its code in `Accounts` does connect the
-account to that group's room, and so to who is in it. Counts of groups created, per account and per network (the
+account to that group's room, and so to who is in it. Counts of groups created, per email address (a one-way code of it) and per network (the
 daily-changing network key), are kept in the `limits` tables and expire after a day and an hour.
 `public/legal/privacy.html` ("Location shared with a group", "Account", "Abuse protection") says the same.
 Sign in with Apple and Google (#625, 2026-12-20): per way, the `identities` table in `Accounts` keeps the provider, its
@@ -424,6 +424,10 @@ The terms (dated 2026-12-13, `TERMS_V`) say that directions in a group follow it
 as they were: email, name, location, user ID and other user content were already declared as linked.
 
 ## Powder alerts (#1020, 2026-12-29; phone apps #1057)
+
+For the website, the texts due before the release with #1020 were written on 2026-12-30 (#1012): `public/legal/privacy.html` ("Powder
+alerts", "Notification services", "What leaves your phone only if you choose it", the choices list), the terms (sections 3, 5 and 7) and
+`docs/DATA_PROTECTION_ASSESSMENT.md` ("Added in version 2").
 
 Opt-in, for pass holders, never pre-ticked. The choices (mountains, amount of snow, what was already told) stay on the
 phone, and so does the check when the app is opened. Only while the second switch, "Notification the evening before", is on
@@ -567,10 +571,13 @@ An audit of iPhone build 721 checked every data flow against Apple's definitions
 - **Linked:** Name, Precise Location and Other User Content count as linked, because a group's room keeps positions and
   meeting points with the display name and the member number (`S.profile.id`, made once on the phone and reused in every
   group). Map help, lift waits, feedback and reports stay anonymous, but Apple takes one answer per data type.
-- **Not collected:** ski stats and tracks, searches, favourites and the forecast watchlist stay on the phone, and so do
+- **Not collected:** tracks and ski stats (except the totals below), searches, favourites and the forecast watchlist stay on the phone, and so do
   the barometer, motion-activity, compass and battery readings (#552). The "battery low" flag shared with a group (on by default, switchable off)
   is collected (held in the group's room with the position): "Other Data Types", linked, App Functionality. No push,
   crash, analytics or advertising SDK; no IDFA or IDFV.
+- **Fitness, linked (#1015, from 1.4.0):** the totals shown to a group are ski stats that leave the phone, by choice, for people 18 and
+  over. This settles the #1015 to-do below: the privacy policy, the terms (sections 7 and 8), the store answers (Apple: Fitness; Google:
+  Fitness info, not Physical activity) and the manifest say so since 2026-12-30.
 - **Crash Data, not linked:** the app error notes (#317, above) are sent by the app's own code and carry no identifier.
 - **Third parties seen by the phone directly:** the Forecast pin map loads MapLibre from cdnjs.cloudflare.com and map data
   from tiles.openfreemap.org (they see the phone's IP address). Workers Logs (`observability` in the wrangler configs) keep
