@@ -50,6 +50,12 @@ describe('prices match PLANS everywhere they are written', () => {
     expect(read('docs/PAID_TIER.md')).toContain(`buyer plus ${friends} friends' emails`);
     expect(read('docs/PAYMENTS_SETUP.md')).toContain(`a year, ${PLANS.crew.seats} people |`);
   });
+  it('the crew and the free forecast days in the terms (section 5)', () => {
+    const terms = read('public/legal/terms.html').replace(/\s+/g, ' '), friends = PLANS.crew.seats - 1;
+    expect(terms).toContain(`for you and up to ${friends} people you add by email`);
+    expect(terms).toContain(`the buyer adds up to ${friends} email addresses`);
+    expect(terms).toContain(`the ski forecast for ${FREE_FORECAST_DAYS} days starting today`);
+  });
   it('no legal page names a price (the app shows them before payment)', () => {
     for (const f of ['terms', 'refunds', 'privacy']) expect(read(`public/legal/${f}.html`), f).not.toMatch(/\$\d+\.\d\d/);
   });

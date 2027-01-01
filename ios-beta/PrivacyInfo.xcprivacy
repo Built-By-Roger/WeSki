@@ -111,6 +111,19 @@
 			</array>
 		</dict>
 		<dict>
+			<!-- the ski totals a member chooses to show to their group (#1015): vertical, runs, ski days -->
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeFitness</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+		<dict>
 			<!-- the settings that follow a signed-in account (#488): language, units, display and route choices,
 			     data-sharing switches -->
 			<key>NSPrivacyCollectedDataType</key>
