@@ -46,5 +46,10 @@
  },
  "drop_ways": {
   "1202110117": "Snow Tubing Lift: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released"
- }
+ },
+ "way_names": {
+  "1013345203": "Innsbruck",
+  "1013345204": "Innsbruck Race"
+ },
+ "way_names_note": "OpenStreetMap spells it Insbruck; the resort's report and map have Innsbruck and Innsbruck Race (2026-12-22)"
 }
