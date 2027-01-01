@@ -123,3 +123,33 @@ Nothing to change, or only a row:
 | `areal-premyslov` | the chair, one drag lift, one belt | all match by length; our third is a surface lift, theirs a belt |
 | `raurisertal`, `saint-leger-les-melezes`, `herlikovice`, `tyin-filefjell`, `hornerbahn-bolsterlang` | only a count | the count fits, or one practice lift more at Tyin |
 | `macugnaga-moro` | macugnagamonterosaski.com | the cable car is still under repair, no date given; the question of closed mountains is with the owner |
+
+## Fifth part, 2027-01-01
+
+Changed on the live map:
+
+| Mountain | The list | Result |
+| --- | --- | --- |
+| `grandvalira` | the map of February 2026, the live list, the bulletin | the drag lift TK Bosc is gone: hidden. Two drag lifts are missing (row 2236) |
+| `resort-bogovinje-municipality` | skimacedonia.mk, the association of the ski centres, not the resort | Ajducka Ramnina 2 does not run this winter: hidden. Two runs are harder there than on ours |
+| `kolasin-1600` | skijalista.me/ski-info | both chairs take 5 minutes, not the slow time; three lifts are missing (row 2235) |
+| `san-vigilio` | www.vigiljoch.com | the chair takes 15 minutes |
+
+French and Andorran resorts publish a live bulletin (bulletinv3.lumiplan.pro). Its state "out of period" means that a lift is not running at this time of the season. Alone it does not say that a lift is gone.
+
+Nothing to change, or only a row:
+
+| Mountain | The resort's list | Result |
+| --- | --- | --- |
+| `serfaus-fiss-ladis` | www.serfaus-fiss-ladis.at, 38 | all ours are there; the new Möseralmbahn comes only for 2028/29 |
+| `romme-alpin`, `hochficht-bohmerwald`, `jochgrimm-passo-oclini`, `borovets`, `jasna-low-tatras`, `estacio-d-esqui-port-del-comte`, `patscherkofel`, `brunni-holzegg-rotenflue`, `resort-murmansk`, `resort-north-ossetia-alania`, `fajtuv-kopec` | their lists | all match |
+| `pitztaler-gletscher`, `rifflsee`, `kaunertaler-gletscher` | their lists | all match; the underground train and the valley lift at Feichten are not on ours |
+| `civetta` | 22 of 22 | three small lifts only on ours, all on the map of 2026-27 |
+| `kristberg-silbertal`, `stoten-i-salen`, `pontechianale` | their lists | one small lift each is missing on ours (row 2242) |
+| `aussois`, `bonneval-sur-arc`, `le-grand-bornand`, `le-lioran`, `metabief-mont-d-or`, `montagnes-de-lans`, `puy-saint-vincent`, `le-grand-massif`, `lelex`, `mijoux-la-faucille`, `praz-de-lys-sommand`, `queyras-arvieux`, `queyras-ceillac`, `queyras-haut-guil-abries`, `queyras-molines-saint-veran`, `val-d-allos-le-seignus`, `valfrejus`, `la-norma`, `galibier-thabor` | bulletin | no lift dropped since December |
+| `les-angles-els-angles`, `abondance`, `le-sauze-1400-le-super-sauze-1700` | bulletin | nothing dropped; small differences, rows 786, 787 and 2242. At Abondance only La Corne 2 is listed, ours has two |
+| `isola-2000`, `espace-diamant` | bulletin | one lift each dropped since December: rows 2237 and 2238 |
+| `valberg` | bulletin | two sectors not open yet: row 2240 |
+| `pal-arinsal` | status page, 25 | five lifts only on the map: row 2239 |
+| `l-audibergue` | the map on the operator's page | one short lift only on ours: row 2241 |
+| `folgaria-sciistica-folgaria`, `resort-nizhny-novgorod`, `liptovska-teplicka-smreciny`, `les-7-laux` | no full list read | nothing found that speaks against ours |

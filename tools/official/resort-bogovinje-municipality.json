@@ -13,7 +13,7 @@
   "Nordik": 0,
   "Pionersko Brdo": 1,
   "Pola Ceripasina": 2,
-  "Potok 1": 1,
+  "Potok 1": 2,
   "Potok 2": 1,
   "Srt Jelak": 2,
   "Sveti Ilija": 1
@@ -29,5 +29,9 @@
   "Sin Vrv",
   "Sveti Ilija"
  ],
- "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (popovashapka.com is for sale, popovasapka.mk gives no readable robots.txt); the ratings stay as they are"
+ "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (popovashapka.com is for sale, popovasapka.mk gives no readable robots.txt); the ratings stay as they are",
+ "way_ratings": {"1241390293": 1},
+ "way_ratings_note": "Babin Izvor - Aerodrom is number 2, Bair izvor, blue on the live list of runs of the association of the Macedonian ski centres (skimacedonia.mk, read 2027-01-01); not the resort itself. Ours was green, from OpenStreetMap; the harder counts.",
+ "changes": [{"run": "Potok 1", "way": "1241395338", "from": 1, "to": 2, "source": "the live list of runs of the association of the Macedonian ski centres (skimacedonia.mk, read 2027-01-01); not the resort itself: red. The map of 2023 has it blue; two sources disagree, the harder counts", "date": "2027-01-01", "method": "by name"}, {"run": "Babin Izvor - Aerodrom", "way": "1241390293", "from": 0, "to": 1, "source": "the live list of runs of the association of the Macedonian ski centres (skimacedonia.mk, read 2027-01-01); not the resort itself: blue", "date": "2027-01-01", "method": "by name"}],
+ "lifts_note": "2027-01-01: lifts compared with the live lift list of the association of the Macedonian ski centres (skimacedonia.mk/ski-lifts/, read 2027-01-01). Its \"Ceripashina double-chair\" is our Sin Vrv, \"St Iliya\" our Sveti Ilija. Ajducka Ramnina 2 (1014641741) is \"not operational\": hidden for this winter. The gondola from Tetovo is \"not operational\" too; we do not show it."
 }

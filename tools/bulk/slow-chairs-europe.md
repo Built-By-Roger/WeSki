@@ -330,8 +330,8 @@ pages: eight more were made faster, and four more turned out to be fixed (Folgar
 | `hochficht-bohmerwald` | www.hochficht.at: 301 | Schwarzenbergbahn, Zwieselbergbahn |
 | `kappl` | www.kappl.com: robots.txt answered 301; www.kappl-see.com: 301 | Alblittkopfbahn, Alblittbahn |
 | `kasprowy-wierch` | www.pkl.pl: closed to us (robots.txt or an earlier refusal) | Kolej krzesełkowa Gąsienicowa |
-| `kolasin-1450-kolasin-1450-rezort-1450` | skijalista.me: closed to us (robots.txt or an earlier refusal) | (K1) Vilina voda |
-| `kolasin-1600` | skijalista.me: closed to us (robots.txt or an earlier refusal); www.skijalista.me: closed to us (robots.txt or an earlier refusal) | K7, K8 |
+| `kolasin-1450-kolasin-1450-rezort-1450` | skijalista.me: open after all (robots.txt read again 2027-01-01; only /api/, /pregled and /odrzavanje are closed). Not compared yet | (K1) Vilina voda |
+| `kolasin-1600` | skijalista.me: open after all (robots.txt read again 2027-01-01; only /api/, /pregled and /odrzavanje are closed). K7 and K8 corrected to 5 minutes | K7, K8 |
 | `l-alpe-du-grand-serre` | media.matheysine-tourisme.com: closed to us (robots.txt or an earlier refusal); www.alpedugrandserre.info: robots.txt answered 000 | Serriou |
 | `la-bresse-hohneck` | labresse.labellemontagne.com: closed to us (robots.txt or an earlier refusal); files.ublo.app: closed to us (robots.txt or an earlier refusal) | Belle Hutte, Grand Artimont, Lande |
 | `lackenhof-otscher` | www.lackenhof.at: 307 | Kleiner Ötschersessellift |
