@@ -98,6 +98,12 @@ jobs:
             # a picture of the watch face would mean the app stopped
             xcrun simctl terminate "$watch" app.builtbyroger.skiwithme.watchkitapp || { echo "The watch app stopped on $shot"; exit 1; }
           done
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: SkiWithMe-watch
+          path: ${{ runner.temp }}/watch-shots/
+          if-no-files-found: ignore
       - name: The iPhone app still starts
         timeout-minutes: 12   # a simulator that never finishes starting would hold the Mac for hours
         run: |
@@ -112,6 +118,6 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: SkiWithMe-watch
-          path: ${{ runner.temp }}/watch-shots/
+          name: SkiWithMe-iphone-start
+          path: ${{ runner.temp }}/watch-shots/iphone-launch.png
           if-no-files-found: ignore

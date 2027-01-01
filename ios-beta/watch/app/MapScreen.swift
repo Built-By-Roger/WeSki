@@ -49,10 +49,8 @@ struct MapScreen: View {
                     .frame(width: free.width, height: free.height)
                     .offset(y: free.minY)
                 }
-                LinearGradient(colors: [.black.opacity(0.75), .clear], startPoint: .top, endPoint: .bottom)
-                    .frame(height: top + 8).allowsHitTesting(false)
                 VStack(spacing: 4) {
-                    Spacer(minLength: 0)
+                    Spacer(minLength: model.map == nil ? top + 2 : 0)
                     if model.map == nil { waiting }
                     HStack {
                         Spacer()
@@ -128,7 +126,7 @@ struct MapScreen: View {
         var c = MapContent(map: map, run: here?.kind == "run" ? here?.id : nil, lift: here?.kind == "lift" ? here?.id : nil)
         c.old = (snap?.age(now) ?? 0) > 60
         let meet = snap?.group?.meet.flatMap { m in m.x.flatMap { x in m.y.map { CGPoint(x: x, y: $0) } } }
-        c.friends = all
+        c.friends = picking == nil ? all : []   // the list over the map names them
         c.meet = meet
         switch target {
         case .friend(let id):
@@ -154,7 +152,7 @@ struct MapScreen: View {
             CrosshairMark()
                 .frame(width: 23, height: 23)
                 .foregroundStyle(Color(red: 0.05, green: 0.5, blue: 0.45))
-                .frame(width: 35, height: 35)
+                .frame(width: wide ? 31 : 35, height: wide ? 31 : 35)   // smaller over the whole mountain
                 .background(Circle().fill(.white).shadow(color: .black.opacity(0.6), radius: 2))
         }
         .buttonStyle(.plain)
@@ -162,9 +160,9 @@ struct MapScreen: View {
     }
 
     @ViewBuilder private var waiting: some View {
-        Text(snap?.resort == nil ? tr("Open a mountain in SkiWithMe on your iPhone. Its map, friends and emergency numbers show here.")
+        Text(snap?.resort == nil ? tr("Open a mountain in SkiWithMe on your iPhone.")
              : tr("Getting the map from your iPhone…"))
-            .font(.footnote).multilineTextAlignment(.center).padding(.horizontal, 14)
+            .font(.system(size: 15, weight: .semibold)).multilineTextAlignment(.center).padding(.horizontal, 14)
         Spacer(minLength: 0)
     }
 
@@ -205,9 +203,9 @@ struct SosPill: View {
             Text(verbatim: "SOS").font(.system(size: 12, weight: .heavy)).foregroundStyle(.white)
                 .padding(.horizontal, 8).frame(height: 20)
                 .background(Capsule().fill(Color.sos))
-                .padding(6)   // a larger place to press than it looks
+                .padding(12)   // a larger place to press than it looks
                 .contentShape(Rectangle())
-                .padding(-6)
+                .padding(-12)
         }
         .buttonStyle(.plain)
         .accessibilityLabel(tr("Emergency"))
@@ -312,7 +310,7 @@ struct BottomBar: View {
                             numbers(st, 11)
                             numbers(st, 10).minimumScaleFactor(0.7)
                         }
-                        .padding(.horizontal, 14)
+                        .padding(.horizontal, 10)
                         .accessibilityElement(children: .combine)
                     }
                 }
@@ -323,9 +321,9 @@ struct BottomBar: View {
     private func numbers(_ st: DayStats, _ size: CGFloat) -> some View {
         HStack(spacing: 0) {
             NumberText(text: runsText(st.runs), size: size)
-            Spacer(minLength: 7)
+            Spacer(minLength: 5)
             NumberText(text: st.vert, size: size)
-            Spacer(minLength: 7)
+            Spacer(minLength: 5)
             NumberText(text: st.dist, size: size)
         }
     }

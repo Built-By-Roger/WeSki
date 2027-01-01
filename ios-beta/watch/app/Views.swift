@@ -46,9 +46,9 @@ struct LinkLine: View {
             Label(tr("Update SkiWithMe on this watch"), systemImage: "arrow.down.circle").font(.footnote).foregroundStyle(.orange)
         } else if let s = model.snap, s.age(now) > 90 {
             Text(tr("Updated {0} ago. Open SkiWithMe on your iPhone.", ageText(s.age(now))))
-                .font(.footnote).foregroundStyle(.orange)
+                .font(.footnote).foregroundStyle(.orange).onDark()
         } else if !model.reachable && model.snap == nil {
-            Text(tr("iPhone not reachable")).font(.footnote).foregroundStyle(.orange)
+            Text(tr("iPhone not reachable")).font(.footnote).foregroundStyle(.orange).onDark()
         }
     }
 }
@@ -57,6 +57,11 @@ func ageText(_ s: TimeInterval) -> String {
     if s < 120 { return tr("{0} s", "\(Int(s))") }
     if s < 7200 { return tr("{0} min", "\(Int(s / 60))") }
     return tr("{0} h", "\(Int(s / 3600))")
+}
+
+extension View {
+    /// A line of text over the map or the green ground.
+    func onDark() -> some View { padding(.horizontal, 8).padding(.vertical, 2).background(RoundedRectangle(cornerRadius: 9).fill(.black.opacity(0.7))) }
 }
 
 /// A line under a button press ("Directions to Anna on your iPhone").
@@ -90,7 +95,7 @@ struct CallButton: View {
         } label: {
             VStack(alignment: .leading, spacing: 0) {
                 Text(title).font(.system(size: 16, weight: .heavy)).lineLimit(1).minimumScaleFactor(0.7)
-                if title != number.phone { Text(title.contains(number.phone) ? number.label : number.phone).font(.caption2).lineLimit(1).minimumScaleFactor(0.8) }
+                if !title.contains(number.phone) { Text(number.phone).font(.caption2).lineLimit(1).minimumScaleFactor(0.8) }
             }
             .multilineTextAlignment(.leading)
             .foregroundStyle(.white)

@@ -289,7 +289,7 @@ struct PickFriend: View {
         ScrollView {
             VStack(spacing: 4) {
                 ForEach((model.snap?.group?.friends ?? []).filter { ids.contains($0.id) }) { f in
-                    PersonRow(color: .black.opacity(0.62), title: f.name, under: f.line, press: { done(f.id) }) { FriendFace(friend: f, size: 28) }
+                    PersonRow(color: .black.opacity(0.78), title: f.name, under: f.line, press: { done(f.id) }) { FriendFace(friend: f, size: 28) }
                 }
                 Button { done(nil) } label: { Pill(text: tr("Close"), color: Color(white: 0.25)) }.buttonStyle(.plain)
             }
@@ -334,7 +334,7 @@ struct SosView: View {
     @ViewBuilder private func whereIAm(_ e: Emergency) -> some View {
         VStack(alignment: .leading, spacing: 1) {
             if let c = e.coords {
-                Text(tr("Your position")).font(.system(size: 11)).foregroundStyle(.secondary)
+                Text(tr("Your position")).font(.system(size: 11)).foregroundStyle(Color(white: 0.72))
                 if let near = e.near, !near.isEmpty { Text(near).font(.system(size: 13, weight: .bold)).lineLimit(2).minimumScaleFactor(0.8) }
                 Text(c).font(.system(size: 11).monospacedDigit()).foregroundStyle(Color(white: 0.8))
                 if let old = e.old { Text(old).font(.caption2).foregroundStyle(.orange) }
@@ -342,7 +342,7 @@ struct SosView: View {
                 Text(tr("Position not known yet: describe the run, lift or sign nearest to you.")).font(.caption2)
             }
         }
-        .padding(.horizontal, 4)
+        .padding(.horizontal, 12)   // clear of the screen's round corners
         .accessibilityElement(children: .combine)
     }
 }

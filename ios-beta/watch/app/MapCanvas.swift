@@ -48,6 +48,11 @@ enum Bubbles {
                 toward = atan2(dy, dx)
                 at = CGPoint(x: middle.x + CGFloat(dx * k), y: middle.y + CGFloat(dy * k))
             }
+            // nobody covers you: a friend beside you stands just outside your circle
+            if let me {
+                let dx = at.x - me.x, dy = at.y - me.y, d = hypot(dx, dy), clear = radius * 2.1
+                if d < clear { at = d < 1 ? CGPoint(x: me.x + clear, y: me.y) : CGPoint(x: me.x + dx / d * clear, y: me.y + dy / d * clear) }
+            }
             let near = toward == nil ? radius * 1.1 : radius * 2.2
             if f.id != alone, let i = out.firstIndex(where: { $0.id != alone && ($0.toward == nil) == (toward == nil) && hypot($0.at.x - at.x, $0.at.y - at.y) < near }) {
                 out[i].friends.append(f)
@@ -103,6 +108,10 @@ struct MapCanvas: View, Animatable {
         ZStack {
             Canvas(rendersAsynchronously: false) { context, _ in draw(&context, t, here, size) }
                 .accessibilityHidden(true)
+            // the clock is read against this; the names lie over it
+            LinearGradient(stops: [.init(color: .black.opacity(0.8), location: 0), .init(color: .black.opacity(0.72), location: 0.6), .init(color: .clear, location: 1)],
+                           startPoint: .top, endPoint: .bottom)
+                .frame(height: free.minY + 12).frame(maxHeight: .infinity, alignment: .top).allowsHitTesting(false)
             if let meet = content.meet {
                 let at = meet.applying(t)
                 if free.contains(at) { MeetingPin().position(x: at.x, y: at.y - 8) }
@@ -113,6 +122,8 @@ struct MapCanvas: View, Animatable {
                     .position(b.at)
                     .onTapGesture { tap(b) }
             }
+            Canvas { context, _ in if let here { drawYou(context, t, here, size) } }   // you are never covered
+                .allowsHitTesting(false).accessibilityHidden(true).zIndex(2)
         }
     }
 
@@ -139,16 +150,24 @@ struct MapCanvas: View, Animatable {
             line(lift, .white, 4.5)
             line(lift, content.map.liftColor, 2.8)
         }
-        guard let here else { return }
-        // only to someone in view: out of view, the ring and the arrow at the edge say it
-        if let link = content.link?.applying(t), free.insetBy(dx: 4, dy: 6).contains(link) {
-            var dots = Path()
-            dots.move(to: here)
-            dots.addLine(to: link)
-            context.stroke(dots, with: .color(Bubbles.found), style: StrokeStyle(lineWidth: 2.8, lineCap: .round, dash: [0.5, 5.5]))
-        }
+    }
+
+    private func drawYou(_ context: GraphicsContext, _ t: CGAffineTransform, _ here: CGPoint, _ size: Double) {
         let r = 11.5 * size, color = content.old ? Color.gray : Color(red: 0.07, green: 0.7, blue: 0.63)
         context.fill(Path(ellipseIn: CGRect(x: here.x - r, y: here.y - r, width: 2 * r, height: 2 * r)), with: .color(color.opacity(0.35)))
+        // only to someone in view: out of view, the ring and the arrow at the edge say it
+        if let link = content.link?.applying(t), free.insetBy(dx: 4, dy: 6).contains(link) {
+            // from the arrow's side to the ring around them, in whole dots
+            let dx = link.x - here.x, dy = link.y - here.y, d = hypot(dx, dy), step = 5.2
+            var at = 10.0 * size
+            while at < d - r - 2 {
+                let p = CGPoint(x: here.x + dx / d * at, y: here.y + dy / d * at)
+                let dot = Path(ellipseIn: CGRect(x: p.x - 1.6, y: p.y - 1.6, width: 3.2, height: 3.2))
+                context.stroke(dot, with: .color(.black.opacity(0.55)), lineWidth: 1)
+                context.fill(dot, with: .color(Bubbles.found))
+                at += step
+            }
+        }
         var arrow = Path()
         for (i, p) in [(0.0, -9.5), (7.2, 7.5), (0.0, 3.8), (-7.2, 7.5)].enumerated() {
             let at = CGPoint(x: here.x + p.0 * size, y: here.y + p.1 * size)
