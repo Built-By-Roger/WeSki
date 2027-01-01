@@ -59,8 +59,10 @@ export class Guide {
     if (!r || !r.steps.length) return out;
     const steps = r.steps, id = (i) => `${steps.length - i}:${steps[i].kind}:${steps[i].name}`;
     const cur = steps[0], next = steps[1], left = cur.dist, v = Math.max(speed || 0, 1);
+    // a walk off the runs over steep ground, at the start or the end: said once, as soon as the way includes one
+    const steepWalk = r.steepWalk && once('steep walk:' + nav.name) ? t('Caution: part of the way is off the runs, over steep ground. The app does not know a safe way.') : '';
     const caution = (s) => {
-      const w = walkNote(s), down = downNote(s);
+      const w = s.steep && steepWalk ? null : walkNote(s), down = downNote(s);
       return (s.over ? ' ' + t('Caution: that is above your limit.') : '') + (w ? ' ' + w.say : '') + (down && once('down:' + s.ref) ? ' ' + down : '');   // once per lift
     };
     if (nav.fresh) {
@@ -70,6 +72,7 @@ export class Guide {
       const what = next ? t('{0}, then {1}.', first, phrase(next, this.fmt, true)) : t('{0}.', first);
       const time = mins === 1 ? t('1 minute to {0}.', name) : t('{0} minutes to {1}.', mins, name);
       out.push(`${nav.rerouted ? t('Rerouting.') + ' ' : ''}${what} ${time}${caution(cur)}`);
+      if (steepWalk) out.push(steepWalk);
       // the way on from the destination is above the limit (#665), or there is none: said once, when spoken directions start
       if (nav.wayOn && once('way on:' + nav.name)) {
         out.push(nav.wayOn.none ? t('Caution: the app finds no way on from {0} to a lift.', name)
@@ -78,6 +81,7 @@ export class Guide {
       }
       return out;
     }
+    if (steepWalk) out.push(steepWalk);
     const lead = Math.min(160, Math.max(35, v * LEAD_S + GPS_SLACK));
     if (!next) {
       if (left <= lead && once('final')) out.push(t('{0} is just ahead.', name));

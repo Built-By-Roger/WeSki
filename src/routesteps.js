@@ -71,8 +71,21 @@ export function noWayOnWarning(why) {
   return text ? { title: t('No way on from there'), text: text(), none: true } : null;   // none: for the voice, see Guide
 }
 
-/** What a steep walk (Router: step.steepOn) says in the list of steps and aloud, or null. strong: shown as a warning. */
+/** Warning when the straight walk between the runs and a place off them crosses steep ground (Router's steepWalk). */
+export function steepWalkWarning(r, fmtDist) {
+  const w = r?.steepWalk;
+  if (!w) return null;
+  const d = fmtDist(w.dist), m = fmtDist(w.steep);
+  const off = () => t('Off the runs it is {0} on foot, about {1} of it steep. The app does not know a safe way there. Look before you go, follow the resort’s signs and ask ski patrol.', d, m);
+  if (w.start && w.end) return { title: t('Parts of the way are off the runs, over steep ground'), text: off() };
+  if (w.start) return { title: t('The first part is off the runs, over steep ground'), text: t('To the runs it is {0} on foot, about {1} of it steep. The app does not know a safe way there. Look before you go, follow the resort’s signs and ask ski patrol.', d, m) };
+  return { title: t('The last part is off the runs, over steep ground'), text: w.only ? off() : t('From where you leave the runs it is {0} on foot, about {1} of it steep. The app does not know a safe way there. Look before you go, follow the resort’s signs and ask ski patrol.', d, m) };
+}
+
+/** What a steep walk (Router: step.steepOn, or step.steep off the runs) says in the list of steps and aloud, or null.
+ *  strong: shown as a warning. */
 export function walkNote(s) {
+  if (s.steep) return { text: t('steep ground, no known safe way'), say: t('Caution: steep ground, no known safe way.'), strong: true };
   if (s.steepOn === 'link') return { text: t('steep walk'), say: t('Caution: steep walk.'), strong: true };
   if (s.steepOn === 'path') return { text: t('may be steep in places'), say: t('This path may be steep in places.'), strong: false };
   return null;

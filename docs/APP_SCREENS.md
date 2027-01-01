@@ -84,6 +84,16 @@ Directions can now start or end off the trail network: to a building, a dropped 
 or lift point. Those parts are drawn orange and dashed (`COLORS.walk` in `src/map.js`) and listed in the map legend.
 Not yet tried on a phone.
 
+**Steep ground on that walk:** the straight line counts as steep when 20 m or more of it lie on ground of 30° or more (slope over 24 m,
+`_steep` in `src/routing.js`). Directions then look for another place to join or leave the runs with a gentle line, at most 300 m longer
+(`_gentler`). It is taken only when it uses no closed run and no harder run above the limit, stays within the climb the uphill setting
+allows, and makes the whole way at most 10 minutes longer (`_worthIt`). Someone who is off the runs at both ends (already half way
+over, say) and closer to the place than by way of the runs is led straight on when that is no steeper; nobody on a run or a lift is.
+If there is no gentle way, the route stays as it is and says before the
+start, in the list of steps and aloud that this part is off the runs over steep ground, how long it is, and that the app knows no safe
+way (`steepWalkWarning` in `src/routesteps.js`). The terrain of many maps is 30 m data on a grid of 14 m or more: a small cliff does not
+show, so no warning does not mean safe.
+
 ## Languages (2026-11-18)
 
 Ten languages (en, es, fr, de, it, pt, nl, ja, ko, zh), chosen under More → Language (defaults to the phone's language).
