@@ -62,6 +62,7 @@ LAT0 = ll(P["xm"], P["ym"])[1]
 KX = math.cos(math.radians(LAT0))
 
 
+SLOW = A.src in ("naip", "swiss")
 missing = {}   # address -> the answer that was not a picture ("000": no answer in time)
 
 
@@ -69,6 +70,7 @@ def curl(url, least=2000):
     """One picture, or None. A refusal ends the program at once: that server is not asked again. After a server
     error or no answer it asks one more time. What stays missing is counted and reported at the end."""
     if url in missing: return None
+    if SLOW: time.sleep(2)   # US and Swiss photos: at most one picture every 2 seconds (docs/LINE_ACCURACY.md)
     for go in range(2):
         r = subprocess.run(["curl", "-s", "-m", "150", "-A", "weski-build", "-w", "%{stderr}%{http_code}", url], capture_output=True)
         code = r.stderr.decode(errors="replace")[-3:]

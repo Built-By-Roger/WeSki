@@ -5,7 +5,7 @@ export const LEAD_S = 9;        // say a turn about this many seconds before rea
 export const GPS_SLACK = 15;    // metres: GPS fixes arrive about a second late and a few metres off
 export const PREP_S = 25;       // early "in 300 feet…" heads-up
 
-import { t, nameText, speechLang, onLangChange } from './i18n.js';
+import { t, nameText, gap, speechLang, onLangChange } from './i18n.js';
 import { walkNote, downNote, gateNote, hikeText, hikeTotal, footText } from './routesteps.js';
 
 /** A lift step's text, with where to get off when that is not the top (config lift_unloading). */
@@ -41,7 +41,7 @@ export function phrase(s, fmtDist, withTurn = false) {
 }
 
 const cap = (x) => x[0].toUpperCase() + x.slice(1);
-const cautions = (s, w = walkNote(s), down = downNote(s)) => (s.over ? ' ' + t('Caution: that is above your limit.') : '') + (w ? ' ' + w.say : '') + (down ? ' ' + down : '');
+const cautions = (s, w = walkNote(s), down = downNote(s)) => (s.over ? gap() + t('Caution: that is above your limit.') : '') + (w ? gap() + w.say : '') + (down ? gap() + down : '');
 
 /** The sentence for a moment on the way (the kinds of TurnCues in src/watchlink.js), spoken and on the watch:
  *  "prep" (a turn is coming), "turn" (turn now), "arrive". `nav` has {route, name}; caution: what to add for a step. */
@@ -78,7 +78,7 @@ export class Guide {
     // a marked hike: how long and how high, once as soon as the way includes it (not the numbers when it is the step said now), and the gate of a walk or hike
     const hikes = steps.filter((s) => s.hike), total = hikeTotal(hikes);
     const gated = steps.find((s) => s.gate);
-    const hike = (hikes.length || gated) && once('hike:' + nav.name) ? [!hikes.length || (nav.fresh && cur.hike) ? '' : t('Part of the way is a hike: {0}.', footText(total, this.fmt, this.fmt)), gateNote(gated)].filter(Boolean).join(' ') : '';
+    const hike = (hikes.length || gated) && once('hike:' + nav.name) ? [!hikes.length || (nav.fresh && cur.hike) ? '' : t('Part of the way is a hike: {0}.', footText(total, this.fmt, this.fmt)), gateNote(gated)].filter(Boolean).join(gap()) : '';
     const caution = (s) => { const down = downNote(s); return cautions(s, s.steep && steepWalk ? null : walkNote(s), down && once('down:' + s.ref) ? down : ''); };   // once per lift
     if (nav.fresh) {
       this.said.add('now:' + id(0));
@@ -86,7 +86,7 @@ export class Guide {
       const first = cap(phrase(cur, this.fmt));
       const what = next ? t('{0}, then {1}.', first, phrase(next, this.fmt, true)) : t('{0}.', first);
       const time = mins === 1 ? t('1 minute to {0}.', name) : t('{0} minutes to {1}.', mins, name);
-      out.push(`${nav.rerouted ? t('Rerouting.') + ' ' : ''}${what} ${time}${caution(cur)}`);
+      out.push(`${nav.rerouted ? t('Rerouting.') + gap() : ''}${what}${gap()}${time}${caution(cur)}`);
       if (steepWalk) out.push(steepWalk);
       if (hike) out.push(hike);
       // the way on from the destination is above the limit (#665), or there is none: said once, when spoken directions start

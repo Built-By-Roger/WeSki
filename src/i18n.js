@@ -38,6 +38,8 @@ export function initialLang() {
   return 'en';
 }
 export const getLang = () => lang;
+/** What goes between two sentences: Japanese and Chinese have no blank there. */
+export const gap = () => (lang === 'ja' || lang === 'zh' ? '' : ' ');
 export const speechLang = () => SPEECH[lang] || 'en-US';
 export const onLangChange = (fn) => listeners.add(fn);
 

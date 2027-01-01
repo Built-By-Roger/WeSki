@@ -634,12 +634,13 @@ export class Router {
    * the skier's limit, or (above) on open runs above it.
    */
   _gentleSnaps(place, opts, above) {
-    const all = [];
-    let near = Infinity;
+    const all = [], box = this._boxes(), { x, y } = place;
+    let near = Infinity, far = WALK_MAX;   // nothing further away than this can be chosen: its box is enough to tell
     this.edges.forEach((e, i) => {
       if (e.k !== 'p' && e.k !== 'w') return;
-      const n = nearestOnLine(e.pts, place.x, place.y);
-      near = Math.min(near, n.d);
+      if (Math.hypot(Math.max(box[4 * i] - x, 0, x - box[4 * i + 1]), Math.max(box[4 * i + 2] - y, 0, y - box[4 * i + 3])) > far + 1e-3) return;
+      const n = nearestOnLine(e.pts, x, y);
+      near = Math.min(near, n.d); far = Math.min(far, near + STEEP_EXTRA);
       if (n.d > WALK_MAX || this.blocked(e, opts) || (e.k === 'p' && this.level(e.r) > (opts.maxDiff ?? 3)) !== above) return;
       all.push({ e: i, d: n.d, along: (n.along * e.len) / (lineLength(e.pts) || 1), x: n.x, y: n.y, walk: true });
     });
@@ -937,7 +938,7 @@ export class Router {
     for (const part of parts) {
       if (part.hop) {
         const h = part.hop;
-        at = Math.max(0, pts.length - 2); add(h.pts); dist += h.len; time += h.t; climb += h.up;
+        at = Math.max(0, pts.length - 2); add(h.pts); dist += h.len; time += h.t; climb += h.up; vertUp += h.climbOnFoot ?? h.up;
         if (h.walk) { walk.push(h.pts.slice()); push('offwalk', null, -1, -1, h.len, { ...h, up: h.climbOnFoot }, h.pts); }
         else push('cross', null, -1, -1, h.len, h, h.pts);
         continue;
@@ -951,13 +952,13 @@ export class Router {
       if (seg.length < 4) continue;
       const len = Math.abs(a1 - a0);
       const za = this._z(e, a0), zb = this._z(e, a1);
-      if (zb < za) vertDown += za - zb; else vertUp += zb - za;
+      vertDown += Math.max(0, za - zb);
       at = Math.max(0, pts.length - 2);
       add(seg);
       dist += len;
       let m = this.leg(e, rev, len, opts, true) || { t: len / LINK_SPEED, up: 0, band: -1 };
       if (riding) m = { ...m, t: m.t - this.waitOf(e.r, opts) };   // already on it: no queue
-      time += m.t; climb += m.up;
+      time += m.t; climb += m.up; vertUp += Math.max(0, zb - za, m.up);   // never less than what is climbed on foot
       const last = steps[steps.length - 1], link = e.k === 'x' && e.jp ? this.joinLevelOf(e, rev, true) : -1;
       if (e.k === 'v') push('cross', null, -1, -1, len, m, seg);
       else if (e.k === 'p' && rev) push('up', this.resort.trails[e.r].name || 'the trail', e.r, this.resort.trails[e.r].d, len, m, seg);
@@ -994,6 +995,7 @@ export class Router {
     list.forEach((s, i) => {
       s.over = s.lvl > max && s.dist >= TOUCH;
       if (s.bits) { const on = this._steepOn(pts, s.bits, max); if (on) s.steepOn = on; Object.assign(s, this._walkFacts(pts, s.bits, s.hike)); delete s.bits; }
+      if (s.rise > s.climb) vertUp += s.rise - s.climb;   // a hike's ups and downs: its climb is told along its line
       // a cut-across is described by the trail (or lift) it brings you to
       if (s.kind === 'cross') s.to = list.slice(i + 1).find((n) => n.name)?.name || null;
       // a walk off the trails at the start leads to the first trail or lift; at the end it leads to the destination
