@@ -34,5 +34,22 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
+ },
+ "way_tags": {
+  "365128233": {
+   "aerialway:occupancy": "4",
+   "aerialway:duration": "2.73",
+   "aerialway:capacity": "2028"
+  },
+  "365128221": {
+   "aerialway:occupancy": "4"
+  },
+  "365128239": {
+   "aerialway:occupancy": "4"
+  }
+ },
+ "way_tags_note": "Eagle View: a new fixed quad, 2.3 m/s and 2,028 an hour, on the site of the old double (www.sirsams.ca/chairlift-2026, read 2027-01-01). Three of the five lifts are quads, so 4x4 and Main Street have four seats too (thehighlander.ca, 2026-08-13)",
+ "drop_ways": {
+  "365128243": "Red Rocket: taken down in summer 2025 (thehighlander.ca, 2025-10-30, the resort's manager) and its chairs sold off (www.sirsams.ca, read 2027-01-01)"
  }
 }

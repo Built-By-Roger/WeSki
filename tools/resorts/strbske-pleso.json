@@ -55,5 +55,13 @@
   "322874250": "5a",
   "322874249": "Juniorska"
  },
- "way_names_note": "on the resort's 2026-27 piste map and run list (www.vt.sk, mapa-strbske-pleso-2026-27-v2.jpg, read 2026-12-26); two readings, the second blind, agree"
+ "way_names_note": "on the resort's 2026-27 piste map and run list (www.vt.sk, mapa-strbske-pleso-2026-27-v2.jpg, read 2026-12-26); two readings, the second blind, agree",
+ "way_tags": {
+  "27919055": {
+   "aerialway:detachable": "yes",
+   "aerialway:duration": "3.33",
+   "aerialway:capacity": "2400"
+  }
+ },
+ "way_tags_note": "Medvedia Kopa: detachable, with its ride time and capacity (tmr.sk news and www.vt.sk, read 2027-01-01)"
 }

@@ -89,7 +89,11 @@
   },
   "332022019": {
    "aerialway:detachable": "no"
+  },
+  "332021996": {
+   "aerialway:occupancy": "4",
+   "aerialway:capacity": "2400"
   }
  },
- "way_tags_note": "Its lift table says \"II quadruple détachable\" and \"IV quadruple\"; the figures page says 4 quads, \"Incluant 1 détachable\" (https://montsutton.com/conditions/, https://montsutton.com/fiche-technique/, read 2026-12-30). (#841)"
+ "way_tags_note": "Its lift table says \"II quadruple détachable\" and \"IV quadruple\"; the figures page says 4 quads, \"Incluant 1 détachable\" (https://montsutton.com/conditions/, https://montsutton.com/fiche-technique/, read 2026-12-30). (#841) Chair I: a new quad for 2026-27 in place of the double (the resort's 2027 trail map and its news, montsutton.com, read 2027-01-01)"
 }

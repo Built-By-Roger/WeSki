@@ -50,5 +50,11 @@
   "328528000": "this winter (2026-27) only, bring it back afterwards: the lift Pozza - Aloch and its pistes 7 Aloch and 8 Aloch Variante Checene open in the daytime for training only, and the night opening is suspended for winter 2026-27 (www.fassa.com/it/piste-e-impianti/skiarea/buffaure-ciampac, read 2026-12-26); the resort's winter map reserves both pistes for training",
   "1156102426": "this winter (2026-27) only, bring it back afterwards: the lift Pozza - Aloch and its pistes 7 Aloch and 8 Aloch Variante Checene open in the daytime for training only, and the night opening is suspended for winter 2026-27 (www.fassa.com/it/piste-e-impianti/skiarea/buffaure-ciampac, read 2026-12-26); the resort's winter map reserves both pistes for training",
   "839380272": "this winter (2026-27) only, bring it back afterwards: the lift Pozza - Aloch and its pistes 7 Aloch and 8 Aloch Variante Checene open in the daytime for training only, and the night opening is suspended for winter 2026-27 (www.fassa.com/it/piste-e-impianti/skiarea/buffaure-ciampac, read 2026-12-26); the resort's winter map reserves both pistes for training"
- }
+ },
+ "way_tags": {
+  "4702278": {
+   "aerialway:occupancy": "8"
+  }
+ },
+ "way_tags_note": "Pozza - Buffaure: cabins for eight (www.fassa.com, read 2027-01-01)"
 }
