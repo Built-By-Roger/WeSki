@@ -36,7 +36,7 @@
   "20675382786": 1,
   "1377225353": 3
  },
- "way_ratings_note": "675382786 is called Enzian I in OpenStreetMap. The resort's map draws its top, the link from 11 down to 12b, red (about 170 m), and the rest, 12b Enzian III, blue. The way is not cut there, so the whole piece is red (corrected 2026-12-22 on a true plan; an earlier reading missed the red link). At a rebuild it can be cut where 12b comes in from under the Enzian chair, and the lower part made blue after a second blind reading. 149662329 and 149821402 are the short links round the foot of the Rinneralm chair, where the map draws only red. 1377225353 is probably the lower part of the red 2 or a line the map does not draw; it stays black, because it is told by its place only (2026-12-26)",
+ "way_ratings_note": "675382786 is called Enzian I in OpenStreetMap. The resort's map draws its top, the link from 11 down to 12b, red (about 170 m), and the rest, 12b Enzian III, blue. It is cut 240 m from its top (split_ways, copy 8cf29b56f9e1 of 2027-01-01): red above, blue Enzian III below. Map and list were read again on 2027-01-01: the blue number 12b stands on this line beside the Enzian chair. 149662329 and 149821402 are the short links round the foot of the Rinneralm chair, where the map draws only red. 1377225353 is probably the lower part of the red 2 or a line the map does not draw; it stays black, because it is told by its place only (2026-12-26)",
  "missing_note": "Not in OpenStreetMap under these names: Kalcheralm II, Saxner III, Waldabfahrt II (14a), Abrahamwiese II and III, the upper part of 12b.",
  "lifts": [
   "Abrahamwiese",
@@ -111,7 +111,7 @@
    "to": 1,
    "source": "the resort's piste map 2026-27 (PDF, made 2026-10-19): the link from 11 to 12b is red, 12b below it blue; its slope table: 12b Enzian III blue",
    "date": "2026-12-23",
-   "method": "Read twice, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Way cut in two in the config (split_ways)"
+   "method": "Read twice, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. Read again 2027-01-01; the live map is cut and blue below from copy 8cf29b56f9e1 on. Way cut in two in the config (split_ways)"
   },
   {
    "run": "Rinneralm Profi",

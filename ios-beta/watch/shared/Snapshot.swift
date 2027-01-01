@@ -144,6 +144,8 @@ struct TurnCue: Codable, Equatable {
     var id: String
     /// start, prep (a turn is coming), turn (turn now), arrive
     var kind: String
+    /// The phone asks for each tap in a message of its own (WatchModel.tap). Missing from an older phone app.
+    var asked: Bool?
 }
 
 struct LiftWait: Codable, Equatable {
