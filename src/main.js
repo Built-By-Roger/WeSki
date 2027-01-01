@@ -548,7 +548,7 @@ function showConsent() {
       <img src="/icons/icon-192.png" alt="" class="consent-logo" />
       <h2 id="consent-h">Before you ski</h2>
       <p>SkiWithMe is a guide, not a safety device. Maps, ratings, closures and directions can be wrong or out of date, and GPS can be off by tens of metres.</p>
-      <ul class="ticks"><li>Resort signs, ropes, closures and ski patrol always come first.</li><li>Ski only terrain within your ability. A route can include runs harder than you chose when there is no other way.</li><li>Do not look at your phone while moving. Use spoken directions and stop in a safe place to check the map.</li><li>Your battery and signal can fail: know how to get down without the app.</li></ul>
+      <ul class="ticks"><li>Resort signs, ropes, closures and ski patrol always come first.</li><li>Ski only terrain within your ability. A route can include runs harder than you chose when there is no other way.</li><li>${phoneRule()}</li><li>Your battery and signal can fail: know how to get down without the app.</li></ul>
       <p>Phone sensors (motion, compass, barometer and battery) are on from the start to make your tracking more accurate. Their readings stay on this phone; your group sees only a “battery low” warning. Turn any of them off in More → Appearance &amp; advanced.</p>
       <p class="consent-links"><a href="/legal/terms" target="_blank" rel="noopener noreferrer">Terms</a> · <a href="/legal/privacy" target="_blank" rel="noopener noreferrer">Privacy policy</a> · <a href="/legal/refunds" target="_blank" rel="noopener noreferrer">Refunds</a> · <a href="/about" target="_blank" rel="noopener noreferrer">About</a> · <a href="mailto:hello@builtbyroger.app" translate="no">hello@builtbyroger.app</a></p>
       <label class="consent-tick"><input type="checkbox" id="f-consent" /><span>I have read and agree to the Terms of Use and the Privacy Policy, including the assumption of risk.</span></label>
@@ -2435,6 +2435,8 @@ const spokenDist = (m) => {
 const guide = new Guide(spokenDist);
 
 /** The voice is the part of directions that needs a pass, or the pass of the group's creator (src/passrules.js). */
+/** The safety screen's rule about the phone: spoken directions are named only to someone who has them (owner, 2027-01-01). */
+function phoneRule() { return acct.hasPass() ? t('Do not look at your phone while moving. Stop in a safe place to check the map, or use spoken directions.') : t('Do not look at your phone while moving. Stop in a safe place to check the map.'); }
 const voiceAllowed = () => voiceOpen(acct.hasPass(), { target: S.nav?.target, inGroup: !!S.group, groupVoice: S.group?.voice });
 /** Is the voice switched on, and allowed? The switch itself is kept for when a pass arrives. */
 const voiceOn = () => S.voice && voiceAllowed();
@@ -3611,7 +3613,7 @@ function knownProblemCard(p) {
 
 function sheetSafety() {
   return ['Before you ski', `<div class="card"><p>SkiWithMe is a guide, not a safety device. Maps, ratings, closures and directions can be wrong or out of date, and GPS can be off by tens of metres.</p>
-    <ul class="ticks"><li>Resort signs, ropes, closures and ski patrol always come first.</li><li>Ski only terrain within your ability. A route can include runs harder than you chose when there is no other way.</li><li>Do not look at your phone while moving. Use spoken directions and stop in a safe place to check the map.</li><li>Your battery and signal can fail: know how to get down without the app.</li></ul>
+    <ul class="ticks"><li>Resort signs, ropes, closures and ski patrol always come first.</li><li>Ski only terrain within your ability. A route can include runs harder than you chose when there is no other way.</li><li>${phoneRule()}</li><li>Your battery and signal can fail: know how to get down without the app.</li></ul>
     <p class="sub"><a href="/legal/terms" target="_blank" rel="noopener noreferrer">By continuing you agree to the Terms of Use.</a></p>
     <button class="btn" data-act="safety-ok">I understand</button></div>`];
 }

@@ -171,7 +171,7 @@ export default {
   721: 'Fermée définitivement', 722: 'Autre chose', 723: 'Qu’est-ce qui ne va pas ? (facultatif)',
   724: 'Envoyer le signalement', 725: 'Les signalements sont des notes publiques sur la carte : n’y mettez ni votre nom ni vos coordonnées. Nous vérifions chaque signalement avec le plan de la station et des photos aériennes avant de changer quoi que ce soit.', 726: 'Avant de skier',
   727: 'SkiWithMe est un guide, pas un dispositif de sécurité. Cartes, difficultés, fermetures et itinéraires peuvent être faux ou dépassés, et le GPS peut se tromper de plusieurs dizaines de mètres.', 728: 'Les panneaux, cordes et fermetures de la station et les pisteurs passent toujours en premier.', 729: 'Ne skiez que sur un terrain à votre niveau. Un itinéraire peut passer par des pistes plus difficiles que votre choix quand il n’y a pas d’autre chemin.',
-  730: 'Ne regardez pas votre téléphone en mouvement. Utilisez l’itinéraire vocal et arrêtez-vous dans un endroit sûr pour consulter la carte.', 731: 'La batterie et le réseau peuvent lâcher : sachez redescendre sans l’appli.', 732: 'En continuant, vous acceptez les Conditions d’utilisation.',
+  730: 'Ne regardez pas votre téléphone en mouvement. Arrêtez-vous dans un endroit sûr pour consulter la carte.', 731: 'La batterie et le réseau peuvent lâcher : sachez redescendre sans l’appli.', 732: 'En continuant, vous acceptez les Conditions d’utilisation.',
   733: 'J’ai compris', 734: 'Merci. Vos prochaines journées aideront à améliorer les cartes.', 735: 'L’aide à la carte est désactivée. Plus rien ne sera envoyé.',
   736: 'Connecté.', 737: 'Ce code n’a pas fonctionné.', 738: 'Votre compte a été supprimé.',
   739: 'Impossible de supprimer le compte. Vérifiez votre connexion.', 740: 'Votre journée gratuite a commencé : 24 heures de tout.', 741: 'La journée gratuite n’a pas pu démarrer.',
@@ -1471,4 +1471,5 @@ export default {
   3771: "Avec un pass, tu portes costumes, chapeaux, lunettes et accessoires de dos partout, et ton groupe les voit aussi. Les couleurs, les cheveux et les vêtements de ton skieur restent gratuits.",
   3772: "Le suivi et le partage avec le groupe continuent.",
   3773: "Le GPS reste actif.",
+  3774: "Ne regardez pas votre téléphone en mouvement. Arrêtez-vous dans un endroit sûr pour consulter la carte, ou utilisez l’itinéraire vocal.",
 };

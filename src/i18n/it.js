@@ -171,7 +171,7 @@ export default {
   721: 'Chiusa per sempre', 722: 'Altro', 723: 'Cosa non va? (facoltativo)',
   724: 'Invia segnalazione', 725: 'Le segnalazioni sono note pubbliche sulla mappa: non inserire nome e contatti. Verifichiamo ogni segnalazione con la mappa del comprensorio e le foto aeree prima di cambiare qualcosa.', 726: 'Prima di sciare',
   727: 'SkiWithMe è una guida, non un dispositivo di sicurezza. Mappe, difficoltà, chiusure e indicazioni possono essere sbagliate o superate, e il GPS può sbagliare di decine di metri.', 728: 'Cartelli, corde e chiusure del comprensorio e il soccorso piste vengono sempre prima.', 729: 'Scia solo su terreno adatto al tuo livello. Un percorso può includere piste più difficili di quelle scelte quando non c’è altra via.',
-  730: 'Non guardare il telefono mentre ti muovi. Usa le indicazioni vocali e fermati in un posto sicuro per guardare la mappa.', 731: 'Batteria e segnale possono mancare: sappi come scendere senza l’app.', 732: 'Continuando accetti i Termini d’uso.',
+  730: 'Non guardare il telefono mentre ti muovi. Fermati in un posto sicuro per guardare la mappa.', 731: 'Batteria e segnale possono mancare: sappi come scendere senza l’app.', 732: 'Continuando accetti i Termini d’uso.',
   733: 'Ho capito', 734: 'Grazie. Le tue prossime giornate aiuteranno a migliorare le mappe.', 735: 'L’aiuto alla mappa è spento. Non verrà inviato altro.',
   736: 'Accesso eseguito.', 737: 'Quel codice non ha funzionato.', 738: 'Il tuo account è stato eliminato.',
   739: 'Impossibile eliminare l’account. Controlla la connessione.', 740: 'Il tuo giorno gratuito è iniziato: 24 ore di tutto.', 741: 'Impossibile avviare il giorno gratuito.',
@@ -1471,4 +1471,5 @@ export default {
   3771: "Con un pass indossi costumi, cappelli, occhiali e accessori da schiena ovunque, e li vede anche il tuo gruppo. I colori, i capelli e i vestiti del tuo sciatore restano gratis.",
   3772: "Il tracciamento e la condivisione con il gruppo continuano.",
   3773: "Il GPS resta attivo.",
+  3774: "Non guardare il telefono mentre ti muovi. Fermati in un posto sicuro per guardare la mappa, oppure usa le indicazioni vocali.",
 };

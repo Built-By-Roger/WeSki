@@ -171,7 +171,7 @@ export default {
   721: 'Dauerhaft geschlossen', 722: 'Etwas anderes', 723: 'Was ist falsch? (optional)',
   724: 'Meldung senden', 725: 'Meldungen sind öffentliche Notizen auf der Karte: Lass deinen Namen und deine Kontaktdaten weg. Wir prüfen jede Meldung mit dem Pistenplan und Luftbildern, bevor wir etwas ändern.', 726: 'Bevor du fährst',
   727: 'SkiWithMe ist ein Wegweiser, kein Sicherheitsgerät. Karten, Schwierigkeiten, Sperrungen und Wegführung können falsch oder veraltet sein, und GPS kann um Dutzende Meter danebenliegen.', 728: 'Schilder, Absperrungen und Sperrungen des Skigebiets und die Pistenrettung gehen immer vor.', 729: 'Fahre nur Gelände, das du beherrschst. Eine Route kann schwerere Pisten enthalten als gewählt, wenn es keinen anderen Weg gibt.',
-  730: 'Schau nicht aufs Telefon, während du fährst. Nutze die gesprochene Wegführung und halte an einer sicheren Stelle, um auf die Karte zu sehen.', 731: 'Akku und Empfang können ausfallen: Wisse, wie du ohne die App ins Tal kommst.', 732: 'Wenn du fortfährst, stimmst du den Nutzungsbedingungen zu.',
+  730: 'Schau nicht aufs Telefon, während du fährst. Halte an einer sicheren Stelle an, um auf die Karte zu sehen.', 731: 'Akku und Empfang können ausfallen: Wisse, wie du ohne die App ins Tal kommst.', 732: 'Wenn du fortfährst, stimmst du den Nutzungsbedingungen zu.',
   733: 'Verstanden', 734: 'Danke. Deine nächsten Skitage helfen, die Karten zu verbessern.', 735: 'Die Kartenhilfe ist aus. Es wird nichts mehr gesendet.',
   736: 'Angemeldet.', 737: 'Dieser Code hat nicht funktioniert.', 738: 'Dein Konto wurde gelöscht.',
   739: 'Das Konto konnte nicht gelöscht werden. Prüfe deine Verbindung.', 740: 'Dein Gratistag hat begonnen: 24 Stunden lang alles.', 741: 'Der Gratistag konnte nicht starten.',
@@ -1471,4 +1471,5 @@ export default {
   3771: "Mit einem Pass trägst du Kostüme, Hüte, Brillen und Rückenteile überall, und auch deine Gruppe sieht sie. Farben, Haare und Kleidung deiner Figur bleiben kostenlos.",
   3772: "Aufzeichnung und Standortfreigabe in der Gruppe laufen weiter.",
   3773: "GPS bleibt an.",
+  3774: "Schau nicht aufs Telefon, während du fährst. Halte an einer sicheren Stelle an, um auf die Karte zu sehen, oder nutze die gesprochene Wegführung.",
 };

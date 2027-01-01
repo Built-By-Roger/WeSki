@@ -171,7 +171,7 @@ export default {
   721: 'Cerrada definitivamente', 722: 'Otra cosa', 723: '¿Qué está mal? (opcional)',
   724: 'Enviar informe', 725: 'Los informes son notas públicas en el mapa, así que no incluyas tu nombre ni tus datos de contacto. Comprobamos cada informe con el mapa de la estación y fotos aéreas antes de cambiar nada.', 726: 'Antes de esquiar',
   727: 'SkiWithMe es una guía, no un dispositivo de seguridad. Mapas, dificultades, cierres e indicaciones pueden estar mal o desactualizados, y el GPS puede desviarse decenas de metros.', 728: 'Las señales, cuerdas y cierres de la estación y los pisteros siempre van primero.', 729: 'Esquía solo terreno a tu nivel. Una ruta puede incluir pistas más difíciles de las que elegiste cuando no hay otro camino.',
-  730: 'No mires el teléfono mientras te mueves. Usa las indicaciones habladas y para en un lugar seguro para mirar el mapa.', 731: 'La batería y la señal pueden fallar: sabe cómo bajar sin la app.', 732: 'Al continuar aceptas las Condiciones de uso.',
+  730: 'No mires el teléfono mientras te mueves. Para en un lugar seguro para mirar el mapa.', 731: 'La batería y la señal pueden fallar: sabe cómo bajar sin la app.', 732: 'Al continuar aceptas las Condiciones de uso.',
   733: 'Entendido', 734: 'Gracias. Tus próximos días de esquí ayudarán a mejorar los mapas.', 735: 'La ayuda con el mapa está desactivada. No se enviará nada más.',
   736: 'Sesión iniciada.', 737: 'Ese código no funcionó.', 738: 'Tu cuenta se eliminó.',
   739: 'No se pudo eliminar la cuenta. Revisa tu conexión.', 740: 'Tu día gratis ha empezado: 24 horas de todo.', 741: 'No se pudo iniciar el día gratis.',
@@ -1471,4 +1471,5 @@ export default {
   3771: "Con un pase llevas disfraces, gorros, gafas y accesorios de espalda en todas partes, y tu grupo también los ve. Los colores, el pelo y la ropa de tu esquiador siguen siendo gratis.",
   3772: "El seguimiento y la ubicación compartida con el grupo siguen funcionando.",
   3773: "El GPS sigue activo.",
+  3774: "No mires el teléfono mientras te mueves. Para en un lugar seguro para mirar el mapa, o usa las indicaciones habladas.",
 };

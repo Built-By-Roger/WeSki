@@ -679,7 +679,7 @@ export default {
   721: 'Closed for good', 722: 'Something else', 723: 'What is wrong? (optional)',
   724: 'Send report', 725: 'Reports are public notes on the map, so leave out your name and contact details. We check every report against the resort’s map and aerial photos before changing anything.', 726: 'Before you ski',
   727: 'SkiWithMe is a guide, not a safety device. Maps, ratings, closures and directions can be wrong or out of date, and GPS can be off by tens of metres.', 728: 'Resort signs, ropes, closures and ski patrol always come first.', 729: 'Ski only terrain within your ability. A route can include runs harder than you chose when there is no other way.',
-  730: 'Do not look at your phone while moving. Use spoken directions and stop in a safe place to check the map.', 731: 'Your battery and signal can fail: know how to get down without the app.', 732: 'By continuing you agree to the Terms of Use.',
+  730: 'Do not look at your phone while moving. Stop in a safe place to check the map.', 731: 'Your battery and signal can fail: know how to get down without the app.', 732: 'By continuing you agree to the Terms of Use.',
   733: 'I understand', 734: 'Thank you. Your next ski days will help improve the maps.', 735: 'Map help is off. Nothing more will be sent.',
   736: 'Signed in.', 737: 'That code did not work.', 738: 'Your account was deleted.',
   739: 'Could not delete the account. Check your connection.', 740: 'Your free day has started: 24 hours of everything.', 741: 'The free day could not start.',
@@ -1981,4 +1981,5 @@ export default {
   3771: "With a pass you wear costumes, hats, glasses and back items everywhere, and your group sees them too. Your rider’s colors, hair and clothes stay free.",
   3772: "Tracking and group sharing keep going.",
   3773: "GPS stays on.",
+  3774: "Do not look at your phone while moving. Stop in a safe place to check the map, or use spoken directions.",
 };

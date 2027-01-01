@@ -171,7 +171,7 @@ export default {
   721: 'Fechada de vez', 722: 'Outra coisa', 723: 'O que está errado? (opcional)',
   724: 'Enviar', 725: 'Os relatos são notas públicas no mapa, então não inclua seu nome nem seus contatos. Conferimos cada relato com o mapa da estação e fotos aéreas antes de mudar qualquer coisa.', 726: 'Antes de esquiar',
   727: 'O SkiWithMe é um guia, não um equipamento de segurança. Mapas, dificuldades, fechamentos e rotas podem estar errados ou desatualizados, e o GPS pode errar por dezenas de metros.', 728: 'Placas, cordas e fechamentos da estação e a patrulha de esqui vêm sempre em primeiro lugar.', 729: 'Esquie só em terreno do seu nível. Uma rota pode incluir pistas mais difíceis do que você escolheu quando não há outro caminho.',
-  730: 'Não olhe o telefone enquanto se move. Use as rotas faladas e pare em um lugar seguro para ver o mapa.', 731: 'A bateria e o sinal podem falhar: saiba descer sem o app.', 732: 'Ao continuar, você aceita os Termos de uso.',
+  730: 'Não olhe o telefone enquanto se move. Pare em um lugar seguro para ver o mapa.', 731: 'A bateria e o sinal podem falhar: saiba descer sem o app.', 732: 'Ao continuar, você aceita os Termos de uso.',
   733: 'Entendi', 734: 'Obrigado. Seus próximos dias de esqui vão ajudar a melhorar os mapas.', 735: 'A ajuda com o mapa está desligada. Nada mais será enviado.',
   736: 'Você entrou.', 737: 'Esse código não funcionou.', 738: 'Sua conta foi excluída.',
   739: 'Não foi possível excluir a conta. Verifique sua conexão.', 740: 'Seu dia grátis começou: 24 horas de tudo.', 741: 'Não foi possível iniciar o dia grátis.',
@@ -1471,4 +1471,5 @@ export default {
   3771: "Com um passe você usa fantasias, chapéus, óculos e acessórios de costas em todo lugar, e seu grupo também os vê. As cores, o cabelo e as roupas do seu esquiador continuam grátis.",
   3772: "O registro e o compartilhamento com o grupo continuam funcionando.",
   3773: "O GPS continua ligado.",
+  3774: "Não olhe o telefone enquanto se move. Pare em um lugar seguro para ver o mapa, ou use as rotas faladas.",
 };

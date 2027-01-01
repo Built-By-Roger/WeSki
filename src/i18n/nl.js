@@ -171,7 +171,7 @@ export default {
   721: 'Voorgoed gesloten', 722: 'Iets anders', 723: 'Wat klopt er niet? (optioneel)',
   724: 'Melding versturen', 725: 'Meldingen zijn openbare notities op de kaart: laat je naam en contactgegevens weg. We controleren elke melding met de pistekaart en luchtfoto’s voordat we iets veranderen.', 726: 'Voordat je gaat skiën',
   727: 'SkiWithMe is een gids, geen veiligheidsmiddel. Kaarten, moeilijkheden, afsluitingen en routes kunnen fout of verouderd zijn, en gps kan tientallen meters afwijken.', 728: 'Borden, touwen en afsluitingen van het skigebied en de pistedienst gaan altijd voor.', 729: 'Ski alleen op terrein van je eigen niveau. Een route kan zwaardere pistes bevatten dan je koos als er geen andere weg is.',
-  730: 'Kijk niet op je telefoon terwijl je beweegt. Gebruik de gesproken route en stop op een veilige plek om de kaart te bekijken.', 731: 'Je batterij en bereik kunnen het laten afweten: weet hoe je zonder de app beneden komt.', 732: 'Door verder te gaan ga je akkoord met de Gebruiksvoorwaarden.',
+  730: 'Kijk niet op je telefoon terwijl je beweegt. Stop op een veilige plek om de kaart te bekijken.', 731: 'Je batterij en bereik kunnen het laten afweten: weet hoe je zonder de app beneden komt.', 732: 'Door verder te gaan ga je akkoord met de Gebruiksvoorwaarden.',
   733: 'Begrepen', 734: 'Bedankt. Je volgende skidagen helpen de kaarten verbeteren.', 735: 'Kaarthulp staat uit. Er wordt niets meer verstuurd.',
   736: 'Ingelogd.', 737: 'Die code werkte niet.', 738: 'Je account is verwijderd.',
   739: 'Kon het account niet verwijderen. Controleer je verbinding.', 740: 'Je gratis dag is begonnen: 24 uur alles.', 741: 'De gratis dag kon niet starten.',
@@ -1471,4 +1471,5 @@ export default {
   3771: "Met een pas draag je overal kostuums, hoeden, brillen en rugspullen, en je groep ziet ze ook. De kleuren, het haar en de kleding van je skiër blijven gratis.",
   3772: "Het bijhouden en het delen met de groep gaan gewoon door.",
   3773: "GPS blijft aan.",
+  3774: "Kijk niet op je telefoon terwijl je beweegt. Stop op een veilige plek om de kaart te bekijken, of gebruik de gesproken route.",
 };
