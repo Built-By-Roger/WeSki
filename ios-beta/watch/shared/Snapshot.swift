@@ -123,12 +123,19 @@ struct Directions: Codable, Equatable {
     var turn: Double?
     /// The run to turn onto.
     var onto: Here?
+    /// Where that turn is, in map metres.
+    var at: MapSpot?
     /// Distance to the next turn ("300 ft").
     var left: String?
     /// The wrist tap due now; a new id means tap once.
     var cue: TurnCue?
     /// The next lift on the route and its wait.
     var lift: LiftWait?
+}
+
+struct MapSpot: Codable, Equatable {
+    var x: Double
+    var y: Double
 }
 
 struct TurnCue: Codable, Equatable {

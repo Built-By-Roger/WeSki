@@ -63,6 +63,18 @@ struct MapScreen: View {
                         .background(Color.black.opacity(0.86))
                 }
                 .frame(width: size.width, height: size.height)
+                if picking != nil && !locked {
+                    // between SOS and the clock, so the list and the bar stay whole
+                    Button { picking = nil } label: {
+                        Image(systemName: "xmark").font(.system(size: 13, weight: .heavy)).foregroundStyle(.white)
+                            .frame(width: 26, height: 26).background(Circle().fill(Color(white: 0.3)))
+                            .padding(9).contentShape(Rectangle()).padding(-9)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(tr("Close"))
+                    .frame(width: size.width, alignment: .center)
+                    .padding(.top, max(2, top - 30))
+                }
                 SosPill { path = [.sos] }
                     .padding(.leading, size.width * 0.085)
                     .padding(.top, max(4, top - 27))
@@ -134,6 +146,10 @@ struct MapScreen: View {
             if let f = all.first(where: { $0.id == id }), let x = f.x, let y = f.y { c.link = CGPoint(x: x, y: y) }
         case .meet: c.link = meet
         case nil: break
+        }
+        if target == nil, let nav = snap?.nav, let at = nav.at {
+            c.turn = CGPoint(x: at.x, y: at.y)
+            c.turnColor = Color(hex: nav.onto?.color) ?? .ski
         }
         return c
     }

@@ -70,7 +70,8 @@ function pictures(out) {
   shot('9-menu', {}, { screen: 'menu' });
   const other = resort.trails.find((t) => t.name && t.d === 0 && !t.hide);
   const nav = (steps, lang) => watchNav({ to: 'Anna', next: 'Turn left onto', meta: '4 min · 0.6 mi', left: '300 ft', step: 'demo', ...watchTurn(steps, () => here(other)), ...(lang && {}) });
-  const turn = nav([{ kind: 'ski', name: run.name }, { kind: 'ski', name: other.name, turn: -80 }]);
+  const ahead = along(run.pts, 0.46 + 91 / lineLength(run.pts));
+  const turn = nav([{ kind: 'ski', name: run.name }, { kind: 'ski', name: other.name, turn: -80, start: [ahead.x, ahead.y] }]);
   shot('10-directions', { group: two, nav: turn }, { screen: 'directions' });
   shot('11-map-with-directions', { group: two, nav: turn });
   shot('12-today', { group: two }, { screen: 'today' });
@@ -79,7 +80,7 @@ function pictures(out) {
   shot('15-not-started', { track: { on: false, gps: true }, stats: null, here: null });
   // the longest words, and letters of another kind
   for (const lang of ['de', 'ja']) {
-    shot(`16-map-${lang}`, { group: two, lang, stats: { ...day, vert: '2.566 m', dist: '15,8 km' } });
+    shot(`16-map-${lang}`, { group: two, lang, stats: { ...day, vert: lang === 'de' ? '2.566 m' : '2,566 m', dist: lang === 'de' ? '15,8 km' : '15.8 km' } });
     shot(`17-find-${lang}`, { group: apart, lang }, { find: 'a' });
     shot(`18-directions-${lang}`, { group: two, nav: turn, lang }, { screen: 'directions' });
     shot(`19-emergency-${lang}`, { lang }, { screen: 'sos' });

@@ -265,6 +265,9 @@ describe('watch link: map, pictures and the big arrow', () => {
     const chip = (s) => ({ name: s.name, color: '#1fa750', sym: '●' }), ski = (turn) => ({ kind: 'ski', name: 'Ridge', turn });
     expect(watchTurn([ski(0), ski(-80)], chip)).toEqual({ icon: 'turn', turn: -80, onto: { name: 'Ridge', color: '#1fa750', sym: '●' } });
     expect(watchTurn([ski(0), ski(10)], chip).icon).toBe('on');
+    const at = watchTurn([ski(0), { ...ski(-80), start: [10.4, 20.6] }], chip).at;
+    expect(watchNav({ to: 'Anna', at }).at).toEqual({ x: 10, y: 21 });
+    expect(watchNav({ to: 'Anna' }).at).toBe(null);
     expect(watchTurn([ski(0), { kind: 'lift', name: 'Quad' }], chip)).toEqual({ icon: 'lift' });
     expect(watchTurn([ski(0), { kind: 'walk' }], chip)).toEqual({ icon: 'walk' });
     expect(watchTurn([ski(0)], chip)).toEqual({ icon: 'end' });

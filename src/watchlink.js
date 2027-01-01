@@ -110,6 +110,8 @@ export function watchNav(nav) {
     turn: Number.isFinite(nav.turn) ? Math.round(nav.turn) : null,
     icon: ['turn', 'lift', 'on', 'walk', 'end'].includes(nav.icon) ? nav.icon : null,
     onto: nav.onto ? { kind: 'run', name: clip(nav.onto.name, 50), color: nav.onto.color || null, sym: nav.onto.sym || null } : null,
+    // where that turn is, for the dot on the map
+    at: nav.at && Number.isFinite(nav.at.x) && Number.isFinite(nav.at.y) ? { x: Math.round(nav.at.x), y: Math.round(nav.at.y) } : null,
     // how far to the next turn ("300 ft"), shown big while skiing
     left: nav.left ? clip(nav.left, 20) : null,
     // the wrist tap due now: the watch taps once each time `cue.id` changes
@@ -129,8 +131,8 @@ export function watchTurn(steps, chip) {
   if (!next) return { icon: 'end' };
   if (next.kind === 'lift') return { icon: 'lift' };
   if (next.kind !== 'ski') return { icon: 'walk' };
-  const turn = next.turn ?? 0;
-  return { icon: Math.abs(turn) < 25 ? 'on' : 'turn', turn, onto: next.name ? chip(next) : null };
+  const turn = next.turn ?? 0, at = Array.isArray(next.start) ? { at: { x: next.start[0], y: next.start[1] } } : {};
+  return { ...at, icon: Math.abs(turn) < 25 ? 'on' : 'turn', turn, onto: next.name ? chip(next) : null };
 }
 
 /**

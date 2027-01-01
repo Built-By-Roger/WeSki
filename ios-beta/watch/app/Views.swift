@@ -48,7 +48,7 @@ struct LinkLine: View {
             Text(tr("Updated {0} ago. Open SkiWithMe on your iPhone.", ageText(s.age(now))))
                 .font(.footnote).foregroundStyle(.orange).onDark()
         } else if !model.reachable && model.snap == nil {
-            Text(tr("iPhone not reachable")).font(.footnote).foregroundStyle(.orange).onDark()
+            Text(tr("iPhone not reachable")).font(.footnote).lineLimit(1).minimumScaleFactor(0.7).foregroundStyle(.orange).onDark().padding(.bottom, 4)
         }
     }
 }

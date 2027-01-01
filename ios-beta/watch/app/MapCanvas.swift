@@ -77,6 +77,9 @@ struct MapContent {
     var link: CGPoint?
     /// The friend being looked for: their ring has another colour.
     var found: String?
+    /// The next turn of the directions: a dot in the colour of the run it leads to.
+    var turn: CGPoint?
+    var turnColor = Color.ski
     /// The phone has been silent for a while: your arrow turns grey.
     var old = false
 }
@@ -112,6 +115,12 @@ struct MapCanvas: View, Animatable {
             LinearGradient(stops: [.init(color: .black.opacity(0.8), location: 0), .init(color: .black.opacity(0.72), location: 0.6), .init(color: .clear, location: 1)],
                            startPoint: .top, endPoint: .bottom)
                 .frame(height: free.minY + 12).frame(maxHeight: .infinity, alignment: .top).allowsHitTesting(false)
+            if let turn = content.turn?.applying(t), free.insetBy(dx: 6, dy: 6).contains(turn) {
+                // the next turn of the directions
+                Circle().fill(content.turnColor).overlay(Circle().stroke(.white, lineWidth: 2.5))
+                    .frame(width: 12, height: 12).background(Circle().fill(.black.opacity(0.6)).padding(-2.5))
+                    .position(turn).allowsHitTesting(false).accessibilityHidden(true)
+            }
             if let meet = content.meet {
                 let at = meet.applying(t)
                 if free.contains(at) { MeetingPin().position(x: at.x, y: at.y - 8) }
@@ -183,9 +192,10 @@ struct MapCanvas: View, Animatable {
 struct MeetingPin: View {
     var body: some View {
         Image(systemName: "mappin.circle.fill")
-            .font(.system(size: 19, weight: .bold))
+            .font(.system(size: 22, weight: .bold))
             .symbolRenderingMode(.palette)
-            .foregroundStyle(.white, .orange)
+            .foregroundStyle(.black, .orange)
+            .overlay(Circle().stroke(.white, lineWidth: 1.5))
             .shadow(color: .black.opacity(0.6), radius: 1.5)
             .accessibilityLabel(tr("Meeting point"))
     }

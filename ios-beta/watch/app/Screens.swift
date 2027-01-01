@@ -18,7 +18,7 @@ struct MenuView: View {
             row(tr("Directions"), "arrow.turn.up.left", .directions)
             row(tr("Emergency"), "exclamationmark", .sos, Color(red: 0.65, green: 0.11, blue: 0.11))
         }
-        .padding(.bottom, 4)
+        .padding(.bottom, 9)   // the last row clear of the screen's round corners
         .ignoresSafeArea(edges: .bottom)
         .navigationTitle("SkiWithMe")
     }
@@ -291,13 +291,13 @@ struct PickFriend: View {
                 ForEach((model.snap?.group?.friends ?? []).filter { ids.contains($0.id) }) { f in
                     PersonRow(color: .black.opacity(0.78), title: f.name, under: f.line, press: { done(f.id) }) { FriendFace(friend: f, size: 28) }
                 }
-                Button { done(nil) } label: { Pill(text: tr("Close"), color: Color(white: 0.25)) }.buttonStyle(.plain)
             }
             .padding(.horizontal, 8).padding(.vertical, 3)
         }
         .focused($focused)
         .onAppear { focused = true }
-        .background(Color.black.opacity(0.35).onTapGesture { done(nil) })
+        .background(LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: .black.opacity(0.35), location: 0.12)], startPoint: .top, endPoint: .bottom)
+            .contentShape(Rectangle()).onTapGesture { done(nil) })
         .accessibilityAddTraits(.isModal)
     }
 }
