@@ -51,6 +51,7 @@
   "trail:Expert Chutes (bottom) -> trail:Horn's Hole Traverse": "2026-11-23: the run stops short; the terrain falls from its end to Horn's Hole Traverse (14 m, 0 m of climb) (tools/check_connections.py dead end)"
  },
  "split_ways": {
+  "445005196": [[-110.832408, 43.604868], "Easiest Way", ""],
   "318672170": [
    [-110.8409295, 43.5903366],
    "",

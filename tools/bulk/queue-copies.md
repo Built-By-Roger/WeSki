@@ -375,6 +375,25 @@ On every copy, with both kinds of directions: 0 trips lost, no run lost; tests/r
 
 **Not checked:** the lines and levels of Fernie and Kicking Horse were not compared with the new maps again. Nothing was tried on a real phone.
 
+## Rows that waited for the resort, outside Europe, group 6 (2027-01-01)
+
+| Mountain | Live before | Copy | Rows | New node on a run | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- | --- |
+| Jackson Hole (`jackson-hole`) | bc60009f4df6 | 0e0ec42038a3 | 885 | none; cut at node 234 | 2,244, nothing changed |
+| Killington (`killington`) | 12c961449fd6 | 9be475fcd119 | 975 | none | 3,120, nothing changed |
+| Bretton Woods (`bretton-woods`) | 754a518b173d | none | 353, live is right | | |
+| Purgatory (`purgatory`) | 1c44e92669d3 | none | 486, 964 | | |
+| Winter Park (`winter-park`) | 651ea7902bfe | none | 306 | | |
+
+On both copies, with both kinds of directions: 0 trips lost, 0 on harder ground, 0 more than 5 minutes longer, no run lost; tests/resorts, tests/connections and tests/run-ends pass.
+
+- **Jackson Hole:** the way from just below the top of the Apres Vous chair to Upper Werner is called Easiest Way, as on the resort's map; the rest stays Togwotee Pass Traverse. Both are blue as before. The app counts 147 runs instead of 146.
+- **Killington:** the Snowdon Quad has four seats, not three. Its ride time was not changed.
+- **Bretton Woods:** the planned cut of Peppersass is not needed; our line ends where the resort's map ends it.
+- **Purgatory:** the upper part of Deadspike is blue on the map, but the blue way on from it is missing on ours, and the map does not show where Lower Paul's Park begins. Both stay black.
+
+**Not checked:** the other lines of these maps were not compared again. Nothing was tried on a real phone.
+
 ## Eight European mountains from the open rows (2027-01-01)
 
 | Mountain | Live before | Copy | Rows | New node on a run | Trips, both kinds of directions |
