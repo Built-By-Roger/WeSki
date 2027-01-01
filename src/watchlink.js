@@ -274,13 +274,15 @@ export class WatchBridge {
   endTaps() {
     if (this.active) Promise.resolve(this.plugin.endTaps()).catch((e) => console.warn('watch tap failed', e));
   }
-  /** Ask for notifications, which carry the taps, if the phone never asked before. `explain` runs just before the question. */
+  /** Ask for notifications, which carry the taps, if the phone never asked before. `explain` runs just before the question.
+   *  Resolves with the answer as it stands now: 'granted', 'denied', or nothing when unknown. */
   async askTaps(explain) {
     if (!this.active) return;
     try {
-      if ((await this.plugin.tapPermission({ ask: false })).state !== 'prompt') return;
+      const { state } = await this.plugin.tapPermission({ ask: false });
+      if (state !== 'prompt') return state;
       explain();
-      await this.plugin.tapPermission({ ask: true });
+      return (await this.plugin.tapPermission({ ask: true })).state;
     } catch (e) { console.warn('watch tap permission failed', e); }
   }
   /** The watch says it has no map or pictures (a new watch, its storage cleared): send them again. */
