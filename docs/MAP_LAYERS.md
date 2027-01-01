@@ -17,7 +17,7 @@ scale, heights, how the layer is worked out), which the phone remembers. What mu
 
 ## Colours of snow, rain and steepness (owner, 2026-12-31 and 2027-01-01)
 
-- **Snow and rain** is one layer; it replaced "New snow" and "Snow or rain". Snow runs from pale blue over blue and violet to dark
+- **Snow and rain** is one layer; it replaced "New snow" and "Snow or rain". Snow runs from ice blue over teal, blue and violet to dark
   purple, rain from pale yellow to dark red, more being darker, a mix is pink (blue straight to orange would pass through grey) and
   dry is grey. Pink is strongest where the two are even and fades all the way to either side, so it is no stripe. Total and
   Hourly have their own scales (`SCALES` in `src/maplayers.js`) with many steps (snow in a day: 0.5, 1, 2, 4, 6, 8, 12, 18, 24 and
