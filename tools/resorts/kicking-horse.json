@@ -143,5 +143,14 @@
  ],
  "links_notes": {
   "Sliver Lining": "the 2026-27 map ends Sliver Lining on Cloud Nine"
- }
+ },
+ "way_tags": {
+  "31289084": {
+   "aerialway:detachable": "no"
+  },
+  "31289028": {
+   "aerialway:detachable": "no"
+  }
+ },
+ "way_tags_note": "Both chairs are called \"fixed grip\" (https://kickinghorseresort.com/discover-kickinghorse/mountain-stats/, read 2026-12-30). (#841)"
 }

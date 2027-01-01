@@ -47,10 +47,11 @@ export function rangeText(range, fmt) {
   return `${unit && a.endsWith(unit) ? a.slice(0, -unit.length).trimEnd() : a} – ${b}`;
 }
 
-/** Snow of an outlook day at height z (m), as [lowest, highest] cm: even between base and summit. null when unknown. */
-export function outlookSnowAt(day, z, top, bot) {
-  const s = day?.summit?.snow, b = day?.base?.snow;
+/** Snow (cm) or rain (mm) of an outlook day at height z (m), as [lowest, highest]: even between base and summit. null when unknown. */
+const at = (what) => (day, z, top, bot) => {
+  const s = day?.summit?.[what], b = day?.base?.[what];
   if (!s || !b) return null;
   const f = top > bot ? Math.min(1, Math.max(0, (z - bot) / (top - bot))) : 1;
   return [0, 1].map((i) => b[i] + (s[i] - b[i]) * f);
-}
+};
+export const outlookSnowAt = at('snow'), outlookRainAt = at('rain');

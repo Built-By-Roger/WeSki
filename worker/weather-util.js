@@ -50,9 +50,11 @@ export const forgetShared = () => shared.clear();
 /**
  * Fetch JSON through Cloudflare's cache for ttl seconds (the upstream's own expiry when it is longer, unless `exactTtl`).
  * With `notFoundTtl` a 404 is kept that long too, so a place a source does not cover is not asked again on every request.
+ * With `share: false` the text is not kept in memory: for many large answers that one call reads once (worker/snowmap.js).
  */
 export async function cachedJson(url, ttl, headers = {}, opts = {}) {
-  const body = await share(`json ${url}`, () => cachedJsonText(url, ttl, headers, opts));
+  const ask = () => cachedJsonText(url, ttl, headers, opts);
+  const body = await (opts.share === false ? ask() : share(`json ${url}`, ask));
   if (body === NOT_FOUND) throw new Error('weather source 404');
   return JSON.parse(body);
 }

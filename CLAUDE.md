@@ -116,7 +116,9 @@ document for that subject, and dated notes in the log. Where a note and the code
   `worker/accounts.js`; a change goes there first, then Paddle ("Changing a price" in `docs/PAID_TIER.md`).
 - **Never locked:** emergency numbers, the weather sheet, creating a group (needs an account), group meeting points, saved
   days with their replays, and a 6-day forecast of any mountain, one at a time. Saved days are never deleted.
-- **Directions in a group:** to a meeting point or a friend, free for every member while the group's creator has a pass.
+- **Directions (owner, 2026-12-31):** free for everyone, anywhere on the mountain, in a group or not, no account needed. Only
+  the voice needs a pass: the skier's own, or the group creator's on the way to a friend or the meeting point.
+- **Costumes (owner, 2026-12-31):** always need the skier's own pass, in a group too.
 - **Skier data:** map help and lift waits are opt-in, never pre-ticked (`docs/PRIVACY_DATA.md`).
 - **A child under 13** joins only a parent's family group, and the server sends the child's location to that parent only
   (consent by "email plus" depends on it; `docs/FAMILY_SHARING_PLAN.md`).
@@ -145,9 +147,11 @@ document for that subject, and dated notes in the log. Where a note and the code
 | The owners' map editor | `docs/MAP_STUDIO.md` |
 | Skiers' map reports and the daily email | `docs/MAP_REPORTS.md` |
 | Start screen, globe, languages, SOS button, lift waits, ski pass filter, motion lock | `docs/APP_SCREENS.md` |
+| The card on the phone's lock screen | `docs/LOCK_SCREEN.md` |
 | How the 3D map looks (trees, buildings, lifts), and its speed | `docs/VISUALS_PLAN.md`, `docs/PERFORMANCE_PLAN.md` |
 | The pass, sign-in, accounts, checkout, terms screen | `docs/PAID_TIER.md`, `docs/PAYMENTS_SETUP.md`; Apple, Google and backup email setup: `docs/SIGN_IN_SETUP.md` |
 | What is stored about skiers, privacy labels | `docs/PRIVACY_DATA.md`, `docs/DATA_PROTECTION_ASSESSMENT.md` |
+| Apple Watch, iPhone pairing, signing and TestFlight setup | `docs/WATCH_PLAN.md` |
 | A child under 13 in a parent's group (family groups), its store forms | `docs/FAMILY_SHARING_PLAN.md`, `docs/FAMILY_STORE_STEPS.md` |
 | App Store and Google Play | `docs/STORE_RELEASE.md`, `docs/APP_STORE_COMPLIANCE.md`, `docs/APP_STORE_EULA.txt` |
 | Social videos for TikTok and Instagram (weather flyovers, guess the mountain) | `docs/MARKETING_VIDEOS.md` |

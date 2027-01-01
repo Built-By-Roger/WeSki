@@ -127,5 +127,20 @@
   }
  ],
  "keep_traced": ["Way Back"],
- "extra_note": "Rob Roy (Mt. Ellen, between Lower Rim Run and Lookin' Good down to Glen House) is drawn from the 2025-26 trail map the owner uploaded. Big Birch, Fisher Cat, Ruffed Up, Wild Turkey, Witch Hazel, Wood Lot and Lower Snowball Woods (Lincoln Peak glades on the resort's list, missing from OpenStreetMap) are drawn by hand on 2026-12-20, approximate: placed between the runs the 2025-26 trail map (skimap.org 36317) shows on each side, checked against the USGS NAIP aerial photo; the trees hide the glades on the photo, so only the runs beside them could be matched. The resort rates glades only as glades (mtnpowder feed, trail map tree symbol), so their level is a guess. Grand Stand (2026-12-20, approximate) is drawn from Allyn's Lodge, where the map's strip starts, across Organgrinder to Paradise Extension, where it ends."
+ "extra_note": "Rob Roy (Mt. Ellen, between Lower Rim Run and Lookin' Good down to Glen House) is drawn from the 2025-26 trail map the owner uploaded. Big Birch, Fisher Cat, Ruffed Up, Wild Turkey, Witch Hazel, Wood Lot and Lower Snowball Woods (Lincoln Peak glades on the resort's list, missing from OpenStreetMap) are drawn by hand on 2026-12-20, approximate: placed between the runs the 2025-26 trail map (skimap.org 36317) shows on each side, checked against the USGS NAIP aerial photo; the trees hide the glades on the photo, so only the runs beside them could be matched. The resort rates glades only as glades (mtnpowder feed, trail map tree symbol), so their level is a guess. Grand Stand (2026-12-20, approximate) is drawn from Allyn's Lodge, where the map's strip starts, across Organgrinder to Paradise Extension, where it ends.",
+ "way_tags": {
+  "44972460": {
+   "aerialway:detachable": "no"
+  },
+  "32220826": {
+   "aerialway:detachable": "no"
+  },
+  "44972466": {
+   "aerialway:detachable": "no"
+  },
+  "32221009": {
+   "aerialway:detachable": "no"
+  }
+ },
+ "way_tags_note": "\"High-Speed Quads: 5, Fixed-Grip Quads: 6\"; the five are the ones named Express (https://www.sugarbush.com/mountain/terrain-and-maps, read 2026-12-30). (#841)"
 }

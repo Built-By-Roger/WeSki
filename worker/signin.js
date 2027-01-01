@@ -99,15 +99,20 @@ export async function verifyIdToken(token, provider, env, { fetcher = fetch, now
 /** Is Apple's token exchange set up (team id, key id and the private key)? */
 export const appleKeyReady = (env) => !!(env.APPLE_TEAM_ID && env.APPLE_KEY_ID && env.APPLE_SIGNIN_KEY);
 
-/** The short-lived signed "client secret" Apple asks for in its token and revoke calls (ES256, our Sign in with Apple key). */
-export async function appleClientSecret(env, clientId, now = Date.now()) {
-  const pem = String(env.APPLE_SIGNIN_KEY || '').replace(/-----[A-Z ]+-----/g, '').replace(/\s+/g, '');
+/** A token signed with one of our Apple keys (ES256). p8: the text of the .p8 file; also for notifications (worker/apppush.js). */
+export async function appleJwt(p8, kid, claims) {
+  const pem = String(p8 || '').replace(/-----[A-Z ]+-----/g, '').replace(/\s+/g, '');
   const key = await crypto.subtle.importKey('pkcs8', b64url(pem), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
-  const iat = Math.floor(now / 1000);
-  const head = toB64url(enc.encode(JSON.stringify({ alg: 'ES256', kid: env.APPLE_KEY_ID })));
-  const body = toB64url(enc.encode(JSON.stringify({ iss: env.APPLE_TEAM_ID, iat, exp: iat + 300, aud: 'https://appleid.apple.com', sub: clientId })));
+  const head = toB64url(enc.encode(JSON.stringify({ alg: 'ES256', kid })));
+  const body = toB64url(enc.encode(JSON.stringify(claims)));
   const sig = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, enc.encode(`${head}.${body}`));
   return `${head}.${body}.${toB64url(sig)}`;
+}
+
+/** The short-lived signed "client secret" Apple asks for in its token and revoke calls (our Sign in with Apple key). */
+export function appleClientSecret(env, clientId, now = Date.now()) {
+  const iat = Math.floor(now / 1000);
+  return appleJwt(env.APPLE_SIGNIN_KEY, env.APPLE_KEY_ID, { iss: env.APPLE_TEAM_ID, iat, exp: iat + 300, aud: 'https://appleid.apple.com', sub: clientId });
 }
 
 /** Exchange Apple's one-time authorization code for a refresh token (kept only to revoke it later). Returns the token

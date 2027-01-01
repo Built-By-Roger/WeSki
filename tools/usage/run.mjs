@@ -6,7 +6,7 @@
 //   node tools/usage/run.mjs --fake data.json     use made-up numbers instead ({series, missing, notes, selfCount, failures, links})
 //   options: --today YYYY-MM-DD  --plan free|paid  --md out.md  --json out.json  --github  --weekly
 //
-// Environment: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID (Cloudflare), CF_WORKERS_PLAN (free|paid), WORKER_NAME,
+// Environment: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID (Cloudflare), CF_WORKERS_PLAN (paid|free, default paid), WORKER_NAME,
 // APP_URL and USAGE_SECRET (the Worker's own count), GITHUB_TOKEN and GITHUB_REPOSITORY (--github), USAGE_EMAIL=on
 // (also email through the Worker when the alert opens or gets worse).
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -19,7 +19,8 @@ const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1
 const flag = (name) => args.includes(name);
 
 const today = opt('--today') || new Date().toISOString().slice(0, 10);
-const plan = (opt('--plan') || process.env.CF_WORKERS_PLAN || 'free').toLowerCase() === 'paid' ? 'paid' : 'free';
+// The account has been on Workers Paid since December 2026; CF_WORKERS_PLAN=free is only for going back
+const plan = (opt('--plan') || process.env.CF_WORKERS_PLAN || 'paid').toLowerCase() === 'free' ? 'free' : 'paid';
 const app = (process.env.APP_URL || 'https://skiwithme.builtbyroger.app').replace(/\/$/, '');
 const secret = process.env.USAGE_SECRET || '';
 

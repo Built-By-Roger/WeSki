@@ -43,5 +43,10 @@
  "rename": {
   "Mitzi's Mother": "Mitzi's",
   "Cat Track": "Honkers Cat Track"
+ },
+ "drop_ways": {
+  "386883616": "Inside Cliff Boundary Run: hidden by an owner's decision of 2026-12-30, not by two sources. The resort's 2026-27 map (mtbaker.us) draws no run there; the line lies in its \"extreme danger zone\", between North Face and The Chute. The resort has no typed run list to compare with. (#736)",
+  "386883683": "Inside Cliff Boundary Run: hidden by an owner's decision of 2026-12-30, not by two sources. The resort's 2026-27 map (mtbaker.us) draws no run there; the line lies in its \"extreme danger zone\", between North Face and The Chute. The resort has no typed run list to compare with. (#736)",
+  "386883712": "Inside Cliff Boundary Run: hidden by an owner's decision of 2026-12-30, not by two sources. The resort's 2026-27 map (mtbaker.us) draws no run there; the line lies in its \"extreme danger zone\", between North Face and The Chute. The resort has no typed run list to compare with. (#736)"
  }
 }

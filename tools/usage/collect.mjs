@@ -76,7 +76,7 @@ export async function fromCloudflare({ today, worker = 'skiwithme', fetchFn = fe
     series.workers_cpu_ms = toSeries(cpu);
     series.workers_cpu = toSeries(new Map([...mine].map(([d, n]) => [d, n ? (100 * (over.get(d) || 0)) / n : 0])));
     const y = addDays(today, -1);
-    if (all.get(y)) notes.push(`Yesterday the ${worker} Worker made ${(mine.get(y) || 0).toLocaleString('en-US')} of the account's ${all.get(y).toLocaleString('en-US')} Worker requests; other Workers in the same Cloudflare account share the free allowance.`);
+    if (all.get(y)) notes.push(`Yesterday the ${worker} Worker made ${(mine.get(y) || 0).toLocaleString('en-US')} of the account's ${all.get(y).toLocaleString('en-US')} Worker requests; other Workers in the same Cloudflare account share the allowance.`);
   });
   await step(['do_requests'], async () => {
     const rows = await gql('durableObjectsInvocationsAdaptiveGroups', '{ sum { requests } dimensions { date } }', vars, fetchFn);

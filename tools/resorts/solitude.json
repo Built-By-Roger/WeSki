@@ -106,5 +106,11 @@
    "Cathedral Cirque"
   ]
  },
- "split_ways_note": "Cathedral Cirque (way 618358881): the 2025-26 and 2026-27 trail map (skimap 46359, read 2026-12-20) draws a 'permanent area closure' over the upper cirque, between the Summit Express and the Buckeye Junior and Black Forest trees. The way is cut where Buckeye Junior leaves it (243 m from the top) and where Black Forest and Middle Slope start (572 m); the middle piece runs through the closed cliffs on the aerial photos and is hidden in tools/official/solitude.json. The edge cannot be read to a few metres, so the whole stretch between the two junctions is cut (safe side)."
+ "split_ways_note": "Cathedral Cirque (way 618358881): the 2025-26 and 2026-27 trail map (skimap 46359, read 2026-12-20) draws a 'permanent area closure' over the upper cirque, between the Summit Express and the Buckeye Junior and Black Forest trees. The way is cut where Buckeye Junior leaves it (243 m from the top) and where Black Forest and Middle Slope start (572 m); the middle piece runs through the closed cliffs on the aerial photos and is hidden in tools/official/solitude.json. The edge cannot be read to a few metres, so the whole stretch between the two junctions is cut (safe side).",
+ "way_tags": {
+  "137770109": {
+   "aerialway:detachable": "no"
+  }
+ },
+ "way_tags_note": "The resort's lift feed marks its high-speed chairs and has Powderhorn II as \"Quad Chair\"; the figures page counts 2 ordinary quads, which are this one and Honeycomb Return (https://www.solitudemountain.com/mountain-and-village/mountain-information/solitude-by-the-numbers, read 2026-12-30). The page does not itself say \"fixed-grip\". (#841)"
 }

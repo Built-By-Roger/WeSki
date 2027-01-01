@@ -7,6 +7,7 @@ import { FILES } from './static/manifest.js';
 import { ALPHABET, applyMessage, publicState, newRoom, roomInfo, spend, IDLE_MS, GROUP_MISSES_PER_HOUR, touchDue, heard, SAVE_MS, SEND_MS, reportEmail, reportNoticeEmail, heldReportsEmail, HELLO_MS, MAX_SOCKETS, HELD_MAX, PASS_CHECK_MS, OLD_GROUP_PASS_MS, EMPTY_MS, OPENING_MS, present } from './room.js';
 import { PLANS, EMAIL_RE, normEmail, sessionFromCookie, sessionCookie, signInEmail, newSignInEmail, closedSignInEmail, flowCookie, flowFromCookie, safeEqual, randomToken, verifyPaddle, purchaseFromEvent, sendRenewalReminders, sha256, SESSION_TTL_MS, refundFromEvent, unknownPrices } from './accounts.js';
 import { verifyIdToken, providerReady, authorizeUrl, appleExchange, appleRevoke, PROVIDERS } from './signin.js';
+import { stravaReady, stravaResponse, stravaRevoke } from './strava.js';
 import { paddleApi, cancelPaddleSub } from './paddleapi.js';
 import { verifyAppleJws, appleRecord, readNotification } from './apple.js';
 import { lookUp, confirm as confirmGoogle, eventId as googleEventId, CONFIRM_WINDOW_MS } from './google.js';
@@ -18,7 +19,9 @@ import { mountainResponse } from './mountainpage.js';
 import { studioResponse } from './studio.js';
 import { SECURITY_HEADERS } from './headers.js';
 import { radarResponse } from './radar.js';
+import { avalancheResponse } from './avalanche.js';
 import { weatherResponse, historyResponse, ENSEMBLE_STORE, keepHistory } from './capture.js';
+import { snowMapResponse } from './snowmap.js';
 import { liftStatusResponse, statusResponse } from './resort-status.js';
 import { feedbackResponse, archiveExportResponse, networkOf } from './calibration.js';
 import { elevationResponse } from './elevation.js';
@@ -31,7 +34,7 @@ import { runDigest, DIGEST_INDEX, DIGEST_CRON, SITE, isKnownResort } from './dig
 import { clientErrorResponse, CLIENT_ERRORS } from './clienterrors.js';
 import { cspReportResponse } from './cspreports.js';
 import { linkResponse } from './links.js';
-import { cleanFollow, powderRun } from './powder.js';
+import { anyPush, cleanFollow, powderRun, pushReady } from './powder.js';
 import { pushKeys, usableKey } from './webpush.js';
 import { resortPlace } from './catalog.js';
 import mappedPlaces from '../public/data/index.json';
@@ -134,12 +137,11 @@ async function passOk(request, env) {
   return accounts(env).hasPass(session(request));
 }
 
-/** A request for a mountain's directions data from a member of a group on that mountain: the headers
- *  `x-group: CODE` and `x-member: MEMBER` (#228: kept out of the address, which logs can record). The older
- *  `?g=CODE&m=MEMBER` is still read for phones that have not updated the app yet. */
-async function groupOk(request, url, env, resort) {
-  const h = request.headers;
-  const code = (h.get('x-group') || url.searchParams.get('g') || '').toUpperCase(), member = h.get('x-member') || url.searchParams.get('m') || '';
+/** Is this a member of a group on that mountain whose creator has a pass? Their directions to friends and to the meeting
+ *  point are spoken without a pass of their own. The headers `x-group: CODE` and `x-member: MEMBER` name them (#228: kept
+ *  out of the address, which logs can record). */
+async function groupOk(request, env, resort) {
+  const code = (request.headers.get('x-group') || '').toUpperCase(), member = request.headers.get('x-member') || '';
   if (!CODE_RE.test(code) || !/^[A-Za-z0-9_-]{8,40}$/.test(member)) return false;
   return env.GROUPS.get(env.GROUPS.idFromName(code)).isMember(member, resort);
 }
@@ -321,10 +323,15 @@ async function api(request, env, url, ctx) {
   if (path === '/api/admin/usage' && method === 'GET') return usageResponse(request, url, env);
   if (path === '/api/admin/usage/mail' && method === 'POST') return mailResponse(request, env);
   if (path === '/api/weather' && method === 'GET') return weatherResponse(url, env, ctx, { allow: () => netAllow(request, env, 'weather'), pass: () => passOk(request, env) });
+  const snowMapId = method === 'GET' && /^\/api\/snowmap\/([a-z0-9-]{2,40})$/.exec(path)?.[1];
+  if (snowMapId) return snowMapResponse(snowMapId, env, ctx, { allow: () => netAllow(request, env, 'snowmap') });
   if ((path === '/api/radar' || path === '/api/radar/img' || path === '/api/radar/tile') && method === 'GET') return radarResponse(url, { count, allow: () => netAllow(request, env, 'radar'), env });
   if (path === '/api/elevation' && method === 'GET') return elevationResponse(url, { allow: () => netAllow(request, env, 'elevation') });
   const historyId = method === 'GET' && /^\/api\/history\/([a-z0-9-]{2,40})$/.exec(path)?.[1];
   if (historyId) return historyResponse(historyId, env);
+  // the official avalanche danger level (#1055, worker/avalanche.js): free, never behind the pass
+  const avalancheId = method === 'GET' && /^\/api\/avalanche\/([a-z0-9-]{2,60})$/.exec(path)?.[1];
+  if (avalancheId) return avalancheResponse(avalancheId);
   const statusId = method === 'GET' && /^\/api\/resort-status\/([a-z0-9-]{2,40})$/.exec(path)?.[1];
   if (statusId) return statusResponse(statusId);
   const liftStatusId = method === 'GET' && /^\/api\/lift-status\/([a-z0-9-]{2,40})$/.exec(path)?.[1];
@@ -346,8 +353,12 @@ async function api(request, env, url, ctx) {
       plans: PLANS,
       // Google Play billing is ready on the server (the Android app shows Buy only then; worker/google.js)
       googlePlay: !!env.GOOGLE_PLAY_KEY,
+      // sending a ski day to Strava (#1056, worker/strava.js): the button shows only with its two secrets
+      strava: stravaReady(env),
       // powder alerts as notifications (#1020): the public half of our push key; null hides the switch
       push: pushKeys(env)?.pub ?? null,
+      // and in the phone apps (#1057, worker/apppush.js): which of them this server has a key for
+      pushApps: { ios: pushReady(env).ios, android: pushReady(env).android },
     });
   }
   if (path === '/api/auth/start' && method === 'POST') {
@@ -390,6 +401,7 @@ async function api(request, env, url, ctx) {
   }
   const signInRes = await providerRoutes(request, env, url, ctx, path, method);
   if (signInRes) return signInRes;
+  if (path.startsWith('/api/strava/')) return stravaResponse(request, env, url, { store: accounts(env), session: session(request), json, readJson });
   if (path === '/api/me' && method === 'GET') {
     const me = await accounts(env).me(session(request));
     const res = json(me ? { signedIn: true, ...me, paywall: paywallOn(env) } : { signedIn: false, paywall: paywallOn(env) });
@@ -423,7 +435,9 @@ async function api(request, env, url, ctx) {
     }
     const codes = await accounts(env).accountGroups?.(session(request));
     const appleTokens = await accounts(env).appleTokens?.(session(request)) || [];
+    const strava = await accounts(env).stravaKeys?.(session(request));
     const ok = await accounts(env).deleteAccount(session(request));
+    if (ok && strava?.refresh) ctx?.waitUntil?.(stravaRevoke(env, strava.refresh));
     // Apple asks apps to end their Sign in with Apple link when an account is deleted (#625); a failure never blocks it
     if (ok && appleTokens.length) ctx?.waitUntil?.(Promise.all(appleTokens.map((t) => appleRevoke(env, t.refresh, t.client))));
     if (ok && codes?.length) {
@@ -478,11 +492,13 @@ async function api(request, env, url, ctx) {
     return r ? json(r, r.error ? 400 : 200) : json({ error: 'signed_out' }, 401);
   }
   if (path === '/api/powder' && method === 'POST') {
-    // powder alerts (#1020): this browser's notification address, the mountains and the amount; replaces what was kept
-    if (!pushKeys(env)) return json({ error: 'not_set_up' }, 503);
-    const follow = cleanFollow(await readJson(request, 3000));
+    // powder alerts (#1020): this browser's or app's notification address, the mountains and the amount; replaces what was kept
+    if (!anyPush(env)) return json({ error: 'not_set_up' }, 503);
+    const follow = cleanFollow(await readJson(request, 6000));
+    if (follow && !pushReady(env)[follow.kind]) return json({ error: 'not_set_up' }, 503);
     const places = follow ? await Promise.all(follow.ids.map((id) => resortPlace(env, id))) : [];
-    if (!follow || places.some((p) => !p) || !(await usableKey(follow.sub))) return json({ error: 'invalid' }, 400);
+    if (!follow || places.some((p) => !p) || (follow.kind === 'web' && !(await usableKey(follow.sub)))) return json({ error: 'invalid' }, 400);
+    if (follow.words) follow.words.names = Object.fromEntries(places.map((p, i) => [p.id, follow.words.names[follow.ids[i]]]));
     const r = await accounts(env).powderSet(session(request), { ...follow, ids: [...new Set(places.map((p) => p.id))], cms: Object.fromEntries(follow.ids.flatMap((id, i) => (id in follow.cms ? [[places[i].id, follow.cms[id]]] : []))), zones: Object.fromEntries(places.map((p) => [p.id, p.place.tz])) }, paywallOn(env));
     return r ? json(r, r.error === 'too_many' ? 429 : r.error ? 402 : 200) : json({ error: 'signed_out' }, 401);
   }
@@ -692,8 +708,10 @@ export default {
           .then((n) => n && console.log('renewal reminders sent', n))
           .catch((e) => console.error('renewal reminders failed', e?.message || e)),
         // powder alerts (#1020): the records of accounts whose pass ended
-        pushKeys(env) && accounts(env).powderDaily(now).then((n) => n && console.log('powder alerts ended', n))
+        anyPush(env) && accounts(env).powderDaily(now).then((n) => n && console.log('powder alerts ended', n))
           .catch((e) => console.error('powder alerts: the daily clean-up failed', e?.message || e)),
+        // Strava keys nobody used for weeks (#1056)
+        accounts(env).stravaTidy(now).catch((e) => console.error('strava clean-up failed', e?.message || e)),
       ]).then(() => flush(env, ctx, { force: true })));
       return;
     }
@@ -716,10 +734,7 @@ export default {
     // a rough count for the usage alerts (docs/USAGE_ALERTS.md); written out at most once a minute
     count(routeKey(url.pathname, request.method));
     flush(env, ctx);
-    // directions data is part of the paid tier: served only with a pass when the paywall is on
-    const graph = url.pathname.match(/^\/data\/([a-z0-9-]{2,40})\/graph\.json$/);
-    // Members of a group get it too, for meeting points and friends, while the group's creator has a pass.
-    if (graph && !(await passOk(request, env)) && !(await groupOk(request, url, env, graph[1]))) return json({ error: 'pass_required' }, 402);
+    // every map file is free, the directions data (graph.json) too (owner, 2026-12-31)
     const map = await fromR2(request, env, url);
     if (map) return map;
     // a public page for every mountain, and the sitemap that lists them (worker/mountainpage.js)
@@ -733,6 +748,8 @@ export default {
       if (res) return res;
     }
     if (url.pathname === '/api/groups' && request.method === 'POST') return createGroup(request, env);
+    const voice = request.method === 'GET' && url.pathname.match(/^\/api\/groups\/voice\/([a-z0-9-]{2,40})$/);
+    if (voice) return json({ voice: await groupOk(request, env, voice[1]) });
     // Looking up a code and connecting to it are limited per network: only tries that find no group count, so a
     // group's own members reconnecting are never slowed, while guessing codes is (#223).
     const info = url.pathname.match(/^\/api\/groups\/([A-Za-z0-9]{6})$/);
@@ -787,28 +804,48 @@ const RETRY_MS = 60 * 60 * 1000;
 
 export class GroupRoom extends DurableObject {
   async load() {
-    if (this.room === undefined) { this.room = (await this.ctx.storage.get('room')) || null; this.savedHeard = heard(this.room); }
+    if (this.room === undefined) {
+      this.room = (await this.ctx.storage.get('room')) || null;
+      this.savedHeard = heard(this.room);
+      for (const ws of this.ctx.getWebSockets()) this.takeBack(ws);
+    }
     return this.room;
   }
 
+  /** The newest position this connection holds goes back into the room (after sleep the room is read from storage). */
+  takeBack(ws) {
+    const { id, pos } = ws.deserializeAttachment() || {};
+    const m = pos && this.room && Object.hasOwn(this.room.members, id) ? this.room.members[id] : null;
+    if (!m?.sharing || pos.at < m.joined || pos.at <= (m.pos?.at ?? 0)) return;   // before `joined`: an earlier stay
+    m.pos = pos;
+    m.seen = Math.max(m.seen ?? 0, pos.at);
+    // a shared position is something the person did, as in keep() (worker/room.js): the 12 hours count from it
+    for (const k of ['touched', 'active', 'heard']) this.room[k] = Math.max(this.room[k] ?? 0, pos.at);
+  }
+
   async save() {
-    clearTimeout(this.saveTimer); this.saveTimer = null;
-    this.savedAt = Date.now();
+    // everything is in the room now; let go of first, so a location someone deletes here can never come back
+    for (const ws of this.ctx.getWebSockets()) {
+      const a = ws.deserializeAttachment();
+      if (a?.pos) ws.serializeAttachment({ id: a.id });
+    }
+    this.room.savedAt = Date.now();
     await this.ctx.storage.put('room', this.room);
     this.savedHeard = heard(this.room);
     await this.ctx.storage.setAlarm(Math.min(this.room.touched + IDLE_MS, this.room.heldDue ?? Infinity));
   }
 
-  /** A position arrived: stored now if nothing was stored in the last SAVE_MS, otherwise once that time is up.
-   *  (A pending timer also keeps the room in memory, so the positions waiting to be stored are not dropped by sleep.) */
-  saveSoon() {
-    const wait = (this.savedAt ?? -SAVE_MS) + SAVE_MS - Date.now();
-    if (wait <= 0) return this.save();
-    this.saveTimer ||= setTimeout(() => {
-      this.saveTimer = null;
-      if (this.room) this.save().catch((e) => console.error('group save failed', { message: e.message }));
-    }, wait);
+  /** A position arrived: stored now if nothing was stored in the last SAVE_MS, otherwise kept with the phone's own
+   *  connection, which outlives the room's sleep, until the next save. Never a timer: while one is pending Cloudflare
+   *  cannot let the room sleep, and bills every second of it ("What a group costs" in docs/USAGE_ALERTS.md). */
+  saveSoon(ws, id) {
+    if (this.saveDue()) return this.save();
+    ws.serializeAttachment({ id, pos: this.room.members[id].pos });
   }
+
+  saveDue() { return Date.now() - (this.room.savedAt ?? 0) >= SAVE_MS; }
+  /** Are there positions that are not in storage yet? */
+  unsaved() { return this.ctx.getWebSockets().some((s) => s.deserializeAttachment()?.pos); }
 
   /** The group is over (closed by its creator, idle for IDLE_MS, or empty): tell everyone, wipe all stored locations. */
   async wipe(reason) {
@@ -818,8 +855,8 @@ export class GroupRoom extends DurableObject {
     for (const s of this.ctx.getWebSockets()) {
       try { s.send(bye); s.close(4001, reason); } catch { /* ignore */ }
     }
-    clearTimeout(this.saveTimer); clearTimeout(this.sendTimer);
-    this.saveTimer = this.sendTimer = null;
+    clearTimeout(this.sendTimer);
+    this.sendTimer = null;
     this.room = null;
     await (sent ? this.ctx.storage.deleteAll() : this.ctx.storage.delete('room'));
     if (extra) await this.ctx.storage.put('heldExtra', extra);
@@ -868,7 +905,7 @@ export class GroupRoom extends DurableObject {
     return true;
   }
 
-  /** May this member have the mountain's directions data: in the group, on this mountain, and its creator has a pass? */
+  /** May this member have directions spoken: in the group, on this mountain, and its creator has a pass? */
   async isMember(member, resort) {
     const room = await this.load(), now = Date.now();
     if (!room || room.resort !== resort || !Object.hasOwn(room.members, member) || room.members[member].wait) return false;
@@ -990,7 +1027,7 @@ export class GroupRoom extends DurableObject {
       }
       ws.send(JSON.stringify({ t: 'reported', id: res.report.target.id }));
     }
-    if (res.left) ws.close(1000, 'left');
+    if (res.left) { ws.serializeAttachment({ id: att.id }); ws.close(1000, 'left'); }
     if (res.kick) {
       // the removed member's phone is told and disconnected
       const out = JSON.stringify(res.refused ? { t: 'error', code: 'removed', message: 'The group creator did not let you in.' }
@@ -1001,19 +1038,29 @@ export class GroupRoom extends DurableObject {
       }
     }
     if (res.changed) {
-      await (res.pos ? this.saveSoon() : this.save());
+      await (res.pos ? this.saveSoon(ws, att.id) : this.save());
       this.broadcast();
-    } else if (touchDue(room, this.savedHeard)) await this.save();   // keep the activity times
+    } else if (touchDue(room, this.savedHeard) || (this.saveDue() && this.unsaved())) await this.save();   // keep the activity times, and positions nothing has stored since
     if (res.gone) { ws.send(JSON.stringify({ t: 'gone' })); ws.close(1000, 'left'); }
   }
 
   async webSocketClose(ws) {
+    await this.hungUp(ws);
     try { ws.close(); } catch { /* already closed */ }
-    if (await this.load()) this.broadcast();
+    if (this.room) this.broadcast();
   }
 
-  async webSocketError() {
-    if (await this.load()) this.broadcast();
+  async webSocketError(ws) {
+    await this.hungUp(ws);
+    if (this.room) this.broadcast();
+  }
+
+  /** The connection goes, and the position kept with it: that one is stored first. */
+  async hungUp(ws) {
+    if (!(await this.load()) || !ws.deserializeAttachment()?.pos) return;
+    this.takeBack(ws);
+    ws.serializeAttachment({ id: ws.deserializeAttachment().id });
+    await this.save();
   }
 
   /** Rooms with no activity for IDLE_MS are deleted along with every stored location. The alarm is set from the

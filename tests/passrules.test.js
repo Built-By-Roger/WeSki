@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import {
   FREE_FORECAST_DAYS, localDay, forecastAccess, forecastActionPaid, tasteResort, tasteDates, forecastDayOpen,
-  canDownload, mountainFiles, mountainOfPath, staleMountains, tidyCache, planChoices,
+  voiceOpen, canDownload, mountainFiles, mountainOfPath, staleMountains, tidyCache, planChoices,
 } from '../src/passrules.js';
 import * as acct from '../src/account.js';
 
@@ -64,17 +64,31 @@ describe('the calendar day', () => {
   });
 });
 
+describe('spoken directions (owner, 2026-12-31)', () => {
+  const group = { inGroup: true, groupVoice: true };
+  it('with a pass: everywhere', () => {
+    for (const type of ['poi', 'pin', 'friend', 'meet']) expect(voiceOpen(true, { target: { type } }), type).toBe(true);
+    expect(voiceOpen(true)).toBe(true);
+  });
+  it('without one: only to a friend or the meeting point, in a group whose creator has a pass', () => {
+    for (const [type, open] of [['friend', true], ['meet', true], ['poi', false], ['pin', false]]) expect(voiceOpen(false, { target: { type }, ...group }), type).toBe(open);
+    expect(voiceOpen(false, { target: { type: 'friend' }, inGroup: true, groupVoice: false })).toBe(false);
+    expect(voiceOpen(false, { target: { type: 'friend' }, inGroup: true, groupVoice: undefined }), 'not answered yet').toBe(false);
+    expect(voiceOpen(false, { target: { type: 'meet' }, inGroup: false, groupVoice: true }), 'after leaving the group').toBe(false);
+    expect(voiceOpen(false, { target: null, ...group })).toBe(false);
+  });
+});
+
 describe('offline maps', () => {
   it('"Download for offline" needs a pass', () => {
     expect(canDownload(true)).toBe(true);
     expect(canDownload(false)).toBe(false);
   });
-  it('downloads the whole mountain; directions data only with a pass', () => {
-    const free = mountainFiles('stowe', { pass: false });
-    expect(free.required).toEqual(['/data/stowe/resort.json', '/data/stowe/terrain.z16']);
-    expect(free.optional).toEqual(['/data/stowe/surround.z16', '/data/stowe/canopy.z8', '/data/stowe/landcover.z8']);
-    expect(mountainFiles('stowe', { pass: true }).optional).toContain('/data/stowe/graph.json');
-    expect(mountainFiles('stowe', { pass: true, graphInline: true }).optional).not.toContain('/data/stowe/graph.json');
+  it('downloads the whole mountain, its directions data too', () => {
+    const files = mountainFiles('stowe');
+    expect(files.required).toEqual(['/data/stowe/resort.json', '/data/stowe/terrain.z16']);
+    expect(files.optional).toEqual(['/data/stowe/surround.z16', '/data/stowe/canopy.z8', '/data/stowe/landcover.z8', '/data/stowe/graph.json']);
+    expect(mountainFiles('stowe', { graphInline: true }).optional).not.toContain('/data/stowe/graph.json');
     expect(mountainFiles('stowe', { z16: false }).required).toContain('/data/stowe/terrain.bin');
   });
   it('knows which cached files belong to a mountain', () => {

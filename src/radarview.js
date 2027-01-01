@@ -12,6 +12,7 @@ import { box, project, coverage, toGrid, rainSnowGrid, tilesFor, cellColour, des
 import { alpsCoverage, alpsApply, alpsBitmap, wholeBox, paintAlpsNote } from './radar_alps.js';   // the Swiss and Austrian mountains' own radar (#561)
 
 const FRESH_MS = 2 * 60e3, REFRESH_MS = 10 * 60e3, FRAME_MS = 650, FAST_MS = 230, HOLD_MS = 1600;   // time per picture while playing: live radar, forecast, and the wait at the end
+const LATE_MS = 4000;   // the forecast is shown without its slowest pictures after this long; they join it when they come
 let st = null;      // { id, cov, bx, frames: [{ time, layer (canvas), say, now | future }], i, playing, picked, init, sig, at, error, loading }
 let lines = null;   // state and country borders and coasts as [lon, lat, ...] lists (from the globe's data), or false
 let ctx = null;     // the newest options from paintRadar
@@ -192,63 +193,74 @@ async function load(place, data) {
     const next = plan.future || [];
     // one fetch per picture, however many frames share it (snow or rain changes little in 40 minutes: the newest type
     // picture serves every live frame)
-    const got = new Map(), pic = (q) => {
+    const got = new Map(), have = new Map(), pic = (q) => {
       if (!q) return null;
-      if (!got.has(q)) got.set(q, (plan.tiles ? tiled(`/api/radar/tile?src=${src}&${q}`, bx) : bitmap(`/api/radar/img?src=${via}&${at}&${q}`)).catch(() => null));
+      if (!got.has(q)) got.set(q, (plan.tiles ? tiled(`/api/radar/tile?src=${src}&${q}`, bx) : bitmap(`/api/radar/img?src=${via}&${at}&${q}`)).catch(() => null).then((v) => { have.set(q, v); return v; }));
       return got.get(q);
     };
-    const [live, fut, ownPics] = await Promise.all([
-      Promise.all(past.map(async (f) => [await pic(f.q), await pic(f.qt), await pic(f.qs)])),
-      Promise.all(next.map((f) => pic(f.q))),
-      Promise.all(own.map((f) => pic(f.q))),
-    ]);
+    // the live radar shows as soon as it is in; the forecast joins it, and a picture the service is slow with comes last
+    const later = [...next, ...own].map((f) => f.q), now = Promise.all(past.flatMap((f) => [f.q, f.qt, f.qs]).map(pic)), rest = Promise.all(later.map(pic));
+    await now;
     if (st !== mine) return;
-    const keep = mine.picked ? timeAt(mine) : null;   // the time the slider is at now (it may have played on meanwhile)
-    // a frame coloured snow or rain by the temperature keeps its grid, so Summit / Base can recolour it (recolour());
-    // forecast pictures have no snow-or-rain of their own, nor have Japan's live pictures
-    const coldAt = (time) => !!ctx.coldIn(Math.max(0, (Date.parse(time) - Date.now()) / 3600e3));
-    // every frame keeps its grid: the nowcast is made from them (and Summit / Base recolours those coloured by temperature)
-    const frame = (time, grid, extra) => ({ time, layer: layerOf(grid, extra.soft), say: describe(grid), ...extra, grid, cold: !!grid.cold });
-    // Météo-France's pictures (q l=p) are drawn by our server in the US radar's colours
-    const LIVE = { us: dbzOf, ak: dbzOf, jp: dbzOfJp, eu: dbzOfDe, fr: dbzOfDe }, FUT = { us: dbzOfForecast, ca: dbzOfCaModel, jp: dbzOfJp, eu: dbzOfEuModel, fr: dbzOfEuModel };
-    const reader = (f) => (/^l=p&/.test(f.q || '') ? dbzOf : LIVE[src]);
-    const frames = [
-      ...past.map((f, k) => {
-        const [ref, type, snow] = live[k], now = k === past.length - 1;
-        if (!ref && !snow) return null;
-        if (src === 'ca') return frame(f.time, rainSnowGrid(ref, snow, SIZE), { now });
-        const cold = coldAt(f.time), grid = toGrid(ref, type, SIZE, cold, reader(f));
-        grid.cold = cold;
-        return frame(f.time, grid, { now, bytemp: !f.qt });
-      }),
-      ...next.map((f, k) => {
-        if (!fut[k]) return null;
-        const cold = coldAt(f.time), grid = toGrid(fut[k], null, SIZE, cold, FUT[src]);
-        grid.cold = cold;
-        // a source's own nowcast (JMA, Austria's INCA) is shown as the nowcast; the phone makes none over it
-        return frame(f.time, grid, { future: true, soft: f.soft || false, bytemp: true, ...(sourceNowcast(f) ? { nowcast: true, srcNc: true } : {}) });
-      }),
-    ].filter(Boolean);
-    if (!frames.length) throw new Error('no pictures');
-    const ownGrids = own.map((f, k) => {
-      if (!ownPics[k]) return null;
-      const cold = coldAt(f.time), grid = toGrid(ownPics[k], null, SIZE, cold, reader(f));
-      grid.cold = cold;
-      return { time: f.time, grid };
-    }).filter(Boolean);
-    mine.parts = nowcastParts(src, frames, ownGrids);
-    const all = withNowcast(mine.parts, frames);
-    // stay at the time the skier chose (or the nearest picture after it); otherwise show now
-    let i = keep ? all.findIndex((f) => Date.parse(f.time) >= keep) : -1;
-    if (i < 0) i = Math.max(0, all.findIndex((f) => f.now));
-    // mf: Météo-France's live pictures are on the card (its "forecast only" note no longer applies)
-    Object.assign(mine, { frames: all, mf: !!plan.mf && frames.some((f) => !f.future), ncOwn: !!mine.parts?.own, ncKey: ncKey({ parts: mine.parts, frames: all }), i, loading: false, error: false, init: next.length ? plan.made || null : null, sig: sigOf(plan) });
+    if (later.length && !mine.frames.length && past.some((f) => have.get(f.q) || have.get(f.qs))) { build(mine, plan, src, { past, next: [], own: [] }, have, true); draw(); loadLines(bx); }
+    await Promise.race([rest, new Promise((ok) => { setTimeout(ok, LATE_MS); })]);
+    if (st !== mine) return;
+    if (!later.every((q) => have.has(q))) {
+      if (later.some((q) => have.get(q))) { build(mine, plan, src, { past, next, own }, have); draw(); }
+      await rest;
+      if (st !== mine) return;
+    }
+    build(mine, plan, src, { past, next, own }, have);
   } catch {
     if (st !== mine) return;
-    Object.assign(mine, { loading: false, error: true });
+    Object.assign(mine, { loading: false, part: false, error: true });
   }
   draw();
   loadLines(bx);
+}
+
+/** The card's pictures from those that are in (`have`: picture -> its pixels, or null). `part`: the forecast is still on its way. */
+function build(mine, plan, src, { past, next, own }, have, part = false) {
+  const keep = (mine.picked || mine.playing) && mine.frames.length ? timeAt(mine) : null;   // the time the slider is at now (it may have played on meanwhile)
+  // a frame coloured snow or rain by the temperature keeps its grid, so Summit / Base can recolour it (recolour());
+  // forecast pictures have no snow-or-rain of their own, nor have Japan's live pictures
+  const coldAt = (time) => !!ctx.coldIn(Math.max(0, (Date.parse(time) - Date.now()) / 3600e3));
+  // every frame keeps its grid: the nowcast is made from them (and Summit / Base recolours those coloured by temperature)
+  const frame = (time, grid, extra) => ({ time, layer: layerOf(grid, extra.soft), say: describe(grid), ...extra, grid, cold: !!grid.cold });
+  // Météo-France's pictures (q l=p) are drawn by our server in the US radar's colours
+  const LIVE = { us: dbzOf, ak: dbzOf, jp: dbzOfJp, eu: dbzOfDe, fr: dbzOfDe }, FUT = { us: dbzOfForecast, ca: dbzOfCaModel, jp: dbzOfJp, eu: dbzOfEuModel, fr: dbzOfEuModel };
+  const reader = (f) => (/^l=p&/.test(f.q || '') ? dbzOf : LIVE[src]);
+  const frames = [
+    ...past.map((f, k) => {
+      const [ref, type, snow] = [f.q, f.qt, f.qs].map((q) => have.get(q)), now = k === past.length - 1;
+      if (!ref && !snow) return null;
+      if (src === 'ca') return frame(f.time, rainSnowGrid(ref, snow, SIZE), { now });
+      const cold = coldAt(f.time), grid = toGrid(ref, type, SIZE, cold, reader(f));
+      grid.cold = cold;
+      return frame(f.time, grid, { now, bytemp: !f.qt });
+    }),
+    ...next.map((f) => {
+      if (!have.get(f.q)) return null;
+      const cold = coldAt(f.time), grid = toGrid(have.get(f.q), null, SIZE, cold, FUT[src]);
+      grid.cold = cold;
+      // a source's own nowcast (JMA, Austria's INCA) is shown as the nowcast; the phone makes none over it
+      return frame(f.time, grid, { future: true, soft: f.soft || false, bytemp: true, ...(sourceNowcast(f) ? { nowcast: true, srcNc: true } : {}) });
+    }),
+  ].filter(Boolean);
+  if (!frames.length) throw new Error('no pictures');
+  const ownGrids = own.map((f) => {
+    if (!have.get(f.q)) return null;
+    const cold = coldAt(f.time), grid = toGrid(have.get(f.q), null, SIZE, cold, reader(f));
+    grid.cold = cold;
+    return { time: f.time, grid };
+  }).filter(Boolean);
+  mine.parts = nowcastParts(src, frames, ownGrids);
+  const all = withNowcast(mine.parts, frames);
+  // stay at the time the skier chose (or the nearest picture after it); otherwise show now
+  let i = keep ? all.findIndex((f) => Date.parse(f.time) >= keep) : -1;
+  if (i < 0) i = Math.max(0, all.findIndex((f) => f.now));
+  // mf: Météo-France's live pictures are on the card (its "forecast only" note no longer applies)
+  Object.assign(mine, { frames: all, mf: !!plan.mf && frames.some((f) => !f.future), ncOwn: !!mine.parts?.own, ncKey: ncKey({ parts: mine.parts, frames: all }), i, part, loading: part, error: false, init: next.length ? plan.made || null : null, sig: sigOf(plan) });
 }
 
 /** The frames with the nowcast between the live radar and the forecast (the model's own frames in that time give way). */
@@ -381,8 +393,8 @@ function draw() {
   put(document.getElementById('radar-nc'), nc ? ' ' + t(st.ncOwn ? 'Nowcast: Météo-France\'s radar nowcast for the next 3 hours, then blended into the model forecast.' : 'Nowcast: the latest radar moved on along its own track for the next 2 hours, blended into the model forecast after the first hour.') : '');
   // France with Météo-France's live picture: the German radar's "forecast only" note no longer applies
   if (st.mf && st.cov?.tier === 'poor') put(document.getElementById('radar-tier'), ' ' + t('Light snow from low clouds may not show on the live radar here.'));
-  put(document.getElementById('radar-made'), st.init && st.frames.some((x) => x.future) ? t(['ca', 'eu', 'fr'].includes(st.cov?.src) ? 'Forecast made {0}' : 'Forecast made {0} · updated hourly', ctx.clock(st.init)) : '');
-  const next = st.frames.length ? nextSentence() : '', live = st.frames.length ? nowSentence() : '';
+  put(document.getElementById('radar-made'), st.init && st.frames.some((x) => x.future) ? t(['ca', 'eu', 'fr'].includes(st.cov?.src) ? 'Forecast made {0}' : 'Forecast made {0} · updated hourly', ctx.clock(st.init)) : st.part ? t('Loading the forecast…') : '');
+  const next = st.frames.length && !st.part ? nextSentence() : '', live = st.frames.length ? nowSentence() : '';
   put(say, st.frames.length ? next || live : st.loading ? t('Loading the radar…') : t('The radar picture is not available right now.'));
   put(nowEl, next ? live : '');
 }

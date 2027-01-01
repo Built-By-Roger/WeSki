@@ -28,10 +28,17 @@ this document and the practices below.
 | 6 | Lift waits (with map help) | Lift, minutes, hour; live: lift, minutes, daily random key | Others see usual waits from 5 ski days and live waits from 2 phones | Live waits 1 hour; counts kept | Opt-in, own switch |
 | 7 | Forecast pins | The pin's position in a weather request | Only us (request logs) and the weather service | Logs a few days | The user places the pin |
 | 8 | Group member reports | Both members' names and member numbers, reason, note | Only us (email) | Up to 12 months | The reporter chooses |
+| 9 | One ski day to Strava (#1056; applies once switched on) | That day's exact track, heights, times, sport, the mountain's name | Strava, and whoever the skier's Strava settings allow; it passes through our server | Not kept by us; Strava's key with the account until disconnected, 29 days unused or the account is deleted | Each day is a tap, after an explanation |
 
 Not processed: no sale of data, no targeted advertising, no profiling for decisions about people, no data brokers, no tracking
-SDKs. Saved ski days and their tracks never leave the phone. The settings kept with a signed-in account (#488, 2026-12-15: rider look, name,
+SDKs. Saved ski days and their tracks never leave the phone, except a day the skier sends to
+Strava (row 9). Saving a day to Apple Health (#1056, once switched on) stays on the phone. The settings kept with a signed-in account (#488, 2026-12-15: rider look, name,
 language, units, display and route choices, data-sharing switches) carry no location.
+
+Powder alerts as notifications (#1020 on the website, #1057 in the phone apps; **applies once switched on**) use no location either.
+The server keeps the device's notification address, the mountains picked and the amount of snow, and for the phone apps the
+message's words, language and units. A picked mountain says where someone may want to ski, not where they are. Apple or Google can
+read a message sent to a phone app. Opt-in, and deleted with the switch, the sign-out, the account or the end of the pass.
 
 ## Benefits
 
@@ -65,6 +72,9 @@ plans to ski. They are kept with the account, but not with any position or date 
    what the feature needs (Connecticut 42-529a).
 3. **Exposure of where someone is or lives.** Through a public report placed at a home, a forecast pin, or a breach of the
    server.
+   A ski day sent to Strava can also show a home or hotel: the box says so before the first connection and before every
+   send, says that Strava's settings decide who sees it, and only one day goes at a time. A stolen Strava key could add
+   activities but not read any (`activity:write` only); it is held like the other account data and deleted when unused.
 4. **Re-identification** from map-help squares or wait times.
 5. **Harassment** through display names, meeting-point names or report notes.
 6. **Relying on a wrong position** in an emergency (a safety risk, covered by the terms rather than this document).
@@ -125,7 +135,9 @@ plans to ski. They are kept with the account, but not with any position or date 
 - Where we do know a user is a minor (the store signal), we do not sell their data, do not use it for targeted advertising
   and do not profile them; we do none of these for anyone.
 - Minors' location is collected only for features they turn on themselves, and only for as long as the feature needs it.
-- Nothing in the app is designed to make people use it longer: no streaks, no notifications to come back, no infinite feed.
+- Nothing in the app is designed to make people use it longer: no streaks, no infinite feed, no notifications meant to bring them
+  back. The one notification (powder alerts, #1020 and #1057; applies once an owner switches it on) is off until the skier picks
+  mountains and an amount of snow, comes at most once per snowfall, and carries nothing about the person.
 - **Open point.** The 2023 amendments may also require a visible signal to a minor while their precise location is being
   collected. The app shows the group's sharing state, and the phone shows its own location indicator while location is in
   use. We judge that enough for now. Recheck when the store signal is in wide use.

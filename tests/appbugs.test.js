@@ -10,15 +10,14 @@ import { sharedClosures, takeClosures } from '../src/mapstamp.js';
 const main = readFileSync('src/main.js', 'utf8');
 const fnBody = (name) => { const i = main.search(new RegExp(`(async )?function ${name}\\(`)); return main.slice(i, main.indexOf('\n}\n', i)); };
 
-describe('service worker: group directions data (#222)', () => {
-  it('does not save a group member\'s copy under the plain file name', async () => {
-    const sw = loadSw({ net: () => res('{"group":1}') });
+describe('service worker: directions data', () => {
+  it('is kept for use without signal, always under the plain file name (never with a group code from an older version)', async () => {
+    let online = true;
+    const sw = loadSw({ net: () => { if (!online) throw new TypeError('Failed to fetch'); return res('{"graph":1}'); } });
     await sw.get('/data/jay-peak/graph.json?g=ABCDEF&m=member-0001');
-    expect(sw.store.has('/data/jay-peak/graph.json')).toBe(false);
-    await sw.get('/data/jay-peak/graph.json', { headers: { 'x-group': 'ABCDEF', 'x-member': 'member-0001' } });
-    expect(sw.store.has('/data/jay-peak/graph.json')).toBe(false);
-    await sw.get('/data/jay-peak/graph.json');                 // the phone's own copy is still kept for offline use
-    expect(sw.store.has('/data/jay-peak/graph.json')).toBe(true);
+    expect([...sw.store.keys()]).toEqual(['/data/jay-peak/graph.json']);
+    online = false;
+    expect((await sw.get('/data/jay-peak/graph.json')).body).toBe('{"graph":1}');
   });
 });
 

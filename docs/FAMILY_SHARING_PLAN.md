@@ -44,9 +44,11 @@ group can see the child, the child's nickname or where the child is, and the ser
    cannot set meeting points, send messages, block, report, invite or remove (the server refuses them).
 4. If the store says the phone belongs to a child under 13 (the Texas age check in the phone apps), the app keeps the
    child in this group instead of leaving it, as it does for other groups.
+5. A child who answered "under 13" first is told on "Ask a parent or guardian" that a parent can add them, and how (#1065).
+   Both ways in still work after that answer: a child code is let through without the age question.
 
 An invite link (#1027) changes none of this. A link to another group is refused where the child joined the parent's group in
-that same browser. Anywhere else, such as the website when the child joined in the app, the link cannot tell: the
+that same browser, or in the app when the link opens it (#1089). Anywhere else, such as the website when the child joined in the app, the link cannot tell: the
 year-of-birth question is the guard there, as with a typed code. Someone who opens a link with the family's group code waits for the parent like anyone who typed it.
 
 ## Where the rules live (the server decides, not the app)

@@ -130,6 +130,62 @@ the map of the mountain the day was skied on, the same files as opening that mou
   has no group code, no names of people and no account. It goes only where the skier sends it. In the Android app a copy
   waits in the app's cache folder until the next export with the same name or until the phone clears the cache.
 
+## The card on the lock screen (#1083, 2026-12-31)
+
+While a day is recorded the phone apps show it on the phone's own lock screen: mountain, run or lift, runs, vertical, distance,
+and in a group the closest friends' names, what they do and their distance (`docs/LOCK_SCREEN.md`). Nothing new is stored
+or sent, to us or to Apple or Google: the app hands it to the phone. Whoever sees the phone can read it, so there is a switch for
+friends and one for the whole card. Children in a family group are never on it. No store answer changes.
+
+## Turn notifications for the Apple Watch (#1115, 2027-01-01)
+
+During directions, on an iPhone with a paired Apple Watch that has SkiWithMe, the next turn can show as a notification: the run
+or lift to take, or the place or friend reached. The app makes it on the phone and hands it to the phone, which may show it
+on the watch. It goes nowhere else: no server of ours and no push service. Only the latest one is kept, for two minutes at
+most while the app runs, and it goes when directions end. Whoever sees the lock screen can read it, as the phone's own settings
+allow. It needs the phone's permission for notifications. No store answer changes.
+
+## What the phone sends to the Apple Watch (#312, 2027-01-01)
+
+Only when a paired watch has SkiWithMe installed (`src/watchlink.js`, `ios-beta/watch/phone/SkiWithMeWatchPlugin.swift`). It goes over
+Apple's own link between the two devices, **never through our server**, and the watch app itself contacts no server.
+
+- **Every few seconds, one small text,** where each replaces the one before: the mountain, language and units; whether a day is
+  recorded; the run or lift; the skier's position, direction and speed; the day's numbers with a small height profile; lift
+  waits; the directions with their line; the emergency numbers, and for that screen the coordinates and the nearest run and lift.
+- **In a group, in the same text:** the group's code, whether the skier shares, the meeting point, and up to 20 members: member
+  number, name, jacket colour, which rider they have, position, distance, how old the position is and what they do. These are the members the phone
+  itself shows, so a parent's watch also shows their child of a family group.
+- **At a turn:** a request to tap the wrist, with the turn's number and kind (section above); the watch answers whether it did.
+- **Once each, as files:** the mountain's small map and a picture of each friend's rider.
+- **Back to the phone:** only which button was pressed (start, stop, go to a friend or the meeting point, end directions, send
+  again), for a friend with the member number.
+- **Never:** a sign-in, the account, the email address, the pass, or saved days and tracks.
+
+**Kept:** the watch keeps the last text until the next one replaces it, for its screens and the watch-face widget, and the
+map and up to about 80 pictures in a cache the system may clear. The phone deletes its copy of a file once it was handed over. Removing
+the app from the watch removes what it kept.
+
+The lock screen card (above) also appears on a paired watch and in CarPlay: the iPhone does that itself, and the card's switches hold there too.
+
+**No store answer changes:** Apple and Google ask about data that leaves the skier's devices for us or a partner, and none of this
+does. The privacy manifest stays as it is.
+
+## One ski day to Strava or Apple Health (#1056, 2026-12-30)
+
+**Applies once switched on** (`docs/STRAVA_AND_HEALTH.md`); until then no button shows and nothing is sent.
+- **Strava:** after a tap on one saved day, its positions, heights, times, sport and the mountain's name go through our
+  server to Strava. Our server does not store or log the day. With the account it keeps only Strava's key (`strava` table:
+  access and refresh token, when the key runs out, when it was last used). Strava also sends the skier's name and picture address when connecting: not kept.
+  The permission (`activity:write`) cannot read the skier's activities. To refuse a double tap, a one-way code of the day's number is
+  kept in `limits` for two minutes.
+- **Deleted:** on "Disconnect Strava" and with the account (both also end it at Strava), when Strava refuses the key, and after 29 days
+  without use. An "under 13" answer disconnects too, before the account is signed out. The app says the key is deleted when the
+  skier disconnects, not after a refusal or 29 unused days. A day already sent is deleted by the skier in Strava.
+- **Apple Health** (iPhone app): a workout with start, end, downhill distance and route is written on the phone. Nothing comes
+  to us, and no health data is read, used for advertising or shared.
+- On the phone the saved day remembers when it was sent.
+
 ## Ski-day feedback ("How was it?", added for #9)
 
 Optional, never pre-filled, and not tied to the map-help switch: each answer is the person's own choice.
@@ -335,7 +391,7 @@ address cannot start a second free day. Deleted after 2 years (`TRIAL_GONE_DAYS`
 next), checked whenever a free day starts. Accounts that never used the free day leave nothing. Changing `IP_SALT`
 makes the kept codes stop matching (a second free day becomes possible again for those addresses, nothing else).
 Groups (#328): the codes of the groups an account created and when (`made_groups` in `Accounts`), so it can have at most
-3 going and a group's directions follow its creator's pass. A code is removed when its group ends (if that message
+3 going and a group's spoken directions follow its creator's pass. A code is removed when its group ends (if that message
 fails, the group's room sends it again every hour) and with the account. The group's room does not store the account, only a
 time up to which the pass is known to run (`passUntil`). While a group runs, its code in `Accounts` does connect the
 account to that group's room, and so to who is in it. Counts of groups created, per email address (a one-way code of it) and per network (the
@@ -364,10 +420,10 @@ switched on there by another device; nothing is pre-ticked. Signed out, nothing 
 out leaves the phone's own settings as they are. Store answers: "Other Data" (Apple) and "Other actions" (Google), linked,
 App functionality; Name and Other User Content cover the display name and the look (`docs/STORE_RELEASE.md`,
 `ios-beta/PrivacyInfo.xcprivacy`). `public/legal/privacy.html` ("Account") says the same.
-The terms (dated 2026-12-13, `TERMS_V`) say that directions in a group follow its creator's pass. For groups, store answers and `ios-beta/PrivacyInfo.xcprivacy` stayed
+The terms (dated 2026-12-13, `TERMS_V`) say that directions in a group follow its creator's pass (since 2026-12-31 only their voice does). For groups, store answers and `ios-beta/PrivacyInfo.xcprivacy` stayed
 as they were: email, name, location, user ID and other user content were already declared as linked.
 
-## Powder alerts (#1020, 2026-12-29)
+## Powder alerts (#1020, 2026-12-29; phone apps #1057)
 
 For the website, the texts due before the release with #1020 were written on 2026-12-30 (#1012): `public/legal/privacy.html` ("Powder
 alerts", "Notification services", "What leaves your phone only if you choose it", the choices list), the terms (sections 3, 5 and 7) and
@@ -382,11 +438,15 @@ account, when the address stops working, and when the pass has ended (at the nex
 Switched off without signal, the phone asks again until the server has answered. The browser maker's push service
 (Google, Apple, Mozilla or Microsoft) delivers the message: it sees the address, time and size, not the encrypted content.
 
-**To do before the release with #1020:** the privacy policy must list this record and those four services
-(`public/legal/privacy.html`: the "Account" row, "Who else receives data", the choices list; it now also says the forecast
-watchlist stays on the phone, which is not so for mountains picked for a notification). `docs/DATA_PROTECTION_ASSESSMENT.md` says "no notifications to come back"
-under Minors: reword it. The phone apps send none of this, so the store answers and the iPhone's manifest stay as they are
-until notifications are built there.
+**In the phone apps (#1057, 2026-12-30): applies once an owner has switched it on** (`docs/POWDER_ALERTS.md`, "The phone apps");
+until then the apps send none of this. The same record, with Apple's or Google's device token as the address, plus the text
+the message is made from: title and sentence in the app's language, language, units and the picked mountains' names. Same
+switch, same deletion; the token also goes when Apple or Google says it is dead. Apple (APNs) or Google (Firebase Cloud
+Messaging) delivers the message and can read it: mountain, snow, day. No position. On Android, Google's messaging library is in
+the app only then; it makes its address when the skier switches the notification on, not before. Google Analytics is not in it.
+
+The privacy policy lists all of this, website and apps, as applying from the day it is switched on. The store answers change on
+that day: `docs/STORE_RELEASE.md`, "When notifications are switched on".
 
 ## Groups
 
@@ -400,8 +460,10 @@ after that. The room stores the time of that last thing (`active`) and of the la
 
 Since 2026-12-11 (#318) the room keeps positions in memory and writes them to storage at most once a minute (joining,
 leaving, the meeting point, closures and every other change are still written at once), and sends phones the group at
-most once a second. If Cloudflare restarts the room, the newest positions (under a minute) are lost until the phones
-send again. The 12 hours are still counted from the last activity: the room's alarm checks its time, stored or not. A member whose phone has sent nothing for 3 hours (`AWAY_MS` in `worker/room.js`) is no longer
+most once a second. Between two writes the newest position of each phone is kept with that phone's own connection
+(Cloudflare's WebSocket attachment), so it survives the room's sleep; it is dropped there at the next write, and when the
+person leaves, pauses or removes their location. If Cloudflare restarts the room and the connections break, positions
+under a minute old are lost until the phones send again. The 12 hours are still counted from the last activity: the room's alarm checks its time, stored or not. A member whose phone has sent nothing for 3 hours (`AWAY_MS` in `worker/room.js`) is no longer
 shown or counted (group size, the 20-person limit) until their phone reconnects; their last position stays in the room
 until the room is wiped, as before, or a newcomer takes their place: when the room already holds 20 members, a new
 member joining deletes one away member (never the group's creator) with their position and details. Shared closures carry the stamp of the map build they were marked on, and a phone
@@ -434,6 +496,7 @@ The group code is the only key to a group (#223, 2026-11-30):
   the link tells our server, a link preview or another site nothing about the group. The code leaves the address bar at
   once and stays in the tab's own storage (`weski:joinlink`) only until the join box is shown. Nothing is looked up, joined
   or shared before "Join Group" is tapped; from there on it is the same as a typed code. It is not counted anywhere.
+  In the phone apps (#1089) the phone hands the link to the app directly, and the same rules hold.
 - One connection can be only one member, and one connection may send at most 20 messages in 10 seconds (the app sends
   a position at most every 4 seconds); more are dropped.
 - Member keys (2026-12-11): on joining, the server gives each member a random key, kept in the group's room (wiped with
@@ -521,6 +584,7 @@ An audit of iPhone build 721 checked every data flow against Apple's definitions
   request URLs, including a forecast pin's position, for a few days.
 - **To do before the release with #1015:** the totals shown to a group are ski stats that leave the phone. The privacy
   policy, the terms ("Your ski days, their tracks, stats and replays … stay on your phone"), the store answers (Apple: Fitness; Google: Physical activity) and the manifest still say they never do. (The "Your data" card in the app, text 710, already says it.)
+- **To do before Strava is switched on (#1056):** the same terms line and store answers (`docs/STORE_RELEASE.md`, "Strava").
 - Any new data the app sends must update the privacy policy, this file, the store answers and the manifest together.
 - The terms carry Apple's required route-guidance notice (Developer Program License Agreement 3.3.3) and Apple's minimum
   licence terms (section 4a). `docs/APP_STORE_EULA.txt` is the same text for App Store Connect's custom licence box;

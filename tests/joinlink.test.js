@@ -2,7 +2,7 @@
 // kept until the join box can be shown. Joining through it with the real server: tests/smoke/server.mjs.
 import { beforeEach, describe, expect, it } from 'vitest';
 import { MAX_MEMBERS } from '../worker/room.js';
-import { catchJoinLink, groupFull, joinLink, keepJoinLink, takeJoinLink } from '../src/joinlink.js';
+import { catchJoinLink, catchPhoneLink, groupFull, joinLink, keepJoinLink, takeJoinLink } from '../src/joinlink.js';
 
 const SITE = 'https://skiwithme.builtbyroger.app';
 const storage = (kept = {}) => ({
@@ -68,5 +68,19 @@ describe('keeping it until the box is shown', () => {
   });
   it('checks a stored code again before using it', () => {
     expect(takeJoinLink(storage({ 'weski:joinlink': '"><b>' }))).toEqual({ code: '' });
+  });
+});
+
+describe('a link that opens the installed app', () => {
+  const read = (address) => { const store = storage(); return { ours: catchPhoneLink(address, SITE, store), link: takeJoinLink(store) }; };
+  it('gives its code to the same join box', () => {
+    expect(read(joinLink(SITE, 'K7M2QX'))).toEqual({ ours: true, link: { code: 'K7M2QX' } });
+    expect(read(`${SITE}/join#K7M2`)).toEqual({ ours: true, link: { code: '' } });
+  });
+  it('ignores every other address, such as the way back from a sign-in page', () => {
+    for (const other of [undefined, '', 'nonsense', 'skiwithme://signin?auth=K7M2QX', 'https://example.com/join#K7M2QX', `${SITE}.example.com/join#K7M2QX`,
+      'http://skiwithme.builtbyroger.app/join#K7M2QX', `${SITE}/#K7M2QX`, `${SITE}/about#K7M2QX`]) {
+      expect(read(other), other).toEqual({ ours: false, link: null });
+    }
   });
 });

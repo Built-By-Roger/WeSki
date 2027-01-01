@@ -4,7 +4,7 @@
 //   data/<id>/<file>, so every mountain opens and the ones rebuilt for the branch show the new data.
 // - Sign-in, groups and purchases run the branch's own server code (worker/) with the preview's own stores, Paddle's
 //   test account and email to testers only: tools/preview/testsite.js (#426).
-// - GET /api/weather and /api/history/<id> run this branch's code with no stores and the test site's model files (#555).
+// - GET /api/weather, /api/snowmap/<id>, /api/history/<id> and /api/avalanche/<id> run this branch's code with no stores and the test site's model files (#555).
 // - Other GET /api/* (forecast, resort status) is passed to the live site, without the visitor's sign-in; other
 //   changes (map help, reports, the Map Studio) answer with an empty reply.
 // - Pages and files carry the live site's security headers, with the full content policy enforced (docs/SECURITY_HEADERS.md).
@@ -27,7 +27,6 @@ const testerPass = (req) => !new RegExp(`(?:^|;\\s*)${REAL}=1`).test(req.headers
 const previewTester = (req) => testerPass(req) && !sessionFromCookie(req.headers.get('cookie') || '');
 const LIVE = 'https://skiwithme.builtbyroger.app';
 const TYPES = { json: 'application/json', bin: 'application/octet-stream', z16: 'application/octet-stream', z8: 'application/octet-stream' };
-const allowed = { fetch: () => new Response(null, { status: 204 }) };
 
 async function answer(req, env, ctx) {
   const url = new URL(req.url);
@@ -48,6 +47,8 @@ async function answer(req, env, ctx) {
     if (!me.signedIn) return new Response(JSON.stringify(PREVIEW_TESTER), { headers: res.headers });   // the session has ended
     return new Response(JSON.stringify(me.pass?.active ? me : { ...me, pass: PREVIEW_TESTER.pass }), { headers: res.headers });
   }
+  // a tester who is not signed in counts as someone with an account, so may create a group too (as while the paywall is off)
+  if (req.method === 'POST' && url.pathname === '/api/groups' && previewTester(req)) return live.fetch(req, { ...testEnv(env), PAYWALL: 'off' }, ctx);
   if (ownRoute(url.pathname)) {
     const refused = url.pathname === '/api/auth/start' && req.method === 'POST' && await refuseSignIn(req, env);
     const res = refused || await live.fetch(req, testEnv(env), ctx);
@@ -75,12 +76,6 @@ async function answer(req, env, ctx) {
     const out = new Response(r.body, r);
     out.headers.set('cache-control', 'no-cache');
     return out;
-  }
-  // directions need a pass here too; the live code decides, the file itself comes from below
-  // everyone with the tester pass may load directions
-  if (/^\/data\/[a-z0-9-]+\/graph\.json$/.test(url.pathname) && !testerPass(req)) {
-    const res = await live.fetch(req, { ...testEnv(env), ASSETS: allowed }, ctx);
-    if (res.status !== 204) return res;
   }
   const m = url.pathname.match(/^\/data\/([a-z0-9-]{2,40})\/([a-z]+\.(json|bin|z16|z8))$/);
   if (m && env.MAPS) {

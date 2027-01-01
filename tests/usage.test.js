@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { execFileSync } from 'node:child_process';
 import { assess, assessAll, report, readState, withoutState, gotWorse, trend, fmt, addDays } from '../tools/usage/assess.mjs';
 import { limitsFor, PLANS } from '../tools/usage/limits.mjs';
 import { fromCloudflare, fromWorker, r2Class } from '../tools/usage/collect.mjs';
@@ -346,5 +347,23 @@ describe('the Worker\'s own count', () => {
     expect(body.subject).toBe('Hi Bcc: x@y'); // no header can be slipped in
     expect(body.text).toBe('line 1\nline 2');
     expect((await mailResponse(post('s'), env(mail), async () => ({ ok: false, status: 403 }))).status).toBe(502);
+  });
+});
+
+describe('which Workers plan the daily check assumes', () => {
+  const run = (plan) => {
+    const { CF_WORKERS_PLAN: _, ...env } = process.env;
+    return execFileSync(process.execPath, ['tools/usage/run.mjs', '--fake', 'tests/fixtures/usage-31-december.json', '--today', '2026-12-31'],
+      { env: { ...env, ...(plan == null ? {} : { CF_WORKERS_PLAN: plan }) }, encoding: 'utf8' });
+  };
+  it('is the paid one, also when the variable is empty as GitHub sends it', () => {
+    for (const plan of [undefined, '', 'paid']) {
+      expect(run(plan)).toContain('Workers Paid');
+      expect(run(plan)).toContain('Overall: ok'); // the figures that raised a false alarm on 31 December
+    }
+  });
+  it('is the free one only when the variable says so', () => {
+    expect(run('free')).toContain('Workers Free');
+    expect(run('free')).toContain('Overall: urgent');
   });
 });

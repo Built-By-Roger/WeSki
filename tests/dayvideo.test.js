@@ -2,8 +2,8 @@
 // Drawing and encoding need a browser with an H.264 encoder and a graphics chip: checked by hand in headless Chrome.
 import { readFileSync } from 'node:fs';
 import { afterEach, describe, it, expect, vi } from 'vitest';
-import { createDayVideo, creditFit, dayPath, hideOthers, landscapeAt, lengthOf, mp4, pathAt, reach, videoConfig } from '../src/dayvideo.js';
-import { sharePicture } from '../src/daypic.js';
+import { createDayVideo, dayPath, hideOthers, landscapeAt, lengthOf, mp4, pathAt, reach, videoConfig } from '../src/dayvideo.js';
+import { creditFit, sharePicture } from '../src/daypic.js';
 
 const resort = { trails: [{ pts: [0, 0, 0, 1000] }], lifts: [{ pts: [50, 0, 50, 1000] }] };
 const leg = (t, x, from, to, st) => Array.from({ length: 51 }, (_, i) => [t + i * 1000, x, from + ((to - from) * i) / 50, 0, st, 0]);

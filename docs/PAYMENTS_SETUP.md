@@ -196,11 +196,11 @@ Do these once Part C is done. Claude builds the app side at the same time.
 
   | Reference name | Product ID | Price | Display name | Description |
   | --- | --- | --- | --- | --- |
-  | Day Pass | `app.builtbyroger.skiwithme.day` | $1.99 | Day Pass | Directions, full forecast, offline maps |
-  | Week Pass | `app.builtbyroger.skiwithme.week` | $3.99 | Week Pass | Directions, full forecast, offline maps |
+  | Day Pass | `app.builtbyroger.skiwithme.day` | $1.99 | Day Pass | Voice directions, full forecast, offline maps |
+  | Week Pass | `app.builtbyroger.skiwithme.week` | $3.99 | Week Pass | Voice directions, full forecast, offline maps |
 
   Product IDs must be typed exactly as above and can never be reused or changed. Descriptions name what the pass
-  unlocks (`src/passrules.js`, docs/PAID_TIER.md): directions, the full Forecast and saving mountains for
+  unlocks (`src/passrules.js`, docs/PAID_TIER.md): spoken directions, the full Forecast and saving mountains for
   offline. Apple allows 45 characters here; the display name gives the length.
 - Availability: all countries. Review screenshot and notes: leave for now; Claude supplies them (D8).
 
@@ -211,7 +211,7 @@ Do these once Part C is done. Claude builds the app side at the same time.
   | Reference name | Product ID | Length | Price | Display name | Description |
   | --- | --- | --- | --- | --- | --- |
   | Crew Season Pass | `app.builtbyroger.skiwithme.crew` | 1 year | $29.99 | Crew Season Pass | Season Pass features for you and 5 friends |
-  | Season Pass | `app.builtbyroger.skiwithme.season` | 1 year | $15.99 | Season Pass | Directions, full forecast, offline maps |
+  | Season Pass | `app.builtbyroger.skiwithme.season` | 1 year | $15.99 | Season Pass | Voice directions, full forecast, offline maps |
 
   In the group, put **Crew above Season** (the higher level), so moving between them counts as an upgrade or
   downgrade rather than a second subscription. No free trial or introductory offer.

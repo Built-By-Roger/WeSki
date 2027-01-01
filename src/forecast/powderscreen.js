@@ -36,7 +36,7 @@ export function createPowderScreen(ctx) {
     if (!P().offered()) return '';
     return `<div class="card">${toggle('fc-pw-push', s.push, t('Notification the evening before'), t('Sent between 6 and 9 pm at the mountain, also when the app is closed. Your phone asks for permission first.'), busy ? 'disabled' : '')}
       <p id="fc-pw-err" class="fc-error" role="alert">${why ? t(WHY[why]) : ''}</p>${why === 'sign_in' ? `<button class="btn alt" data-act="fc-powder-signin">${t('Sign in')}</button>` : ''}
-      <p class="note">${t('While it is on, our server keeps this device’s notification address, your mountains and the amount. Switch it off and they are deleted.')}</p></div>`;
+      <p class="note">${P().app ? t('While it is on, our server keeps this phone’s notification address, your mountains and their names, the amount, and the app’s language and units. Switch it off and they are deleted. {0} delivers the message and can read it.', P().app === 'ios' ? 'Apple' : 'Google') : t('While it is on, our server keeps this device’s notification address, your mountains and the amount. Switch it off and they are deleted.')}</p></div>`;
   }
 
   function sheet() {

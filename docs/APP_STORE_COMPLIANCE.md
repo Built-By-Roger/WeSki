@@ -367,6 +367,48 @@ under 13, those features stay closed and only the map can be used. To review gro
 Account deletion: More → SkiWithMe Pass → Delete my account.
 ```
 
+## Updating installed apps without a store build (#1033)
+
+Can the apps fetch a newer web part (screens, texts, logic) from us, with no store review? **Small fixes and corrections: yes, on
+our reading. New features: no, they go through a store build first.** Nothing is built. All pages were read on 2027-01-01 in the
+stores' own text. This is Claude's reading, not legal advice.
+
+| Rule | What it says (exact words) | What it means for us |
+| --- | --- | --- |
+| [Apple agreement](https://developer.apple.com/support/terms/apple-developer-program-license-agreement/) 3.3.1(B), updated 2026-10-29 | "Interpreted code may be downloaded to an Application but only so long as such code: (a) does not change the primary purpose of the Application" | Allowed: our web part is interpreted code. It must also not get round iOS security or open a store for other apps |
+| Same agreement, 3.3.1(C) | "an Application may not provide, unlock or enable additional features or functionality through distribution mechanisms other than the App Store" | **The real limit:** no new feature this way without Apple's written approval |
+| [App Review](https://developer.apple.com/app-store/review/guidelines/) 2.5.2, updated 2026-10-16 | Apps may not "download, install, or execute code which introduces or changes features or functionality of the app" | Stricter than 3.3.1(B) if read alone. A reviewer could quote it, so keep to fixes |
+| App Review 4.7 | "software that is not embedded in the binary, specifically HTML5 and JavaScript mini apps and mini games" | On our reading not about us: we would replace our own screens, not offer mini apps |
+| App Review 3.1.1, 3.1.3 | "If you want to unlock features or functionality within your app [...] you must use in-app purchase" | Passes stay with Apple in every update. The looser US rules on links do not change our choice |
+| [Google Play, Device and Network Abuse](https://support.google.com/googleplay/android-developer/answer/16559646?hl=en) | The ban on self-updating "does not apply to code that runs in a virtual machine or an interpreter [...] (such as JavaScript in a webview or browser)" | Allowed for the web part; never for native code. Every other Play rule still applies to what we send |
+| [Google Play, Deceptive Behavior](https://support.google.com/googleplay/android-developer/answer/17006354?hl=en) (Google's key considerations) | "Don't dynamically download and execute code from a remote source that introduces features or functionality not present during the app review." | Same limit as Apple's: no new features |
+| [Google Play, Payments](https://support.google.com/googleplay/android-developer/answer/9858738?hl=en) | "apps may not lead users to a payment method other than Google Play's billing system" (exceptions need enrolment) | Passes stay with Google Play in every update |
+
+**Conditions if we do it**
+- **The website build must never reach the apps:** it contains Paddle's checkout and website prices. Each phone gets its own phone
+  build (#1031 first), and the release stops if a bundle contains Paddle's checkout or is for the other platform.
+- A release with a new feature, permission or plugin goes to the stores first. Someone decides "fix or feature" for each release.
+- Reviewers get the same app as everyone else. Bundles are signed, and the app works with no signal and without any update.
+
+**The two plugins** (read in their published packages and the makers' pages)
+
+| | [Capawesome](https://capawesome.io/docs/sdks/capacitor/live-update) live-update 9.2.0 | [Capgo](https://capgo.app/docs/plugins/updater/self-hosted/getting-started/) capacitor-updater 9.1.9 |
+| --- | --- | --- |
+| Licence; Capacitor 9 (ours: 9.2.1) | MIT; yes | MPL-2.0 (changes to its own files must be shared); yes |
+| Our own hosting | Yes, without their service: our code asks our server, then hands the plugin the address | Yes; its three addresses point to Capgo until changed |
+| Signing | Yes, ordinary signed zip | Yes, through its encrypted bundle format |
+| A bundle that does not start | Returns to the version **inside the store build**; the last good download needs our own code | Returns to the **last good version**, else the one in the store build |
+| What is sent about the phone | Hosted by us: a random number per installation, with the download. Their service: also app, system and bundle versions | Random number, system and app versions, install source; crash and error reports unless switched off |
+| Maker's hosted plan | [$19 a month](https://capawesome.io/pricing), 10,000 active users, then $1 per 1,000 | [$14 a month, or $140 a year](https://capgo.app/pricing/), 2,000 users; $33 a month (paid yearly) for 10,000 |
+
+**Not confirmed:** how a reviewer weighs 2.5.2 against 3.3.1(B), and where a "fix" becomes a "feature" (neither store draws the line);
+the size of a download for skiers; either plugin running in our apps (nothing installed, not tried on a real phone).
+
+**Recommendation, WAITING FOR BOTH OWNERS' YES:** Capawesome's plugin, signed bundles on our own Cloudflare R2, for fixes only. No
+monthly fee: [R2](https://developers.cloudflare.com/r2/pricing/) charges nothing for downloads, and 10 GB and 10 million reads a month are
+free (shared with the maps). It contacts nobody until we ask it to, and we already use this maker. The price is our own work: the
+version check, and the return to the last good download that #1033 asks for. Update `docs/PRIVACY_DATA.md` for the random number.
+
 ## Sources
 
 - [Apple Developer Program License Agreement](https://developer.apple.com/support/terms/apple-developer-program-license-agreement/) (section 3.3.3, Location and Maps)

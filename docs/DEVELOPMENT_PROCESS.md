@@ -27,7 +27,7 @@ reaches the live site, the live site changes only when an owner publishes a rele
    `esc()`, see `tools/escape_rule.mjs`), a syntax check of the Python tools, a dry run of the
    Worker deploy, and a browser smoke test (`npm run smoke`: opens Jay Peak in headless Chrome). Its last part
    (`tests/smoke/server.mjs`) starts the real server on the same machine with the pass needed, and tries in the browser
-   what needs a server: the "pass needed" answers, signing in with a code, directions and a group with a pass, two people
+   what needs a server: what is free and what needs a pass, signing in with a code, directions and a group with a pass, two people
    seeing each other in a group, and the weather figures. It uses a made-up account, weather answers of its own
    (`tests/smoke/server-worker.js`) and an empty store, sends no email and needs no Cloudflare login. Build first
    (`VITE_TEST_TOOLS=1 npm run build:assets`), then run it alone with `node tests/smoke/server.mjs`. Run `npm run lint` and
@@ -133,11 +133,29 @@ right tag: a tag left behind can count as the newest version, and "Waiting for r
    but only if no newer release has been published since: it would put this older version over the newer one.
 2. Open https://skiwithme.builtbyroger.app, close it and open it again, and look at what changed.
 3. "iPhone beta" and "Android beta" are green. They run on their own: one can fail while the website is fine.
-4. **"iPhone beta" found no Mac?** Its job "build" stays "queued", or fails after about 15 minutes with "The job was not
-   acquired by Runner": GitHub had no free `xcode-27` Mac, and nothing was built (#1048). Cancel the run if it is still
-   waiting, because the next one waits behind it. Then Actions → iPhone beta → Run workflow → under "Use workflow from" open
-   **Tags** and choose this release → set the Mac to `macos-26` → Run workflow. It goes to TestFlight as the release's own build
-   would. This spare builds with an older iOS SDK: see "The Mac that builds the iPhone app" in `docs/STORE_RELEASE.md`.
+4. **"iPhone beta" found no Mac?** Nothing to do at first. When GitHub has no free `xcode-27` Mac, the job "build" gives up after
+   about 15 minutes. That run stays red, and its job "check-mac" starts a second run on the spare Mac, `macos-26-intel` (#1076).
+   The second run is called "iPhone beta on the spare Mac, for run …" in the list. **When that one is green, testers have the app.**
+   The summary page of a run says which Mac built it.
+   - **Only a build that never started goes to the spare.** One that started and failed, ran out of time or was cancelled is
+     not tried again, because it may already have sent the app to TestFlight.
+   - **To stop it:** cancel the run that is going. Once the second run is there, cancel that one. A run cancelled in the seconds
+     while "check-mac" is working can still start the second run: look at the list, and cancel that one too.
+   - **"Re-run failed jobs" on the first, red run:** not needed. If a Mac is free by then, "build" sees that the spare has this
+     build and stops ("Already on the spare Mac"). Go on in the second run; if its build is green and only "distribute" failed,
+     "Re-run failed jobs" there is right and does not build again.
+   - **"No free Mac" in red, in the second run:** the spare was not free either. Nothing was built. Press "Re-run failed jobs"
+     on the second run later.
+   - **"The spare Mac was not started" in red:** the message says why, for example that `main` has moved on since. If "build"
+     never started and the list shows no run on the spare Mac, go to Actions → iPhone beta → Run workflow → under "Use workflow
+     from" open **Tags** and choose this release → set the Mac to `macos-26-intel` → Run workflow. Leave "the run that found no
+     Mac" empty. It goes to TestFlight as the release's own build would.
+   - **Three runs at the same time:** only one build can wait while another is being made, and a third takes its place. The job
+     that lost its place says "Canceling since a higher priority waiting request exists". Nothing was built in it. Once the
+     other runs are done, press "Re-run failed jobs" on its run if you still need that build; the newest release matters most.
+     So start no "iPhone beta" by hand while two runs are going.
+   - The spare is an older kind of Mac with an older iOS SDK: see "The Mac that builds the iPhone app" in `docs/STORE_RELEASE.md`.
+   - Not seen yet in a real shortage: "check-mac" starting the second run by itself.
 
 **Good to know:**
 
@@ -234,7 +252,7 @@ needed. When one is merged it is part of `main`, and after the merge the others 
   "test-site" until it is merged (the test site then keeps its previous version).
 
 It holds the newest `main` and the features being tried, so it is ahead of the live site until the next release: a mountain that is merged but not
-released shows there. Weather (`/api/weather`) and history (`/api/history/<id>`) run the test site's own code since #555,
+released shows there. Weather (`/api/weather`), history (`/api/history/<id>`) and the avalanche level (`/api/avalanche/<id>`) run the test site's own code since #555,
 with no stores (so no recording, and no MeteoSwiss ranges there), the second models from R2 `preview/forecast/models/` and
 the SNODAS snow estimate from `preview/forecast/snow/` (#562).
 Still passed on to the live site, read-only: forecasts and resort status, so a change to that server code, and the resort
@@ -243,6 +261,8 @@ and reports, and App Store or Google Play purchases.
 
 **Good to know:**
 
+- A group can be created there without signing in, until someone taps "Sign out" on the pass screen: then that phone is
+  without the tester pass for a day.
 - Accounts, groups and passes made there stay for the next branch. A branch that changes the stores' tables or adds a
   `migrations` step leaves them changed: only put it there shortly before merging it, and undo nothing by hand.
 - A failed job "test-site" in a Deploy run means the test site may still show older code. The live site is not affected.
@@ -266,6 +286,7 @@ put one in a chat or an issue.
 6. Sign in with Apple and Google (#625): `APPLE_SIGNIN_KEY` and, optionally, `BREVO_API_KEY` (steps and the ids in
    `docs/SIGN_IN_SETUP.md`). Only a confirmed email on `TEST_EMAILS` gets in that way; to try Hide My Email and "Link an
    existing account", add that Apple forwarding address (Apple Account → Sign in with Apple → SkiWithMe) to the list.
+7. Strava (#1056, optional): `STRAVA_CLIENT_ID` and `STRAVA_CLIENT_SECRET` (steps in `docs/STRAVA_AND_HEALTH.md`).
 
 With a live Paddle token or API key the test site offers no checkout at all (`tools/preview/testsite.js`), and
 `tests/testsite.test.js` fails if its settings point at a live store or at the live Paddle account.

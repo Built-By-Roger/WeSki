@@ -40,11 +40,26 @@ number to edit, except on an urgent fix branched from `v.1.3.0` (below). The bui
 
 ## The Mac that builds the iPhone app
 
-A release builds on GitHub's `xcode-27` Mac, which has the iOS 27 SDK. When none is free, a run by hand can choose `macos-26`
-instead (#1048; steps under "Publishing a release" in `docs/DEVELOPMENT_PROCESS.md`). **From April 2027 Apple only accepts uploads
-built with the iOS 27 SDK (#453)**, so from then on `macos-26` is no use for TestFlight or the App Store, unless GitHub has put
-that SDK on it by then: the step "Launch on iPhone Simulator" prints the Xcode version. The larger Macs (`-large`, `-xlarge`)
-cost money and are not offered.
+A release builds on GitHub's `xcode-27` Mac, which has the iOS 27 SDK (Apple's building kit for that iOS version). When none is
+free, a second run starts by itself on a spare, `macos-26-intel` (#1076; what you see then is under "Publishing a release" in
+`docs/DEVELOPMENT_PROCESS.md`). A run by hand can also choose `macos-26` or `macos-26-intel` from the start (#1048).
+
+**Why an Intel Mac:** `xcode-27` and `macos-26` both have Apple's own chip, and GitHub runs short of those together: on 2026-12-30
+one run got no `xcode-27` and the next no `macos-26`. The Intel Macs are a separate stock, also free for us. The app that comes out is the same kind of iPhone app.
+There is a report of `macos-26-intel` freezing in about 1 to 2 of 100 jobs
+([runner-images #15596](https://github.com/actions/runner-images/issues/15596)). A frozen build fails and is not tried again. It can hold up
+the next build for up to an hour before GitHub stops it: cancel the run by hand when nothing moves for a long time.
+
+On `macos-26-intel` the test launch on the iPhone Simulator is skipped, because it is too slow there (still running after 18
+minutes, against 8 to 14 on `xcode-27`). So the first install from TestFlight is the first time that build is opened.
+
+**From April 2027 Apple only accepts uploads built with the iOS 27 SDK (#453).** Before then, either GitHub has put that SDK on
+`macos-26-intel` (the step "Build for iPhone" prints the Xcode version), or the spare must go: it would build the app
+and Apple would refuse it. Expect the second: GitHub has Xcode 27 only on Macs with Apple's chip (2026-12-30), and
+[has said](https://github.blog/changelog/2025-09-19-github-actions-macos-13-runner-image-is-closing-down/) that its Intel Macs end
+in autumn 2027. The same limit holds for `macos-26` in a run by hand. The spare is set in `tools/ios_mac.mjs` (`SPARE`), which the job "check-mac" in
+`.github/workflows/ios-beta.yml` runs; the choice for a run by hand is in that file too. The larger Macs (`-large`, `-xlarge`) cost money
+and are not used.
 
 ## What's New text (both stores)
 
@@ -54,17 +69,17 @@ the stores last showed to the public, not since the last tag. The first store ve
 v1.2.2. After each store release, write here which build went out, and start the next notes from it. Apple allows 4,000
 characters; Google allows 500 per language, so Google gets a shorter list.
 
-### Version 1.4.0 (draft of 2026-12-30, for the owners to read)
+### Version 1.4.0 (draft of 2027-01-01, for the owners to read)
 
 Everything new since release `v.1.3.0` (whose apps are numbered 1.2.3). **Check first which version each store shows to the
 public.** If it is older than 1.2.3, add what `v.1.3.0` brought: "Sign in with Apple or Google" and "Parents can add a child under 13
-to their own family group". The lines marked `[#...]` belong to pull requests that were not merged when this was written: take the
-mark off when that one is in the release, else delete the line. No prices here: the stores show their own.
+to their own family group". No prices here: the stores show their own.
 
 Apple:
 
 ```
 FREE FOR EVERYONE NOW
+• Directions on the screen, anywhere on the mountain
 • Create a group (you only need an account)
 • Open all your saved ski days, with stats and replays
 • 6-day ski forecast for any mountain, one at a time
@@ -78,37 +93,39 @@ SNOW AND WEATHER
 YOUR SKI DAYS
 • 28 badges, worked out on your phone. None for speed
 • A picture of your day to share
-• [#1036] A short video of your day on the 3D mountain
+• A short video of your day on the 3D mountain
 • Bring in ski days from other apps and watches (GPX), and export yours
 
 WITH FRIENDS
 • Invite your crew with a link
 • 18 or over? Compare vertical, runs and ski days in your group, if you choose to show yours
 • The Crew Season Pass now covers 6 people
+• Costumes now need your own pass, in a group too
 
 ON THE MOUNTAIN
-• Lift and run status at about 290 mountains, where the resort reports it
-• [#1034] Tap a run to see its steepest part, the direction it faces and its hours in the sun
-• [#1046] A more natural winter landscape on the 3D map
+• With a pass: spoken directions
+• Lift and run status at about 285 mountains, where the resort reports it
+• Tap a run to see its steepest part, the direction it faces and its hours in the sun
+• A more natural winter landscape on the 3D map
 • Directions warn about steep walks, and take you down on skis where there is a way at your level
 • Ratings checked at more than 900 mountains, more ski patrol numbers, and many map corrections
 ```
 
-Google (500 characters at most; this is 484):
+Google (500 characters at most; this is 474):
 
 ```
-• Free now: create groups, open all saved ski days, 6-day forecast for any mountain
+• Free now: directions, groups, all saved ski days, 6-day forecast
 • Weather layers on the 3D map
-• With a pass: 15-day forecast (later days estimated), powder alerts in the app
+• With a pass: spoken directions, 15-day forecast (later days estimated), powder alerts
 • Badges and a picture of your day
 • Import and export ski days (GPX)
 • Invite friends with a link; compare totals (18+)
 • Crew Season Pass covers 6 people
-• Lift and run status at about 290 mountains, where reported
+• Lift and run status at about 285 mountains, where reported
 • Clearer directions, ratings checked at 900+ mountains, many map fixes
 ```
 
-Where the numbers come from (2026-12-29): 290 = 274 mountains in `worker/liftradar-ids.json` and 16 on the resort feed (#1035; on
+Where the numbers come from (2027-01-01): 285 = 270 mountains in `worker/liftradar-ids.json` and 16 on the resort feed (#1035; on
 that day 21 of the 274 had no report); more than 900 = 925 entries with `checked` in `public/data/index.json`; 28 = `BADGES` in
 `src/badges.js`. Count again before pasting.
 
@@ -204,7 +221,7 @@ THE MOUNTAIN IN 3D
 SKI WITH YOUR CREW
 • Create a group and share a short code
 • See everyone live on the map
-• Set a meeting point and get directions to it, or to a friend, while the group's creator has a pass
+• Set a meeting point and get directions to it, or to a friend
 • Dress your rider: costumes, hats, goggles and colours your friends see on the map
 
 DIRECTIONS THAT FIT YOU
@@ -226,7 +243,7 @@ SAFETY
 • SkiWithMe is a guide. Always follow the resort's signs, closures and ski patrol.
 
 FREE AND PASS
-The map, your position, groups, all your saved ski days with replays, a 6-day ski forecast for any mountain, the weather and the emergency button are free, and so are directions to your group's meeting point and friends while the group's creator has a pass. A SkiWithMe Pass adds directions anywhere on the mountain, the full forecast and offline downloads: Day, Week, Season or Crew Season (six people). Season and Crew Season renew every year until cancelled.
+The map, your position, groups, all your saved ski days with replays, a 6-day ski forecast for any mountain, the weather, directions anywhere on the mountain and the emergency button are free. A SkiWithMe Pass adds spoken directions, costumes, the full forecast and offline downloads: Day, Week, Season or Crew Season (six people). Season and Crew Season renew every year until cancelled.
 
 Terms: https://skiwithme.builtbyroger.app/legal/terms
 Privacy: https://skiwithme.builtbyroger.app/legal/privacy
@@ -296,6 +313,44 @@ It was made in a desktop browser at phone size, not on a phone.
 
 To record here: who made the track, with what tool or service, and the licence that allows use in the App Store preview and on YouTube.
 
+## Apple Watch (from release 1.4.0)
+
+Release 1.4.0 is the first whose iPhone app carries the watch app. It has no listing or review of its own: it is part of the
+iPhone app. Nobody has recorded a try on a real Apple Watch yet, so try the TestFlight build on one before sending it in. To leave the watch out of a
+release, see "The watch in TestFlight and in releases" in `docs/WATCH_PLAN.md`.
+
+**Pictures.** App Store Connect requires watch screenshots for an app with a watch app. Ours are **416 × 496**, the size of Apple Watch
+Series 10, 11 and 12 ([Apple's list](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/),
+checked 2027-01-01). Use the same size in every language of the listing.
+
+1. GitHub → Actions → **Apple Watch build** → the newest green run on the version being released (or Run workflow) → download
+   "SkiWithMe-watch-app-store" and unzip it.
+2. Upload these to the Apple Watch slot, in this order: `1-map`, `4-find-friend`, `11-map-with-directions`, `8-on-a-lift`, `12-today`.
+   Leave out `14-emergency`: its patrol number is made up.
+
+They are the watch app's own screens on the real map of Jay Peak, taken on a simulated watch. The friends (Anna, Ben, Cleo, Dan) and
+the day's numbers are made up. Look at every picture before uploading it.
+
+**Listing text.** Add to the description, after "YOUR SKI DAY":
+
+```
+ON YOUR APPLE WATCH
+• The mountain, your friends and your next turn on your wrist, sent from your iPhone
+• See today's numbers and reach the emergency numbers without taking out your phone
+```
+
+Say nothing about battery life, or about skiing without the phone: the first was never measured, the second is not built. Starting
+the ski day from the watch is left out too: a mountain has to be open on the phone, and it is not known whether Start works with the
+phone put away. It may come back after the try on a real watch (#1066).
+
+**Review note.** Add to the notes under "Apple: steps", step 5:
+
+```
+Apple Watch: the watch app is a companion to the iPhone app and needs it. It shows a small map of the mountain, friends in the group, the day's numbers, directions and emergency numbers, all sent from the iPhone. It has no sign-in or purchases of its own, and the watch app itself asks for no permissions.
+Notifications: when directions start and a paired watch has SkiWithMe, the iPhone asks once to send notifications. They are for a tap on the wrist before each turn while the iPhone is locked. If the skier says no, directions work without them.
+To see it without being at a ski resort: install SkiWithMe on the iPhone and its paired watch, open any mountain on the iPhone, for example Stowe, and keep it open. Then open SkiWithMe on the watch: it shows that mountain's map. Swipe up on the bar at the bottom, or tap the mountain's name in it, for the menu with Friends, Today, Directions and Emergency. Your own position appears on the map only at the resort.
+```
+
 ## What both stores ask about data
 
 The same facts, in each store's words. Checked against the code of iPhone build 721 on 2026-12-11 (issue #329); the
@@ -327,6 +382,10 @@ website change nothing here; the answers change only once they are switched on i
 own code to our own server. `ios-beta/PrivacyInfo.xcprivacy` (the
 app's privacy manifest) says the same: change both together.
 
+**Strava (#1056), only once it is switched on** (`docs/STRAVA_AND_HEALTH.md`): Apple, tick Fitness (linked, App Functionality, no
+tracking) and add it to `ios-beta/PrivacyInfo.xcprivacy` and its test; Google, Health and fitness → Physical activity, collected, processed
+ephemerally, optional; sending it on to Strava is a transfer the user starts. **Apple Health** changes no answer: it stays on the phone.
+
 Phone backups (`docs/PRIVACY_DATA.md`, "Phone backups") are the skier's own iCloud or Google backup and are not data we collect: no answer changes for them.
 
 **Google Play Data safety** uses the same facts: collected are Location → Precise location (App functionality, Analytics),
@@ -343,6 +402,12 @@ Shared with third parties: none (a position shown to the group the skier chose t
 is a transfer the user starts and expects, which Google does not count as sharing). Optional for the user: Name, Location
 (only with a group, a report or map help) and Other user-generated content. Crash logs are not optional (there is no
 switch for the error notes).
+
+**When notifications are switched on** (#1057, `docs/POWDER_ALERTS.md`; not before): Apple: Device ID becomes **Linked: Yes** (the
+notification address is kept with the signed-in device), still App Functionality, no tracking; Other Data Types also covers the picked mountains and the
+amount of snow. Change `NSPrivacyCollectedDataTypeLinked` of DeviceID in `ios-beta/PrivacyInfo.xcprivacy` to true in the same
+release. Google: Device or other IDs and Other actions also cover it (optional); Apple and Google deliver as our service providers,
+so "shared" stays none. "No push SDK" above then no longer holds for Android (Firebase Cloud Messaging, without Analytics).
 
 - **Tracking (Apple) / data shared with third parties for advertising (Google):** No. No ads, nothing sold.
 - **Encrypted in transit:** Yes. **Can people ask for deletion:** Yes: in the app (More → account → Delete my account)
@@ -414,6 +479,12 @@ Purchases: the SkiWithMe Pass (Day, Week, Season, Crew Season) is sold with In-A
    "Environments: Read and write"), then Actions → "Android upload key (one time)" → Run workflow. Afterwards the token can be deleted.
 3. **Get the Play Store file:** Actions → "Android beta" → Run workflow → when it finishes, download "SkiWithMe-android"
    and unzip it: `SkiWithMe-play.aab` is the file for Google.
+   The file is shrunk by R8 (#1090): Google Play asks for it from February 15, 2027 of apps with more than 10 MB of code
+   (ours had 11.4 MB, about 2.6 MB shrunk). `ios-beta/check_dex.py` stops a build with less than Google's 25% optimized, shrunk
+   and obfuscated. The emulated phone starts the shrunk app too, signed with the test key, and `ios-beta/plugin_test.mjs`
+   compares every native plugin's answers with the unshrunk one's: add a new plugin to its list. Buying, signing in and
+   the share sheet need a person, so try those from Internal testing. `SkiWithMe-mapping.txt` in the same download turns the names
+   in a crash report back; Google gets it inside the `.aab`.
 4. **Internal testing:** Play Console → Testing → Internal testing → Create new release → let Google manage the app
    signing key (the default) → upload the `.aab` → add testers' Google emails → share the opt-in link and install from
    the Play Store on an Android phone. Internal testing needs no review.
@@ -452,32 +523,31 @@ Purchases: the SkiWithMe Pass (Day, Week, Season, Crew Season) is sold with In-A
 9. **Production:** create the release from the tested file and send it for review. A new account's first review usually
    takes several days.
 
-## Invite links that open the apps (#1027, not built)
+## Invite links that open the apps (#1089)
 
-An invite link (`https://skiwithme.builtbyroger.app/join#<CODE>`) opens the website today, also on a phone with the app.
-For the installed app to open instead, Apple and Google each read a file on our site that names the app. Those files need
-values only the owners can read, so do this first:
+An invite link (`https://skiwithme.builtbyroger.app/join#<CODE>`) opens the installed app on the "Join a group" box with the
+code filled in; without the app it opens the website. Built 2026-12-31. **Not tried on a real phone.**
 
-1. **Apple Team ID:** developer.apple.com → Account → Membership details → Team ID (10 characters; not a secret).
-2. **Apple, the app's id:** Certificates, Identifiers & Profiles → Identifiers → `app.builtbyroger.skiwithme` → tick
-   **Associated Domains** → Save. Then Profiles → the app's App Store profile → Edit → Save → download it, and replace the
-   profile that the iPhone build uses (the same GitHub secret in the `production` environment as before).
-3. **Google's signing fingerprint:** Play Console → SkiWithMe → the app signing page → "App signing key certificate" → copy
-   the **SHA-256** fingerprint (not a secret; not the upload key's).
-4. Put the Team ID and the fingerprint in a GitHub issue, and say that step 2 is done.
+**Still to do by the owner, for the iPhone:** Apple Developer → Certificates, Identifiers & Profiles → Identifiers →
+`app.builtbyroger.skiwithme` → tick **Associated Domains** → Save. Then Profiles → the app's App Store profile → Edit → Save →
+download it, and put it, as base64, in the secret `IOS_PROFILE_BASE64` in the GitHub environment `production`. Until then the iPhone
+build prints a warning, leaves this out, and the link opens the website as before. Android needs nothing more.
 
-Then a session builds the rest:
-- `/.well-known/apple-app-site-association` (served as `application/json`, no redirect; app id `<Team ID>.app.builtbyroger.skiwithme`,
-  only the path `/join`) and `/.well-known/assetlinks.json` (package `app.builtbyroger.skiwithme` with the fingerprint).
-  Today both addresses answer with the app's own page.
-- `com.apple.developer.associated-domains` = `applinks:skiwithme.builtbyroger.app` in `ios-beta/configure.py` (the signing
-  step drops it while the profile lacks it), and an `autoVerify` intent filter for `https`, that host and `/join` in
-  `ios-beta/configure_android.py`.
-- The app reading the link it was opened with: `ios-beta/` has no plugin for that yet (`@capacitor/app`, its `appUrlOpen`
-  event and `getLaunchUrl`), handing the code to the same join box, also while the app is already open. The app
-  must refuse a link to another group on a child's phone in a parent's group, as the website does (`startJoinAsk` in
-  `src/main.js`): on such a phone the app, not the browser, knows about the family group.
-- A try on a real iPhone and Android phone, from Messages and from a chat app.
+**What is built:**
+- **The site's two files**, in `public/.well-known/`: `apple-app-site-association` (Apple Team ID `7AL3D49RJ5`, only the path
+  `/join`; its name has no ending, so `public/_headers` gives its type) and `assetlinks.json` (the SHA-256 fingerprint of the
+  **app signing key** in Play Console, not the upload key's). Neither value is a secret. They are live from the next release.
+  Apple and Google read them when the app is installed or updated: publish the release first, then hand out the apps.
+- **iPhone:** Associated Domains in `ios-beta/configure.py`. **Android:** a verified (`autoVerify`) link filter for `/join` only in
+  `ios-beta/configure_android.py`. An app signed with another key (a build put on a phone by hand) is not verified, and
+  the link opens the website there.
+- **The app** reads the link that started it and links tapped while it is open (`@capacitor/app`, `phoneLinks` in
+  `ios-beta/native.js`). What the box does: "The invite link" in `docs/APP_SCREENS.md`. That plugin would also take over
+  Android's Back button; `disableBackButtonHandler` in `ios-beta/capacitor.config.json` keeps Back as it was.
+
+**After the release, check:** `https://skiwithme.builtbyroger.app/.well-known/apple-app-site-association` answers with
+`application/json`, not the app's page. Then try a link from Messages and from a chat app on a real iPhone and a real Android
+phone, with the app closed and with it open. Some chat apps open links in their own browser; the website opens there.
 
 ## Not done yet (2026-12-01)
 

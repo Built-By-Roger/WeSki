@@ -9,21 +9,25 @@ and the pass screen says "free during the preview".
 Changed by both owners on 2026-12-29 (issue #1012): creating groups, every saved ski day and a 6-day forecast became free.
 Before that (owner, 2026-11-23, #115) they were behind the pass.
 
+Changed by the owner on 2026-12-31: directions became free for everyone, anywhere on the mountain and without an account;
+the pass keeps their voice. Costumes need the skier's own pass always; before, everyone in a group could wear one.
+
 | Free (everyone; an account only where it says so) | SkiWithMe Pass |
 | --- | --- |
-| 3D map of every mountain; the map you open stays on the phone that day, even with no signal | Turn-by-turn and spoken directions anywhere on the mountain |
+| 3D map of every mountain; the map you open stays on the phone that day, even with no signal | Spoken directions anywhere on the mountain. Without a pass of your own: in a group whose creator has one, to a friend and to the meeting point |
+| Directions to any run, lift, place, pin, friend or meeting point: the route, the steps, distance and time, every warning on the screen, rerouting | |
 | Your position and the run you are on | The full Forecast: all your mountains in one calendar, the days up to the 15th (estimated scores after the week), sorting by day |
 | Search, legend, mountain weather (the weather sheet: now, today and 7 days) | "Download for offline": whole mountains stored ahead of time, list with sizes, delete |
-| Ski forecast: 6 days (today and the next 5) for any mountain, one after another through the search | Costumes any time (free for everyone while in a group) |
+| Ski forecast: 6 days (today and the next 5) for any mountain, one after another through the search | Costumes, hats, eyes and back items for your rider ("No goggles" is free), in a group too |
 | Creating a group (needs an account, no pass), joining one (no account), sharing locations | |
-| Group meeting points; directions to a meeting point or to a friend in the group while the group's creator has a pass | Powder alerts: a line about fresh snow when the app is opened, and where the browser and the server can do it a message the evening before; the pass screen says only what works where it is shown (`docs/POWDER_ALERTS.md`) |
+| Group meeting points | Powder alerts: a line about fresh snow when the app is opened, and where the browser and the server can do it a message the evening before; the pass screen says only what works where it is shown (`docs/POWDER_ALERTS.md`) |
 | Tracking and saving every ski day (automatic), with all stats and replays | |
 | Emergency (SOS) sheet, offline | |
+| Official avalanche danger level where we may show it, and the link to a resort's webcams (#1055) | |
 | Report a map mistake, map help | |
 
 Why this split: the free map, groups and saved days are what people tell friends about, and the closest competitor gives
-friends and saved days away. Directions, offline maps and the full forecast are what a skier pays for. Directions need our
-server, so they can be enforced.
+friends and saved days away. The voice, offline maps and planning a trip are what a skier pays for.
 
 How each gate behaves without a pass (rules in `src/passrules.js`, tested in `tests/passrules.test.js`):
 - **Forecast** (`src/forecast/ui.js` `sheetTaste`, `paidAction`): one mountain at a time (the one chosen with "Change
@@ -33,6 +37,17 @@ How each gate behaves without a pass (rules in `src/passrules.js`, tested in `te
   days (Swiss ones up to 9), so "the later days" are usually one day.
 - **Groups** (`create-group` in `src/main.js`, `createGroup` in `worker/index.js`): no pass, but an account. Signed out,
   the pass screen opens at its sign-in card (`askAccount`) and comes back to the Group panel after signing in.
+- **Directions** (`needRouter`, `startNav` in `src/main.js`): no gate, in or out of a group.
+- **Voice** (`voiceOpen` in `src/passrules.js`; `voiceOn`, `switchVoice`, `askGroupVoice` in `src/main.js`): directions start
+  silently, with no pop-up. The voice button in the directions banner and the switch in More and Route preferences carry
+  the Pass badge and open `upsell('voice')`. The switch a skier left on is kept, and speaks again when a pass comes.
+  On the way to a friend or the meeting point a phone without a pass asks the server once, as the directions start (and
+  again when the voice button is tapped), whether the group's creator has a pass; with no answer the voice stays off.
+  Everything the voice warns about is on the screen for everyone: terrain above the limit, no way on, steep walks (in
+  the list of steps), rerouting. A screen reader still reads the steps and the warnings aloud.
+- **Costumes** (`shownLook` in `src/look.js`, `myAvatar`, `sentProfile`, `lookChanged` in `src/main.js`): without a pass the
+  basic rider shows, on the phone and to the group. The saved costume is kept and comes back, for the group too, as soon
+  as a pass does.
 - **Saved days:** no gate. Every day, its stats and its replay open for everyone.
 - **Offline maps** (`downloadMountain`, `tidyMaps`, `offlineBlock`, `offlineListCard` in `src/main.js`): the service
   worker keeps every map file it loads, as before. A saved file opens from the phone; at most every six hours
@@ -44,7 +59,7 @@ How each gate behaves without a pass (rules in `src/passrules.js`, tested in `te
   while offline, on a failed request, or while "Simulate free tier" is on), map files of mountains opened on an
   earlier day are deleted from the `weski-map` cache; the map opened today is never touched. "Download for offline"
   (in the start screen's mountain card and in More) needs a pass and stores the app, `resort.json`, both terrain
-  grids, the tree-cover file and, with a pass, `graph.json` (a 402 is skipped, not an error). More lists the downloaded
+  grids, the tree-cover file and `graph.json`. More lists the downloaded
   mountains (`prefs offlineMaps`, size, date, Delete) and the storage the site uses (`navigator.storage.estimate`).
   The SOS numbers are bundled in the app, so they work offline for everyone.
 
@@ -66,7 +81,7 @@ written (`trialEmail` in `worker/accounts.js`: `name+anything@x` counts as `name
 `TRIAL_GONE_DAYS`, 2 years). There is no limit per network (owner, 2026-12-18): people sharing a lodge's Wi-Fi or a
 home connection each get their own free day. Someone making new email addresses can get more free days, each on a new
 account without the others' ski history; the owner accepted that. Throwaway email domains are not blocked. The terms
-(section 5) say the same since 2026-12-30: one free day per email address, no limit per network.
+(section 5) say the same since 2027-01-01: one free day per email address, no limit per network.
 
 \* Passes add up (owner, 2026-11-24): a Day or Week Pass bought while one of the account's Day or Week Passes runs starts
 when that one ends (`applyPurchase` in `worker/stores.js`), and the pass sheet says when. While a yearly pass is on (own
@@ -87,8 +102,8 @@ friends, unlimited saved days and weather are free. Slopes Plus is $34.99 a year
 or $49.99 a year (from a competitor's comparison page, 2026-11-12). Where we stand, against those figures (not checked
 again since): Season $15.99 is 54% under Slopes Plus and 68% under Ski Tracks' year; Crew $29.99 for 6 is half of
 Slopes' family plan (also up to 6); Day $1.99 is half of Slopes' day pass and Week $3.99 is 67% under its 7 day passes.
-Like Slopes, friends and saved days are free here; unlike Slopes, so are our 3D map and replays. Directions and the
-ski-score forecast have no Slopes equivalent.
+Like Slopes, friends and saved days are free here; unlike Slopes, so are our 3D map and replays. Directions (free
+since 2026-12-31) and the ski-score forecast have no Slopes equivalent.
 
 Paddle takes 5% + 50 cents: about 30% of a $1.99 sale, 18% of $3.99, 8% of $15.99 and 7% of $29.99, and it asks for
 custom terms on prices under $10, so confirm with Paddle before launch.
@@ -123,25 +138,20 @@ when the terms change), after 365 days, or when the record is missing. Signed-in
 ## How the pass is enforced (and what cannot be)
 
 - **Server-enforced (cannot be bypassed by editing the app):**
-  - Directions data. The build moves each resort's routing graph out of `resort.json` into `graph.json`
-    (`vite.config.js`). The Worker returns 402 for `/data/<id>/graph.json` unless the request carries a session cookie
-    of an account with an active pass. Without the graph the phone cannot compute routes.
   - Creating groups needs no pass (since 2026-12-29) but still an account (`POST /api/groups` returns 401 signed out):
-    the limits below are counted per account, and the account's pass decides whether the group has directions. An account can have 3 groups going that it created
+    the limits below are counted per account, and the account's pass decides whether the group has the voice. An account can have 3 groups going that it created
     (`GROUPS_PER_ACCOUNT`; a 4th gets 409) and create 10 a day (`GROUPS_PER_DAY`; 429); one network can create 60 an hour
     (429). A group that ends gives its place back by a message to `Accounts`; before refusing a 4th, the server also
     asks the three groups themselves, so a lost message never keeps a place (the room also sends it again every hour). A group with nobody in it for 10 minutes
     (members away for 3 hours do not count) is ended then. The app says "You have made several groups already" for both.
-  - Exception: `graph.json` with the headers `x-group: <group code>` and `x-member: <member id>` (since #228; before,
-    `?g=<code>&m=<id>` in the address, which logs can record and which is still read for phones not yet updated) is served when that member id is in that group and the group
-    is on that mountain (`GroupRoom.isMember`), so free members get directions to meeting points and friends while the
-    group's creator has a pass. The group stores when
+  - Does a group's creator have a pass? `GET /api/groups/voice/<mountain>` with the headers `x-group: <group code>` and
+    `x-member: <member id>` (not in the address, which logs can record) answers `{voice: true}` when that member id is in
+    that group, the group is on that mountain and its creator has a pass (`GroupRoom.isMember`). The group stores when
     the pass ends and asks `Accounts` again then, and at least once a day (`PASS_CHECK_MS`), so a renewal, an upgrade,
-    a refund or a deleted account counts. Once the creator has no pass, members get the same 402 as outside a group, and the
-    pass pop-up says why; the group, positions and meeting points go on, and directions return if the pass is renewed. Owner
-    accounts have no end; a free day counts as a pass. A group with no record of its creator's pass has directions for 7 days from its
-    first request (`OLD_GROUP_PASS_MS`). The phone allows only those routes (`needRouter('group')`); directions
-    to places and pins with that copy are a phone-only gate, and leaving the group drops the copy.
+    a refund or a deleted account counts. Once the creator has no pass, members' directions
+    go on without the voice, which returns if the pass is renewed. Owner
+    accounts have no end; a free day counts as a pass. A group with no record of its creator's pass has the voice for 7 days from its
+    first request (`OLD_GROUP_PASS_MS`).
   - The pass itself: only Paddle's signed webhook (`/api/paddle/webhook`, HMAC-SHA256 over `ts:body`, 5-minute replay
     window, each event applied once) creates purchases. The phone never tells the server it has paid.
   - Paddle's messages can arrive out of order and are sent again after a failure (#208). Each purchase row keeps the
@@ -153,18 +163,19 @@ when the terms change), after 365 days, or when the record is missing. Signed-in
     before its purchase is remembered, so the purchase is recorded as refunded. Subscriptions are not ended by an
     adjustment; cancelling one in Paddle sends `subscription.canceled`, which ends it. A reversed chargeback does not give the pass back
     by itself; an owner can grant it again (for example through `COMP_EMAILS` or a new purchase).
-- **Phone-only (soft):** the full Forecast (weather and scores come from free
+- **Free, nothing to enforce:** directions data. The build still moves each resort's routing graph out of `resort.json` into
+  `graph.json` (`vite.config.js`), and the Worker serves it to everyone. App versions from before 2026-12-31 ask for it as
+  before and get it; they still show their own pass pop-up for directions until they are updated.
+- **Phone-only (soft):** the voice (the phone's own speech), costumes, the full Forecast (weather and scores come from free
   sources through our server, and the weather sheet stays free anyway), and the "Download for offline" button. The
   data is already on the phone or public; a determined person could edit the app to get round them. That is acceptable:
   the paid value is the convenience. Removing yesterday's maps happens only once the
   server has answered, so a phone that stays offline keeps what it has until it is next online.
-- **Honest limits:** someone with a pass can save `graph.json` and pass it on, or keep using a downloaded copy offline
-  after the pass ends (the service worker asks the server first and deletes the copy on a 402, but cannot stop a copy
-  made by hand). OpenStreetMap's licence (ODbL) also means the derived map database must be offered on request
+- **Honest limits:** OpenStreetMap's licence (ODbL) also means the derived map database must be offered on request
   (`/legal/credits.html` says so). The paid value is the working, checked, up-to-date service, not secret data.
 
 The phone side is `src/account.js` and the `pass` sheet in `src/main.js`. `public/sw.js` fetches `graph.json` from the
-network first and drops its copy on a 402. Accounts live in the Durable Object `Accounts` (one, SQLite); reports and map-help counts in
+network first and uses its copy only with no signal. Accounts live in the Durable Object `Accounts` (one, SQLite); reports and map-help counts in
 `ResortLog` (one per resort), both in `worker/stores.js` (migration tag v2).
 
 Sign-in: email with a 6-digit code (also a link, for browsers). The code is needed because on iPhone a link in an

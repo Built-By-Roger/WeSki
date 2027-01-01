@@ -9,7 +9,7 @@
 // apps that take videos ask for. A browser's own recorder writes neither.
 import { t } from './i18n.js';
 import { esc } from './safetext.js';
-import { FONT, sharePicture, trackParts, viewOf, wrap } from './daypic.js';
+import { FONT, creditFit, sharePicture, trackParts, viewOf, wrap } from './daypic.js';
 
 export const W = 720, H = 1280, FPS = 30;
 const INTRO = 2, OUTRO = 3;         // seconds before the first run and after the last
@@ -150,29 +150,29 @@ export function mp4(samples, avcC, seconds) {
 const ease = (k) => 1 - (1 - Math.min(1, Math.max(0, k))) ** 3;
 
 /** The camera over the day's track: from the valley, looking up the mountain, far enough back to keep all of it in the free part of the picture. */
-function cameraFor(map, parts) {
+export function cameraFor(map, parts, { w = W, h = H, mid: midY = MID_Y, half = HALF_Y, swing = SWING } = {}) {
   const cam = map.cam3.clone(), pts = parts.flatMap((p) => p.pts.map(([x, y]) => map.world(x, y)));
-  cam.aspect = W / H; cam.setViewOffset(W, H, 0, H / 2 - MID_Y, W, H);
+  cam.aspect = w / h; cam.setViewOffset(w, h, 0, h / 2 - midY, w, h);
   const mid = pts[0].clone(), lo = pts[0].clone(), hi = pts[0].clone();
   for (const p of pts) { lo.min(p); hi.max(p); }
   mid.addVectors(lo, hi).multiplyScalar(0.5);
   const [ux, uy] = viewOf(parts, { x: 0, y: 0, w: 1, h: 1 }).ground(0, 1), az0 = Math.atan2(-ux, uy), tilt = 0.6;
   const dir = (az, out) => out.set(Math.sin(az) * Math.cos(tilt), Math.sin(tilt), Math.cos(az) * Math.cos(tilt));
-  const tv = Math.tan((cam.fov * Math.PI) / 360), th = (tv * W) / H, d = mid.clone(), q = mid.clone();
+  const tv = Math.tan((cam.fov * Math.PI) / 360), th = (tv * w) / h, d = mid.clone(), q = mid.clone();
   let back = 900;                   // a short day is not looked at from right on top of it
-  for (const turn of [-SWING, -SWING / 2, 0, SWING / 2, SWING]) {
+  for (const turn of [-swing, -swing / 2, 0, swing / 2, swing]) {
     const az = az0 + turn;
     dir(az, d);
     for (const p of pts) {
       q.subVectors(p, mid);
       const near = q.dot(d), side = Math.abs(q.x * Math.cos(az) - q.z * Math.sin(az)), up = Math.abs(q.y * Math.cos(tilt) - (q.x * Math.sin(az) + q.z * Math.cos(az)) * Math.sin(tilt));
-      back = Math.max(back, near + side / (0.82 * th), near + up / ((HALF_Y / (H / 2)) * tv));
+      back = Math.max(back, near + side / (0.82 * th), near + up / ((half / (h / 2)) * tv));
     }
   }
-  /** The camera at `sec` of a video `all` seconds long. */
-  return (sec, all) => {
-    const far = back * (1 + 0.55 * (1 - ease(sec / (INTRO + 1))));
-    dir(az0 - SWING + (2 * SWING * sec) / all, d);
+  /** The camera at `sec` of a video `all` seconds long; `still`: where it comes to rest. */
+  return (sec, all, still = false) => {
+    const far = back * (still ? 1 : 1 + 0.55 * (1 - ease(sec / (INTRO + 1))));
+    dir(az0 - swing + (2 * swing * sec) / all, d);
     cam.position.copy(mid).addScaledVector(d, far);
     const [x, y] = map.local(cam.position.x, cam.position.z);
     cam.position.y = Math.max(cam.position.y, map.groundAt(x, y) + 60);
@@ -192,14 +192,6 @@ function linesFor(map, parts, far) {
     { lift: false, obj: line(runs, '#ffffff', 9, { order: 31 }) },
     { lift: false, obj: line(runs, '#f4511e', 5.4, { order: 32 }) },     // the picture's colour: not one of a run rating
   ];
-}
-
-/** The map's credits in full, however long: their licences ask for every word. Smaller where six lines are not enough. */
-export function creditFit(text, width, measureAt) {
-  for (let size = 15; ; size--) {
-    const lines = wrap(text, width, measureAt(size), Infinity);
-    if (lines.length <= 6 || size <= 10) return { size, lines };
-  }
 }
 
 /** Everything that stays the same through the video: names, date, cards, our name and address, and the map's credits. */
