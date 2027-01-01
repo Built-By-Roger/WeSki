@@ -10,7 +10,7 @@ current map or run list. A mountain that is only named in a list of claims, or h
 - **146** come first: their levels do not all rest on a source of the resort read since 2026-12-21.
 - **304** come after them: their levels were compared with the resort's own list or map since 2026-12-21, but names, lifts, missing and hidden runs were not.
 
-Of the first 146: **87** are done, **18** could only be done in part, **40** are not possible, **1** waits for the owner, **0** are still to do.
+Of the first 146: **88** are done, **17** could only be done in part, **40** are not possible, **1** waits for the owner, **0** are still to do.
 
 Of the 304 after them: **247** are done, **33** could only be done in part, **24** are not possible, **0** are still to do.
 
@@ -95,7 +95,7 @@ This file is the reference: a mountain gets its result in the last column.
 | 62 | Dolní Morava sport & relax resort (`dolni-morava-sport-relax`) | Pardubice, Czechia | 8 | 10 |  | done 2026-12-26, `full-checks-z.md` |
 | 63 | Herlíkovice (`herlikovice`) | Hradec Králové, Czechia | 8 | 10 |  | done 2026-12-26, `full-checks-z.md` |
 | 64 | Kompleks Pilsko-Jontek (`kompleks-pilsko-jontek`) | Silesian Voivodeship, Poland | 8 | 9 |  | done 2026-12-26, `full-checks-z.md` |
-| 65 | Lackenhof - Ötscher (`lackenhof-otscher`) | Lower Austria, Austria | 8 | 8 |  | partly 2026-12-26, `full-checks-z.md` |
+| 65 | Lackenhof - Ötscher (`lackenhof-otscher`) | Lower Austria, Austria | 8 | 8 |  | done 2027-01-01, `tools/official/lackenhof-otscher.json` |
 | 66 | Mont Saxonnex (`mont-saxonnex`) | Haute-Savoie, France | 8 | 6 | part of its levels read 2026-12-24 | done 2026-12-26, `full-checks-za.md` |
 | 67 | Nad Nádražím - Belveder (`nad-nadrazim-belveder`) | Plzeň, Czechia | 8 | 6 | part of its levels read 2026-12-24 | done 2026-12-26, `full-checks-za.md` |
 | 68 | Saas-Almagell - Furggstalden/Heidbodme (`saas-almagell-furggstalden-heidbodme`) | Valais, Switzerland | 8 | 6 | part of its levels read 2026-12-24 | done 2026-12-26, `full-checks-za.md` |

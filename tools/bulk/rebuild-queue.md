@@ -6,13 +6,13 @@ Compared with the live maps of 2026-12-28 (`queue-copies.md`, "Cleaning the queu
 | --- | --- | --- | --- |
 | copy | can be done now on a corrected copy of the live map: the place and the level are known | 1 | 0 |
 | rebuild | right on the live map, changed there by hand: repeat it, or check that it held, after a rebuild (cut points stay in the row) | 182 | 1 |
-| extract | a new OpenStreetMap extract | 493 | 336 |
-| resort | the resort: its map, its list or its word | 424 | 108 |
+| extract | a new OpenStreetMap extract | 494 | 337 |
+| resort | the resort: its map, its list or its word | 423 | 108 |
 | photo | an aerial photo or laser picture we may use | 79 | 17 |
 | release | a change to the app or the build, or its next release | 104 | 5 |
 | season | a date: look again when the season or the page changes | 8 | 1 |
 | owner | a decision of the owner | 3 | 0 |
-| **all** | | **1294** | **468** |
+| **all** | | **1294** | **469** |
 
 **High** means: the resort shows a run or lift that we lack, a level may be too easy, or directions lead wrong or find no way.
 Every other row is closed; its State says why. When you change a word, change the count above too (`grep -c` on the word).
@@ -1140,6 +1140,7 @@ Read on the resorts' own maps and lift lists. All need the extract; effects on d
 | 950 | Tänndalen (`tanndalen`) | on the resort's map and not on ours: 7 Mysksvängen and 37 Valltraversen (red), 13 Busklöpan, 19, 23 and 28 Tännlöpan (blue), 53 Barnbacken, 57 Förbondelöpan and the upper part of 54 (green) | look for them in a new extract; add them only where the map shows the line | the resort's 2026-27 map, two readings, the second blind, 2027-01-01 | **extract, high** |
 | 951 | Funäsdalen (`funasdalen`) | 260297662 (Lilltrôt) is cut on the corrected copy: the top 139 m are black Knölpisten, the rest is green Novan; 260297663 is Lillparken | entries written (`split_ways`, `way_names`); check after a rebuild that the black part is the upper one | the resort's 2026 map, two readings, the second blind, 2027-01-01 | **rebuild** |
 | 952 | Funäsdalen (`funasdalen`) | on the resort's map and not on ours: 7 Brännan (black), 14 Funäsparken (red, a black line beside it), the lower part of 1 Gamla backen (red) | look for them in a new extract | the resort's 2026 map, two readings, the second blind, 2027-01-01 | **extract, high** |
+| 953 | Lackenhof (`lackenhof-otscher`) | on the resort's map and not on ours: the red side arm of 2 Riffelabfahrt, which zigzags over to the black 1 and back | look for it in a new extract | the resort's map on www.oetscher.at, 2027-01-01 | **extract, high** |
 | 924 | Three Summits (`three-summits`) | West to Central Lower Crossover (1293287938, 585 m) is blue here; the resort's list says advanced (black), its 2026 West and Central maps draw it blue, and it is at most 10 degrees steep. It is the only lower crossover on both maps. Raised to black, directions send blue skiers down Parachute (black, up to 33 degrees) instead | ask the resort which level is right; do not raise it before the directions avoid Parachute for blue skiers | the resort's trail list and 2026 maps, 2026-12-24 | **resort** |
 | 925 | Cannon Mountain (`cannon-mountain`) | Baron's Run is one black line of 1,450 m; the resort's list has Baron's Run, Upper (black) and Baron's Run, Lower (blue) | cut it where the resort's map or a photo shows the change; the lower part then becomes blue | www.cannonmt.com/mountain-report, 2026-12-24 | **resort** |
 | 926 | Red Mountain (`red-mountain`) | on the resort's list and not found by name here: Magic Carpet Slope and Huckleberry Flats (green), Chipotle's (blue), Dr Feel Good, Free as a Bird and Search and Destroy (black), Pale Face (double black) | add them where OpenStreetMap or a permitted photo gives the line | the snow report on www.redresort.com, 2026-12-24 | **extract** |
@@ -1342,7 +1343,7 @@ Read on the resorts' own maps and lift lists. All need the extract; effects on d
 | 1229 | Herlíkovice (`herlikovice`) | the middle part of 2 is red there and black on ours, because its last 625 m are not drawn at all. 28994535 is blue there and stays a red guess (28 degrees) | draw the end of 2, 3 and 8 | the resort's own piste map and table of slopes, two readings, 2026-12-26 | **extract** |
 | 1230 | Pilsko-Jontek (`kompleks-pilsko-jontek`) | 3 Trasa sportowa is a dark green of its own on the map, without an explanation, and stays red. Not drawn: 5 below Szczawiny, the top of 6 from Kopiec | ask the resort for the level of 3 | the resort's own piste map and list of runs, two readings, 2026-12-26 | **resort** |
 | 1231 | Ånnaboda (`annaboda-storstenshojde`) | not checked: we have no address of the resort's own site | find the resort's site | no source, 2026-12-26 | **resort** |
-| 1232 | Lackenhof (`lackenhof-otscher`) | only partly checked: the region's page has only totals, and the piste map is on a host that refuses us | look for another map of the resort | the region's page, 2026-12-26 | **resort** |
+| 1232 | Lackenhof (`lackenhof-otscher`) | only partly checked: the region's page has only totals, and the piste map is on a host that refuses us | look for another map of the resort | the region's page, 2026-12-26 | closed 2027-01-01: the resort's own site shows the map; all levels right, one arm missing (row 953) |
 | 1233 | Mont-Saxonnex (`mont-saxonnex`) | the orange liaison Les Vuargnes has no level there | nothing | the resort's own piste map 2025/26, two readings, 2026-12-26 | closed: nothing is left to do: the row records why the map stays as it is |
 | 1234 | Nad Nádražím - Belveder (`nad-nadrazim-belveder`) | a thin blue link from 6 to the Transporta lift is not on ours. 1a turns from blue to red where we have no junction and stays red; the two thin links are told only by their place and stay red | nothing | the resort's own drawn map and list, two readings, 2026-12-26 | **extract, high** |
 | 1235 | Saas-Almagell (`saas-almagell-furggstalden-heidbodme`) | the map is from 2023/24. Missing runs: row 875 | ask the resort for a newer map | the resort's own piste map, two readings, 2026-12-26 | **resort** |
