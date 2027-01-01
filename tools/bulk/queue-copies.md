@@ -155,6 +155,29 @@ On every copy: 0 trips lost, 0 on harder ground, 0 more than 5 minutes longer, n
 
 **Not checked:** the maps of Stevens Pass, White Pass, Andermatt-Sedrun and Lost Trail were not opened again. Nothing was tried on a real phone.
 
+## Six mountains from the open rows (2027-01-01)
+
+| Mountain | Live before | Copy | Rows | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- |
+| Nassfeld (`nassfeld-mokrine`) | f6db02cc313a | d1a79b94e574 (`-chk2`) | 16 | 6,160, 181 with less hard ground, 1 over 5 minutes longer |
+| Roccaraso (`roccaraso-rivisondoli`) | c149481fcbff | c2e34d2cc89c (`-chk`) | 14 | 6,160, nothing changed |
+| Planai & Hochwurzen (`planai-hochwurzen`) | fb578b287c2d | aa045aafe87e (`-chk3`) | 235, 1873 in part | 4,900, nothing changed |
+| Zao Onsen, Thredbo, Hochzillertal-Hochfügen | not changed | none | 20, 989, 749, 751 looked at | see below |
+
+On every copy: 0 trips lost, 0 on harder ground, no run lost; tests/resorts, tests/connections and tests/run-ends pass; the run and lift counts on the cards stay the same.
+
+- **Nassfeld:** Bobo-Skiweg Tressdorfer Alm (46) is blue for 1,412 m; the last 131 m, which are also the red link to Tressdorfer Alm, stay red. Steepest 30 m of the blue part: 19.5 degrees.
+  The longer trip (foot of the Sonnleitn chair to the top of the Schlanitzer Babylift, green skiers) has 646 m less red and takes 37 minutes instead of 28, with 324 m more on foot (135 m with v.1.3.0).
+- **Roccaraso:** Paradiso (64) is blue for its last 949 m, below the junction with 69 and 79; the 1,200 m above stay red. Steepest 30 m of the blue part: 14.4 degrees. The cut is a new point (node 436) on the line of Paradiso.
+- **Planai:** two short unnamed lines were a second drawing of the black Skiweg zur Jagerabfahrt and are hidden.
+- **Zao Onsen, row 20:** not done. The line has neither name nor number, and its place alone is not enough to make a run easier.
+- **Lifts that stay as they are** (rows 749, 751, 981, 989): with the directions of 2027-01-01 some trips would still get more ground above the level.
+- **Nassfeld, blue 52 (row 488):** the resort's list, its panorama and the photo of 2025 agree on where it runs. It is not drawn yet, because our heights are from before the forest was cut there and make it 33.5 degrees steep.
+
+**Sources read again on 2027-01-01, 14:02 UTC:** https://www.nassfeld.at/de/Winter-World/Sun-Ski-World/Skigebiet-Nassfeld/Pisten, https://www.nassfeld.at/media-archive/Nassfeld_Ski_Panorama_2025-26.png and https://roccaraso.net/wp-content/uploads/skimap_web-skipass-altosangro-2.jpg. An independent reader had read both runs the same way in December 2026.
+
+**Not checked:** no map of Planai, Zao Onsen, Thredbo or Hochzillertal was opened. Nothing was tried on a real phone.
+
 ## The copy list from the top, group 4 (2027-01-01)
 
 | Mountain | Live before | Copy | Rows | Trips, both kinds of directions |
@@ -212,3 +235,23 @@ On every copy: 0 trips lost, 0 on harder ground, 0 more than 5 minutes longer, n
 - **Mt. Baker:** Inside Cliff Boundary Run (three ways) is hidden, 35 runs on the card instead of 36. **Mt. Rose:** Comstock Glade is hidden, 74 instead of 75. An owner decided both on 2026-12-30 (`unlisted-runs-2.md`).
 
 **Not checked:** the resorts' pages were not opened again, they were read on 2026-12-30. Nothing was tried on a real phone.
+
+## The copy list, outside Europe, group 7 (2027-01-01)
+
+| Mountain | Live before | Copy | Rows | Trips |
+| --- | --- | --- | --- | --- |
+| Snow Valley (`snow-valley-mountain`) | 07dfc31d4a4e | 8fdd212a8d6f | 1570 | 760 |
+| Alpental (`alpental`) | 765f8a8fc18c | 9fbdfe308cae | 295, 296 | 264 |
+| Lookout Pass (`lookout-pass`) | a5497a32111b | ee950bb177ae | 1574 | 180 |
+| Canaan Valley (`canaan-valley-west-virginia-231b2f`) | 3cb6fd53730e | bced6ae79c42 | 1565 | 264 |
+
+On every copy, with both kinds of directions: 0 trips lost, 0 more than 5 minutes longer; tests/resorts, tests/connections and tests/run-ends pass. No trip has more ground above the level, except at Snow Valley.
+
+- **Snow Valley:** Chair 1 is a fast chair, 9.7 to 4.7 minutes. Because the true time is shorter, today's directions send 19 green trips over it, with 235 m of blue instead of 151 m (84 m more). With v.1.3.0 no trip has more, and 26 have less.
+- **Alpental:** High Traverse ends at Hoadleys (39 m shorter), Homework at Debbie's Gold (30 m shorter). The walk that led to the old end of Homework now leads to Debbie's Gold, on the same ground.
+- **Lookout Pass:** Eagle Peak 11.3 to 12.3 minutes.
+- **Canaan Valley:** Upper and Lower Prophecy Glades are hidden, 35 runs on the card instead of 37. Lower Prosperity used to end on them and would have had no way out. It now leads to B Slope: 72 m, 4 degrees, no climb (new node 184, at -79.441665, 39.007613). The resort's map 2026, opened again today, draws Prosperity coming out on open ground beside B Slope.
+
+**Not done:** ノース at Hakuba Iwatake (1521) stays red. The resort's map draws it green, but its list gives it 2 of 5 where its green run East has 1, and two levels easier needs a second source that says so.
+
+**Not checked:** the pages with the ride times were not opened again, they were read on 2026-12-30. Nothing was tried on a real phone.
