@@ -81,8 +81,7 @@ written (`trialEmail` in `worker/accounts.js`: `name+anything@x` counts as `name
 `TRIAL_GONE_DAYS`, 2 years). There is no limit per network (owner, 2026-12-18): people sharing a lodge's Wi-Fi or a
 home connection each get their own free day. Someone making new email addresses can get more free days, each on a new
 account without the others' ski history; the owner accepted that. Throwaway email domains are not blocked. The terms
-(section 5) still say "one network can start one free day every 30 days"; that sentence goes at the next change of the
-terms (it promises nothing to skiers, and removing it now would ask everyone to agree to the terms again).
+(section 5) say the same since 2027-01-01: one free day per email address, no limit per network.
 
 \* Passes add up (owner, 2026-11-24): a Day or Week Pass bought while one of the account's Day or Week Passes runs starts
 when that one ends (`applyPurchase` in `worker/stores.js`), and the pass sheet says when. While a yearly pass is on (own
@@ -115,7 +114,8 @@ The prices, and how many people a Crew Pass covers (`seats`), live in one place:
 pass sheet, its crew email fields and the pop-up read them from `/api/config`. Then:
 1. Change the number in `PLANS` and run `npm test`: `tests/prices.test.js` fails and names every page and document that
    still shows the old number (`public/about.html`, this file's table, `docs/PAYMENTS_SETUP.md`, `docs/STORE_RELEASE.md`).
-   Fix those. The terms (section 5) and `docs/APP_STORE_EULA.txt` also state the number of crew members, with no test.
+   Fix those. The terms (section 5) state the number of crew members and of free forecast days, also tested: a change there needs
+   a new `TERMS_V` and `python3 tools/eula_text.py`.
 2. Change the price in Paddle so the checkout charges the same. In the Paddle dashboard (sandbox first, then the live
    account): Catalog → Products → open the product (Day Pass, Week Pass, Season Pass, Crew Season Pass) → its price →
    Edit → set the new amount in USD (and the yearly billing period for Season and Crew) → Save. Editing the existing
