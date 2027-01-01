@@ -548,6 +548,26 @@ On both copies: 0 trips lost, none with more ground above the skier's level, no 
 - **Mont Orford (map 2025-26 and the conditions list):** Magog is blue from its top; Pente Douce begins lower down. None of ours is easier.
 - **Whakapapa:** the map PDF lies on media.whakapapa.com, whose robots.txt answers 403. Our ratings file of 2026-12-22 names that PDF as its source; it was not opened again.
 
+## Easy runs that begin on a harder one, outside Europe, group 10 (2027-01-01)
+
+| Mountain | Live before | Copy | Place | New node on a run | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- | --- |
+| La Parva (`la-parva`) | 4afa24898c73 | 49fe204236dd | three: one blue now, two stay; 958 m **harder** | 52, where JC is cut, and 34, where Tubo Barros Negros is cut (both were joins) | 1,740, no change in harder ground or over 5 minutes |
+| Cranmore (`cranmore-mountain`) | f1ebaaeb1cb1 | none | one, stays | | |
+| Tenney Mountain (`tenney-mountain`) | bc667aa627db | none | one, stays | | |
+| Cerro Catedral (`cerro-catedral`) | 1a96ac4e7201 | none | one, stays | | |
+| Hemu (`resort-xinjiang-uyghur-6230ab`) | 806a937b307f | none | one, stays | | |
+
+On the copy: 0 trips lost, no shown run lost; tests/resorts, tests/connections and tests/run-ends pass. Card: 55 runs, as before.
+
+- **La Parva (map of winter 2026 and the run list, 2027-01-01), harder:** the upper 958 m of JC, a name the resort does not have, were blue. They carry the start and the end of the outer Barros Negros loop, and the map has only red and black lines there: red now.
+  **Easier:** the map draws Camino La Bandera blue to the foot of the Águilas lift, as a line of its own, and the list has it as intermediate; a second AI reader saw the same. Ours ended on Tubo Barros Negros. The 79 m that the two share (steepest 30 m 10.4 degrees) are blue, and the last 369 m of JC, blue before too, carry the name. The directions used to step across the red piece; they follow the run now.
+  El Don and 58 are on neither the map nor the list (row 1092), so nothing changes there.
+- **Cranmore (map 2026-27 and the snow report):** Hurricane is black to its end, and only black runs lead to it. None of ours is easier.
+- **Tenney Mountain (the map on its site, of December 2024):** Lower Hornet is black from its top; the blue Half Moon begins beside it lower down. None of ours is easier.
+- **Cerro Catedral:** no map on the two pages opened, and the levels of its snow report come from an outside service. Nothing could be compared.
+- **Hemu:** no official page found (earlier check).
+
 ## Eight European mountains from the open rows (2027-01-01)
 
 | Mountain | Live before | Copy | Rows | New node on a run | Trips, both kinds of directions |
