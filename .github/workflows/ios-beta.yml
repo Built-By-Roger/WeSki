@@ -77,9 +77,8 @@ jobs:
           APP_VERSION: ${{ needs.version.outputs.version }}
           # "on" puts "Save to Apple Health" in the app (#1056): only after the steps in docs/STRAVA_AND_HEALTH.md
           APPLE_HEALTH: ${{ vars.APPLE_HEALTH }}
-          # The Apple Watch app (#312) goes into the TestFlight build only once the repository variable
-          # WATCH_IN_TESTFLIGHT is "true": it needs the watch's bundle ids, app group and profiles first
-          # (docs/WATCH_PLAN.md, "Signing"). Until then this build is the iPhone app alone, exactly as before.
+          # The Apple Watch app (#312) goes into the TestFlight build while the repository variable WATCH_IN_TESTFLIGHT is
+          # "true" (docs/WATCH_PLAN.md, "The watch in TestFlight and in releases"). Otherwise this is the iPhone app alone.
           SKIWITHME_WATCH: ${{ vars.WATCH_IN_TESTFLIGHT == 'true' && '1' || '0' }}
         run: |
           npm ci --prefix ios-beta --no-audit --no-fund
@@ -128,6 +127,11 @@ jobs:
             xcrun simctl launch "$device" com.apple.Preferences
             sleep 5
             xcrun simctl io "$device" screenshot "$RUNNER_TEMP/SkiWithMe-card-top.png"
+            # the small card of the Apple Watch, at the sizes of the smallest and the largest watch
+            xcrun simctl terminate "$device" app.builtbyroger.skiwithme || true
+            SIMCTL_CHILD_CARD_DEMO_WATCH=1 SIMCTL_CHILD_CARD_DEMO="$(node livecard/samples.mjs watch)" xcrun simctl launch "$device" app.builtbyroger.skiwithme
+            sleep 15
+            xcrun simctl io "$device" screenshot "$RUNNER_TEMP/SkiWithMe-card-watch.png"
             grep -E 'CARD_DEMO|lock screen card' "$RUNNER_TEMP/card.log" || true
             awk '/CARD_DEMO height/ && $NF > 160 { print "::warning::A lock screen card is higher than 160 points: " $0 }' "$RUNNER_TEMP/card.log"
             grep -q 'CARD_DEMO shown: true' "$RUNNER_TEMP/card.log" || echo '::warning::The lock screen card did not start on the simulator'
