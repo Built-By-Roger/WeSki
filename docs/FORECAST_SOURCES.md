@@ -131,8 +131,8 @@ nothing from it goes into forecast scores, ratings or the map's lines.
   mtnpowder feed never uses LiftRadar. Rerun the tool after adding European mountains.
 - **Lists without a report time:** 177 of the 297 lists have `updated_at: null`. Then only LiftRadar's own reading time
   (`fetched_at`) is known, so the 36 hours cannot show that the resort's report is old. The answer carries
-  `readOnly: true` and the sheet says "Read by LiftRadar at …" (string 3380). **For the owners to decide:** these lists
-  are shown, as they were at 101 of the mountains that had status before #1028.
+  `readOnly: true` and the sheet says "Read by LiftRadar at …" (string 3380). These lists are shown
+  (owner, 2027-01-01), as they were at 101 of the mountains that had status before #1028.
 - **Why the other 421 have none** (`--report` lists each one): no LiftRadar resort with a list within 25 km (61), a
   source closed to us or held back (86), only lift names from OpenStreetMap and no report (41), none of the lifts nearby
   has a name on our map (130), or too few of them do (103). In that last group are parts of a big area that LiftRadar
@@ -145,9 +145,10 @@ nothing from it goes into forecast scores, ratings or the map's lines.
   (`www.lovevda.it` closes its site to us by name), Chabanon (its robots.txt could not be read), Bardonecchia (closes
   `/AJAX/`, where its lift states probably come from), and Björnrike, Klövsjö and Vemdalsskalet (`www.skistar.com`
   closes `/_publicapi/`, and it is not known whether LiftRadar reads that).
-- **Waiting for the owners:** mountains that already had status from those two sites before #1028 were left as they are.
-  Lindvallen and Tandådalen read `www.skistar.com`; Brusson, Champorcher, Gressoney-Saint-Jean and Torgnon read
-  `www.lovevda.it`. The owners decide whether they stay.
+- **Decided by the owner on 2027-01-01 (#1047):** Brusson, Champorcher, Gressoney-Saint-Jean and Torgnon, which LiftRadar
+  reads from `www.lovevda.it`, no longer show live status: a source that refuses us by name is not read through someone else
+  either. 270 European mountains are left. Lindvallen and Tandådalen (`www.skistar.com`) stay, and so do the lists without a
+  report time.
 - **Freshness:** LiftRadar reads its sources about three times a day (about 08:20, 09:40 and 13:40 Central European
   time), so a lift closed for wind at 11:00 may show open until the afternoon. The sheet says so. Each file is read at
   most once an hour (`cachedLiftRadar`, Cloudflare's cache, User-Agent `weski-build`), as LiftRadar asks. The per-resort
