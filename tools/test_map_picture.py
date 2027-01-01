@@ -39,11 +39,11 @@ BOXES = ((230, 70, 90, 210), (320, 80, 70, 110), (60, 140, 250, 90), (300, 500, 
 def dot(lon, lat):
     """Black tiles with a white dot of 4 m radius at lon, lat."""
     def get(layer, x, y):
-        n = 2 ** M.LAYERS[layer][1]
-        u = ((lon + 180) / 360 * n - x) * 256
-        v = ((1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * n - y) * 256
-        r = 4 * n * 256 / (2 * M.HALF * math.cos(math.radians(lat)))
-        Y, X = np.mgrid[:256, :256] + .5
+        n, size = 2 ** M.LAYERS[layer][1], M.LAYERS[layer][2]
+        u = ((lon + 180) / 360 * n - x) * size
+        v = ((1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * n - y) * size
+        r = 4 * n * size / (2 * M.HALF * math.cos(math.radians(lat)))
+        Y, X = np.mgrid[:size, :size] + .5
         return np.repeat((((X - u) ** 2 + (Y - v) ** 2 <= r * r) * 255).astype(np.uint8)[..., None], 3, 2)
     return get
 
