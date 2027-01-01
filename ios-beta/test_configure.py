@@ -1,5 +1,6 @@
 # The iPhone build's backup step (ios-beta/configure.py, #323) against the AppDelegate of Capacitor's own iOS templates,
 # when ios-beta's packages are installed (the "Checks" python job does not install them: it tests a copy kept here).
+import contextlib
 import json
 import os
 import plistlib
@@ -120,7 +121,7 @@ class HealthStep(unittest.TestCase):
     ENTITLEMENTS = SOURCE[SOURCE.index('entitlements = {"com.apple'):SOURCE.index("\n# Google's sign-in")]
 
     def build(self, switch):
-        with tempfile.TemporaryDirectory() as d:
+        with tempfile.TemporaryDirectory() as d, contextlib.chdir(HERE):   # configure.py runs in ios-beta
             app, added = Path(d), []
             (app / "capacitor.config.json").write_text(json.dumps({"packageClassList": ["PhoneSensorsPlugin"]}))
             plist = app / "Info.plist"
