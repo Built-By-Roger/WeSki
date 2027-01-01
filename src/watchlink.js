@@ -4,7 +4,7 @@
 // Pure functions (tested in tests/watchlink.test.js) plus WatchBridge, which talks to the native plugin
 // (ios-beta/native.js on the iPhone app; nothing on the website or Android, where window.SkiWithMeWatch is undefined).
 import { LEAD_S, GPS_SLACK, PREP_S } from './voice.js';
-import { hash } from './watchmap.js';
+import { hash, simplify, packLine } from './watchmap.js';
 
 /** Version of the snapshot's shape. The watch shows "Update SkiWithMe on your iPhone" for a newer major version. */
 export const WATCH_V = 1;
@@ -112,6 +112,8 @@ export function watchNav(nav) {
     onto: nav.onto ? { kind: 'run', name: clip(nav.onto.name, 50), color: nav.onto.color || null, sym: nav.onto.sym || null } : null,
     // where that turn is, for the dot on the map
     at: nav.at && Number.isFinite(nav.at.x) && Number.isFinite(nav.at.y) ? { x: Math.round(nav.at.x), y: Math.round(nav.at.y) } : null,
+    // the way there, for the line on the map (routeLine)
+    line: nav.line || null,
     // how far to the next turn ("300 ft"), shown big while skiing
     left: nav.left ? clip(nav.left, 20) : null,
     // the wrist tap due now: the watch taps once each time `cue.id` changes
@@ -119,6 +121,14 @@ export function watchNav(nav) {
     // the next lift on the route and its wait ("6 min wait now"), when known
     lift: nav.lift ? { name: clip(nav.lift.name, 40), wait: clip(nav.lift.wait, 40) } : null,
   };
+}
+
+/** The route's line for the watch, packed as the map's lines are: coarser when it is long, at most `most` points. */
+export function routeLine(pts, most = 500) {
+  if (!pts || pts.length < 4) return null;
+  let tol = 4, out = simplify(pts, tol);
+  while (out.length / 2 > most && tol < 200) out = simplify(pts, tol *= 1.6);
+  return packLine(out);
 }
 
 /**
@@ -205,6 +215,8 @@ export function watchSnapshot(p) {
     sos: p.sos || null,
   };
   // too big (very long names): drop friends from the end until it fits; the screens degrade, never the link
+  // first the line of the directions, which only the map shows
+  if (byteSize(snap) > WATCH_MAX_BYTES && snap.nav?.line) snap.nav = { ...snap.nav, line: null };
   while (byteSize(snap) > WATCH_MAX_BYTES && snap.group?.friends?.length) snap.group.friends.pop();
   return snap;
 }

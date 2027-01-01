@@ -74,7 +74,7 @@ final class MountainMap {
     }
 
     /// Each point is the step from the one before it.
-    private static func line(_ p: [Int]) -> Path {
+    static func line(_ p: [Int]) -> Path {
         var path = Path(), x = 0, y = 0
         for k in stride(from: 0, to: p.count - 1, by: 2) {
             x += p[k]

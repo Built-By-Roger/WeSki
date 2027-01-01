@@ -6,7 +6,8 @@
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { Geo, nearestOnLine, lineLength } from '../../src/geo.js';
 import { watchMap, WayUp, dayProfile } from '../../src/watchmap.js';
-import { watchFriends, watchMeet, watchNav, watchSos, watchSnapshot, watchTurn, faceKey } from '../../src/watchlink.js';
+import { watchFriends, watchMeet, watchNav, watchSos, watchSnapshot, watchTurn, routeLine, faceKey } from '../../src/watchlink.js';
+import { Router } from '../../src/routing.js';
 import { facePicture } from '../../src/softface.js';
 import { runColor, runSym } from '../../src/rating.js';
 
@@ -68,12 +69,14 @@ function pictures(out) {
   shot('7-slid-away', { stats: stats(24, '31,640 ft', '28.4 mi') }, { slide: [75, -60] });
   shot('8-on-a-lift', { here: { kind: 'lift', name: lift.name, color: map.lift, sym: '↑', id: lift.id, mins: 5 }, pos: { ...rider, up: upLift } });
   shot('9-menu', {}, { screen: 'menu' });
-  const other = resort.trails.find((t) => t.name && t.d === 0 && !t.hide);
-  const nav = (steps, lang) => watchNav({ to: 'Anna', next: 'Turn left onto', meta: '4 min · 0.6 mi', left: '300 ft', step: 'demo', ...watchTurn(steps, () => here(other)), ...(lang && {}) });
-  const ahead = along(run.pts, 0.46 + 91 / lineLength(run.pts));
-  const turn = nav([{ kind: 'ski', name: run.name }, { kind: 'ski', name: other.name, turn: -80, start: [ahead.x, ahead.y] }]);
-  shot('10-directions', { group: two, nav: turn }, { screen: 'directions' });
-  shot('11-map-with-directions', { group: two, nav: turn });
+  // real directions from a little further down the run, to the tram
+  const at = along(run.pts, 0.46 + 110 / lineLength(run.pts)), tram = resort.lifts.find((l) => l.name === 'Aerial Tram').pts;
+  const r = new Router(resort, geo).route(at, { x: tram[0], y: tram[1] }, { maxDiff: 3 });
+  const turn = watchNav({ to: 'Anna', next: 'x', meta: `${Math.round(r.time / 60)} min · ${fmt.dist(r.dist)}`, left: fmt.dist(r.steps[0].dist), step: 'demo', line: routeLine(r.pts), ...watchTurn(r.steps, (x) => here(resort.trails[x.ref])) });
+  const way = { group: group([anna, ben], at), nav: turn, pos: { ...at, up: new WayUp().update({ me: at, run, geo, now: 1 }) } };
+  shot('10-directions', way, { screen: 'directions' });
+  shot('11-map-with-directions', way);
+  shot('11b-directions-whole-way', way, { zoom: 0.6 });
   shot('12-today', { group: two }, { screen: 'today' });
   shot('13-friends', { group: group([anna, ben, on(2, spot(300, -300), { age: 400, stale: true })]) }, { screen: 'friends' });
   shot('14-emergency', {}, { screen: 'sos' });
@@ -82,7 +85,7 @@ function pictures(out) {
   for (const lang of ['de', 'ja']) {
     shot(`16-map-${lang}`, { group: two, lang, stats: { ...day, vert: lang === 'de' ? '2.566 m' : '2,566 m', dist: lang === 'de' ? '15,8 km' : '15.8 km' } });
     shot(`17-find-${lang}`, { group: apart, lang }, { find: 'a' });
-    shot(`18-directions-${lang}`, { group: two, nav: turn, lang }, { screen: 'directions' });
+    shot(`18-directions-${lang}`, { ...way, lang }, { screen: 'directions' });
     shot(`19-emergency-${lang}`, { lang }, { screen: 'sos' });
   }
 }

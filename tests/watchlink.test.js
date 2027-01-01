@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { TurnCues, watchLift, bearing, compass, watchFriends, watchMeet, watchSos, watchNav, watchTurn, faceKey, riderOf, watchSnapshot, parseCommand, unescapeHtml, byteSize, WatchBridge, WATCH_MAX_BYTES, WATCH_V } from '../src/watchlink.js';
+import { TurnCues, watchLift, bearing, compass, watchFriends, watchMeet, watchSos, watchNav, watchTurn, routeLine, faceKey, riderOf, watchSnapshot, parseCommand, unescapeHtml, byteSize, WatchBridge, WATCH_MAX_BYTES, WATCH_V } from '../src/watchlink.js';
 import { emergencyFor, mainNumber } from '../src/emergency.js';
 
 const fmt = { dist: (m) => `${Math.round(m)} m`, age: (s) => `${Math.round(s)}s` };
@@ -260,6 +260,20 @@ describe('watch link: map, pictures and the big arrow', () => {
     expect(on).toMatchObject({ x: 10, y: 21, who: 'girl-board', pic: faceKey('girl-board~x', '#ff0000') });
     expect(off.x).toBe(undefined);
     expect(riderOf('??')).toBe('boy-ski');
+  });
+  it('sends the line of the directions, coarser when long, and drops it before anything else', () => {
+    expect(routeLine([0, 0, 50, 1, 100, 0, 100, 80])).toEqual([0, 0, 100, 0, 0, 80]);
+    expect(routeLine(null)).toBe(null);
+    const long = Array.from({ length: 8000 }, (_, i) => (i % 2 ? 60 * Math.sin(i / 90) : i * 2)), line = routeLine(long);
+    expect(line.length / 2).toBeLessThanOrEqual(500);
+    expect(line.length / 2).toBeGreaterThan(100);
+    const nav = watchNav({ to: 'Anna', line }), group = (n) => ({ friends: Array.from({ length: n }, (_, i) => ({ id: `${i}`, name: 'x'.repeat(40) })) });
+    expect(watchSnapshot({ nav, group: group(5) }).nav.line).toEqual(line);
+    const alone = byteSize(watchSnapshot({ nav: watchNav({ to: 'Anna' }), group: group(0) })), each = byteSize(group(2)) - byteSize(group(1)), n = Math.floor((WATCH_MAX_BYTES - alone - 200) / (each + 1));
+    const full = watchSnapshot({ nav, group: group(n) });
+    expect(full.nav.line).toBe(null);
+    expect(full.group.friends.length).toBe(n);
+    expect(nav.line).toEqual(line);
   });
   it('shows the turn at the end of the step you are on', () => {
     const chip = (s) => ({ name: s.name, color: '#1fa750', sym: '●' }), ski = (turn) => ({ kind: 'ski', name: 'Ridge', turn });

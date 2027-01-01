@@ -125,6 +125,8 @@ struct Directions: Codable, Equatable {
     var onto: Here?
     /// Where that turn is, in map metres.
     var at: MapSpot?
+    /// The way there, packed like the map's lines: each point as the step from the one before.
+    var line: [Int]?
     /// Distance to the next turn ("300 ft").
     var left: String?
     /// The wrist tap due now; a new id means tap once.

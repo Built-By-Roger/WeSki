@@ -77,6 +77,8 @@ struct MapContent {
     var link: CGPoint?
     /// The friend being looked for: their ring has another colour.
     var found: String?
+    /// The way the directions go, in the colour of the phone's route line.
+    var route: Path?
     /// The next turn of the directions: a dot in the colour of the run it leads to.
     var turn: CGPoint?
     var turnColor = Color.ski
@@ -158,6 +160,10 @@ struct MapCanvas: View, Animatable {
         if let lift = content.map.lift(content.lift) {
             line(lift, .white, 4.5)
             line(lift, content.map.liftColor, 2.8)
+        }
+        if let route = content.route {
+            line(route, Color(red: 0.02, green: 0.19, blue: 0.29), 7)
+            line(route, Color(red: 0, green: 0.84, blue: 1), 4)
         }
     }
 

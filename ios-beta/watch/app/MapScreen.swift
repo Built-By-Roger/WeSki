@@ -147,8 +147,9 @@ struct MapScreen: View {
         case .meet: c.link = meet
         case nil: break
         }
-        if target == nil, let nav = snap?.nav, let at = nav.at {
-            c.turn = CGPoint(x: at.x, y: at.y)
+        if target == nil, let nav = snap?.nav, !nav.arrived {
+            c.route = nav.line.map { MountainMap.line($0) }
+            c.turn = nav.at.map { CGPoint(x: $0.x, y: $0.y) }
             c.turnColor = Color(hex: nav.onto?.color) ?? .ski
         }
         return c

@@ -25,6 +25,8 @@ about 40 KB for Jay Peak) and sends it as a file; after that only positions cros
   the bar, scrolled with the crown.
 - **Find a friend:** tap one. Their ring turns orange; in view, a dotted line leads to them. "Take me there" starts
   directions on the phone.
+- **Directions:** the map stays. The phone's route line is drawn on it in the same blue (`routeLine`), with a dot where the
+  next turn is, and the bar changes from the day's numbers to the next turn: arrow, distance, run.
 - **Skiing fast** (the phone's motion lock): the map follows but cannot be moved. SOS always works.
 - **The bar:** run and day's numbers, or the lift and the minutes left, or the next turn. Tap it or swipe it up for
   Friends, Today, Directions and Emergency.
@@ -95,8 +97,8 @@ and pass screens (all stay on the phone).
 **Eyes on the snow.** The watch follows the phone's motion lock rules (`src/motionlock.js`): while skiing fast the map
 only follows (or the next turn shows large), and it talks to you through taps on the wrist, never asking you to read or touch.
 
-**Paid features.** The watch adds no new purchase. It shows what the phone's pass allows (`src/passrules.js`): directions
-need a pass, except to friends and meeting points; the rest of the watch is free. The pass is never bought on the watch.
+**Paid features.** The watch adds no new purchase. It shows what the phone's pass allows (`src/passrules.js`): the
+watch is free, and so are directions shown on screen (spoken ones need the pass). The pass is never bought on the watch.
 
 ## How it works
 

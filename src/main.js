@@ -75,7 +75,7 @@ import { FC_SHEETS } from './forecast/sheets.js';
 import { isUprightTablet } from './tablet.js';
 import { debounce, pageRows, LIST_FIRST, LIST_STEP } from './listpage.js';
 import { emergencyFor, mainNumber, telHref, fmtCoords, nearestLift, nearestRun, sourceHost } from './emergency.js';
-import { watchFriends, watchMeet, watchSos, watchNav, watchSnapshot, unescapeHtml, TurnCues, watchLift, watchTurn, faceKey } from './watchlink.js';
+import { watchFriends, watchMeet, watchSos, watchNav, watchSnapshot, unescapeHtml, TurnCues, watchLift, watchTurn, routeLine, faceKey } from './watchlink.js';
 import { watchMap, WayUp, dayProfile } from './watchmap.js';
 import { facePicture } from './softface.js';
 import { FEEDBACK_TAGS, FEEDBACK_LABELS, FEEDBACK_MAX_AGE_DAYS, feedbackAsked, answerFeedback, flushFeedback } from './feedback.js';
@@ -4877,7 +4877,7 @@ function watchNavNow() {
     arrived: nav.arrived, problem: nav.problem?.title || null,
     step: r ? r.steps.slice(0, 2).map((x) => `${x.kind}:${x.name || ''}`).join('|') + (nav.arrived ? '|arrived' : '') : '',
     left: r && s && !nav.arrived ? fmtDist(s.dist) : null,
-    cue: turnCues.last,
+    cue: turnCues.last, line: r && !nav.arrived ? routeLine(r.pts) : null,
     ...(r && !nav.arrived ? watchTurn(r.steps, (x) => { const tr = S.resort.trails[x.ref]; return tr ? { name: x.name, color: runColor(S.resort, tr), sym: runSym(S.resort, tr) } : null; }) : { icon: nav.arrived ? 'end' : null }),
     lift: r && !nav.arrived ? watchLift({ steps: r.steps, text: waitText }) : null,
   });
