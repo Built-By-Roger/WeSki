@@ -6,13 +6,13 @@ Compared with the live maps of 2026-12-28 (`queue-copies.md`, "Cleaning the queu
 | --- | --- | --- | --- |
 | copy | can be done now on a corrected copy of the live map: the place and the level are known | 4 | 1 |
 | rebuild | right on the live map, changed there by hand: repeat it, or check that it held, after a rebuild (cut points stay in the row) | 198 | 1 |
-| extract | a new OpenStreetMap extract | 537 | 362 |
+| extract | a new OpenStreetMap extract | 538 | 363 |
 | resort | the resort: its map, its list or its word | 421 | 84 |
 | photo | an aerial photo or laser picture we may use | 59 | 14 |
 | release | a change to the app or the build, or its next release | 105 | 6 |
-| season | a date: look again when the season or the page changes | 16 | 1 |
+| season | a date: look again when the season or the page changes | 17 | 1 |
 | owner | a decision of the owner | 3 | 0 |
-| **all** | | **1343** | **469** |
+| **all** | | **1345** | **470** |
 
 **High** means: the resort shows a run or lift that we lack, a level may be too easy, or directions lead wrong or find no way.
 Every other row is closed; its State says why. When you change a word, change the count above too (`grep -c` on the word).
@@ -1702,7 +1702,7 @@ Read on the resorts' own maps and lift lists. All need the extract; effects on d
 | 1086 | Yongpyong (`yongpyong`) | the lifts Pink (3 seats, 630 m) and New Yellow (4 seats, 348 m) are missing; on the resort's lift map both start at the main base, Pink on the Red side of the Yellow chair, New Yellow on the sledding side | a new extract | full check, 2026-12-26 | **extract, high** |
 | 1087 | Madarao (`madarao-kogen-mountain`) | the Super Quad (993979149, 944 m) runs at 2.4 m/s, 6.5 minutes. The resort's lift safety report for 2025-26 says it serviced an 自動循環リフト (detachable lift) but not which of its lifts that is. The course page also says the Traverse is reached from lift 3's middle station (第３リフト中間駅), which we do not have | the resort's word which lift is detachable; the place of the middle station and whether skiers get off there | full check, 2026-12-26 | **resort** |
 | 1088 | Togakushi (`togakushi`) | 林間コース (green on the map, 初級, 800 m, from the foot of the Koshimizu side to the foot of Chusha's second chair) and 越水中央バーン (220 m, beside lift 2, no level given) are missing; without them the app sends people on foot (757 m for a beginner from the top of lift 2) | a new extract or a photo | full check, 2026-12-26 | **extract, high** |
-| 1089 | Yuzawa Nakazato (`yuzawa-nakazato`) | the green Joyful course starts at the top of lift 1 on the resort's 2027 map; ours (504313965) starts at the top of lift 2, so the first 200 m, a beginner's only way from the top, are missing. Smile (M1) goes on to the foot of lifts 3 and 4 there, ours joins Joyful. The 1st romance chair (504313963) is missing on the course map and in the timetable, but drawn on the resort's off-piste map | a new extract or a photo; for the chair one more word from the resort | full check, 2026-12-26 | **extract, high** |
+| 1089 | Yuzawa Nakazato (`yuzawa-nakazato`) | the green Joyful course starts at the top of lift 1 on the resort's 2027 map; ours (504313965) starts at the top of lift 2, so the first 200 m, a beginner's only way from the top, are missing. Smile (M1) goes on to the foot of lifts 3 and 4 there, ours joins Joyful. (The 1st romance chair is hidden since 2027-01-01.) | a new extract or a photo | full check, 2026-12-26 | **extract, high** |
 | 1090 | Osorakan (`osorakan-snow-park`) | the Kayabata A chair (451793207) has a middle station (中間停留所あり on the course list, 中間停留所 on the map) at the top of 牛小屋コース and エコロジーコース, about 1,052 m; we have only its top at 1,222 m, where both ways down are black. 古屋敷コース (family and beginners, Tateyama first chairs) is missing | the app release with getting off partway (`lift_unloading`), then a copy; for 古屋敷コース a new extract or a photo | full check, 2026-12-26 | **extract, high** |
 | 1091 | Shahdag (`sahdag-xizk-kompleksi-shahdag-mountain`) | on the resort's map of 2026-12-03 and missing: chairs 12, 17, 25, 27, drag lift 13, carpets 8, 10, 11, 14; runs 7A, 12A, 14, 14A (blue), 13, 10C, Həsir (red), 10B, 14B, Merker 1, Merker 2 (black), Zili (blue) | a new extract (the map file is new since the last build), then place each by two named lifts | full check, 2026-12-26 | **extract, high** |
 | 1092 | La Parva (`la-parva`) | Súper Amarillo (696792145, blue, 1,224 m) lies where the resort's map draws nothing or its off-piste zone Valle Amarillo, and El Don and 58 (blue) where it draws nothing. Missing: Camino La Muela (black), Tórtolas Sur, La Muela Baja, Estadio Nevada | a second resort source or a photo for Súper Amarillo, El Don and 58 | full check, 2026-12-26 | **photo** |
@@ -1989,3 +1989,5 @@ the other one is harder. A third reading of the resort's own map decides. Until 
 | 2217 | Hakuba Iwatake (`hakuba-iwatake`) | lift line 5 is to become a six-seat chair in 2027 | look again in November 2027 | search result only, 2027-01-01 | **season** |
 | 2218 | Hakuba Happo One (`hakuba-happo-one`) | a new gondola is planned for December 2027 | look again in November 2027 | search result only, 2027-01-01 | **season** |
 | 2219 | Yokoteyama (`shiga-kogen-yokoteyama`) | Maeyama Summer Lift 538112900 is shown, but the live list of all Shiga Kogen lifts does not name it among the seven of Yokoteyama | a second resort source, then hide it | www.shigakogen-ski.or.jp/lift, 2027-01-01 | **resort** |
+| 2220 | Yuzawa Park (`yuzawa-park-yuzawa-paku-suki-ba`) | lift 3 (504416217) is shown but does not run: parts are missing, the repair is planned around January 20. Otherwise it runs at weekends and on holidays only | look after January 20; if it stays shut, hide it for this winter (`docs/CLOSED_THIS_WINTER.md`) | www.park-resort.com, notices 781 and 802, 2027-01-01 | **season** |
+| 2221 | Tateyama Sanroku (`tateyama-sanroku`) | line A of the 2nd pair lift, 870 m, is missing; we have only line B (627383017), 724 m | the line from a new extract | the resort's map, www.tateyama36.co.jp, 2027-01-01 | **extract, high** |

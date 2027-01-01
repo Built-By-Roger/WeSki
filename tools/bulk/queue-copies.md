@@ -796,7 +796,8 @@ them: 307 get more ground above the skier's level (33 with v.1.3.0, all blue ski
 before. 31 trips (v.1.3.0: 33) are more than 5 minutes longer. The same five routes are in the ratings file since #1117.
 Second copy after this one is live: Kelle's upper part (22941637) red, its lower part (53764523) called Kelle Schwarz, and
 Gobba di Rollin (44334079, 803858804) marked as a guess (#1118). The printed map has 29 on the black part and 29a on the
-red one, the operator's live map the other way round; the names follow the live map.
+red one. The operator's live map gives both parts the number 29 and has no 29a: "Kelle" red, "Kelle Schwarz" black. The
+names and colours follow the live map.
 
 ## Runs the resort draws easier than ours (2027-01-01)
 
