@@ -5,16 +5,18 @@ those: green, blue and (with piste colours) red runs in the ratings file of 2026
 without most whose source was a typed list. Ties cannot be put in order, so the 62 uneven rows are somewhere among the 129 mountains below, and all 129 are
 listed. "Runs" is that count, not the number of runs on the mountain. "Agrees" means nothing is shown too easy.
 
-- 90 have a result: 72 a full hand check against the resort's own map or list, 18 a list or a blind second reading.
-- 39 cannot be compared: 13 Epic resorts, 26 whose site is closed to us or has no list or map with levels that we may read.
+- 91 have a result: 72 a full hand check against the resort's own map or list, 19 a list or a blind second reading.
+- 38 cannot be compared: 13 Epic resorts, 25 whose site is closed to us or has no list or map with levels that we may read.
 - No level changed on 2026-12-30.
+- Added 2027-01-01: five rows had been compared with a typed list on 2026-12-24 in a branch that was never merged (Tignes, Perfect North, Glen Eden,
+  Mt. Holly, Lakeridge). Two runs are harder there than on the map, and both are live: North Face (Mt. Holly) and Upper Chute (Lakeridge).
 
 ## Rows
 
 | Runs | Mountain | Page read | Result |
 | --- | --- | --- | --- |
 | 146 | Courchevel – Méribel (`courchevel-meribel`) | live status page and map, les3vallees.com, 2026-12-30 | agrees: 120 lines for Courchevel, 101 for Méribel; Freeride Lab is easier there, the harder stays; blind second reading of the Courchevel map agrees too |
-| 110 | Tignes – Val d'Isère (`tignes-val-disere`) | 2026-27 map, tignes.net, 2026-12-30 | no list with levels we may read; blind second reading of about 140 names: agrees |
+| 110 | Tignes – Val d'Isère (`tignes-val-disere`) | 2026-27 map, tignes.net, 2026-12-30 | typed list with colours on the opening page of tignes.net, read 2026-12-24: nothing too easy; blind second reading of about 140 names: agrees |
 | 107 | Ski Juwel Alpbachtal-Wildschönau (`juwel-alpbachtal-wildschonau`) | open lifts and runs page | typed list with levels, our source since 2026-12-22 |
 | 106 | La Rosière (`la-rosiere`) | own map or list | full hand check, `full-checks-europe.md` |
 | 93 | Estació d'Esquí Baqueira-Beret (`estacio-d-esqui-baqueira-beret`) | - | closed: the site refuses us; two readers of the 2026-27 map agree |
@@ -54,7 +56,7 @@ listed. "Runs" is that count, not the number of runs on the mountain. "Agrees" m
 | 20 | Selwyn Snow (`selwyn-snow`) | own map or list | full hand check, `full-checks-asia.md` |
 | 19 | Skigebiet Diedamskopf (`diedamskopf`) | - | closed, or no list or map with levels on its site that we may read; one reading of the map stands |
 | 19 | Monte Pora (`monte-pora`) | own map or list | full hand check, `full-checks-zz.md` |
-| 19 | Perfect North Slopes (`perfect-north-slopes`) | 2026-27 map, perfectnorth.com, 2026-12-30 | no typed list; blind second reading of 23 names: agrees |
+| 19 | Perfect North Slopes (`perfect-north-slopes`) | 2026-27 map, perfectnorth.com, 2026-12-30 | typed snow report, read 2026-12-24: 17 agree, Intermission is easier there, the harder stays; blind second reading of 23 names: agrees |
 | 19 | Saas Fee (`saas-fee`) | open lifts page, saas-fee.ch | typed list with levels, our source; full check 2026-12-22 |
 | 19 | Shymbulak (`shymbulak`) | own map or list | full hand check, `full-checks-asia.md` |
 | 18 | Blacktail Mountain (`blacktail-mountain`) | own map or list | full hand check, `full-checks-m.md` |
@@ -94,7 +96,7 @@ listed. "Runs" is that count, not the number of runs on the mountain. "Agrees" m
 | 14 | Wilmot Mountain (`wilmot-mountain`) | - | not asked: Epic resort, its site refuses us |
 | 13 | Centre Vorlage (`centre-vorlage`) | own map | blind second reading (#836): agrees |
 | 13 | Forni di Sopra (`forni-di-sopra`) | - | closed, or no list or map with levels on its site that we may read; one reading of the map stands |
-| 13 | Glen Eden (`glen-eden`) | - | closed, or no list or map with levels on its site that we may read; one reading of the map stands |
+| 13 | Glen Eden (`glen-eden`) | typed run list, www.gleneden.on.ca, 2026-12-24 | has levels; 17 agree. Another table says the site refuses us: this address, with "www", allowed it again on 2027-01-01 |
 | 13 | Hochzillertal-Hochfügen (`hochzillertal-hochfugen`) | leaflet, 2026-12-22 | two blind second readings already (ratings file): nothing too easy; the site has no typed list |
 | 13 | King Pine (`king-pine`) | own map or list | full hand check, `full-checks-p.md` |
 | 13 | Mt. Baldy (`mt-baldy`) | own map or list | full hand check, `full-checks-j.md` |
@@ -107,14 +109,14 @@ listed. "Runs" is that count, not the number of runs on the mountain. "Agrees" m
 | 12 | Hochficht-Böhmerwald (`hochficht-bohmerwald`) | own map or list | full hand check, `full-checks-europe.md` |
 | 12 | Chamonix: Grands Montets (`les-grands-montets`) | Chamonix list | done with the even rows: the same page, agrees |
 | 12 | Marunuma Kogen (`marunuma-kogen`) | own map or list | full hand check, `full-checks-asia.md` |
-| 12 | Mt. Holly Ski & Snowboard (`mt-holly-snowboard`) | 2025 map, skimtholly.com, 2026-12-30 | no typed list; blind second reading of 21 names: agrees; North Face is easier there, the harder stays |
+| 12 | Mt. Holly Ski & Snowboard (`mt-holly-snowboard`) | 2025 map, skimtholly.com, 2026-12-30 | typed snow report, read 2026-12-24: 20 of 21 agree with the map, North Face is black there and blue on the map, the harder counts; blind second reading of the map agrees |
 | 12 | Roundhill Ski Field (`roundhill-field`) | own map or list | full hand check, `full-checks-world-6.md` |
 | 12 | Skigebiet Söllereck (`sollereck`) | own map or list | full hand check, `full-checks-zz.md` |
 | 11 | Bald Mountain (`bald-mountain`) | own map or list | full hand check, `full-checks-n.md` |
 | 11 | Detroit Mountain (`detroit-mountain`) | own map or list | full hand check, `full-checks-p.md` |
 | 11 | Granite Gorge (`granite-gorge`) | own map or list | full hand check, `full-checks-q.md` |
 | 11 | Jack Frost Mountain (`jack-frost-mountain`) | - | not asked: Epic resort, its site refuses us |
-| 11 | Ski Lakeridge (`lakeridge`) | 2025 map, ski-lakeridge.com, 2026-12-30 | blind second reading of the 17 runs with a level: agrees; Upper Chute is easier there, the harder stays |
+| 11 | Ski Lakeridge (`lakeridge`) | 2025 map, ski-lakeridge.com, 2026-12-30 | typed Trail Status page, read 2026-12-24: Upper Chute is black there and blue on the map, the harder counts; blind second reading of the map agrees |
 | 11 | Leukerbad (Torrent) (`leukerbad-torrent`) | - | closed, or no list or map with levels on its site that we may read; one reading of the map stands |
 | 11 | Mount Hutt (`mount-hutt`) | own map or list | full hand check, `full-checks-asia.md` |
 | 11 | Myoko Suginohara (`myoko-suginohara`) | - | closed, or no list or map with levels on its site that we may read; one reading of the map stands |

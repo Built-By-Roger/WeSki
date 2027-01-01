@@ -64,6 +64,30 @@
  },
  "changes": [
   {
+   "run": "JC, upper 958 m",
+   "from": 1,
+   "to": 2,
+   "way": "793489673",
+   "source": "https://laparva.cl/wp-content/uploads/2026/07/MAPA-2026@2x-2.png (the resort's 2026 winter map): between Camino Mirador and the Águilas lift only red Barros Negros, red Tubo Barros Negros and black El Descenso",
+   "date": "2027-01-01",
+   "method": "by place"
+  },
+  {
+   "run": "Camino La Bandera, the 79 m it shares with Tubo Barros Negros",
+   "from": 2,
+   "to": 1,
+   "way": "20696792688",
+   "source": "the resort's run list (laparva.cl, pistas-y-andariveles: Intermedios), read 2027-01-01, and its 2026 winter map, which draws Camino La Bandera as a blue line of its own to the foot of the Águilas lift",
+   "date": "2027-01-01",
+   "method": "cut where Camino La Bandera meets Tubo Barros Negros; steepest 30 m 10.4 degrees",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 1,
+    "by": "a second AI reader given only the map picture, not told the first reading",
+    "date": "2027-01-01"
+   }
+  },
+  {
    "run": "El Descenso",
    "from": 2,
    "to": 3,
@@ -478,6 +502,9 @@
  "runs_note": "Levels, not colours (2026-12-22): the resort's run list and map read green Principiante, blue Intermedio, red Avanzado, black Experto. Blue is intermediate here, and a colour file would put it in the lowest level for directions, so green is stored as 0, blue 1, red 2 (shown as a black diamond) and black 3 (double black). Ski routes are 3 as well: Choroy, Picaflor. First rating file, 2026-12-22. Levels from the resort's run list mapped to colours (P green, I blue, A red, E black), as the resort's own map colours them; where the list and the map differ the harder is kept: La Paloma (list P, map red) and Quebrada Verde (list A, map black). Names only on the map (Vegas Norte, Vegas Sur, Travesía, the Camino runs, A Telesilla Fabres, Tórtolas Sur, La Muela Baja) take the map's colour. Picaflor and Choroy are the map's off-piste zones (Zona Fuera de Pista) and stay ski routes. Nevada Bajo, Media and Alto are OpenStreetMap's pieces of Nevada; Pioneros Alto of Pioneros. Not drawn, as OpenStreetMap has no line for them: Camino La Muela, Estadio Nevada, Estadio Quebrada Verde, Estadio Vegas Norte, Estadio Vegas Sur, Golondrina, La Muela Baja, Tórtolas Sur. OpenStreetMap runs on neither the list nor the map (58, Conejito, El Don, Escape, Esperanza, Estadio 3.100, JC, La Muela Sur, Las Flores, Mahuida, Manantiales, Súper Amarillo) are shown only as linking pieces or faded as unofficial, by the build's existence rule.",
  "blue_black": [],
  "way_ratings": {
+  "793489673": 2,
+  "20793489673": 1,
+  "20696792688": 1,
   "696792154": 1,
   "20696792154": 2,
   "793489668": 2,
@@ -493,6 +520,6 @@
   "696792695": "on neither the resort's list nor its 2026 map; it falls 30 % on average (51 % at its start) and only red runs lead to it and on from it"
  },
  "not_on_list": {
-  "793489673": "JC (1,327 m) is on neither the resort's run list nor its 2026 map, both read 2026-12-22; it keeps its rating, intermediate"
+  "793489673": "JC (1,327 m) is on neither the resort's run list nor its 2026 map, both read 2026-12-22; it kept its rating, intermediate, until 2027-01-01: by place its upper 958 m carry the start and the end of the outer red Barros Negros loop, and the map draws nothing blue there, so they are red now. Its last 369 m to the foot of the Águilas lift are Camino La Bandera"
  }
 }

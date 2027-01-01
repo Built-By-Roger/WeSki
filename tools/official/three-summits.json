@@ -166,8 +166,22 @@
    "source": "Summit West and Central 2026 trail maps: both upper crossovers carry a black diamond",
    "date": "2026-12-22",
    "method": "read by hand"
+  },
+  {
+   "run": "Wildside Cat Track",
+   "way": "1357899169",
+   "from": 1,
+   "to": 2,
+   "source": "Summit West 2026 trail map (summitatsnoqualmie.com/trail-maps, read 2027-01-01): the upper crossovers at the top of the Wildside chair carry black diamonds, and no blue way starts at the chair",
+   "date": "2027-01-01",
+   "method": "by place on the map, two readers (the second without knowing our colour), both probable; the first 341 m only"
   }
  ],
  "older_names_note": "Main Chute (black) and Short Cut (green) are on the 2025 maps but not named on the 2026 maps; kept with their 2025 ratings until the resort's list settles (Main Chute may now be Monster Alley)",
- "list_check": "2026-12-24: every shown run compared with the list behind the resort's mountain report (www.summitatsnoqualmie.com, 148 entries with levels, Alpental and Nordic trails included). Kept blue although the list says advanced: West to Central Lower Crossover (1293287938), blue on the 2026 West and Central trail maps and at most 10 degrees steep; raised, directions would send blue skiers down Parachute (black, up to 33 degrees) instead (queue row 924). Kept harder: Central to West Upper Crossover (blue on the list, a black diamond on both maps)."
+ "list_check": "2026-12-24: every shown run compared with the list behind the resort's mountain report (www.summitatsnoqualmie.com, 148 entries with levels, Alpental and Nordic trails included). Kept blue although the list says advanced: West to Central Lower Crossover (1293287938), blue on the 2026 West and Central trail maps and at most 10 degrees steep; raised, directions would send blue skiers down Parachute (black, up to 33 degrees) instead (queue row 924). Kept harder: Central to West Upper Crossover (blue on the list, a black diamond on both maps).",
+ "way_ratings": {
+  "1357899169": 2,
+  "21357899169": 1
+ },
+ "way_ratings_note": "Wildside Cat Track (1357899169) is cut in two. Upper part: the Summit West 2026 map has only black symbols along the ridge at the top of the chair (two readers, both probable). Lower part: the blue way with arrows from there down through the trees"
 }

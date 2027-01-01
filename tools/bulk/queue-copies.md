@@ -334,6 +334,325 @@ On every copy, with today's directions and those of v.1.3.0: 0 trips lost, 0 on 
 
 **Not checked:** The map PDFs of Sunday River (942) are closed to us. Nothing was tried on a real phone.
 
+## Rows that waited for the resort, outside Europe, group 2 (2027-01-01)
+
+| Mountain | Live before | Copy | Rows | New node on a run | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- | --- |
+| Arizona Snowbowl (`arizona-snowbowl`) | 32ffdb9f3156 | fa8b8cfeb910 | 688 | none | 480, nothing changed |
+| Schweitzer (`schweitzer-mountain`) | a9a426cb3de1 | f9a762b59d6a | 413 | none | 760: 62 with less hard ground (61 with v.1.3.0), 36 more than 5 minutes longer |
+| Mission Ridge (`mission-ridge`) | 085bfe1a3a6a | ebe51a064080 | 430 | none | 364, nothing changed |
+
+On every copy: 0 trips lost, no run lost, and 0 trips on harder ground but one; tests/resorts, tests/connections and tests/run-ends pass. The one is at Schweitzer with v.1.3.0: a green skier from the top of the T-bar to the bottom of Stella gets 2355 instead of 2336 m of blue.
+
+- **Schweitzer:** Little Blue Ridge Run leads on to Cedar Park and the Stella lift, as the resort's map draws it. The longer trips are for green and blue skiers from the T-bar: they now stay on blue runs most of the way instead of crossing up to 430 m of expert ground, and take up to about 23 minutes more. The link is 298 m, longer than a made-up link may be, but it lies on the resort's drawn line.
+- **Arizona Snowbowl:** the hike to the Upper Bowl starts at the gondola, 71 m up instead of 145.
+- **Mission Ridge:** Jackson's is reached on foot from Central 1.
+
+**Looked at, no copy:** Mission Ridge (619), Alyeska (617), Brundage (687), Taos (521, 734), Alta (460, 681, 682), Mt. Bachelor (704). The reasons are in the rows.
+
+**Not checked:** nothing was tried on a real phone.
+
+## Rows that waited for the resort, outside Europe, group 3 (2027-01-01)
+
+| Mountain | Live before | Copy | Rows | New node on a run | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- | --- |
+| Whiteface (`whiteface`) | a43cdee6b32c | 70f38f7e7181 | 650 | none | 924, nothing changed |
+| The Remarkables (`the-remarkables`) | 493a7e1476f7 | 915344ec3549 | 1067 in part | none | 364, nothing changed |
+| Mount Hutt (`mount-hutt`) | 569b7f6e71db | 3115c54ff0ec | 1068 in part | none | 180: 6 with less hard ground today, 0 with v.1.3.0 |
+| Las Leñas (`las-lenas`) | 9215e1114f87 | e597049eebe2 | 1072 in part | none | 1300: 13 with less hard ground today, 0 with v.1.3.0 |
+| White Pine (`white-pine`) | 41260bc3f1ea | none, dropped | 1009 | | |
+
+On every copy, with both kinds of directions: 0 trips lost, 0 on harder ground, 0 more than 5 minutes longer, no run lost; tests/resorts, tests/connections and tests/run-ends pass.
+
+- **Whiteface, The Remarkables, Mount Hutt, Las Leñas:** nine made-up links go round on the ground instead of straight over it, at most 18 degrees instead of up to 30. Where they run rests on our terrain only.
+- **White Pine:** the copy only changed a spelling (Lower and Upper Freemont), read on a site whose robots.txt names us. Dropped on 2027-01-01 by the stricter reading; the live map stays.
+- Rows 1005, 1006, 1007 and 1013 only wait for new map data: their word is "extract" now.
+
+**Not checked:** no resort page was opened for this group; the sites of The Remarkables and Mount Hutt are closed to us. Nothing was tried on a real phone.
+
+## Rows that waited for the resort, outside Europe, group 4 (2027-01-01)
+
+| Mountain | Live before | Copy | Rows | New node on a run | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- | --- |
+| Black River Basin (`black-river-basin`) | 754e3f21c80a | 675e62b39ca5 | 1016 in part | none; cut at node 56 | 112, nothing changed |
+| Mount Washington Alpine (`mount-washington-alpine`) | ed938f895636 | none | 519, live is right | | |
+| Eaglecrest (`eaglecrest`) | b31e5c42ab6b | none | 691, live stays | | |
+
+On the copy, with both kinds of directions: 0 trips lost, 0 on harder ground, 0 more than 5 minutes longer, no run lost; tests/resorts, tests/connections and tests/run-ends pass.
+
+- **Black River Basin:** the old name Steiger's Mill is gone. The run is Draw Stroke down to the crossing with the lift and Yooperlite below, both black as before. The app counts 20 runs instead of 19.
+- **Mount Washington Alpine:** the way along the ridge is joined on today's map, and the resort's map shows it blue.
+- **Eaglecrest:** the gentler way up to Vertigo follows a run that the resort's map shows only downhill. Today's way stays.
+- Rows 1012, 1017, 1018, 1104 and 1105 only wait for new map data: their word is "extract" now.
+
+**Not checked:** the map of Black River Basin was not opened again today. Nothing was tried on a real phone.
+
+## Rows that waited for the resort, outside Europe, group 5 (2027-01-01)
+
+| Mountain | Live before | Copy | Rows | New node on a run | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- | --- |
+| The Summit at Snoqualmie (`three-summits`) | d317195f5d11 | b32135e745cb | 269 | none; cut at node 461 | 3,120: 38 with more ground above the level, 11 over 5 minutes longer, see below |
+| Fernie Alpine (`fernie-alpine`) | c4a1381a7753 | a513e76e4fe6 | 692 | 639 on Freeway | 760, nothing changed |
+| Crested Butte (`crested-butte-mountain`) | 444dccac439c | 8a344380f2de | 634 | none | 1,740, nothing changed |
+| Taos (`taos-valley`) | 73a9cde30960 | none | 521, 734 | | |
+| Kicking Horse (`kicking-horse`) | b88d6f54adb3 | none | 697 | | |
+
+On every copy, with both kinds of directions: 0 trips lost, no run lost; tests/resorts, tests/connections and tests/run-ends pass.
+
+- **The Summit at Snoqualmie:** the first 341 m of Wildside Cat Track, from the top of the Wildside chair to where the blue way begins, are black instead of blue. The resort's Summit West map of 2026 has only black symbols there. A second AI reader who had only the picture read black too; both readings are "probable". The ground did not change, only its level: from the top of the chair, 19 trips of blue skiers now count up to 149 m more black, and 19 trips of green skiers up to 46 m more black with about 118 m less blue. 11 blue trips from the foot of the chair avoid it and take about 7 minutes longer. The cut that row 269 planned (blue above, black below) was the wrong way round.
+- **Fernie:** Window Chute #2 is reached from Freeway on skis, as on the resort's map of December 2026, instead of a climb of 33 m from Window Chute #1. Where exactly the link runs rests on our terrain. Green and blue skiers then have 231 m less black on the way to it (checked from the top of the White Pass chair). A black skier from there who asks for this double black run is now sent over 146 m of double black (Corner Pocket) and arrives after 10 minutes instead of 39 without any.
+- **Crested Butte:** the link to Upper Forest goes round on the ground: at most 17 degrees instead of 28. Terrain only; the resort's site is closed to us.
+- **Taos:** a bent link was tried and not kept: it would send green and blue skiers through a chain of made-up links.
+- **Kicking Horse:** the map of December 2026 shows no way to the runs of T2.
+- The ski patrol numbers in the app for Fernie and Kicking Horse are the ones printed on these two maps.
+
+**Not checked:** the lines and levels of Fernie and Kicking Horse were not compared with the new maps again. Nothing was tried on a real phone.
+
+## Rows that waited for the resort, outside Europe, group 6 (2027-01-01)
+
+| Mountain | Live before | Copy | Rows | New node on a run | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- | --- |
+| Jackson Hole (`jackson-hole`) | bc60009f4df6 | a75267d4237b | 885 | none; cut at node 234 | 2,244, nothing changed |
+| Killington (`killington`) | 12c961449fd6 | 9be475fcd119 | 975 | none | 3,120, nothing changed |
+| Bretton Woods (`bretton-woods`) | 754a518b173d | none | 353, live is right | | |
+| Purgatory (`purgatory`) | 1c44e92669d3 | none | 486, 964 | | |
+| Winter Park (`winter-park`) | 651ea7902bfe | none | 306 | | |
+
+On both copies, with both kinds of directions: 0 trips lost, 0 on harder ground, 0 more than 5 minutes longer, no run lost; tests/resorts, tests/connections and tests/run-ends pass.
+
+- **Jackson Hole:** the way from just below the top of the Apres Vous chair to Upper Werner is called Easiest Way, as on the resort's map; the rest stays Togwotee Pass Traverse. Both are blue as before. The same copy hides the ten ways beyond the boundary that an owner agreed to (#1117, #1118): Rock Springs Bowl, Cody Bowl, Powder 8, Pucker Face, Four Shadows and No Shadows. No other run loses its way in or out, South Hoback included. The app counts 141 runs.
+- **Killington:** the Snowdon Quad has four seats, not three. Its ride time was not changed.
+- **Bretton Woods:** the planned cut of Peppersass is not needed; our line ends where the resort's map ends it.
+- **Purgatory:** the upper part of Deadspike is blue on the map, but the blue way on from it is missing on ours, and the map does not show where Lower Paul's Park begins. Both stay black.
+
+**Not checked:** the other lines of these maps were not compared again. Nothing was tried on a real phone.
+
+## Easy runs that begin on a harder one, outside Europe, group 1 (2027-01-01)
+
+`tools/harder_way_in.py` over the 650 live mountains outside Europe found 325 places (a way in counted once); 105 are too steep for the easier level and stay. The other 220, on 151 mountains, are checked biggest mountains first. A piece gets easier only when all four conditions in `docs/TRAIL_RATINGS.md` hold.
+
+| Mountain | Live before | Copy | Place | New node on a run | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- | --- |
+| Wolf Creek (`wolf-creek`) | a7c944538714 | b826e155e582 | Park Avenue | none; cut at node 132 | 924: 22 with less ground above the level, none with more |
+| Sun Peaks (`sun-peaks`) | 053d96a462ee | none | three, all stay | | |
+| Deer Valley (`deer-valley`) | 4d204d17f91c | none | one, stays | | |
+| Palisades Tahoe (`palisades-tahoe`) | 575285ac8c4d | none | one, stays | | |
+| Alta - Snowbird, Steamboat | not opened | none | five, all stay | | |
+
+On the Wolf Creek copy: 0 trips lost, 0 more than 5 minutes longer, no run lost; tests/resorts, tests/connections and tests/run-ends pass.
+
+- **Wolf Creek:** the first 170 m from the Alberta Lift are Park Avenue, blue, not Coyote Park Trail, black. The resort's map of 2026 draws the two beside each other from the lift top, the grooming report of 2027-01-01 has Park Avenue under Blues, a second AI reader with only the picture agrees, and the steepest 30 m are 13 degrees. Coyote Park Trail stays black from where Park Avenue turns away. The cut is in the config. Scrambler over the first 158 m of Lower Windjammer stays black: the map draws that piece blue, but the report lists neither run.
+- **Sun Peaks (map 2026-27):** Ausfahrt to our lower East Village Skiway, and Highway 22 to Mid-Mountain Cat Track, stay: the resort's map shows neither easier run there. Shortcut over Broadway (84 m, 18 degrees) stays: on the map Shortcut's blue line begins beside the top of Broadway, and the piece above it is not drawn.
+- **Deer Valley (map 2026-27):** the map draws upper Bluebell and Silver Buck green, the trail report read on 2026-12-22 has them blue. The sources disagree, so blue stays.
+- **Palisades Tahoe (Alpine map of October 2025):** the blue line of Wolverine begins below the piece in question, which the map does not draw.
+- **Alta - Snowbird:** Snowbird's map picture is on cms.snowbird.com, closed by its robots.txt. **Steamboat:** www.steamboat.com answered with a bot check (15:55 UTC). Neither was tried any further.
+
+## Easy runs that begin on a harder one, outside Europe, group 2 (2027-01-01)
+
+| Mountain | Live before | Copy | Place | New node on a run | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- | --- |
+| Panorama (`panorama-mountain`) | 4e2f502f2867 | 93d6837fad95 | Lower Canadian Way; Schober's Dream | none; cut at nodes 13 and 50 | 760, nothing changed |
+| Powder Mountain (`powder-mountain`) | c5dd997d7702 | c3fba1cb592c | Rod's Run; Lay of the Land | none; cut at node 255 | 480, nothing changed |
+| Mammoth (`mammoth`) | 449bf38b66b4 | none | five, all stay | | |
+| Telluride (`telluride`) | 36ad9bba464c | none | three, all stay | | |
+| Silver Star (`silver-star-mountain`) | 0b7e09951097 | none | one, stays | | |
+
+On both copies: 0 trips lost, 0 more than 5 minutes longer, no run lost; tests/resorts, tests/connections and tests/run-ends pass. The cuts are in the configs, the levels in the ratings files.
+
+- **Panorama:** the first 49 m past the foot of the Summit Quad are Lower Canadian Way, blue (3.7 degrees). Schober's Dream is black for 685 m down to the top of Alive Glades and blue for the 1,387 m below it, as far as Village Way (steepest 30 m 24.8 degrees). Sources: the resort's What's Open map of 2026-12-21, its snow report of 2027-01-01 (Schober's Dream Lower and Canadian Way intermediate, Upper advanced), and a second AI reader with only the picture.
+- **Powder Mountain (map 2026-27):** the first 198 m of Sanctuary from Cat Walk are Rod's Run, dashed blue; Sanctuary's own black line starts below the fork (steepest 30 m 11.2 degrees). The conditions page of 2027-01-01 lists Rod's Run, and a second AI reader agrees. The other way round: the ridge from Eden to Paradise past Yin and Yang to Bluebell was green with us, and the map draws it blue (622 m). It is now blue; Lay of the Land is green from Bluebell on. Bluebell's first 214 m stay blue for the same reason.
+- **Mammoth (brochure map 2026-27):** the map has names but no run lines, so it cannot show which run a piece belongs to.
+- **Telluride (the site still shows the map of 2024-25):** Last Chance begins on the black Satisfaction there too, so The Plunge above it stays black. Ute Park is green on that map, but the resort's page says the line straight off the lift is the intermediate one, so blue stays.
+- **Silver Star:** the map files lie on cms.skisilverstar.com, closed by its robots.txt.
+
+## Easy runs that begin on a harder one, outside Europe, group 3 (2027-01-01)
+
+| Mountain | Live before | Copy | Place | New node on a run | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- | --- |
+| Aspen Snowmass (`aspen-snowmass`) | 50fdbc5f74b1 | f55a7f243987 | Lunchline (Upper), made harder | none; cut at node 98 | 1,984: 119 with more blue for a green skier, see below; 4 with less |
+| Whitefish (`whitefish-mountain`) | 693720347de0 | none | one, stays | | |
+| Bogus Basin (`bogus-basin-mountain-recreation`) | 3efe6119d388 | none | one, stays | | |
+| Gore, Mt Hood Meadows | e535e2ad5d8d, 184fcf4eff51 | none | three, all stay | | |
+
+On the copy: 0 trips lost, no run lost; tests/resorts, tests/connections and tests/run-ends pass. The cut is in the config, the levels in the ratings file.
+
+- **Aspen Snowmass (map 2026-27):** the unnamed blue line from the top of the Coney Express stays: the map draws no green line there. The other way round: our Lunchline (Upper) was green from Max Park down. The map's green line begins only in the bend just above Ullrhof; the two lines that come down to it are blue. The 859 m above the bend are now blue, the 94 m below stay green. The grooming list has Lunchline (Upper) as beginner, without saying where it begins, so the harder level is kept.
+  The numbers: for a green skier 119 trips show more blue: 113 of them no more than the 859 m of this piece, which now has its true colour, the other 6 up to 1,045 m. 2 trips take more than 5 minutes longer, both with less hard ground. One trip, from the foot of Campground to the top of Two Creeks, goes from 400 to 517 m of black with 365 m less blue; it already led over black.
+- **Whitefish (maps 2026-27):** the piece from Russ's Street to where Goat Haunt turns off is blue on the map, seen close up; green Caribou begins in the bend below it, as with us. Seen from further away it looks green. The Frontside and Northside maps were compared for pieces that we show easier: none found.
+- **Bogus Basin:** the map lies on media.bogusbasin.org, whose robots.txt answers 403. **Gore:** goremountain.com's robots.txt answers 403. **Mt Hood Meadows:** the pages load their content from an address that gives no robots.txt we can read.
+
+## Easy runs that begin on a harder one, outside Europe, group 4 (2027-01-01)
+
+| Mountain | Live before | Copy | Place | New node on a run | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- | --- |
+| Cannon (`cannon-mountain`) | 1834778f16cf | ba918d9b356a | Baron's Run (rows 17 and 925) | none; cut at node 283 | 612, nothing changed |
+| Bromont (`bromont-montagne-d-experience`) | 343f5cb1adc0 | none | one, stays | | |
+| Mt Bachelor, Schweitzer, Whitewater | no readable map | none | five, all stay | | |
+
+On the Cannon copy: 0 trips lost, 0 more than 5 minutes longer, no run lost; tests/resorts, tests/connections and tests/run-ends pass. The cut is in the config, the levels in the ratings file.
+
+- **Cannon (the site shows the map of 2025-26):** both places of the search stay. The map draws Turnpike blue down to the foot of Blue Ball, where our Lower Turnpike begins too, and Avalanche black past the turn to Banshee. Found on the way: Baron's Run is black only down to the Access Trail, and blue for the 407 m below it (steepest 30 m 14 degrees). The mountain report of 2027-01-01 lists the two parts apart, with lengths that fit (1,105 and 369 m), and a second AI reader with only the map agrees. All other levels of the report were compared with ours: none of ours is easier.
+- **Bromont (map 2026-27):** Daveluyville is blue as far as the green Victoriaville, so the 247 m in question stay blue. The printed list was compared with our ratings: none of ours is easier for a run that we show.
+- **Mt Bachelor:** the map lies on cms.mtbachelor.com, closed by its robots.txt. **Schweitzer:** schweitzer.com and www.schweitzer.com send on to each other, no page came. **Whitewater:** the robots.txt files of its two addresses send on to each other, so neither could be read.
+
+## Easy runs that begin on a harder one, outside Europe, group 5 (2027-01-01)
+
+| Mountain | Live before | Copy | Place | New node on a run | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- | --- |
+| Mount Buller (`mount-buller`) | 270a7765105c | be66db562d76 | the name Laurie's Way | none | 3,444, nothing changed |
+| 49 Degrees North (`49-north-mountain`) | 0dd8874e58e8 | none | one, stays | | |
+| Bolton Valley (`bolton-valley`) | a020465ba140 | none | one, stays | | |
+| Brighton, Stratton | no readable map | none | two, both stay | | |
+
+On the Mount Buller copy: 0 trips lost, no run lost; tests/resorts, tests/connections and tests/run-ends pass. The name is in the config.
+
+- **Mount Buller (map 2026 and winter list, both on www.mtbuller.com.au):** both places of the search stay. Summit Slide is Advanced on the list (the map draws it blue; the harder level stays, as before), and Dam Run is black on both from its top. Found on the way: our "Fall Line" (212937499) is the resort's Laurie's Way, black on map and list, from Standard to the foot of Bull Run; only the name changes. The list of 81 names was compared with ours: none of ours is easier.
+- **49 Degrees North (map 2026-27):** Gold Pan Alley is black and Hobbit Forest is only a name printed on the trees, with no line, so no blue way in is shown. All levels on the map were compared with ours: none of ours is easier.
+- **Bolton Valley (the site shows the map of 2024-25):** Intro is black from Timberline Peak to the midstation. All levels on the map were compared with ours: none of ours is easier.
+- **Brighton:** no trail map that we can read on its pages. **Stratton:** www.stratton.com answers with a bot check.
+
+## Easy runs that begin on a harder one, outside Europe, group 6 (2027-01-01)
+
+| Mountain | Live before | Copy | Place | New node on a run | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- | --- |
+| Mt Norquay (`mt-norquay`) | 78cb92c435c6 | 1dad653335ba | The Big Easy, made harder | none; cut at node 135 | 264: 11 green trips with at most 102 m more blue (97 m with v.1.3.0), none over 5 minutes longer |
+| Brundage (`brundage`) | 1510fce37ecd | none | one, stays | | |
+| Mount Rose (`mount-rose-tahoe`) | f7ba4d206f4f | none | one, stays | | |
+| Holiday Valley (`holiday-valley`) | fdf25162d409 | none | two, both stay | | |
+| Loon (`loon`) | no readable map | none | one, stays | | |
+
+On the Mt Norquay copy: 0 trips lost, no run lost, no ground two levels above anyone; tests/resorts, tests/connections and tests/run-ends pass. The cut is in the config, the level in the ratings file.
+
+- **Mt Norquay (map 2025-26):** the place of the search stays: Abracadabra is one blue entry on the map. Found on the way: the top 275 m of our green Easy Out are The Big Easy (59a), which the resort lists as Intermediate; now blue with its own name. The map prints it green, so the harder level counts, as for Deerfoot Trail. All 11 trips already had 447 m or more of blue, because every way down from the Mystic Express begins on blue. The rest of the list (79 entries) was compared with ours: none of ours is easier.
+- **Brundage (front side 2025-26, Lakeview 2024-25):** the 157 m of 1283435557 from Alpine to the top of the Bear Chair have no line on the map, so they stay blue. No level of ours is easier than on these two maps. The Hidden Valley map was not read.
+- **Mount Rose (maps of 2025):** Kit Carson Traverse is blue on the map for its whole length. None of ours is easier.
+- **Holiday Valley (file of 2025-05-02 and the run list):** the first 9 m of Moonshadow and the 79 m of Wall Top have no line in an easier colour on the map. None of ours is easier, as at the full check of 2026-12-25.
+- **Loon:** the map PDF lies on cdn.sanity.io, whose robots.txt closes PDF files, and the mountain report shows no list of runs without scripts.
+
+## Easy runs that begin on a harder one, outside Europe, group 7 (2027-01-01)
+
+| Mountain | Live before | Copy | Place | New node on a run | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- | --- |
+| Nakiska (`nakiska`) | e32b31e2b46a | d407cdf31ef0 | Easy Street and Homesteader Easy Way, made easier | none; cut at node 103 | 264: 29 with less ground above the level, none with more, none over 5 minutes longer |
+| Mont-Sainte-Anne (`mont-sainte-anne`) | 5752b36bf692 | none | one, stays | | |
+| Lost Trail (`lost-trail`) | 4db4754fefb2 | none | one, stays | | |
+| Waterville Valley (`waterville-valley`) | 6061d78fa574 | none | not read | | |
+| Whiteface (`whiteface`) | a43cdee6b32c | none | not read | | |
+
+On the Nakiska copy: 0 trips lost, no run lost; tests/resorts, tests/connections and tests/run-ends pass. The cut and the name are in the config, the levels in the ratings file. The app counts 70 runs as before.
+
+- **Nakiska (map 2026-27, open runs and grooming reports of 2027-01-01):** below the point where Grand Trunk (5) ends, the map draws Easy Street (65) on in green for 296 m, and from there Homesteader Easy Way (30) in green for 876 m. Ours had them blue, as parts of Grand Trunk and Lower Homesteader. Both reports have 65 and 30 green; a second AI reader with only the picture agrees; the forks are the same; steepest 30 m 12.9 and 14.2 degrees. Lower Homesteader itself stays blue. Two places of the search stay: the first 152 m of Big Bear (blue on the map) and 51 m of North Axe (black). None of ours is easier than the map or the reports.
+- **Mont-Sainte-Anne (south map of 2026-12, north map of 2024-01):** La Montmorency is black from its top, so the first 78 m on the way to La Palette stay black. None of ours is easier than the two maps. The map draws the lower end of La Crête (from the foot of the Panorama Express, 599 m, steepest 30 m 13.2 degrees) and of La Montmorency (from L'Érablière, 525 m, 21.0 degrees) in blue, at forks that are the same as ours. The printed list gives each run one level, black. The list decides, so both stay black (as at Elm). A place to ask the resort about: blue La Traverse ends at the foot of the Panorama Express, and the way on to the village is La Crête.
+- **Lost Trail (map file of 2023-10, still the one on the site):** Lower Oreo has a blue line down to the slow zone, so its first 69 m stay blue. None of ours is easier than the map.
+- **Waterville Valley:** two pages were opened, no map was read; then the site answered 429 (about 16:33 UTC). The place stays.
+- **Whiteface:** whiteface.com answers 403 to a request for robots.txt. The place stays.
+
+## Easy runs that begin on a harder one, outside Europe, group 8 (2027-01-01)
+
+| Mountain | Live before | Copy | Place | New node on a run | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- | --- |
+| The Summit at Snoqualmie (`three-summits`) | d317195f5d11 | none | one, stays; new row 1894 | | |
+| Saddleback (`saddleback`) | 16b27e867728 | none | one, stays | | |
+| Black Mountain (`black-mountain`) | 69797a370970 | none | two, both stay | | |
+| Bridger Bowl (`bridger-bowl`) | 6f5ab7fb33fb | none | three, all stay | | |
+| Mont Sutton (`mont-sutton`) | 147f7792702c | none | one, stays | | |
+
+- **Snoqualmie (West, Central and East maps of 2026):** the map draws Creek Run (green) as one line from the end of Milwaukee Ridge, past Cutoff and over the feet of Kendall, Chikamin and Sarrah's. Its middle is missing on ours, so a green skier from Cutoff is led over the last 106 m of Kendall (14.7 degrees) and the last 103 m of Central to East (7.3 degrees), both blue. These pieces may be Creek Run itself, but without its line our fork cannot be compared with the map's: they stay blue (row 1894). No level of ours is easier than on the three maps.
+- **Saddleback (map 2026-27 with its printed list):** the last 29 m of Supervisor lie beside The Pass at the foot of the Kennebago Quad; the map draws no blue line there. None of ours is easier than the list.
+- **Black Mountain (trail list on the conditions page, 2027-01-01):** the map picture lies on static.wixstatic.com, whose robots.txt answers 403, so the two places could not be looked at. None of ours is easier than the list.
+- **Bridger Bowl:** both map files are PDFs on cdn.sanity.io, closed by its robots.txt. Nothing could be compared.
+- **Mont Sutton (map 2026-27 with its printed list):** Entonnoir is black from its top, and the map has no easier way from there to the blue part of Attraction. None of ours is easier than the list.
+
+## Easy runs that begin on a harder one, outside Europe, group 9 (2027-01-01)
+
+| Mountain | Live before | Copy | Place | New node on a run | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- | --- |
+| Brian Head (`brian-head`) | 8ffdd0496038 | c21a6235f0b8 | one, was ours too easy: two pieces **harder** | none | 1,300, nothing changed |
+| Le Massif (`le-massif`) | c89c2815a224 | 772153b58898 | one, and the whole easy way down: two runs easier | none | 612: 56 with less blue, none over 5 minutes longer |
+| Granite Peak (`granite-peak`) | 4c003fba7729 | none | three, all stay | | |
+| Mont Orford (`mont-orford`) | b09393106928 | none | one, stays | | |
+| Whakapapa (`whakapapa`) | a03cc410af39 | none | two, both stay | | |
+
+On both copies: 0 trips lost, none with more ground above the skier's level, no shown run lost; tests/resorts, tests/connections and tests/run-ends pass. Cards: 59 runs on both, as before.
+
+- **Brian Head (map 2026-27), harder:** the green "Navajo Loop" is the resort's blue Navajo Connector: it leaves Kodachrome, goes round the outside of the Navajo Express top and ends on Navajo. It is blue now, with the resort's name. An earlier note had read it as another piece. The unnamed green piece from the turn of Kodachrome to the top of Fremont is blue on the map too. Both begin on blue runs, so no green skier loses a way.
+- **Le Massif (list of 2027-01-01, map of November 2024):** the list has La Desjardins (Bas) and La Combe (Haut) as easy, and the map draws both green from the end of La Gagné, as part of its marked easy way from the summit. A second AI reader with only the picture saw green throughout. Each is a whole line of ours; steepest 30 m 17.6 and 15.8 degrees. From the gondola and from the Camp-Boule lift, a green skier is now led down Jean-Noël, Gagné, Combe and Ancienne, as the map marks it, with no blue; before, 401 m of blue and three crossings on foot, and about 2 minutes longer. La Racine stays blue (19.5 degrees), and so does La Goélette (easy in the list, blue on the map).
+- **Granite Peak (mountain report of 2027-01-01 and the current map):** Sundance, Panorama, Legends, Shadow Ridge and Idle Wild are black as whole runs in both. None of ours is easier.
+- **Mont Orford (map 2025-26 and the conditions list):** Magog is blue from its top; Pente Douce begins lower down. None of ours is easier.
+- **Whakapapa:** the map PDF lies on media.whakapapa.com, whose robots.txt answers 403. Our ratings file of 2026-12-22 names that PDF as its source; it was not opened again.
+
+## Easy runs that begin on a harder one, outside Europe, group 10 (2027-01-01)
+
+| Mountain | Live before | Copy | Place | New node on a run | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- | --- |
+| La Parva (`la-parva`) | 4afa24898c73 | 49fe204236dd | three: one blue now, two stay; 958 m **harder** | 52, where JC is cut, and 34, where Tubo Barros Negros is cut (both were joins) | 1,740, no change in harder ground or over 5 minutes |
+| Cranmore (`cranmore-mountain`) | f1ebaaeb1cb1 | none | one, stays | | |
+| Tenney Mountain (`tenney-mountain`) | bc667aa627db | none | one, stays | | |
+| Cerro Catedral (`cerro-catedral`) | 1a96ac4e7201 | none | one, stays | | |
+| Hemu (`resort-xinjiang-uyghur-6230ab`) | 806a937b307f | none | one, stays | | |
+
+On the copy: 0 trips lost, no shown run lost; tests/resorts, tests/connections and tests/run-ends pass. Card: 55 runs, as before.
+
+- **La Parva (map of winter 2026 and the run list, 2027-01-01), harder:** the upper 958 m of JC, a name the resort does not have, were blue. They carry the start and the end of the outer Barros Negros loop, and the map has only red and black lines there: red now.
+  **Easier:** the map draws Camino La Bandera blue to the foot of the Águilas lift, as a line of its own, and the list has it as intermediate; a second AI reader saw the same. Ours ended on Tubo Barros Negros. The 79 m that the two share (steepest 30 m 10.4 degrees) are blue, and the last 369 m of JC, blue before too, carry the name. The directions used to step across the red piece; they follow the run now.
+  El Don and 58 are on neither the map nor the list (row 1092), so nothing changes there.
+- **Cranmore (map 2026-27 and the snow report):** Hurricane is black to its end, and only black runs lead to it. None of ours is easier.
+- **Tenney Mountain (the map on its site, of December 2024):** Lower Hornet is black from its top; the blue Half Moon begins beside it lower down. None of ours is easier.
+- **Cerro Catedral:** no map on the two pages opened, and the levels of its snow report come from an outside service. Nothing could be compared.
+- **Hemu:** no official page found (earlier check).
+
+## Easy runs that begin on a harder one, outside Europe, group 11 (2027-01-01)
+
+| Mountain | Live before | Copy | Place | New node on a run | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- | --- |
+| Sunrise Park (`sunrise-park`) | 069d178d295f | 6acb40075385 | one, stays; 963 m **harder** | 137 on Lupe's Rainbow and 138 on Lonestar, where they are cut | 364, no change |
+| Timberline Lodge (`timberline-lodge`) | 4616e5d4a859 | f0b77d9b9d2b | 466 m green now; the places lower down stay | none | 1,104: 112 with less ground above the level, none with more, 6 over 5 minutes longer |
+| Deer Mountain (`deer-mountain-village`) | 87493fc79464 | none | one, stays | | |
+| Mount Ashland (`mount-ashland`) | cdc39066b557 | none | two, stay | | |
+| Belleayre (`belleayre-mountain-center`) | 6b00d45a76e4 | none | two, stay | | |
+
+On both copies: 0 trips lost, no shown run lost; tests/resorts, tests/connections and tests/run-ends pass. Card: Sunrise Park 51 runs (was 50: Lower Lupe's Rainbow has its own name now), Timberline 51, as before.
+
+- **Sunrise Park (map 2024-25 and the snow report), harder:** the map draws Lupe's Rainbow green only down to Shorty and black below, and the list has Lower Lupe's Rainbow as a black diamond. Ours was green to the end. The lower 459 m are black now (steepest 30 m 25.6 degrees). Shorty is not on our map: the cut is about 50 m above the bend at which the map has it.
+  The map also draws a piece of Lonestar blue, with the green Easy Out round it. Ours was green all the way. 504 m are blue now (steepest 30 m 18.8 degrees), from the join of Phoenician to where the steep ground ends. Easy Out is not on our map (row 948), so Lonestar has no green way past the blue piece here; Denny's Way and Sunset Meadow are the green way down from that side.
+  El Khorn stays: the map has Lupe's Rainbow begin beside Wikieup, not on Elk Horn, so our fork is not the map's.
+- **Timberline Lodge (map PDF of September 2025 and the conditions page), easier:** the map draws Main Run Pucci green from the top of the Pucci lift to West Leg Road and blue below, and the list has Main Run Pucci-Upper green and -Lower blue; a second AI reader saw the same. Steepest 30 m 15.3 degrees. A green skier gets from the top of Pucci to its foot on green runs now.
+  The six longer trips are all for green skiers and avoid a walk or the blue run: from the foot of Magic Mile to the foot of Jeff Flood 14 to 19 minutes (112 m of blue and 78 m on foot before, none now); from the Magic carpet to Magic Mile 4 to 10, to Palmer 13 to 19 and, three times, to the FTC Handle Tow 6 more (57 m less on foot each).
+  The lower part of Main Run Pucci and Brother Beau are blue on the map and the list, so the green Waterline and Walt's Baby still begin below blue ones.
+- **Deer Mountain (map of May 2023):** Chute is black to its end, where the blue Milk Way begins. Every level agrees with ours.
+- **Mount Ashland (map of 2024 and the mountain report):** Circe is black to its end, and the two boundary lines that leave it are not on the map. Every level agrees with ours or is the harder of the two sources.
+- **Belleayre:** the site refuses us. Nothing could be compared.
+
+## Pieces the resort's map draws harder than ours, outside Europe (2027-01-01)
+
+Which maps were read, and the count behind the list: `docs/TWO_COLOUR_CHECK_WORLD.md`.
+
+| Mountain | Live before | Copy | Place | New node on a run | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- | --- |
+| Revelstoke (`revelstoke-mountain`) | 3754c3d8aff3 | 1faff97013e1 | 335 m **harder** | none | 364, no change |
+| Castle Mountain (`castle-mountain`) | 9ced93ca7ffb | e16c6f16a45d | Mid-Traverse, 762 m, green → blue: **harder** (its name is red on the map, its line blue) | none | 364, no change |
+| Killington (`killington`) | 9be475fcd119 | 8187843bd942 | last 104 m of Great Bear and the 166 m loop beside Bittersweet, blue → black: **harder** | none (cut at the existing node 285) | 3120, no change |
+| Magic Mountain (`magic-mountain`) | fc3c100632b8 | 86a8f0625713 | last 212 m of Upper Wizard and first 177 m of Trick, blue-black → black: **harder** | none (cut at the existing node 12) | 180, no change |
+| Red River (`red-river`) | 47c63f7723ae | 910565c514a2 | Hollywood, 621 m, guess green → guess blue: **harder**, still marked as a guess | none | 364, no change |
+| Snow Summit (`snow-summit`) | cb6fa54d6e23 | 0cc2262c43bf | Log Road Trail, Comeback Trail and 6 Road Trail, 885 m, green → blue: **harder** | none | 1,740: 69 with more blue for green skiers, at most 185 m, 9 over 5 minutes longer, see below |
+| Teton Pass (`teton-pass`) | 834f024cb934 | 5443f718b460 | No-Name Lift hidden for this winter; not a harder piece, found on the way | none | 60: 8 lost, all to the top of the hidden lift; 4 with more hard ground, all from its foot, see below |
+| Muju Deogyusan (`muju-deogyusan-muju-deogyusan`) | fde5f39978ea | 8fa5182fda28 | Eastern, upper part (이스턴 상단), 368 m, green → blue: **harder** | none | 924: 130 with more blue for green skiers, at most 363 m, none with more black, none over 5 minutes longer |
+| Montage Mountain (`montage-mountain`) | 1d13895c7064 | efb32e93fe55 | Spur, 83 m from Switch to Spike, and the last 105 m of Snake, from Spike to Mainline: both nameless, green → blue, and named: **harder** | 927 (part) | 264, nothing changed |
+
+On every copy but Teton Pass: 0 trips lost, no shown run lost, cards as before. tests/resorts, tests/connections and tests/run-ends pass on all of them.
+
+- **Revelstoke (27-map.pdf, made 2026-11-24):** the map prints Critical Path in black at the top, blue from Greenhorn down, and black again from The Last Spike - Upper to The Last Spike - Mid. Ours had everything below Greenhorn blue. The last 335 m are black now (steepest 30 m 24.7 degrees). The cut is in the config (`split_ways`, key 20373396434) and the level in the ratings file.
+- **Snow Summit (winter map of 2026):** three roads are drawn blue and were green on ours. Live since 2027-01-01.
+  **Open point about the directions, not about the map:** to keep a green skier off a short piece of blue, they now choose long walks. Green skiers from the foot of Chair 6 to Chairs 2, 3 and 9: 23 to 36 or 37 minutes, on foot 109 to 1,369, 1,406 and 1,369 m, in place of 88 m of blue. From the top of Chair 5 to Chair 3: 16 to 34 minutes, on foot 171 to 1,143 m.
+  The other longer ones: from the foot of Chairs 3 and 9 to Chairs 6 and 7, 16 or 17 to 37 or 38 minutes (on foot 225 to 311 m); from the top of Chair 10 to Chair 3, 19 to 26 minutes (on foot 250 to 489 m).
+- **Teton Pass (map of 2026):** "No-Name Lift, not operating", and the mountain page counts two lifts, Big Bear Chair and a conveyor; a second AI reader read the same words. Card: lifts 3 to 2. The map still draws the 11 runs that start beyond that lift, and no page of the resort says how people get to them. So they stay drawn, and `tests/fixtures/connections/teton-pass.json` says "no way", as for the summit runs of Mount Racey, whose gondola is closed this winter.
+  **Push this map only after that file is on main.** From the foot of the closed lift a green skier now has 114 m two levels above, a blue one 289 m one level above; that spot is itself reached over the black North Gully Escape.
+  Every level agrees with the map. Tomahawk (black) is on the map and missing on ours.
+- **Montage Mountain (the resort's map of winter 2026, read 2027-01-01):** it draws both links blue. The app counts 23 runs instead of 22. The green link from the foot of Switch to the lodge (44670054) and the one between Lower Runaway and Cannonball (45777671, 61 m) are not on the map and stay as they are.
+- **Muju Deogyusan (the resort's Slope Map, read 2027-01-01):** it draws Eastern blue from the top of the Yacht lift to the top
+  of the Boat lift, and green below. The typed list counts the whole run as beginner, so the two disagree and the harder level
+  holds. Green skiers keep the lower part, from the Boat lift.
+
 ## Eight European mountains from the open rows (2027-01-01)
 
 | Mountain | Live before | Copy | Rows | New node on a run | Trips, both kinds of directions |
@@ -488,3 +807,17 @@ The resort's map, its list and a second, blind reader agree on each; merged firs
 | Himos (`hiihtokeskus-himosvuori`) | 25 West Park (570 m, steepest 30 m 15.5 degrees): red to blue | `-chk` | 038327864712 |
 
 Himos: of 924 trips none is lost, longer or harder, 33 cross less ground above the skier's level, with today's directions and with v.1.3.0.
+
+## Open rows in Europe where a run may be shown too easy (2027-01-01)
+
+All open rows in Europe that wait for the resort were read for a run that may be too easy. Twelve were looked at on today's live maps.
+
+| Mountain | Live before | Copy | Rows done |
+| --- | --- | --- | --- |
+| Guzet-Neige (`guzet-neige`) | fc345e4f41c6 | d8d553c6fc82 (`-chk`) | 1342 in part |
+
+- **Guzet-Neige:** the unnamed line 149923529 (598 m, from the foot of the Col d'Escot chair to the top of Picou) turns from green to blue. The resort's map draws the blue Les Crêtes there and nothing green. Green and blue are one level in the directions, so no trip changes. Read by one reader. 48 runs, 0 lost; tests/resorts, tests/connections and tests/run-ends pass.
+- **Right as they are, closed:** Disentis (229), Adelboden-Lenk (239), Kreischberg (261), Saalbach (263), 4 Vallées (265), Le Grand Domaine (266), Anzère (270), Hafjell (271). Port Ainé (1358): the piece in question is red on ours already.
+- **Didveli (189):** Half Pipe 1 stays green. The blue Half Pipe 2 is missing on ours and waits for a new extract.
+
+**Maps read on 2027-01-01:** Hafjell (www.alpinco.com), Valmorel (www.valmorel.com, 2026-27), Bakuriani (mta.ski) and Guzet (www.guzet.ski, 2025). The others rest on the readings of December. Nothing was tried on a real phone.

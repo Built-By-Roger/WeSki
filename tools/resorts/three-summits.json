@@ -67,5 +67,16 @@
   "1326369676": "Sarrah's",
   "1326369678": "Lower Sarrah's",
   "391450606": "Reggie's"
- }
+ },
+ "split_ways": {
+  "1357899169": [
+   [
+    -121.422573,
+    47.414041
+   ],
+   "",
+   ""
+  ]
+ },
+ "split_ways_note": "Wildside Cat Track: black from the top of the Wildside chair to where the blue way begins, blue below (Summit West trail map 2026); levels in way_ratings"
 }
