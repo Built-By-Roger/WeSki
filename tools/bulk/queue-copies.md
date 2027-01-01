@@ -414,6 +414,24 @@ On the Wolf Creek copy: 0 trips lost, 0 more than 5 minutes longer, no run lost;
 - **Palisades Tahoe (Alpine map of October 2025):** the blue line of Wolverine begins below the piece in question, which the map does not draw.
 - **Alta - Snowbird:** Snowbird's map picture is on cms.snowbird.com, closed by its robots.txt. **Steamboat:** www.steamboat.com answered with a bot check (15:55 UTC). Neither was tried any further.
 
+## Easy runs that begin on a harder one, outside Europe, group 2 (2027-01-01)
+
+| Mountain | Live before | Copy | Place | New node on a run | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- | --- |
+| Panorama (`panorama-mountain`) | 4e2f502f2867 | 93d6837fad95 | Lower Canadian Way; Schober's Dream | none; cut at nodes 13 and 50 | 760, nothing changed |
+| Powder Mountain (`powder-mountain`) | c5dd997d7702 | c3fba1cb592c | Rod's Run; Lay of the Land | none; cut at node 255 | 480, nothing changed |
+| Mammoth (`mammoth`) | 449bf38b66b4 | none | five, all stay | | |
+| Telluride (`telluride`) | 36ad9bba464c | none | three, all stay | | |
+| Silver Star (`silver-star-mountain`) | 0b7e09951097 | none | one, stays | | |
+
+On both copies: 0 trips lost, 0 more than 5 minutes longer, no run lost; tests/resorts, tests/connections and tests/run-ends pass. The cuts are in the configs, the levels in the ratings files.
+
+- **Panorama:** the first 49 m past the foot of the Summit Quad are Lower Canadian Way, blue (3.7 degrees). Schober's Dream is black for 685 m down to the top of Alive Glades and blue for the 1,387 m below it, as far as Village Way (steepest 30 m 24.8 degrees). Sources: the resort's What's Open map of 2026-12-21, its snow report of 2027-01-01 (Schober's Dream Lower and Canadian Way intermediate, Upper advanced), and a second AI reader with only the picture.
+- **Powder Mountain (map 2026-27):** the first 198 m of Sanctuary from Cat Walk are Rod's Run, dashed blue; Sanctuary's own black line starts below the fork (steepest 30 m 11.2 degrees). The conditions page of 2027-01-01 lists Rod's Run, and a second AI reader agrees. The other way round: the ridge from Eden to Paradise past Yin and Yang to Bluebell was green with us, and the map draws it blue (622 m). It is now blue; Lay of the Land is green from Bluebell on. Bluebell's first 214 m stay blue for the same reason.
+- **Mammoth (brochure map 2026-27):** the map has names but no run lines, so it cannot show which run a piece belongs to.
+- **Telluride (the site still shows the map of 2024-25):** Last Chance begins on the black Satisfaction there too, so The Plunge above it stays black. Ute Park is green on that map, but the resort's page says the line straight off the lift is the intermediate one, so blue stays.
+- **Silver Star:** the map files lie on cms.skisilverstar.com, closed by its robots.txt.
+
 ## Eight European mountains from the open rows (2027-01-01)
 
 | Mountain | Live before | Copy | Rows | New node on a run | Trips, both kinds of directions |

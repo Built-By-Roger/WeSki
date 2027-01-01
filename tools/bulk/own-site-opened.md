@@ -479,3 +479,5 @@ Not read: the map of Tanay (its picture is on static.tildacdn.com, whose robots.
 
 **Outside Europe, easy runs that begin on a harder one (2027-01-01): open, maps read:** Palisades Tahoe (www.palisadestahoe.com), Deer Valley (www.deervalley.com), Wolf Creek (wolfcreekski.com), Sun Peaks (www.sunpeaksresort.com).
 Closed: cms.snowbird.com, where Snowbird's trail map lies (robots.txt); www.snowbird.com itself is open. Steamboat (www.steamboat.com) answers its home page with a bot check: a refusal, do not open.
+Group 2, open: Mammoth (www.mammothmountain.com, sc.mammothmountain.com), Panorama (www.panoramaresort.com), Powder Mountain (powdermountain.com, pictures on images.prismic.io), Telluride (tellurideskiresort.com), Silver Star (www.skisilverstar.com).
+Closed: cms.skisilverstar.com (robots.txt closes everything), and the PDF files on powdermountain.cdn.prismic.io.
