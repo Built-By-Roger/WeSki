@@ -2483,7 +2483,7 @@ async function switchVoice(on) {
 function speakNav() {
   const nav = S.nav;
   if (!nav || !nav.route) return;
-  if (voiceOn()) for (const line of guide.update(nav, S.me?.speed || 0)) speaker.say(line, nav.fresh);
+  if (voiceOn()) speaker.sayAll(guide.update(nav, S.me?.speed || 0), nav.fresh);
   if (window.SkiWithMeWatch?.active) {
     const cue = turnCues.update(nav, S.me?.speed || 0);
     if (cue && cue.id !== S.lastCue) { S.lastCue = cue.id; setTimeout(() => pushWatch(true), 0); }   // a tap is due: send at once

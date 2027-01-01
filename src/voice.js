@@ -118,6 +118,9 @@ export class Speaker {
     speechSynthesis.speak(u);
   }
 
+  /** Several sentences one after the other: an urgent start cuts off what is being said, never its own next sentence. */
+  sayAll(lines, urgent = false) { lines.forEach((line, i) => this.say(line, urgent && !i)); }
+
   stop() { if (this.ok) speechSynthesis.cancel(); }
 }
 
