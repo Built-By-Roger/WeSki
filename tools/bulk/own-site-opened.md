@@ -481,3 +481,7 @@ Not read: the map of Tanay (its picture is on static.tildacdn.com, whose robots.
 Closed: cms.snowbird.com, where Snowbird's trail map lies (robots.txt); www.snowbird.com itself is open. Steamboat (www.steamboat.com) answers its home page with a bot check: a refusal, do not open.
 Group 2, open: Mammoth (www.mammothmountain.com, sc.mammothmountain.com), Panorama (www.panoramaresort.com), Powder Mountain (powdermountain.com, pictures on images.prismic.io), Telluride (tellurideskiresort.com), Silver Star (www.skisilverstar.com).
 Closed: cms.skisilverstar.com (robots.txt closes everything), and the PDF files on powdermountain.cdn.prismic.io.
+Group 3, open: Whitefish (skiwhitefish.com), Aspen Snowmass (www.aspensnowmass.com), Bogus Basin's pages (bogusbasin.org).
+Closed: media.bogusbasin.org and goremountain.com (robots.txt answers 403).
+Group 4, open: Cannon (www.cannonmt.com, map picture on admin.cannonmt.com), Bromont (www.bromontmontagne.com, map PDF there), Mt Bachelor's pages (www.mtbachelor.com).
+Closed: cms.mtbachelor.com (robots.txt). Not readable on 2027-01-01: schweitzer.com, and skiwhitewater.com with whitewatermountainresort.com (each sends on to the other).

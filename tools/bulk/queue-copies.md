@@ -432,6 +432,36 @@ On both copies: 0 trips lost, 0 more than 5 minutes longer, no run lost; tests/r
 - **Telluride (the site still shows the map of 2024-25):** Last Chance begins on the black Satisfaction there too, so The Plunge above it stays black. Ute Park is green on that map, but the resort's page says the line straight off the lift is the intermediate one, so blue stays.
 - **Silver Star:** the map files lie on cms.skisilverstar.com, closed by its robots.txt.
 
+## Easy runs that begin on a harder one, outside Europe, group 3 (2027-01-01)
+
+| Mountain | Live before | Copy | Place | New node on a run | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- | --- |
+| Aspen Snowmass (`aspen-snowmass`) | 50fdbc5f74b1 | f55a7f243987 | Lunchline (Upper), made harder | none; cut at node 98 | 1,984: 119 with more blue for a green skier, see below; 4 with less |
+| Whitefish (`whitefish-mountain`) | 693720347de0 | none | one, stays | | |
+| Bogus Basin (`bogus-basin-mountain-recreation`) | 3efe6119d388 | none | one, stays | | |
+| Gore, Mt Hood Meadows | e535e2ad5d8d, 184fcf4eff51 | none | three, all stay | | |
+
+On the copy: 0 trips lost, no run lost; tests/resorts, tests/connections and tests/run-ends pass. The cut is in the config, the levels in the ratings file.
+
+- **Aspen Snowmass (map 2026-27):** the unnamed blue line from the top of the Coney Express stays: the map draws no green line there. The other way round: our Lunchline (Upper) was green from Max Park down. The map's green line begins only in the bend just above Ullrhof; the two lines that come down to it are blue. The 859 m above the bend are now blue, the 94 m below stay green. The grooming list has Lunchline (Upper) as beginner, without saying where it begins, so the harder level is kept.
+  The numbers: for a green skier 119 trips show more blue: 113 of them no more than the 859 m of this piece, which now has its true colour, the other 6 up to 1,045 m. 2 trips take more than 5 minutes longer, both with less hard ground. One trip, from the foot of Campground to the top of Two Creeks, goes from 400 to 517 m of black with 365 m less blue; it already led over black.
+- **Whitefish (maps 2026-27):** the piece from Russ's Street to where Goat Haunt turns off is blue on the map, seen close up; green Caribou begins in the bend below it, as with us. Seen from further away it looks green. The Frontside and Northside maps were compared for pieces that we show easier: none found.
+- **Bogus Basin:** the map lies on media.bogusbasin.org, whose robots.txt answers 403. **Gore:** goremountain.com's robots.txt answers 403. **Mt Hood Meadows:** the pages load their content from an address that gives no robots.txt we can read.
+
+## Easy runs that begin on a harder one, outside Europe, group 4 (2027-01-01)
+
+| Mountain | Live before | Copy | Place | New node on a run | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- | --- |
+| Cannon (`cannon-mountain`) | 1834778f16cf | ba918d9b356a | Baron's Run (rows 17 and 925) | none; cut at node 283 | 612, nothing changed |
+| Bromont (`bromont-montagne-d-experience`) | 343f5cb1adc0 | none | one, stays | | |
+| Mt Bachelor, Schweitzer, Whitewater | no readable map | none | five, all stay | | |
+
+On the Cannon copy: 0 trips lost, 0 more than 5 minutes longer, no run lost; tests/resorts, tests/connections and tests/run-ends pass. The cut is in the config, the levels in the ratings file.
+
+- **Cannon (the site shows the map of 2025-26):** both places of the search stay. The map draws Turnpike blue down to the foot of Blue Ball, where our Lower Turnpike begins too, and Avalanche black past the turn to Banshee. Found on the way: Baron's Run is black only down to the Access Trail, and blue for the 407 m below it (steepest 30 m 14 degrees). The mountain report of 2027-01-01 lists the two parts apart, with lengths that fit (1,105 and 369 m), and a second AI reader with only the map agrees. All other levels of the report were compared with ours: none of ours is easier.
+- **Bromont (map 2026-27):** Daveluyville is blue as far as the green Victoriaville, so the 247 m in question stay blue. The printed list was compared with our ratings: none of ours is easier for a run that we show.
+- **Mt Bachelor:** the map lies on cms.mtbachelor.com, closed by its robots.txt. **Schweitzer:** schweitzer.com and www.schweitzer.com send on to each other, no page came. **Whitewater:** the robots.txt files of its two addresses send on to each other, so neither could be read.
+
 ## Eight European mountains from the open rows (2027-01-01)
 
 | Mountain | Live before | Copy | Rows | New node on a run | Trips, both kinds of directions |
