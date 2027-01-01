@@ -494,4 +494,7 @@ Closed: whiteface.com (robots.txt answers 403) and Waterville Valley (www.waterv
 Group 8, open: The Summit at Snoqualmie (www.summitatsnoqualmie.com, map pictures on cdn.sanity.io), Saddleback (www.saddlebackmaine.com, map PDF there), Black Mountain's pages (www.blackmt.com), Mont Sutton (montsutton.com, map picture there), Bridger Bowl's pages (bridgerbowl.com).
 Closed: static.wixstatic.com (robots.txt answers 403), so Black Mountain's map picture, and Bridger Bowl's map PDFs on cdn.sanity.io.
 
+Group 9, open: Brian Head (www.brianhead.com, 10 seconds between pages), Granite Peak (www.skigranitepeak.com, map PDF there), Le Massif (www.lemassif.com, map PDF there), Mont Orford (montorford.com, map PDF there), Whakapapa's pages (www.whakapapa.com).
+Closed: media.whakapapa.com (robots.txt answers 403), so Whakapapa's map PDF.
+
 **The stricter reading (2027-01-01).** A STOP from either tool is a stop: first `robots.mjs`, then `fetch_allowed.mjs`. A robots.txt that names Claude or Anthropic closes the site to us, also when the group closes only a few paths, so White Pine, Sky Tavern and Waterville Valley are closed. The one exception is a file that names us to allow us (Poley Mountain): open, and `fetch_allowed.mjs` decides page by page. The 71 other addresses used or tried in this work that day were checked with `robots.mjs`: none names us. Addresses that had refused (403, 429, bot check) were not asked again.

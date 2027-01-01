@@ -62,6 +62,9 @@
    "hike"
   ]
  ],
+ "way_names": {
+  "380746653": "Navajo Connector"
+ },
  "links_notes": {
   "Navajo Express (top) - Dineh": "the trail map draws Kodachrome leaving the Navajo Express top westward and joining Dineh down to the Wildflower base; OpenStreetMap lacks that piece",
   "Wildflower (top) - Brave (walked)": "the trail map draws Kodachrome from the Wildflower top across to the Navajo Express top, where Brave starts; OpenStreetMap lacks that traverse, so it is joined as a walk (a ski join along the nearest mapped line climbed 13 m)"

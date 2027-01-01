@@ -530,6 +530,24 @@ On the Nakiska copy: 0 trips lost, no run lost; tests/resorts, tests/connections
 - **Bridger Bowl:** both map files are PDFs on cdn.sanity.io, closed by its robots.txt. Nothing could be compared.
 - **Mont Sutton (map 2026-27 with its printed list):** Entonnoir is black from its top, and the map has no easier way from there to the blue part of Attraction. None of ours is easier than the list.
 
+## Easy runs that begin on a harder one, outside Europe, group 9 (2027-01-01)
+
+| Mountain | Live before | Copy | Place | New node on a run | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- | --- |
+| Brian Head (`brian-head`) | 8ffdd0496038 | c21a6235f0b8 | one, was ours too easy: two pieces **harder** | none | 1,300, nothing changed |
+| Le Massif (`le-massif`) | c89c2815a224 | 772153b58898 | one, and the whole easy way down: two runs easier | none | 612: 56 with less blue, none over 5 minutes longer |
+| Granite Peak (`granite-peak`) | 4c003fba7729 | none | three, all stay | | |
+| Mont Orford (`mont-orford`) | b09393106928 | none | one, stays | | |
+| Whakapapa (`whakapapa`) | a03cc410af39 | none | two, both stay | | |
+
+On both copies: 0 trips lost, none with more ground above the skier's level, no shown run lost; tests/resorts, tests/connections and tests/run-ends pass. Cards: 59 runs on both, as before.
+
+- **Brian Head (map 2026-27), harder:** the green "Navajo Loop" is the resort's blue Navajo Connector: it leaves Kodachrome, goes round the outside of the Navajo Express top and ends on Navajo. It is blue now, with the resort's name. An earlier note had read it as another piece. The unnamed green piece from the turn of Kodachrome to the top of Fremont is blue on the map too. Both begin on blue runs, so no green skier loses a way.
+- **Le Massif (list of 2027-01-01, map of November 2024):** the list has La Desjardins (Bas) and La Combe (Haut) as easy, and the map draws both green from the end of La Gagné, as part of its marked easy way from the summit. A second AI reader with only the picture saw green throughout. Each is a whole line of ours; steepest 30 m 17.6 and 15.8 degrees. From the gondola and from the Camp-Boule lift, a green skier is now led down Jean-Noël, Gagné, Combe and Ancienne, as the map marks it, with no blue; before, 401 m of blue and three crossings on foot, and about 2 minutes longer. La Racine stays blue (19.5 degrees), and so does La Goélette (easy in the list, blue on the map).
+- **Granite Peak (mountain report of 2027-01-01 and the current map):** Sundance, Panorama, Legends, Shadow Ridge and Idle Wild are black as whole runs in both. None of ours is easier.
+- **Mont Orford (map 2025-26 and the conditions list):** Magog is blue from its top; Pente Douce begins lower down. None of ours is easier.
+- **Whakapapa:** the map PDF lies on media.whakapapa.com, whose robots.txt answers 403. Our ratings file of 2026-12-22 names that PDF as its source; it was not opened again.
+
 ## Eight European mountains from the open rows (2027-01-01)
 
 | Mountain | Live before | Copy | Rows | New node on a run | Trips, both kinds of directions |
