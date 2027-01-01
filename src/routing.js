@@ -248,22 +248,25 @@ export class Router {
   }
 
   /** What a walk says beyond its length: beside, the metres of it with ground of STEEP_DEG or more under it or close to its
-   *  sides, and for a marked hike (graph edge: hike) rise and drop, the metres it climbs and descends along its line. */
+   *  sides (sure: STEEP_MIN or more of them on a straight link, where no building or road cut deceives), and for a marked hike (graph edge: hike) rise and drop, the metres it climbs and descends along its line. */
   _walkFacts(pts, bits, hike) {
     if (!this.geo) return {};
-    const g = this.geo, lim = Math.tan((STEEP_DEG * Math.PI) / 180) * 24, line = [];
-    for (const b of bits) line.push(...pts.slice(b.i0 + (line.length ? 2 : 0), b.i1));
+    const g = this.geo, lim = Math.tan((STEEP_DEG * Math.PI) / 180) * 24, line = [], ends = [];   // ends: as in _steepOn()
+    for (const b of bits) { line.push(...pts.slice(b.i0 + (line.length ? 2 : 0), b.i1)); ends.push(lineLength(line)); }
     const total = lineLength(line), n = Math.max(1, Math.ceil(total / JOIN_STEP));
-    let beside = 0;
+    let beside = 0, made = 0;
     for (let i = 0; i < n; i++) {
       const [ax, ay] = pointAlong(line, (i * total) / n), [bx, by] = pointAlong(line, ((i + 1) * total) / n), d = Math.hypot(bx - ax, by - ay) || 1;
-      if (BESIDE.some((o) => {
+      if (!BESIDE.some((o) => {
         const x = (ax + bx) / 2 - ((by - ay) / d) * o, y = (ay + by) / 2 + ((bx - ax) / d) * o;
         return Math.hypot(g.elev(x + 12, y) - g.elev(x - 12, y), g.elev(x, y + 12) - g.elev(x, y - 12)) >= lim;
-      })) beside += total / n;
+      })) continue;
+      beside += total / n;
+      const mid = ((i + 0.5) * total) / n;
+      if (bits[ends.findIndex((x) => x >= mid - 1e-6)].made) made += total / n;
     }
     const p = hike && this._joinProfile({ pts: line });
-    return { ...(hike ? { rise: p?.up ?? 0, drop: p?.down ?? 0 } : {}), ...(beside >= STEEP_MIN ? { beside } : {}) };
+    return { ...(hike ? { rise: p?.up ?? 0, drop: p?.down ?? 0 } : {}), ...(beside >= STEEP_MIN ? { beside, ...(made >= STEEP_MIN ? { sure: true } : {}) } : {}) };
   }
 
   /** A run's steepest 30 m in degrees, measured like a join's (memoised). */

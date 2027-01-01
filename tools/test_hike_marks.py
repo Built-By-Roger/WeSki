@@ -38,9 +38,9 @@ class Marks(unittest.TestCase):
         self.assertEqual(self.put("hike", climbs(31)), {"hike": 1})
         self.assertEqual(self.put("hike", climbs(29)), {})
 
-    def test_the_gate_only_with_the_hike(self):
+    def test_the_gate_is_marked_on_a_plain_walk_too(self):
         self.assertEqual(self.put("hike gate", climbs(40)), {"hike": 1, "gate": 1})
-        self.assertEqual(self.put("hike gate", climbs(20)), {})
+        self.assertEqual(self.put("hike gate", climbs(20)), {"gate": 1})
 
     def test_the_climb_counts_on_the_way_to_the_run(self):
         self.assertEqual(self.put("hike", climbs(-60)), {})

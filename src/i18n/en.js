@@ -1730,6 +1730,8 @@ export default {
   2819: "Part of the way is a hike: {0}.",
   2820: "There is steep ground on the way or close beside it. Follow the resort’s signs and ask ski patrol.",
   2821: "{0} on foot, {1} up, {2} down",
+  2822: "may be steep ground beside it",
+  2823: "There may be steep ground beside this path.",
   2850: "Snow and rain",
   2851: "Steepness",
   2852: "Sun and shade",

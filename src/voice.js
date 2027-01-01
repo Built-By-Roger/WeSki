@@ -62,9 +62,10 @@ export class Guide {
     const cur = steps[0], next = steps[1], left = cur.dist, v = Math.max(speed || 0, 1);
     // a walk off the runs over steep ground, at the start or the end: said once, as soon as the way includes one
     const steepWalk = r.steepWalk && once('steep walk:' + nav.name) ? t('Caution: part of the way is off the runs, over steep ground. The app does not know a safe way.') : '';
-    // a marked hike: how long and how high, once as soon as the way includes it (not the numbers when it is the step said now), and its gate
+    // a marked hike: how long and how high, once as soon as the way includes it (not the numbers when it is the step said now), and the gate of a walk or hike
     const hikes = steps.filter((s) => s.hike), total = hikeTotal(hikes);
-    const hike = hikes.length && once('hike:' + nav.name) ? [nav.fresh && cur.hike ? '' : t('Part of the way is a hike: {0}.', footText(total, this.fmt, this.fmt)), gateNote(hikes.find((s) => s.gate))].filter(Boolean).join(' ') : '';
+    const gated = steps.find((s) => s.gate);
+    const hike = (hikes.length || gated) && once('hike:' + nav.name) ? [!hikes.length || (nav.fresh && cur.hike) ? '' : t('Part of the way is a hike: {0}.', footText(total, this.fmt, this.fmt)), gateNote(gated)].filter(Boolean).join(' ') : '';
     const caution = (s) => {
       const w = s.steep && steepWalk ? null : walkNote(s), down = downNote(s);
       return (s.over ? ' ' + t('Caution: that is above your limit.') : '') + (w ? ' ' + w.say : '') + (down && once('down:' + s.ref) ? ' ' + down : '');   // once per lift

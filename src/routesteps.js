@@ -87,7 +87,10 @@ export function steepWalkWarning(r, fmtDist) {
 export function walkNote(s) {
   if (s.steep) return { text: t('steep ground, no known safe way'), say: t('Caution: steep ground, no known safe way.'), strong: true };
   if (s.steepOn === 'link') return { text: t('steep walk'), say: t('Caution: steep walk.'), strong: true };
-  if (s.beside) return { text: t('steep ground close beside'), say: t('Caution: steep ground close beside the way.'), strong: true };
+  // plainly on a straight link, on a hike and where the path itself is steep; milder beside a mapped path: the heights beside a
+  // building or a road cut can deceive
+  if (s.beside && (s.sure || s.hike || s.steepOn)) return { text: t('steep ground close beside'), say: t('Caution: steep ground close beside the way.'), strong: true };
+  if (s.beside) return { text: t('may be steep ground beside it'), say: t('There may be steep ground beside this path.'), strong: false };
   if (s.steepOn === 'path') return { text: t('may be steep in places'), say: t('This path may be steep in places.'), strong: false };
   return null;
 }
@@ -110,7 +113,7 @@ export function hikeText(s, fmtDist, fmtUp, lower = false) {
   return lower ? t('hike {0}, {1} up', d, fmtUp(up)) : t('Hike {0}, {1} up', d, fmtUp(up));
 }
 
-/** The line under a hike through the resort's own gate, or ''. */
+/** The line under a walk or hike through the resort's own gate, or ''. */
 export const gateNote = (s) => (s?.gate ? t('Through the resort’s gate: check that it is open.') : '');
 
 /** The hikes among these steps together, for footText(): {dist, up, down}. */
@@ -122,7 +125,7 @@ export function hikeWarning(r, fmtDist, fmtUp) {
   if (!all.length) return null;
   const sum = hikeTotal(all);
   const steep = all.some((s) => s.beside || s.steepOn === 'link');
-  return { title: t('Part of the way is a hike'), text: [t('{0}.', footText(sum, fmtDist, fmtUp)), gateNote(all.find((s) => s.gate)),
+  return { title: t('Part of the way is a hike'), text: [t('{0}.', footText(sum, fmtDist, fmtUp)), gateNote(r.steps.find((s) => s.gate)),
     steep && t('There is steep ground on the way or close beside it. Follow the resort’s signs and ask ski patrol.')].filter(Boolean).join(' ') };
 }
 

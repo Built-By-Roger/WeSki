@@ -49,6 +49,15 @@ describe('hikes the map marks', () => {
     expect(hikeWarning(go(hump(8)), metres, metres).text).toBe('400 m on foot, 40 m up.');
     expect(new Guide(metres).update({ route: go(hump(25)), name: 'Bowl', fresh: true }, 1).join(' ')).toContain('400 m on foot, 40 m up, 25 m down.');
   });
+  it('the gate is told on a plain walk too, before the start and aloud', () => {
+    const r = go(map({ mark: { gate: 1 } }));
+    expect([r.steps.at(-1).hike, hikeWarning(r, metres, metres)]).toEqual([undefined, null]);
+    expect(gateNote(r.steps.at(-1))).toBe('Through the resort’s gate: check that it is open.');
+    const said = new Guide(metres).update({ route: r, name: 'Bowl', fresh: true }, 1).join(' ');
+    expect(said).toContain('then walk 400 m.');
+    expect(said).toContain('Through the resort’s gate: check that it is open.');
+    expect(said).not.toContain('hike');
+  });
   it('the mark changes no way, distance or time', () => {
     const a = go(map({ cliff: true })), b = go(map({ mark: gate, cliff: true }));
     expect([b.pts, b.time, b.dist, b.climb, b.steps.length]).toEqual([a.pts, a.time, a.dist, a.climb, a.steps.length]);

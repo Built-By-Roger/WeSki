@@ -2780,6 +2780,8 @@ function renderChrome() {
   }
   if (nav.over && r) html += `<div class="warnbox over" translate="no"><b>⚠ ${esc(nav.over.title)}</b>${esc(nav.over.text)}</div>`;
   if (nav.steepWalk && r && !nav.arrived) html += `<div class="warnbox over" translate="no"><b>⚠ ${esc(nav.steepWalk.title)}</b>${esc(nav.steepWalk.text)}</div>`;
+  const gate = nav.hike || nav.arrived ? '' : gateNote(r?.steps.find((s) => s.gate));   // a hike's box names the gate itself
+  if (gate) html += `<div class="warnbox" translate="no">${esc(gate)}</div>`;
   if (nav.hike && r && !nav.arrived) html += `<div class="warnbox over" translate="no"><b>⚠ ${esc(nav.hike.title)}</b>${esc(nav.hike.text)}</div>`;
   if (nav.wayOn && r) html += `<div class="warnbox over" translate="no"><b>⚠ ${esc(nav.wayOn.title)}</b>${esc(nav.wayOn.text)}</div>`;
   if (w) html += box(w);

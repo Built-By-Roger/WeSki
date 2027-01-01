@@ -4,8 +4,8 @@
 usage: python3 tools/hike_marks.py [--write] <map folder> [...]   e.g. public/data/alyeska; without --write it changes nothing
        python3 tools/hike_marks.py --names [<map folder> ...]     every name in "links" looked up as the build does (default: all)
 
-A walk that climbs HIKE_UP metres or more on its way to the run gets `hike` on its graph edge, and `gate` too for "hike gate"; one
-that climbs less stays a walk. tools/build_data.py does this for a new map; this tool does it for a built one, and changes
+A walk that climbs HIKE_UP metres or more on its way to the run gets `hike` on its graph edge; one
+that climbs less stays a walk. "hike gate" puts `gate` on it either way. tools/build_data.py does this for a new map; this tool does it for a built one, and changes
 nothing else in it, so no way, distance or time changes. "Hikes" in docs/MAPS.md, "Joins" in docs/MAP_CONFIG.md.
 """
 import glob
@@ -61,7 +61,7 @@ def back(pts):
 def mark(pts, elev, gate):
     """The mark of a walk, given the way it goes to the run."""
     p = ski_joins.profile(pts, elev)
-    return {"hike": 1, **({"gate": 1} if gate else {})} if p and p["up"] >= HIKE_UP else {}
+    return {**({"hike": 1} if p and p["up"] >= HIKE_UP else {}), **({"gate": 1} if gate else {})}
 
 
 def find(R, links):
@@ -138,7 +138,7 @@ def main(args):
         marked = {id(e): m for _, e, _, m, _ in done if m}
         print(f"{R['id']}: {len(marked)} walks marked, {sum('gate' in m for m in marked.values())} of them with a gate; {len(done)} hike links in the config")
         for (a, b, how, *_), e, up, m, exact in done:
-            says = "no such walk on this map" if not e else f"{e['len']:.0f} m, climbs {up:.0f} m: " + ("hike, gate" if "gate" in m else "hike" if m else "stays a walk")
+            says = "no such walk on this map" if not e else f"{e['len']:.0f} m, climbs {up:.0f} m: " + (("hike" if "hike" in m else "stays a walk") + (", gate" if "gate" in m else ""))
             print(f"  {a} -> {b} ({how}) {says}" + ("" if exact or not e else " (starts elsewhere than the config says)"))
         if write and marked:
             with open(f"{folder}/resort.json.new", "w") as f:

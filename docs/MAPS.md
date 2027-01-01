@@ -132,10 +132,10 @@ the steep part lies on a straight link the build made up, "may be steep in place
 because the heights beside a building or a road cut can deceive. No way is refused or changed for it.
 
 Every walk also says "steep ground close beside" when 20 m or more of it has ground of 30 degrees or more on it or within
-about 35 m beside it (`Router._walkFacts`).
+about 35 m beside it (`Router._walkFacts`); on a mapped path that is not steep itself it says "may be steep ground beside it".
 
 **Hikes.** A walking link the config marks as a hike (`"hike"`, `"hike gate"`) and that climbs 30 m or more in all on its way to
-the run carries `hike` (and `gate`) on its graph edge; one that climbs less stays a "Walk". `tools/build_data.py` puts the mark on,
+the run carries `hike` on its graph edge; one that climbs less stays a "Walk". `gate` is put on either and always told. `tools/build_data.py` puts the mark on,
 and `python3 tools/hike_marks.py --write <map folder>` puts it on a built map without changing anything else. It is its
 own step, "Hike 670 m, 77 m up" (the climb along its line), with a warning before the start, once aloud: how long, how
 many metres up and (from 10 m) down, the resort's gate, and steep ground on the way or beside it. Hiking back is no easy way on from there: the runs above the limit are

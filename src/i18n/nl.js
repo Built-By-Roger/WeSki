@@ -1221,6 +1221,8 @@ export default {
   2819: "Een deel van de route is te voet: {0}.",
   2820: "Er is steil terrein op de route of vlak ernaast. Volg de borden van het skigebied en vraag het de pistepatrouille.",
   2821: "{0} te voet, {1} omhoog, {2} omlaag",
+  2822: "ernaast kan steil terrein zijn",
+  2823: "Naast dit pad kan steil terrein zijn.",
   2850: "Sneeuw en regen",
   2851: "Steilheid",
   2852: "Zon en schaduw",

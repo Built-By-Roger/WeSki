@@ -47,6 +47,12 @@ describe('steep walks inside a route', () => {
     expect(s.steepOn).toBe('path');
     expect(walkNote(s)).toEqual({ text: 'may be steep in places', say: 'This path may be steep in places.', strong: false });
   });
+  it('steep ground beside it: milder on a mapped path than on a straight link', () => {
+    const beside = (mapped) => { const r = map({ mapped }); r.geo.elev = (x, y) => 1500 - Math.max(0, Math.min(90, y - 12)) * 1.2; return walkOf(new Router(r.resort, r.geo)).s; };
+    expect(walkNote(beside(false)).text).toBe('steep ground close beside');
+    expect(beside(true).steepOn).toBeUndefined();
+    expect(walkNote(beside(true))).toEqual({ text: 'may be steep ground beside it', say: 'There may be steep ground beside this path.', strong: false });
+  });
   it('30 degrees counts for everyone, 25 for a green limit', () => {
     const r = map({ deg: 28 });
     expect(walkOf(r, 0).s.steepOn).toBe('link');
