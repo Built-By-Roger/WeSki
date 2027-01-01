@@ -70,7 +70,7 @@ how late it comes, and whether a replaced notification taps again every time (#1
 | Watch app: Now (resort, run with rating chip, speed, vertical, Start tracking or End & save with a confirmation, SOS button, directions card with End), Today, Friends (meeting point first, then friends nearest first, arrow north-up, tap for "Go to …"), Emergency (patrol and general numbers that dial from the watch, position, a fallback 911/112 screen before any snapshot); one big screen only while the phone's motion lock is on; wrist taps when directions start, change step and arrive | `ios-beta/watch/app/` | type-checked against the Mac SDK with stand-ins; built and screenshotted in CI |
 | Watch-face widget (circular, rectangular, inline, corner): today's vertical while tracking, live friends in a group, else the app's name | `ios-beta/watch/widget/`, `ios-beta/watch/shared/WidgetText.swift` | built in CI |
 | Adding both targets to the generated Xcode project (embed steps, same version and build number as the iPhone app, icon from the logo) | `ios-beta/watch/add_watch.py`, called by `configure.py` when `SKIWITHME_WATCH=1` | `ios-beta/test_add_watch.py` against a saved copy of Capacitor 9's project (`watch/testdata/`): every reference resolves, files go to the right targets |
-| CI | `.github/workflows/watch-build.yml` (pull requests touching `ios-beta/` or `src/watchlink.js`): device and simulator builds, checks the watch app and widget are embedded, screenshots of each watch screen with made-up data on the smallest watch and on a large one (the folder `app-store`, in a size the App Store takes), and of the iPhone app starting; `ios-beta.yml` adds the watch only when `vars.WATCH_IN_TESTFLIGHT == 'true'` | artifact "SkiWithMe-watch" on the run |
+| CI | `.github/workflows/watch-build.yml` (pull requests touching `ios-beta/` or `src/watchlink.js`): device and simulator builds, checks the watch app and widget are embedded, screenshots of each watch screen with made-up data on one simulated watch (the last in the runner's list; its name is in the log), then of the iPhone app starting, and last the same screens on a 46 mm watch, in a size the App Store takes; `ios-beta.yml` adds the watch only when `vars.WATCH_IN_TESTFLIGHT == 'true'` | artifacts "SkiWithMe-watch" and "SkiWithMe-watch-app-store" on the run |
 
 Added on 2026-12-10 and 2026-12-11: a wrist tap before each turn and the distance to it (`TurnCues` in
 `src/watchlink.js`, same timing as the spoken directions), lift waits (`watchLift`), and the watch's own labels in the
@@ -83,9 +83,17 @@ Not built yet: recording without the phone and Apple Health from the watch (phas
 
 ### The watch in TestFlight and in releases
 
-Switched on since 2027-01-01: both App IDs, the app group and the two signing profiles exist. The profiles are the secrets
-`IOS_WATCH_PROFILE_BASE64` and `IOS_WATCH_WIDGET_PROFILE_BASE64` in the GitHub environment `production`. A profile runs out
-after a year; make a new one then and replace the secret.
+Switched on since 2027-01-01. The watch app and its widget each have an App ID and an App Store profile (Apple's developer
+website), saved as base64 text in a secret of the GitHub environment `production`:
+
+| App ID | Secret with its profile |
+| --- | --- |
+| `app.builtbyroger.skiwithme.watchkitapp` | `IOS_WATCH_PROFILE_BASE64` |
+| `app.builtbyroger.skiwithme.watchkitapp.widget` | `IOS_WATCH_WIDGET_PROFILE_BASE64` |
+
+Both App IDs have App Groups switched on with `group.app.builtbyroger.skiwithme`: the widget reads the watch app's last snapshot
+through it. The iPhone app's own App ID does not need it. **A profile runs out after a year:** make a new one for the same App ID
+with the same distribution certificate as the app's profile, and replace the secret. Never put a profile into a chat.
 
 **To take the watch out again,** set the repository variable `WATCH_IN_TESTFLIGHT` to anything but `true` (GitHub → Settings →
 Secrets and variables → Actions → Variables). The next build is then the iPhone app alone.
@@ -144,7 +152,7 @@ What crosses the link every few seconds, kept small on purpose (the map and the 
 
 | Phone to watch | When | Size |
 | --- | --- | --- |
-| `state`: resort name, tracking on/off, current run or lift (name, rating), speed, today's stats, pass flags | Every few seconds while tracking, as "application context" (only the newest one is kept) | under 1 KB |
+| `state`: resort name, tracking on/off, current run or lift (name, rating), speed, today's stats | Every few seconds while tracking, as "application context" (only the newest one is kept) | under 1 KB |
 | `friends`: name, distance, bearing, run or lift, age of position, for each member | When the group updates, at most every 5 s | under 2 KB |
 | `route`: the next two steps, distance to the next turn, the turn direction | When directions are on and the step changes | under 1 KB |
 | `sos`: patrol and local numbers, coordinates, nearest run and lift | When a resort opens, and on request | under 1 KB |
@@ -223,7 +231,7 @@ Each phase is its own pull request into `main`, with its own TestFlight build tr
 ## Lessons from Zach's earlier watch app (from #312), and where they stand
 
 Applied: a companion app that may also run alone (`WKRunsIndependentlyOfCompanionApp`), never watch-only; bundle ids
-registered by hand (step 1 above); nothing secret in application context (only the snapshot's plain text); no usage
+registered by hand ("The watch in TestFlight and in releases" above); nothing secret in application context (only the snapshot's plain text); no usage
 strings needed yet (the watch asks for no location or health data in this cut; when phase 3 does, they go in the
 watch's own Info.plist); presses queued until the link is ready; the widget reads the watch's own shared store;
 simulators picked by id in CI; one big number per screen, two taps at most, no paging while moving. Still to watch for:

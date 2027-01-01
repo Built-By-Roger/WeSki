@@ -63,6 +63,7 @@ are done, release builds leave it out. Android needs nothing.
 `ios-beta/livecard/samples.mjs` and starts one for real: `SkiWithMe-card.png`, `SkiWithMe-card-top.png` and the heights in
 `card.log` (at most 160 points, or the iPhone cuts the card) are in the run's `SkiWithMe-beta` file.
 
-The small layout for the watch is compiled there but not in the pictures: the simulators do not pass the card on to a watch.
+`SkiWithMe-card-watch.png` shows the watch's small layout at the sizes of the smallest and the largest watch, in English and German, the last
+one without news. It is drawn by the iPhone app: the simulators do not pass the card on to a watch, so the Smart Stack itself is not seen.
 
 Only a real phone can show whether the card keeps changing in a pocket, locked, for a whole day, friends included. Not tried yet.

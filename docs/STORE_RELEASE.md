@@ -261,8 +261,8 @@ release, see "The watch in TestFlight and in releases" in `docs/WATCH_PLAN.md`.
 Series 10, 11 and 12 ([Apple's list](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/),
 checked 2027-01-01). Use the same size in every language of the listing.
 
-1. GitHub → Actions → **Apple Watch build** → the newest green run on the version being released (or Run workflow) → download "SkiWithMe-watch" → open the
-   folder `app-store`.
+1. GitHub → Actions → **Apple Watch build** → the newest green run on the version being released (or Run workflow) → download
+   "SkiWithMe-watch-app-store" and unzip it.
 2. Upload these to the Apple Watch slot, in this order: `1-map`, `4-find-friend`, `11-map-with-directions`, `8-on-a-lift`, `12-today`.
    Leave out `14-emergency`: its patrol number is made up.
 
@@ -274,16 +274,19 @@ the day's numbers are made up. Look at every picture before uploading it.
 ```
 ON YOUR APPLE WATCH
 • The mountain, your friends and your next turn on your wrist, sent from your iPhone
-• Start your ski day, see today's numbers and reach the emergency numbers without taking out your phone
+• See today's numbers and reach the emergency numbers without taking out your phone
 ```
 
-Say nothing about battery life, or about skiing without the phone: the first was never measured, the second is not built.
+Say nothing about battery life, or about skiing without the phone: the first was never measured, the second is not built. Starting
+the ski day from the watch is left out too: a mountain has to be open on the phone, and it is not known whether Start works with the
+phone put away. It may come back after the try on a real watch (#1066).
 
 **Review note.** Add to the notes under "Apple: steps", step 5:
 
 ```
-Apple Watch: the watch app is a companion to the iPhone app and needs it. It shows a small map of the mountain, friends in the group, the day's numbers, directions and emergency numbers, all sent from the iPhone. It has no sign-in or purchases of its own and asks for no permissions.
-To see it without being at a ski resort: install SkiWithMe on the iPhone and its paired watch, open any mountain on the iPhone, for example Stowe, and keep it open. Then open SkiWithMe on the watch: it shows that mountain's map. Tap the bar at the bottom for the menu with Friends, Today, Directions and Emergency. Your own position appears on the map only at the resort.
+Apple Watch: the watch app is a companion to the iPhone app and needs it. It shows a small map of the mountain, friends in the group, the day's numbers, directions and emergency numbers, all sent from the iPhone. It has no sign-in or purchases of its own, and the watch app itself asks for no permissions.
+Notifications: when directions start and a paired watch has SkiWithMe, the iPhone asks once to send notifications. They are for a tap on the wrist before each turn while the iPhone is locked. If the skier says no, directions work without them.
+To see it without being at a ski resort: install SkiWithMe on the iPhone and its paired watch, open any mountain on the iPhone, for example Stowe, and keep it open. Then open SkiWithMe on the watch: it shows that mountain's map. Swipe up on the bar at the bottom, or tap the mountain's name in it, for the menu with Friends, Today, Directions and Emergency. Your own position appears on the map only at the resort.
 ```
 
 ## What both stores ask about data

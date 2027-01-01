@@ -22,7 +22,7 @@ concurrency:
 jobs:
   build:
     runs-on: macos-26
-    timeout-minutes: 40
+    timeout-minutes: 50
     env:
       SKIWITHME_WATCH: '1'
       APP_VERSION: '1.0.0'   # only for this trial build; releases take theirs from the tag
@@ -64,60 +64,8 @@ jobs:
           test -d "$RUNNER_TEMP/sim/Build/Products/Debug-watchsimulator/SkiWithMeWatch.app"
       - name: Watch screens on the watch simulator
         run: |
-          set -euo pipefail
           node tools/dev/watch_demo.mjs "$RUNNER_TEMP/watch-demo"
-          # simulators are picked by id, never by name (names repeat across runtimes on the runner)
-          pick() {   # the last watch of the newest watchOS whose name holds $1; made when the runner has none
-            xcrun simctl list -j | python3 -c '
-          import json, sys
-          data = json.load(sys.stdin)
-          runtimes = [r for r in data["runtimes"] if r.get("platform") == "watchOS" and r.get("isAvailable")]
-          if not runtimes: sys.exit("No watchOS simulator runtime on this runner")
-          rt = sorted(runtimes, key=lambda r: [int(x) for x in r["version"].split(".")])[-1]
-          devices = [d for d in data["devices"].get(rt["identifier"], []) if d.get("isAvailable") and sys.argv[1] in d["name"]]
-          if devices: print(devices[-1]["udid"])
-          else:
-              kinds = [t for t in rt.get("supportedDeviceTypes", []) if "Watch" in t["name"] and sys.argv[1] in t["name"]]
-              if not kinds: sys.exit("No watch simulator called " + sys.argv[1])
-              print("create", kinds[-1]["identifier"], rt["identifier"])
-          ' "$1"
-          }
-          photograph() {   # every screen on the watch $1, into the folder $2
-            local watch shot
-            watch=$(pick "$1")
-            if [ "${watch%% *}" = create ]; then set -- "$1" "$2" $watch; watch=$(xcrun simctl create "CI Watch" "$4" "$5"); fi
-            echo "Watch simulator: $watch"
-            xcrun simctl boot "$watch"
-            xcrun simctl bootstatus "$watch" -b
-            xcrun simctl install "$watch" "$RUNNER_TEMP/sim/Build/Products/Debug-watchsimulator/SkiWithMeWatch.app"
-            mkdir -p "$2"
-            # the empty start (no phone)
-            xcrun simctl launch "$watch" app.builtbyroger.skiwithme.watchkitapp
-            sleep 8
-            xcrun simctl io "$watch" screenshot "$2/0-no-phone.png"
-            xcrun simctl terminate "$watch" app.builtbyroger.skiwithme.watchkitapp
-            # every screen with what the phone would send (tools/dev/watch_demo.mjs)
-            for shot in $(ls "$RUNNER_TEMP/watch-demo" | grep '^[0-9].*\.json$' | sed 's/\.json$//' | sort -n); do
-              xcrun simctl launch "$watch" app.builtbyroger.skiwithme.watchkitapp -demo "$RUNNER_TEMP/watch-demo" -shot "$shot"
-              sleep 5
-              xcrun simctl io "$watch" screenshot "$2/$shot.png"
-              # a picture of the watch face would mean the app stopped
-              xcrun simctl terminate "$watch" app.builtbyroger.skiwithme.watchkitapp || { echo "The watch app stopped on $shot"; exit 1; }
-            done
-            xcrun simctl shutdown "$watch"
-          }
-          photograph Watch "$RUNNER_TEMP/watch-shots"
-          # a large watch, in a size App Store Connect accepts (docs/STORE_RELEASE.md, "Apple Watch")
-          photograph 46mm "$RUNNER_TEMP/watch-shots/app-store"
-          # it also refuses pictures with a transparency layer, which the simulator adds
-          "$RUNNER_TEMP/icon-tools/bin/python" -c '
-          import pathlib, sys
-          from PIL import Image
-          for p in pathlib.Path(sys.argv[1]).glob("*.png"):
-              im = Image.open(p).convert("RGB")
-              if im.size != (416, 496): sys.exit(f"App Store Connect takes 416 x 496 from this watch, {p.name} is {im.size}")
-              im.save(p)
-          ' "$RUNNER_TEMP/watch-shots/app-store"
+          bash ios-beta/watch/photograph.sh Watch "$RUNNER_TEMP/sim/Build/Products/Debug-watchsimulator/SkiWithMeWatch.app" "$RUNNER_TEMP/watch-demo" "$RUNNER_TEMP/watch-shots"
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -141,3 +89,23 @@ jobs:
           name: SkiWithMe-iphone-start
           path: ${{ runner.temp }}/watch-shots/iphone-launch.png
           if-no-files-found: ignore
+      # last, so that a missing or slow second watch never keeps the checks above from running
+      - name: Watch screens for the App Store
+        timeout-minutes: 12
+        run: |
+          xcrun simctl shutdown all
+          # a large watch, in a size App Store Connect accepts (docs/STORE_RELEASE.md, "Apple Watch")
+          bash ios-beta/watch/photograph.sh 46mm "$RUNNER_TEMP/sim/Build/Products/Debug-watchsimulator/SkiWithMeWatch.app" "$RUNNER_TEMP/watch-demo" "$RUNNER_TEMP/app-store"
+          # it also refuses pictures with a transparency layer, which the simulator adds
+          "$RUNNER_TEMP/icon-tools/bin/python" -c '
+          import pathlib, sys
+          from PIL import Image
+          for p in pathlib.Path(sys.argv[1]).glob("*.png"):
+              im = Image.open(p).convert("RGB")
+              if im.size != (416, 496): sys.exit(f"App Store Connect takes 416 x 496 from this watch, {p.name} is {im.size}")
+              im.save(p)
+          ' "$RUNNER_TEMP/app-store"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: SkiWithMe-watch-app-store
+          path: ${{ runner.temp }}/app-store/

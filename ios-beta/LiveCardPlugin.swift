@@ -105,19 +105,31 @@ public class LiveCardPlugin: CAPPlugin, CAPBridgedPlugin {
 
     #if DEBUG
     /// The build's own pictures (.github/workflows/ios-beta.yml): draws the sample cards given in CARD_DEMO on the screen,
-    /// and starts the first one for real. Never in a build for skiers.
+    /// and starts the first one for real. With CARD_DEMO_WATCH it only draws them, as the small card of the Apple Watch. Never in a build for skiers.
     private func demo() {
         guard #available(iOS 16.2, *), let json = ProcessInfo.processInfo.environment["CARD_DEMO"], !json.isEmpty else { return }
         setvbuf(stdout, nil, _IONBF, 0)     // into the log file at once
         print("CARD_DEMO allowed: \(ActivityAuthorizationInfo().areActivitiesEnabled), app state: \(UIApplication.shared.applicationState.rawValue)")
         do {
             let states = try JSONDecoder().decode([LiveCardAttributes.ContentState].self, from: Data(json.utf8))
+            let watch = ProcessInfo.processInfo.environment["CARD_DEMO_WATCH"] != nil
             let page = ScrollView {
                 VStack(spacing: 12) {
-                    ForEach(Array(states.enumerated()), id: \.offset) { i, state in
-                        LiveCardView(state: state, isOld: i == states.count - 1)
-                            .background(GeometryReader { g in Color.cardNavy.onAppear { print("CARD_DEMO height \(i): \(g.size.height)") } })
-                            .clipShape(RoundedRectangle(cornerRadius: 24))
+                    if watch {
+                        ForEach(Array(states.enumerated()), id: \.offset) { i, state in
+                            HStack(spacing: 8) {
+                                ForEach([CGSize(width: 152, height: 69.5), CGSize(width: 198, height: 81.5)], id: \.width) { size in
+                                    LiveCardSmall(state: state, isOld: i == states.count - 1).frame(width: size.width, height: size.height)
+                                        .background(Color.cardNavy).clipShape(RoundedRectangle(cornerRadius: 16))
+                                }
+                            }
+                        }
+                    } else {
+                        ForEach(Array(states.enumerated()), id: \.offset) { i, state in
+                            LiveCardView(state: state, isOld: i == states.count - 1)
+                                .background(GeometryReader { g in Color.cardNavy.onAppear { print("CARD_DEMO height \(i): \(g.size.height)") } })
+                                .clipShape(RoundedRectangle(cornerRadius: 24))
+                        }
                     }
                 }.padding(12)
             }.background(Color(card: "#3b5168"))
@@ -125,7 +137,7 @@ public class LiveCardPlugin: CAPPlugin, CAPBridgedPlugin {
             host.modalPresentationStyle = .fullScreen
             bridge?.viewController?.present(host, animated: false)
             Task { @MainActor in
-                guard let first = states.first else { return }
+                guard !watch, let first = states.first else { return }
                 let shown = await self.show(first)
                 print("CARD_DEMO shown: \(shown), running: \(Activity<LiveCardAttributes>.activities.count)")
             }
