@@ -403,7 +403,7 @@ The same conditions, and for every copy again 0 trips and 0 runs lost, none with
 | --- | --- | --- | --- | --- |
 | Madonna di Campiglio (`campiglio-dolomiti-di-brenta`) | Boch gets its own first 124 m from the lift top (drawn, 13.1°); it crosses Nube d'oro | `-chk3` | 81ef4486399f | 236 / 230 |
 | Pizol (`pizol`) | 906998659 (47 m, 1.4°) is the start of blue Täli | `-chk` | 4ca72e274bac | 0 / 0 |
-| Tignes - Val d'Isère (`tignes-val-disere`) | Diebold: its 42 m gap is closed | `-chk4` | 927e70a39b4b | 0 / 0 |
+| Tignes - Val d'Isère (`tignes-val-disere`) | Diebold: its 42 m gap is closed; 17 wrong "not on the list" marks are gone as well | `-chk5` | 788b1ec253f1 | 0 / 0 |
 | Rinerhorn (`rinerhorn`) | blue 8 Standard starts at the top of the Nüllisch lifts (drawn, 142 m, 14.8°), no longer 146 m down red 9; it crosses red 9 | `-chk2` | a2ec2695b184 | 24 / 24 |
 | Saint-Luc - Chandolin (`saint-luc-chandolin`) | the blue parts of the two-colour runs 13 (882 m, 17.9°), 15 (1,221 m, 9.0°), 17 (762 m, 15.1°) and 25 (847 m, 11.1°): red to blue | `-chk2` | af5bdfc4bc04 | 200 / 200 |
 
@@ -418,7 +418,7 @@ Thorens (Boulevard de la Lance). No map could be read: Serre Chevalier (Col du V
 | mountain | change | copy | build | trips with less hard ground, today / v.1.3.0 |
 | --- | --- | --- | --- | --- |
 | Le Melette (`lemelette`) | the old black "7 Nera 3 Pali" (755636800) is gone: its first 224 m (12.8°) are red 2, its last 340 m (21.2°) blue 5, the 280 m between are hidden. The chair Busa Fonda - Meletta also carries people down (price list 2026-27: "risalita pedoni, andata e ritorno") | `-chk` | 7ced3bdc122f | 31 / 30 |
-| Courchevel - Méribel (`courchevel-meribel`) | see the note in its config (`rebuild_note`) | `-chk4` | 0ee0654d0bbd | 2,217 / 2,165 |
+| Courchevel - Méribel (`courchevel-meribel`) | see the note in its config (`rebuild_note`); Chandon is hidden as well (#1118) | `-chk5` | 3170b4644d31 | being compared |
 
 Le Melette: of 264 trips none is lost. 18 trips of green skiers ride down instead: 821 to 1,069 m less red each, 7 to 14 minutes
 longer, at most 205 m more on foot. With v.1.3.0 one green trip gets 60 m more red (997 to 1,057 m); with today's
@@ -469,6 +469,12 @@ Found by reading the resorts' own maps for runs printed in two colours (`docs/TW
 Hirmentaz: of 2,812 trips none is lost, longer or harder, with today's directions and with v.1.3.0.
 Ylläs: of 1,984 trips none is lost, longer or harder, with today's directions and with v.1.3.0.
 Sierra Nevada: of 4,140 trips none is lost, longer or harder, with today's directions and with v.1.3.0.
+Zermatt: of 34,584 trips none is lost. Trips that used the five routes as red runs now count them as ski routes or go round
+them: 307 get more ground above the skier's level (33 with v.1.3.0, all blue skiers), and every one of them already had some
+before. 31 trips (v.1.3.0: 33) are more than 5 minutes longer. The same five routes are in the ratings file since #1117.
+Second copy after this one is live: Kelle's upper part (22941637) red, its lower part (53764523) called Kelle Schwarz, and
+Gobba di Rollin (44334079, 803858804) marked as a guess (#1118). The printed map has 29 on the black part and 29a on the
+red one, the operator's live map the other way round; the names follow the live map.
 
 ## Runs the resort draws easier than ours (2027-01-01)
 
