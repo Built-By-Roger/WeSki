@@ -110,7 +110,11 @@ of the pictures keeps the chosen time.
   hidden. Most forecast pictures are then already in the phone's and Cloudflare's caches; the three live ones are new.
 - `/api/radar` answers `{ latest, times, future: { init, frames: [{ m, time }] } }`; pictures are
   `/api/radar/img?l=b|t` (live), `l=f&m=&init=` (forecast), `l=g` (ground, kept a month). The server refuses anything
-  but a quarter hour of a model run under 12 hours old. Opening the card asks the server for about 53 small pictures
+  but a quarter hour of a model run under 12 hours old. The live pictures show as soon as they are in (under a second);
+  the forecast joins them, without its slowest pictures after 4 seconds (they join when they come). A service sometimes
+  leaves a request hanging: after 2.5 seconds the server asks a second time and takes the first answer (`ask`; not for
+  Météo-France, whose requests are counted). Measured on 2027-01-01, before this: everything waited 24 to 31 s for a
+  few hung pictures while the rest took about 0.3 s each. Opening the card asks the server for about 53 small pictures
   (each cached for everyone for an hour): watch the request count in the usage report if the radar gets popular.
   One Japan card opens about 200 to 350 tile requests (each picture is stitched from several map tiles), so Japan
   weighs far more on the count than a US card.

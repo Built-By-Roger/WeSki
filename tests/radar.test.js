@@ -477,6 +477,26 @@ group('which model run the server shows (#268)', () => {
     expect(await pickRun(service(() => '2026-11-30T20:00:00Z'), now)).toBe(null);
     expect(await pickRun(service(() => 'nonsense'), now)).toBe(null);
   });
+  it('asks again when the service leaves a picture hanging, and takes the first answer', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    try {
+      const asked = [], stopped = [], png = () => new Response(new Uint8Array([137, 80]), { headers: { 'content-type': 'image/jpeg' } });
+      vi.stubGlobal('fetch', (url, o) => {
+        const n = asked.push(String(url));
+        if (n > 1) return Promise.resolve(png());
+        return new Promise((_, no) => { o.signal.addEventListener('abort', () => { stopped.push(n); no(o.signal.reason); }); });
+      });
+      const q = new URL('https://x/api/radar/img?l=g&lat=44.53&lon=-72.78'), answer = radarResponse(q);
+      await vi.advanceTimersByTimeAsync(2400); expect(asked).toHaveLength(1);
+      await vi.advanceTimersByTimeAsync(200);
+      expect((await answer).status).toBe(200);
+      expect(asked).toHaveLength(2); expect(asked[1]).toBe(asked[0]);
+      expect(stopped).toEqual([1]);   // the one left hanging is let go
+      expect((await radarResponse(q)).status).toBe(200);
+      await vi.advanceTimersByTimeAsync(5000);
+      expect(asked).toHaveLength(3);   // answered at once: asked once
+    } finally { vi.useRealTimers(); }
+  });
   it('refuses a forecast picture once the service holds another run for that minute', async () => {
     const asked = [], hour = (k) => new Date(Math.floor(Date.now() / 3600e3) * 3600e3 - k * 3600e3).toISOString().replace(/\.\d+Z$/, 'Z');
     const init = hour(2), newer = hour(1);
