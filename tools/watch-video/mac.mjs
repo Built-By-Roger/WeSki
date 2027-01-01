@@ -11,7 +11,16 @@ const LINK = '/tmp/watch-video';
 export const t0 = Date.now();
 export const say = (s) => console.log(`[${((Date.now() - t0) / 1000).toFixed(1)}] ${s}`);
 
-export function devices() {
+/** Starts a simulator and waits until it is ready. */
+async function up(who, udid, ms) {
+  say(`starting the ${who}`);
+  const child = spawn('xcrun', ['simctl', 'bootstatus', udid, '-b'], { stdio: 'inherit' });
+  const code = await Promise.race([new Promise((ok) => { child.on('exit', ok); }), wait(ms).then(() => 'late')]);
+  if (code === 'late') { child.kill('SIGKILL'); throw new Error(`the ${who} did not start in ${ms / 1000} s`); }
+  say(`${who} is up (${code})`);
+}
+
+export async function devices() {
   const all = JSON.parse(simctl('list', '-j'));
   const newest = (platform) => all.runtimes.filter((r) => r.platform === platform && r.isAvailable).sort((a, b) => b.version.localeCompare(a.version, 'en', { numeric: true }))[0];
   const ios = newest('iOS'), watchos = newest('watchOS');
@@ -19,9 +28,15 @@ export function devices() {
   const p = kind(ios, /^iPhone 17$/, /^iPhone 16$/, /^iPhone/), w = kind(watchos, /Series 11 \(46mm\)/, /Series 10 \(46mm\)/, /Series/);
   const phone = simctl('create', 'Video phone', p.identifier, ios.identifier).trim(), watch = simctl('create', 'Video watch', w.identifier, watchos.identifier).trim();
   say(`${p.name} on ${ios.name}, ${w.name} on ${watchos.name}`);
-  simctl('pair', watch, phone);
-  say('paired'); for (const d of [phone, watch]) { simctl('boot', d); say('booting'); }
-  for (const d of [phone, watch]) { execFileSync('xcrun', ['simctl', 'bootstatus', d, '-b'], { stdio: 'ignore', timeout: 600000 }); say(`${d === phone ? 'phone' : 'watch'} is up`); }
+  say(`paired: ${simctl('pair', watch, phone).trim()}`);
+  // one after the other: starting the watch while its phone is still starting never came back
+  await up('phone', phone, 480000);
+  for (let go = 1; ; go++) {
+    try { await up('watch', watch, 300000); break; } catch (e) {
+      if (go === 2) throw e;
+      say(e.message); quiet('list', 'devices', 'booted'); quiet('shutdown', watch);
+    }
+  }
   say(simctl('list', 'pairs').trim());
   return { phone, watch };
 }

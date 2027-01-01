@@ -7,10 +7,10 @@ import { Gps, Hand, devices, film, install, deadline, listen, say, shot, simctl 
 
 const built = resolve(process.argv[2]), out = resolve(process.argv[3]);
 mkdirSync(out, { recursive: true });
-deadline(18);
+deadline(24);
 const server = await startServer(), code = await newGroup(server.origin);
 say(`server up, group ${code}`);
-const d = devices();
+const d = await devices();
 install(d, built);
 const logs = ['phone', 'watch'].map((w) => listen(d[w], join(out, `log-${w}.txt`)));
 const gps = new Gps(d.phone);
