@@ -2,12 +2,14 @@
 //   node tools/dev/fetch_allowed.mjs <https address> [file to save it in]     without a file it only answers yes or no
 // Read the site first with `node tools/dev/robots.mjs <host>`, in a command of its own. That shows the rules; this holds
 // us to them. (2026-12-27: two maps were read from folders that robots.txt closes, because only the page was compared.)
+// It looks the address up in our own notes before asking (site_notes.mjs; --note-read once you have read them).
 // It reads robots.txt of the site with and without "www", and the stricter one counts. It never follows a redirect: it
 // prints where the site sends us, and that address needs its own call. Exit code 0: allowed (and saved); 1: stop.
 import { execFileSync } from "node:child_process";
 import { rmSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { judge } from "./robots.mjs";
+import { held } from "./site_notes.mjs";
 
 const US = /^(\*|weski-build|claude.*|anthropic.*)$/i;
 const NO_AI = /ai-input\s*=\s*no\b/i;
@@ -99,8 +101,9 @@ function curl(url, file) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const [url, file] = process.argv.slice(2);
+  const args = process.argv.slice(2), [url, file] = args.filter(a => a !== "--note-read");
   if (!URL.canParse(url || "")) { console.error("usage: node tools/dev/fetch_allowed.mjs <https address> [file]"); process.exit(2); }
+  if (held(new URL(url).hostname, args)) process.exit(1);
   let { ok, why } = plan(url, u => curl(u));
   if (ok && file) {
     const a = curl(url, file);

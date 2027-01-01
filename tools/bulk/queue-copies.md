@@ -601,10 +601,18 @@ Which maps were read, and the count behind the list: `docs/TWO_COLOUR_CHECK_WORL
 | Killington (`killington`) | 9be475fcd119 | 8187843bd942 | last 104 m of Great Bear and the 166 m loop beside Bittersweet, blue → black: **harder** | none (cut at the existing node 285) | 3120, no change |
 | Magic Mountain (`magic-mountain`) | fc3c100632b8 | 86a8f0625713 | last 212 m of Upper Wizard and first 177 m of Trick, blue-black → black: **harder** | none (cut at the existing node 12) | 180, no change |
 | Red River (`red-river`) | 47c63f7723ae | 910565c514a2 | Hollywood, 621 m, guess green → guess blue: **harder**, still marked as a guess | none | 364, no change |
+| Snow Summit (`snow-summit`) | cb6fa54d6e23 | 0cc2262c43bf | Log Road Trail, Comeback Trail and 6 Road Trail, 885 m, green → blue: **harder** | none | 1,740: 69 with more blue for green skiers, at most 185 m, 9 over 5 minutes longer, see below |
+| Teton Pass (`teton-pass`) | 834f024cb934 | 5443f718b460 | No-Name Lift hidden for this winter; not a harder piece, found on the way | none | 60: 8 lost, all to the top of the hidden lift; 4 with more hard ground, all from its foot, see below |
 
-On every copy: 0 trips lost, no shown run lost; tests/resorts, tests/connections and tests/run-ends pass. Cards as before.
+On every copy but Teton Pass: 0 trips lost, no shown run lost, cards as before. tests/resorts, tests/connections and tests/run-ends pass on all of them.
 
 - **Revelstoke (27-map.pdf, made 2026-11-24):** the map prints Critical Path in black at the top, blue from Greenhorn down, and black again from The Last Spike - Upper to The Last Spike - Mid. Ours had everything below Greenhorn blue. The last 335 m are black now (steepest 30 m 24.7 degrees). The cut is in the config (`split_ways`, key 20373396434) and the level in the ratings file.
+- **Snow Summit (winter map of 2026):** three roads are drawn blue and were green on ours. Live since 2027-01-01.
+  **Open point about the directions, not about the map:** to keep a green skier off a short piece of blue, they now choose long walks. Green skiers from the foot of Chair 6 to Chairs 2, 3 and 9: 23 to 36 or 37 minutes, on foot 109 to 1,369, 1,406 and 1,369 m, in place of 88 m of blue. From the top of Chair 5 to Chair 3: 16 to 34 minutes, on foot 171 to 1,143 m.
+  The other longer ones: from the foot of Chairs 3 and 9 to Chairs 6 and 7, 16 or 17 to 37 or 38 minutes (on foot 225 to 311 m); from the top of Chair 10 to Chair 3, 19 to 26 minutes (on foot 250 to 489 m).
+- **Teton Pass (map of 2026):** "No-Name Lift, not operating", and the mountain page counts two lifts, Big Bear Chair and a conveyor; a second AI reader read the same words. Card: lifts 3 to 2. The map still draws the 11 runs that start beyond that lift, and no page of the resort says how people get to them. So they stay drawn, and `tests/fixtures/connections/teton-pass.json` says "no way", as for the summit runs of Mount Racey, whose gondola is closed this winter.
+  **Push this map only after that file is on main.** From the foot of the closed lift a green skier now has 114 m two levels above, a blue one 289 m one level above; that spot is itself reached over the black North Gully Escape.
+  Every level agrees with the map. Tomahawk (black) is on the map and missing on ours.
 
 ## Eight European mountains from the open rows (2027-01-01)
 

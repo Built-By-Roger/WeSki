@@ -1,11 +1,13 @@
 // Reads one site's robots.txt and says whether we may go on. Run it in a command of its own before the first page of
 // a new site, and read what it prints before fetching anything else there:
 //   node tools/dev/robots.mjs <host>
+// It looks the address up in our own notes before asking (site_notes.mjs; --note-read once you have read them).
 // Exit code 0: robots.txt was read and does not name Claude or Anthropic (its rules, printed whole, still decide which
 // paths are allowed). Exit code 1: stop at this site and use another source. A redirect to another host also stops: read
 // that host's robots.txt in its own call.
 import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
+import { held } from "./site_notes.mjs";
 
 /** What robots.txt means for us: { ok, verdict }. `status` is the HTTP status, 0 when nothing answered. */
 export function judge(status, text, type = "") {
@@ -48,8 +50,9 @@ function curl(url) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const host = process.argv[2] || "";
+  const args = process.argv.slice(2), host = args.find(a => a !== "--note-read") || "";
   if (!/^[a-z0-9.-]+$/i.test(host) || host.startsWith("-")) { console.error("usage: node tools/dev/robots.mjs <host>"); process.exit(2); }
+  if (held(host, args)) process.exit(1);
   const { ok, verdict, text } = check(host, curl);
   console.log(`${host}: ${verdict}`);
   if (ok && !verdict.startsWith("no ")) console.log(text); // whole on purpose: a cut-off list once hid the line that names us
