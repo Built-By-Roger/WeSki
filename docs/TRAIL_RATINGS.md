@@ -268,6 +268,17 @@ black and warn a skier whose limit is black. A resort's black does not lower it 
 advanced cannot say that a run is easier than expert. So when such a run is added to `runs`, add its way to `way_levels`
 too. Level 2 needs two resort sources that tell advanced and expert apart and call this run advanced.
 
+## An easy run that begins on a harder one (2027-01-01)
+
+`python3 tools/harder_way_in.py <id> ...` lists easy runs whose top is reached from the lifts only over a short piece of a
+harder run. Often that is true on the mountain too. A piece gets the easier level only when all of these hold; unclear means it stays:
+
+- the resort's own current map draws that exact piece in the easier colour as part of the run, and its list or report has
+  the run at that level;
+- a second reader with only the picture says the same;
+- our fork is where the map's fork is;
+- its steepest 30 m is at most 18 degrees for a green run, 25 for a blue one and 30 for a red one.
+
 ## A run we rate but the resort's list does not name (2026-12-23)
 
 An entry under `runs` also tells the app that the resort's list names the run. Where the entry only carries a colour (a
