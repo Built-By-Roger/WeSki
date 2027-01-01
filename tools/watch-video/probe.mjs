@@ -7,12 +7,12 @@ import { Gps, Hand, devices, film, install, bridge, deadline, freshLink, keepNot
 
 const built = resolve(process.argv[2]), out = resolve(process.argv[3]);
 mkdirSync(out, { recursive: true });
-deadline(38);
+deadline(52);
 const server = await startServer(), code = await newGroup(server.origin);
 say(`server up, group ${code}`);
 const d = await devices();
 await settle(240); install(d, built); await settle(120);
-freshLink();
+freshLink(); bridge();      // three tries: the real link says the watch app is not installed
 say(`inside the phone app: ${readdirSync(join(built, 'App.app')).filter((f) => f === 'Watch')} ${existsSync(join(built, 'App.app/Watch')) ? readdirSync(join(built, 'App.app/Watch')) : 'no watch app'}`);
 const gps = new Gps(d.phone);
 gps.stand(lift('Jet Triple Chair').at(-1));
@@ -26,6 +26,7 @@ try {
   await phone.ready(); await watch.ready(); await settle(90);
   await attempt('launch', async () => { await watch.must('launch', {}, 120000); await phone.must('launch', {}, 120000); });
   await wait(15000); both('launched');
+  filming = await film(d, out);      // on a still screen: with the globe turning the camera did not start in a minute
   await attempt('dumps', async () => { await dump(phone, 'start'); await dump(watch, 'start'); });
   await attempt('terms', async () => {
     const box = { text: 'I have read and agree', kind: 'switch', wait: 30 };
@@ -47,10 +48,8 @@ try {
     await phone.tap('Vermont, USA');
     await wait(5000); both('picked');
   });
-  filming = await film(d, out);
   await attempt('ski here', async () => { await phone.tap('Ski Here', { wait: 20 }); });
   await wait(20000); both('mountain'); await dump(phone, 'mountain'); await dump(watch, 'mountain');
-  if (!(await watch.do('find', { text: 'Start tracking', wait: 20 })).ok) { say('the real link brought nothing'); bridge(); await wait(6000); both('bridged'); }
   await attempt('start tracking', async () => { await watch.tap('Start tracking'); });
   await wait(4000); both('tracking');
   const down = run('The Jet');
@@ -63,6 +62,34 @@ try {
     const ben = await new Friend(server.origin, CAST.ben).join(code); ben.go(run('Sweetheart'), { from: 200 });
     await phone.tap('Group', { kind: 'button', exact: true }); await wait(2500); both('group');
     await dump(phone, 'group');
+    await phone.tap('CODE', { kind: 'field', n: 0 });
+    await wait(1500); await phone.must('type', { text: code });
+    await wait(1000); both('code'); await dump(phone, 'code');
+    await phone.tap('Join Group', { kind: 'button' });
+    await wait(3000); both('age'); await dump(phone, 'age');
+  });
+  await attempt('year', async () => {
+    const box = await phone.must('find', { text: 'Continue', kind: 'button', wait: 5 });
+    await phone.tapAt(box.x, box.y - 60);          // the year list lies right above it
+    await wait(2500); both('years'); await dump(phone, 'years');
+    for (let i = 0; i < 12; i++) {
+      const y = await phone.do('find', { text: '1995', exact: true, wait: 1 });
+      if (y.ok && y.y > 120 && y.y < 780) { await phone.tapAt(y.x, y.y); break; }
+      await phone.do('drag', { x: 200, y: 560, x2: 200, y2: 260, v: 900 }); await wait(600);
+    }
+    await wait(1500); both('year-chosen');
+    await phone.tap('Continue', { kind: 'button' });
+    await wait(5000); both('joined'); await dump(phone, 'joined');
+    await phone.tap('Map', { kind: 'button', exact: true }); await wait(4000); both('friends-on-map');
+  });
+  await attempt('watch friends', async () => {
+    await watch.tapAt(104, 232); await wait(1500); both('menu'); await dump(watch, 'menu');
+    await watch.tap('Friends', { kind: 'button' }); await wait(1500); both('friends');
+    await watch.tap('Ben'); await wait(2000); both('ben');
+    await watch.tap('Take me there'); await wait(4000); both('going');
+    const ask = await phone.do('find', { app: 'com.apple.springboard', text: 'Allow', exact: true, kind: 'button', wait: 8 });
+    if (ask.ok) await phone.do('tap', { app: 'com.apple.springboard', text: 'Allow', exact: true, kind: 'button' });
+    await wait(4000); both('directions'); await dump(phone, 'directions'); await dump(watch, 'directions');
   });
 } finally {
   if (filming) { const end = await filming.stop(); writeFileSync(join(out, 'film.json'), JSON.stringify({ ...filming.starts, end, taps: [...phone.log, ...watch.log] }, null, 1)); }

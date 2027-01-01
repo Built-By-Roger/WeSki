@@ -13,7 +13,7 @@ concurrency:
 jobs:
   film:
     runs-on: macos-26
-    timeout-minutes: 75
+    timeout-minutes: 90
     env:
       SKIWITHME_WATCH: '1'
       APP_VERSION: '1.0.0'
@@ -39,7 +39,7 @@ jobs:
           path: ${{ runner.temp }}/built
           key: ${{ steps.built.outputs.cache-primary-key }}
       - name: Film
-        timeout-minutes: 42
+        timeout-minutes: 56
         run: |
           command -v xcodegen >/dev/null || HOMEBREW_NO_AUTO_UPDATE=1 brew install -q xcodegen
           (cd tools/watch-video/uitest && xcodegen generate)

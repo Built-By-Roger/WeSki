@@ -117,18 +117,20 @@ export class Gps {
   }
 }
 
+const cameras = [];
 /** Films both screens from now on. stop() gives each film's start time, for laying them side by side in step. */
 export async function film({ phone, watch }, out) {
   const one = async (who, udid) => {
     const file = join(out, `${who}.mov`), child = spawn('xcrun', ['simctl', 'io', udid, 'recordVideo', '--codec=h264', '--force', file], { stdio: ['ignore', 'pipe', 'pipe'] });
+    cameras.push(child);
     let text = '';
     const start = await new Promise((ok, no) => {
       const hear = (d) => { text += d; if (/Recording started/.test(text)) ok(Date.now()); };
       child.stdout.on('data', hear); child.stderr.on('data', hear);
-      child.on('exit', () => no(new Error(`${who} film: ${text}`))); setTimeout(() => no(new Error(`${who} film did not start: ${text}`)), 60000).unref();
+      child.on('exit', () => no(new Error(`${who} film: ${text}`))); setTimeout(() => no(new Error(`${who} film did not start: ${text}`)), 240000).unref();
     });
     say(`filming the ${who}`);
-    return { who, start, stop: () => new Promise((ok) => { child.removeAllListeners('exit'); child.on('exit', ok); child.kill('SIGINT'); setTimeout(ok, 60000).unref(); }) };
+    return { who, start, stop: () => new Promise((ok) => { child.removeAllListeners('exit'); child.on('exit', ok); child.kill('SIGINT'); setTimeout(ok, 120000).unref(); }) };
   };
   const both = await Promise.all([one('phone', phone), one('watch', watch)]);
   return { starts: Object.fromEntries(both.map((b) => [b.who, b.start])), async stop() { const end = Date.now(); await Promise.all(both.map((b) => b.stop())); return end; } };
@@ -142,4 +144,4 @@ export function freshLink() { rmSync(NOTES, { recursive: true, force: true }); m
 export function bridge() { writeFileSync(join(NOTES, 'on'), ''); say('messages go through the folder from now on'); }
 export function keepNotes(out) { for (const w of ['phone', 'watch']) if (existsSync(join(NOTES, `notes-${w}.txt`))) writeFileSync(join(out, `notes-${w}.txt`), readFileSync(join(NOTES, `notes-${w}.txt`))); }
 /** Nothing may hold the Mac for long: ends everything after `mins` minutes. */
-export function deadline(mins) { setTimeout(() => { say(`out of time after ${mins} minutes`); process.exit(3); }, mins * 60000).unref(); }
+export function deadline(mins) { setTimeout(async () => { say(`out of time after ${mins} minutes`); for (const c of cameras) c.kill('SIGINT'); await wait(60000); process.exit(3); }, mins * 60000).unref(); }
