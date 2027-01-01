@@ -60,5 +60,10 @@
   "33244151": "Zauberwald",
   "33243709": "Söllis Home-Run"
  },
- "way_names_note": "by position on the resort's own interactive map (ok-bergbahnen.tramino.de, linked from www.ok-bergbahnen.com, read 2026-12-27); a blind second reader gives the same runs or, where two blue lines lie side by side, the same colour"
+ "way_names_note": "by position on the resort's own interactive map (ok-bergbahnen.tramino.de, linked from www.ok-bergbahnen.com, read 2026-12-27); a blind second reader gives the same runs or, where two blue lines lie side by side, the same colour",
+ "drop_ways": {
+  "229824049": "the tow of the Allgäu-Coaster, a toboggan on rails, by its place on the resort's piste map of 2026-27; not among the seven lifts of the resort's status list (www.ok-bergbahnen.com/info-service/anlagen-pistenstatus/), read 2027-01-01",
+  "229824051": "the tow of the Allgäu-Coaster, a toboggan on rails, by its place on the resort's piste map of 2026-27; not among the seven lifts of the resort's status list (www.ok-bergbahnen.com/info-service/anlagen-pistenstatus/), read 2027-01-01",
+  "516870578": "the tow of the Allgäu-Coaster, a toboggan on rails, by its place on the resort's piste map of 2026-27; not among the seven lifts of the resort's status list (www.ok-bergbahnen.com/info-service/anlagen-pistenstatus/), read 2027-01-01"
+ }
 }

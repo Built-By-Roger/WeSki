@@ -4,15 +4,15 @@ Compared with the live maps of 2026-12-28 (`queue-copies.md`, "Cleaning the queu
 
 | Word | Waits for | Open rows | of these high |
 | --- | --- | --- | --- |
-| copy | can be done now on a corrected copy of the live map: the place and the level are known | 1 | 0 |
+| copy | can be done now on a corrected copy of the live map: the place and the level are known | 2 | 0 |
 | rebuild | right on the live map, changed there by hand: repeat it, or check that it held, after a rebuild (cut points stay in the row) | 196 | 1 |
-| extract | a new OpenStreetMap extract | 538 | 363 |
-| resort | the resort: its map, its list or its word | 409 | 84 |
+| extract | a new OpenStreetMap extract | 541 | 363 |
+| resort | the resort: its map, its list or its word | 410 | 84 |
 | photo | an aerial photo or laser picture we may use | 58 | 14 |
-| release | a change to the app or the build, or its next release | 105 | 6 |
+| release | a change to the app or the build, or its next release | 106 | 6 |
 | season | a date: look again when the season or the page changes | 17 | 1 |
 | owner | a decision of the owner | 3 | 0 |
-| **all** | | **1327** | **469** |
+| **all** | | **1333** | **469** |
 
 **High** means: the resort shows a run or lift that we lack, a level may be too easy, or directions lead wrong or find no way.
 Every other row is closed; its State says why. When you change a word, change the count above too (`grep -c` on the word).
@@ -1432,7 +1432,7 @@ Read on the resorts' own maps and lift lists. All need the extract; effects on d
 | 1312 | Saint-George (`saint-george`) | not checked: its site is closed to us (robots.txt) | another source | no source, 2026-12-26 | **resort** |
 | 1313 | Solheisen (`solheisen`) | 3 (upper part) and 4 are black on the map and ski routes on ours; told only by their place, so the harder stays. Not on ours: the green 5 at the children's lift | ask the resort | the resort's own piste map, two readings, 2026-12-26 | **resort, high** |
 | 1314 | Saint-Luc - Chandolin (`saint-luc-chandolin`) | L'Illhorn 1019461367 is the blue 12 on the map and stays red. The funicular from St-Luc is not on ours; the Chandolin - Tsapé chair is drawn with arrows both ways, no page says so in words | ask the resort about both | the resort's own live map and list, two readings, 2026-12-26 | **resort, high** |
-| 1315 | Bydalsfjällen (`bydalsfjallen`) | the Falkfångar side is not on that map. Not on ours: 19, 22, 26, 28, 29, two short red links at 23, the lift from O Drom | compare with a new extract | the resort's own piste map, 2026-12-26 | **extract, high** |
+| 1315 | Bydalsfjällen (`bydalsfjallen`) | Not on ours: 19, 22, 26, 28, 29, two short red links at 23, the lift from O Drom | compare with a new extract | the resort's own piste map, 2026-12-26 | **extract, high** |
 | 1316 | Boí Taüll (`boi-taull`) | not on ours: the lifts Neret I and II, the snowpark, two carpets | compare with a new extract | the resort's own map and live list, 2026-12-26 | **extract, high** |
 | 1317 | Pizol (`pizol`) | not on ours: 8b, 12b and 13b. The map prints 26 where the list has 24 and 25, all black | compare with a new extract | the resort's own live map and list, two readings, 2026-12-26 | **extract, high** |
 | 1318 | Superbagnères (`superbagneres`) | - | - | the operator's own winter map, two readings, 2026-12-26 | closed: nothing is left to do: the row records why the map stays as it is |
@@ -1621,7 +1621,7 @@ Read on the resorts' own maps and lift lists. All need the extract; effects on d
 | 1501 | Zauchensee-Flachauwinkl (`zauchensee-flachauwinkl`) | No open map was found; the hidden ski routes 320164815, 320164816 and 320164865 could not be compared | look for an open map | the ski region's own list, 2026-12-27 | **resort** |
 | 1502 | Gargellen (`gargellen`) | The open list gives no levels; ours stand on a copy of the resort's 2025-26 map | find the levels on an open page of the resort | the resort's own list, 2026-12-27 | **resort** |
 | 1503 | Feldberg (`feldberg`) | The resort's page shows its map only as a picture of 640 by 453 points, too small to read. Its text counts three chairs, seven drag lifts and three carpets (2027-01-01); ours shows four chairs and nine drag lifts | find a larger copy on an open official page; ask which of our lifts no longer run, none is hidden on a count alone | the resort's own page, 2026-12-27 and 2027-01-01 | **resort** |
-| 1504 | Bláfjöll (`blafjoll`) | Þverum (1348058297, 407 m, flat) is not on the map or the list, but it is the only direct way from the Kóngurinn to the top of the Gosinn: shown. Not on ours: the lift Brettalyfta, the red strip left of Lilli klifurmús, a red limb left of the Gosinn | look for the way along the ridge on an aerial photo; compare with a new extract | the resort's own map and list, two readings, the second blind, 2026-12-27 | **resort, high** |
+| 1504 | Bláfjöll (`blafjoll`) | Þverum (1348058297, 407 m, flat) is not on the map or the list, but it is the only direct way from the Kóngurinn to the top of the Gosinn: shown. Kormákur afl (1034551336) is written Kormákur afi. Not on ours: the lift Brettalyfta, the red strip left of Lilli klifurmús, a red limb left of the Gosinn | look for the way along the ridge on an aerial photo; compare with a new extract | the resort's own map and list, two readings, the second blind, 2026-12-27 | **resort, high** |
 | 1505 | Hochkössen - Unterberghorn (`hochkossen-unterberghorn`) | 38571292 (blue 3a) and 1071907916 (red 5a) cross twice: could they be exchanged? 1589878364 is one blue line where the map ends 3a and 5a side by side. Not on ours: the upper part of 5a, the blue 11 and 12, the lifts J and K, the middle of the ski route | look at the two crossings on an aerial photo; compare with a new extract | the resort's own map, two readings, the second blind, 2026-12-27 | **extract, high**: looked at on the photo of basemap.at, 2027-01-01: the blue line follows a track with its bends, the red one goes straight over the open slope. Nothing speaks for exchanging them, both stay. The parts named here are still missing |
 | 1506 | Lermoos Grubigstein (`lermoos-grubigstein`) | Not on ours: the western loop of the blue 11, the upper part of the red 5a | compare with a new extract | the resort's own map and list, two readings, the second blind, 2026-12-27 | **extract, high** |
 | 1507 | Austria's terrain (all mountains built on BEV's 1 m model) | the licence (CC BY 4.0) was read in BEV's records for the editions of other years; the tiles we used are the edition of 15.09.2023, whose own record was not read | read that year's record on data.bev.gv.at (its robots.txt closes only /download) | BEV's catalogue, 2026-12-27 | **extract** |
@@ -1970,3 +1970,9 @@ the other one is harder. A third reading of the resort's own map decides. Until 
 | 2219 | Yokoteyama (`shiga-kogen-yokoteyama`) | Maeyama Summer Lift 538112900 is shown, but the live list of all Shiga Kogen lifts does not name it among the seven of Yokoteyama | a second resort source, then hide it | www.shigakogen-ski.or.jp/lift, 2027-01-01 | **resort** |
 | 2220 | Yuzawa Park (`yuzawa-park-yuzawa-paku-suki-ba`) | lift 3 (504416217) is shown but does not run: parts are missing, the repair is planned around January 20. Otherwise it runs at weekends and on holidays only | look after January 20; if it stays shut, hide it for this winter (`docs/CLOSED_THIS_WINTER.md`) | www.park-resort.com, notices 781 and 802, 2027-01-01 | **season** |
 | 2221 | Tateyama Sanroku (`tateyama-sanroku`) | line A of the 2nd pair lift, 870 m, is missing; we have only line B (627383017), 724 m | the line from a new extract | the resort's map, www.tateyama36.co.jp, 2027-01-01 | **extract, high** |
+| 2222 | Mt. Holly (`mt-holly-snowboard`) | Mach 1 Express (49089909) is a high-speed quad but keeps its old, slow ride time: with the true time nine green trips have 82 m more blue ground | take out its `way_tags` entry once directions no longer trade a faster lift for harder ground | the resort's trail map of December 2025, read 2027-01-01 | **release** |
+| 2223 | Alpine Valley (`alpine-valley-wisconsin`) | Valley View Chair (256884225) is called Snowdrift by the resort and is a triple chair | a copy with the name and the seats | the resort's trail map and snow report, www.alpinevalleyresort.com, 2027-01-01 | **copy** |
+| 2224 | Ordino-Arcalis (`ordino-arcalis`) | small carpets are missing: Jardí de Neu, Les Marmotes, Pla de la Coma 1 to 3, Planells | compare with a new extract | the resort's lift list, www.ordinoarcalis.com, 2027-01-01 | **extract** |
+| 2225 | Brandnertal (`brandnertal-brand-burserberg`) | the carpet Förderband Palüd is missing | compare with a new extract | the resort's lift list, www.brandnertal.at, 2027-01-01 | **extract** |
+| 2226 | Kissing Bridge (`kissing-bridge`) | the resort counts nine lifts, ours are eight: a tow is probably missing, which one is not clear | compare with a new extract | www.kissingbridge.com, 2027-01-01 | **extract** |
+| 2227 | Kongsberg (`kongsberg`) | Sølv Ekspressen (28350413) has six seats but a ride of 10.6 minutes for 1,522 m; no readable page gives its type or speed. Three unnamed pieces at the top (823257969 to 823257971, 78 m in all) are not on the resort's list, nor is a second carpet. The long surface lifts are called Ener Heisen and Tre'er Heisen there, which is which is not said | a page that gives the chair's type; the resort's map for the rest | the resort's status list, www.skimore.no/kongsberg/status, 2027-01-01 | **resort** |
