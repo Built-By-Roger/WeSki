@@ -202,3 +202,53 @@ struct LiveCardView: View {
         (Text(s.v).font(.system(size: size, weight: .bold)) + Text(s.u.isEmpty ? "" : " " + s.u).font(.system(size: size > 15 ? 12 : size, weight: .medium)).foregroundColor(.cardGrey))
     }
 }
+
+/// The card in the Apple Watch's Smart Stack: one name and one or two numbers, for a glance with gloves on. 152 by 69.5
+/// points on the smallest watch. No SOS button: a tap anywhere on this card opens SkiWithMe on the watch, which has its own.
+@available(iOS 16.2, *)
+struct LiveCardSmall: View {
+    let state: LiveCardAttributes.ContentState
+    var isOld = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            if state.kind == "meet", let meet = state.meet {
+                top(meet.name) { Image(systemName: "flag.fill").font(.system(size: 16)).foregroundStyle(Color(card: "#ff9f5a")).accessibilityHidden(true) }
+                below(meet.away.isEmpty ? meet.there : meet.away)
+            } else if state.kind == "group", let friend = state.friends.first {
+                top(friend.name) { RiderPicture(friend: friend, size: 28).accessibilityHidden(true) }
+                below([friend.line1, friend.line2].filter { !$0.isEmpty }.joined(separator: " · "), friend.old ? .cardGrey : Color(card: "#8ee8a9"))
+            } else if let lift = state.lift {
+                top(lift.name) { Text("↑").font(.system(size: 20, weight: .bold)).foregroundStyle(Color(card: "#ff9f5a")).accessibilityHidden(true) }
+                if lift.left.isEmpty { day } else { below(lift.left) }
+            } else {
+                if let place = state.place { top(place.name) { RunSign(sym: place.sym, color: Color(card: place.color)) } } else { top(state.mountain) { CardIcon() } }
+                day
+            }
+        }
+        .foregroundStyle(.white).padding(.horizontal, 10).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
+    }
+
+    private func top<P: View>(_ name: String, @ViewBuilder sign: () -> P) -> some View {
+        HStack(spacing: 6) {
+            sign()
+            ViewThatFits(in: .horizontal) {
+                Text(name).font(.system(size: 19, weight: .bold)).lineLimit(1)
+                Text(name).font(.system(size: 15, weight: .bold)).lineLimit(isOld ? 1 : 2).minimumScaleFactor(0.8)   // "to update" needs two lines of its own
+            }
+        }
+    }
+    /// Without news for 15 minutes the numbers may be wrong: the card says so in their place.
+    private func below(_ text: String, _ color: Color = .white) -> some View {
+        Text(isOld ? state.old : text).font(.system(size: isOld ? 14 : 17, weight: .semibold)).foregroundStyle(isOld ? Color(card: "#ffc46b") : color).lineLimit(isOld ? 2 : 1).minimumScaleFactor(0.7)
+    }
+    @ViewBuilder private var day: some View {
+        if isOld { below("") } else {
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                if state.stats.count > 1 { Text(state.stats[1].v + " " + state.stats[1].u).font(.system(size: 20, weight: .bold)) }   // vertical
+                Text(state.runs).font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.cardGrey)
+            }.lineLimit(1).minimumScaleFactor(0.7)
+        }
+    }
+}

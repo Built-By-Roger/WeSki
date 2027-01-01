@@ -8,10 +8,28 @@ struct LiveCardBundle: WidgetBundle {
     var body: some Widget { LiveCardWidget() }
 }
 
+/// The full card on the lock screen, the small one in the Apple Watch's Smart Stack (and in CarPlay, which shares it).
+@available(iOS 18.0, *)
+struct LiveCardByPlace: View {
+    let state: LiveCardAttributes.ContentState, isOld: Bool
+    @Environment(\.activityFamily) private var family
+    var body: some View {
+        if family == .small { LiveCardSmall(state: state, isOld: isOld) } else { LiveCardView(state: state, isOld: isOld) }
+    }
+}
+
 struct LiveCardWidget: Widget {
+    // iOS 18 added the small card. "return" on both sides: only so may the two differ in type
     var body: some WidgetConfiguration {
+        if #available(iOS 18.0, *) { return card.supplementalActivityFamilies([.small]) } else { return card }
+    }
+
+    private var card: some WidgetConfiguration {
         ActivityConfiguration(for: LiveCardAttributes.self) { context in
-            LiveCardView(state: context.state, isOld: context.isStale)
+            Group {
+                if #available(iOS 18.0, *) { LiveCardByPlace(state: context.state, isOld: context.isStale) }
+                else { LiveCardView(state: context.state, isOld: context.isStale) }
+            }
                 .activityBackgroundTint(Color.cardNavy.opacity(0.95)).activitySystemActionForegroundColor(.white).widgetURL(URL(string: "skiwithme://map"))
         } dynamicIsland: { context in
             let state = context.state

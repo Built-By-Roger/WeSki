@@ -45,6 +45,8 @@
    "why": "its onward runs (run 1244219055, run 1244219056) all start on the lift's line 21 m before the end wheel; read from the lines only, not from the resort's map"
   }
  },
+ "split_ways": {"1244219053": [[18.474644, 49.347859], "1", "1"]},
+ "split_ways_note": "run 1: red down to about 45 m below the junction with the red 5, blue below; the blue number 1 stands on the lower part (www.skimakov.sk, mapa-2021-full.jpg, read again 2027-01-01). The first part is the upper one: run python3 tools/bulk/check_queue.py --built makov after a rebuild",
  "way_names": {
   "1244219053": "1",
   "1244219054": "1",
