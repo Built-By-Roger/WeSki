@@ -25,11 +25,11 @@ const STRIPS = [];         // the colour scales for the map: of a day, of an hou
 const css = (c) => `rgba(${c.slice(0, 3).map(Math.round).join(',')},1)`;
 
 /**
- * d: { prefs, map(), place(), weather(), refresh(), pass(), upsell(why), fmt: { temp, wind, snow, snowHour, rain, height, time, day }, busy(), changed(), snowMap(id), geo() }
+ * d: { map(), place(), weather(), refresh(), pass(), upsell(why), fmt: { temp, wind, snow, snowHour, rain, height, time, day }, busy(), changed(), snowMap(id), geo() }
  * Returns { act(name, data), render(), reset() }.
  */
 export function createLayersUi(d) {
-  const st = { open: false, id: null, hourly: false, day: 0, date: null, hour: null, painted: '', playing: false, more: d.prefs.get('layerMore', false) === true };   // date: the day picked, whose place in the list (day) moves with the forecast; null for today. hour: the time of day chosen, 14.5 is half past two; null the usual one
+  const st = { open: false, id: null, hourly: false, day: 0, date: null, hour: null, painted: '', playing: false, more: false };   // more: the large panel, for this layer only: each layer opens small, so the map shows (Connor, 2027-01-01). date: the day picked, whose place in the list (day) moves with the forecast; null for today. hour: the time of day chosen, 14.5 is half past two; null the usual one
   // the grid of snow and rain from place to place: { id, at, grid } (null: it did not come), the day of it made ready, the
   // picture last painted and the spot whose amount is read
   const fall = { grid: null, day: null, pic: null, spot: null };
@@ -346,7 +346,7 @@ export function createLayersUi(d) {
     else if (name === 'layer-pick') {
       if (!layerOf(data.id)) return;
       if (!layerOpen(data.id, 0, d.pass())) { d.upsell('layers'); return; }
-      pause(); sliding = false;
+      pause(); sliding = false; st.more = false;
       if (!fall.grid?.grid && !fall.grid?.loading) fall.grid = null;   // it did not come last time: ask again
       if ([st.id, data.id].includes('snow')) { st.hour = null; st.hourly = false; }   // a sum over the day: its time means something else
       if (st.id === data.id) st.id = null;
@@ -360,7 +360,7 @@ export function createLayersUi(d) {
       if (on) { const s = span(days()[i]); if (s) { st.hour = s.lo; play(); } }
     } else if (name === 'layer-by') { pause(); sliding = false; st.hour = null; st.hourly = data.i === '1'; if (!days().includes(st.date)) { st.date = null; st.day = 0; } }
     else if (name === 'layer-play') { sliding = false; if (st.playing) pause(); else play(); }
-    else if (name === 'layer-more') { st.more = !st.more; d.prefs.set('layerMore', st.more); }
+    else if (name === 'layer-more') st.more = !st.more;
     else if (name === 'layer-retry') d.refresh();
     else if (name === 'layer-off') { pause(); st.id = null; st.open = false; }
     render(); d.changed();
@@ -373,5 +373,5 @@ export function createLayersUi(d) {
     if (d.map() && st.id === 'snow') readSpot(shown(), paint(shown())); else d.map()?.setProbe?.(null);
     return !!d.map()?.probe;
   }
-  return { act, render, probe, reset() { pause(); sliding = false; fall.spot = null; fall.day = null; fall.pic = null; d.map()?.setProbe?.(null); if (st.painted) d.map()?.setLayer(null); st.id = null; st.hourly = false; st.open = false; st.day = 0; st.date = null; st.hour = null; st.painted = ''; st.map = null; }, isOpen: () => st.open, close() { st.open = false; render(); }, layer: () => st.id };
+  return { act, render, probe, reset() { pause(); sliding = false; fall.spot = null; fall.day = null; fall.pic = null; d.map()?.setProbe?.(null); if (st.painted) d.map()?.setLayer(null); st.id = null; st.more = false; st.hourly = false; st.open = false; st.day = 0; st.date = null; st.hour = null; st.painted = ''; st.map = null; }, isOpen: () => st.open, close() { st.open = false; render(); }, layer: () => st.id };
 }

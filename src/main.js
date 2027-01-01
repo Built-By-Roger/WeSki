@@ -171,7 +171,6 @@ const S = {
 
 // the weather and ground layers on the 3D map: the button that unfolds the icons, and the panel (src/layersui.js)
 const layersUi = createLayersUi({
-  prefs,
   map: () => S.map, place: () => S.place, weather: () => S.wx, refresh: () => refreshWeather(false).catch(() => {}),
   pass: () => acct.hasPass(), upsell: (why) => upsell(why), busy: () => !!(S.nav || S.player), changed: () => {}, snowMap: loadSnowMap, geo: () => S.geo,
   fmt: { temp: (c) => fmtTemp(c), wind: (ms) => `${fmtWind(ms)} ${imp() ? 'mph' : 'km/h'}`, snow: (cm) => fmtSnow(cm), snowHour: (cm) => (cm > 0 && cm < (imp() ? 0.127 : 0.05) ? (imp() ? '<0.1 in' : '<0.1 cm') : imp() ? `${+(cm / 2.54).toFixed(1)} in` : `${+cm.toFixed(1)} cm`), rain: (mm) => (imp() ? `${+(mm / 25.4).toFixed(mm < 10 ? 2 : 1)} in` : `${+mm.toFixed(mm < 10 ? 1 : 0)} mm`), height: (m) => fmtVert(m), time: (h, m) => `${h % 12 || 12}:${String(m).padStart(2, '0')}${h < 12 ? 'a' : 'p'}`, day: (iso, i, far) => dayLabel(iso, i, far) },
