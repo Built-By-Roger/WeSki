@@ -685,3 +685,17 @@ Live since 2027-01-01: Saas-Fee, Bolshoy Vudyavr, Javorový Vrch and Zadní Teln
 **Sources read again on 2027-01-01, 14:30 UTC:** https://www.ratschings-jaufen.it/media/cc4e171e-9cc9-40f0-aa94-df8a6064c3da/pistenplan-ratschings-jaufen-2026-27.pdf and https://www.skimakov.sk/app_userfiles/mapa-2021-full.jpg. Lélex: aerial photo of the IGN (data.geopf.fr).
 
 **Not checked:** no other map was opened again; those copies rest on the readings of December. Nothing was tried on a real phone.
+
+## Open rows in Europe where a run may be shown too easy (2027-01-01)
+
+All open rows in Europe that wait for the resort were read for a run that may be too easy. Twelve were looked at on today's live maps.
+
+| Mountain | Live before | Copy | Rows done |
+| --- | --- | --- | --- |
+| Guzet-Neige (`guzet-neige`) | fc345e4f41c6 | d8d553c6fc82 (`-chk`) | 1342 in part |
+
+- **Guzet-Neige:** the unnamed line 149923529 (598 m, from the foot of the Col d'Escot chair to the top of Picou) turns from green to blue. The resort's map draws the blue Les Crêtes there and nothing green. Green and blue are one level in the directions, so no trip changes. Read by one reader. 48 runs, 0 lost; tests/resorts, tests/connections and tests/run-ends pass.
+- **Right as they are, closed:** Disentis (229), Adelboden-Lenk (239), Kreischberg (261), Saalbach (263), 4 Vallées (265), Le Grand Domaine (266), Anzère (270), Hafjell (271). Port Ainé (1358): the piece in question is red on ours already.
+- **Didveli (189):** Half Pipe 1 stays green. The blue Half Pipe 2 is missing on ours and waits for a new extract.
+
+**Maps read on 2027-01-01:** Hafjell (www.alpinco.com), Valmorel (www.valmorel.com, 2026-27), Bakuriani (mta.ski) and Guzet (www.guzet.ski, 2025). The others rest on the readings of December. Nothing was tried on a real phone.
