@@ -1,7 +1,7 @@
 // How a step of directions is shown: its colour, its level in words, and the warning when it is above the limit.
 import { scheme, cls, levelName } from './rating.js';
 import { COLORS } from './mapstyle.js';
-import { t, nameText } from './i18n.js';
+import { t, nameText, getLang, gap } from './i18n.js';
 import { overMetres, WAY_ON_MIN } from './routing.js';
 
 /** Background of a step's icon (a ski step has its run's colour). The symbol on it is white: the walking and climbing
@@ -113,6 +113,17 @@ export function hikeText(s, fmtDist, fmtUp, lower = false) {
   return lower ? t('hike {0}, {1} up', d, fmtUp(up)) : t('Hike {0}, {1} up', d, fmtUp(up));
 }
 
+/** The figures under a step: length, time and what is climbed on foot. A hike's own line has its length and climb already. */
+export const stepFigures = (s, fmtDist, fmtDur, fmtUp) => (s.hike ? fmtDur(s.time)
+  : `${fmtDist(s.dist)} · ${fmtDur(s.time)}${stepClimb(s) >= 1 ? ` · ${fmtUp(stepClimb(s))} climb` : ''}`);
+
+/** A step's line after "then": its first letter small, unless it starts with the name of a run or lift. German keeps its
+ *  nouns large ("Aufstieg zu Fuß"): only the words that open a German step and are no noun get a small letter. */
+export function midSentence(line, name = '') {
+  const small = getLang() === 'de' ? /^(Fahre|Nimm|Skate|Steige|Quere|Gehe?|Weiter)\s/.test(line) : true;
+  return small && !(name && line.startsWith(name)) ? line[0].toLowerCase() + line.slice(1) : line;
+}
+
 /** The line under a walk or hike through the resort's own gate, or ''. */
 export const gateNote = (s) => (s?.gate ? t('Through the resort’s gate: check that it is open.') : '');
 
@@ -126,7 +137,7 @@ export function hikeWarning(r, fmtDist, fmtUp) {
   const sum = hikeTotal(all);
   const steep = all.some((s) => s.beside || s.steepOn === 'link');
   return { title: t('Part of the way is a hike'), text: [t('{0}.', footText(sum, fmtDist, fmtUp)), gateNote(r.steps.find((s) => s.gate)),
-    steep && t('There is steep ground on the way or close beside it. Follow the resort’s signs and ask ski patrol.')].filter(Boolean).join(' ') };
+    steep && t('There is steep ground on the way or close beside it. Follow the resort’s signs and ask ski patrol.')].filter(Boolean).join(gap()) };
 }
 
 /** How much of a route is on foot: {dist, up} in metres, or null when it is too little to tell. Walks, and what is climbed
