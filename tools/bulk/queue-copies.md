@@ -301,6 +301,24 @@ On every copy, with today's directions and those of v.1.3.0: 0 trips lost, 0 on 
 
 **Not checked:** The map PDFs of Sunday River (942) are closed to us. Nothing was tried on a real phone.
 
+## Rows that waited for the resort, outside Europe, group 2 (2027-01-01)
+
+| Mountain | Live before | Copy | Rows | New node on a run | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- | --- |
+| Arizona Snowbowl (`arizona-snowbowl`) | 32ffdb9f3156 | fa8b8cfeb910 | 688 | none | 480, nothing changed |
+| Schweitzer (`schweitzer-mountain`) | a9a426cb3de1 | f9a762b59d6a | 413 | none | 760: 62 with less hard ground, 36 more than 5 minutes longer |
+| Mission Ridge (`mission-ridge`) | 085bfe1a3a6a | ebe51a064080 | 430 | none | 364, nothing changed |
+
+On every copy: 0 trips lost, 0 on harder ground, no run lost; tests/resorts, tests/connections and tests/run-ends pass.
+
+- **Schweitzer:** Little Blue Ridge Run leads on to Cedar Park and the Stella lift, as the resort's map draws it. The longer trips are for green and blue skiers from the T-bar: they now stay on blue runs most of the way instead of crossing up to 430 m of expert ground, and take up to about 23 minutes more. The link is 298 m, longer than a made-up link may be, but it lies on the resort's drawn line.
+- **Arizona Snowbowl:** the hike to the Upper Bowl starts at the gondola, 71 m up instead of 145.
+- **Mission Ridge:** Jackson's is reached on foot from Central 1.
+
+**Looked at, no copy:** Mission Ridge (619), Alyeska (617), Brundage (687), Taos (521, 734), Alta (460, 681, 682), Mt. Bachelor (704). The reasons are in the rows.
+
+**Not checked:** nothing was tried on a real phone.
+
 ## Eight European mountains from the open rows (2027-01-01)
 
 | Mountain | Live before | Copy | Rows | New node on a run | Trips, both kinds of directions |
