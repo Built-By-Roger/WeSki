@@ -462,6 +462,40 @@ On the Cannon copy: 0 trips lost, 0 more than 5 minutes longer, no run lost; tes
 - **Bromont (map 2026-27):** Daveluyville is blue as far as the green Victoriaville, so the 247 m in question stay blue. The printed list was compared with our ratings: none of ours is easier for a run that we show.
 - **Mt Bachelor:** the map lies on cms.mtbachelor.com, closed by its robots.txt. **Schweitzer:** schweitzer.com and www.schweitzer.com send on to each other, no page came. **Whitewater:** the robots.txt files of its two addresses send on to each other, so neither could be read.
 
+## Easy runs that begin on a harder one, outside Europe, group 5 (2027-01-01)
+
+| Mountain | Live before | Copy | Place | New node on a run | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- | --- |
+| Mount Buller (`mount-buller`) | 270a7765105c | be66db562d76 | the name Laurie's Way | none | 3,444, nothing changed |
+| 49 Degrees North (`49-north-mountain`) | 0dd8874e58e8 | none | one, stays | | |
+| Bolton Valley (`bolton-valley`) | a020465ba140 | none | one, stays | | |
+| Brighton, Stratton | no readable map | none | two, both stay | | |
+
+On the Mount Buller copy: 0 trips lost, no run lost; tests/resorts, tests/connections and tests/run-ends pass. The name is in the config.
+
+- **Mount Buller (map 2026 and winter list, both on www.mtbuller.com.au):** both places of the search stay. Summit Slide is Advanced on the list (the map draws it blue; the harder level stays, as before), and Dam Run is black on both from its top. Found on the way: our "Fall Line" (212937499) is the resort's Laurie's Way, black on map and list, from Standard to the foot of Bull Run; only the name changes. The list of 81 names was compared with ours: none of ours is easier.
+- **49 Degrees North (map 2026-27):** Gold Pan Alley is black and Hobbit Forest is only a name printed on the trees, with no line, so no blue way in is shown. All levels on the map were compared with ours: none of ours is easier.
+- **Bolton Valley (the site shows the map of 2024-25):** Intro is black from Timberline Peak to the midstation. All levels on the map were compared with ours: none of ours is easier.
+- **Brighton:** no trail map that we can read on its pages. **Stratton:** www.stratton.com answers with a bot check.
+
+## Easy runs that begin on a harder one, outside Europe, group 6 (2027-01-01)
+
+| Mountain | Live before | Copy | Place | New node on a run | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- | --- |
+| Mt Norquay (`mt-norquay`) | 78cb92c435c6 | 1dad653335ba | The Big Easy, made harder | none; cut at node 135 | 264: 11 green trips with at most 102 m more blue (97 m with v.1.3.0), none over 5 minutes longer |
+| Brundage (`brundage`) | 1510fce37ecd | none | one, stays | | |
+| Mount Rose (`mount-rose-tahoe`) | f7ba4d206f4f | none | one, stays | | |
+| Holiday Valley (`holiday-valley`) | fdf25162d409 | none | two, both stay | | |
+| Loon (`loon`) | no readable map | none | one, stays | | |
+
+On the Mt Norquay copy: 0 trips lost, no run lost, no ground two levels above anyone; tests/resorts, tests/connections and tests/run-ends pass. The cut is in the config, the level in the ratings file.
+
+- **Mt Norquay (map 2025-26):** the place of the search stays: Abracadabra is one blue entry on the map. Found on the way: the top 275 m of our green Easy Out are The Big Easy (59a), which the resort lists as Intermediate; now blue with its own name. The map prints it green, so the harder level counts, as for Deerfoot Trail. All 11 trips already had 447 m or more of blue, because every way down from the Mystic Express begins on blue. The rest of the list (79 entries) was compared with ours: none of ours is easier.
+- **Brundage (front side 2025-26, Lakeview 2024-25):** the 157 m of 1283435557 from Alpine to the top of the Bear Chair have no line on the map, so they stay blue. No level of ours is easier than on these two maps. The Hidden Valley map was not read.
+- **Mount Rose (maps of 2025):** Kit Carson Traverse is blue on the map for its whole length. None of ours is easier.
+- **Holiday Valley (file of 2025-05-02 and the run list):** the first 9 m of Moonshadow and the 79 m of Wall Top have no line in an easier colour on the map. None of ours is easier, as at the full check of 2026-12-25.
+- **Loon:** the map PDF lies on cdn.sanity.io, whose robots.txt closes PDF files, and the mountain report shows no list of runs without scripts.
+
 ## Eight European mountains from the open rows (2027-01-01)
 
 | Mountain | Live before | Copy | Rows | New node on a run | Trips, both kinds of directions |

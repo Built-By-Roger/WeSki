@@ -485,3 +485,7 @@ Group 3, open: Whitefish (skiwhitefish.com), Aspen Snowmass (www.aspensnowmass.c
 Closed: media.bogusbasin.org and goremountain.com (robots.txt answers 403).
 Group 4, open: Cannon (www.cannonmt.com, map picture on admin.cannonmt.com), Bromont (www.bromontmontagne.com, map PDF there), Mt Bachelor's pages (www.mtbachelor.com).
 Closed: cms.mtbachelor.com (robots.txt). Not readable on 2027-01-01: schweitzer.com, and skiwhitewater.com with whitewatermountainresort.com (each sends on to the other).
+Group 5, open: 49 Degrees North (ski49n.com), Bolton Valley (www.boltonvalley.com), Mount Buller (www.mtbuller.com.au, map PDF there), Brighton's pages (www.brightonresort.com, no map found).
+Closed: www.stratton.com (bot check).
+Group 6, open: Brundage (brundage.com), Mount Rose (skirose.com), Mt Norquay (banffnorquay.com, map PDF and conditions there), Holiday Valley (www.holidayvalley.com, map PDF on the azurefd.net address it sends on to), Loon's pages (www.loonmtn.com).
+Closed: PDF files on cdn.sanity.io (robots.txt), so Loon's map.

@@ -93,6 +93,15 @@
    "source": "https://banffnorquay.com/conditions/ (Lift and Run Status: every run by lift with a difficulty icon) and https://banffnorquay.com/mtn-xml/map_data.json (the data behind the resort's interactive map at https://banffnorquay.com/standalone-map/: run number, name, rating 1 beginner, 2 intermediate, 3 advanced, 4 expert, public or not), read 2026-12-22: 'Deerfoot Trail' Intermediate (Mystic, number 58). The 2026-27 paper map and the 2025-26 PDF print it green; the resort's sources disagree, so the harder rating is kept",
    "date": "2026-12-22",
    "method": "typed list, made harder, never easier: the resort's two sources disagree and the harder one is kept"
+  },
+  {
+   "run": "The Big Easy",
+   "from": 0,
+   "to": 1,
+   "way": "1347463008",
+   "source": "https://banffnorquay.com/conditions/ (Lift and Run Status), read 2027-01-01: Intermediate. The resort's 2025-26 map PDF prints it green as 59a, above Easy Out (59); the resort's sources disagree, so the harder rating is kept",
+   "date": "2027-01-01",
+   "method": "typed list, made harder, never easier: the run was drawn as the top 275 m of Easy Out and so shown green"
   }
  ],
  "lifts": [
