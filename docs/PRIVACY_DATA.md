@@ -145,6 +145,32 @@ on the watch. It goes nowhere else: no server of ours and no push service. Only 
 most while the app runs, and it goes when directions end. Whoever sees the lock screen can read it, as the phone's own settings
 allow. It needs the phone's permission for notifications. No store answer changes.
 
+## What the phone sends to the Apple Watch (#312, 2027-01-01)
+
+Only when a paired watch has SkiWithMe installed (`src/watchlink.js`, `ios-beta/watch/phone/SkiWithMeWatchPlugin.swift`). It goes over
+Apple's own link between the two devices, **never through our server**, and the watch app itself contacts no server.
+
+- **Every few seconds, one small text,** where each replaces the one before: the mountain, language and units; whether a day is
+  recorded; the run or lift; the skier's position, direction and speed; the day's numbers with a small height profile; lift
+  waits; the directions with their line; the emergency numbers, and for that screen the coordinates and the nearest run and lift.
+- **In a group, in the same text:** the group's code, whether the skier shares, the meeting point, and up to 20 members: member
+  number, name, jacket colour, which rider they have, position, distance, how old the position is and what they do. These are the members the phone
+  itself shows, so a parent's watch also shows their child of a family group.
+- **At a turn:** a request to tap the wrist, with the turn's number and kind (section above); the watch answers whether it did.
+- **Once each, as files:** the mountain's small map and a picture of each friend's rider.
+- **Back to the phone:** only which button was pressed (start, stop, go to a friend or the meeting point, end directions, send
+  again), for a friend with the member number.
+- **Never:** a sign-in, the account, the email address, the pass, or saved days and tracks.
+
+**Kept:** the watch keeps the last text until the next one replaces it, for its screens and the watch-face widget, and the
+map and up to about 80 pictures in a cache the system may clear. The phone deletes its copy of a file once it was handed over. Removing
+the app from the watch removes what it kept.
+
+The lock screen card (above) also appears on a paired watch and in CarPlay: the iPhone does that itself, and the card's switches hold there too.
+
+**No store answer changes:** Apple and Google ask about data that leaves the skier's devices for us or a partner, and none of this
+does. The privacy manifest stays as it is.
+
 ## One ski day to Strava or Apple Health (#1056, 2026-12-30)
 
 **Applies once switched on** (`docs/STRAVA_AND_HEALTH.md`); until then no button shows and nothing is sent.
