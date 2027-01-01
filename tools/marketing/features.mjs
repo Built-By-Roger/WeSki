@@ -167,12 +167,13 @@ const FEATURES = {
       { at: 1.6, tap: '#tabs [data-tab="forecast"]' },
       // the weekend's next day (tomorrow when today is Saturday): the app sorts the list by it
       { at: 4.2, tap: async (page) => ({ sel: '#sheet [data-act="fc-sort"]', nth: await page.evaluate(weekendCol) }) },
-      // the top pick's score on that day (the first row now): the day's detail opens
-      { at: 6.8, tap: async (page) => ({ sel: '#sheet [data-act="fc-day"]', nth: await page.evaluate(() => {
+      // the day the list is sorted by, for the last caption (the list stays: a day's detail can show warnings that
+      // read badly beside a high score in an ad)
+      { at: 6.0, run: (page) => page.evaluate(() => {
         const m = /Sorted by ([A-Z][a-z]{2}, [A-Z][a-z]{2} \d{1,2})/.exec(document.querySelector('#sheet').textContent);
         if (!m) throw new Error('forecast: no "Sorted by" date on screen');
         document.querySelectorAll('#mk .fcday').forEach((b) => { b.textContent = m[1]; });
-      }).then(() => page.evaluate(weekendCol)) }) },
+      }) },
     ],
   },
   offline: {
@@ -359,6 +360,7 @@ async function record(browser, name, F) {
   for (let f = 0; f < total; f++) {
     for (const s of steps.filter((x) => x.f === f)) {
       if (s.scroll) await page.evaluate(([sc, f0, f1]) => { window.__scroll = { ...sc, f0, f1 }; }, [s.scroll, fr(s.scroll.from), fr(s.scroll.to)]);
+      if (s.run) { await s.run(page); continue; }
       if (s.offline) { await context.setOffline(true); await page.evaluate(() => window.dispatchEvent(new Event('offline'))); continue; }
       let sel = s.tap, nth = 0, xy = null;
       if (typeof sel === 'function') ({ sel, nth, xy } = await sel(page));
