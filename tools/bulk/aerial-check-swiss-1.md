@@ -1,4 +1,4 @@
-# Aerial photo check, Switzerland, part 1: Zermatt (Swiss side) and 4 Vallées (2027-01-01, #837)
+# Aerial photo check, Switzerland, part 1: Zermatt (Swiss side), 4 Vallées and Arosa-Lenzerheide (2027-01-01, #837)
 
 ## Zermatt, Swiss side
 
@@ -76,3 +76,20 @@ Findings only, no line moved. Live map, build 65b6a4a3b4f8, pulled fresh before 
 - **Four runs go through trees with no cut under them (rows 1934 to 1937).** The photo does not show where they really go, so they stay as live.
 - Two ski routes, Les Otanes (93354319) and Clambin (114439028), go through trees without a cut, as ski routes may. Nothing to do.
 - No run was seen to cross a lake or a reservoir.
+
+## Arosa-Lenzerheide
+
+Findings only, no line moved. Live map, build 9c060b1a9e65, pulled fresh before the photos were looked at. Same photo source and the same way of working. No picture was refused and none was missing.
+
+**No offset of the whole map was found.** Tracks, roofs, cable lines and towers fit within a few metres, on both the Lenzerheide and the Arosa side.
+
+| Mountain | Live build | Squares of 1 km needed / opened | Lift ends inside those squares | Enlarged pictures opened |
+| --- | --- | --- | --- | --- |
+| Arosa-Lenzerheide (`arosa-lenzerheide`) | 9c060b1a9e65 | 52 / 52 | 81 of 96 | 13 |
+
+- "Needed" is every square with a shown run below 2,100 m. The open ground above it was not looked at, and neither were the 15 lift ends there.
+- **Nothing to move:** nowhere does a clear lane lie more than about 10 to 12 m beside a line that is in trees. One corner of the Heimfahrtpiste (733757931) cuts a bend of the forest road by about 15 m, at (13455, 7497).
+- **Traxloch-Kreuzung Hintere Hütte (32819535) is drawn over the corner of a terrace beside a building (row 1938).**
+- The Bananen Wald ski route goes through open wood without a cut, as ski routes may. Nothing to do.
+- On the photo the slope of LAW Mittelstation (31112364) is a building site. Our line follows the strip being built.
+- No run was seen to cross a lake or a reservoir; those beside the ponds go round them.
