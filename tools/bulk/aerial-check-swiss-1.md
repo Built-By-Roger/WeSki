@@ -42,6 +42,25 @@ The five places were looked at again on that build before anything was moved. Bo
 - Our map has the same order: Kelle red from Gifthittli, the double bend at about (12310, 12550), the fork at (12196, 12613), White Hare joining Umfahrung Kelle at (12620, 12970), and the black piece coming back in at (12387, 13132).
 - The swisstopo photo shows a track under both branches at the fork.
 
+### Trips on the copy
+
+Counted on the whole map, 34,584 trips, before (7f421fc6e50f) and after (7f99fa891723), with today's directions (#1142 included) and with release 1.3.0. #1142 changed none of these numbers.
+
+| | Today's directions | Release 1.3.0 |
+| --- | --- | --- |
+| Trips lost | 0 | 0 |
+| More metres above the level | 2,761 | 2,763 |
+| Fewer metres above the level | 2,680 | 2,595 |
+| Most, one level above | 794 m | 784 m |
+| Most, two levels above | 23 m (one trip) | 23 m (one trip) |
+| More than 5 minutes longer | 9 | 5 |
+
+No run lost its way in or out (383 runs checked).
+
+- **Nearly every trip with more has one of two causes.** The connector (803858804) is now marked as a guess and counts one level harder (144 m), or Schweigmatten has its true length (50 m more). Gobba di Rollin's guess mark gives one trip 784 m.
+- **The one trip with more ground two levels above is Eisfluh to Zermatt for a red skier.** It went over the same ski route before, Skiroute Moos, in two pieces with a walk of 80 m between. Now it goes over it in one piece, 1,176 m instead of 1,153 m, and is 0.7 minutes shorter. An easier way is missing on our map: row 1941.
+- **Longer trips, today's directions:** four from the top of Cieloalto, 6 minutes longer (1,524 to 2,416 m on foot), and five from the Gornergrat railway to Kumme, 9 to 12 minutes longer (1,686 to 2,231 or 2,268 m on foot). All nine have less ground above the level than before.
+
 ## Found on the first build (queue rows 1921 to 1923)
 
 Each time our line lies in trees and the lane beside it is seen as one continuous strip. Points in the map's own metres (east, north), by eye, to be read again when the copy is made.
