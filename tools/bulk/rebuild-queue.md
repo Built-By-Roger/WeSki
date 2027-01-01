@@ -5,14 +5,14 @@ Compared with the live maps of 2026-12-28 (`queue-copies.md`, "Cleaning the queu
 | Word | Waits for | Open rows | of these high |
 | --- | --- | --- | --- |
 | copy | can be done now on a corrected copy of the live map: the place and the level are known | 1 | 0 |
-| rebuild | right on the live map, changed there by hand: repeat it, or check that it held, after a rebuild (cut points stay in the row) | 181 | 1 |
-| extract | a new OpenStreetMap extract | 492 | 335 |
+| rebuild | right on the live map, changed there by hand: repeat it, or check that it held, after a rebuild (cut points stay in the row) | 182 | 1 |
+| extract | a new OpenStreetMap extract | 493 | 336 |
 | resort | the resort: its map, its list or its word | 424 | 108 |
 | photo | an aerial photo or laser picture we may use | 79 | 17 |
 | release | a change to the app or the build, or its next release | 104 | 5 |
 | season | a date: look again when the season or the page changes | 8 | 1 |
 | owner | a decision of the owner | 3 | 0 |
-| **all** | | **1292** | **467** |
+| **all** | | **1294** | **468** |
 
 **High** means: the resort shows a run or lift that we lack, a level may be too easy, or directions lead wrong or find no way.
 Every other row is closed; its State says why. When you change a word, change the count above too (`grep -c` on the word).
@@ -1138,6 +1138,8 @@ Read on the resorts' own maps and lift lists. All need the extract; effects on d
 | 948 | Sunrise Park (`sunrise-park`) | on the resort's list and not shown here: Lower Quakie, Eagle Feather (blue), Cartwheel Hill (black), Lower Lupe's Rainbow (black), Midway Alley, Shorty and Wildman's Way (green) | add them when OpenStreetMap or another allowed source has their lines | sunrise.ski snow report, 2026-12-24 | **extract, high** |
 | 949 | Tänndalen (`tanndalen`) | the upper 150 m of 260506360 (Komfort, red) look like the end of the black 45 Vargstupet; 260506361 (Santa Crus, red) has its name from OpenStreetMap, but its upper part lies where the map draws the new black 56 Lämmelstupet | at a rebuild cut 260506360 about 147 m from its top: black above, red below. The piece is flat (12.5 degrees at most) and only reached from Vargstupet, so nobody is led onto it unwarned. Ask the resort where 46 and 56 run | the resort's 2026-27 map, two readings, the second blind, 2027-01-01 | **resort, high** |
 | 950 | Tänndalen (`tanndalen`) | on the resort's map and not on ours: 7 Mysksvängen and 37 Valltraversen (red), 13 Busklöpan, 19, 23 and 28 Tännlöpan (blue), 53 Barnbacken, 57 Förbondelöpan and the upper part of 54 (green) | look for them in a new extract; add them only where the map shows the line | the resort's 2026-27 map, two readings, the second blind, 2027-01-01 | **extract, high** |
+| 951 | Funäsdalen (`funasdalen`) | 260297662 (Lilltrôt) is cut on the corrected copy: the top 139 m are black Knölpisten, the rest is green Novan; 260297663 is Lillparken | entries written (`split_ways`, `way_names`); check after a rebuild that the black part is the upper one | the resort's 2026 map, two readings, the second blind, 2027-01-01 | **rebuild** |
+| 952 | Funäsdalen (`funasdalen`) | on the resort's map and not on ours: 7 Brännan (black), 14 Funäsparken (red, a black line beside it), the lower part of 1 Gamla backen (red) | look for them in a new extract | the resort's 2026 map, two readings, the second blind, 2027-01-01 | **extract, high** |
 | 924 | Three Summits (`three-summits`) | West to Central Lower Crossover (1293287938, 585 m) is blue here; the resort's list says advanced (black), its 2026 West and Central maps draw it blue, and it is at most 10 degrees steep. It is the only lower crossover on both maps. Raised to black, directions send blue skiers down Parachute (black, up to 33 degrees) instead | ask the resort which level is right; do not raise it before the directions avoid Parachute for blue skiers | the resort's trail list and 2026 maps, 2026-12-24 | **resort** |
 | 925 | Cannon Mountain (`cannon-mountain`) | Baron's Run is one black line of 1,450 m; the resort's list has Baron's Run, Upper (black) and Baron's Run, Lower (blue) | cut it where the resort's map or a photo shows the change; the lower part then becomes blue | www.cannonmt.com/mountain-report, 2026-12-24 | **resort** |
 | 926 | Red Mountain (`red-mountain`) | on the resort's list and not found by name here: Magic Carpet Slope and Huckleberry Flats (green), Chipotle's (blue), Dr Feel Good, Free as a Bird and Search and Destroy (black), Pale Face (double black) | add them where OpenStreetMap or a permitted photo gives the line | the snow report on www.redresort.com, 2026-12-24 | **extract** |
