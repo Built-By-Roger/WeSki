@@ -156,7 +156,7 @@ describe('the layer panel', () => {
     const forecast = (from, n = 4) => { const s = (t) => { const w = days(from, n); for (const [k, v] of Object.entries({ temperature_2m: t, snowfall: 1, rain: 0, wind_speed_10m: 5 })) w.hourly[k] = w.hourly.time.map(() => v); return w; }; return { at: Date.now(), summit: s(ts), base: s(tb) }; };
     const map = () => ({ layer: null, mode: '3d', layerRange: () => [500, 3000], setLayer(l) { this.layer = l; } });
     const w = { map: map(), wx: { data: forecast(10) }, pass: true, refreshed: 0 };
-    const ui = createLayersUi({ prefs: { get: (k, f) => f, set() {} }, map: () => w.map, place: () => ({ id: 'x', tz: 'America/Denver', lat: 40, lon: -106, top: TOP, base: BOT }), weather: () => w.wx, refresh: () => { w.refreshed++; }, pass: () => w.pass, upsell() {}, busy: () => false, changed() {},
+    const ui = createLayersUi({ map: () => w.map, place: () => ({ id: 'x', tz: 'America/Denver', lat: 40, lon: -106, top: TOP, base: BOT }), weather: () => w.wx, refresh: () => { w.refreshed++; }, pass: () => w.pass, upsell() {}, busy: () => false, changed() {},
       fmt: { temp: String, wind: String, snow: String, snowHour: String, rain: String, height: String, time: (h, m) => `${h}:${String(m).padStart(2, '0')}`, day: (x, i, far) => (far ? `date ${x}` : x) } });
     const html = () => els['#layer-panel'].innerHTML, on = () => /class="on(?: rough)?" aria-pressed="true">([^<]*)/.exec(html())?.[1], time = () => /<b aria-hidden="true">([^<]*)/.exec(html())?.[1];
     const fire = (name, target = {}) => on_[name].forEach((f) => f({ target }));
@@ -181,6 +181,14 @@ describe('the layer panel', () => {
     ui.act('layer-more');
     ui.act('layer-pick', { id: 'steep' });
     expect(html()).toContain('Not avalanche information.');   // never only in the large panel
+    ui.act('layer-more');   // large for this layer only: the next one opens small again, and so does this one
+    expect(html()).toContain('aria-expanded="true"');
+    ui.act('layer-pick', { id: 'temp' });
+    expect(html()).toContain('aria-expanded="false"'); expect(html()).toContain('ly-line');
+    ui.act('layer-more'); ui.act('layer-day', { i: '1' });
+    expect(html()).toContain('aria-expanded="true"');   // another day keeps it as it is
+    ui.act('layer-off'); ui.act('layer-pick', { id: 'temp' });
+    expect(html()).toContain('aria-expanded="false"');
   });
   it('goes back to what is free when the pass ends', () => {
     const { w, ui, on } = open();
