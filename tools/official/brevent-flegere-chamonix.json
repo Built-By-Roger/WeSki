@@ -2,6 +2,7 @@
  "source": "Chamonix Brévent-Flégère piste map 2026-27 (skimap.org map 46151, the resort's PDF): run labels are real text printed in the run's colour (green, blue, red, black); each map run name was matched to its label's colour by script, and the labels that script could not place were read by eye from enlarged crops",
  "fetched": "2026-11-24",
  "scheme": "colour",
+ "source_check": "2027-01-01: every named run compared with the 2026-27 map from the resort's own page (https://static.apidae-tourisme.com/filestore/objets-touristiques/documents/54/43/43395894/Plan_Hiver_BVT-FLG-27.pdf, linked from en.chamonix.com); every level is the same, no run is printed in two colours.",
  "runs": {
   "Accès Flégère": 1,
   "Accès TK Floria": 2,

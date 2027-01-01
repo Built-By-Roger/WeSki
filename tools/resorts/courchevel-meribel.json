@@ -196,6 +196,7 @@
   "Magic carpet": "rule: not joined to the rest of the lifts on the map"
  },
  "way_names": {
+  "107088240": "Biche", 
   "23454947": "Lac de la Chambre Bleue",
   "561378567": "Lac de la Chambre Rouge"
  },
@@ -235,5 +236,7 @@
    "aerialway:duration": "2:31"
   }
  },
- "way_tags_note": "2026-12-25 (#816). Rhodos 1 and 2 are gondolas: 5 m/s over their length. Rocher de l'Ombre keeps the 224 s it shows live although that is too short for a 1,243 m platter (about 497 s at 2.5 m/s): with the longer time 160 green trips of v.1.3.0 change to more red ground by Marcassin. Correct it when directions no longer choose that way (rebuild-queue.md, row 930). Accepted with the copy 454b62aa515a: of 208,080 trips compared, one green trip (Magic carpet back to itself) now takes 77 m of a blue link to Rhodos 1. Combes 1 and Forêt: OpenStreetMap calls them detachable; they keep the slow time on purpose (\"no\"): with the fast time some skiers are led over more ground above their level (trip count of 2026-12-25)"
+ "way_tags_note": "2026-12-25 (#816). Rhodos 1 and 2 are gondolas: 5 m/s over their length. Rocher de l'Ombre keeps the 224 s it shows live although that is too short for a 1,243 m platter (about 497 s at 2.5 m/s): with the longer time 160 green trips of v.1.3.0 change to more red ground by Marcassin. Correct it when directions no longer choose that way (rebuild-queue.md, row 930). Accepted with the copy 454b62aa515a: of 208,080 trips compared, one green trip (Magic carpet back to itself) now takes 77 m of a blue link to Rhodos 1. Combes 1 and Forêt: OpenStreetMap calls them detachable; they keep the slow time on purpose (\"no\"): with the fast time some skiers are led over more ground above their level (trip count of 2026-12-25)",
+ "split_ways": {"46723637": [[6.6088219, 45.3782463], "", ""], "20046723637": [[6.6080711, 45.3784436], "Biche", ""], "23454762": [[6.6084566, 45.329548], "Combe du Vallon", ""], "30647502": [[6.6221922, 45.3832662], "Park City", ""]},
+ "split_ways_note": "Blue Biche runs beside red Marcassin from Creux down to where it turns off: 107088240 and 83 m of 46723637 (www.les3vallees.com/media/download/plan-meribel.pdf, read 2027-01-01). Red Combe du Vallon begins at the top of the Mont Vallon lift, black Campagnol leaves it (same map). Red Park City begins on Marmottes, black Turcs leaves it lower down (www.les3vallees.com/media/download/plan-courchevel.pdf, read 2027-01-01)."
 }

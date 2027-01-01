@@ -108,7 +108,7 @@
   "rubis": 1,
   "Sairon": 1,
   "Salvagny": 1,
-  "Saphir": 1,
+  "Saphir": 2,
   "Satan": 2,
   "Serpentine": 1,
   "Silice": 1,
@@ -164,6 +164,15 @@
    "source": "https://bulletinv3.lumiplan.pro/bulletin.php?station=grand-massif&lang=fr (Lumiplan piste bulletin, 149 pistes with colour, read 2026-12-20): 'COMBE BAS' and 'COMBE HAUT' blue in LES CARROZ - VILLAGE (the green 'COMBE' is the Sixt one, La Combe on our map); https://www.grand-massif.com/content/uploads/2026/12/Grand_Massif_Plan_2.pdf (the resort's piste map, uploaded 2026-12, read 2026-12-20): combe drawn blue down to Les Carroz",
    "date": "2026-12-20",
    "method": "list"
+  },
+  {
+   "run": "Saphir",
+   "from": 1,
+   "to": 2,
+   "way": "55792206",
+   "source": "the resort's piste map 2026-27 (https://www.grand-massif.com/content/uploads/2026/12/Grand_Massif_Plan_2.pdf, read 2027-01-01) prints the name and the line red; the Lumiplan bulletin (read the same day) says blue: the harder red counts",
+   "date": "2027-01-01",
+   "method": "map"
   }
  ],
  "hide": {

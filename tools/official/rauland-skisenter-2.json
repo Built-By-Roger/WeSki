@@ -69,11 +69,16 @@
   "678213441": 1,
   "676666165": 2,
   "678213442": 2,
-  "676666157": 0
+  "676666157": 0,
+  "20678194118": 1,
+  "20678194124": 1,
+  "20678194122": 0,
+  "676215333": 0,
+  "676215334": 0
  },
- "way_ratings_note": "2026-12-22, by position on the resort's map (each piece's start, end and neighbours). OpenStreetMap's three Erling pieces are not one run there: the ridge piece from the top of Holtarheisen (678213435, blue in OpenStreetMap) is part of run 21 Familieløypa, red in both editions; the steep piece (678213440) is the black, unprepared part of run 20 Fjelløypa and the last piece (678213441) its blue end, as OpenStreetMap already has them. The unnamed green piece 676666165 from the Rupa fork to the top of the Fjellrupa lift is part of run 13 Fjellsteggen, red. 2026-12-26: 678213442 is the last part of 21 Familieløypa, red (the number stands on the line, two readers); 676666157 is 11b, the green part of Nordsia.",
+ "way_ratings_note": "2026-12-22, by position on the resort's map (each piece's start, end and neighbours). OpenStreetMap's three Erling pieces are not one run there: the ridge piece from the top of Holtarheisen (678213435, blue in OpenStreetMap) is part of run 21 Familieløypa, red in both editions; the steep piece (678213440) is the black, unprepared part of run 20 Fjelløypa and the last piece (678213441) its blue end, as OpenStreetMap already has them. The unnamed green piece 676666165 from the Rupa fork to the top of the Fjellrupa lift is part of run 13 Fjellsteggen, red. 2026-12-26: 678213442 is the last part of 21 Familieløypa, red (the number stands on the line, two readers); 676666157 is 11b, the green part of Nordsia. 2027-01-01: the printed list gives 10, 11, 16, 7 and 4 two or three colours, and the map puts a coloured number on each piece. So the lower parts of 10 Holtarbakken and 16 Snarvegen are blue, 11b is green from Skileiken down to the crossing with Fjellsteggen, 4a (676215333) and 4c (676215334) are green. All of 7 Tiur stays black: the map draws 7a red from the top, but we have two lines side by side there and the second reader could not say which is the map's (sure only below 340 m, which nobody reaches without the top). 7b and 7c are black: 7c starts red and turns black where nothing joins it. The unnamed 676215324 beside the lift stays black: the map draws no line there.",
  "notes": [
-  "2026-12-22 hand check (map rebuilt 2026-12-22). Harder at the rebuild: the Erling ridge piece (blue to red), Spurven (green to blue: run 2 beside the Knøtteheisen) and the link to the top of the Fjellrupa lift (green to red). Easier: the lower piece of Kattepina goes from black to red. The resort lists one Kattepina (17, 510 m), red, and draws all of it red, in both editions; our two pieces are that run. Runs the map colours in two parts (Holtarbakken, Nordsia, Snarvegen, Fjelløypa, Silkedalen, Silkedalstunet, Skiløypa) keep the harder colour.",
+  "2026-12-22 hand check (map rebuilt 2026-12-22). Harder at the rebuild: the Erling ridge piece (blue to red), Spurven (green to blue: run 2 beside the Knøtteheisen) and the link to the top of the Fjellrupa lift (green to red). Easier: the lower piece of Kattepina goes from black to red. The resort lists one Kattepina (17, 510 m), red, and draws all of it red, in both editions; our two pieces are that run. Runs the map colours in two parts (Holtarbakken, Nordsia, Snarvegen, Fjelløypa, Silkedalen, Silkedalstunet, Skiløypa) keep the harder colour until they are cut (Holtarbakken, Nordsia, Snarvegen and Skiløypa: 2027-01-01).",
   "OpenStreetMap's names lag the resort's: its Fjelløypa (678213442, to the top of the Hytteheisen) is now the lower part of the red Familieløypa and keeps black, the harder, until it is renamed at a rebuild (way_names). Not in OpenStreetMap: Selftimerløypa's lower part (red, beside the Rugde lift), Ringerike (blue), Silkedalstunet, most of Silkedalen and the Vierli children's area.",
   "2026-12-26: the pieces with older names now have the resort's: 678213442 is Familieløypa and red, no longer held at black."
  ],
@@ -106,8 +111,78 @@
     "by": "helper given only the map and a plan without names or ratings",
     "date": "2026-12-26"
    }
+  },
+  {
+   "run": "Holtarbakken, lower part",
+   "way": 20678194118,
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own piste map, edition 5.2, and the run list printed on it (visitrauland.com, Rauland_pistemap_5.2, read 2027-01-01)",
+   "date": "2027-01-01",
+   "method": "map, by the coloured number on the line, with the fork; EASIER; steepest 30 m 9 degrees",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2027-01-01"
+   }
+  },
+  {
+   "run": "Støylsrenna (16 Snarvegen), lower part",
+   "way": 20678194124,
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own piste map, edition 5.2, and the run list printed on it (visitrauland.com, Rauland_pistemap_5.2, read 2027-01-01)",
+   "date": "2027-01-01",
+   "method": "map, by the coloured number on the line, with the fork; EASIER; steepest 30 m 11 degrees",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2027-01-01"
+   }
+  },
+  {
+   "run": "Nordsia, 11b",
+   "way": 20678194122,
+   "from": 2,
+   "to": 0,
+   "source": "the resort's own piste map, edition 5.2, and the run list printed on it (visitrauland.com, Rauland_pistemap_5.2, read 2027-01-01)",
+   "date": "2027-01-01",
+   "method": "map, by the coloured number on the line, with the fork; EASIER; steepest 30 m 11 degrees",
+   "second_read": {
+    "to": 0,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2027-01-01"
+   }
+  },
+  {
+   "run": "Skiløypa, 4a",
+   "way": 676215333,
+   "from": 1,
+   "to": 0,
+   "source": "the resort's own piste map, edition 5.2, and the run list printed on it (visitrauland.com, Rauland_pistemap_5.2, read 2027-01-01)",
+   "date": "2027-01-01",
+   "method": "map, by the coloured number on the line, with the fork; EASIER; steepest 30 m 9 degrees",
+   "second_read": {
+    "to": 0,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2027-01-01"
+   }
+  },
+  {
+   "run": "Skiløypa, 4c",
+   "way": 676215334,
+   "from": 1,
+   "to": 0,
+   "source": "the resort's own piste map, edition 5.2, and the run list printed on it (visitrauland.com, Rauland_pistemap_5.2, read 2027-01-01)",
+   "date": "2027-01-01",
+   "method": "map, by the coloured number on the line, with the fork; EASIER; steepest 30 m 7 degrees",
+   "second_read": {
+    "to": 0,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2027-01-01"
+   }
   }
  ],
  "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 678213442 is the red 21, 678213440 the black and 678213441 the blue part of 20; 14, 13, 2, 16, 12, 11b, 4a, 4b, 7b and 7c placed the same way; Fjellvegen 678194119 and parts of Støylsrenna 678194124 (mostly 16 Snarvegen) not clear, so Støylsrenna keeps its name",
- "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map, edition 5.2 (visitrauland.com, read 2026-12-26); every other level is the same or harder on ours (upper Tiur is the red 7a there and stays black, 4a is green there and stays blue). The map prints the number of the ski patrol, see src/emergency.json"
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map, edition 5.2 (visitrauland.com, read 2026-12-26); every other level is the same or harder on ours (upper Tiur is the red 7a there and stays black; 4a: green since 2027-01-01). The map prints the number of the ski patrol, see src/emergency.json"
 }

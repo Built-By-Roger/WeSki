@@ -40,7 +40,11 @@
   "1034266509": "Schneise",
   "909395846": "Kinderhang",
   "909395844": "Kinderhang",
-  "909395847": "Kinderhang"
+  "909395847": "Kinderhang",
+  "906998659": "Täli"
+ },
+ "way_names_notes": {
+  "906998659": "Täli (blue), not Wissi Stei (red): the resort's own map (infosnow.ch/~apgmontagne/?id=47&tab=map-wi, read 2027-01-01) draws blue 3 as one line from the bottom of the SAC lift; 14/16 only crosses it. Its list has 3 Täli blue. Steepest 30 m: 1.4 degrees"
  },
  "extra_trails": [
   {

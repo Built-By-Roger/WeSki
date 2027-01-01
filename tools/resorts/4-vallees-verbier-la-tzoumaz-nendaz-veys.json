@@ -95,10 +95,12 @@
   1284777345,
   1284777346,
   1335953873,
-  1357862813,
   1455910887,
   1580239244
  ],
+ "drop_ways": {
+  "1357862813": "cable car at Champsec without a name, 2.5 km from the nearest run: not in the list of lifts on the resort's piste report (infosnow.ch, id 36) and not drawn on its live winter map (infosnow.ch, id 45), which shows Champsec without a lift; read 2027-01-01"
+ },
  "osm_bbox": [
   7.1754,
   46.0381,
