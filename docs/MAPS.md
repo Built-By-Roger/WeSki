@@ -118,10 +118,13 @@ the same level; a harder piece is its own step, so its "above your limit" warnin
 easier one, and a step above the limit is never dropped as too short. A route that ends on a place whose easiest way on
 to a lift (with the same limit, closures and uphill setting, `Router.wayOn`) is above the limit says so before the start,
 with the metres and the runs, and the voice says it once (#665). Before it warns, it asks once more for a way that stays
-inside the limit, however long, but with at most 10 m of climbing and 100 m on foot. Less than 10 m above the limit is no warning, riding a two-way chair down is no way on (unless it is nearly level; the runs to one are still named when nothing else is left), and
-the warning stays on screen at the destination; it is asked again only when the destination, the limit
-or the closures change. When no lift can be reached at all (a run that ends in a valley, say) it says that instead, with
-the reason `Router.whyNoWayOn` finds: closures alone, the skier's settings (perhaps with closures), or the map itself.
+inside the limit, however long, but with at most 10 m of climbing and 100 m on foot. Less than 10 m above the limit is
+no warning. Riding a two-way chair down is no easy way on (unless it is nearly level): where it is the only one within
+the limit, the warning says so, asks to check with the lift staff first, and names the runs above the limit that are
+left, if any. A step that rides a chairlift down says the same, on screen and once aloud. The warning stays on screen
+at the destination; it is asked again only when the destination, the limit or the closures change. When no lift can be
+reached at all (a run that ends in a valley, say) it says that instead, with the reason `Router.whyNoWayOn` finds:
+closures alone, the skier's settings (perhaps with closures), or the map itself.
 
 **Steep walks.** A walk inside a route is measured along its line (`Router._steepOn`, steepest 30 m, up or down, walks of
 20 m and more). From 30 degrees on, or 25 with a green limit, the step says so in the list and aloud: "steep walk" when

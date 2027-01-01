@@ -2,6 +2,7 @@
 import { scheme, cls, levelName } from './rating.js';
 import { COLORS } from './mapstyle.js';
 import { t, nameText } from './i18n.js';
+import { overMetres, WAY_ON_MIN } from './routing.js';
 
 /** Background of a step's icon (a ski step has its run's colour). The symbol on it is white: the walking and climbing
  *  orange gives 4.5:1 (#218). */
@@ -39,13 +40,18 @@ export function overWarning(R, r, maxDiff, fmtDist) {
   return { title: t('No {0}-only way there', lim), text: t('The only route includes {0} above your limit: {1}. Everything else stays within it.', dist, names) };
 }
 
-const WAY_ON_MIN = 10;   // metres above the limit: less is where two lines meet, not a run to ski
-
 /** Warning shown before the start when the only way on from the destination to a lift is above the limit (#665):
  *  w is Router.wayOn() for the destination. null when the way on stays within the limit (or is above
- *  it for less than WAY_ON_MIN) or there is none. */
+ *  it for less than WAY_ON_MIN) or there is none. Also when the only way on within the limit is riding a chairlift down
+ *  (w.ride): the staff may refuse, so a harder way that is left (w.other) is named too. */
 export function wayOnWarning(R, w, maxDiff, fmtDist) {
-  const far = w?.over?.reduce((n, s) => n + s.dist, 0) || 0;
+  if (w?.ride) {
+    const lim = t(levelName(R, maxDiff)), lift = nameText(w.ride);
+    return { ride: true, title: t('The only easy way on from there is riding a chairlift down'),   // ride: for the voice, see Guide
+      text: w.other ? t('From there, the way on within your {0} limit is riding {1} down. Ask the lift staff first: not every resort allows it. Otherwise the way on includes {2} above your limit: {3}.', lim, lift, fmtDist(overMetres(w.other)), overNames(R, w.other.over, maxDiff))
+        : t('From there, the way on within your {0} limit is riding {1} down. Ask the lift staff first: not every resort allows it.', lim, lift) };
+  }
+  const far = overMetres(w);
   if (far < WAY_ON_MIN) return null;
   const names = overNames(R, w.over, maxDiff);
   const dist = fmtDist(far), lim = t(levelName(R, maxDiff));
@@ -71,3 +77,6 @@ export function walkNote(s) {
   if (s.steepOn === 'path') return { text: t('may be steep in places'), say: t('This path may be steep in places.'), strong: false };
   return null;
 }
+
+/** The line under a step that rides a chairlift down (Router: step.ask), also spoken, or ''. */
+export const downNote = (s) => (s?.ask ? t('Riding down: ask the lift staff first. Not every resort allows it.') : '');

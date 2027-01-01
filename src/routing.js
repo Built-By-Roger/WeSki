@@ -32,6 +32,8 @@ const DRAG_DOWN_GRADE = 0.1;
 const LEVEL_RISE = 25, LEVEL_GRADE = 0.05;   // a two-way chairlift below both is a link (Park City's Flatiron), not a ride down
 // a way inside the limit takes the "way on" warning away only when it asks for no more than this (metres)
 const EASY_CLIMB = 10, EASY_WALK = 100;
+export const WAY_ON_MIN = 10;       // metres above the limit on the way on: less is where two lines meet, not a run to ski
+export const overMetres = (r) => r?.over?.reduce((n, s) => n + s.dist, 0) || 0;
 export function notForSkiers(L) {
   return !!L && SURFACE_KINDS.has(L.kind) && NOT_FOR_SKIERS.test(L.name || '') && !ALSO_SKIERS.test(L.name || '');
 }
@@ -364,6 +366,11 @@ export class Router {
     return this.resort.lifts[e.r].kind === 'chair' && (rise >= LEVEL_RISE || rise > LEVEL_GRADE * e.len);
   }
 
+  /** Is this lift edge, taken this way, a ride down a chairlift? Also a ride down to the middle station (e.off, drawn from the top). */
+  ridesDown(e, rev) {
+    return this.chairDown(e) && (rev || (!!e.off && this.nodes[e.b][2] < this.nodes[e.a][2]));
+  }
+
   /** Is this edge a trail harder than the skier's chosen maximum? */
   over(e, opts) {
     return e.k === 'p' && this.level(e.r) > (opts.maxDiff ?? 3);
@@ -514,13 +521,24 @@ export class Router {
    * The easiest way on from a place (a destination) to a lift the skier can ride, with the same limit, closures and
    * uphill setting as a route (#665). Returns the route there ({ok, over, steps, ...} as route() gives), or null when
    * the place is off the network or no lift can be reached. over is empty when the way on stays within the limit.
+   * Riding a chairlift down may not be allowed, so it is not an easy way on: when it is the only one within the limit,
+   * ride names that chairlift, and other is the way above the limit, if there is one, for when the staff refuse.
    */
   wayOn(place, opts = {}) {
+    const w = this._wayOnSnow(place, opts), far = overMetres(w) >= WAY_ON_MIN;
+    if (w && !w.chairTop && !far) return w;
+    const down = this._withinClimb(place, { anyLift: true }, { ...opts, within: true, rideDown: true });
+    const ride = down.ok && overMetres(down) < WAY_ON_MIN && down.climb <= (TOLERANCE[opts.tol] || TOLERANCE.normal).cap && down.steps.find((s) => s.ask)?.name;
+    return ride ? { ...down, ride, ...(far && { other: w }) } : w;
+  }
+
+  /** wayOn() without riding a chairlift down. chairTop: it only leads to the top of a chairlift. */
+  _wayOnSnow(place, opts) {
     const r = this._withinClimb(place, { anyLift: true }, opts);
     if (!r.ok) {
       // only the top of a chairlift is left: still no easy way on, but the runs to it must not go unsaid
       const top = this._withinClimb(place, { anyLift: true, chairTops: true }, opts);
-      return top.ok ? top : null;
+      return top.ok ? { ...top, chairTop: true } : null;
     }
     if (!r.over.length) return r;
     // the quickest way can take a short harder run where a long easy one goes round: ask once more for that one
@@ -620,7 +638,9 @@ export class Router {
     const move = (k) => {   // k: 2 * edge, + 1 backwards. The answer is good until the next call
       const ei = k >> 1, e = this.edges[ei];
       if (!shut[ei]) shut[ei] = this.blocked(e, opts) ? 2 : 1;
-      if (shut[ei] === 2 || (to.anyLift && e.k === 'l')) return null;   // the way on ends at the first lift
+      if (shut[ei] === 2) return null;
+      // the way on ends at the first lift (rideDown: unless that is a chairlift ridden down)
+      if (to.anyLift && e.k === 'l' && !(opts.rideDown && this.ridesDown(e, !!(k & 1)))) return null;
       go.c = kept.c[k]; go.up = kept.up[k];
       if (Number.isNaN(go.c)) {
         const m = this.leg(e, !!(k & 1), e.len, opts);
@@ -813,6 +833,7 @@ export class Router {
         const st = steps[steps.length - 1], w = opts.waits?.[e.r];
         if (e.off) st.off = true;   // get off partway, at the middle station
         if (rev && this.descends(e)) st.down = true;   // ridden down the mountain
+        if (this.ridesDown(e, rev) && !riding) st.ask = true;   // a chairlift down: ask the staff first (not when already on it)
         // the usual queue here at this hour (seconds), when known and not already riding; and whether the group must split
         if (Number.isFinite(w) && !riding) st.wait = w;
         if (st.wait != null && opts.live?.[e.r]) st.live = opts.live[e.r];   // reported by this many skiers in the last half hour
