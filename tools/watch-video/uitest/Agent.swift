@@ -2,6 +2,9 @@
 // one as a real touch in the simulator through XCUITest, and writes down where and when (1.done, ...).
 import XCTest
 import ObjectiveC
+#if os(iOS)
+import CoreLocation
+#endif
 
 final class Agent: XCTestCase {
     #if os(watchOS)
@@ -30,6 +33,20 @@ final class Agent: XCTestCase {
             if cmd["op"] as? String == "quit" { return }
         }
     }
+
+    #if os(iOS)
+    private var way: [[Double]] = []
+    private var clock: Timer?
+    /// The newest position whose time has come; those a busy moment skipped are left out.
+    private func move(since t0: Date) {
+        let t = Date().timeIntervalSince(t0)
+        guard let i = way.lastIndex(where: { $0[0] <= t }) else { return }
+        let p = way[i]
+        way.removeSubrange(0...i)
+        XCUIDevice.shared.location = XCUILocation(location: CLLocation(coordinate: CLLocationCoordinate2D(latitude: p[1], longitude: p[2]), altitude: 0,
+            horizontalAccuracy: 5, verticalAccuracy: -1, course: p[4], speed: p[3], timestamp: Date()))
+    }
+    #endif
 
     private func now() -> Double { Date().timeIntervalSince1970 * 1000 }
     private func num(_ c: [String: Any], _ k: String) -> CGFloat? { (c[k] as? NSNumber).map { CGFloat(truncating: $0) } }
@@ -66,6 +83,16 @@ final class Agent: XCTestCase {
             let t0 = now()
             point(x, y).press(forDuration: 0.1, thenDragTo: point(x2, y2), withVelocity: XCUIGestureVelocity(rawValue: num(c, "v") ?? 120), thenHoldForDuration: 0.1)
             return ["ok": true, "x": x, "y": y, "x2": x2, "y2": y2, "t0": t0, "t1": now()]
+        #if os(iOS)
+        case "gps":
+            // where the phone is from now on: [seconds from now, latitude, longitude, speed, course] in order of time
+            way = (c["way"] as? [[NSNumber]] ?? []).map { $0.map(\.doubleValue) }.filter { $0.count == 5 }
+            let t0 = Date()
+            clock?.invalidate()
+            clock = Timer(timeInterval: 0.1, repeats: true) { [weak self] _ in self?.move(since: t0) }
+            RunLoop.current.add(clock!, forMode: .common)
+            return ["ok": !way.isEmpty]
+        #endif
         #if os(watchOS)
         case "crown":
             let t0 = now()

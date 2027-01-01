@@ -114,42 +114,29 @@ export class Hand {
   tapAt(x, y) { return this.must('tap', { x, y }); }
 }
 
-/** Simulated GPS on the phone, along map lines. */
+/** Simulated GPS on the phone, along map lines: the phone's finger sets a position every second (speed and course too), as
+ *  starting a program on the Mac for each one is too slow. */
 export class Gps {
   constructor(udid) { this.udid = udid; }
-  stand([x, y]) { this.stop(); this.at = [x, y]; const [lat, lon] = latLon([x, y]); simctl('location', this.udid, 'set', `${lat.toFixed(7)},${lon.toFixed(7)}`); }
-  /** Standing still: a few metres to and fro, as the phone hears nothing from a position that never changes. */
-  idle() {
-    clearInterval(this.still);
-    let n = 0;
-    const move = () => this.put([this.at[0] + (n++ % 2 ? 3 : 0), this.at[1]]);
-    move(); this.still = setInterval(move, 8000);
+  /** Before the finger is there. */
+  stand([x, y]) { this.at = [x, y]; const [lat, lon] = latLon([x, y]); simctl('location', this.udid, 'set', `${lat.toFixed(7)},${lon.toFixed(7)}`); }
+  send(way) { return this.hand.must('gps', { way: way.map(([t, p, v, h]) => [t, ...latLon(p).map((n) => +n.toFixed(7)), v, ((h % 360) + 360) % 360]) }); }
+  /** Standing still: a few metres to and fro, as the app hears nothing from a position that never changes. */
+  idle() { return this.send(Array.from({ length: 150 }, (_, i) => [i * 6, [this.at[0] + (i % 2 ? 3 : 0), this.at[1]], 0, 0])); }
+  /** Goes along `pts` through [metres, m/s] steps one after the other, then stands there. Resolves when it stands. */
+  async go(pts, legs) {
+    const way = []; let t = 0, d = 0;
+    for (const [to, speed] of legs) { while (d < to) { way.push([t, d, speed]); d = Math.min(to, d + speed); t += 1; } }
+    const end = along(pts, d); this.at = [end.x, end.y];
+    await this.send([...way.map(([s, m, v]) => { const p = along(pts, m); return [s, [p.x, p.y], v, p.hdg]; }),
+      ...Array.from({ length: 150 }, (_, i) => [t + i * 6, [end.x + (i % 2 ? 3 : 0), end.y], 0, end.hdg])]);
+    say(`gps: ${Math.round(d)} m in ${t} s`);
+    await wait(t * 1000);
   }
-  stop() { clearInterval(this.still); }
-  /** Follow `pts` at `speed` m/s; resolves when the end is reached. Sets where it is once a second by the clock, so a slow
-   *  Mac leaves positions out and the pace stays right (simctl's own "location start" stopped sending after a few). */
-  async follow(pts, speed) {
-    this.stop();
-    const len = length(pts), t0 = Date.now();
-    say(`gps: ${Math.round(len)} m at ${speed} m/s`);
-    let busy = false, n = 0;
-    for (let d = 0; d < len;) {
-      d = Math.min(len, ((Date.now() - t0) / 1000) * speed);
-      const p = along(pts, d); this.at = [p.x, p.y];
-      if (!busy) { busy = true; n++; this.put(this.at).then(() => { busy = false; }); }
-      await wait(Math.min(1000, Math.max(50, ((len - d) / speed) * 1000)));
-    }
-    say(`gps: ${n} positions in ${Math.round((Date.now() - t0) / 1000)} s`);
-  }
-  put(at) { const [lat, lon] = latLon(at); return new Promise((ok) => { const c = spawn('xcrun', ['simctl', 'location', this.udid, 'set', `${lat.toFixed(7)},${lon.toFixed(7)}`], { stdio: 'inherit' }); c.on('exit', ok); c.on('error', ok); }); }
-  /** Ski down `pts`: speeds up, slows at the end, and comes to a stop. */
-  async ski(pts, speed) {
-    const len = length(pts);
-    await this.follow(part(pts, 0, 20), 4);
-    await this.follow(part(pts, 20, len - 45), speed);
-    await this.follow(part(pts, len - 45, len - 12), 5);
-    await this.follow(part(pts, len - 12, len - 5), 2);
-    await this.follow(part(pts, len - 5), 0.7);
+  /** Skis down `pts` from `from` to `to` metres: speeds up, slows at the end, and comes to a stop. */
+  ski(pts, speed, from = 0, to = length(pts)) {
+    const line = part(pts, from, to), len = length(line);
+    return this.go(line, [[6, 3], [18, 6], [len - 40, speed], [len - 14, 6], [len - 4, 3], [len, 1]]);
   }
 }
 
@@ -176,6 +163,8 @@ export const shot = (udid, file) => quiet('io', udid, 'screenshot', file);
 /** The folder the two apps share in the simulator (SimulatorLink in both apps). */
 export const NOTES = '/tmp/skiwithme-link';
 export function freshLink() { rmSync(NOTES, { recursive: true, force: true }); mkdirSync(NOTES, { recursive: true }); }
+/** Does the phone's own system say that the real link is there? */
+export const realLink = () => { const all = existsSync(join(NOTES, 'notes-phone.txt')) ? readFileSync(join(NOTES, 'notes-phone.txt'), 'utf8').split('\n').filter((l) => l.includes('phone link')) : []; say(`link: ${all.at(-1)}`); return /"installed": true/.test(all.at(-1)) && /"reachable": true/.test(all.at(-1)); };
 /** Carry messages through the folder from now on, where WatchConnectivity does not between simulators. */
 /** Only the watch's button presses: in the simulator its system says "Companion app is not installed". */
 export function bridgePresses() { writeFileSync(join(NOTES, 'presses'), ''); say('presses on the watch go through the folder'); }

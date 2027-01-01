@@ -4,8 +4,8 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { CAST, Friend, along, chain, length, lift, newGroup, part, router, run, startServer, wait } from './world.mjs';
-import { Gps, Hand, bridge, bridgePresses, calm, deadline, devices, film, freshLink, install, keepNotes, say, settle, shot, simctl } from './mac.mjs';
+import { CAST, Friend, along, chain, length, lift, newGroup, router, run, startServer, wait } from './world.mjs';
+import { Gps, Hand, bridge, bridgePresses, calm, deadline, devices, film, freshLink, install, keepNotes, realLink, say, settle, shot, simctl } from './mac.mjs';
 
 const built = resolve(process.argv[2]), out = resolve(process.argv[3]);
 mkdirSync(out, { recursive: true });
@@ -23,6 +23,7 @@ const toAnna = pairs(router.route({ x: top[0], y: top[1] }, { x: spot.x, y: spot
 const gps = new Gps(d.phone);
 gps.stand(top);
 const phone = new Hand('phone', d.phone, built, out), watch = new Hand('watch', d.watch, built, out);
+gps.hand = phone;
 const marks = {}, mark = (m) => { marks[m] = Date.now(); say(`== ${m}`); };
 let bad = 0, filming;
 /** One scene. When something in it fails the day goes on, and the log and a picture of both screens say what. */
@@ -41,14 +42,15 @@ try {
   filming = await film(d, out);
   await phone.tap('I have read and agree', { kind: 'switch', wait: 60, dx: -163 });
   await wait(1500);
+  if (!realLink()) bridge();
   await scene('open', async () => {
     await phone.tap('I understand and agree');
     const real = await watch.do('find', { text: 'Start tracking', wait: 60 }, 120000);
     if (!real.ok) { say('the real link brought nothing'); bridge(); await watch.must('find', { text: 'Start tracking', wait: 60 }, 120000); } else say('the real link brought the mountain');
     await wait(6000);
   });
-  await scene('start', async () => { gps.idle(); await watch.tap('Start tracking'); await wait(14000); });
-  await scene('run', async () => { await gps.ski(down, 11); gps.at = down.at(-1); gps.idle(); await wait(9000); });
+  await scene('start', async () => { await gps.idle(); await watch.tap('Start tracking'); await wait(14000); });
+  await scene('run', async () => { await gps.ski(down, 11); await wait(10000); });
   await scene('crown', async () => {
     await watch.must('crown', { delta: -1.5, v: 1 }); await wait(3500);
     await watch.must('crown', { delta: 1, v: 1 }); await wait(3000);
@@ -57,7 +59,7 @@ try {
     await watch.must('drag', { x: 130, y: 130, x2: 65, y2: 85 }); await wait(2500);
     await watch.tap('Back to where I am', { wait: 6 }); await wait(3000);
   });
-  await scene('lift', async () => { await gps.follow(chair, 2.6); gps.at = top; gps.idle(); await wait(8000); });
+  await scene('lift', async () => { await gps.go(chair, [[length(chair), 2.6]]); await wait(8000); });
   await scene('today', async () => {
     await openMenu(); await watch.tap('Today', { kind: 'button' }); await wait(4000);
     await watch.must('crown', { delta: 1, v: 1 }); await wait(2500); await back(); await back();
@@ -73,8 +75,7 @@ try {
     await watch.tap('End and save', { kind: 'button' }); await wait(6000);
   });
   await scene('day', async () => {
-    await phone.tapAt(234, 811); await wait(4000);
-    shot(d.phone, join(out, 'history.png'));
+    for (let i = 0; i < 4; i++) { await phone.tapAt(234, 811); await wait(3000); if ((await phone.do('find', { text: 'Solo', wait: 2 })).ok) break; }
     await phone.tap('Solo', { wait: 8 }); await wait(5000);
     await phone.must('drag', { x: 200, y: 640, x2: 200, y2: 330, v: 500 }); await wait(4000);
   });
@@ -88,8 +89,7 @@ try {
     await phone.tapAt(100, 811); await wait(3000);
     await phone.tapAt(199, 600); await wait(2000);
     await phone.must('type', { text: code }); await wait(1500);
-    shot(d.phone, join(out, 'typed.png'));
-    await phone.do('tap', { text: 'Done', kind: 'button', exact: true, wait: 2 }); await wait(1200);
+    await phone.tapAt(360, 506); await wait(2000);      // the keyboard's tick puts it away
     await phone.tap('Join Group', { kind: 'button' }); await wait(6000);
   });
   await scene('friends', async () => { await phone.tapAt(33, 811); await wait(9000); });
@@ -103,11 +103,9 @@ try {
   });
   await scene('directions', async () => { await openMenu(); await wait(3500); await back(); });
   await scene('follow', async () => {
-    const len = length(toAnna);
-    await gps.follow(part(toAnna, 0, 20), 4); await gps.follow(part(toAnna, 20, 395), 10); await gps.follow(part(toAnna, 395, 415), 3);
-    gps.at = toAnna.reduce((b, p) => (Math.hypot(p[0] - along(toAnna, 415).x, p[1] - along(toAnna, 415).y) < Math.hypot(b[0] - along(toAnna, 415).x, b[1] - along(toAnna, 415).y) ? p : b));
-    gps.idle(); mark('turn'); await wait(10000); mark('turn-end');
-    await gps.ski(part(toAnna, 415, len), 10); gps.at = toAnna.at(-1); gps.idle();
+    await gps.ski(toAnna, 10, 0, 410);
+    mark('turn'); await wait(14000); mark('turn-end');
+    await gps.ski(toAnna, 10, 410);
   });
   await scene('arrive', async () => { await wait(14000); });
   await phone.do('dump', {}, 20000).then((r) => writeFileSync(join(out, 'tree-phone-end.txt'), r.tree || ''), () => {});
@@ -118,7 +116,7 @@ try {
   }
   keepNotes(out);
   for (const h of [phone, watch]) if (!h.gone) await h.do('quit', {}, 15000).catch(() => {});
-  gps.stop(); server.stop();
+  server.stop();
   for (const id of [d.watch, d.phone]) try { simctl('shutdown', id); } catch { /* the Mac goes away anyway */ }
   // the phone's film is over a gigabyte: a smaller copy to take along
   const big = join(out, 'phone.mov');
