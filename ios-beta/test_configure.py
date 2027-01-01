@@ -374,5 +374,29 @@ class PushStep(unittest.TestCase):
         self.assertRegex(package["optionalDependencies"]["@capacitor/push-notifications"], r"^\d+\.\d+\.\d+$")
 
 
+# Google Play's rule of February 15, 2027 (#1090): the Play Store file is shrunk, and check_dex.py stops one that is not enough.
+class SmallerAndroidCode(unittest.TestCase):
+    def test_the_template_shrinks_and_we_leave_it_on(self):
+        android = (HERE / "configure_android.py").read_text()
+        self.assertNotIn("minifyEnabled false", android)
+        self.assertIn('text.count("minifyEnabled true") == 1', android)
+        self.assertIn("initWith release", android)   # the version the emulated phone starts is the released one
+
+    def test_check_dex(self):
+        import zipfile
+        import check_dex
+        def file(stats, folder):
+            path = Path(folder) / "app.aab"
+            with zipfile.ZipFile(path, "w") as z:
+                z.writestr("base/dex/classes.dex", b"dex")
+                if stats is not None:
+                    z.writestr(check_dex.METADATA, json.dumps({"stats": dict(zip(("noOptimizationPercentage", "noShrinkingPercentage", "noObfuscationPercentage"), stats))}))
+            return path
+        with tempfile.TemporaryDirectory() as d, unittest.mock.patch("builtins.print"):
+            self.assertEqual(check_dex.check(file((75, 40, 10), d)), [])
+            self.assertEqual(check_dex.check(file((76, 40, 10), d)), ["Optimization covers 24.0% of the code, Google asks for 25%"])
+            self.assertEqual(len(check_dex.check(file(None, d))), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -368,6 +368,12 @@ Purchases: the SkiWithMe Pass (Day, Week, Season, Crew Season) is sold with In-A
    "Environments: Read and write"), then Actions → "Android upload key (one time)" → Run workflow. Afterwards the token can be deleted.
 3. **Get the Play Store file:** Actions → "Android beta" → Run workflow → when it finishes, download "SkiWithMe-android"
    and unzip it: `SkiWithMe-play.aab` is the file for Google.
+   The file is shrunk by R8 (#1090): Google Play asks for it from February 15, 2027 of apps with more than 10 MB of code
+   (ours had 11.4 MB, about 2.6 MB shrunk). `ios-beta/check_dex.py` stops a build with less than Google's 25% optimized, shrunk
+   and obfuscated. The emulated phone starts the shrunk app too, signed with the test key, and `ios-beta/plugin_test.mjs`
+   compares every native plugin's answers with the unshrunk one's: add a new plugin to its list. Buying, signing in and
+   the share sheet need a person, so try those from Internal testing. `SkiWithMe-mapping.txt` in the same download turns the names
+   in a crash report back; Google gets it inside the `.aab`.
 4. **Internal testing:** Play Console → Testing → Internal testing → Create new release → let Google manage the app
    signing key (the default) → upload the `.aab` → add testers' Google emails → share the opt-in link and install from
    the Play Store on an Android phone. Internal testing needs no review.

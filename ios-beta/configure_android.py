@@ -1,6 +1,7 @@
 """Settings for the Android app, run inside ios-beta/ after `npx cap add android` (the Android twin of configure.py):
 version numbers, portrait only, the tracking notification's name, launcher icons and the opening screen from our logo,
 and release signing when a keystore is given (ANDROID_KEYSTORE and friends)."""
+import json
 import os
 import re
 import shutil
@@ -21,9 +22,20 @@ assert n == 1, "versionCode not found in app/build.gradle"
 VERSION_NAME = os.environ["APP_VERSION"]
 text, n = re.subn(r'versionName "[^"]*"', f'versionName "{VERSION_NAME}"', text)
 assert n == 1, "versionName not found in app/build.gradle"
+# R8 shrinks the Play Store file (#1090): Google Play asks for it from February 15, 2027. Capacitor and the plugins bring
+# their own keep rules. "minified" is the same app signed with the test key, for the emulated phone: only its web view can
+# be asked questions from outside (ios-beta/plugin_test.mjs), which the real file does not allow.
 assert text.count("minifyEnabled true") == 1, "release minifyEnabled not found in app/build.gradle"
-text = text.replace("minifyEnabled true", "minifyEnabled false")
 text += """
+android {
+    buildTypes {
+        minified {
+            initWith release
+            signingConfig signingConfigs.debug
+            matchingFallbacks = ["release"]
+        }
+    }
+}
 // Release builds are signed only when a keystore is supplied (the Play Store upload key).
 if (System.getenv("ANDROID_KEYSTORE")) {
     android {
@@ -40,6 +52,10 @@ if (System.getenv("ANDROID_KEYSTORE")) {
 }
 """
 gradle.write_text(text)
+config = json.loads((app / "src/main/assets/capacitor.config.json").read_text())
+config.setdefault("android", {})["webContentsDebuggingEnabled"] = True
+(app / "src/minified/assets").mkdir(parents=True, exist_ok=True)
+(app / "src/minified/assets/capacitor.config.json").write_text(json.dumps(config))
 
 manifest = app / "src/main/AndroidManifest.xml"
 text = manifest.read_text()
