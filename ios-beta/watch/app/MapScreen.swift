@@ -173,7 +173,7 @@ struct MapScreen: View {
             CrosshairMark()
                 .frame(width: 23, height: 23)
                 .foregroundStyle(Color(red: 0.05, green: 0.5, blue: 0.45))
-                .frame(width: wide ? 31 : 35, height: wide ? 31 : 35)   // smaller over the whole mountain
+                .frame(width: 32, height: 32)
                 .background(Circle().fill(.white).shadow(color: .black.opacity(0.6), radius: 2))
         }
         .buttonStyle(.plain)

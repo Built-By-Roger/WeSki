@@ -110,6 +110,8 @@ struct MapCanvas: View, Animatable {
         let t = camera.transform(CGPoint(x: free.midX, y: free.midY))
         let size = 1 - 0.25 * zoom, radius = 11.5 * size
         let here = me?.applying(t)
+        // at your feet the dot would only hide you: the bar says the turn
+        let turn = content.turn?.applying(t).inside(free.insetBy(dx: 6, dy: 6), clearOf: here, by: 15)
         ZStack {
             Canvas(rendersAsynchronously: false) { context, _ in draw(&context, t, here, size) }
                 .accessibilityHidden(true)
@@ -117,7 +119,18 @@ struct MapCanvas: View, Animatable {
             LinearGradient(stops: [.init(color: .black.opacity(0.8), location: 0), .init(color: .black.opacity(0.72), location: 0.6), .init(color: .clear, location: 1)],
                            startPoint: .top, endPoint: .bottom)
                 .frame(height: free.minY + 12).frame(maxHeight: .infinity, alignment: .top).allowsHitTesting(false)
-            if let turn = content.turn?.applying(t), free.insetBy(dx: 6, dy: 6).contains(turn) {
+            if let route = content.route {
+                // over the shade, so the way ahead stays bright up to the top
+                Canvas { context, _ in
+                    var c = context
+                    c.concatenate(t)
+                    for (color, points) in [(Color(red: 0.02, green: 0.19, blue: 0.29), 7.0), (Color(red: 0, green: 0.84, blue: 1), 4.0)] {
+                        c.stroke(route, with: .color(color), style: StrokeStyle(lineWidth: points * (1 - 0.58 * zoom) * camera.scale, lineCap: .round, lineJoin: .round))
+                    }
+                }
+                .allowsHitTesting(false).accessibilityHidden(true)
+            }
+            if let turn {
                 // the next turn of the directions
                 Circle().fill(content.turnColor).overlay(Circle().stroke(.white, lineWidth: 2.5))
                     .frame(width: 12, height: 12).background(Circle().fill(.black.opacity(0.6)).padding(-2.5))
@@ -128,7 +141,7 @@ struct MapCanvas: View, Animatable {
                 if free.contains(at) { MeetingPin().position(x: at.x, y: at.y - 8) }
             }
             ForEach(Bubbles.place(content.friends, transform: t, free: free, me: here, radius: radius, alone: content.found)) { b in
-                FriendBubble(bubble: b, radius: radius, found: b.id == content.found)
+                FriendBubble(bubble: b, radius: radius, found: b.id == content.found, below: nameBelow(b, radius, here, turn))
                     .zIndex(b.id == content.found ? 1 : 0)
                     .position(b.at)
                     .onTapGesture { tap(b) }
@@ -136,6 +149,14 @@ struct MapCanvas: View, Animatable {
             Canvas { context, _ in if let here { drawYou(context, t, here, size) } }   // you are never covered
                 .allowsHitTesting(false).accessibilityHidden(true).zIndex(2)
         }
+    }
+
+    /// A name that would lie over you or the next turn goes under the bubble, where there is room.
+    private func nameBelow(_ b: MapBubble, _ radius: CGFloat, _ here: CGPoint?, _ turn: CGPoint?) -> Bool {
+        let half = CGFloat(Bubbles.label(b.friends).count) * 3.6 + 3
+        let name = CGRect(x: b.at.x - half, y: b.at.y - radius - 16, width: 2 * half, height: 15)
+        func hits(_ p: CGPoint?, _ r: CGFloat) -> Bool { p.map { name.insetBy(dx: -r, dy: -r).contains($0) } ?? false }
+        return b.toward == nil && b.at.y + radius + 17 < free.maxY && (hits(here, radius) || hits(turn, 8))
     }
 
     private func draw(_ context: inout GraphicsContext, _ t: CGAffineTransform, _ here: CGPoint?, _ size: Double) {
@@ -160,10 +181,6 @@ struct MapCanvas: View, Animatable {
         if let lift = content.map.lift(content.lift) {
             line(lift, .white, 4.5)
             line(lift, content.map.liftColor, 2.8)
-        }
-        if let route = content.route {
-            line(route, Color(red: 0.02, green: 0.19, blue: 0.29), 7)
-            line(route, Color(red: 0, green: 0.84, blue: 1), 4)
         }
     }
 
@@ -194,14 +211,23 @@ struct MapCanvas: View, Animatable {
     }
 }
 
+private extension CGPoint {
+    /// This point when it lies in `box` and far enough from `other`.
+    func inside(_ box: CGRect, clearOf other: CGPoint?, by gap: CGFloat) -> CGPoint? {
+        guard box.contains(self) else { return nil }
+        if let other, hypot(x - other.x, y - other.y) < gap { return nil }
+        return self
+    }
+}
+
 /// The group's meeting point.
 struct MeetingPin: View {
     var body: some View {
         Image(systemName: "mappin.circle.fill")
-            .font(.system(size: 22, weight: .bold))
+            .font(.system(size: 20, weight: .bold))
             .symbolRenderingMode(.palette)
             .foregroundStyle(.black, .orange)
-            .overlay(Circle().stroke(.white, lineWidth: 1.5))
+            .overlay(Circle().stroke(.white, lineWidth: 1.5).padding(1.5))
             .shadow(color: .black.opacity(0.6), radius: 1.5)
             .accessibilityLabel(tr("Meeting point"))
     }
@@ -211,6 +237,8 @@ struct FriendBubble: View {
     let bubble: MapBubble
     let radius: CGFloat
     var found = false
+    /// The name under the bubble, not over it.
+    var below = false
     var body: some View {
         ZStack {
             if let a = bubble.toward {
@@ -236,7 +264,7 @@ struct FriendBubble: View {
                         .frame(width: 2 * radius, height: 2 * radius)
                 }
             }
-            OutlinedName(text: Bubbles.label(bubble.friends)).offset(y: -radius - 8)
+            OutlinedName(text: Bubbles.label(bubble.friends)).offset(y: below ? radius + 9 : -radius - 8)
         }
         .frame(width: max(30, 2 * radius), height: max(30, 2 * radius))
         .contentShape(Circle())
