@@ -32,5 +32,8 @@
  "terrain_shares": {
   "1m": 50.6,
   "10m": 49.4
+ },
+ "drop_ways": {
+  "257010002": "this winter (2026-27) only, bring it back afterwards: the resort's 2026 trail map prints \"No-Name Lift, not operating\" and its page counts two lifts, Big Bear Chair and a conveyor (www.skitetonmt.com/mountain, read 2027-01-01)"
  }
 }

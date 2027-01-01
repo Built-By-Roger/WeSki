@@ -16,6 +16,7 @@
   "Smoke": 3,
   "Snake": 1,
   "Spike": 1,
+  "Spur": 1,
   "Switch": 1,
   "Upper Fast Track": 1,
   "Upper Runaway": 1,
@@ -23,5 +24,5 @@
   "White Lightning": 3
  },
  "blue_black": [],
- "list_note": "2026-12-25: the trail status table on montagemountainresorts.com/trails (27 runs with a level sign) agrees with every run found by name. Express (black) and seven blue ones are missing here: queue row 927."
+ "list_note": "2026-12-25: the trail status table on montagemountainresorts.com/trails (27 runs with a level sign) agrees with every run found by name. Express (black) and six blue ones are missing here (Spur was there without a name, put right 2027-01-01): queue row 927."
 }

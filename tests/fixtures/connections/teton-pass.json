@@ -1,7 +1,19 @@
 {
  "checked": "2026-12-13",
  "note": "problems tools/check_connections.py lists for this mountain that are known and left, with the reason; tests/connections.test.js fails on any other",
- "unreachable": {},
+ "unreachable": {
+  "Lazy Moose": "no way: it starts beyond No-Name Lift, which the resort's 2026 trail map marks \"not operating\" (www.skitetonmt.com/mountain, read 2027-01-01; the page counts two lifts). The map still shows the run, and no page of the resort says how people get there. Take this out when the lift runs again",
+  "Hourglass": "no way: it starts beyond No-Name Lift, which the resort's 2026 trail map marks \"not operating\" (www.skitetonmt.com/mountain, read 2027-01-01; the page counts two lifts). The map still shows the run, and no page of the resort says how people get there. Take this out when the lift runs again",
+  "Bulldog": "no way: it starts beyond No-Name Lift, which the resort's 2026 trail map marks \"not operating\" (www.skitetonmt.com/mountain, read 2027-01-01; the page counts two lifts). The map still shows the run, and no page of the resort says how people get there. Take this out when the lift runs again",
+  "1910": "no way: it starts beyond No-Name Lift, which the resort's 2026 trail map marks \"not operating\" (www.skitetonmt.com/mountain, read 2027-01-01; the page counts two lifts). The map still shows the run, and no page of the resort says how people get there. Take this out when the lift runs again",
+  "Emma's": "no way: it starts beyond No-Name Lift, which the resort's 2026 trail map marks \"not operating\" (www.skitetonmt.com/mountain, read 2027-01-01; the page counts two lifts). The map still shows the run, and no page of the resort says how people get there. Take this out when the lift runs again",
+  "Orloff": "no way: it starts beyond No-Name Lift, which the resort's 2026 trail map marks \"not operating\" (www.skitetonmt.com/mountain, read 2027-01-01; the page counts two lifts). The map still shows the run, and no page of the resort says how people get there. Take this out when the lift runs again",
+  "Widow Maker": "no way: it starts beyond No-Name Lift, which the resort's 2026 trail map marks \"not operating\" (www.skitetonmt.com/mountain, read 2027-01-01; the page counts two lifts). The map still shows the run, and no page of the resort says how people get there. Take this out when the lift runs again",
+  "Hidden Luck Trail": "no way: it starts beyond No-Name Lift, which the resort's 2026 trail map marks \"not operating\" (www.skitetonmt.com/mountain, read 2027-01-01; the page counts two lifts). The map still shows the run, and no page of the resort says how people get there. Take this out when the lift runs again",
+  "Buck's Pass": "no way: it starts beyond No-Name Lift, which the resort's 2026 trail map marks \"not operating\" (www.skitetonmt.com/mountain, read 2027-01-01; the page counts two lifts). The map still shows the run, and no page of the resort says how people get there. Take this out when the lift runs again",
+  "Fat Belly Burn": "no way: it starts beyond No-Name Lift, which the resort's 2026 trail map marks \"not operating\" (www.skitetonmt.com/mountain, read 2027-01-01; the page counts two lifts). The map still shows the run, and no page of the resort says how people get there. Take this out when the lift runs again",
+  "Fool Creek": "no way: it starts beyond No-Name Lift, which the resort's 2026 trail map marks \"not operating\" (www.skitetonmt.com/mountain, read 2027-01-01; the page counts two lifts). The map still shows the run, and no page of the resort says how people get there. Take this out when the lift runs again"
+ },
  "dead_end": {},
  "outside_core": {},
  "lift_end": {},

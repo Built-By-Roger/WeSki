@@ -53,6 +53,9 @@
  "terrain_shares": {
   "30m": 100.0
  },
+ "way_names": {
+  "212937499": "Laurie's Way"
+ },
  "lift_boarding": {
   "25795704": {
    "at": [146.450514, -37.140246],
