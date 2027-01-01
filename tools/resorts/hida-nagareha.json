@@ -63,5 +63,9 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {"102916474": "第10ペアリフト", "102916478": "第1クワッドリフト", "102916471": "第12ペアリフト", "102916485": "第11ペアリフト", "102916472": "第3ペアリフト", "102916479": "第2ペアリフト"},
+ "lift_names_source": "https://hida-nagareha.com/ski-area/ (course map), read 2027-01-01: by place and length",
+ "two_way_lifts": ["102916474", "102916478"],
+ "two_way_lifts_note": "https://hida-nagareha.com/ski-area/ (course map), read 2027-01-01: \"※下り利用可\" (may be used to ride down) is printed at the 1st quad and the 10th pair lift"
 }
