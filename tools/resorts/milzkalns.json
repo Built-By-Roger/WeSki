@@ -47,5 +47,8 @@
  ],
  "isolated_notes": {
   "Surface lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "drop_ways": {
+  "842170434": "the cable of the wakeboard pond, a summer facility: number 6 on the resort's summer map (\"Veikborda dīķis ar lineāro kabeli\"); its winter map, lifts 1 to 10, does not have it (www.milzkalns.lv/trasu-shema/), read 2027-01-01"
  }
 }

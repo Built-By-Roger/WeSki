@@ -45,5 +45,9 @@
    "end": true,
    "why": "its onward runs (run 49449691, run 49449756) all start on the lift's line 47 m before the end wheel; read from the lines only, not from the resort's map"
   }
- }
+ },
+ "way_tags": {
+  "49449443": {"aerialway:duration": "17.5"}
+ },
+ "way_tags_note": "The chair Krümmenschwil - Rietbach: \"Die Fahrt dauert im Winter rund 15 bis 20 Minuten\" (wolzenalp.ch/de/winter/schneesport/anlagen.html, read 2027-01-01); 17.5 is the middle of that"
 }

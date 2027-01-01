@@ -1,0 +1,14 @@
+{
+ "source": "the resort's winter map (the drawing under \"Mapa areálu\" on mladebuky.cz/lyzarske-centrum-ski-buky/), runs 1 to 5, read 2027-01-01; robots.txt open",
+ "fetched": "2027-01-01",
+ "scheme": "colour",
+ "partial": "runs 1, 2 and 3 by their place; the short links and the practice slopes are not rated; read by one reader",
+ "runs": {},
+ "way_ratings": {
+  "211195158": 1,
+  "1473733838": 2,
+  "211195162": 1
+ },
+ "way_ratings_note": "1 (between the chair and the drag lift Buky) and 3 (Rozárka) are blue, as on ours. 2 is blue at the top and red below: ours is red all the way, the harder kept.",
+ "lifts_note": "2027-01-01: lifts compared with the resort's list and map: A the chair Buky, B the drag lift Buky, C Rozárka, D the belt, E the School Buky lift (missing on ours, row 2234); F is the toboggan's. The chair Pekelný vrch (92129464), the drag lift Šmejkalka (1020097718) and the three runs there (211195164 to 211195166) are on neither: hidden. The database www.lift-world.info has the chair as closed in 2024."
+}
