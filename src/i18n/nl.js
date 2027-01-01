@@ -1495,4 +1495,5 @@ export default {
   3820: "Kleuren van de pistes",
   3821: "Op moeilijkheid",
   3822: "Eén kleur",
+  3840: "Sta meldingen toe, dan tikt je Apple Watch vóór elke afslag op je pols.",
 };

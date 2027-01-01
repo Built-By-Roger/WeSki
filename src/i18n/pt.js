@@ -1495,4 +1495,5 @@ export default {
   3820: "Cores das pistas",
   3821: "Por dificuldade",
   3822: "Uma só cor",
+  3840: "Permita as notificações para que o seu Apple Watch lhe dê um toque no pulso antes de cada mudança de direção.",
 };

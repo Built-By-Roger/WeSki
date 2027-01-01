@@ -35,6 +35,30 @@ Swift: `MountainMap.swift` (the file and the arithmetic), `MapCanvas.swift` (dra
 `Screens.swift` (the rest). CI photographs every screen with what `tools/dev/watch_demo.mjs` makes from the phone's own
 code. **Not tried on a real Apple Watch:** the crown's feel, touch, how fast the files arrive, and battery.
 
+## Wrist taps before a turn (#1115, 2027-01-01)
+
+A watch app can play a tap only while it is active, or during a workout session, which we do not use. So the tap comes from
+one of two places, never both on purpose:
+
+1. **The watch app**, when it is open and lit. At each cue (`TurnCues`) the phone asks it with a message; it plays the tap
+   and answers whether it really did. It plays nothing that took more than a second to arrive.
+2. **A notification made on the phone**, when the answer is no or none comes within 1.5 seconds. With the iPhone locked or its
+   screen off, the system shows it on a watch that is on the wrist and unlocked, with a tap. Otherwise it shows on the iPhone.
+
+- None while SkiWithMe is open in front on the iPhone, and none for a new route or a reroute (the watch app alone taps those).
+- The words are those of the spoken directions (`cueLine` in `src/voice.js`), with voice off too.
+- One notification at a time: each replaces the one before. It goes after two minutes, when the watch app taps the next one,
+  and when directions end.
+- Permission is asked once, when a route is found with the phone in hand and a paired watch has the app. It is the phone's
+  one permission for all of SkiWithMe's notifications, powder alerts too. Refused, directions work as before and only the watch
+  app taps.
+
+**Limits.** Silent or Focus settings, or notifications switched off for SkiWithMe in the iPhone's Watch app, can stop the tap.
+With the iPhone in use in another app, or the watch off the wrist, the turn shows on the iPhone. If the watch app plays the
+tap but its answer is lost, the notification still comes; the watch app silences it while it is in front. A watch app older
+than the phone app may tap twice while it is open. **Not tried on a real iPhone or Apple Watch:** whether the tap is felt,
+how late it comes, and whether a replaced notification taps again every time (#1066).
+
 ## What is built (2026-12-10; the screens were replaced by the section above)
 
 | Part | Where | Checked how |

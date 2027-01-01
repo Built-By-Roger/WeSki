@@ -1495,4 +1495,5 @@ export default {
   3820: "Colori delle piste",
   3821: "Per difficoltà",
   3822: "Un solo colore",
+  3840: "Consenti le notifiche: il tuo Apple Watch ti darà un tocco sul polso prima di ogni svolta.",
 };

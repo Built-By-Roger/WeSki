@@ -116,8 +116,9 @@ export function watchNav(nav) {
     line: nav.line || null,
     // how far to the next turn ("300 ft"), shown big while skiing
     left: nav.left ? clip(nav.left, 20) : null,
-    // the wrist tap due now: the watch taps once each time `cue.id` changes
-    cue: nav.cue ? { id: String(nav.cue.id), kind: nav.cue.kind } : null,
+    // the latest wrist tap. asked: the phone asks for each tap by itself (WatchBridge.tap), so the watch plays none from
+    // here; a watch app from before that still does
+    cue: nav.cue ? { id: String(nav.cue.id), kind: nav.cue.kind, asked: true } : null,
     // the next lift on the route and its wait ("6 min wait now"), when known
     lift: nav.lift ? { name: clip(nav.lift.name, 40), wait: clip(nav.lift.wait, 40) } : null,
   };
@@ -242,7 +243,8 @@ export function unescapeHtml(s) {
 
 /**
  * Sends snapshots to the watch through the native plugin and hands its button presses to the app.
- * The plugin: status() -> {paired, installed, reachable}; update({json}); addListener('command' | 'watch', fn).
+ * The plugin: status() -> {paired, installed, reachable}; update({json}); addListener('command' | 'watch', fn);
+ * tap({id, kind, text}), endTaps(), tapPermission({ask}) -> {state: 'prompt' | 'granted' | 'denied'}.
  * Nothing is sent unless a paired watch has SkiWithMe installed, so phones without a watch do no extra work.
  */
 export class WatchBridge {
@@ -261,6 +263,25 @@ export class WatchBridge {
     this.sent.add(`${kind}:${key}`);
     Promise.resolve(this.plugin.file({ kind, key, text })).catch((e) => { this.sent.delete(`${kind}:${key}`); console.warn('watch file failed', e); });
     return true;
+  }
+  /** Tap the wrist for a cue of TurnCues. The plugin asks the watch app first; when that cannot play it, `text` is shown as a
+   *  notification, which the system brings to the wrist. A new route needs none: the watch app plays it or nobody does. */
+  tap(cue, text) {
+    if (!this.active) return;
+    Promise.resolve(this.plugin.tap({ id: cue.id, kind: cue.kind, text: cue.kind === 'start' ? '' : text })).catch((e) => console.warn('watch tap failed', e));
+  }
+  /** Directions are over: nothing more to tap, and the last turn's notification goes. */
+  endTaps() {
+    if (this.active) Promise.resolve(this.plugin.endTaps()).catch((e) => console.warn('watch tap failed', e));
+  }
+  /** Ask for notifications, which carry the taps, if the phone never asked before. `explain` runs just before the question. */
+  async askTaps(explain) {
+    if (!this.active) return;
+    try {
+      if ((await this.plugin.tapPermission({ ask: false })).state !== 'prompt') return;
+      explain();
+      await this.plugin.tapPermission({ ask: true });
+    } catch (e) { console.warn('watch tap permission failed', e); }
   }
   /** The watch says it has no map or pictures (a new watch, its storage cleared): send them again. */
   resend() { this.sent.clear(); }

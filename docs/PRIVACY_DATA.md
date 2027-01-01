@@ -137,6 +137,14 @@ and in a group the closest friends' names, what they do and their distance (`doc
 or sent, to us or to Apple or Google: the app hands it to the phone. Whoever sees the phone can read it, so there is a switch for
 friends and one for the whole card. Children in a family group are never on it. No store answer changes.
 
+## Turn notifications for the Apple Watch (#1115, 2027-01-01)
+
+During directions, on an iPhone with a paired Apple Watch that has SkiWithMe, the next turn can show as a notification: the run
+or lift to take, or the place or friend reached. The app makes it on the phone and hands it to the phone, which may show it
+on the watch. It goes nowhere else: no server of ours and no push service. Only the latest one is kept, for two minutes at
+most while the app runs, and it goes when directions end. Whoever sees the lock screen can read it, as the phone's own settings
+allow. It needs the phone's permission for notifications. No store answer changes.
+
 ## One ski day to Strava or Apple Health (#1056, 2026-12-30)
 
 **Applies once switched on** (`docs/STRAVA_AND_HEALTH.md`); until then no button shows and nothing is sent.

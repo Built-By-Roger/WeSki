@@ -11,7 +11,7 @@ import { daySummary, blockedPlaces, contribBody } from './contrib.js';
 import { liftWaits, waitRows, currentWaits, waitJustNow, liftKey } from './waits.js';
 import { Router, suggestMeetingPoint, DIFF_NAMES, TOLERANCE, GRADE_NAMES } from './routing.js';
 import { loadLiveStatus, matchLive, shutIds, counts as liveCounts, STATE_LABEL, STATES, liveLocalTime } from './livestatus.js';
-import { getOff, Guide, Speaker } from './voice.js';
+import { getOff, cueLine, Guide, Speaker } from './voice.js';
 import { speedScale, speedColour } from './speedcolour.js';
 import { Tracker, LiftSense, computeStats, smoothSpeed, ST } from './tracker.js';
 import { MotionLock } from './motionlock.js';
@@ -2344,7 +2344,7 @@ async function startNav(target) {
   if (!(await needRouter())) return;
   S.nav = { target, route: null, problem: null, lastCalc: 0, key: '', fresh: true };
   S.map.setNavPin(target.type === 'pin' && Number.isFinite(target.x) ? target : null);
-  guide.reset();
+  guide.reset(); turnCues.reset();
   ensureLocation(); wakeLock();
   closeSheet();
   recalcNav(true);
@@ -2354,6 +2354,7 @@ async function startNav(target) {
 
 function endNav() {
   S.nav = null;
+  window.SkiWithMeWatch?.endTaps();
   speaker.stop(); releaseWake(); setPocket(false);
   S.map.setRoute(null);
   S.map.setNavPin(null);
@@ -2485,7 +2486,13 @@ function speakNav() {
   if (voiceOn()) for (const line of guide.update(nav, S.me?.speed || 0)) speaker.say(line, nav.fresh);
   if (window.SkiWithMeWatch?.active) {
     const cue = turnCues.update(nav, S.me?.speed || 0);
-    if (cue && cue.id !== S.lastCue) { S.lastCue = cue.id; setTimeout(() => pushWatch(true), 0); }   // a tap is due: send at once
+    if (cue && cue.id !== S.lastCue) {   // a tap is due: ask for it at once, and show the new step
+      S.lastCue = cue.id;
+      window.SkiWithMeWatch.tap(cue, cueLine(cue.kind, nav, spokenDist));
+      setTimeout(() => pushWatch(true), 0);
+      // a route was found with the phone in hand: the moment to ask, once ever, for what carries the taps
+      if (cue.kind === 'start' && document.visibilityState === 'visible' && !S.mlock?.locked) window.SkiWithMeWatch.askTaps(() => toast(t('Allow notifications so your Apple Watch taps your wrist before each turn.'), 9000));
+    }
   }
   nav.fresh = false; nav.rerouted = false;
 }
