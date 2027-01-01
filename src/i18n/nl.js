@@ -1524,4 +1524,6 @@ export default {
   3820: "Kleuren van de pistes",
   3821: "Op moeilijkheid",
   3822: "Eén kleur",
+  3840: "Sta meldingen toe, dan tikt je Apple Watch vóór elke afslag op je pols.",
+  3841: "Vergrendel je iPhone voordat je hem wegstopt, zodat je Apple Watch op je pols kan tikken.",
 };
