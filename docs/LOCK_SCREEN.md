@@ -20,10 +20,20 @@ web app and the test site have neither the card nor its switches.
   straight line. An old position is grey and says when it was seen. Below them your runs, vertical and distance.
 - **A meeting point:** for 30 minutes after it was set, and as long as directions lead to it: the place, how far, and how
   many are within 75 m of it.
-- **SOS** on every card opens the emergency page. The phone has to be unlocked first; the card does not call anybody.
+- **SOS** on every card on the phone opens the emergency page. The phone has to be unlocked first; the card does not call anybody.
 - **Never:** speed, or children of a family group (not their names, not in the number). A child's own phone shows only its own day.
 - Two switches in More → Appearance & advanced: the card, and friends on it. Both are on from the start. On Android,
   a phone set to hide private notifications on its lock screen shows the day there without friends or the meeting point.
+
+## On the Apple Watch (#1116)
+
+The iPhone also puts the card into the Smart Stack of a paired watch, by itself. From iOS 18 on it has a small layout there
+(`LiveCardSmall` in `ios-beta/livecard/LiveCardViews.swift`): the run or lift with its sign, and the vertical and runs or the
+minutes left on the lift; in a group the closest friend, what they do and how far; with a meeting point, its name and how far.
+An iPhone with iOS 16 or 17 offers no small layout. The same small card shows in CarPlay, so a friend's name can appear there too.
+
+It has no SOS button. The phone's button opens a page on the phone, which would not help on the wrist. Apple says a tap on the card opens our
+watch app, and SOS is there. Not tried on a real watch.
 
 ## Limits set by the phones
 
@@ -52,5 +62,8 @@ are done, release builds leave it out. Android needs nothing.
 "iPhone beta", started by hand on a branch, always builds the card, unsigned. On the simulator it draws the sample cards of
 `ios-beta/livecard/samples.mjs` and starts one for real: `SkiWithMe-card.png`, `SkiWithMe-card-top.png` and the heights in
 `card.log` (at most 160 points, or the iPhone cuts the card) are in the run's `SkiWithMe-beta` file.
+
+`SkiWithMe-card-watch.png` shows the watch's small layout at the sizes of the smallest and the largest watch, in English and German, the last
+one without news. It is drawn by the iPhone app: the simulators do not pass the card on to a watch, so the Smart Stack itself is not seen.
 
 Only a real phone can show whether the card keeps changing in a pocket, locked, for a whole day, friends included. Not tried yet.

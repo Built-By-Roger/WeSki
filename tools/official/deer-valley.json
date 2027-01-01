@@ -642,9 +642,12 @@
   "Bluebell, Silver Buck, Solid Muldoon": "parts printed green on Deer Valley's own 2026-27 trail map (www.deervalley.com, PDF of 2026-09-21), read 2026-12-24, blue in the trail report: blue stays"
  },
  "way_ratings": {
-  "261448817": 2
+  "261448817": 2,
+  "1103600515": 1,
+  "261448820": 1,
+  "1103600512": 1
  },
- "way_ratings_note": "261448817, Solace from the top of Empire Express to just below where Conviction joins: black diamond and black line on Deer Valley's own 2026-27 trail map (www.deervalley.com, PDF of 2026-09-21), read 2026-12-24, with a blind second reader; the trail report has one line for all of Solace, blue. The harder counts. The lower part (261447174) is blue in both.",
+ "way_ratings_note": "261448817, Solace from the top of Empire Express to just below where Conviction joins: black diamond and black line on Deer Valley's own 2026-27 trail map (www.deervalley.com, PDF of 2026-09-21), read 2026-12-24, with a blind second reader; the trail report has one line for all of Solace, blue. The harder counts. The lower part (261447174) is blue in both. 1103600515 (T&G), 261448820 and 1103600512, the short links from Solace and Supreme down to Pearl: blue lines on the 2026-27 map, read 2027-01-01 by two AI readers, the second with only the picture; they were green on a guess.",
  "changes": [
   {
    "run": "Solace (upper part)",
@@ -654,6 +657,15 @@
    "source": "Deer Valley's own 2026-27 trail map (www.deervalley.com, PDF of 2026-09-21): black diamond and black line down to just below where Conviction joins; blind second reader agrees",
    "date": "2026-12-24",
    "method": "map"
+  },
+  {
+   "run": "links from Solace and Supreme to Pearl",
+   "way": "1103600515, 261448820, 1103600512",
+   "from": 0,
+   "to": 1,
+   "source": "Deer Valley's own 2026-27 trail map (www.deervalley.com, read 2027-01-01): every line between Solace, Supreme and Pearl is blue",
+   "date": "2027-01-01",
+   "method": "map; a second AI reader with only the picture agrees"
   }
  ]
 }

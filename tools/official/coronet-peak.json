@@ -65,7 +65,7 @@
   "Gentle Annie and Fun Zone: the resort's list says Beginner, its map draws them blue (Intermediate). The harder, blue, is kept.",
   "Lower Walkabout and Back Bowls: Lower Walkabout is named only on the map (black, Expert); Back Bowls is an Expert zone on both.",
   "Westgates (West Gates), Way Out Wide, Mid Donkey and Lower Donkey are Advanced areas on the resort's map with a name but no line; the app does not draw them.",
-  "At the next rebuild: Launch Rocks is Lunch Rocks, Million Dollars is Million Dollar and Expressway is Express Way on the resort's map (way_names)."
+  "Names put right on a corrected copy since 2027-01-01: Launch Rocks is Lunch Rocks, Million Dollars is Million Dollar and Expressway is Express Way on the resort's map (way_names)."
  ],
  "lifts_explained": {
   "Beginner Carpet Conveyor": "one of the two unnamed magic carpets in OpenStreetMap",

@@ -48,6 +48,7 @@
  "isolated_notes": {
   "Muiset": "rule: not joined to the rest of the lifts on the map"
  },
+ "drop_ways": {"1579893415": "a second drawing of Rhodos (259423730): both lie on the same open slope, at most 29 m apart (IGN aerial photo, looked at 2027-01-01), and the resort's bulletin has one Rhodos"},
  "way_names": {
   "1579893415": "Rhodos"
  },

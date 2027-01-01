@@ -3,12 +3,12 @@
  "name": "Mitterdorf",
  "trail_map": {
   "season": null,
-  "year": null,
+  "year": 2026,
   "source": null,
-  "url": null,
+  "url": "https://www.mitterdorf.info/uebersichtsplan/",
   "skimap_area": "14094",
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2027-01-01"
  },
  "feed": [],
  "ratings": null,

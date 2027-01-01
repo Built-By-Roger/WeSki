@@ -40,6 +40,19 @@ export function phrase(s, fmtDist, withTurn = false) {
 }
 
 const cap = (x) => x[0].toUpperCase() + x.slice(1);
+const cautions = (s, w = walkNote(s), down = downNote(s)) => (s.over ? ' ' + t('Caution: that is above your limit.') : '') + (w ? ' ' + w.say : '') + (down ? ' ' + down : '');
+
+/** The sentence for a moment on the way (the kinds of TurnCues in src/watchlink.js), spoken and on the watch:
+ *  "prep" (a turn is coming), "turn" (turn now), "arrive". `nav` has {route, name}; caution: what to add for a step. */
+export function cueLine(kind, nav, fmtDist, caution = cautions) {
+  if (kind === 'arrive') return t('You have arrived at {0}.', nameText(nav.name));
+  const [cur, next] = nav.route.steps;
+  if (!next) return t('{0} is just ahead.', nameText(nav.name));
+  const then = phrase(next, fmtDist, true);
+  if (kind === 'prep') return t('In {0}, {1}.', fmtDist(cur.dist), then);
+  if (cur.kind === 'lift') return (cur.off ? t('At the middle station, {0}.', then) : t('At the top, {0}.', then)) + caution(next);
+  return t('{0}.', cap(then)) + caution(next);
+}
 
 export class Guide {
   /** @param fmtDist metres -> spoken distance, e.g. "300 feet" */
@@ -55,14 +68,11 @@ export class Guide {
    */
   update(nav, speed) {
     const out = [], r = nav.route, name = nameText(nav.name), once = (k) => (this.said.has(k) ? false : (this.said.add(k), true));
-    if (nav.arrived) { if (once('arrived')) out.push(t('You have arrived at {0}.', name)); return out; }
+    if (nav.arrived) { if (once('arrived')) out.push(cueLine('arrive', nav, this.fmt)); return out; }
     if (!r || !r.steps.length) return out;
     const steps = r.steps, id = (i) => `${steps.length - i}:${steps[i].kind}:${steps[i].name}`;
     const cur = steps[0], next = steps[1], left = cur.dist, v = Math.max(speed || 0, 1);
-    const caution = (s) => {
-      const w = walkNote(s), down = downNote(s);
-      return (s.over ? ' ' + t('Caution: that is above your limit.') : '') + (w ? ' ' + w.say : '') + (down && once('down:' + s.ref) ? ' ' + down : '');   // once per lift
-    };
+    const caution = (s) => { const down = downNote(s); return cautions(s, walkNote(s), down && once('down:' + s.ref) ? down : ''); };   // once per lift
     if (nav.fresh) {
       this.said.add('now:' + id(0));
       const mins = Math.max(1, Math.round(r.time / 60));
@@ -80,21 +90,18 @@ export class Guide {
     }
     const lead = Math.min(160, Math.max(35, v * LEAD_S + GPS_SLACK));
     if (!next) {
-      if (left <= lead && once('final')) out.push(t('{0} is just ahead.', name));
+      if (left <= lead && once('final')) out.push(cueLine('turn', nav, this.fmt));
       return out;
     }
     if (cur.kind === 'lift') {
       // riding: say what to do at the top (or the middle station) shortly before unloading
-      if (left <= 150 && once('now:' + id(1))) {
-        const then = phrase(next, this.fmt, true);
-        out.push((cur.off ? t('At the middle station, {0}.', then) : t('At the top, {0}.', then)) + caution(next));
-      }
+      if (left <= 150 && once('now:' + id(1))) out.push(cueLine('turn', nav, this.fmt, caution));
       return out;
     }
     if (left <= lead) {
-      if (once('now:' + id(1))) out.push(t('{0}.', cap(phrase(next, this.fmt, true))) + caution(next));
+      if (once('now:' + id(1))) out.push(cueLine('turn', nav, this.fmt, caution));
     } else if (left <= Math.min(450, Math.max(150, v * PREP_S)) && left > lead * 1.6) {
-      if (once('prep:' + id(1))) out.push(t('In {0}, {1}.', this.fmt(left), phrase(next, this.fmt, true)));
+      if (once('prep:' + id(1))) out.push(cueLine('prep', nav, this.fmt));
     }
     return out;
   }

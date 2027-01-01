@@ -33,5 +33,13 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "way_names": {
+  "662318163": "Abfahrt Obersidenmoos",
+  "662318164": "Abfahrt Sidenmoos"
+ },
+ "way_names_notes": {
+  "662318163": "2027-01-01: B on the resort's 2026-27 map; without a name the build hides it as backcountry",
+  "662318164": "2027-01-01: C on the resort's 2026-27 map; without a name the build hides it as backcountry"
  }
 }

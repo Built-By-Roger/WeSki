@@ -43,6 +43,9 @@
   "Elysium Chalet",
   "Stein Eriksen Residences"
  ],
+ "drop_ways": {
+  "10160059": "not on Deer Valley's own 2026-27 trail map (www.deervalley.com, PDF of 2026-09-21): it draws no green line in Empire Bowl. Read 2027-01-01; a blind second AI reader with only the picture agrees, 2027-01-01. The line has no name in OpenStreetMap and crossed the black Solace and Conviction"
+ },
  "links": [
   [
    "trail:Tycoon (bottom)",
