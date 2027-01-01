@@ -19,12 +19,23 @@ export function pieces(text) {
     .map(p => p.replace(/\s+/g, " ").trim()).filter(p => p && !OPENED.test(p));
 }
 
+const inName = c => c !== undefined && /[a-z0-9-]/.test(c);
+
+/** Where a text names this address on its own: not as part of a longer name or of another host, www apart. */
+function* places(text, name) {
+  for (let i = text.indexOf(name); i >= 0; i = text.indexOf(name, i + 1)) {
+    const before = text[i - 1], otherHost = before === "." && text.slice(Math.max(0, i - 4), i) !== "www.";
+    if (!inName(before) && !otherHost && !inName(text[i + name.length])) yield i;
+  }
+}
+
 /** The pieces that name this address (with or without www), id or name, and a refusal within 300 letters of it. */
 export function against(word, texts) {
-  const name = word.toLowerCase().replace(/^www\./, "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), out = [];
+  const name = word.toLowerCase().replace(/^www\./, ""), out = [];
+  if (!name) return out;
   for (const [file, text] of Object.entries(texts)) for (const p of pieces(text))
-    for (const m of p.matchAll(new RegExp(`(?<![a-z0-9-]|(?<!www)\\.)${name}(?![a-z0-9-])`, "gi"))) {
-      const near = p.slice(Math.max(0, m.index - 300), m.index + name.length + 300);
+    for (const i of places(p.toLowerCase(), name)) {
+      const near = p.slice(Math.max(0, i - 300), i + name.length + 300);
       if (REFUSED.test(near)) { out.push(`${file}: ${near}`); break; }
     }
   return out;

@@ -15,6 +15,9 @@ describe("our own notes, looked up before a site is asked", () => {
     for (const w of ["www.peak.example", "www.lake.example", "never-seen.example"]) expect(against(w, note), w).toEqual([]);
     expect(against("cdn.peak.example", note)).toHaveLength(1);
   });
+  it("takes the address as plain text, and not as part of a longer name", () => {
+    for (const w of ["hillxexample", "ill.example", "hill.exam", "other.hill.example"]) expect(against(w, note), w).toEqual([]);
+  });
   it("splits a paragraph where Closed: begins", () => {
     expect(pieces("Group 2, open: A (a.example). Closed: B (b.example).")).toEqual(["Closed: B (b.example)."]);
   });
