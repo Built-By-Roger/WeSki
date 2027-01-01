@@ -7,12 +7,12 @@ Compared with the live maps of 2026-12-28 (`queue-copies.md`, "Cleaning the queu
 | copy | can be done now on a corrected copy of the live map: the place and the level are known | 1 | 0 |
 | rebuild | right on the live map, changed there by hand: repeat it, or check that it held, after a rebuild (cut points stay in the row) | 196 | 1 |
 | extract | a new OpenStreetMap extract | 531 | 358 |
-| resort | the resort: its map, its list or its word | 404 | 83 |
+| resort | the resort: its map, its list or its word | 407 | 83 |
 | photo | an aerial photo or laser picture we may use | 58 | 14 |
 | release | a change to the app or the build, or its next release | 105 | 6 |
-| season | a date: look again when the season or the page changes | 8 | 1 |
+| season | a date: look again when the season or the page changes | 10 | 1 |
 | owner | a decision of the owner | 3 | 0 |
-| **all** | | **1306** | **463** |
+| **all** | | **1311** | **463** |
 
 **High** means: the resort shows a run or lift that we lack, a level may be too easy, or directions lead wrong or find no way.
 Every other row is closed; its State says why. When you change a word, change the count above too (`grep -c` on the word).
@@ -504,7 +504,7 @@ The skier sees a gap. Directions cross it on a made-up join, or say "walk" where
 | 364 | Bear Valley (`bear-valley`) | Australia St (9000000001) stops 33 m before Rodeo (371279809) | the last piece to Rodeo (371279809) | the resort's map: it ends in the beginner slope, and our line already crosses Ego Alley (`resort-map-check.md`) | California, USA | nothing | not needed |
 | 365 | Adelboden - Lenk (`adelboden-lenk`) | Route 12 (475945504) stops 26 m before Route 11 (475945507) | the last piece to Route 11 (475945507) | confirmed on the resort's 2026-27 map (`resort-map-check.md`) | Bern, Switzerland | the extract; take the drawn piece out if it is there | **extract**: entries written |
 | 366 | Adelboden - Lenk (`adelboden-lenk`) | Sillerenbühl - Geils (608016420) stops 42 m before its next piece (236313488) | the last piece to its next piece (236313488) | confirmed on the resort's 2026-27 map (`resort-map-check.md`) | Bern, Switzerland | the extract; take the drawn piece out if it is there | **extract**: entries written |
-| 367 | Zao Onsen (`zao-onsen`) | 竜山ゲレンデ (27089384) stops 31 m before its next piece (27089380) | the last piece to its next piece (27089380) | the resort's map cannot be opened (`resort-map-check.md`) | Yamagata Prefecture, Japan | the extract: is the piece there? | **extract** |
+| 367 | Zao Onsen (`zao-onsen`) | 竜山ゲレンデ (27089384) stops 31 m before its next piece (27089380) | the last piece to its next piece (27089380) | the resort's map cannot be opened (`resort-map-check.md`) | Yamagata Prefecture, Japan | the extract: is the piece there? | closed 2027-01-01: the run is hidden, a slope of the Karamatsu lift, which is gone; the resort's map of 2026-27 does not draw it |
 | 368 | Kirkwood Mountain (`kirkwood-mountain`) | Lightning (249135816) stops 27 m before Squirrel Ridge (130101298) | the last piece to Squirrel Ridge (130101298) | an Epic resort: its site refuses us (`resort-map-check.md`) | California, USA | the extract: is the piece there? | **extract** |
 | 369 | Kirkwood Mountain (`kirkwood-mountain`) | Button Bowl (130099933) stops 31 m before Elevator Shaft (249127126) | the last piece to Elevator Shaft (249127126) | an Epic resort: its site refuses us (`resort-map-check.md`) | California, USA | the extract: is the piece there? | **extract** |
 | 370 | La Thuile ski (`la-thuile`) | Chalets (257132904) stops 36 m before Standard (257132919) | the last piece to Standard (257132919) | the resort's map cannot be opened (`resort-map-check.md`) | Valle D'Aosta, Italy | the extract: is the piece there? | **extract** |
@@ -1938,3 +1938,14 @@ the other one is harder. A third reading of the resort's own map decides. Until 
 | No. | Mountain | What waits | What to do | State |
 | --- | --- | --- | --- | --- |
 | 2132 | Mammoth (`mammoth`) | the last 83 m of Main Park (87096654) get their own rating as 20087096654. The config already cuts the run there, but the live map was built before the cut, so `check_easier.py live` says the number is not on the map | nothing to correct: rebuild the map, then run the check again | waits for the next rebuild |
+
+## 22. Lifts of Japan, compared with the resorts' lists of winter 2026/27 (2027-01-01)
+
+| No. | Mountain | What waits | What to do | Source | State |
+| --- | --- | --- | --- | --- | --- |
+| 2214 | Zao Onsen (`zao-onsen`) | the new 横倉ペアリフト is drawn by hand (`extra_lifts`): place estimated, one end up to about 75 m off; ours is 1,167 m along the slope, the resort says 1,093 m | redraw it from OpenStreetMap once it has the lift, and take the entry out | zaomountainresort.com, 2027-01-01 | **extract** |
+| 2215 | Zao Onsen (`zao-onsen`) | the Yokokura slope (488304994, 888270061) is red on ours; the map of 2026-27 has only green arrows there. Ours may be too hard, not too easy | a second reader who does not know the first reading; green only if both agree | zaomountainresort.com, 2027-01-01 | **resort** |
+| 2216 | Karuizawa (`prince-hotels-and-resorts-karuizawa`) | パノラマリフト 487452033 is missing from the 2026-27 map by one private page only (skibumpslabo.com); the resort's own site is closed to programs | a second source, then hide it | 2027-01-01 | **resort** |
+| 2217 | Hakuba Iwatake (`hakuba-iwatake`) | lift line 5 is to become a six-seat chair in 2027 | look again in November 2027 | search result only, 2027-01-01 | **season** |
+| 2218 | Hakuba Happo One (`hakuba-happo-one`) | a new gondola is planned for December 2027 | look again in November 2027 | search result only, 2027-01-01 | **season** |
+| 2219 | Yokoteyama (`shiga-kogen-yokoteyama`) | Maeyama Summer Lift 538112900 is shown, but the live list of all Shiga Kogen lifts does not name it among the seven of Yokoteyama | a second resort source, then hide it | www.shigakogen-ski.or.jp/lift, 2027-01-01 | **resort** |

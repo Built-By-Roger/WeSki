@@ -32,6 +32,7 @@ row here. `tools/test_closed_this_winter.py` fails when a config says so and its
 | Winghills Shiratori (`winghills-shiratori`) | ペアリフト 452691964 | no operation planned this season (winghills.net, read 2026-12-24) |
 | Yongpyong (`yongpyong`) | runs Rainbow II 533260311, Silver 533239979, New Gold 533196096 | not open in the 2026-27 season. Of Rainbow II only the upper part is closed |
 | Yuzawa Kogen (`yuzawa-kogen`) | Landau 504457840, the ropeway to GALA | closed for the winter (gala.co.jp, notice of 2026-09-15, read 2026-12-23) |
+| Zao Onsen (`zao-onsen`) | 国体ペア (32 Onsen Zao Kokutai Pair) 309920436 | 今シーズン運休 (not running this season) on the resort's own map of 2026-27 (zaomountainresort.com, read 2027-01-01) |
 
 ## Opens during the winter
 
