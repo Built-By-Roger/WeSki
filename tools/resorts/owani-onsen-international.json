@@ -40,5 +40,15 @@
   "505918485": "雨池ペアリフト",
   "505918483": "第3ペアリフト"
  },
- "lift_names_source": "the resort's 2027 map with lift names and lengths (owani-ski.com), read 2026-12-24"
+ "lift_names_source": "the resort's 2027 map with lift names and lengths (owani-ski.com), read 2026-12-24",
+ "split_ways": {
+  "505918470": [
+   [
+    140.566072,
+    40.505817
+   ],
+   "",
+   ""
+  ]
+ }
 }

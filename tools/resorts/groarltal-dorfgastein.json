@@ -53,6 +53,13 @@
  "terrain_shares": {
   "30m": 100.0
  },
- "way_tags": {"23403970": {"aerialway:detachable": "yes"}},
- "way_tags_note": "Gipfelexpress Fulseck: the resort's own name for this chair (https://www.grossarltal.info/de/winter/skiurlaub/aktueller-lift-pistenstatus.html, read 2026-12-25); no ride time given"
+ "way_tags": {
+  "23403970": {
+   "aerialway:detachable": "yes"
+  }
+ },
+ "way_tags_note": "Gipfelexpress Fulseck: the resort's own name for this chair (https://www.grossarltal.info/de/winter/skiurlaub/aktueller-lift-pistenstatus.html, read 2026-12-25); no ride time given",
+ "drop_ways": {
+  "23028825": "this winter (2026-27) only, bring it back afterwards: the 4er Sonnenbahn is not on the resort's own lift list (www.grossarltal.info, lift and piste status, read 2027-01-01: 17 lifts), and its ski map page counts the same 17 lifts"
+ }
 }

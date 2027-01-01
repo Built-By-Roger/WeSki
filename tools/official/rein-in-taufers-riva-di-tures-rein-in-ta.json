@@ -5,10 +5,14 @@
  "partial": "Pichler only. The list calls 2 Berger, 400 m, easy; the two runs at the Berger lift (51046052 and 329954401) are red on ours and stay red until a second reader has settled the place. The other lines are not in the list",
  "runs": {},
  "way_ratings": {
+  "51046050": 1,
   "51046044": 2,
   "51046046": 2
  },
  "way_ratings_note": "1 Pichler, mittel, 2,000 m, is the run of the Pichler lift",
  "changes": [],
- "full_check": "2026-12-26: checked in part: the valley's list (www.ahrntal.com) has 1 Pichler, medium, and 2 Berger, easy, and no map. The two runs at the Berger lift stay red, because they are told only by their place"
+ "full_check": "2026-12-26: checked in part: the valley's list (www.ahrntal.com) has 1 Pichler, medium, and 2 Berger, easy, and no map. The two runs at the Berger lift stay red, because they are told only by their place",
+ "unconfirmed": {
+  "51046050": "up to 21.8 degrees over 60 m, a little steep for blue; no resort rating tied to it"
+ }
 }

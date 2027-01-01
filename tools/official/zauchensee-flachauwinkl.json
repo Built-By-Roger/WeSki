@@ -39,6 +39,7 @@
  "not_runs": {},
  "not_same": {},
  "way_ratings": {
+  "254342382": 1,
   "449492463": 2
  },
  "way_ratings_note": "Rosskopfabfahrt is listed blue only, but its top piece (449492463, 249 m) is red in OpenStreetMap; one resort read, so it is held red. Gamskogel Ostabfahrt, Kogelalm and Flachauwinkl 6er-Highliner II are listed by the resort both blue and red, and the list does not say which section is which, so every piece takes the harder red until a resort map shows the sections.",
@@ -79,5 +80,8 @@
   "Weltcupexpress": "a 120 m inclined lift (Schrägaufzug) at the World Cup area; not on the map",
   "Zauberteppich Kinderland": "a 69 m children's carpet; not on the map"
  },
- "full_check": "2026-12-27: numbers, names and levels compared with a second official list (legacy2026.skiamade.com, Zauchensee-Flachauwinkl, open lifts and slopes, read 2026-12-27); every level is the same or harder on ours. 9, 14 and Kogelalm stand there blue and red: red here. No open map was found. No page read says that people ride down on the Gamskogelbahn I. No rescue number found"
+ "full_check": "2026-12-27: numbers, names and levels compared with a second official list (legacy2026.skiamade.com, Zauchensee-Flachauwinkl, open lifts and slopes, read 2026-12-27); every level is the same or harder on ours. 9, 14 and Kogelalm stand there blue and red: red here. No open map was found. No page read says that people ride down on the Gamskogelbahn I. No rescue number found",
+ "unconfirmed": {
+  "254342382": "up to 20.7 degrees over 60 m, a little steep for blue; no resort rating tied to it"
+ }
 }

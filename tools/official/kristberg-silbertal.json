@@ -6,6 +6,7 @@
   "Skiroute zur Talstation": 4
  },
  "way_ratings": {
+  "151474730": 1,
   "131677003": 4
  },
  "changes": [
@@ -25,5 +26,8 @@
    }
   }
  ],
- "full_check": "2026-12-27: no open map of the resort was found on 2026-12-27; the levels stay as read on 2026-12-22. No rescue number found"
+ "full_check": "2026-12-27: no open map of the resort was found on 2026-12-27; the levels stay as read on 2026-12-22. No rescue number found",
+ "unconfirmed": {
+  "151474730": "up to 20.1 degrees over 60 m, a little steep for blue; no resort rating tied to it"
+ }
 }

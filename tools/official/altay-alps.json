@@ -11,6 +11,9 @@
   "Тренировочный": 1
  },
  "way_ratings": {
+  "542759158": 2,
+  "542759160": 2,
+  "542759155": 0,
   "542759165": 2,
   "542759156": 1,
   "542759164": 1,
@@ -23,6 +26,7 @@
  "way_ratings_note": "matched by place, length and drop; two readers, the second blind",
  "runs_note": "542766997: its lower part is the blue Альпийский, ours stays red until the rebuild",
  "unconfirmed": {
+  "542759155": "up to 20.4 degrees over 60 m, a little steep for green; no resort rating tied to it",
   "542759156": "probably the blue run, the match by place is not certain",
   "542759157": "probably the green practice slope, the match by place is not certain",
   "542759158": "one of these three is the black Могул, the other two are red; which is which is not known, so all three are marked as a guess (2027-01-01)",

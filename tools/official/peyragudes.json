@@ -79,5 +79,9 @@
  "unconfirmed": {
   "203579988": "the resort's joint site (www.n-py.com) was opened, no map file found (2026-12-24)",
   "217589662": "the resort's joint site (www.n-py.com) was opened, no map file found (2026-12-24)"
+ },
+ "way_ratings": {
+  "217589662": 1,
+  "203579988": 1
  }
 }

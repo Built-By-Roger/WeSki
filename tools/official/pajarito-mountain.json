@@ -68,6 +68,7 @@
   "Townsight"
  ],
  "way_ratings": {
+  "981954878": 1,
   "331240153": 1,
   "331240120": 0,
   "983732418": 2
@@ -127,6 +128,7 @@
  "lifts_source": "Pajarito's own live trail list (www.pajarito.ski/weather-conditions-webcams/lifts-and-trails/, read 2026-12-22)",
  "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)",
  "unconfirmed": {
+  "981954878": "unnamed link, 18 degrees on average; no resort rating tied to it",
   "1183349094": "not settled: read twice on the resort's own map of 2024, once as the blue Milt's Meadow, once as the right-hand end of the green West Road; the mark stays (2026-12-24)"
  }
 }

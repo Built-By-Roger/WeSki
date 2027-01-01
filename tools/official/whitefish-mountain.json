@@ -168,7 +168,9 @@
  },
  "way_ratings_note": "2026-12-23: The Depot 51721140: the list has Depot Terrain Park as Intermediate, the park on this run",
  "unconfirmed": {
+  "462233737": "no name on our map: beside Moe-Mentum (blue) and leaving and rejoining it, but it could be a strand of Elephants Graveyard (black); the resort's map does not settle it (read 2026-12-26 by two readers)",
   "51721140": "the resort rates only the park on this run (Depot Terrain Park, Intermediate); its map gives the run no level"
  },
- "list_note": "2026-12-25: the snow report (129 entries) compared run by run: no run is easier or harder here than on it."
+ "list_note": "2026-12-25: the snow report (129 entries) compared run by run: no run is easier or harder here than on it.",
+ "not_shown_note": "Ant Hill (51721165) in OpenStreetMap is the first stretch of Russ's Street from the Summit House on the resort's 2026-27 map (read 2026-12-24, the map by two readers). Caribou Cut-Across and Unnamed Cat Track are drawn green without a name and stay. Tunnel Run is on neither the map nor the list; it stays, because the map prints Moose Run at about that place."
 }

@@ -110,5 +110,9 @@
  "runs_note": "Added from the resort's snow report (2026-12-22): Bear Paw and Hellroaring Traverse (black, already drawn), Ladies Aid and Learning Area (green) and Lower Buckin' Chute (double black). The report spells some names differently: Otto-Bahn (Auto Bahn), Big Fred's (Big Freds), Big Foot (Bigfoot), Buckin' Chute (Buckin Chute), Headwater's Chutes (Headwaters), Palisades Park (Palisades Park Glade Area), Royal's (Royal's Run), Widowmaker (Widow Maker); the ratings agree.",
  "kept_harder": {
   "way 353181112": "2026-12-24: the live map shows it harder than this file; no reason was written down earlier; not looked at on the resort's map since: kept harder"
- }
+ },
+ "way_ratings": {
+  "353181112": 2
+ },
+ "not_shown_note": "Way 353181112 (HFNT in OpenStreetMap) is the run the resort's 2025-26 map prints as Misfit Toys, between Lower Royal's and the top of The Stache Express (read 2026-12-24, the map by two readers). The resort rates it blue; the black rating on our map is kept until an owner decides to make it easier."
 }

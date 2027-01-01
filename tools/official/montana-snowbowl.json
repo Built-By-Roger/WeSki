@@ -89,5 +89,11 @@
   "BAM!": "Bam",
   "Mogul Valley": "Mogul Alley"
  },
- "runs_note": "Every rating legible on the resort's 2024 map matches the earlier read. Mogul Alley is the name on both the map and the trail report (OpenStreetMap: Mogul Valley). Added: Bam (black, the map's BAM!) and Grizzly Chute (black, on the map and the report, no line of its own yet). The trail report also lists 100 Acre Wood, which the map does not show or rate: not added until a rating is found. Fox Trot (an OpenStreetMap line) is on neither the map nor the report: one source only, so it stays for now; look again at the rebuild."
+ "runs_note": "Every rating legible on the resort's 2024 map matches the earlier read. Mogul Alley is the name on both the map and the trail report (OpenStreetMap: Mogul Valley). Added: Bam (black, the map's BAM!) and Grizzly Chute (black, on the map and the report, no line of its own yet). The trail report also lists 100 Acre Wood, which the map does not show or rate: not added until a rating is found. Fox Trot (an OpenStreetMap line) is on neither the map nor the report: one source only, so it stays for now; look again at the rebuild.",
+ "way_ratings": {
+  "352692300": 1
+ },
+ "unconfirmed": {
+  "352692300": "unnamed link, 17 degrees on average; no resort rating tied to it"
+ }
 }

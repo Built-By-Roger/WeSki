@@ -66,6 +66,7 @@
  ],
  "shared_runs_note": "Dou de l'Homme was drawn 0-10 m beside Lanches for 90% of its length: the shared stretch is drawn once and carries both names; Dou de l'Homme's own end is kept (2026-11-23).",
  "way_names": {
+  "1080055023": "Dents du Peigne", "42838061": "Dents du Peigne", 
   "682634857": "Lys",
   "1084248521": "Lys",
   "1084248522": "Lys",
@@ -77,7 +78,7 @@
   "1148323811": "Vallée de l'Arc 3",
   "1080055030": "Vallée de l'Arc 3"
  },
- "way_names_note": "2026-12-20, from the Paradiski map 2026-27 and the resort's live list: OpenStreetMap's Pré at Villaroger is the lower part of the blue loop the map labels Lys. 2026-12-21, from the same map: OpenStreetMap numbers the Vallée de l'Arc parts one lower than the map does. The part from the Varet top to the Grand Col chair bottom is Vallée de l'Arc 4 on the map (OpenStreetMap: 3), and the part from the Grand Col chair bottom down to where Arandelières joins is Vallée de l'Arc 3 (OpenStreetMap: 2); all parts are blue on the map and the live list",
+ "way_names_note": "2026-12-20, from the Paradiski map 2026-27 and the resort's live list: OpenStreetMap's Pré at Villaroger is the lower part of the blue loop the map labels Lys. 2026-12-21, from the same map: OpenStreetMap numbers the Vallée de l'Arc parts one lower than the map does. The part from the Varet top to the Grand Col chair bottom is Vallée de l'Arc 4 on the map (OpenStreetMap: 3), and the part from the Grand Col chair bottom down to where Arandelières joins is Vallée de l'Arc 3 (OpenStreetMap: 2); all parts are blue on the map and the live list 2027-01-01: 1080055023 and 42838061 lead from the Transarc top to the Col du Grand Renard: blue Dents du Peigne on the Paradiski map, red Grand Renard begins at the col; the resort's run list has Dents Du Peigne blue (https://www.lesarcs.com/fr/guide-pratique-les-arcs/domaines-et-remontees-mecaniques, read 2027-01-01, 15:27 UTC).",
  "extra_trails": [
   {
    "name": "La Forêt",

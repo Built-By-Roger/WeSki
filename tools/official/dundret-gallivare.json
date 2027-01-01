@@ -45,5 +45,11 @@
    ],
    "kind": "not_on_list"
   }
+ },
+ "way_ratings": {
+  "738487461": 2
+ },
+ "unconfirmed": {
+  "738487461": "up to 23.3 degrees over 60 m, too steep for blue; no resort rating tied to it"
  }
 }

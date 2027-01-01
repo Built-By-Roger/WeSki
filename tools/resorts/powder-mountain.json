@@ -173,5 +173,10 @@
    "aerialway:duration": "4"
   }
  },
- "way_tags_note": "Ride times printed in the resort's own lift table (powdermountain.com/mountain, read 2026-12-25), which calls Timberline and Lightning Ridge fixed-grip quads and Sundown, new for 2026/27, a high-speed quad"
+ "way_tags_note": "Ride times printed in the resort's own lift table (powdermountain.com/mountain, read 2026-12-25), which calls Timberline and Lightning Ridge fixed-grip quads and Sundown, new for 2026/27, a high-speed quad",
+ "drop_ways": {
+  "1549000034": "South: on neither the resort's 2026-27 trail map nor its conditions page's list of runs (powdermountain.com/trail-map and /conditions, read 2026-12-24, the map by two readers); the map draws no run on the far side of Wolf Canyon",
+  "1549000037": "The Elevator: on neither the resort's 2026-27 trail map nor its conditions page's list of runs (powdermountain.com/trail-map and /conditions, read 2026-12-24, the map by two readers); the map draws no run on the far side of Wolf Canyon",
+  "1549000039": "Not 8900: on neither the resort's 2026-27 trail map nor its conditions page's list of runs (powdermountain.com/trail-map and /conditions, read 2026-12-24, the map by two readers); the map draws no run on the far side of Wolf Canyon"
+ }
 }

@@ -86,6 +86,35 @@
  "terrain_shares": {
   "other": 100.0
  },
- "split_ways": {"627383003": [[137.417773, 36.572975], "", ""]},
+ "drop_ways": {
+  "503448987": "Lift: not on the resort's lift status or price list (3 lifts in the Gokurakuzaka area, 4 in the Raicho Valley area, all chairs) and not on its map of November 2026; tateyama36.co.jp, read 2026-12-24",
+  "627383015": "Lift: not on the resort's lift status or price list (3 lifts in the Gokurakuzaka area, 4 in the Raicho Valley area) and not on its map of November 2026; tateyama36.co.jp, read 2026-12-24"
+ },
+ "way_names": {
+  "627383019": "ビスタクワッド",
+  "627383018": "第1クワッド",
+  "627383021": "第3ペア（極楽坂）",
+  "627383016": "第5ペア",
+  "627383020": "第3ペア（らいちょうバレー）",
+  "627383017": "第2ペアパラレルB線"
+ },
+ "split_ways": {
+  "627383005": [
+   [
+    137.420152,
+    36.57188
+   ],
+   "",
+   ""
+  ],
+  "627383003": [
+   [
+    137.417773,
+    36.572975
+   ],
+   "",
+   ""
+  ]
+ },
  "split_ways_note": "the steep part above 527 m is the black Challenge run on the resort's course map; the flat end below is not drawn there and stays red (2027-01-01)"
 }

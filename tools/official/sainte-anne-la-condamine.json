@@ -5,10 +5,14 @@
  "partial": "only the runs named here, shown as a guess because our terrain is too steep for their colour. Replace this file when the resort's own list is read",
  "runs": {},
  "way_ratings": {
+  "261280726": 1,
+  "261281765": 1,
   "261281763": 0
  },
  "way_ratings_note": "2026-12-24, our terrain only: tools/bulk/hand-check-priority.md",
  "unconfirmed": {
+  "261280726": "up to 22.4 degrees over 60 m, too steep for blue; colour kept because it is the only easy way",
+  "261281765": "up to 21.2 degrees over 60 m, a little steep for blue; no resort rating tied to it",
   "261281763": "steep for its colour (21.1 degrees over 30 m on our terrain); the resort's own site could not be used"
  },
  "changes": []

@@ -82,5 +82,11 @@
    ],
    "kind": "not_on_list"
   }
+ },
+ "way_ratings": {
+  "899596782": 2
+ },
+ "unconfirmed": {
+  "899596782": "unnamed link, 36 degrees at its steepest; not on the resort's map"
  }
 }

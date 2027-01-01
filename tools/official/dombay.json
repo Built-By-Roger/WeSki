@@ -44,5 +44,8 @@
  ],
  "unconfirmed": {
   "402648154": "not settled: the resort's site did not answer (2026-12-24)"
+ },
+ "way_ratings": {
+  "402648154": 2
  }
 }

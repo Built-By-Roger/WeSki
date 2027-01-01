@@ -154,6 +154,9 @@
  },
  "numbers_note": "Colours of the number labels on the 2026-27 winter plan (yellow is a ski route). A number whose labels do not share one colour is left out and its pieces are rated one by one in way_ratings: 50 (one blue and one red label) and 57 (yellow at its top, red lower down). 45 has a red label above and a blue one below: red is kept for all of it. 74a is blue on the plan but stays red (kept_harder).",
  "way_ratings": {
+  "102454607": 1,
+  "31892376": 2,
+  "1508000648": 1,
   "30783700": 2,
   "473997350": 1,
   "30777479": 1,

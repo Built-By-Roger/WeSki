@@ -391,7 +391,11 @@
   "Croes, Jarsey": "2026-12-21: blue on the feed; Croes is the south-west of OpenStreetMap's two Chevrette ways at the Chevrette drag (way_names), Jarsey drawn by hand from the foot of Maignonne to the Grangette top (extra_trails), as the 2026-27 map draws them"
  },
  "unconfirmed": {
+  "668715509": "up to 21.2 degrees over 60 m, a little steep for blue; no resort rating tied to it",
   "224261275": "a race course: the resort's 2026 map draws it in orange, without a level (read 2026-12-24)",
   "224526985": "a race course: the resort's 2026 map draws it in orange, without a level (read 2026-12-24)"
+ },
+ "way_ratings": {
+  "668715509": 1
  }
 }
