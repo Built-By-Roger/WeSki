@@ -61,6 +61,20 @@ describe('group retention (#327)', () => {
   });
 });
 
+describe('powder alert notifications (#1020)', () => {
+  it('name every push service a message can go to, and the most mountains, in the privacy page', async () => {
+    const { pushHost } = await import('../worker/webpush.js');
+    const { MAX_MOUNTAINS } = await import('../src/powder.js');
+    const row = privacy.slice(privacy.indexOf('<b>Notification services</b>'), privacy.indexOf('<b>Weather</b>'));
+    for (const [maker, address] of [['Google', 'https://fcm.googleapis.com/x'], ['Apple', 'https://web.push.apple.com/x'],
+      ['Mozilla', 'https://updates.push.services.mozilla.com/x'], ['Microsoft', 'https://a.notify.windows.com/x']]) {
+      expect(pushHost(address), maker).toBeTruthy();
+      expect(row).toContain(maker);
+    }
+    expect(privacy).toContain(`the mountains you picked (${MAX_MOUNTAINS} at most)`);
+  });
+});
+
 describe('App Store licence text', () => {
   it('is the current terms page (rerun tools/eula_text.py after changing the terms)', () => {
     const fresh = execFileSync('python3', ['-c', 'import sys; sys.path.insert(0, "tools"); import eula_text, pathlib; sys.stdout.write(eula_text.eula(pathlib.Path("public/legal/terms.html").read_text()))'],
@@ -72,10 +86,10 @@ describe('App Store licence text', () => {
 
 describe('iPhone privacy manifest', () => {
   const manifest = read('ios-beta/PrivacyInfo.xcprivacy');
-  it('says the app does not track and lists the nine App Store data types', () => {
+  it('says the app does not track and lists the ten App Store data types', () => {
     expect(manifest).toMatch(/<key>NSPrivacyTracking<\/key>\s*<false\/>/);
     const types = [...manifest.matchAll(/<string>NSPrivacyCollectedDataType(\w+)<\/string>/g)].map((m) => m[1]).filter((n) => !n.startsWith('Purpose'));
-    expect(types.sort()).toEqual(['CrashData', 'DeviceID', 'EmailAddress', 'Name', 'OtherDataTypes', 'OtherUserContent', 'PreciseLocation', 'PurchaseHistory', 'UserID']);
+    expect(types.sort()).toEqual(['CrashData', 'DeviceID', 'EmailAddress', 'Fitness', 'Name', 'OtherDataTypes', 'OtherUserContent', 'PreciseLocation', 'PurchaseHistory', 'UserID']);
     expect(manifest).not.toMatch(/<key>NSPrivacyCollectedDataTypeTracking<\/key>\s*<true\/>/);
   });
   it('is added to the Xcode project by configure.py', () => {
