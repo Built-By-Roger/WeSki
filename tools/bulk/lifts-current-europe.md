@@ -96,3 +96,30 @@ Changed on the live map; the line on the map stays the old lift's, the rows say 
 | `strbske-pleso` | Medvedia Kopa: detachable, 417 to 200 s | tmr.sk, www.vt.sk |
 
 Still missing on ours: Scheidtobelbahn at the Fellhorn, which now runs every day (row 785), and Iso-Syöte Express (row 826).
+
+## Fourth twenty and more, 2027-01-01
+
+Changed on the live map: `bydalsfjallen`, `myrkdalen`, `sollereck` (pull request 1152), then:
+
+| Mountain | The resort's list | Result |
+| --- | --- | --- |
+| `milzkalns` | its winter map, lifts 1 to 10 | our unnamed flat lift is the cable of the wakeboard pond: hidden. Lift 10 is missing (row 1536) |
+| `mlade-buky` | mladebuky.cz, five lifts and the toboggan's | the chair Pekelný vrch and the drag lift Šmejkalka are gone: hidden with their three runs. One practice lift is missing (row 2234) |
+| `cerkno` | www.hotel-cerkno.com, A and C to H | H Davča is missing (row 2231). The same page gives the levels: four green pieces are blue |
+| `wolzenalp` | wolzenalp.ch | all match; the chair takes 15 to 20 minutes |
+
+Nothing to change, or only a row:
+
+| Mountain | The resort's list | Result |
+| --- | --- | --- |
+| `idre-himmelfjall` | piste map, 13 lifts A to N | all match; Daltoppsliften and Torsliften not open yet |
+| `aillon-margeriaz` | 10 | all match |
+| `sonnenkopf`, `madrisa`, `bachledova-dolina` | their lists | all match; Bachledova has one more belt of 30 m |
+| `radstadt-altenmarkt` | www.skiamade.com, 7 | all match; ours alone: a belt of 24 m |
+| `font-d-urle-chaud-clapier`, `monte-pora`, `verena-2000`, `kandersteg`, `marbachegg` | their lists | all match; some small practice lifts only on ours |
+| `du-col-de-rousset`, `siarena-vibe-park`, `mitterdorf` | their lists | small lifts missing on ours: rows 2228 to 2230 |
+| `blafjoll` | skidasvaedi.is | Brettalyfta missing, row 1504 |
+| `soszow`, `skiwelt-schoneck` | their lists | one lift each only on ours, one source: rows 2232 and 2233 |
+| `areal-premyslov` | the chair, one drag lift, one belt | all match by length; our third is a surface lift, theirs a belt |
+| `raurisertal`, `saint-leger-les-melezes`, `herlikovice`, `tyin-filefjell`, `hornerbahn-bolsterlang` | only a count | the count fits, or one practice lift more at Tyin |
+| `macugnaga-moro` | macugnagamonterosaski.com | the cable car is still under repair, no date given; the question of closed mountains is with the owner |

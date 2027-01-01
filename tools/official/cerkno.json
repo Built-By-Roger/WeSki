@@ -1,14 +1,80 @@
 {
- "source": "no list from the resort read yet",
- "fetched": "2026-12-24",
+ "source": "the resort's typed list of slopes with colours (www.hotel-cerkno.com/sl/smucisce/stanje-na-smuciscu) and its numbered map (zemljevid-smucisca.jpg on /sl/smucisce), read 2027-01-01; robots.txt closes only /admin/",
+ "fetched": "2027-01-01",
  "scheme": "colour",
- "partial": "only the runs named here, as guesses, because our terrain is steeper than their colour allows: raised one level, or colour kept where the reason says so. Replace this file when the resort's own list is read",
+ "partial": "every slope of the list but number 8 (Gozd, black), which our map lacks; two short blue pieces at the foot of the Lom chair (477315106, 477315107) are not rated; read by one reader",
  "runs": {},
  "way_ratings": {
-  "494643150": 1
+  "477315113": 1,
+  "1346854763": 1,
+  "477315697": 1,
+  "477315111": 1,
+  "477315115": 1,
+  "494643150": 1,
+  "442458281": 1,
+  "444230956": 1,
+  "444230957": 1,
+  "477315698": 2,
+  "307231776": 2,
+  "332907529": 2,
+  "332907530": 2,
+  "332907532": 2,
+  "1483529846": 2,
+  "1483529848": 2,
+  "1023622274": 2,
+  "1346854765": 2,
+  "1346854766": 2
  },
  "unconfirmed": {
-  "494643150": "up to 21.1 degrees over 60 m, a little steep for blue; no resort rating tied to it"
+  "494643150": "up to 21.1 degrees over 60 m, a little steep for blue. By its place, on the far side of the drag lift Lom, it is the resort's blue number 4; the mark stays until a second reader has looked"
  },
- "way_ratings_note": "2026-12-24: Lom 494643150: steepest 60 m 21.1 degrees on our terrain, 1.1 over the limit for blue. Colour kept, as a guess."
+ "way_ratings_note": "The list has nine slopes: 1 Grič, 4 Lom, 5 Počivalo and 6 Brdo blue, 2 Dolina, 3 Lom, 7 Brdo and 9 Davča red, 8 Gozd black. There is no green: its legend calls blue easy. So Grič and the three short green links are blue. Matched by name and by place on the numbered map. 2026-12-24: Lom 494643150: steepest 60 m 21.1 degrees on our terrain.",
+ "changes": [
+  {
+   "run": "Grič",
+   "way": "477315113",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's typed list and map: number 1 Grič is blue, and the resort has no green",
+   "date": "2027-01-01",
+   "method": "by name and place"
+  },
+  {
+   "run": "Grič",
+   "way": "1346854763",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's typed list and map: number 1 Grič is blue, and the resort has no green",
+   "date": "2027-01-01",
+   "method": "by name and place"
+  },
+  {
+   "run": "",
+   "way": "477315697",
+   "from": 0,
+   "to": 1,
+   "source": "the resort has no green slope; its list and map have blue, red and black",
+   "date": "2027-01-01",
+   "method": "by place"
+  },
+  {
+   "run": "",
+   "way": "477315111",
+   "from": 0,
+   "to": 1,
+   "source": "the resort has no green slope; its list and map have blue, red and black",
+   "date": "2027-01-01",
+   "method": "by place"
+  },
+  {
+   "run": "",
+   "way": "477315115",
+   "from": 0,
+   "to": 1,
+   "source": "the resort has no green slope; its list and map have blue, red and black",
+   "date": "2027-01-01",
+   "method": "by place"
+  }
+ ],
+ "lifts_note": "2027-01-01: lifts compared with the same list and map: A Brdo, C Počivalo, D Grič, E Dolina, F and G Lom are ours. H, the four-seat chair Davča from the foot of Lom to the middle of Grič, is missing: row 2231."
 }

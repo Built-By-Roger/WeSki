@@ -47,7 +47,11 @@
  "way_tags": {
   "256884217": {"aerialway:detachable": "no"},
   "256884219": {"aerialway:detachable": "yes"},
-  "256884220": {"aerialway:detachable": "yes"}
+  "256884220": {"aerialway:detachable": "yes"},
+  "256884225": {"aerialway:occupancy": "3"}
  },
- "way_tags_note": "Valley Flyer (256884219) and E-Z Rider (256884220): 'High speed quad' in the key of the resort's trail map (www.alpinevalleyresort.com/trail-map/), and 'we have three high-speed quads' on its mountain information page, read 2026-12-26. The third is Super Glide (256884217): counted fast, it gives three green trips 89 m more above their level, so it keeps its present time until that is settled (row 1014 in tools/bulk/rebuild-queue.md)"
+ "way_tags_note": "Valley Flyer (256884219) and E-Z Rider (256884220): 'High speed quad' in the key of the resort's trail map (www.alpinevalleyresort.com/trail-map/), and 'we have three high-speed quads' on its mountain information page, read 2026-12-26. The third is Super Glide (256884217): counted fast, it gives three green trips 89 m more above their level, so it keeps its present time until that is settled (row 1014 in tools/bulk/rebuild-queue.md). Snowdrift (256884225) is a triple chair on the trail map, read 2027-01-01",
+ "way_names": {
+  "256884225": "Snowdrift"
+ }
 }
