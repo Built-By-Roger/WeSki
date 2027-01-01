@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { CAST, Friend, along, chain, length, lift, newGroup, part, router, run, startServer, wait } from './world.mjs';
-import { Gps, Hand, bridge, bridgePresses, deadline, devices, film, freshLink, install, keepNotes, say, settle, shot, simctl } from './mac.mjs';
+import { Gps, Hand, bridge, bridgePresses, calm, deadline, devices, film, freshLink, install, keepNotes, say, settle, shot, simctl } from './mac.mjs';
 
 const built = resolve(process.argv[2]), out = resolve(process.argv[3]);
 mkdirSync(out, { recursive: true });
@@ -13,6 +13,7 @@ deadline(78);
 const server = await startServer(), code = await newGroup(server.origin);
 say(`server up, group ${code}`);
 const d = await devices();
+calm();
 await settle(200); install(d, built); await settle(90);
 freshLink(); bridgePresses();
 

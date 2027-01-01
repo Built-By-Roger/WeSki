@@ -2,7 +2,7 @@
 import { execFileSync, spawn } from 'node:child_process';
 import { existsSync, mkdirSync, openSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { length, latLon, part, wait } from './world.mjs';
+import { along, length, latLon, part, wait } from './world.mjs';
 
 export const PHONE_APP = 'app.builtbyroger.skiwithme', WATCH_APP = `${PHONE_APP}.watchkitapp`;
 export const simctl = (...a) => execFileSync('xcrun', ['simctl', ...a], { encoding: 'utf8', maxBuffer: 1 << 28, timeout: 240000, killSignal: 'SIGKILL' });
@@ -39,6 +39,19 @@ export async function devices() {
   }
   say(simctl('list', 'pairs').split('\n').filter((l) => /, connected/.test(l)).join() || 'the pair is not connected');
   return { phone, watch };
+}
+
+/** Keeps two helpers of the simulators from eating most of the Mac: the log streamer, which spins until it is started anew,
+ *  and the push service, which looks for a network that is not there. Writes down now and then what else is busy. */
+export function calm() {
+  const sh = (cmd) => { try { return execFileSync('bash', ['-c', cmd], { encoding: 'utf8', timeout: 30000 }); } catch (e) { return String(e.stdout || ''); } };
+  say(`listening to logs: ${sh("ps -Ao pid,ppid,command | grep -i 'log stream\\|logarchive' | grep -v grep | cut -c1-160").trim() || 'nobody'}`);
+  let n = 0;
+  const go = () => {
+    sh("for p in $(ps -Ao pid,pcpu,comm | awk '$3 ~ /diagnosticd$/ && $2 > 8 {print $1}'); do sudo kill -9 $p; done; sudo pkill -STOP -x apsd");
+    if (n++ % 8 === 0) say(`busy: ${sh("top -l 2 -n 9 -s 1 -o cpu -stats command,cpu,mem | tail -10; top -l 1 -n 0 | grep -E 'CPU usage|PhysMem'").split('\n').slice(1).map((x) => x.trim().replace(/ +/g, ' ')).join(' | ')}`);
+  };
+  go(); setInterval(go, 7000).unref();
 }
 
 /** Waits until the Mac has caught up with everything a fresh simulator does after its start. */
@@ -109,19 +122,26 @@ export class Gps {
   idle() {
     clearInterval(this.still);
     let n = 0;
-    const move = () => { const [lat, lon] = latLon([this.at[0] + (n++ % 2 ? 3 : 0), this.at[1]]); spawn('xcrun', ['simctl', 'location', this.udid, 'set', `${lat.toFixed(7)},${lon.toFixed(7)}`]); };
-    move(); this.still = setInterval(move, 15000);
+    const move = () => this.put([this.at[0] + (n++ % 2 ? 3 : 0), this.at[1]]);
+    move(); this.still = setInterval(move, 8000);
   }
-  stop() { clearInterval(this.still); if (this.child && this.child.exitCode == null) this.child.kill('SIGINT'); this.child = null; }
-  /** Follow `pts` at `speed` m/s; resolves when the end is reached (the caller may also just wait less). */
+  stop() { clearInterval(this.still); }
+  /** Follow `pts` at `speed` m/s; resolves when the end is reached. Sets where it is once a second by the clock, so a slow
+   *  Mac leaves positions out and the pace stays right (simctl's own "location start" stopped sending after a few). */
   async follow(pts, speed) {
     this.stop();
-    const at = pts.map((p) => latLon(p).map((v) => v.toFixed(7)).join(','));
-    say(`gps: ${Math.round(length(pts))} m at ${speed} m/s`);
-    this.child = spawn('xcrun', ['simctl', 'location', this.udid, 'start', `--speed=${speed}`, '--interval=1', ...at], { stdio: 'inherit' });
-    this.at = pts.at(-1);
-    await wait((length(pts) / speed) * 1000);
+    const len = length(pts), t0 = Date.now();
+    say(`gps: ${Math.round(len)} m at ${speed} m/s`);
+    let busy = false, n = 0;
+    for (let d = 0; d < len;) {
+      d = Math.min(len, ((Date.now() - t0) / 1000) * speed);
+      const p = along(pts, d); this.at = [p.x, p.y];
+      if (!busy) { busy = true; n++; this.put(this.at).then(() => { busy = false; }); }
+      await wait(Math.min(1000, Math.max(50, ((len - d) / speed) * 1000)));
+    }
+    say(`gps: ${n} positions in ${Math.round((Date.now() - t0) / 1000)} s`);
   }
+  put(at) { const [lat, lon] = latLon(at); return new Promise((ok) => { const c = spawn('xcrun', ['simctl', 'location', this.udid, 'set', `${lat.toFixed(7)},${lon.toFixed(7)}`], { stdio: 'inherit' }); c.on('exit', ok); c.on('error', ok); }); }
   /** Ski down `pts`: speeds up, slows at the end, and comes to a stop. */
   async ski(pts, speed) {
     const len = length(pts);
