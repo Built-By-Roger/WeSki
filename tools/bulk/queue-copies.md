@@ -112,3 +112,26 @@ On every copy: 0 trips lost, 0 on harder ground, 0 more than 5 minutes longer, n
 - **Mammoth, end of Main Park (row 418), and two drag lifts at Arosa (row 771): not done.** Both wait for a better source from the resort.
 
 **Not checked:** the maps of Whistler, Alta and Le Grand Massif were not opened again. Nothing was tried on a real phone.
+
+## Six mountains from the open rows (2027-01-01)
+
+| Mountain | Live before | Copy | Rows | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- |
+| Nassfeld (`nassfeld-mokrine`) | f6db02cc313a | d1a79b94e574 (`-chk2`) | 16 | 6,160, 181 with less hard ground, 1 over 5 minutes longer |
+| Roccaraso (`roccaraso-rivisondoli`) | c149481fcbff | c2e34d2cc89c (`-chk`) | 14 | 6,160, nothing changed |
+| Planai & Hochwurzen (`planai-hochwurzen`) | fb578b287c2d | aa045aafe87e (`-chk3`) | 235, 1873 in part | 4,900, nothing changed |
+| Zao Onsen, Thredbo, Hochzillertal-Hochfügen | not changed | none | 20, 989, 749, 751 looked at | see below |
+
+On every copy: 0 trips lost, 0 on harder ground, no run lost; tests/resorts, tests/connections and tests/run-ends pass; the run and lift counts on the cards stay the same.
+
+- **Nassfeld:** Bobo-Skiweg Tressdorfer Alm (46) is blue for 1,412 m; the last 131 m, which are also the red link to Tressdorfer Alm, stay red. Steepest 30 m of the blue part: 19.5 degrees.
+  The longer trip (foot of the Sonnleitn chair to the top of the Schlanitzer Babylift, green skiers) has 646 m less red and takes 37 minutes instead of 28, with 324 m more on foot (135 m with v.1.3.0).
+- **Roccaraso:** Paradiso (64) is blue for its last 949 m, below the junction with 69 and 79; the 1,200 m above stay red. Steepest 30 m of the blue part: 14.4 degrees.
+- **Planai:** two short unnamed lines were a second drawing of the black Skiweg zur Jagerabfahrt and are hidden.
+- **Zao Onsen, row 20:** not done. The line has neither name nor number, and its place alone is not enough to make a run easier.
+- **Lifts that stay as they are** (rows 749, 751, 981, 989): with the directions of 2027-01-01 some trips would still get more ground above the level.
+- **Nassfeld, blue 52 (row 488):** the resort's list, its panorama and the photo of 2025 agree on where it runs. It is not drawn yet, because our heights are from before the forest was cut there and make it 33.5 degrees steep.
+
+**Sources read again on 2027-01-01, 14:02 UTC:** https://www.nassfeld.at/de/Winter-World/Sun-Ski-World/Skigebiet-Nassfeld/Pisten, https://www.nassfeld.at/media-archive/Nassfeld_Ski_Panorama_2025-26.png and https://roccaraso.net/wp-content/uploads/skimap_web-skipass-altosangro-2.jpg. An independent reader had read both runs the same way in December 2026.
+
+**Not checked:** no map of Planai, Zao Onsen, Thredbo or Hochzillertal was opened. Nothing was tried on a real phone.
