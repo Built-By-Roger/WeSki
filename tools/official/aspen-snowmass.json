@@ -173,6 +173,14 @@
    "source": "Aspen Snowmass grooming list for Snowmass (aspensnowmass.com/AspenSnowmass/GroomingReport/Feed?mountain=Snowmass, read 2026-12-22): advanced; Snowmass 2026-27 trail map (aspensnowmass.com, 2627snowmass-map-layeredfinalweb-1.pdf, made 2026-11-24), read at 900 dpi 2026-12-22: label on the plain black line from The Edge down to Turkey Trot, no symbol. Both resort sources agree; OpenStreetMap's expert was kept harder after an unclear one-look reading on 2026-11-23",
    "date": "2026-12-22",
    "method": "list+map"
+  },
+  {
+   "run": "Lunchline (Upper) (way 556749631, the 859 m from Max Park to the bend above Ullrhof)",
+   "from": 0,
+   "to": 1,
+   "source": "Snowmass 2026-27 trail map (aspensnowmass.com, 2627snowmass-map-layeredfinalweb-1.pdf), read at 700 dpi: the green Lunchline begins in a bend just above Ullrhof, below two blue lines that come down from Max Park and Sunnyside. The grooming list of 2027-01-01 has Lunchline (Upper) as beginner without saying where it begins; the harder level is kept above the bend",
+   "date": "2027-01-01",
+   "method": "eye"
   }
  ],
  "hide": {
@@ -193,5 +201,10 @@
    "kind": "not_on_map"
   }
  },
- "runs_note": "Upper Ladder, Glade One to Three, Waters, Weird Woods and Strawberry Patch added 2026-12-24 from the Hanging Valley inset of the resort's own 2026-27 map PDF: all drawn as expert lines (two diamonds on yellow and black). Hanging Valley Exit is the unnamed black line under them, kept as the way out. 2026-12-24: Elk Camp Meadows is the list's 'Elk Camp Meadows (Beginner)' under the Meadows chair; Bridges is printed in green on the map from the Base Village to the Assay Hill chair and is not on the list. The list's 'High Pass (Lower BD)' (expert) is the ridge from High Alpine toward the Hanging Valley headwall, shown as a hike."
+ "runs_note": "Upper Ladder, Glade One to Three, Waters, Weird Woods and Strawberry Patch added 2026-12-24 from the Hanging Valley inset of the resort's own 2026-27 map PDF: all drawn as expert lines (two diamonds on yellow and black). Hanging Valley Exit is the unnamed black line under them, kept as the way out. 2026-12-24: Elk Camp Meadows is the list's 'Elk Camp Meadows (Beginner)' under the Meadows chair; Bridges is printed in green on the map from the Base Village to the Assay Hill chair and is not on the list. The list's 'High Pass (Lower BD)' (expert) is the ridge from High Alpine toward the Hanging Valley headwall, shown as a hike.",
+ "way_ratings": {
+  "556749631": 1,
+  "20556749631": 0
+ },
+ "way_ratings_note": "2027-01-01: way 556749631 is cut where the blue run to Monkshood leaves it (config split_ways). Above the cut 859 m, blue; below it 94 m, green. Snowmass 2026-27 trail map (aspensnowmass.com, 2627snowmass-map-layeredfinalweb-1.pdf), read at 700 dpi: the green Lunchline begins in a bend just above Ullrhof, below two blue lines that come down from Max Park and Sunnyside. The grooming list of 2027-01-01 has Lunchline (Upper) as beginner without saying where it begins; the harder level is kept above the bend"
 }

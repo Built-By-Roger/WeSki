@@ -141,6 +141,7 @@ document for that subject, and dated notes in the log. Where a note and the code
 | Config keys, missing or doubled runs, joins, what is hidden | `docs/MAP_CONFIG.md` |
 | A run drawn beside its real line, or climbing | `docs/LINE_ACCURACY.md` |
 | Check a map against the resort's own data, confidence per run | "Checking a map against the resort's own data" in `docs/LINE_ACCURACY.md` |
+| Which maps outside Europe were read for runs in two colours, and the result | `docs/TWO_COLOUR_CHECK_WORLD.md` |
 | Keeping maps current: freshness records, the re-check queue, change detectors, the check runner | `docs/MAP_FRESHNESS.md` |
 | Lifts and runs hidden for one winter only, to bring back next autumn | `docs/CLOSED_THIS_WINTER.md` |
 | Zones, uphill rules, code layout | `docs/MAPS.md` |

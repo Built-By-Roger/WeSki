@@ -11,6 +11,14 @@ describe("tools/dev/robots.mjs: may we read this site?", () => {
     for (const name of ["ClaudeBot", "Claude-Web", "anthropic-ai", "CLAUDEBOT"])
       expect(judge(200, `${long}User-agent: ${name}\r\nDisallow: /`)).toMatchObject({ ok: false, verdict: expect.stringContaining(name) });
   });
+  it("goes on when it names us only to allow us", () => {
+    const poley = "User-agent: *\nAllow: /\nDisallow: /api/logs/\n\nUser-agent: GPTBot\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: anthropic-ai\nAllow: /\n";
+    expect(judge(200, poley)).toMatchObject({ ok: true, verdict: expect.stringContaining("allow us") });
+    expect(judge(200, "User-agent: ClaudeBot\nDisallow:\n").ok).toBe(true);
+    expect(judge(200, "User-agent: ClaudeBot\nUser-agent: GPTBot\nDisallow: /\n").ok).toBe(false);
+    expect(judge(200, "User-agent: GPTBot\nUser-agent: ClaudeBot\nAllow: /\nDisallow: /wp-admin/\n").ok).toBe(false);
+    expect(judge(200, "User-agent: *\nDisallow:\n# no Claude, please\n").ok).toBe(false);
+  });
   it("stops when robots.txt could not be read", () => {
     for (const status of [0, 403, 429, 500, 503]) expect(judge(status, "").ok).toBe(false);
     expect(judge(200, "<!DOCTYPE html><title>Checking your browser</title>").ok).toBe(false);

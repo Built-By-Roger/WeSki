@@ -67,7 +67,7 @@
   [
    "Lightning Ridge (top)",
    "trail:James Face",
-   "hike"
+   "hike gate"
   ],
   [
    "Village Quad (base)",
@@ -109,9 +109,14 @@
    [-111.739492, 41.372678],
    "Lay of the Land",
    ""
+  ],
+  "1385659526": [
+   [-111.747849, 41.380025],
+   "Rod's Run",
+   ""
   ]
  },
- "split_ways_note": "Wonderland (way 1132346824) runs from the top of Mary's along the ridge, past the tops of Yin, Yang and Bluebell, then down Mary's Bowl. The ridge part is the top of Lay of the Land on the 2026 trail map (public); the Mary's Bowl part is member terrain and hidden (official json 'hide').",
+ "split_ways_note": "2027-01-01: the first 198 m of way 1385659526 (Sanctuary) from Cat Walk are Rod's Run, dashed blue on the 2026-27 trail map; Sanctuary's own black line starts below the fork. Wonderland (way 1132346824) runs from the top of Mary's along the ridge, past the tops of Yin, Yang and Bluebell, then down Mary's Bowl. The ridge part is the top of Lay of the Land on the 2026 trail map (public); the Mary's Bowl part is member terrain and hidden (official json 'hide').",
  "way_names": {
   "771502679": "Lower Sanctuary",
   "1385465338": "Dead Horse Point"

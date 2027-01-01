@@ -1,5 +1,6 @@
 {
  "source": "Two resort sources, 2026-12-22: (1) the resort's own 2026 winter map (media.whakapapa.com/Whakapapa_Winter_Map_2026_d17a081a1a.pdf, made 2026-06-09, linked from whakapapa.com/winter), symbols beside each label read by eye from 400 dpi crops on 2026-12-22; (2) the resort's own snow report list (whakapapa.com/report, the run list with a typed difficulty per run, embedded in the page; read 2026-12-22, off-season: the 2026 winter ended at Labour Weekend, 25 October 2026, so every run status is blank or Inactive). Earlier reading (2026-12-15) was a skimap.org copy of an older resort piste map. The 2026 map and the list agree on 43 runs; where they disagree the harder rating is kept (see changes and disagree_note).",
+ "source_note": "The address of the map (media.whakapapa.com) is closed to us since 2027-01-01: its robots.txt answers 403. The ratings stay as read on 2026-12-22; do not fetch the map again.",
  "fetched": "2026-12-22",
  "runs": {
   "3rd Waterfall": 2,

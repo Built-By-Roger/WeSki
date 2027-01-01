@@ -18,7 +18,7 @@ import { MotionLock } from './motionlock.js';
 import { TEST_TOOLS, savedTestMode, savedSimFree, savedFullLandscape } from './testtools.js';
 import { esc, hexColor, groupCode } from './safetext.js';
 import { avatarSvg } from './riderpic.js';
-import { stepColor, stepLevel, overWarning, wayOnWarning, noWayOnWarning, walkNote } from './routesteps.js';
+import { stepColor, stepLevel, overWarning, wayOnWarning, noWayOnWarning, walkNote, downNote, steepWalkWarning, hikeWarning, hikeText, gateNote, stepClimb, onFoot, footText } from './routesteps.js';
 import { pocketOffered, removePocket } from './pocket.js';
 import { inPhoneApp } from './platform.js';
 import { createDayVideo, dayPath } from './dayvideo.js';
@@ -62,7 +62,7 @@ import { Clouds } from './clouds.js';
 import { runCard, runRating, ratingNotes, pinPieces } from './runcard.js';
 import { dragPanel, dragStops } from './drag.js';
 import { parseLook, lookString, shownLook, hasFun, isBasic, SKIN, HAIR_COLORS, LENS, HAT_COLORS, PANTS, GEAR, HEADS, HAIRS, OUTFITS, TOPPERS, EYES, BACKS } from './look.js';
-import { t, getLang, setLang, initialLang, watchPage, onLangChange, LANGS } from './i18n.js';
+import { t, nameText, getLang, setLang, initialLang, watchPage, onLangChange, LANGS } from './i18n.js';
 import { localizePlaces } from './mountainnames.js';
 import { watchUpdates } from './update.js';
 import { placeTr } from './placenames.js';
@@ -1386,6 +1386,7 @@ onLangChange((lang) => {
     const card = $('#resort-card');
     if (card && !card.classList.contains('hidden') && placeById(card.dataset.id)) card.innerHTML = resortCard(placeById(card.dataset.id));
   }
+  if (S.nav?.route) recalcNav(true);   // its warnings are written in the skier's language when the route is worked out
   if (!$('#sheet').classList.contains('hidden')) renderSheet();
   if (S.map) { renderChrome(); S.map.overlayDirty = true; }
 });
@@ -2382,7 +2383,7 @@ function navDest() {
 function wayOnFor(dest) {
   const nav = S.nav, p = dest.place;
   if (!p) return null;
-  const key = [p.node ?? `${Math.round(p.x / 25)},${Math.round(p.y / 25)}`, S.maxDiff, [...(routeClosed() || [])].sort().join(' '), S.uphill, S.unofficial].join('|');
+  const key = [p.node ?? `${Math.round(p.x / 25)},${Math.round(p.y / 25)}`, S.maxDiff, [...(routeClosed() || [])].sort().join(' '), S.uphill, S.unofficial, getLang()].join('|');
   if (nav.wayOnKey !== key) {
     nav.wayOnKey = key;
     const { maxDiff, closed, tol, unofficial } = routeOpts(), o = { maxDiff, closed, tol, unofficial }, w = S.router.wayOn(p, o);
@@ -2399,7 +2400,7 @@ function recalcNav(force = false) {
   if (!force && now - nav.lastCalc < 1500) return;
   nav.lastCalc = now;
   const dest = navDest();
-  nav.problem = null; nav.warn = null; nav.over = null; nav.wayOn = null;
+  nav.problem = null; nav.warn = null; nav.over = null; nav.wayOn = null; nav.steepWalk = null; nav.hike = null;
   if (!dest || dest.gone) { nav.problem = { title: `${dest?.name || 'That place'} is no longer available`, text: dest?.gone ? 'They left the group.' : '' }; nav.route = null; }
   else {
     nav.name = dest.name;
@@ -2418,6 +2419,8 @@ function recalcNav(force = false) {
         nav.route = r;
         nav.over = overWarning(S.resort, r, S.maxDiff, fmtDist);
         nav.wayOn = wayOnFor(dest);
+        nav.steepWalk = steepWalkWarning(r, fmtDist);
+        nav.hike = hikeWarning(r, fmtDist, fmtVert);
         recordRoute(dest.name, r);
         const left = Math.hypot(S.me.x - dest.x, S.me.y - dest.y);
         nav.arrived = left < 30;
@@ -2483,7 +2486,7 @@ async function switchVoice(on) {
 function speakNav() {
   const nav = S.nav;
   if (!nav || !nav.route) return;
-  if (voiceOn()) for (const line of guide.update(nav, S.me?.speed || 0)) speaker.say(line, nav.fresh);
+  if (voiceOn()) speaker.sayAll(guide.update(nav, S.me?.speed || 0), nav.fresh);
   if (window.SkiWithMeWatch?.active) {
     const cue = turnCues.update(nav, S.me?.speed || 0);
     if (cue && cue.id !== S.lastCue) {   // a tap is due: ask for it at once, and show the new step
@@ -2785,12 +2788,19 @@ function renderChrome() {
     : `<button class="voice" data-act="voice" aria-label="${esc(t('Spoken directions, part of the SkiWithMe Pass'))}">🔇 ${t('Voice')}${passBadge()}</button>`);
   let html = `<div class="row"><div class="to">To ${esc(nav.name || nav.target.name || 'destination')}</div>${voiceButton()}<button class="end" data-act="end-nav">End</button></div>`;
   if (r) {
-    html += `<div class="meta">${nav.arrived ? "You've arrived" : `${fmtDur(r.time)} · ${fmtDist(r.dist)} · ↓${fmtVert(r.vertDown)} ↑${fmtVert(r.vertUp)}${r.climb >= 1 ? ` · ${fmtVert(r.climb)} on foot` : ''}`}</div>`;
+    const foot = onFoot(r);
+    html += `<div class="meta">${nav.arrived ? "You've arrived" : `${fmtDur(r.time)} · ${fmtDist(r.dist)} · ↓${fmtVert(r.vertDown)} ↑${fmtVert(r.vertUp)}${foot ? ` · <span translate="no">${esc(footText(foot, fmtDist, fmtVert))}</span>` : ''}`}</div>`;
     const s = r.steps[0];
-    if (s && !nav.arrived) html += `<div class="next">${stepIcon(s)}<span>${r.steps[1] ? t('{0}, then {1}', stepText(s), stepText(r.steps[1], true)) : stepText(s)}</span></div>`;
+    if (s && !nav.arrived) html += `<div class="next">${stepIcon(s)}<span translate="no">${r.steps[1] ? t('{0}, then {1}', stepText(s), stepText(r.steps[1], true)) : stepText(s)}</span></div>`;
+    const down = nav.arrived ? '' : downNote(s) || downNote(r.steps[1]);
+    if (down) html += `<div class="warnbox" translate="no">${esc(down)}</div>`;
   }
-  if (nav.over && r) html += `<div class="warnbox over"><b>⚠ ${esc(nav.over.title)}</b>${esc(nav.over.text)}</div>`;
-  if (nav.wayOn && r) html += `<div class="warnbox over"><b>⚠ ${esc(nav.wayOn.title)}</b>${esc(nav.wayOn.text)}</div>`;
+  if (nav.over && r) html += `<div class="warnbox over" translate="no"><b>⚠ ${esc(nav.over.title)}</b>${esc(nav.over.text)}</div>`;
+  if (nav.steepWalk && r && !nav.arrived) html += `<div class="warnbox over" translate="no"><b>⚠ ${esc(nav.steepWalk.title)}</b>${esc(nav.steepWalk.text)}</div>`;
+  const gate = nav.hike || nav.arrived ? '' : gateNote(r?.steps.find((s) => s.gate));   // a hike's box names the gate itself
+  if (gate) html += `<div class="warnbox" translate="no">${esc(gate)}</div>`;
+  if (nav.hike && r && !nav.arrived) html += `<div class="warnbox over" translate="no"><b>⚠ ${esc(nav.hike.title)}</b>${esc(nav.hike.text)}</div>`;
+  if (nav.wayOn && r) html += `<div class="warnbox over" translate="no"><b>⚠ ${esc(nav.wayOn.title)}</b>${esc(nav.wayOn.text)}</div>`;
   if (w) html += box(w);
   if (p) html += box(p);
   html += '<div class="btns">';
@@ -2810,19 +2820,22 @@ function renderChrome() {
 }
 
 function stepIcon(s) {
-  return `<span class="ico step-ico" style="background:${s.kind === 'ski' ? runColor(S.resort, s) : stepColor(s.kind)};width:26px;height:26px;border-radius:8px;display:inline-grid;place-items:center;color:#fff;font-weight:800;flex:none">${s.kind === 'ski' ? runSym(S.resort, s)[0] : s.kind === 'lift' ? '↑' : s.kind === 'up' ? '⇡' : s.kind === 'cross' || s.kind === 'join' ? '⇢' : 'W'}</span>`;
+  return `<span class="ico step-ico" style="background:${s.kind === 'ski' ? runColor(S.resort, s) : stepColor(s.kind)};width:26px;height:26px;border-radius:8px;display:inline-grid;place-items:center;color:#fff;font-weight:800;flex:none">${s.kind === 'ski' ? runSym(S.resort, s)[0] : s.kind === 'lift' ? (s.down ? '↓' : '↑') : s.kind === 'up' ? '⇡' : s.kind === 'cross' || s.kind === 'join' ? '⇢' : 'W'}</span>`;
 }
+/** A step in the skier's language: put it on the page in an element with translate="no", so a run called "Summit …" keeps
+ *  its name. */
 function stepText(s, lower) {
-  const d = fmtDist(s.dist);
-  const x = s.kind === 'ski' ? t('Ski {0}', s.name) : s.kind === 'lift' ? getOff(s, t('Ride {0}', s.name))
-    : s.kind === 'up' ? (s.grade <= 0 ? (s.name ? t('Skate back {0} along {1}', d, s.name) : t('Skate back {0}', d))
-      : s.grade === 1 ? (s.name ? t('Climb back {0} on {1}', d, s.name) : t('Climb back {0}', d))
-        : (s.name ? t('Sidestep back up {0} on {1}', d, s.name) : t('Sidestep back up {0}', d)))
-    : s.kind === 'cross' ? (s.to ? t('Cut across {0} to {1}', d, s.to) : t('Cut across {0}', d))
+  const d = fmtDist(s.dist), name = nameText(s.name), to = nameText(s.to);
+  const x = s.kind === 'ski' ? t('Ski {0}', name) : s.kind === 'lift' ? getOff(s, t('Ride {0}', name))
+    : s.kind === 'up' ? (s.grade <= 0 ? (name ? t('Skate back {0} along {1}', d, name) : t('Skate back {0}', d))
+      : s.grade === 1 ? (name ? t('Climb back {0} on {1}', d, name) : t('Climb back {0}', d))
+        : (name ? t('Sidestep back up {0} on {1}', d, name) : t('Sidestep back up {0}', d)))
+    : s.kind === 'cross' ? (to ? t('Cut across {0} to {1}', d, to) : t('Cut across {0}', d))
+    : s.kind === 'walk' && s.hike ? hikeText(s, fmtDist, fmtVert)
     : s.kind === 'walk' ? t('Walk {0}', d)
     : s.kind === 'join' ? t('Link {0} off the marked runs', d)
-    : s.kind === 'offwalk' ? (s.to ? t('Walk {0} off the trail to {1}', d, s.to) : t('Walk {0} off the trail to the finish', d)) : t('Continue {0}', d);
-  return esc(lower && getLang() !== 'de' ? x[0].toLowerCase() + x.slice(1) : x);
+    : s.kind === 'offwalk' ? (to ? t('Walk {0} off the trail to {1}', d, to) : t('Walk {0} off the trail to the finish', d)) : t('Continue {0}', d);
+  return esc(lower && getLang() !== 'de' && !x.startsWith(name || to) ? x[0].toLowerCase() + x.slice(1) : x);
 }
 
 // ---------- sheets
@@ -3307,7 +3320,7 @@ async function answerSkiDayFeedback(id, send) {
 }
 
 function routeRow(r, id, i) {
-  return `<button class="list-item" data-act="show-route" data-id="${esc(id)}" data-i="${i}"><div class="grow"><div class="t">To ${esc(r.to)} · ${fmtDate(r.t)} ${fmtClock(r.t)}</div><div class="s">${fmtDur(r.time)} · ${fmtDist(r.dist)} · ${r.steps.filter((x) => x.name).map((x) => esc(x.name)).slice(0, 4).join(' → ')}</div></div><span class="chev">›</span></button>`;
+  return `<button class="list-item" data-act="show-route" data-id="${esc(id)}" data-i="${i}"><div class="grow"><div class="t">To ${esc(r.to)} · ${fmtDate(r.t)} ${fmtClock(r.t)}</div><div class="s">${fmtDur(r.time)} · ${fmtDist(r.dist)} · ${r.steps.filter((x) => x.name).map((x) => esc(nameText(x.name))).slice(0, 4).join(' → ')}</div></div><span class="chev">›</span></button>`;
 }
 
 function sheetMore() {
@@ -4019,7 +4032,7 @@ function memberSafety(f) {
 function sheetSteps() {
   const r = S.nav?.route;
   if (!r) return ['Directions', '<p class="sub">No route.</p>', true];
-  return [`To ${S.nav.name}`, `<p class="sub">${fmtDur(r.time)} · ${fmtDist(r.dist)} · your limit: ${levelName(S.resort, S.maxDiff)}</p>${S.nav.over ? `<div class="card bad"><b>⚠ ${esc(S.nav.over.title)}</b><br>${esc(S.nav.over.text)}</div>` : ''}${S.nav.wayOn ? `<div class="card bad"><b>⚠ ${esc(S.nav.wayOn.title)}</b><br>${esc(S.nav.wayOn.text)}</div>` : ''}<div class="card">${r.steps.map((s) => `<div class="step">${stepIcon(s)}<div><b>${stepText(s)}</b><div class="sub">${fmtDist(s.dist)} · ${fmtDur(s.time)}${s.kind === 'ski' ? ` · ${esc(stepLevel(S.resort, s))}` : ''}${s.climb >= 1 ? ` · ${fmtVert(s.climb)} climb` : ''}${s.grade >= 0 ? ` · ${GRADE_NAMES[s.grade]}` : s.kind === 'cross' ? ' · level or downhill' : s.kind === 'offwalk' ? ' · on foot, off the trails' : ''}${s.over ? ' · <b class="danger-ink">⚠ above your limit</b>' : ''}${steepNote(s)}${liftNote(s)}</div></div></div>`).join('')}</div><p class="note">Routes use mapped trails, lifts and walking links, plus short climbs and cut-acrosses allowed by your uphill tolerance (${TOLERANCE[S.uphill].label}, set in More). A cut-across is judged from the terrain only: the app cannot see trees, ropes or signs, so look before you go. Times are estimates.</p>`];
+  return [`To ${S.nav.name}`, `<p class="sub">${fmtDur(r.time)} · ${fmtDist(r.dist)} · your limit: ${levelName(S.resort, S.maxDiff)}</p>${S.nav.over ? `<div class="card bad" translate="no"><b>⚠ ${esc(S.nav.over.title)}</b><br>${esc(S.nav.over.text)}</div>` : ''}${S.nav.steepWalk ? `<div class="card bad" translate="no"><b>⚠ ${esc(S.nav.steepWalk.title)}</b><br>${esc(S.nav.steepWalk.text)}</div>` : ''}${S.nav.hike ? `<div class="card bad" translate="no"><b>⚠ ${esc(S.nav.hike.title)}</b><br>${esc(S.nav.hike.text)}</div>` : ''}${S.nav.wayOn ? `<div class="card bad" translate="no"><b>⚠ ${esc(S.nav.wayOn.title)}</b><br>${esc(S.nav.wayOn.text)}</div>` : ''}<div class="card">${r.steps.map((s) => `<div class="step">${stepIcon(s)}<div><b translate="no">${stepText(s)}</b><div class="sub">${fmtDist(s.dist)} · ${fmtDur(s.time)}${s.kind === 'ski' ? ` · ${esc(stepLevel(S.resort, s))}` : ''}${stepClimb(s) >= 1 ? ` · ${fmtVert(stepClimb(s))} climb` : ''}${s.grade >= 0 ? ` · ${GRADE_NAMES[s.grade]}` : s.kind === 'cross' ? ' · level or downhill' : s.kind === 'offwalk' ? ' · on foot, off the trails' : ''}${s.over ? ' · <b class="danger-ink">⚠ above your limit</b>' : ''}${steepNote(s)}${liftNote(s)}</div>${s.ask ? `<div class="sub" translate="no">${esc(downNote(s))}</div>` : ''}${s.gate ? `<div class="sub" translate="no">${esc(gateNote(s))}</div>` : ''}</div></div>`).join('')}</div><p class="note">Routes use mapped trails, lifts and walking links, plus short climbs and cut-acrosses allowed by your uphill tolerance (${TOLERANCE[S.uphill].label}, set in More). A cut-across is judged from the terrain only: the app cannot see trees, ropes or signs, so look before you go. Times are estimates.</p>`];
 }
 
 // ---------- weather

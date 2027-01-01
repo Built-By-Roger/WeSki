@@ -40,5 +40,18 @@
  ],
  "isolated_notes": {
   "Parkliften": "rule: not joined to the rest of the lifts on the map"
+ },
+ "split_ways": {
+  "260297662": [
+   [
+    12.555503,
+    62.553849
+   ],
+   "Knölpisten",
+   "Novan"
+  ]
+ },
+ "way_names": {
+  "260297663": "Lillparken"
  }
 }

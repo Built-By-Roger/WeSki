@@ -51,5 +51,6 @@
   "98515388": "4",
   "30246910": "1"
  },
- "way_names_note": "the numbers on the resort's winter folder 2026/27 (www.golm.at, golm-winter.pdf, page 2, read 2026-12-26); two readings, the second blind, agree"
+ "way_names_note": "the numbers on the resort's winter folder 2026/27 (www.golm.at, golm-winter.pdf, page 2, read 2026-12-26); two readings, the second blind, agree",
+ "rebuild_note": "2027-01-01: the practice drag lift Innerbach (256100318) was put on its masts by hand on the built map, from the photo of basemap.at of 2025: four masts stand in one line with the base building. Base from about 22 m west to the building, 216 m long instead of 222 m. The lines come from OpenStreetMap, so a rebuild needs this again unless OpenStreetMap has moved the lift"
 }
