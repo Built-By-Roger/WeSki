@@ -58,7 +58,7 @@ export async function startServer(port = 8787) {
   const child = spawn('npx', ['wrangler', 'dev', '--config', join(tmp, 'wrangler.json'), '--local', '--ip', '127.0.0.1', '--port', String(port), '--persist-to', join(tmp, 'state')], { stdio: ['ignore', log, log], detached: true, env });
   const stop = () => { try { process.kill(-child.pid); } catch { /* gone */ } };
   process.on('exit', stop);
-  for (let i = 0; i < 120; i++) { try { if ((await fetch(`http://127.0.0.1:${port}/api/config`)).ok) return { stop, origin: `http://127.0.0.1:${port}` }; } catch { /* not up */ } await wait(500); }
+  for (let i = 0; i < 120; i++) { try { if ((await fetch(`http://127.0.0.1:${port}/api/config`, { signal: AbortSignal.timeout(4000) })).ok) return { stop, origin: `http://127.0.0.1:${port}` }; } catch { /* not up */ } await wait(500); }
   throw new Error('the group server did not start');
 }
 export async function newGroup(origin) {

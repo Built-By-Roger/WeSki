@@ -44,6 +44,7 @@ jobs:
           command -v xcodegen >/dev/null || HOMEBREW_NO_AUTO_UPDATE=1 brew install -q xcodegen
           (cd tools/watch-video/uitest && xcodegen generate)
           set -o pipefail
+          node tools/embed.mjs --none
           sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize
           export SERVER_LOG="$RUNNER_TEMP/out/server.log"
           mkdir -p "$RUNNER_TEMP/out"
