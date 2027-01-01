@@ -1,16 +1,40 @@
 {
- "source": "Black River Basin trail map 2025",
- "fetched": "2026-12-14",
+ "source": "the resort's mountain report (www.snowriver.com/mountain-info/mountain-report: Beginner, Intermediate, Advanced, Expert) and its Black River Basin trail map (2025), read 2026-12-26",
+ "fetched": "2026-12-26",
  "runs": {
-  "Log Jam": 2,
-  "Lower Spillway": 2,
+  "Lost Tarn": 0,
+  "Maiden Voyage": 0,
+  "Tintalle Turnout": 0,
+  "Oxbow": 1,
   "River Drive": 1,
-  "Whitesides Crossing": 1
+  "River Guide": 1,
+  "Brookeside": 1,
+  "Powder Pank": 1,
+  "Upper Spillway": 1,
+  "Whitesides Crossing": 1,
+  "Nautical Mile": 2,
+  "Portside": 2,
+  "Sailor's Delight": 2,
+  "Starboard": 2,
+  "Draw Stroke": 2,
+  "Log Jam": 2,
+  "Yooperlite": 2,
+  "Lower Spillway": 3,
+  "Treasure Trove": 0,
+  "Cool Runnings": 1,
+  "Blimey Bluff": 2,
+  "Red Night": 2,
+  "Boomer's Hideout": 2,
+  "Glader's Gulch": 3,
+  "Microburst": 3,
+  "Paddle Shaft": 3
  },
  "blue_black": [],
  "way_ratings": {
   "1193263380": 2,
-  "1193263381": 2
+  "1193263381": 2,
+  "1193263379": 2,
+  "1283812550": 2
  },
  "changes": [
   {
@@ -30,7 +54,28 @@
    "source": "the resort's 2025 trail map (www.snowriver.com), read 2026-12-24",
    "date": "2026-12-24",
    "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
+  },
+  {
+   "run": "River Guide",
+   "way": "1193263377",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's mountain report (Intermediate) and trail map (blue)",
+   "date": "2026-12-26",
+   "method": "by place on the map, two readers (the second without knowing our colour); called Gig Trail here before"
+  },
+  {
+   "run": "Lower Spillway",
+   "way": "1193263390",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's mountain report (Expert)",
+   "date": "2026-12-26",
+   "method": "by name; the trail map has a single black diamond, the harder of the two is kept"
   }
  ],
- "way_ratings_note": "The names on our map are older than the resort's current ones. 1193263380 (Family X Cross here) is Nautical Mile, black; only its first bend at the lift top is the start of River Drive, blue. 1193263381 (Shanty Girl here) is Sailors' Delight, black, beside the Ascender lift; the lower part is not drawn. For the next rebuild: 1193263379 (Oxbow, black here) is Ox Bow, blue on the resort's map; kept black until then, the harder."
+ "way_ratings_note": "1193263380 (Nautical Mile): black; only its first bend at the lift top is the start of River Drive, blue. 1193263381 (Sailor's Delight): the lower part is not drawn. Kept harder than the resort's list (blue there): 1193263379, the upper part of Oxbow, and 1283812550, Upper Spillway, black here. Powder Pank is green on the trail map and Intermediate in the report: blue. Privateer is a park without a level: blue stays.",
+ "not_runs": {
+  "Privateer": "terrain park, no level on the map or in the report"
+ }
 }

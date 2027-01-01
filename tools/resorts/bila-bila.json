@@ -41,5 +41,16 @@
  "isolated_notes": {
   "Miki": "rule: not joined to the rest of the lifts on the map",
   "Zalomený": "rule: not joined to the rest of the lifts on the map"
+ },
+ "split_ways_note": "309933299: below the join with Zelená the resort draws only the red line of 2 Zelená down to the chairlift; two readings, the second blind, agree",
+ "split_ways": {
+  "309933299": [
+   [
+    18.456428,
+    49.441024
+   ],
+   "Modrá",
+   "Zelená"
+  ]
  }
 }

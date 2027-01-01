@@ -1,6 +1,6 @@
 {
- "source": "Schilthornbahn's own 2026-27 piste map with its numbered piste list and colour badges (schilthorn.ch/cmsfiles/posts/documents/schilthorn_pistenplan_legende.pdf, Oct 2026), read by hand from an enlarged render and the badge colours sampled, 2026-12-22",
- "fetched": "2026-12-22",
+ "source": "Schilthornbahn's own 2026-27 piste map with its numbered piste list and colour badges (schilthorn.ch/cmsfiles/posts/documents/schilthorn_pistenplan_legende.pdf, made 2026-10-07), read again part by part 2026-12-25",
+ "fetched": "2026-12-25",
  "runs": {
   "1 Winteregg – Oberberg": 2,
   "2 Dreistern": 1,
@@ -81,13 +81,74 @@
    "source": "Schilthorn 2026-27 piste map: 27a Abfahrtsroute Gimmelwald (yellow downhill route), drawn from Gimmeln down to Gimmelwald; 27 Abfahrtsroute Schiltgrat - Gimmeln is also a yellow route",
    "date": "2026-12-22",
    "method": "harder class from the resort's own map; one read is enough for a harder change"
+  },
+  {
+   "run": "Abfahrtsroute Schiltgrat - Gimmeln",
+   "from": 2,
+   "to": 4,
+   "way": "40208114584",
+   "source": "Schilthornbahn's 2026-27 piste map (schilthorn.ch/cmsfiles/posts/documents/schilthorn_pistenplan_legende.pdf)",
+   "date": "2026-12-25",
+   "method": "the resort draws ski route 27 (orange) here; harder, one read is enough",
+   "first_read_by": "AI reader (checking session)",
+   "second_read": {
+    "by": "a second AI reader (given only the picture)",
+    "date": "2026-12-25",
+    "result": "27, orange ski route (about 90% sure)"
+   }
+  },
+  {
+   "run": "Abfahrtsroute Schiltgrat - Gimmeln",
+   "from": 2,
+   "to": 4,
+   "way": "566822760",
+   "source": "Schilthornbahn's 2026-27 piste map (schilthorn.ch/cmsfiles/posts/documents/schilthorn_pistenplan_legende.pdf)",
+   "date": "2026-12-25",
+   "method": "the resort draws ski route 27 (orange) here; harder, one read is enough",
+   "first_read_by": "AI reader (checking session)",
+   "second_read": {
+    "by": "a second AI reader (given only the picture)",
+    "date": "2026-12-25",
+    "result": "27, orange ski route (about 90% sure)"
+   }
+  },
+  {
+   "run": "Palace-Run (Allmendhubel to the junction with 16)",
+   "from": 1,
+   "to": 2,
+   "way": "208096188",
+   "source": "Schilthornbahn's 2026-27 piste map (schilthorn.ch/cmsfiles/posts/documents/schilthorn_pistenplan_legende.pdf)",
+   "date": "2026-12-25",
+   "method": "the resort draws red 5 from the top of the Allmiboden chair; harder, one read is enough"
+  },
+  {
+   "run": "Palace-Run (Allmendhubel to the junction with 16)",
+   "from": 1,
+   "to": 2,
+   "way": "208096181",
+   "source": "Schilthornbahn's 2026-27 piste map (schilthorn.ch/cmsfiles/posts/documents/schilthorn_pistenplan_legende.pdf)",
+   "date": "2026-12-25",
+   "method": "the resort draws red 5 from the top of the Allmiboden chair; harder, one read is enough"
   }
  ],
  "runs_note": "The 2026-27 map renumbers some pistes against the earlier read: Riggli is 8 and 8a (was 13b), Fis is 17 (was 15b), Finel is 25 (was 23b), the black 9 is named Direttissima (was Buckelpiste); every colour is unchanged except 27, now a yellow downhill route (Abfahrtsroute), shown as ski route. OpenStreetMap's bare-number pistes (8, 17, 15 and others) take the colour of the number. 'Schilt Apollo' in OpenStreetMap is the map's «Apollo» sledge run Schiltgrat - Gimmeln and 'Variante Inferno' the dashed Inferno race course; neither is a listed piste, they stay marked as not listed (a hide needs a second source). Earlier names: 1 Winteregg - Oberberg, 10 Schilthorn Abfahrt, 11 Birg - Engetal, 12 Bond, 13 Stellifluh, 13b Riggli, 14 Muttleren, 15 Bietenhorn, 15b FIS, 16 Kanonenrohr - Mürren, 2 Dreistern, 20 Hindenburg, 21 Kandahar, 22 Suppen / Rad, 23 Gimmel, 23b Finel, 24 Gimmeln, 26 Wintertal, 27 Gimmeln - Gimmelwald, 3 Winteregg - Lauterbrunnen, 4 Maulerhubel, 5 Allmendhubel - Mürren (Palacerun), 6 Allmendhubel - Mürren (Bob-Run), 7 Allmi, 9 Buckelpiste",
  "way_ratings": {
-  "373695816": 2
+  "373695816": 2,
+  "40208114584": 4,
+  "566822760": 4,
+  "208096188": 2,
+  "208096181": 2
  },
  "unconfirmed": {
   "208096178": "not a piste on the 2026-27 map's list; it lies on the dashed Inferno race course, no level given (read 2026-12-24)"
+ },
+ "hide": {
+  "Apollo": {
+   "reason": "the Apollo sledge run (no. 41, purple, with the winter footpath) from run 24 down to ski route 27: not a ski run on the resort's map, not in its piste list; 24 and 23 serve the same lifts",
+   "sources": [
+    "Schilthornbahn's 2026-27 piste map (schilthorn.ch/cmsfiles/posts/documents/schilthorn_pistenplan_legende.pdf), read 2026-12-25; a second AI reader, given only the picture, finds no ski line on it",
+    "https://schilthorn.ch/47/de/Schlittelsafari: 'Apollo Run', a sledge run from the top of the Schiltgrat chair, read 2026-12-25"
+   ]
+  }
  }
 }

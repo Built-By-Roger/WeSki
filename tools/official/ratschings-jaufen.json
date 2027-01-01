@@ -29,26 +29,14 @@
  "source": "the resort's typed slope list (www.ratschings-jaufen.it/de/bergbahnen/live/pisten-liftanlagen.html, read 2026-12-22): every slope with leicht (blue), mittel (red) or schwer (black); checked against the resort's piste map 2026-27 (PDF on the same page, made 2026-10-19), which has numbers and colours. The two agree.",
  "fetched": "2026-12-22",
  "scheme": "colour",
- "map_names": {
-  "12 Enzian II": "Enzian II",
-  "16 Saxner II": "Saxner II",
-  "Aberhamwiese": "Abrahamwiese I",
-  "Kalcher Alm I": "Kalcheralm I",
-  "Kalcher Alm III": "Kalcheralm III",
-  "Verbindung Ratschungs Jaufen": "Verbindung Ratschings-Jaufen",
-  "Wasserfalleralm - Malga Cascata": "Wasserfalleralm",
-  "Verbindung Wasserfalleralm-Enzian - Collegamento Malga Cascata-Enzian": "Verbindung Wasserfalleralm-Enzian",
-  "Piste 2b": "Trainingspiste I",
-  "Piste 2C": "Trainingspiste II"
- },
- "map_names_note": "Piste 2b and 2C are the map's red 2b and 2c at the training ground; the typed list calls the two training slopes Trainingspiste I and II, both red.",
  "way_ratings": {
   "675382786": 2,
   "149662329": 2,
   "149821402": 2,
-  "20675382786": 1
+  "20675382786": 1,
+  "1377225353": 3
  },
- "way_ratings_note": "675382786 is called Enzian I in OpenStreetMap. The resort's map draws its top, the link from 11 down to 12b, red (about 170 m), and the rest, 12b Enzian III, blue. The way is not cut there, so the whole piece is red (corrected 2026-12-22 on a true plan; an earlier reading missed the red link). At a rebuild it can be cut where 12b comes in from under the Enzian chair, and the lower part made blue after a second blind reading. 149662329 and 149821402 are the short links round the foot of the Rinneralm chair, where the map draws only red.",
+ "way_ratings_note": "675382786 is called Enzian I in OpenStreetMap. The resort's map draws its top, the link from 11 down to 12b, red (about 170 m), and the rest, 12b Enzian III, blue. It is cut 240 m from its top (split_ways, copy 8cf29b56f9e1 of 2027-01-01): red above, blue Enzian III below. Map and list were read again on 2027-01-01: the blue number 12b stands on this line beside the Enzian chair. 149662329 and 149821402 are the short links round the foot of the Rinneralm chair, where the map draws only red. 1377225353 is probably the lower part of the red 2 or a line the map does not draw; it stays black, because it is told by its place only (2026-12-26)",
  "missing_note": "Not in OpenStreetMap under these names: Kalcheralm II, Saxner III, Waldabfahrt II (14a), Abrahamwiese II and III, the upper part of 12b.",
  "lifts": [
   "Abrahamwiese",
@@ -123,8 +111,24 @@
    "to": 1,
    "source": "the resort's piste map 2026-27 (PDF, made 2026-10-19): the link from 11 to 12b is red, 12b below it blue; its slope table: 12b Enzian III blue",
    "date": "2026-12-23",
-   "method": "Read twice, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Way cut in two in the config (split_ways)"
+   "method": "Read twice, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. Read again 2027-01-01; the live map is cut and blue below from copy 8cf29b56f9e1 on. Way cut in two in the config (split_ways)"
+  },
+  {
+   "run": "Rinneralm Profi",
+   "way": "20022789264",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own piste map 2026-27 and its list (www.ratschings-jaufen.it, pistenplan-ratschings-jaufen-2026-27.pdf, read 2026-12-26): 2a Rinneralm Profi, black",
+   "date": "2026-12-26",
+   "method": "read twice, the second time blind; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
   }
  ],
- "rebuild_note": "2026-12-23: entries for the next rebuild are in this file and split_ways in the config; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file and split_ways in the config; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 22789264 is red down to the turn-off of 2 or a little below it, then the black 2a; 22789260 is the end of the red 3; nothing black is drawn where 1377225353 lies",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map 2026-27 and its list (www.ratschings-jaufen.it, pistenplan-ratschings-jaufen-2026-27.pdf, read 2026-12-26); every level is the same or harder on ours. Not on ours: Kalcheralm II, Waldabfahrt II, Abrahamwiese II and III, Funslope. The map prints 112 only"
 }

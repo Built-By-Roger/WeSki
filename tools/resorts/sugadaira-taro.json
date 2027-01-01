@@ -32,6 +32,42 @@
   "skimap": null,
   "web": null
  },
+ "way_pts": {
+  "1476917823": {
+   "pts": [
+    [138.334207, 36.53558],
+    [138.334298, 36.535318],
+    [138.334183, 36.535068],
+    [138.334007, 36.534847],
+    [138.333779, 36.534653],
+    [138.333568, 36.534444],
+    [138.33338, 36.534234],
+    [138.333214, 36.533882]
+   ],
+   "len": 218,
+   "why": "Drawn along the east edge; moved onto the middle of the cut on the GSI photo of 2024 (read 2026-12-27)"
+  },
+  "1476844121": {
+   "pts": [
+    [138.336777, 36.535684],
+    [138.337017, 36.535881],
+    [138.337221, 36.536186],
+    [138.337382, 36.536379],
+    [138.337653, 36.536659],
+    [138.337818, 36.53681],
+    [138.338022, 36.536941],
+    [138.338261, 36.537072],
+    [138.338447, 36.537216],
+    [138.338523, 36.537358],
+    [138.338489, 36.537526],
+    [138.338387, 36.537678],
+    [138.338425, 36.537861],
+    [138.338665, 36.538107]
+   ],
+   "len": 332,
+   "why": "Drawn along the tree edge; moved into the cut on the GSI photo of 2024 (read 2026-12-27)"
+  }
+ },
  "area_name": "菅平高原太郎スキー場",
  "area_buffer": 300,
  "terrain_source": "GSI Japan 5 m DEM (other 100%)",
@@ -42,11 +78,36 @@
  "way_names": {
   "610873285": "天狗クワッドリフト",
   "610873286": "日の出ペアリフト",
-  "610873287": "グランリフト",
-  "610873291": "マックリフト",
-  "610873288": "ステージ1リフト",
+  "610873287": "表太郎トリプル",
+  "610873291": "白金トリプル",
+  "610873288": "シーハイルトリプル",
   "610873290": "ステージ2リフト",
-  "610873289": "ステージ3リフト"
+  "610873289": "裏太郎クワッド",
+  "1476917824": "日の出コース",
+  "1476917826": "日の出林間コース",
+  "1476917821": "太郎・日の出連絡路",
+  "1476135884": "シュワルツコース",
+  "1476135885": "白金初級コース",
+  "1476844121": "裏太郎チャレンジコース",
+  "1476844120": "天狗林間コース",
+  "1476917818": "天狗Aコース",
+  "1476917819": "天狗Aコース"
  },
- "lift_names_source": "the resort's map with numbered lift list and lengths (sugadaira-snowresort.com, October 2025), read 2026-12-24"
+ "lift_names_source": "the resort's present lift list, 7 裏太郎クワッド to 13 白金トリプル (sugadaira-snowresort.com/condition/, read 2026-12-27); the numbers and lengths are those of its map, which has the older names",
+ "way_names_note": "by place on the resort's own course list (sugadaira-snowresort.com/condition/), its course map (sugadaira-snowresort.com/wp2/wp-content/uploads/2025/10/sugadaira_map.pdf), read 2026-12-27; a second reader, without knowing our names, agrees. The map calls 1476135885 カラマツコース, the list 白金初級",
+ "way_tags": {
+  "610873289": {
+   "aerialway:occupancy": "4"
+  },
+  "610873288": {
+   "aerialway:occupancy": "3"
+  },
+  "610873287": {
+   "aerialway:occupancy": "3"
+  },
+  "610873291": {
+   "aerialway:occupancy": "3"
+  }
+ },
+ "way_tags_note": "seats: the lift names in the resort's list (クワッド 4, トリプル 3)"
 }

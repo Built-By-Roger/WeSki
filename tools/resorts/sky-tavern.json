@@ -32,5 +32,9 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
- }
+ },
+ "split_ways": {
+  "1211522975": [[-119.880529, 39.333077], "", ""]
+ },
+ "split_ways_note": "Olsen Cutoff down to the end of Rich's Run is probably the resort's Blackrock (blue), the rest its Herz Trail and SRT (green): by place on the resort's Winter Map 2025, two readers, 2026-12-26"
 }

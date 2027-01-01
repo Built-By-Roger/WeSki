@@ -2,18 +2,18 @@
  "id": "sugadairakogen-pine-beak",
  "name": "Sugadairakogen Pine Beak",
  "trail_map": {
-  "season": null,
+  "season": "2022-23",
   "year": 2024,
-  "source": "Sugadaira Kogen trail map 2024 (skimap.org 32448): Pine Beak area line colours with legend (green beginner, red intermediate, black advanced); White Peak not read,",
-  "url": null,
+  "source": "Pine Beak map 2022-23 (pinebeak.jp/20map/), the course list with levels on sugadaira-snowresort.com/condition/ and the October 2025 map PDF, compared run by run 2026-12-23: all agree. First read from: Sugadaira Kogen trail map 2024 (skimap.org 32448): Pine Beak area line colours with legend (green b",
+  "url": "https://sugadaira-snowresort.com/wp2/wp-content/uploads/2025/10/sugadaira_map.pdf",
   "skimap_area": null,
   "skimap_map": "32448",
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-27"
  },
  "feed": [],
  "ratings": {
-  "source": "Sugadaira Kogen trail map 2024 (skimap.org 32448): Pine Beak area line colours with legend (green beginner, red intermediate, black advanced); White Peak not read,",
-  "fetched": "2026-12-15"
+  "source": "Pine Beak map 2022-23 (pinebeak.jp/20map/), the course list with levels on sugadaira-snowresort.com/condition/ and the October 2025 map PDF, compared run by run 2026-12-23: all agree. First read from: Sugadaira Kogen trail map 2024 (skimap.org 32448): Pine Beak area line colours with legend (green b",
+  "fetched": "2026-12-23"
  },
  "osm": {
   "built": "2026-12-13"
@@ -22,12 +22,12 @@
   "source": "GSI Japan 5 m DEM (other 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-27",
   "source": "gsi"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-27",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-world-7.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

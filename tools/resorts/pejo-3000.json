@@ -39,5 +39,7 @@
   "30m": 100.0
  },
  "two_way_lifts": ["26724330"],
- "two_way_lifts_note": "skipejo.it/prezzi/corse-singole, winter 2026/2027: pass for non-skiers valid on the telecabina, single rides 'A/R'; read 2026-12-24"
+ "two_way_lifts_note": "skipejo.it/prezzi/corse-singole, winter 2026/2027: pass for non-skiers valid on the telecabina, single rides 'A/R'; read 2026-12-24",
+ "way_tags": {"474568281": {"aerialway:duration": "6:04"}},
+ "way_tags_note": "Saroden: ride time 6'04'' in the resort's own lift table (https://www.skipejo.it/piste-e-impianti/impianti/, read 2026-12-25); the other six times there agree with ours"
 }

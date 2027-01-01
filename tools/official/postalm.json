@@ -2,7 +2,10 @@
  "source": "the resort's 2026-27 map and folder on postalm.ski, read 2026-12-24; robots.txt open; the resort's written list of lifts and pistes (postalm.ski/winterpark/skifahren), read 2026-12-24",
  "fetched": "2026-12-24",
  "scheme": "colour",
- "runs": {},
+ "runs": {
+  "Rennpiste": 2,
+  "Panoramapiste": 1
+ },
  "way_ratings": {
   "1011498027": 1,
   "1011498028": 1,
@@ -12,7 +15,7 @@
   "1011498024": 1,
   "1011498025": 2,
   "1011498026": 2,
-  "1011498030": 0
+  "1011498030": 1
  },
  "way_ratings_note": "1011498026 is the Rennpiste, red. At the Welserlift the map draws two blue pistes and one red, the written list says two red and one blue: the harder counts, so the steeper of the two blue ones, 1011498025 (19 % over 662 m; the long 1011498027 has 13 %), is red. 1011498023 is the Panoramapiste, and the runs at the Skischullift and Edtlift are blue on both. The Gschlösslbahn with 1011498019 and 1011498020 is on neither: left out in the settings.",
  "changes": [
@@ -24,6 +27,22 @@
    "source": "the resort's written list: the Welserlift has two red pistes and one blue",
    "date": "2026-12-24",
    "method": "text of the resort's page, matched by place and slope"
+  },
+  {
+   "run": "at the magic carpet",
+   "way": "1011498030",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's 2026-27 map and written list (postalm.ski, Winterpark-Folder-deutsch.pdf and winterpark/skifahren, read 2026-12-26): Zauberteppich (Lift 6), eine blaue Piste",
+   "date": "2026-12-26",
+   "method": "read twice, the second time blind; made harder",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
   }
- ]
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: Rennpiste and Panoramapiste as named here",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's 2026-27 map and written list (postalm.ski, Winterpark-Folder-deutsch.pdf and winterpark/skifahren, read 2026-12-26); every level is the same or harder on ours. The run at the magic carpet is blue, as there. No rescue number found"
 }

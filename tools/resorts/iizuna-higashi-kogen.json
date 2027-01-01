@@ -34,5 +34,42 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "455564541": "1 サミットコース",
+  "455564539": "2 アドベンチャーコース",
+  "455564545": "3 サンシャインゲレンデコース",
+  "455564542": "4 スラロームコース",
+  "455564543": "4 スラロームコース",
+  "455564546": "5 パノラマコース",
+  "455564548": "5 パノラマコース",
+  "455564549": "5 パノラマコース",
+  "455564550": "6 フォレストコース",
+  "455564538": "7 初心者コース",
+  "455564547": "7 初心者コース"
+ },
+ "way_names_note": "the resort's course map and list (https://iizunaresort.com/gerende/), read 2026-12-27. 455564540, a side line of course 1, and 455564544, the short cut inside the loop of course 5, stay without a name",
+ "way_tags": {
+  "455564551": {
+   "aerialway:occupancy": "2"
+  },
+  "455564552": {
+   "aerialway:occupancy": "2"
+  },
+  "455564553": {
+   "aerialway:occupancy": "4"
+  }
+ },
+ "way_tags_note": "seats: from the lift names on the same map",
+ "split_ways": {
+  "455564542": [
+   [
+    138.160906,
+    36.739153
+   ],
+   "4 スラロームコース",
+   "7 初心者コース"
+  ]
+ },
+ "split_ways_note": "cut where the green start of course 7 comes in: course 4 ends there on the map and 7 goes on"
 }

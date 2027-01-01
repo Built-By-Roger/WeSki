@@ -53,5 +53,7 @@
    "end": true,
    "why": "its onward runs (run 31101845, run 92340677) all start on the lift's line 59 m before the end wheel; read from the lines only, not from the resort's map"
   }
- }
+ },
+ "way_tags": {"52612050": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "the resort's only four-seat chair is a 'kuppelbare 4er-Sesselbahn' on its own page (https://othal.de/, read 2026-12-25); no ride time given"
 }

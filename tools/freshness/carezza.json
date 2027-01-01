@@ -2,18 +2,18 @@
  "id": "carezza",
  "name": "Carezza",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": null,
-  "source": "resort trail map (skimap.org 47443), colour scheme",
-  "url": null,
+  "source": "Carezza Ski's own site (carezza.it, 'Carezza Ski & Hiking', the lift company's site with its own impressum): (1) the live table 'CAREZZA DOLOMITES SLOPES' on https://carezza.it/en/lift-systems/ski-area/lifts-slopes, 31 rows with number, name, difficulty (black, red, blue) and length; a number with s",
+  "url": "https://carezza.it/Carezza/Winter/2026%202027/PDF/Maps/Skimap%2026-27%20final.pdf",
   "skimap_area": "4239",
   "skimap_map": "47443",
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "resort trail map (skimap.org 47443), colour scheme",
-  "fetched": "2026-12-15"
+  "source": "Carezza Ski's own site (carezza.it, 'Carezza Ski & Hiking', the lift company's site with its own impressum): (1) the live table 'CAREZZA DOLOMITES SLOPES' on https://carezza.it/en/lift-systems/ski-area/lifts-slopes, 31 rows with number, name, difficulty (black, red, blue) and length; a number with s",
+  "fetched": "2026-12-22"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zh.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

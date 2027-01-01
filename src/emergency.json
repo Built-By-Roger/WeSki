@@ -1,5 +1,5 @@
 {
- "_about": "Emergency numbers shown in the app (the SOS sheet). Each resort number comes from the resort's own published page, trail map or document (source), checked on the date given; a resort with no reliable source has no phone and the app shows only the general numbers. Never guess a number.",
+ "_about": "Emergency numbers shown in the app (the SOS sheet). Each resort number comes from the resort's own published page, trail map or document (source), checked on the date given; a resort with no reliable source has no phone and the app shows only the general numbers. Never guess a number. \"note\" is read by skiers in an emergency: only what helps them (which side, which extension, when it is staffed). How and where a number was found goes in \"source_note\", which the app does not show.",
  "general": {
   "US": [
    {
@@ -643,7 +643,8 @@
    "tel": "144",
    "label": "Valais emergency call centre (rescue)",
    "source": "https://www.verbier.ch/en/practice/shop-stores-and-boutique/health-and-emergencies/",
-   "note": "No separate ski patrol number was found; the resort's own pages give 144.",
+   "note": "The resort's own pages give 144; no separate ski patrol number is known.",
+   "source_note": "No separate ski patrol number was found; the resort's own pages give 144.",
    "checked": "2026-11-24"
   },
   "47-hakuba-47": {
@@ -652,11 +653,21 @@
   },
   "49-north-mountain": {
    "country": "US",
-   "checked": "2026-11-23"
+   "phone": "(509) 690-4372",
+   "tel": "+15096904372",
+   "label": "49° North Ski Patrol",
+   "source": "https://ski49n.com/mountain-info/safety-ski-patrol",
+   "checked": "2026-12-25"
   },
   "abondance": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "phone": "+33 4 50 73 10 62",
+   "tel": "+33450731062",
+   "label": "Ski patrol",
+   "source": "https://www.portesdusoleil.com/app/uploads/lesportesdusoleil/2026/11/PDS_PLAN-HIVER-2026-27_ROC-DENFER.pdf",
+   "source_note": "the Portes du Soleil sector map of Roc d'Enfer 2026-27, list INFORMATION SLOPES & RESCUE, read 2026-12-26 17:12 UTC: Abondance +33 (0)4 50 73 10 62, Service des pistes joignable de 9h à 17h",
+   "note": "From 9 am to 5 pm. At other times call 112.",
+   "checked": "2026-12-26"
   },
   "adatara-kogen": {
    "country": "JP",
@@ -664,11 +675,22 @@
   },
   "adelboden-lenk": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "phone": "+41 33 673 70 99",
+   "tel": "+41336737099",
+   "label": "Ski patrol",
+   "source": "https://infosnow.ch/~apgmontagne/?id=62&tab=map-wi",
+   "source_note": "the resort's own piste map, read 2026-12-26: SOS 033 673 70 99 at Chuenisbärgli, Geils and Sillerenbühl, SOS 033 736 30 63 at Metschstand",
+   "note": "On the Lenk side, at Metschstand, the number is +41 33 736 30 63.",
+   "checked": "2026-12-26"
   },
   "adelboden-tschentenalp": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "phone": "+41 33 673 17 81",
+   "tel": "+41336731781",
+   "label": "Ski patrol",
+   "source": "https://infosnow.ch/~apgmontagne/?id=62&tab=map-wi",
+   "source_note": "the resort's own piste map, read 2026-12-26: at the Tschentenalp it prints SOS 033 673 17 81",
+   "checked": "2026-12-26"
   },
   "adneram-skitrekk": {
    "country": "NO",
@@ -692,7 +714,12 @@
   },
   "airolo-pescium": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "phone": "+41 91 873 80 45",
+   "tel": "+41918738045",
+   "label": "Ski patrol",
+   "source": "https://www.airolo.ch/regolamento-utilizzo-impianti.php",
+   "source_note": "the resort's own rules, read 2026-12-26 18:22 UTC: In caso di incidente, contattare il servizio piste e soccorso al numero +41 91 873 80 45 oppure la Rega al numero 1414",
+   "checked": "2026-12-26"
   },
   "aizu-kogen-daikura": {
    "country": "JP",
@@ -724,7 +751,8 @@
    "tel": "+33476803738",
    "label": "Alpe d'Huez piste rescue",
    "source": "https://www.alpedhuez.com/en/winter/types-apidae/commerce-et-service-types-apidae/pistes-services",
-   "note": "Also printed as 'Numéro d'urgence domaine skiable' on the 2025-26 piste map (alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf).",
+   "note": "Also printed on the piste map of winter 2025/26.",
+   "source_note": "Also printed as 'Numéro d'urgence domaine skiable' on the 2025-26 piste map (alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf).",
    "checked": "2026-11-24"
   },
   "alpe-devero": {
@@ -737,7 +765,12 @@
   },
   "alpental": {
    "country": "US",
-   "checked": "2026-11-24"
+   "phone": "425-434-6794",
+   "tel": "+14254346794",
+   "label": "Ski patrol",
+   "hours": "During operating hours",
+   "source": "https://cdn.sanity.io/files/8ts88bij/summit/9350fc3592b61a03706a92ae9834fa460bfb404f.jpg",
+   "checked": "2026-12-26"
   },
   "alpine-valley-michigan": {
    "country": "US",
@@ -769,7 +802,8 @@
      "label": "Alta Ski Patrol (Alta side; winter only, 8 am to 4:30 pm)"
     }
    ],
-   "note": "Alta and Snowbird are one map here. Alta numbers: https://www.alta.com/contact, checked 2026-12-24."
+   "note": "Alta and Snowbird are one map here: call the number of the side you are on.",
+   "source_note": "Alta and Snowbird are one map here. Alta numbers: https://www.alta.com/contact, checked 2026-12-24."
   },
   "altay-alps": {
    "country": "KZ",
@@ -777,7 +811,11 @@
   },
   "alyeska": {
    "country": "US",
-   "checked": "2026-11-23"
+   "phone": "(907) 754-2500",
+   "tel": "+19077542500",
+   "label": "Alyeska Ski Patrol emergency hotline",
+   "source": "https://www.alyeskaresort.com/ski-patrol/",
+   "checked": "2026-12-25"
   },
   "amden-arvenbuel": {
    "country": "CH",
@@ -789,7 +827,12 @@
   },
   "ancelle": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "phone": "+33 6 72 71 58 87",
+   "tel": "+33672715887",
+   "label": "First-aid post",
+   "source": "https://ancelleski.fr/wp-content/uploads/2024/10/AncelleAlpin2023-2024-opt_page-0001.jpg",
+   "source_note": "the resort's own piste map, read 2026-12-26 21:22 UTC: Pôle de secours 06 72 71 58 87",
+   "checked": "2026-12-26"
   },
   "andes-tower-hills": {
    "country": "US",
@@ -821,7 +864,11 @@
   },
   "antelope-butte": {
    "country": "US",
-   "checked": "2026-12-13"
+   "phone": "307-529-1052",
+   "tel": "+13075291052",
+   "label": "Emergency on the mountain",
+   "source": "https://www.skiantelopebutte.com/safety",
+   "checked": "2026-12-25"
   },
   "anzere": {
    "country": "CH",
@@ -833,11 +880,15 @@
   },
   "apache": {
    "country": "US",
-   "checked": "2026-12-13"
+   "phone": "575-464-3621",
+   "tel": "+15754643621",
+   "label": "Ski patrol",
+   "source": "https://www.skiapache.com/mountain-info/mountain-safety/",
+   "checked": "2026-12-25"
   },
   "apex-mountain": {
    "country": "CA",
-   "checked": "2026-11-23"
+   "checked": "2026-12-25"
   },
   "appalachian-mountain": {
    "country": "US",
@@ -888,8 +939,9 @@
    "phone": "928-214-4005",
    "tel": "+19282144005",
    "label": "Ski patrol",
-   "source": "https://skimap.org/skimaps/view/45907",
-   "checked": "2026-11-24"
+   "source": "https://www.snowbowl.ski/trail-maps/",
+   "note": "Printed on the resort's current trail map.",
+   "checked": "2026-12-25"
   },
   "arolla": {
    "country": "CH",
@@ -916,8 +968,8 @@
    "phone": "970-544-3052",
    "tel": "+19705443052",
    "label": "Aspen Highlands emergency phone",
-   "source": "https://skimap.org/skimaps/view/49175 (the resort's own trail map, phone printed on it)",
-   "checked": "2026-11-24"
+   "source": "https://www.aspensnowmass.com/-/media/aspen-snowmass/documents/pdfs/2026-2027/2627-trail-maps/2627highlands-map-layeredfinalweb.pdf",
+   "checked": "2026-12-25"
   },
   "aspen-mountain": {
    "country": "US",
@@ -961,7 +1013,11 @@
   },
   "axalp": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "checked": "2026-12-26",
+   "phone": "+41 33 951 26 32",
+   "tel": "+41339512632",
+   "label": "Ski patrol",
+   "source": "https://image.jimcdn.com/app/cms/image/transf/dimension=origxorig:format=jpg/path/sedaf06f26071b0fc/image/i69dac764d0b21853/version/1756483058/image.jpg"
   },
   "bachledova-dolina": {
    "country": "SK",
@@ -1028,8 +1084,8 @@
    "phone": "(209) 753-2301 ext. 669",
    "tel": "+12097532301,669",
    "label": "Bear Valley Ski Patrol",
-   "source": "https://skimap.org/skimaps/view/45900",
-   "checked": "2026-11-24"
+   "source": "https://www.bearvalley.com/_files/ugd/93e5c3_52b21f7febd941d2a9ffc9fe51275f87.pdf",
+   "checked": "2026-12-25"
   },
   "beaver-creek-arrowhead-mountain": {
    "country": "US",
@@ -1037,7 +1093,12 @@
   },
   "beaver-mountain": {
    "country": "US",
-   "checked": "2026-12-13"
+   "phone": "435-946-3610 ext. 6",
+   "tel": "+14359463610,6",
+   "label": "Ski patrol",
+   "source": "https://www.skithebeav.com/mountain/ski-patrol/",
+   "note": "The main number, extension 6. The mountain has little mobile coverage.",
+   "checked": "2026-12-25"
   },
   "beaver-valley": {
    "country": "CA",
@@ -1093,7 +1154,12 @@
   },
   "bergeralm": {
    "country": "AT",
-   "checked": "2026-12-13"
+   "phone": "+43 664 6144341",
+   "tel": "+436646144341",
+   "label": "Ski patrol",
+   "source": "https://www.bergeralm.net/pisten-und-mehr/",
+   "source_note": "the resort's own page, read 2026-12-26 18:41 UTC: Leisten Sie Erste Hilfe, sichern Sie die Unfallstelle ab und verständigen Sie die Pistenrettung unter +43 664 6144341",
+   "checked": "2026-12-26"
   },
   "berkshire-east": {
    "country": "US",
@@ -1106,15 +1172,28 @@
   },
   "bernex": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "checked": "2026-12-26",
+   "phone": "+33 4 50 73 62 77",
+   "tel": "+33450736277",
+   "label": "Ski patrol",
+   "source": "https://www.bernexstation.fr/media/v/db938419f0/image/bernexb2c/cms/media/Photos/PLAN-DES-PISTES-BERNEX-2025-2026_Page_2.jpg"
   },
   "betelberg": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "checked": "2026-12-26",
+   "phone": "+41 33 736 30 46",
+   "tel": "+41337363046",
+   "label": "Ski patrol",
+   "source": "https://www.adelboden-lenk.ch/Dokumente/rz_IGSAL_Prospekt_26-27_web.pdf"
   },
   "biberwier-marienberg": {
    "country": "AT",
-   "checked": "2026-12-13"
+   "phone": "+43 5673 2111-250",
+   "tel": "+4356732111250",
+   "label": "Lift station Biberwier (accidents)",
+   "source": "https://www.bergbahnen-langes.at/media/lermoos_pistenplan_071124-25_web.pdf",
+   "source_note": "the lift company's leaflet for winter 2024/25, read 2026-12-27 01:46 UTC (two winters old): Notrufnummern ... Talstation Biberwier: +43(0)5673-2111-250. The base number +43 5673 2111 stands on the company's current contact page, www.bergbahnen-langes.at/kontakt/, read 2026-12-27 01:59 UTC",
+   "checked": "2026-12-27"
   },
   "big-bear": {
    "country": "US",
@@ -1162,7 +1241,12 @@
   },
   "biwako-valley": {
    "country": "JP",
-   "checked": "2026-12-13"
+   "phone": "+81 77 592 1155",
+   "tel": "+81775921155",
+   "label": "Biwako Valley emergency contact (resort office)",
+   "source": "https://www.biwako-valley.com/wordpress/wp-content/uploads/2026/11/%E3%82%A2%E3%83%BC%E3%83%88%E3%83%9C%E3%83%BC%E3%83%89-1-100.gif",
+   "source_note": "printed on the trail map of 2026-27, read 2026-12-27, about 02:06 UTC: 緊急の連絡先（スキー場事務所） Emergency Contact Number (Biwako Valley Office) 077-592-1155",
+   "checked": "2026-12-27"
   },
   "bjorkliden": {
    "country": "SE",
@@ -1170,7 +1254,11 @@
   },
   "bjorli-skisenter": {
    "country": "NO",
-   "checked": "2026-12-13"
+   "checked": "2026-12-26",
+   "phone": "+47 45 33 75 43",
+   "tel": "+4745337543",
+   "label": "Ski patrol",
+   "source": "https://bjorli.no/assets/bjorli-skisenter-loypekart-vinter-fFY4BoYX.jpg"
   },
   "bjornrike": {
    "country": "SE",
@@ -1194,7 +1282,11 @@
   },
   "blacktail-mountain": {
    "country": "US",
-   "checked": "2026-12-13"
+   "phone": "406-609-4209",
+   "tel": "+14066094209",
+   "label": "Patrol direct line",
+   "source": "https://adventure.blacktailmountain.com/the-mountain/",
+   "checked": "2026-12-26"
   },
   "blafjoll": {
    "country": "IS",
@@ -1218,7 +1310,11 @@
   },
   "blue-mountain-ontario": {
    "country": "CA",
-   "checked": "2026-11-23"
+   "phone": "705-445-0231 ext. 52900",
+   "tel": "+17054450231,52900",
+   "label": "Blue Mountain Resort Dispatch (sends ski patrol)",
+   "source": "https://www.bluemountain.ca/about-us/safety",
+   "checked": "2026-12-25"
   },
   "blue-mountain-pennsylvania": {
    "country": "US",
@@ -1226,11 +1322,19 @@
   },
   "bluewood": {
    "country": "US",
-   "checked": "2026-12-13"
+   "phone": "509-380-4601",
+   "tel": "+15093804601",
+   "label": "Emergency on the mountain",
+   "source": "https://bluewood.com/safety",
+   "checked": "2026-12-26"
   },
   "bogus-basin-mountain-recreation": {
    "country": "US",
-   "checked": "2026-11-23"
+   "phone": "208-332-5350",
+   "tel": "+12083325350",
+   "label": "Bogus Basin patrol room (while the chairlifts run)",
+   "source": "https://bogusbasin.org/your-mountain/safety-at-bogus-basin/",
+   "checked": "2026-12-25"
   },
   "boi-taull": {
    "country": "ES",
@@ -1307,7 +1411,12 @@
   },
   "brandnertal-brand-burserberg": {
    "country": "AT",
-   "checked": "2026-12-13"
+   "phone": "+43 5559 224-144",
+   "tel": "+435559224144",
+   "label": "Ski patrol",
+   "source": "https://www.vorarlberg-alpenregion.at/PDFs/Brandnertal/Winterfolder/2026-27/ARB-Bergbahnenfolder-Winter-2026-Panorama_PDF_Web.pdf",
+   "source_note": "the lift company's leaflet for winter 2026/27, read 2026-12-27 01:28 UTC: Notruf – Pistenrettung Brandnertal T +43 55 59 224-144",
+   "checked": "2026-12-27"
   },
   "brandywine": {
    "country": "US",
@@ -1338,8 +1447,8 @@
    "phone": "603-278-8876",
    "tel": "+16032788876",
    "label": "Bretton Woods Ski Patrol / First Aid",
-   "source": "https://www.brettonwoods.com/alpine-map-signage/",
-   "checked": "2026-11-23"
+   "source": "https://www.brettonwoods.com/plan-visit/maps/",
+   "checked": "2026-12-25"
   },
   "brevent-flegere-chamonix": {
    "country": "FR",
@@ -1359,7 +1468,12 @@
   },
   "brigels-waltensburg-andiast-brigels-walt": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "phone": "+41 81 920 14 34",
+   "tel": "+41819201434",
+   "label": "Ski patrol",
+   "source": "https://www.brigels-bergbahnen.ch/panoramakarte",
+   "source_note": "read 2026-12-27 01:17 UTC. The panorama map: SOS Bergbahnen 0041 (0) 81 920 14 34; the foot of the page: Pistenrettung 0041 81 920 14 34",
+   "checked": "2026-12-27"
   },
   "brighton": {
    "country": "US",
@@ -1375,7 +1489,12 @@
   },
   "brixen-plose-plose-di-bressanone-brixen": {
    "country": "IT",
-   "checked": "2026-12-13"
+   "phone": "+39 0472 208 588",
+   "tel": "+390472208588",
+   "label": "Emergency number (on the resort's trail map)",
+   "source": "https://plose.org/bilder/winterkarte_de.pdf",
+   "source_note": "the resort's own winter map, read 2026-12-26 18:20 UTC: EURO EMERGENCY CALL 112 / Plose +39 0472 208 588",
+   "checked": "2026-12-26"
   },
   "bromley-mountain-bromley-mountain": {
    "country": "US",
@@ -1416,7 +1535,12 @@
   },
   "brunni-holzegg-rotenflue": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "phone": "+41 41 811 48 68",
+   "tel": "+41418114868",
+   "label": "Ski patrol",
+   "source": "https://www.mythenregion.ch/winter/",
+   "source_note": "the region's own winter page, read 2026-12-27 02:14 UTC: Pistenrettung +41 41 811 48 68",
+   "checked": "2026-12-27"
   },
   "brusson": {
    "country": "IT",
@@ -1501,7 +1625,11 @@
   },
   "camelback-mountain": {
    "country": "US",
-   "checked": "2026-11-24"
+   "phone": "570-629-8759",
+   "tel": "+15706298759",
+   "label": "Camelback Ski Patrol",
+   "source": "https://www.camelbackresort.com/mountain-safety",
+   "checked": "2026-12-25"
   },
   "camp-fortune": {
    "country": "CA",
@@ -1590,7 +1718,12 @@
   },
   "centre-de-le-relais": {
    "country": "CA",
-   "checked": "2026-12-13"
+   "phone": "418-849-1851 ext. 3425",
+   "tel": "+14188491851,3425",
+   "label": "Ski patrol",
+   "source": "https://www.skirelais.com/montagne/code-de-conduite/",
+   "note": "The main number, extension 3425. Only while the resort is open.",
+   "checked": "2026-12-26"
   },
   "centre-vorlage": {
    "country": "CA",
@@ -1610,7 +1743,11 @@
   },
   "cerro-bayo": {
    "country": "AR",
-   "checked": "2026-12-13"
+   "phone": "+54 9 294 430 4261",
+   "tel": "+5492944304261",
+   "label": "Cerro Bayo ski patrol",
+   "source": "https://www.cerrobayo.com.ar/montana/seguridad/",
+   "checked": "2026-12-26"
   },
   "cerro-castor": {
    "country": "AR",
@@ -1626,7 +1763,12 @@
   },
   "chabanon": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "phone": "+33 4 92 31 06 22",
+   "tel": "+33492310622",
+   "label": "Ski patrol",
+   "source": "https://www.selonnetchabanon-tourisme.fr/images/professionnel/563543/BAT_270918_SATOS_PLAN_PISTE_CHABANON.jpg",
+   "source_note": "the resort's own piste map, read 2026-12-26 19:55 UTC: SECOURS / Services des pistes / En cas d'urgence sur les pistes, appelez le numéro suivant : 04 92 31 06 22",
+   "checked": "2026-12-26"
   },
   "chaillol-chalhol": {
    "country": "FR",
@@ -1702,7 +1844,12 @@
   },
   "cima-piazzi-san-colombano": {
    "country": "IT",
-   "checked": "2026-12-13"
+   "phone": "+39 349 750 6864",
+   "tel": "+393497506864",
+   "label": "Ski patrol",
+   "source": "https://www.cimapiazzi.eu/app/uploads/2026/12/Ski_MAPPA-SITO-2027.jpg",
+   "source_note": "the resort's own piste map 2027, read 2026-12-26 19:49 UTC: SOCCORSO PISTE / SKI PATROL +39 3497506864",
+   "checked": "2026-12-26"
   },
   "civetta": {
    "country": "IT",
@@ -1750,7 +1897,12 @@
   },
   "corvatsch-furtschellas": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "phone": "+41 81 838 73 63",
+   "tel": "+41818387363",
+   "label": "Ski patrol",
+   "source": "https://infosnow.ch/~apgmontagne/?id=42&tab=map-wi",
+   "source_note": "the resort's own piste map, read 2026-12-26: the SOS signs carry the text SOS: +41 81 838 73 63",
+   "checked": "2026-12-26"
   },
   "courchevel-meribel": {
    "country": "FR",
@@ -1758,8 +1910,9 @@
    "tel": "+33479086998",
    "label": "Méribel piste security",
    "source": "https://static.apidae-tourisme.com/filestore/objets-touristiques/documents/103/48/38482023/c258698e4d561c70eb72cb0f1bb5021b990a6332669eaaff64e7b9dc7835pdf.pdf",
-   "note": "Printed as 'Sécurité des pistes – Méribel' on a Méribel piste map (found by web search; the file itself could not be opened from the container). On the Courchevel side the first-aid posts (e.g. Chenus) answer on +33 4 79 08 99 00 (courchevel.com/en/a/poste-de-secours-chenus-courchevel-7563385).",
-   "checked": "2026-11-24"
+   "note": "This number is for the Méribel side. On the Courchevel side the first-aid posts answer on +33 4 79 08 99 00.",
+   "source_note": "Read 2026-12-26: the Méribel Village ski touring map of March 2026 (the file under source) prints SÉCURITÉ DES PISTES – MÉRIBEL : +33 4 79 08 69 98. Courchevel side: courchevel.com/en/a/first-aid-station-chenus-courchevel-7563385/ (open 04/12/2026 to 18/04/2027) says Telephone: 04 79 08 99 00.",
+   "checked": "2026-12-26"
   },
   "courmayeur": {
    "country": "IT",
@@ -1787,7 +1940,12 @@
   },
   "crevoux": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "phone": "+33 4 92 43 40 26",
+   "tel": "+33492434026",
+   "label": "Emergency on the mountain",
+   "source": "https://www.serreponcon.com/app/uploads/2026/12/crevoux-plan-2026-2027.pdf",
+   "source_note": "the resort's own piste map 2026-27, read 2026-12-26 19:09 UTC: En cas d'accident / central de secours de la station / CREVOUX : 04 92 43 40 26 durant les heures d'exploitation",
+   "checked": "2026-12-26"
   },
   "crotched-mountain-ride": {
    "country": "US",
@@ -1871,7 +2029,12 @@
   },
   "diamond-peak": {
    "country": "US",
-   "checked": "2026-12-13"
+   "phone": "775-832-1225",
+   "tel": "+17758321225",
+   "label": "Ski patrol",
+   "source": "https://www.diamondpeak.com/the-mountain/mountain-safety-policies-faq/",
+   "note": "During operating hours; outside them the resort says to call 911. Also printed on its trail map.",
+   "checked": "2026-12-26"
   },
   "didveli": {
    "country": "GE",
@@ -1899,7 +2062,12 @@
   },
   "domobianca": {
    "country": "IT",
-   "checked": "2026-12-13"
+   "phone": "+39 0324 44652",
+   "tel": "+39032444652",
+   "label": "Ski patrol",
+   "source": "https://www.domobianca365.it/inverno/mappa/",
+   "source_note": "the resort's own map page, read 2026-12-26 19:48 UTC: Soccorso in pista | Tel. 0324.44652",
+   "checked": "2026-12-26"
   },
   "dry-hill": {
    "country": "US",
@@ -1923,7 +2091,12 @@
   },
   "eaglecrest": {
    "country": "US",
-   "checked": "2026-12-13"
+   "phone": "907-790-2000 ext. 4300",
+   "tel": "+19077902000,4300",
+   "label": "Ski patrol",
+   "source": "https://skieaglecrest.com/info/",
+   "note": "The main number, extension 4300.",
+   "checked": "2026-12-26"
   },
   "eastlink-park": {
    "country": "CA",
@@ -1975,11 +2148,22 @@
   },
   "elm": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "phone": "+41 79 376 87 76",
+   "tel": "+41793768776",
+   "label": "Emergency number (on the resort's trail map)",
+   "source": "https://sportbahnenelm.ch/files/sportbahnenelm.ch/media/PDFs/Winter/2026_27/SPE_Pistenplan_mit_Legenden_2026-27.jpg",
+   "source_note": "the resort's own piste map 2026-27, read 2026-12-26 19:08 UTC: Unfälle / Notfallnummer Telefon +41 (0)79 376 87 76 während und ausserhalb der offiziellen Betriebszeiten",
+   "checked": "2026-12-26"
   },
   "elsigenalp": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "phone": "+41 33 671 33 33",
+   "tel": "+41336713333",
+   "label": "Ski patrol",
+   "source": "https://infosnow.ch/~apgmontagne/?id=62&tab=map-wi",
+   "source_note": "the resort's own piste map, read 2026-12-26: SOS 033 671 33 33 at Elsigenalp, SOS 033 671 44 34 at Höchst, the foot of the lift Metschalp",
+   "note": "At Höchst and Metsch the number is +41 33 671 44 34.",
+   "checked": "2026-12-26"
   },
   "elysian-gangchon": {
    "country": "KR",
@@ -2003,7 +2187,13 @@
   },
   "espace-cambre-d-aze": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "phone": "+33 4 68 04 25 25",
+   "tel": "+33468042525",
+   "label": "Ski patrol",
+   "source": "https://www.trio-pyrenees.com/wp-content/uploads/2026/09/Cambre-d_Aze-26-27-web.pdf",
+   "source_note": "the resort's own piste map 2026-27, read 2026-12-26 17:58 UTC: Vous êtes victime ou témoin d'un accident ? Appelez le : 04 68 04 25 25 / 06 49 71 39 77",
+   "note": "A second number on the resort's map: +33 6 49 71 39 77.",
+   "checked": "2026-12-26"
   },
   "espace-diamant": {
    "country": "FR",
@@ -2011,7 +2201,12 @@
   },
   "espot": {
    "country": "ES",
-   "checked": "2026-12-13"
+   "phone": "+34 973 624 058",
+   "tel": "+34973624058",
+   "label": "Ski patrol",
+   "source": "https://pirineu365.cat/wp-content/uploads/2026/12/planol_hivern_Espot_2027_AAFF.pdf",
+   "source_note": "the resort's own winter map 2027, read 2026-12-26 18:25 UTC: SOS 973 624 058",
+   "checked": "2026-12-26"
   },
   "estacio-d-esqui-baqueira-beret": {
    "country": "ES",
@@ -2019,7 +2214,12 @@
   },
   "estacio-d-esqui-de-port-aine": {
    "country": "ES",
-   "checked": "2026-12-13"
+   "phone": "+34 973 627 604",
+   "tel": "+34973627604",
+   "label": "Ski patrol",
+   "source": "https://pirineu365.cat/wp-content/uploads/2026/12/planol_hivern_port-aine2027_AAFF.pdf",
+   "source_note": "the resort's own winter map 2027, read 2026-12-26 17:56 UTC: SOS 973 627 604",
+   "checked": "2026-12-26"
   },
   "estacio-d-esqui-i-muntanya-vallter-2000": {
    "country": "ES",
@@ -2039,7 +2239,12 @@
   },
   "estacion-esqui-antillanca": {
    "country": "CL",
-   "checked": "2026-12-13"
+   "phone": "+56 64 261 2070",
+   "tel": "+56642612070",
+   "label": "Antillanca ski patrol and first aid",
+   "source": "https://antillanca.cl/reporte-de-pistas/",
+   "source_note": "read 2026-12-27, about 01:36 UTC: Patrulla y emergencias (64) 261 2070; Patrulla y enfermería (64) 261 2070 Operativa",
+   "checked": "2026-12-27"
   },
   "fageralm": {
    "country": "AT",
@@ -2090,8 +2295,8 @@
    "phone": "250.423.2426",
    "tel": "+12504232426",
    "label": "Fernie Patrol / Dispatch",
-   "source": "https://skimap.org/skimaps/view/41906",
-   "checked": "2026-11-24"
+   "source": "https://skifernie.com/wp-content/uploads/2026/12/2026-FAR-Trail-map-scaled.jpg",
+   "checked": "2026-12-25"
   },
   "feuerkogel": {
    "country": "AT",
@@ -2135,7 +2340,11 @@
   },
   "formigueres": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "checked": "2026-12-26",
+   "phone": "+33 4 68 30 43 77",
+   "tel": "+33468304377",
+   "label": "Ski patrol",
+   "source": "https://www.trio-pyrenees.com/wp-content/uploads/2026/09/Plan-des-pistes-Formigueres-26-27-web.pdf"
   },
   "forni-di-sopra": {
    "country": "IT",
@@ -2171,7 +2380,11 @@
   },
   "furano": {
    "country": "JP",
-   "checked": "2026-12-13"
+   "phone": "+81 80-8299-1223",
+   "tel": "+818082991223",
+   "label": "Furano Ski Patrol (direct)",
+   "source": "https://www.princehotels.com/en/ski/furano/mountain_map.jpg",
+   "checked": "2026-12-25"
   },
   "fussener-jochle-gran": {
    "country": "AT",
@@ -2183,7 +2396,11 @@
   },
   "gala-yuzawa-snow": {
    "country": "JP",
-   "checked": "2026-12-13"
+   "phone": "+81 25-785-6444",
+   "tel": "+81257856444",
+   "label": "Gala Yuzawa injuries and accidents",
+   "source": "https://gala.co.jp/winter/wp-content/themes/gala_winter/img/gelande/course_map.jpg",
+   "checked": "2026-12-26"
   },
   "galibier-thabor": {
    "country": "FR",
@@ -2195,7 +2412,12 @@
   },
   "galtur": {
    "country": "AT",
-   "checked": "2026-12-13"
+   "phone": "+43 664 88 43 68 36",
+   "tel": "+4366488436836",
+   "label": "Ski patrol",
+   "source": "https://www.galtuer.com/de/reise-planen/service-kontakt",
+   "source_note": "the valley's own service page, read 2026-12-26: Pistenrettung Galtür: +43 664 88 43 68 36",
+   "checked": "2026-12-26"
   },
   "gantrisch-gurnigel": {
    "country": "CH",
@@ -2219,7 +2441,12 @@
   },
   "gautefall-skisenter": {
    "country": "NO",
-   "checked": "2026-12-13"
+   "phone": "+47 35 49 99 77",
+   "tel": "+4735499977",
+   "label": "Ski patrol",
+   "source": "https://gautefall.no/gautefall-skisenter/skisikkerhet-pa-gautefall-skisenter/",
+   "source_note": "the resort's own page, read 2026-12-26 23:08 UTC: Skipatrulje: +47 35 49 99 77 skisenter",
+   "checked": "2026-12-26"
   },
   "geihoku-kokusai": {
    "country": "JP",
@@ -2231,7 +2458,12 @@
   },
   "geilo-viken-5acf20": {
    "country": "NO",
-   "checked": "2026-12-13"
+   "phone": "+47 906 88 335",
+   "tel": "+4790688335",
+   "label": "Ski patrol",
+   "source": "https://www.skigeilo.no/sites/cb_skigeilodev/files/SkiGeilo%20Alpinkart%20SKILT%20A3-netto%2011-24_WEB.png",
+   "source_note": "the resort's own trail map, read 2026-12-26 19:27 UTC: Skipatrulje: +47 906 88 335",
+   "checked": "2026-12-26"
   },
   "gerardmer": {
    "country": "FR",
@@ -2251,7 +2483,11 @@
   },
   "giants-ridge": {
    "country": "US",
-   "checked": "2026-12-13"
+   "phone": "218-865-8019",
+   "tel": "+12188658019",
+   "label": "Ski patrol",
+   "source": "https://www.giantsridge.com/safety/",
+   "checked": "2026-12-26"
   },
   "glen-eden": {
    "country": "CA",
@@ -2271,7 +2507,12 @@
   },
   "golm": {
    "country": "AT",
-   "checked": "2026-12-13"
+   "phone": "+43 5556 701 84534",
+   "tel": "+43555670184534",
+   "label": "Ski patrol",
+   "source": "https://www.golm.at/gsl/pdfs/gsl/prospekte/golm-winter.pdf",
+   "source_note": "the resort's own winter folder, page 2, read 2026-12-26 21:46 UTC: PISTENRETTUNG GOLM T. +43 5556 701 84534",
+   "checked": "2026-12-26"
   },
   "gore-mountain": {
    "country": "US",
@@ -2299,11 +2540,20 @@
   },
   "grand-targhee": {
    "country": "US",
-   "checked": "2026-11-24"
+   "phone": "307-203-7627",
+   "tel": "+13072037627",
+   "label": "Grand Targhee Ski Patrol dispatch",
+   "source": "https://www.grandtarghee.com/mountain/mountain-info/mountain-safety",
+   "checked": "2026-12-25"
   },
   "grandeco-snow": {
    "country": "JP",
-   "checked": "2026-12-13"
+   "phone": "+81 241 32 2530",
+   "tel": "+81241322530",
+   "label": "Grandeco emergency contact (with ski patrol)",
+   "source": "https://grandecoresort.co.jp/snow/course/",
+   "source_note": "read 2026-12-27, about 01:54 UTC: 緊急時には 連絡先： TEL: 0241-32-2530 (9:00~17:00) 担当者がパトロール隊と連携し、現場急行など必要なサポートを手配いたします; the trail map prints 緊急連絡 EMERGENCY CONTACT 0241-32-2530",
+   "checked": "2026-12-27"
   },
   "grandvalira": {
    "country": "AD",
@@ -2351,11 +2601,20 @@
   },
   "gressoney-saint-jean": {
    "country": "IT",
-   "checked": "2026-12-13"
+   "checked": "2026-12-26",
+   "phone": "+39 0125 303111",
+   "tel": "+390125303111",
+   "label": "Ski patrol",
+   "source": "https://visitmonterosa.com/sites/default/files/skirama/sfondo/18593/71574/skirama-WEISSMATTEN-per-sito-web-2026-27_0.jpg"
   },
   "grindelwald-first": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "phone": "+41 33 828 77 33",
+   "tel": "+41338287733",
+   "label": "Ski patrol",
+   "source": "https://maps.jungfrau.ch/winter/grindelwald-first",
+   "source_note": "the resort's own winter map, read 2026-12-27 00:20 UTC: SOS Point - First +41 33 828 77 33",
+   "checked": "2026-12-27"
   },
   "groarltal-dorfgastein": {
    "country": "AT",
@@ -2382,9 +2641,10 @@
    "phone": "604.998.4321",
    "tel": "+16049984321",
    "label": "Patrol and emergencies",
-   "source": "https://grousemountain.com/summer-mountain-safety",
-   "note": "the resort page says FOR PATROL AND EMERGENCIES, CALL 604.998.4321; found by web search (page not opened from the container), and the page is the summer safety page",
-   "checked": "2026-11-24"
+   "source": "https://www.grousemountain.com/safety-risk-awareness",
+   "note": "The resort's number for patrol and emergencies.",
+   "source_note": "read on the resort's own page, 2026-12-26: under Winter Safety it says FOR PATROL AND EMERGENCIES, CALL 604.998.4321; its summer safety page says the same",
+   "checked": "2026-12-26"
   },
   "grovelfjall": {
    "country": "SE",
@@ -2392,11 +2652,20 @@
   },
   "grusch-danusa": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "checked": "2026-12-26",
+   "phone": "+41 81 330 31 33",
+   "tel": "+41813303133",
+   "label": "Ski patrol",
+   "source": "https://www.gruesch-danusa.ch/pistenbericht"
   },
   "gstaad-saanen-rougemont": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "phone": "+41 33 744 14 14",
+   "tel": "+41337441414",
+   "label": "Emergency on the mountain",
+   "source": "https://bergbahnen-gstaad.ch/winter/informationen/pistenplan",
+   "source_note": "the lift company's own page, read 2026-12-26 23:25 UTC: Notfall Rettungszentrale: +41 33 744 14 14",
+   "checked": "2026-12-26"
   },
   "gubaha": {
    "country": "RU",
@@ -2420,15 +2689,29 @@
   },
   "hachimantai-panorama-are": {
    "country": "JP",
-   "checked": "2026-12-13"
+   "phone": "+81 195 78 2577",
+   "tel": "+81195782577",
+   "label": "Panorama ski field office, emergency contact",
+   "source": "https://www.hachimantai.co.jp/winter/cmscontrol/wp-content/uploads/2026/12/gerenndemapu.jpg",
+   "source_note": "course map read 2026-12-27, about 03:07 UTC: 緊急の連絡先（スキー場事務所） パノラマスキー場 0195-78-2577",
+   "checked": "2026-12-27"
   },
   "hachimantai-shimokura": {
    "country": "JP",
-   "checked": "2026-12-13"
+   "phone": "+81 195 78 3456",
+   "tel": "+81195783456",
+   "label": "Shimokura ski field office, emergency contact",
+   "source": "https://www.hachimantai.co.jp/winter/cmscontrol/wp-content/uploads/2026/12/gerenndemapu.jpg",
+   "source_note": "course map read 2026-12-27, about 03:07 UTC: 緊急の連絡先（スキー場事務所） 下倉スキー場 0195-78-3456",
+   "checked": "2026-12-27"
   },
   "hafjell": {
    "country": "NO",
-   "checked": "2026-12-13"
+   "phone": "+47 404 01 500",
+   "tel": "+4740401500",
+   "label": "Hafjell Ski Patrol",
+   "source": "https://www.alpinco.com/no/skisikkerhet",
+   "checked": "2026-12-25"
   },
   "hagenberg": {
    "country": "AT",
@@ -2448,11 +2731,19 @@
   },
   "hakuba-happo-one": {
    "country": "JP",
-   "checked": "2026-12-13"
+   "phone": "+81 261-72-3704",
+   "tel": "+81261723704",
+   "label": "Happo-one Ski Patrol (rescue)",
+   "source": "https://www.happo-one.jp/wp2019/wp-content/themes/happo-one2020/img/info/pamphlet/2026-2027/course_map.jpg",
+   "checked": "2026-12-25"
   },
   "hakuba-iwatake": {
    "country": "JP",
-   "checked": "2026-12-13"
+   "phone": "+81 261-72-6706",
+   "tel": "+81261726706",
+   "label": "Hakuba Iwatake Ski Patrol",
+   "source": "https://iwatake-mountain-resort.com/wp-content/uploads/2026/02/2025_JAP_A4_ol_t_s.pdf",
+   "checked": "2026-12-27"
   },
   "hakuba-sanosaka-snow": {
    "country": "JP",
@@ -2568,11 +2859,21 @@
   },
   "hinterstoder": {
    "country": "AT",
-   "checked": "2026-12-13"
+   "phone": "+43 7564 5275",
+   "tel": "+4375645275",
+   "label": "Hinterstoder resort office (accident reports)",
+   "note": "The resort's general line, also for reporting accidents. In an emergency call 140 or 112.",
+   "source": "https://skisport.com/fileadmin/user_upload/HiWu/Winterfolder_26_27.pdf",
+   "source_note": "the resort's own winter folder 2026/27, read 2026-12-26 18:41 UTC: Pisten- und Rettungsdienst / Meldestellen: Kassa, Bahn- und Schleppliftstationen! +43(0)7564/5275",
+   "checked": "2026-12-26"
   },
   "hintertuxer-gletscher": {
    "country": "AT",
-   "checked": "2026-12-13"
+   "checked": "2026-12-25",
+   "phone": "144",
+   "tel": "144",
+   "label": "Emergency number (on the resort's trail map)",
+   "source": "https://www.hintertuxergletscher.at/uploads/tx_bh/7024/pano_gletscher_2026-27_mitlegende.pdf"
   },
   "hirmentaz-les-haberes": {
    "country": "FR",
@@ -2595,8 +2896,8 @@
    "checked": "2026-12-13"
   },
   "hochficht-bohmerwald": {
-   "country": "CZ",
-   "checked": "2026-12-13"
+   "country": "AT",
+   "checked": "2026-12-25"
   },
   "hochkar": {
    "country": "AT",
@@ -2607,8 +2908,8 @@
    "checked": "2026-12-13"
   },
   "hochlitten-riefensberg": {
-   "country": "DE",
-   "checked": "2026-12-13"
+   "country": "AT",
+   "checked": "2026-12-25"
   },
   "hochoetz-kuhtai": {
    "country": "AT",
@@ -2688,7 +2989,11 @@
   },
   "hudson-bay-mountain": {
    "country": "CA",
-   "checked": "2026-12-13"
+   "phone": "250-846-0509",
+   "tel": "+12508460509",
+   "label": "Ski patrol",
+   "source": "https://www.hudsonbaymountain.com/safetyandrisk",
+   "checked": "2026-12-25"
   },
   "huff-hills": {
    "country": "US",
@@ -2723,8 +3028,8 @@
    "checked": "2026-12-13"
   },
   "ifen": {
-   "country": "DE",
-   "checked": "2026-12-13"
+   "country": "AT",
+   "checked": "2026-12-25"
   },
   "iizuna-higashi-kogen": {
    "country": "JP",
@@ -2744,7 +3049,11 @@
   },
   "ishiuchi-maruyama": {
    "country": "JP",
-   "checked": "2026-12-13"
+   "phone": "+81 25-783-2177",
+   "tel": "+81257832177",
+   "label": "Ishiuchi Maruyama Patrol Center",
+   "source": "https://ishiuchi.or.jp/winter/wp/wp-content/uploads/2025/12/25-26_ysl%EF%BC%86ishiuchi_%E3%83%9E%E3%83%83%E3%83%97.pdf",
+   "checked": "2026-12-25"
   },
   "iso-syote": {
    "country": "FI",
@@ -2752,7 +3061,11 @@
   },
   "isola-2000": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "checked": "2026-12-25",
+   "phone": "+33 4 97 22 22 22",
+   "tel": "+33497222222",
+   "label": "Mountain rescue (Secours en montagne)",
+   "source": "https://isola2000.com/wp-content/uploads/2026/12/guide-pratique-hiver-web.pdf#page=55"
   },
   "itoigawa-seaside-valley": {
    "country": "JP",
@@ -2788,7 +3101,12 @@
   },
   "jakobshorn": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "checked": "2026-12-26",
+   "phone": "+41 81 417 62 80",
+   "tel": "+41814176280",
+   "label": "SOS phone Jakobshorn",
+   "source": "https://api.davos.ch/fileadmin/user_upload/dokumente/informieren/Karte_Broschueren/Pistenplan-DKM.pdf",
+   "note": "Printed on the piste map of winter 2026/27."
   },
   "janske-lazne-cerna-hora": {
    "country": "CZ",
@@ -2800,7 +3118,12 @@
   },
   "jasenska-dolina": {
    "country": "SK",
-   "checked": "2026-12-13"
+   "phone": "18 300",
+   "tel": "18300",
+   "label": "Mountain rescue (HZS)",
+   "source": "https://www.jasenskadolina.sk/",
+   "source_note": "the resort's own page, read 2026-12-26 22:55 UTC: Horská záchranná služba Zavolať na 18 300",
+   "checked": "2026-12-26"
   },
   "jasna-low-tatras": {
    "country": "SK",
@@ -2880,7 +3203,11 @@
   },
   "kamui-links": {
    "country": "JP",
-   "checked": "2026-12-13"
+   "phone": "+81 166-72-2311",
+   "tel": "+81166722311",
+   "label": "Kamui Ski Links ski patrol (direct)",
+   "source": "https://www.kamui-skilinks.com/today/",
+   "checked": "2026-12-26"
   },
   "kandatsu-kogen-kandatsu-kogen-suki-ba": {
    "country": "JP",
@@ -2888,11 +3215,21 @@
   },
   "kandersteg": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "phone": "+41 79 481 01 12",
+   "tel": "+41794810112",
+   "label": "Oeschinensee ski patrol",
+   "source": "https://www.oeschinensee.ch/skifahren/",
+   "note": "Printed as SOS-Patrouilleur, during operating hours; the winter panorama prints the same number.",
+   "checked": "2026-12-25"
   },
   "kappl": {
    "country": "AT",
-   "checked": "2026-12-13"
+   "phone": "+43 5445 6251 135",
+   "tel": "+4354456251135",
+   "label": "Ski patrol",
+   "source": "https://www.kappl-see.com/de/reise-planen/service-kontakt",
+   "source_note": "the valley's own service page, read 2026-12-26: Pistenrettung Kappl: +43 5445 6251 135",
+   "checked": "2026-12-26"
   },
   "kaprun-kitzsteinhorn-maiskogel": {
    "country": "AT",
@@ -2900,7 +3237,12 @@
   },
   "karpacz-arena": {
    "country": "PL",
-   "checked": "2026-12-13"
+   "phone": "+48 601 100 300",
+   "tel": "+48601100300",
+   "label": "Mountain rescue (GOPR)",
+   "source": "https://karpaczskiarena.pl/wp-content/uploads/2021/12/mapa_zima_stoki_2021_EN.png",
+   "source_note": "the resort's own map, read 2026-12-26 22:19 UTC: EMERGENCY NUMBERS IN THE MOUNTAINS 985 or 601 100 300, with the sign of GOPR",
+   "checked": "2026-12-26"
   },
   "kartepe": {
    "country": "TR",
@@ -2931,12 +3273,17 @@
    "checked": "2026-12-13"
   },
   "kaunertaler-gletscher": {
-   "country": "IT",
-   "checked": "2026-12-13"
+   "country": "AT",
+   "checked": "2026-12-25"
   },
   "kawaba-kawaba-suki-ba": {
    "country": "JP",
-   "checked": "2026-12-13"
+   "phone": "+81 278 52 3348",
+   "tel": "+81278523348",
+   "label": "Kawaba injuries and rescue (8:00 to 16:30)",
+   "source": "https://www.kawaba.co.jp/emergency-contact/",
+   "source_note": "read 2026-12-27, about 02:06 UTC: ゲレンデ内での事故・ケガ等による緊急連絡はこちらまで TEL: 0278-52-3348 ※接続可能時間8:00~16:30まで",
+   "checked": "2026-12-27"
   },
   "kayseri-erciyes": {
    "country": "TR",
@@ -2959,9 +3306,8 @@
    "phone": "250.439.5420",
    "tel": "+12504395420",
    "label": "Ski patrol",
-   "source": "https://skimap.org/skimaps/view/37138",
-   "note": "printed on the resort 2025-26 trail map: ON-MOUNTAIN EMERGENCIES: Ski Patrol 250.439.5420",
-   "checked": "2026-11-24"
+   "source": "https://kickinghorseresort.com/wp-content/uploads/2026/12/KHmap26-FOLDED-MAPv2-1.pdf",
+   "checked": "2026-12-25"
   },
   "kiental": {
    "country": "CH",
@@ -2989,7 +3335,11 @@
   },
   "kiroro": {
    "country": "JP",
-   "checked": "2026-12-13"
+   "phone": "+81 135-34-7175",
+   "tel": "+81135347175",
+   "label": "Kiroro Ski Patrol office (emergency call)",
+   "source": "https://www.kiroro.co.jp/wp-content/themes/kiroro_new_v2/doc/skiguide-2026-27-en.pdf",
+   "checked": "2026-12-26"
   },
   "kirpichiki": {
    "country": "RU",
@@ -3101,7 +3451,11 @@
   },
   "kvitfjell": {
    "country": "NO",
-   "checked": "2026-12-13"
+   "phone": "+47 476 46 527",
+   "tel": "+4747646527",
+   "label": "Kvitfjell Ski Patrol",
+   "source": "https://www.alpinco.com/no/skisikkerhet",
+   "checked": "2026-12-25"
   },
   "kyowa-snow-park": {
    "country": "JP",
@@ -3109,7 +3463,12 @@
   },
   "l-alpe-du-grand-serre": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "phone": "+33 4 76 72 19 91",
+   "tel": "+33476721991",
+   "label": "Ski patrol",
+   "source": "https://media.matheysine-tourisme.com/filer_public/4a/da/4ada741c-3ff1-4a98-a58e-6b4c7c0ce1d2/plan_piste_ags_2026_web.pdf",
+   "source_note": "the resort's own piste map 2026, read 2026-12-26 16:41 UTC: SECOURS +33 (0)4 76 72 19 91",
+   "checked": "2026-12-26"
   },
   "l-audibergue": {
    "country": "FR",
@@ -3133,7 +3492,12 @@
   },
   "la-feclaz": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "phone": "+33 4 79 70 29 98",
+   "tel": "+33479702998",
+   "label": "Emergency on the mountain",
+   "source": "https://www.chamberymontagnes.com/app/uploads/chambery/2025/10/Plan-des-pistes-Alpin-La-Feclaz.pdf",
+   "source_note": "the resort's own piste map, read 2026-12-26 19:28 UTC: SECOURS 04 79 70 29 98 de 9h à 17h ou 112",
+   "checked": "2026-12-26"
   },
   "la-forclaz": {
    "country": "CH",
@@ -3145,7 +3509,11 @@
   },
   "la-molina": {
    "country": "ES",
-   "checked": "2026-12-13"
+   "phone": "+34 972 14 50 87",
+   "tel": "+34972145087",
+   "label": "La Molina emergencies (SOS)",
+   "source": "https://pirineu365.cat/wp-content/uploads/2026/12/planol_hivern_molina_digital_2027.pdf",
+   "checked": "2026-12-25"
   },
   "la-norma": {
    "country": "FR",
@@ -3173,7 +3541,11 @@
   },
   "la-rosiere": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "phone": "+33 4 79 40 12 02",
+   "tel": "+33479401202",
+   "label": "La Rosière ski patrol (secours)",
+   "source": "https://www.larosiere.ski/fr/securite",
+   "checked": "2026-12-25"
   },
   "la-thuile": {
    "country": "IT",
@@ -3241,7 +3613,12 @@
   },
   "le-collet-d-allevard": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "phone": "+33 4 76 45 05 65",
+   "tel": "+33476450565",
+   "label": "Ski patrol",
+   "source": "https://reservation.lecollet.com/medias/documents/documentation/documentation-PLANPISTE-FR.pdf",
+   "source_note": "the resort's own piste plan, page 1, read 2026-12-26 17:17 UTC: Secours, Service des pistes n°+33 (0)4 76 45 05 65",
+   "checked": "2026-12-26"
   },
   "le-grand-bornand": {
    "country": "FR",
@@ -3273,7 +3650,12 @@
   },
   "le-revard": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "phone": "+33 4 79 70 29 98",
+   "tel": "+33479702998",
+   "label": "Emergency on the mountain",
+   "source": "https://www.chamberymontagnes.com/app/uploads/chambery/2025/10/Plan-des-pistes-Alpin-Le-Revard.pdf",
+   "source_note": "the resort's own piste map (December 2024), read 2026-12-26 20:15 UTC: SECOURS 04 79 70 29 98 de 9h à 17h ou 112",
+   "checked": "2026-12-26"
   },
   "le-sauze-1400-le-super-sauze-1700": {
    "country": "FR",
@@ -3301,7 +3683,12 @@
   },
   "lermoos-grubigstein": {
    "country": "AT",
-   "checked": "2026-12-13"
+   "phone": "+43 5673 2323-112",
+   "tel": "+4356732323112",
+   "label": "Lift station Lermoos (accidents)",
+   "source": "https://www.bergbahnen-langes.at/media/lermoos_pistenplan_071124-25_web.pdf",
+   "source_note": "the lift company's leaflet for winter 2024/25, read 2026-12-27 01:46 UTC (two winters old): Notrufnummern ... Talstation Lermoos: +43(0)5673-2323-112. The base number +43 5673 2323 stands on the company's current contact page, www.bergbahnen-langes.at/kontakt/, read 2026-12-27 01:59 UTC",
+   "checked": "2026-12-27"
   },
   "les-7-laux": {
    "country": "FR",
@@ -3333,7 +3720,13 @@
   },
   "les-entremonts": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "phone": "+33 4 79 65 84 72",
+   "tel": "+33479658472",
+   "label": "First-aid post Le Mollard",
+   "source": "https://www.entremonts.fr/domaine-skiable/plan-des-pistes/",
+   "source_note": "the resort's own piste plan, read 2026-12-26: Poste de secours / Secours 04 79 65 84 72",
+   "note": "Printed on the piste plan for the first-aid post at Le Mollard.",
+   "checked": "2026-12-26"
   },
   "les-grands-montets": {
    "country": "FR",
@@ -3341,7 +3734,12 @@
   },
   "les-karellis": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "phone": "+33 4 79 59 50 30",
+   "tel": "+33479595030",
+   "label": "Ski patrol",
+   "source": "https://www.karellis.com/wp-content/uploads/Plan-des-pistes-2023-compresse.pdf",
+   "source_note": "the resort's own piste map, read 2026-12-26 17:58 UTC: 04 79 59 50 30 poste de secours et informations",
+   "checked": "2026-12-26"
   },
   "les-marecottes": {
    "country": "CH",
@@ -3441,11 +3839,20 @@
   },
   "lost-trail": {
    "country": "US",
-   "checked": "2026-11-23"
+   "phone": "406-499-5943",
+   "tel": "+14064995943",
+   "label": "Ski patrol",
+   "source": "https://losttrail.com/ski-patrol/",
+   "checked": "2026-12-25"
   },
   "lost-valley": {
    "country": "US",
-   "checked": "2026-12-13"
+   "phone": "207-784-1561",
+   "tel": "+12077841561",
+   "label": "Ski patrol",
+   "source": "https://www.lostvalleyski.com/safety/",
+   "note": "During resort operating hours.",
+   "checked": "2026-12-26"
   },
   "loup-loup-bowl": {
    "country": "US",
@@ -3453,11 +3860,19 @@
   },
   "loveland-basin": {
    "country": "US",
-   "checked": "2026-11-23"
+   "phone": "(303) 571-5580 ext. 134",
+   "tel": "+13035715580,134",
+   "label": "Loveland Ski Patrol",
+   "source": "https://skiloveland.com/plan-your-trip/safety/",
+   "checked": "2026-12-25"
   },
   "loveland-valley": {
    "country": "US",
-   "checked": "2026-12-13"
+   "phone": "(303) 571-5580 ext. 143",
+   "tel": "+13035715580,143",
+   "label": "Loveland Valley Ski Patrol",
+   "source": "https://skiloveland.com/plan-your-trip/safety/",
+   "checked": "2026-12-25"
   },
   "lus-la-jarjatte": {
    "country": "FR",
@@ -3480,8 +3895,8 @@
    "phone": "802-989-0012",
    "tel": "+18029890012",
    "label": "Mad River Glen Ski Patrol",
-   "source": "https://skimap.org/skimaps/view/35347",
-   "checked": "2026-11-23"
+   "source": "https://www.madriverglen.com/ski-patrol/",
+   "checked": "2026-12-25"
   },
   "mad-river-mountain": {
    "country": "US",
@@ -3497,7 +3912,12 @@
   },
   "madrisa": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "checked": "2026-12-26",
+   "phone": "+41 81 410 21 83",
+   "tel": "+41814102183",
+   "label": "SOS phone Madrisa",
+   "source": "https://api.davos.ch/fileadmin/user_upload/dokumente/informieren/Karte_Broschueren/Pistenplan-DKM.pdf",
+   "note": "Printed on the piste map of winter 2026/27."
   },
   "magic-mountain": {
    "country": "US",
@@ -3513,7 +3933,12 @@
   },
   "makov-kasarne": {
    "country": "SK",
-   "checked": "2026-12-13"
+   "phone": "18 300",
+   "tel": "18300",
+   "label": "Mountain rescue (HZS)",
+   "source": "https://www.kasarnejavorniky.sk/",
+   "source_note": "the resort's own page, read 2026-12-26 21:21 UTC: HZS: 18 300",
+   "checked": "2026-12-26"
   },
   "malbun": {
    "country": "LI",
@@ -3529,7 +3954,12 @@
   },
   "malyovitsa": {
    "country": "BG",
-   "checked": "2026-12-13"
+   "phone": "1470",
+   "tel": "1470",
+   "label": "Mountain rescue (PSS)",
+   "source": "https://malyovitsa.com/wp-content/uploads/2026/12/obshti-usloviya-za-polzvane-na-ski-zona.pdf",
+   "source_note": "the ski zone's own general terms, 9.1, read 2026-12-26 21:50 UTC: Планинската спасителна служба при Българския червен кръст (ПСС при БЧК) отговаря на тел. 1470 или на тел. 112",
+   "checked": "2026-12-26"
   },
   "mammoth": {
    "country": "US",
@@ -3537,7 +3967,7 @@
    "tel": "+17609340611",
    "label": "Mammoth on-hill emergency line",
    "source": "https://www.mammothmountain.com/on-the-mountain/safety",
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "manganui": {
    "country": "NZ",
@@ -3557,7 +3987,11 @@
   },
   "marble-mountain": {
    "country": "CA",
-   "checked": "2026-12-13"
+   "phone": "709-640-8650",
+   "tel": "+17096408650",
+   "label": "Emergency on the mountain",
+   "source": "https://skimarble.com/health-safety/",
+   "checked": "2026-12-25"
   },
   "marmolada": {
    "country": "IT",
@@ -3569,7 +4003,12 @@
   },
   "martinske-hole-zilina-065bb4": {
    "country": "SK",
-   "checked": "2026-12-13"
+   "phone": "18 300",
+   "tel": "18300",
+   "label": "Mountain rescue (HZS)",
+   "source": "https://www.martinky.com/",
+   "source_note": "the foot of the resort's own page, read 2026-12-26 20:36 UTC: TIESŇOVÉ VOLANIE HZS (Horská záchranná služba) 18 300",
+   "checked": "2026-12-26"
   },
   "marunuma-kogen": {
    "country": "JP",
@@ -3580,8 +4019,8 @@
    "phone": "540-289-4925",
    "tel": "+15402894925",
    "label": "Massanutten Ski & Bike Patrol",
-   "source": "https://www.massresort.com/play/safety-message/ski-patrol/",
-   "checked": "2026-11-24"
+   "source": "https://www.massresort.com/about/safety/",
+   "checked": "2026-12-26"
   },
   "master-lesser-poland-voivodeship-eec299": {
    "country": "PL",
@@ -3625,7 +4064,12 @@
   },
   "metabief-mont-d-or": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "phone": "+33 3 81 49 28 97",
+   "tel": "+33381492897",
+   "label": "Ski patrol",
+   "source": "https://www.station-metabief.com/fr/page/securite",
+   "source_note": "the resort's own safety page, read 2026-12-26: vous pouvez contacter notre service des pistes au 03 81 49 28 97",
+   "checked": "2026-12-26"
   },
   "mijanes-donezan": {
    "country": "FR",
@@ -3733,7 +4177,8 @@
    "tel": "+18198436548,8448",
    "label": "Patrouille (ski patrol)",
    "source": "https://skimap.org/skimaps/view/44295",
-   "note": "printed beside Patrouille on the resort 2025-26 trail map",
+   "note": "Extension 8448. Printed on the trail map of winter 2025/26.",
+   "source_note": "printed beside Patrouille on the resort 2025-26 trail map",
    "checked": "2026-11-24"
   },
   "mont-orignal": {
@@ -3750,11 +4195,21 @@
   },
   "mont-sainte-anne": {
    "country": "CA",
-   "checked": "2026-11-23"
+   "phone": "418-827-4561 ext. 4444",
+   "tel": "+14188274561,4444",
+   "label": "Patrouille Mont-Sainte-Anne (ski patrol)",
+   "source": "https://mont-sainte-anne.com/securite-en-montagne/",
+   "checked": "2026-12-25"
   },
   "mont-saxonnex": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "checked": "2026-12-26",
+   "phone": "+33 6 49 98 18 06",
+   "tel": "+33649981806",
+   "label": "Ski patrol",
+   "source": "https://static.apidae-tourisme.com/filestore/objets-touristiques/documents/15/24/38475791/2025_26_PLAN_PISTE_MONTSAX+2.pdf",
+   "note": "Printed on the piste map of winter 2025/26.",
+   "source_note": "On the piste map 2025/26, still the one linked on 2026-12-26 from the tourist office's 2026/27 page (www.cluses-montagnes-tourisme.com/domaine/domaine-skiable-les-3-villages-mont-saxonnex/)."
   },
   "mont-serein": {
    "country": "FR",
@@ -3782,7 +4237,12 @@
   },
   "montagnes-de-lans": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "phone": "+33 4 76 95 43 04",
+   "tel": "+33476954304",
+   "label": "Ski patrol",
+   "source": "https://skipass.lansenvercors.com/media/v/e5f39c8fd8/download/lansenvercorsb2c/cms/media/S%C3%A9lection%20photos%20e-liberty/Plan%20Piste/REML_PlAN_DES_PISTES_web.pdf",
+   "source_note": "the resort's own piste plan REML_PlAN_DES_PISTES_web.pdf, read 2026-12-26 17:11 UTC: SECOURS 04 76 95 43 04",
+   "checked": "2026-12-26"
   },
   "montana-snowbowl": {
    "country": "US",
@@ -3818,7 +4278,12 @@
   },
   "mount-ashland": {
    "country": "US",
-   "checked": "2026-11-23"
+   "phone": "541-482-2897",
+   "tel": "+15414822897",
+   "label": "Ski patrol",
+   "source": "https://www.mtashland.com/safety-2/",
+   "note": "Printed under 'To Contact Ski Patrol Call'; it is also the ski area's main number.",
+   "checked": "2026-12-25"
   },
   "mount-bohemia": {
    "country": "US",
@@ -3854,7 +4319,11 @@
   },
   "mount-hutt": {
    "country": "NZ",
-   "checked": "2026-12-13"
+   "phone": "+64 3 307 6323",
+   "tel": "+6433076323",
+   "label": "Mt Hutt ski patrol",
+   "source": "https://www.mthutt.co.nz/contact",
+   "checked": "2026-12-25"
   },
   "mount-kato": {
    "country": "US",
@@ -3935,15 +4404,19 @@
   },
   "mt-bachelor": {
    "country": "US",
-   "checked": "2026-11-23"
+   "phone": "541-693-0911",
+   "tel": "+15416930911",
+   "label": "Mt. Bachelor Ski Patrol Dispatch",
+   "source": "https://www.mtbachelor.com/culture/community/contact-us/",
+   "checked": "2026-12-25"
   },
   "mt-baker": {
    "country": "US",
    "phone": "360-300-7070",
    "tel": "+13603007070",
    "label": "Ski patrol",
-   "source": "https://skimap.org/skimaps/view/49246",
-   "checked": "2026-11-24"
+   "source": "https://www.mtbaker.us/the-mountain/trail-map/",
+   "checked": "2026-12-26"
   },
   "mt-baldy": {
    "country": "US",
@@ -3983,15 +4456,20 @@
   },
   "mt-norquay": {
    "country": "CA",
-   "checked": "2026-11-23"
+   "phone": "403-760-3003",
+   "tel": "+14037603003",
+   "label": "Norquay Ski Patrol",
+   "hours": "9:30 am to 4:30 pm and during night skiing",
+   "source": "https://banffnorquay.com/safety-risk-awareness/",
+   "checked": "2026-12-25"
   },
   "mt-seymour": {
    "country": "CA",
-   "phone": "604.630.6528",
+   "phone": "604-630-6528",
    "tel": "+16046306528",
    "label": "Mt Seymour on-hill emergency",
-   "source": "https://skimap.org/skimaps/view/30094",
-   "checked": "2026-11-23"
+   "source": "https://mtseymour.ca/the-mountain/mountain-safety",
+   "checked": "2026-12-25"
   },
   "mt-spokane": {
    "country": "US",
@@ -4019,7 +4497,11 @@
   },
   "murren-schilthorn": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "checked": "2026-12-25",
+   "phone": "+41 33 856 21 46",
+   "tel": "+41338562146",
+   "label": "Piste rescue (red cross on the resort's piste map)",
+   "source": "https://schilthorn.ch/cmsfiles/posts/documents/schilthorn_pistenplan_legende.pdf"
   },
   "myoko-suginohara": {
    "country": "JP",
@@ -4027,7 +4509,12 @@
   },
   "myrkdalen": {
    "country": "NO",
-   "checked": "2026-12-13"
+   "phone": "+47 415 18 002",
+   "tel": "+4741518002",
+   "label": "Ski patrol",
+   "source": "https://www.norwaysbest.com/en/myrkdalen/ski-resort/safe-in-myrkdalen",
+   "source_note": "the resort's own safety page, read 2026-12-27 02:03 UTC: Ski Patrol: 415 18 002 ... This number is available during the ski resort's operating hours",
+   "checked": "2026-12-27"
   },
   "mystery-mountain-winter-park": {
    "country": "CA",
@@ -4046,9 +4533,8 @@
    "phone": "1 (403) 591-7777 ext. 7238",
    "tel": "+14035917777,7238",
    "label": "Ski patrol",
-   "source": "https://skinakiska.com/?p=5769",
-   "note": "resort Emergency Line page: dial 1 (403) 591-7777 Ext. 7238 for ski patrol; found by web search (page not opened from the container)",
-   "checked": "2026-11-24"
+   "source": "https://skinakiska.com/discover-nakiska/mountain-safety/",
+   "checked": "2026-12-25"
   },
   "nalovardo": {
    "country": "SE",
@@ -4079,8 +4565,8 @@
    "checked": "2026-12-13"
   },
   "nassfeld-mokrine": {
-   "country": "IT",
-   "checked": "2026-12-13"
+   "country": "AT",
+   "checked": "2026-12-25"
   },
   "nax-mont-noble": {
    "country": "CH",
@@ -4128,11 +4614,20 @@
   },
   "nordic-valley-wolf-mountain": {
    "country": "US",
-   "checked": "2026-12-13"
+   "phone": "385-298-0152",
+   "tel": "+13852980152",
+   "label": "Ski patrol",
+   "source": "https://www.nordicvalley.ski/nordic-valley-trail-map/",
+   "checked": "2026-12-26"
   },
   "norefjell": {
    "country": "NO",
-   "checked": "2026-12-13"
+   "phone": "+47 32 15 01 00",
+   "tel": "+4732150100",
+   "label": "Ski patrol",
+   "source": "https://www.norefjell.com/skibakker",
+   "source_note": "the resort's own page, read 2026-12-26 22:42 UTC: Trenger du skipatrulje? Kontakt +47 32 15 01 00",
+   "checked": "2026-12-26"
   },
   "norn-minakami": {
    "country": "JP",
@@ -4168,7 +4663,11 @@
   },
   "nozawa-onsen": {
    "country": "JP",
-   "checked": "2026-12-13"
+   "phone": "+81 269-85-3456",
+   "tel": "+81269853456",
+   "label": "Nozawa Onsen Patrol Office (injury)",
+   "source": "https://en.nozawaski.com/cms/wp-content/uploads/2026/11/Gerende2027-EN-web.pdf",
+   "checked": "2026-12-26"
   },
   "nub-s-nob": {
    "country": "US",
@@ -4204,7 +4703,12 @@
   },
   "oc-bjelasnica-zoi-84": {
    "country": "BA",
-   "checked": "2026-12-13"
+   "phone": "+387 62 20 60 80",
+   "tel": "+38762206080",
+   "label": "Mountain rescue (GSS)",
+   "source": "https://mapa.ocbjelasnica.com/",
+   "source_note": "the resort's own interactive map, read 2026-12-26 19:05 UTC: Gorska Služba Spašavanja- +387 62 20 60 80",
+   "checked": "2026-12-26"
   },
   "ofterschwang-gunzesried": {
    "country": "DE",
@@ -4245,7 +4749,11 @@
   },
   "oppdal-skisenter": {
    "country": "NO",
-   "checked": "2026-12-13"
+   "phone": "+47 905 94 485",
+   "tel": "+4790594485",
+   "label": "Oppdal Ski Patrol",
+   "source": "https://www.alpinco.com/no/skisikkerhet",
+   "checked": "2026-12-25"
   },
   "orava-snow": {
    "country": "SK",
@@ -4269,7 +4777,11 @@
   },
   "osorakan-snow-park": {
    "country": "JP",
-   "checked": "2026-12-13"
+   "phone": "+81 826-28-7007",
+   "tel": "+81826287007",
+   "label": "Osorakan emergencies and injuries",
+   "source": "https://osorakan.co.jp/winter/usage-notes/",
+   "checked": "2026-12-26"
   },
   "otis-ridge": {
    "country": "US",
@@ -4293,11 +4805,11 @@
   },
   "pajarito-mountain": {
    "country": "US",
-   "phone": "(505) 662-1991",
+   "phone": "505-662-1991",
    "tel": "+15056621991",
    "label": "Pajarito Ski Patrol",
-   "source": "https://skimap.org/skimaps/view/45703",
-   "checked": "2026-11-23"
+   "source": "https://www.pajarito.ski/ski-patrol/",
+   "checked": "2026-12-25"
   },
   "pal-arinsal": {
    "country": "AD",
@@ -4338,9 +4850,9 @@
    "country": "CA",
    "phone": "250.341.3650",
    "tel": "+12503413650",
-   "label": "Panorama emergency line",
-   "source": "https://skimap.org/skimaps/view/29614",
-   "checked": "2026-11-23"
+   "label": "Panorama Ski Patrol",
+   "source": "https://www.panoramaresort.com/while-you-are-here/mountain-safety",
+   "checked": "2026-12-25"
   },
   "paoli-peaks": {
    "country": "US",
@@ -4360,7 +4872,12 @@
   },
   "paseky-nad-jizerou": {
    "country": "CZ",
-   "checked": "2026-12-13"
+   "phone": "1210",
+   "tel": "1210",
+   "label": "Mountain rescue (Horská služba)",
+   "source": "https://www.skipaseky.cz/images/skiareal/mapy/mapa%20SkiPaseky%202025_final.jpg",
+   "source_note": "the resort's own piste map 2025, read 2026-12-26 20:38 UTC: HS +420 1210, beside a red cross",
+   "checked": "2026-12-26"
   },
   "pass-powderkeg": {
    "country": "CA",
@@ -4375,8 +4892,8 @@
    "phone": "603-428-7911",
    "tel": "+16034287911",
    "label": "Pats Peak Ski Patrol",
-   "source": "https://patspeak.com/?p=3375",
-   "checked": "2026-11-23"
+   "source": "https://www.patspeak.com/the-mountain/services/ski-patrol/",
+   "checked": "2026-12-26"
   },
   "patscherkofel": {
    "country": "AT",
@@ -4392,7 +4909,12 @@
   },
   "peek-n-peak": {
    "country": "US",
-   "checked": "2026-12-13"
+   "phone": "716-355-4141 ext. 7358",
+   "tel": "+17163554141,7358",
+   "label": "Ski patrol",
+   "source": "https://www.pknpk.com/wp-content/uploads/2026/11/Peak_Rental-Map_8x4ft_2026_SM-scaled.png",
+   "note": "The resort's main number, extension 7358. Printed on its 2026 trail map.",
+   "checked": "2026-12-26"
   },
   "pejo-3000": {
    "country": "IT",
@@ -4440,7 +4962,11 @@
   },
   "pico-mountain": {
    "country": "US",
-   "checked": "2026-11-23"
+   "phone": "802-422-1243",
+   "tel": "+18024221243",
+   "label": "Pico Ski Patrol",
+   "source": "https://picomountain.com/contact-us",
+   "checked": "2026-12-25"
   },
   "pila": {
    "country": "IT",
@@ -4468,8 +4994,13 @@
   },
   "pizol": {
    "country": "CH",
-   "note": "The resort asks guests to alert its slope rescue through the free EchoSOS app.",
-   "checked": "2026-11-23"
+   "phone": "+41 81 300 48 28",
+   "tel": "+41813004828",
+   "label": "Ski patrol",
+   "source": "https://infosnow.ch/~apgmontagne/?id=47&tab=map-wi",
+   "source_note": "the resort's own piste map, read 2026-12-26: SOS +41 (0)81 300 48 28, ausserhalb Betriebszeiten: Nr. 144",
+   "note": "During operating hours; outside them the resort says to call 144. The slope rescue can also be alerted through the free EchoSOS app.",
+   "checked": "2026-12-26"
   },
   "planai-hochwurzen": {
    "country": "AT",
@@ -4489,7 +5020,12 @@
   },
   "poiana-brasov": {
    "country": "RO",
-   "checked": "2026-12-13"
+   "phone": "+40 726 686 693",
+   "tel": "+40726686693",
+   "label": "Mountain rescue (Salvamont)",
+   "source": "https://www.schipoianabrasov.ro/",
+   "source_note": "the resort's own home page, read 2026-12-26 21:13 UTC: Dispeceratul Salvamont Poiana Brașov – tel.: 0726 686 693",
+   "checked": "2026-12-26"
   },
   "poley-mountain": {
    "country": "CA",
@@ -4553,7 +5089,12 @@
   },
   "powderhorn": {
    "country": "US",
-   "checked": "2026-12-13"
+   "phone": "970-268-5355",
+   "tel": "+19702685355",
+   "label": "Ski patrol",
+   "source": "https://www.powderhorn.com/winter-trail-map/",
+   "note": "Printed on the winter trail map; the summer safety page gives the same number.",
+   "checked": "2026-12-25"
   },
   "pra-loup-1600": {
    "country": "FR",
@@ -4565,7 +5106,12 @@
   },
   "pralognan-la-vanoise": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "phone": "+33 4 79 08 70 07",
+   "tel": "+33479087007",
+   "label": "Ski patrol",
+   "source": "https://www.pralognan.com/remontees-mecaniques/",
+   "source_note": "the resort's own page, read 2026-12-27 02:07 UTC: SECOURS SUR PISTES : 04 79 08 70 07 ou 112",
+   "checked": "2026-12-27"
   },
   "praz-de-lys-sommand": {
    "country": "FR",
@@ -4580,8 +5126,8 @@
    "phone": "(970) 385-2178",
    "tel": "+19703852178",
    "label": "Purgatory Ski Patrol dispatch",
-   "source": "https://skimap.org/skimaps/view/48835",
-   "checked": "2026-11-23"
+   "source": "https://www.purgatory.ski/wp-content/uploads/sites/2/2026/11/Purgatory_Winter26-27_TrailMap_Website.pdf",
+   "checked": "2026-12-25"
   },
   "puy-saint-vincent": {
    "country": "FR",
@@ -4625,7 +5171,7 @@
    "tel": "+16038565117",
    "label": "Ragged Mountain on-site incident line",
    "source": "https://www.raggedmountainresort.com/winter-sports-safety-act/",
-   "checked": "2026-11-23"
+   "checked": "2026-12-25"
   },
   "ramundberget": {
    "country": "SE",
@@ -4645,7 +5191,12 @@
   },
   "rauland-skisenter-2": {
    "country": "NO",
-   "checked": "2026-12-13"
+   "phone": "+47 35 07 23 04",
+   "tel": "+4735072304",
+   "label": "Ski patrol",
+   "source": "https://visitrauland.com/rauland-skisenter/loypekart/",
+   "source_note": "the resort's own piste map 5.2, read 2026-12-26 16:41 UTC: Skipatrulje: (+47) 350 72 304",
+   "checked": "2026-12-26"
   },
   "raurisertal": {
    "country": "AT",
@@ -4653,7 +5204,12 @@
   },
   "reallon": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "phone": "+33 4 92 43 23 71",
+   "tel": "+33492432371",
+   "label": "Ski patrol",
+   "source": "https://www.serreponcon.com/app/uploads/2025/10/plan-des-pistes-de-reallon-2025-2026.pdf",
+   "source_note": "the resort's own piste map 2025-26, read 2026-12-26 19:27 UTC: SECOURS / Services des Pistes / En cas d'urgence sur les pistes, appelez le numéro suivant : 04 92 43 23 71",
+   "checked": "2026-12-26"
   },
   "red-lodge-mountain": {
    "country": "US",
@@ -4673,7 +5229,12 @@
   },
   "reiteralm": {
    "country": "AT",
-   "checked": "2026-12-13"
+   "phone": "+43 6454 7357220",
+   "tel": "+4364547357220",
+   "label": "Ski patrol",
+   "source": "https://www.reiteralm.at/de/aktivitaeten/skifahren/pistenpanorama",
+   "source_note": "the resort's own piste panorama, read 2026-12-26 16:42 UTC: PISTENRETTUNG (+43(0) 6454-7357-220",
+   "checked": "2026-12-26"
   },
   "resort-beijing-050860": {
    "country": "CN",
@@ -4812,12 +5373,17 @@
    "checked": "2026-12-13"
   },
   "riksgransen": {
-   "country": "NO",
-   "checked": "2026-12-13"
+   "country": "SE",
+   "checked": "2026-12-25"
   },
   "rinerhorn": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "checked": "2026-12-26",
+   "phone": "+41 81 417 00 44",
+   "tel": "+41814170044",
+   "label": "SOS phone Rinerhorn",
+   "source": "https://api.davos.ch/fileadmin/user_upload/dokumente/informieren/Karte_Broschueren/Pistenplan-DKM.pdf",
+   "note": "Printed on the piste map of winter 2026/27."
   },
   "riserva-bianca": {
    "country": "IT",
@@ -4833,7 +5399,13 @@
   },
   "roc-d-enfer": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "phone": "+33 4 50 79 61 24",
+   "tel": "+33450796124",
+   "label": "Ski patrol",
+   "source": "https://www.portesdusoleil.com/app/uploads/lesportesdusoleil/2026/11/PDS_PLAN-HIVER-2026-27_ROC-DENFER.pdf",
+   "source_note": "the sector map 2026-27, read 2026-12-26 17:12 UTC: N° DES SECOURS +33 4 50 79 61 24 ou 112 en dehors des horaires d'ouverture",
+   "note": "From 9 am to 5 pm. At other times call 112.",
+   "checked": "2026-12-26"
   },
   "roccaraso-rivisondoli": {
    "country": "IT",
@@ -4849,7 +5421,12 @@
   },
   "rosskopf": {
    "country": "IT",
-   "checked": "2026-12-13"
+   "phone": "+39 333 998 6511",
+   "tel": "+393339986511",
+   "label": "Emergency on the mountain",
+   "source": "https://www.rosskopf.com/media/54fc23aa-0887-4c3d-8b79-ec7164de414e/20261203143653/Rosskopf-Winter-Inverno.pdf",
+   "source_note": "the resort's own leaflet 2026-27, read 2026-12-26 19:48 UTC: ERSTE HILFE / PRONTO SOCCORSO / FIRST AID +39 333 9986511",
+   "checked": "2026-12-26"
   },
   "rosswald": {
    "country": "CH",
@@ -4861,7 +5438,12 @@
   },
   "rothwald": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "phone": "+41 27 923 63 53",
+   "tel": "+41279236353",
+   "label": "Valley station (emergencies)",
+   "source": "https://www.rothwald.ch/service/rettung-notfaelle.php",
+   "source_note": "the resort's rescue page, read 2026-12-26: in an emergency call the valley station, 027 923 63 53, or 144",
+   "checked": "2026-12-26"
   },
   "roundhill-field": {
    "country": "NZ",
@@ -4889,7 +5471,11 @@
   },
   "rukatunturi-ruka": {
    "country": "FI",
-   "checked": "2026-12-13"
+   "phone": "+358 40 481 8900",
+   "tel": "+358404818900",
+   "label": "Ruka ski patrol",
+   "source": "https://www.ruka.fi/fi/hiihtokeskus/rinteet/rinneturvallisuus",
+   "checked": "2026-12-25"
   },
   "saalbach": {
    "country": "AT",
@@ -4898,7 +5484,12 @@
   },
   "saariselka-laskuttelukeskus-sport-saaris": {
    "country": "FI",
-   "checked": "2026-12-13"
+   "phone": "+358 40 577 7744",
+   "tel": "+358405777744",
+   "label": "Ski patrol",
+   "source": "https://skisaariselka.com/slopes/",
+   "source_note": "the resort's own page, read 2026-12-26 19:27 UTC: Saariselkä Ski Patrol phone number +358 40 577 7744",
+   "checked": "2026-12-26"
   },
   "saas-almagell-furggstalden-heidbodme": {
    "country": "CH",
@@ -4921,8 +5512,8 @@
    "phone": "207-864-5671 ext. 214",
    "tel": "+12078645671,214",
    "label": "Saddleback Ski Patrol",
-   "source": "https://www.saddlebackmaine.com/about-us/ski-patrol/",
-   "checked": "2026-11-23"
+   "source": "https://saddlebackmaine.com/ski-patrol/",
+   "checked": "2026-12-25"
   },
   "safsen": {
    "country": "SE",
@@ -4933,9 +5524,10 @@
    "phone": "+994 77 277 32 24",
    "tel": "+994772773224",
    "label": "Shahdag mountain rescue hotline",
-   "source": "https://skimap.org/skimaps/view/38590",
-   "note": "Printed as 'Xilasetme Qaynar Xetti / Mountain Rescue Hotline' on the resort's 2026 trail map (skimap.org map 38590).",
-   "checked": "2026-12-15"
+   "source": "https://www.shahdag.az/storage/app/media/Maps/Winter%20maps/shahdag-map_20261203023418.webp",
+   "note": "The rescue service, as printed on the resort's ski map.",
+   "source_note": "On the resort's ski map of 2026-12-03: 'Xilasetmə xidmətinə zəng / Call the Rescue Service +994 77 277 32 24'. The resort's area map prints it as 'Mountain Rescue Hotline'.",
+   "checked": "2026-12-26"
   },
   "sahoro": {
    "country": "JP",
@@ -4975,7 +5567,11 @@
   },
   "sainte-foy-tarentaise": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "checked": "2026-12-26",
+   "phone": "+33 4 79 06 95 15",
+   "tel": "+33479069515",
+   "label": "Ski patrol (Service des pistes)",
+   "source": "https://www.saintefoy-tarentaise.com/app/uploads/saintefoy-tarentaise/2026/12/Plan-des-pistes-Sainte-Foy-Tarentaise-HIVER-2026-27.pdf"
   },
   "salla": {
    "country": "FI",
@@ -5043,7 +5639,12 @@
   },
   "sasquatch-mountain": {
    "country": "CA",
-   "checked": "2026-12-13"
+   "phone": "604-797-0222",
+   "tel": "+16047970222",
+   "label": "Ski patrol",
+   "source": "https://sasquatchmountain.ca/mountain-safety/",
+   "note": "For emergencies, while the resort is open.",
+   "checked": "2026-12-26"
   },
   "sauda-skisenter": {
    "country": "NO",
@@ -5071,7 +5672,12 @@
   },
   "schonried-saanenmoser-zweisimmen-st-step": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "phone": "+41 33 744 14 14",
+   "tel": "+41337441414",
+   "label": "Emergency on the mountain",
+   "source": "https://bergbahnen-gstaad.ch/winter/informationen/pistenplan",
+   "source_note": "the lift company's own page, read 2026-12-26 23:25 UTC: Notfall Rettungszentrale: +41 33 744 14 14",
+   "checked": "2026-12-26"
   },
   "schuss-mountain": {
    "country": "US",
@@ -5115,7 +5721,12 @@
   },
   "see": {
    "country": "AT",
-   "checked": "2026-12-13"
+   "phone": "+43 5441 8288 22",
+   "tel": "+435441828822",
+   "label": "Ski patrol",
+   "source": "https://www.kappl-see.com/de/reise-planen/service-kontakt",
+   "source_note": "the valley's own service page, read 2026-12-26: Pistenrettung See: +43 5441 8288 22",
+   "checked": "2026-12-26"
   },
   "selwyn-snow": {
    "country": "AU",
@@ -5151,7 +5762,13 @@
   },
   "severni-svahy": {
    "country": "CZ",
-   "checked": "2026-12-13"
+   "phone": "+420 602 666 603",
+   "tel": "+420602666603",
+   "label": "Mountain rescue (Horská služba)",
+   "source": "https://cervenohorskesedlo.eu/kontakt/",
+   "note": "The regional dispatcher of the mountain rescue service. The resort also gives its short number, 1210.",
+   "source_note": "the resort's contact page, read 2026-12-26: under Horská služba ČR, o.p.s. oblast Jeseníky it says 1210 – Horská služba ČR and +420 602 666 603 – Dispečer oblasti",
+   "checked": "2026-12-26"
   },
   "shames-mountain": {
    "country": "CA",
@@ -5159,7 +5776,12 @@
   },
   "shawnee-mountain": {
    "country": "US",
-   "checked": "2026-12-13"
+   "phone": "570-807-0059",
+   "tel": "+15708070059",
+   "label": "Ski patrol",
+   "source": "https://shawneemt.com/mountain-safety/",
+   "note": "For immediate ski patrol assistance.",
+   "checked": "2026-12-26"
   },
   "shiga-kogen-ichinose-family": {
    "country": "JP",
@@ -5242,17 +5864,28 @@
    "phone": "250-558-6048",
    "tel": "+12505586048",
    "label": "SilverStar Patrol Clinic (first aid and emergencies)",
-   "source": "https://skimap.org/skimaps/view/36748",
+   "source": "https://www.skisilverstar.com/page-data/the-mountain/mountain-safety/page-data.json",
    "hours": "7 am to 8 pm, also for missing skiers after hours",
-   "checked": "2026-11-23"
+   "checked": "2026-12-25"
   },
   "silvretta-arena-ischgl-samnaun": {
    "country": "AT",
-   "checked": "2026-11-24"
+   "phone": "+43 5444 606600",
+   "tel": "+435444606600",
+   "label": "Ski patrol",
+   "source": "https://www.galtuer.com/de/reise-planen/service-kontakt",
+   "source_note": "the Paznaun valley's service page, read 2026-12-26: Pistenrettung Ischgl: +43 5444 606600",
+   "note": "The number of the Ischgl side.",
+   "checked": "2026-12-26"
   },
   "sinaia": {
    "country": "RO",
-   "checked": "2026-12-13"
+   "phone": "+40 725 826 668",
+   "tel": "+40725826668",
+   "label": "Mountain rescue (Salvamont)",
+   "source": "https://sinaiago.ro/wp-content/uploads/2023/02/harta-domeniul-schiabil_s-scaled.jpg",
+   "source_note": "the resort's own piste map, read 2026-12-26 18:20 UTC: 112 / 0-SALVAMONT (0725 826 668)",
+   "checked": "2026-12-26"
   },
   "sipapu-and-summer": {
    "country": "US",
@@ -5272,7 +5905,12 @@
   },
   "sjusjen-skisenter": {
    "country": "NO",
-   "checked": "2026-12-13"
+   "phone": "+47 9600 5007",
+   "tel": "+4796005007,2",
+   "label": "Ski patrol (then choose 2)",
+   "source": "https://sjusjoenskisenter.no/wp-content/uploads/2025/11/Loypekartskilt-nov-25.jpg",
+   "source_note": "the resort's own map of November 2025, read 2026-12-26 22:19 UTC: NEED FOR ASSISTANCE? CONTACT SKI PATROL TEL: +47 9600 5007 – CHOICE 2",
+   "checked": "2026-12-26"
   },
   "skagahgdi-skisenter": {
    "country": "NO",
@@ -5304,7 +5942,12 @@
   },
   "skiareal-horni-domky-lysa-hora": {
    "country": "CZ",
-   "checked": "2026-12-13"
+   "phone": "+420 602 448 338",
+   "tel": "+420602448338",
+   "label": "Mountain rescue (Horská služba)",
+   "source": "https://www.horskasluzba.cz/cz/oblasti/krkonose",
+   "source_note": "the page of Horská služba Krkonoše, linked from the resort's page, read 2026-12-26 21:56 UTC: T: dispečer: +420 602 448 338; station Rokytnice nad Jizerou +420 481 523 781, +420 602 167 470",
+   "checked": "2026-12-26"
   },
   "skiareal-klinovec": {
    "country": "CZ",
@@ -5328,7 +5971,12 @@
   },
   "skiareal-strazne": {
    "country": "CZ",
-   "checked": "2026-12-13"
+   "phone": "+420 602 448 338",
+   "tel": "+420602448338",
+   "label": "Mountain rescue (Horská služba)",
+   "source": "https://www.horskasluzba.cz/cz/oblasti/krkonose",
+   "source_note": "the page of Horská služba Krkonoše, read 2026-12-26 21:56 UTC: T: dispečer: +420 602 448 338; the resort's page links to Horská služba and names the station Strážné, +420 601 302 641",
+   "checked": "2026-12-26"
   },
   "skiarena-andermatt-sedrun": {
    "country": "CH",
@@ -5352,7 +6000,12 @@
   },
   "skilift-oberiberg": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "phone": "+41 55 414 60 84",
+   "tel": "+41554146084",
+   "label": "Ski patrol",
+   "source": "https://www.hoch-ybrig.ch/winter/kontakt/rettungsdienst/",
+   "source_note": "the resort's own page, read 2026-12-26 23:51 UTC: Rettungsdienst SOS Telefonnummer +41 55 414 60 84",
+   "checked": "2026-12-26"
   },
   "skimore-oslo": {
    "country": "NO",
@@ -5401,7 +6054,12 @@
   },
   "snow-king-mountain": {
    "country": "US",
-   "checked": "2026-12-13"
+   "phone": "307-733-7348",
+   "tel": "+13077337348",
+   "label": "Ski patrol",
+   "source": "https://snowkingmountain.com/wp-content/uploads/2022/12/snowking-trailmap-winter-2023.pdf",
+   "note": "Only while the resort is open.",
+   "checked": "2026-12-26"
   },
   "snow-park-oze-tokura": {
    "country": "JP",
@@ -5421,7 +6079,12 @@
   },
   "snow-summit": {
    "country": "US",
-   "checked": "2026-11-23"
+   "phone": "909-866-2447",
+   "tel": "+19098662447",
+   "label": "On-hill emergency",
+   "source": "https://www.bigbearmountainresort.com/safety",
+   "note": "One number for Snow Summit and Bear Mountain.",
+   "checked": "2026-12-26"
   },
   "snow-trails": {
    "country": "US",
@@ -5433,11 +6096,19 @@
   },
   "snow-valley-mountain": {
    "country": "US",
-   "checked": "2026-11-23"
+   "phone": "909-939-4290",
+   "tel": "+19099394290",
+   "label": "On-hill emergency",
+   "source": "https://www.bigbearmountainresort.com/safety",
+   "checked": "2026-12-26"
   },
   "snowbasin": {
    "country": "US",
-   "checked": "2026-11-23"
+   "phone": "801-620-1017",
+   "tel": "+18016201017",
+   "label": "Snowbasin Ski Patrol Dispatch",
+   "source": "https://www.snowbasin.com/the-mountain/mountain-safety/",
+   "checked": "2026-12-25"
   },
   "snowcruse-onze": {
    "country": "JP",
@@ -5480,7 +6151,12 @@
   },
   "sogndal-skisenter": {
    "country": "NO",
-   "checked": "2026-12-13"
+   "phone": "+47 458 19 519",
+   "tel": "+4745819519",
+   "label": "Ski patrol",
+   "source": "https://www.sogndalskisenter.no/kontakt-oss",
+   "source_note": "the resort's own page, read 2026-12-26 23:08 UTC: Skipatruljen: Mob: +47 458 19 519",
+   "checked": "2026-12-26"
   },
   "solden": {
    "country": "AT",
@@ -5500,7 +6176,7 @@
    "tel": "+18015365753",
    "label": "Solitude Ski Patrol (emergency only)",
    "source": "https://www.solitudemountain.com/mountain-and-village/mountain-information/mountain-safety",
-   "checked": "2026-11-23"
+   "checked": "2026-12-25"
   },
   "sollereck": {
    "country": "DE",
@@ -5544,15 +6220,20 @@
   },
   "sorenberg": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "phone": "+41 41 488 21 21",
+   "tel": "+41414882121",
+   "label": "Ski patrol",
+   "source": "https://www.soerenberg.ch/fileadmin/Mediendatenbank/Soerenberg/PDF/Bergbahnen/Pistenplaene/Pistenplan_Soerenberg_2026-27_komprimiert.pdf",
+   "source_note": "the resort's own 2026-27 piste plan, read 2026-12-26 23:47 UTC: SOS Rettungsdienst +41 41 488 21 21",
+   "checked": "2026-12-26"
   },
   "sorochany": {
    "country": "RU",
    "checked": "2026-12-13"
   },
   "soszow": {
-   "country": "CZ",
-   "checked": "2026-12-13"
+   "country": "PL",
+   "checked": "2026-12-25"
   },
   "sotwiny-arena": {
    "country": "PL",
@@ -5568,7 +6249,11 @@
   },
   "spirit-mountain": {
    "country": "US",
-   "checked": "2026-12-13"
+   "phone": "218-624-8536",
+   "tel": "+12186248536",
+   "label": "Patrol direct line",
+   "source": "https://spiritmt.com/wp-content/uploads/2025/12/Map_for_2025-11.png",
+   "checked": "2026-12-26"
   },
   "spitzingsee-tegernsee": {
    "country": "DE",
@@ -5629,7 +6314,7 @@
   },
   "steinplatte-winklmoosalm": {
    "country": "AT",
-   "checked": "2026-12-13"
+   "checked": "2026-12-25"
   },
   "stevens-pass": {
    "country": "US",
@@ -5701,7 +6386,11 @@
   },
   "sugar-bowl": {
    "country": "US",
-   "checked": "2026-11-23"
+   "phone": "530-426-6727",
+   "tel": "+15304266727",
+   "label": "Sugar Bowl Ski Patrol",
+   "source": "https://www.sugarbowl.com/safety",
+   "checked": "2026-12-25"
   },
   "sugar-mountain": {
    "country": "US",
@@ -5712,8 +6401,8 @@
    "phone": "802-583-6567",
    "tel": "+18025836567",
    "label": "Sugarbush Ski Patrol dispatch",
-   "source": "https://www.sugarbush.com/about-us/safety-and-conduct",
-   "checked": "2026-11-23"
+   "source": "https://www.sugarbush.com/mountain/safety-and-conduct",
+   "checked": "2026-12-25"
   },
   "sugarloaf": {
    "country": "US",
@@ -5732,16 +6421,24 @@
    "phone": "+1.250.578.5521",
    "tel": "+12505785521",
    "label": "Sun Peaks on-hill emergency",
-   "source": "https://skimap.org/skimaps/view/45445",
-   "checked": "2026-11-23"
+   "source": "https://www.sunpeaksresort.com/ski-ride/winter-safety-risk-awareness",
+   "checked": "2026-12-25"
   },
   "sun-valley-bald-mountain": {
    "country": "US",
-   "checked": "2026-11-23"
+   "phone": "208-622-6262",
+   "tel": "+12086226262",
+   "label": "Sun Valley Ski Patrol",
+   "source": "https://www.sunvalley.com/the-mountain/mountain-safety",
+   "checked": "2026-12-25"
   },
   "sun-valley-dollar-mountain": {
    "country": "US",
-   "checked": "2026-12-13"
+   "phone": "208-622-6262",
+   "tel": "+12086226262",
+   "label": "Sun Valley Ski Patrol",
+   "source": "https://www.sunvalley.com/the-mountain/mountain-safety",
+   "checked": "2026-12-25"
   },
   "sunburst": {
    "country": "US",
@@ -5761,7 +6458,11 @@
   },
   "sundown-mountain": {
    "country": "US",
-   "checked": "2026-12-13"
+   "phone": "563-556-6676 ext. 134",
+   "tel": "+15635566676,134",
+   "label": "Patrol direct line",
+   "source": "https://sundownmtn.com/ski-patrol-at-sundown-mountain-resort/",
+   "checked": "2026-12-26"
   },
   "sunne": {
    "country": "SE",
@@ -5785,7 +6486,13 @@
   },
   "superbagneres": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "phone": "+33 6 07 72 59 64",
+   "tel": "+33607725964",
+   "label": "First-aid post",
+   "source": "https://www.haute-garonne-montagne.com/luchon-superbagneres-hiver/plan-des-pistes-luchon-superbagneres/",
+   "source_note": "the operator's own winter map 2026-27, read 2026-12-26: Poste de secours +33(0)6.07.72.59.64 En dehors des pistes du domaine 112",
+   "note": "Off the runs the resort says to call 112.",
+   "checked": "2026-12-26"
   },
   "sureanu": {
    "country": "RO",
@@ -5809,7 +6516,12 @@
   },
   "szczyrk-mountain": {
    "country": "PL",
-   "checked": "2026-12-13"
+   "phone": "+48 601 100 300",
+   "tel": "+48601100300",
+   "label": "Mountain rescue (GOPR)",
+   "source": "https://www.szczyrkowski.pl/fileadmin/resort_upload/szczyrkowski/mapa/zima/Mapa_Szczyrk_Mountain_Resort_zima_26_27_web_a.pdf",
+   "source_note": "the resort's own winter map 2026/27, read 2026-12-26 19:27 UTC: (+48) 601 100 300 POMOC W GÓRACH / MOUNTAIN RESCUE",
+   "checked": "2026-12-26"
   },
   "tahko": {
    "country": "FI",
@@ -5817,11 +6529,20 @@
   },
   "tahoe-donner-downhill": {
    "country": "US",
-   "checked": "2026-12-13"
+   "phone": "530-587-9430",
+   "tel": "+15305879430",
+   "label": "Ski patrol",
+   "source": "https://www.tahoedonner.com/amenities/amenities/downhill-ski/safety/ski-patrol/",
+   "checked": "2026-12-26"
   },
   "takamine-mountain-park": {
    "country": "JP",
-   "checked": "2026-12-13"
+   "phone": "+81 80 5894 6398",
+   "tel": "+818058946398",
+   "label": "Takamine ski patrol (direct)",
+   "source": "https://asama2000.com/wp-content/themes/asama/assets/img/slope/map_winter.jpg",
+   "source_note": "course map read 2026-12-27, about 03:08 UTC, box 緊急連絡先: センターハウス TEL.0267-23-1714 / パトロール直通 TEL.080-5894-6398",
+   "checked": "2026-12-27"
   },
   "takasu-snow-park": {
    "country": "JP",
@@ -5901,7 +6622,12 @@
   },
   "tenney-mountain": {
    "country": "US",
-   "checked": "2026-12-13"
+   "phone": "603-530-0114",
+   "tel": "+16035300114",
+   "label": "Ski patrol",
+   "source": "https://skitenney.com/mountainsafety/",
+   "note": "During normal hours of operation.",
+   "checked": "2026-12-25"
   },
   "teton-pass": {
    "country": "US",
@@ -5921,7 +6647,12 @@
   },
   "the-remarkables": {
    "country": "NZ",
-   "checked": "2026-12-14"
+   "phone": "+64 3 441 1456",
+   "tel": "+6434411456",
+   "label": "The Remarkables ski patrol",
+   "hours": "9am to 4pm",
+   "source": "https://www.theremarkables.co.nz/contact",
+   "checked": "2026-12-25"
   },
   "thollon-les-memises": {
    "country": "FR",
@@ -5970,7 +6701,11 @@
   },
   "timberline-lodge": {
    "country": "US",
-   "checked": "2026-11-23"
+   "phone": "503-272-3305",
+   "tel": "+15032723305",
+   "label": "Timberline First Aid Room (ski patrol)",
+   "source": "https://timberlinelodge.com/mountain/safety/timberline-ski-patrol/",
+   "checked": "2026-12-25"
   },
   "timberline-mountain": {
    "country": "US",
@@ -5990,15 +6725,28 @@
   },
   "togakushi": {
    "country": "JP",
-   "checked": "2026-12-13"
+   "phone": "+81 26-254-2106",
+   "tel": "+81262542106",
+   "label": "Togakushi ski area office (injuries)",
+   "source": "https://www.togakusi.com/ski/beginner/",
+   "checked": "2026-12-26"
   },
   "togari-onsen": {
    "country": "JP",
-   "checked": "2026-12-13"
+   "phone": "+81 269-65-2359",
+   "tel": "+81269652359",
+   "label": "Togari Onsen ski area office (emergency contact)",
+   "source": "https://togari.jp/winter/core_w/wp-content/uploads/2026/12/TOGARI_Field-Map-2026_JP.pdf",
+   "source_note": "read 2026-12-27, about 03:15 UTC: 緊急連絡先 スキー場事務所 0269-65-2359",
+   "checked": "2026-12-27"
   },
   "tomamu": {
    "country": "JP",
-   "checked": "2026-12-13"
+   "phone": "+81 167-58-1220",
+   "tel": "+81167581220",
+   "label": "Hoshino Resorts Tomamu Ski Area emergency number",
+   "source": "https://www.snowtomamu.jp/assets/ski/pdf/w3w-01-en.pdf",
+   "checked": "2026-12-25"
   },
   "torgnon": {
    "country": "IT",
@@ -6010,7 +6758,12 @@
   },
   "touristique-du-massif-du-sud": {
    "country": "CA",
-   "checked": "2026-12-13"
+   "phone": "1-877-869-3676 ext. 0",
+   "tel": "+18778693676,0",
+   "label": "Resort emergency line (during opening hours; otherwise 911)",
+   "source": "https://massifdusud.net/fr/ouvertures",
+   "note": "The resort's main number, extension 0. Printed on its trail map; outside opening hours the map says 911.",
+   "checked": "2026-12-26"
   },
   "touristique-stoneham": {
    "country": "CA",
@@ -6034,7 +6787,12 @@
   },
   "troms-alpinpark": {
    "country": "NO",
-   "checked": "2026-12-13"
+   "phone": "+47 934 20 100",
+   "tel": "+4793420100",
+   "label": "Ski patrol",
+   "source": "https://tromsoalpinpark.no/en/status",
+   "source_note": "the resort's status page, read 2026-12-26: under Contact it says Ski patrol 934 20 100",
+   "checked": "2026-12-26"
   },
   "trysil": {
    "country": "NO",
@@ -6042,7 +6800,12 @@
   },
   "tschiertschen": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "checked": "2026-12-26",
+   "phone": "+41 79 500 59 50",
+   "tel": "+41795005950",
+   "label": "Ski patrol (Pisten & Rettungsdienst)",
+   "hours": "During operating hours",
+   "source": "https://www.tschiertschen.ch/de/kontakt-infos-bergbahnen"
   },
   "turracher-hohe": {
    "country": "AT",
@@ -6098,7 +6861,11 @@
   },
   "val-d-allos-le-seignus": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "checked": "2026-12-26",
+   "phone": "+33 4 92 89 23 02",
+   "tel": "+33492892302",
+   "label": "Ski patrol",
+   "source": "https://www.seignus-allos.fr/media/v/e098723410/image/leseignusb2c/cms/media/documents/plan-pistes-seignus-2026.jpg"
   },
   "val-d-aveto": {
    "country": "IT",
@@ -6113,8 +6880,9 @@
    "phone": "+33 4 79 00 01 80",
    "tel": "+33479000180",
    "label": "Val Thorens piste service",
-   "source": "https://www.valthorens.com/en/ski/securite-secours/",
-   "checked": "2026-11-23"
+   "source": "https://lesmenuires.com/en/rescue-services-slopes-procedures-contacts",
+   "source_note": "the valley's own tourist office, read 2026-12-27 01:09 UTC: Who to contact? In the event of an accident in the ski area, you will need to alert the rescue services as quickly as possible ... Val Thorens : +33 4 79 00 01 80. The same on st-martin-belleville.com. The resort's own page is closed to programs",
+   "checked": "2026-12-27"
   },
   "valberg": {
    "country": "FR",
@@ -6158,7 +6926,12 @@
   },
   "vassfjellet-skisenter": {
    "country": "NO",
-   "checked": "2026-12-13"
+   "phone": "+47 453 43 567",
+   "tel": "+4745343567",
+   "label": "Ski patrol",
+   "source": "https://vassfjellet.no/praktisk-info/",
+   "source_note": "the resort's own page, read 2026-12-26 19:53 UTC: Kontakt skipatrulje/stipatrulje | 453 43 567",
+   "checked": "2026-12-26"
   },
   "vemdalsskalet": {
    "country": "SE",
@@ -6210,7 +6983,12 @@
   },
   "voss-fjellheisar": {
    "country": "NO",
-   "checked": "2026-12-13"
+   "phone": "+47 455 11 283",
+   "tel": "+4745511283",
+   "label": "Ski patrol",
+   "source": "https://www.vossresort.no/wp-content/uploads/2026/02/reintzmap2025-w-desc.jpg",
+   "source_note": "the resort's own piste map, read 2026-12-26 19:06 UTC: Skipatrulje/Ski Patrol: (+47) 455 11 283",
+   "checked": "2026-12-26"
   },
   "vradal-panorama": {
    "country": "NO",
@@ -6258,7 +7036,12 @@
   },
   "welch-village": {
    "country": "US",
-   "checked": "2026-11-23"
+   "phone": "651-258-2819",
+   "tel": "+16512582819",
+   "label": "Ski patrol",
+   "source": "https://www.welchvillage.com/safety-policies/",
+   "note": "The patrol room, east of the Main Chalet. Every lift operator has an emergency radio.",
+   "checked": "2026-12-25"
   },
   "west-mountain": {
    "country": "US",
@@ -6308,7 +7091,11 @@
   },
   "whitefish-mountain": {
    "country": "US",
-   "checked": "2026-11-23"
+   "phone": "406-862-2940",
+   "tel": "+14068622940",
+   "label": "Whitefish Mountain Patrol",
+   "source": "https://skiwhitefish.com/safety/",
+   "checked": "2026-12-25"
   },
   "whitetail": {
    "country": "US",
@@ -6376,15 +7163,15 @@
    "tel": "+19707261480",
    "label": "Winter Park Ski Patrol",
    "source": "https://www.winterparkresort.com/the-mountain/safety-and-conduct",
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "wintergreen": {
    "country": "US",
    "phone": "434-325-8365",
    "tel": "+14343258365",
    "label": "Wintergreen Ski Patrol",
-   "source": "https://skimap.org/skimaps/view/48788",
-   "checked": "2026-11-24"
+   "source": "https://www.wintergreenresort.com/safety-stats/",
+   "checked": "2026-12-26"
   },
   "winterplace": {
    "country": "US",
@@ -6412,11 +7199,20 @@
   },
   "wispile-gstaad": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "phone": "+41 33 744 14 14",
+   "tel": "+41337441414",
+   "label": "Emergency on the mountain",
+   "source": "https://bergbahnen-gstaad.ch/winter/informationen/pistenplan",
+   "source_note": "the lift company's own page, read 2026-12-26 23:25 UTC: Notfall Rettungszentrale: +41 33 744 14 14",
+   "checked": "2026-12-26"
   },
   "wolf-creek": {
    "country": "US",
-   "checked": "2026-11-23"
+   "phone": "970-264-4325",
+   "tel": "+19702644325",
+   "label": "Ski patrol",
+   "source": "https://wolfcreekski.com/ski-patrol-safety/",
+   "checked": "2026-12-26"
   },
   "wolzenalp": {
    "country": "CH",
@@ -6448,7 +7244,11 @@
   },
   "yongpyong": {
    "country": "KR",
-   "checked": "2026-12-13"
+   "phone": "+82 33-330-7362",
+   "tel": "+82333307362",
+   "label": "Yongpyong ski patrol headquarters",
+   "source": "https://www.yongpyong.co.kr/kor/skiNboard/skiPatrol.do",
+   "checked": "2026-12-26"
   },
   "yunding-secret-garden": {
    "country": "CN",
@@ -6471,8 +7271,8 @@
    "checked": "2026-12-13"
   },
   "zadni-telnice": {
-   "country": "DE",
-   "checked": "2026-12-13"
+   "country": "CZ",
+   "checked": "2026-12-25"
   },
   "zao-onsen": {
    "country": "JP",
@@ -6504,8 +7304,8 @@
    "checked": "2026-12-13"
   },
   "zinkenlifte-durrnberg-hallein": {
-   "country": "DE",
-   "checked": "2026-12-13"
+   "country": "AT",
+   "checked": "2026-12-25"
   },
   "zoblen-schattwald": {
    "country": "AT",
@@ -6517,7 +7317,12 @@
   },
   "zuoz": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "phone": "+41 81 854 15 53",
+   "tel": "+41818541553",
+   "label": "Emergency on the mountain",
+   "source": "https://www.zuozski.ch/",
+   "source_note": "the resort's own front page, read 2026-12-26 20:13 UTC: SOS am Berg: +41 81 854 15 53",
+   "checked": "2026-12-26"
   }
  }
 }

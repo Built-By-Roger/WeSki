@@ -91,11 +91,20 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
 
 - Config `links` take a third element `"hike"`: `["<lift> (top)", "trail:X", "hike"]` walks from the lift end to the
   top of X (both ways), for hike-to terrain (Keystone's bowls, Park City's Jupiter and Pinecone ridges, Whiteface's
-  Slides). Directions show it as a walk.
+  Slides). Directions show it as a walk. A fourth element, `[[lon, lat], ...]`, gives points in between: round a lake.
+- Config `walks`, a list of lines `[[[lon, lat], ...], ...]`, draws a walk by hand where OpenStreetMap has none, for example
+  over a road bridge between two lift bottoms (Galibier-Thabor, Arêches). Each end is tied to the lift end within 25 m of
+  it, else to the nearest run or path within 25 m. It replaces the straight join between the same two points. Say the
+  source and the date in `walks_note`.
+  **A new walk or hike to a run needs a resort source** (its map, its page or the name of a gate, with the date); our terrain
+  alone is not enough, because it does not show whether the slope beside the way is safe or open (2026-12-28). Short joins
+  where two drawn lines simply end beside each other stay allowed.
 - `two_way_lifts` in a resort config marks a lift that carries skiers both ways (Zermatt's Rote Nase), by its
   name or its way number. Use the way number when the lift has no name of its own or shares it: "Lift" means every
   lift without a name (at Biwako Valley it opened two chairs for riding down). `isolated_lifts` takes numbers too. OpenStreetMap's
   `oneway=no` counts too, except with `oneway:conditional=yes @ winter` (Kappl's Alblittbahn: one-way in winter).
+  `one_way_lifts` is the opposite, with `one_way_lifts_note` (page and date): a lift OpenStreetMap has as `oneway=no` that
+  the resort's own page does not let people ride down (Vars: Escondus, Peyrol, Fontbonne).
 - Lifts directions never use as drawn (#662, `src/routing.js`, on live maps without a rebuild): a carpet or surface lift
   named for tubing, sledding or tobogganing (`NOT_FOR_SKIERS`, the same words `tools/pipeline.py` marks isolated) is
   never ridden, unless its name also says skiing, beginners or a connection (a lift shared with sledders), and a drag lift or carpet climbing more than 10% of its length is never ridden down, whatever its tags
@@ -132,10 +141,23 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
   cable car is 3 minutes, not 3 seconds). Any other time is left out with a warning and the lift gets the normal speed of its
   kind. Pieces of one lift that follow each other and all carry the time of the whole ride share it by length. A ride time from the
   resort goes into the config, `"way_tags": {"<way>": {"aerialway:duration": "5"}}` (minutes) with a note on its source: it is
-  always taken as written, also for a fast three-rope gondola.
+  always taken as written, also for a fast three-rope gondola. Without a time a chair gets 2.4 m/s, or 5 m/s when its
+  name says that it is fast ("Express" in any spelling, "Xpress", "Ekspress", "Expres", "High Speed", 高速) or when OpenStreetMap says
+  `aerialway:detachable=yes` (#841). When only the resort's own page calls a chair high-speed or detachable, put
+  `"aerialway:detachable": "yes"` in `way_tags` with a note on the page and date. `"aerialway:detachable": "no"` there keeps a chair
+  slow against its name and OpenStreetMap, for a chair whose true speed would lead skiers over harder runs: say so in the note, and
+  add a queue row. `python3 tools/slow_chairs.py` lists the chairs that are probably too slow; after changing a ride time compare the
+  trips with `node tools/compare_trips.mjs` (`tools/bulk/hand-check-method.md`).
 - Two runs, `["trail:A", "trail:B"]`: for a run whose top stops short of the run it leaves from (2026-11-18). A run's
   bottom: `["trail:A (bottom)", "trail:B" | "<lift> (base)"]`.
 - Config `links` that name a lift which no longer exists crash the build: remove the link.
+- **`drop_links` takes out a join the build made up by itself** (#657): `[["trail:A", "trail:B", "why, with the date"], ...]`, from
+  where the join starts to where it leads, in the words of `links`: `"trail:Name"`, `"<lift> (top)"`, `"<lift> (base)"`. The name of
+  a run means all its pieces; `"trail:#<way id>"` means one piece, and so one join. `python3 tools/ski_joins.py public/data/<id>`
+  lists the long, steep and climbing joins of a built map with both. The setting holds at every rebuild, and nothing is made up in
+  the place of the join: add a `links` line where there is a real way. The build prints what it took out, and a `LOOK` line, also
+  on the score card, when an entry matches no join any more, the join was the only way between two lifts, or a run is cut off without it. It does not touch lines of `links` (take the line out there) or a join led along a mapped path. Then check that no trip or
+  run is lost (`tools/compare_trips.mjs` and `tools/check_lost_runs.mjs`, below).
 - An unnamed OpenStreetMap run is named in `links` by its way id: `"trail:#1479259464 (bottom)"`, `"trail:#1479259463"`
   (2026-12-15, Gulmarg, whose in-bounds runs have no names). Give a name with `way_names` instead only when the resort's
   own map gives one.
@@ -143,6 +165,12 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
   joining the network.
 - `build_data.py` turns automatic ski joins that climb into short walks (≤20 m) or drops them, joins outline glades only to
   the nearest run they can be skied from or onto, and joins run ends lying on another run (2026-11-23).
+- **Ski joins are measured along their whole line** (`tools/ski_joins.py`, #657), by the rule and the numbers of the directions
+  ("Ski joins" in `docs/MAPS.md`). An automatic one that climbs more than 40 m on the way, which directions never use, is left out
+  and printed, unless it is the only way between two lifts (`LOOK`); a run that is cut off without it gets a `LOOK` line too. One
+  through water or over a railway or cliff is first led along a mapped path, as below. One that climbs 5 to 40 m stays: directions walk it. A steep one
+  stays too, because it depends on the skier's level whether directions use it. Lines of `links` are measured but never left out.
+  The score card lists every join that is long, steep or climbing, and says `LOOK` for those directions never use.
 - **New run ends** (2026-12-23): `tests/run-ends.test.js` fails when a run goes on 15 to 150 m past the last run or lift it
   meets and stops in the open, and that end is not in `tests/fixtures/run-ends.json`. `node tools/run_ends.mjs <id>`
   lists them. It is right only about half the time, so look at the place first. The run goes too far: shorten it
@@ -156,6 +184,17 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
   runs no lift reaches, dead ends, loose ends, overshoots, lift ends with no run, lifts outside the network, long made-up
   joins and uphill "ski" joins; `tests/connections*.test.js` fails on anything new beyond each resort's allow-list in
   `tests/fixtures/connections/<id>.json`.
+- **Straight joins over water, a railway or a cliff.** `tools/build_data.py` asks `tools/barriers.py` before it ties a place,
+  a lift station or a loose run end to something with a straight line. A place gets the nearest path or run on
+  its own side that leads to a lift (160 m), or none: then directions say there is no way. A join between lifts and runs goes
+  along a mapped path where one leads there (over its bridge, round the lake) and is at most twice as long; without one it is
+  left out. A join that is the only way from one lift to another stays, and the build prints `LOOK: the only way between two
+  lifts leads through ...`; so does a `links` line of the config that crosses one. Look at the map there: draw the bridge or tunnel people use, or take the join out. What counts comes from the
+  extract (streams, tunnels and railway bridges do not); an extract without any water is checked against ESA WorldCover, where water at the very end of a walk is a shore (up to 35 m).
+- `python3 tools/check_water.py <id>` lays the made-up joins and the shown runs of a built map over WorldCover's open water
+  (10 m, 2021) and lists what lies over it. It changes nothing. It misses ponds dug after 2021 and most rivers narrower
+  than about 10 to 15 m (15 of 19 known crossings found at Sölden on the line itself, 19 with the look to the side, but only
+  2 of 8 at St. Johann in Tirol): a map without finds is not a map without crossings. It also takes deep shadow on a steep slope for water now and then, so look at the place first.
 - `tests/resort-maps.js` fails when a run on the resort's list cannot be reached from any lift without the hidden runs and
   lifts, which directions never use. After a look at the map, write the reason under `unreachable` in the same file,
   starting with `climb:` (only over an uphill stretch; the test makes sure that directions find it), `no way:` (none
@@ -185,6 +224,9 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
   one (restaurant, hotel, shop, shelter and the other kinds in `poi_kind`) or has "Lodge" in its name. For villages
   where OpenStreetMap names every chalet (Aletsch Arena had 735 such places of 741). Without the key every named
   building is a place, as before. Say why in `building_places_note`.
+- **Never a place:** `tools/not_places.py` leaves out houses and boards whose name is only a number (restaurants and car parks
+  keep theirs), transformer stations and vets, on every build, and the build prints them. A name in `poi_names` or
+  `poi_kinds` is kept all the same. Anything else goes into `skip_pois` with a reason in `pois_note`.
 - `info_places: "offices"` (2026-12-22): of OpenStreetMap's information points (`tourism=information`) only tourist
   offices and visitor centres become places; walking guideposts, boards and maps are left out (Galibier-Thabor had 139).
   Without the key every named information point is a place, as before. Say why in `info_places_note`.
@@ -214,6 +256,10 @@ map, out of search, labels, on-trail detection and directions (lift tracking sti
   (owner, 2026-12-15). A run the resort shows is drawn, closed or not: being closed today, called abandoned in
   OpenStreetMap, or lying near another run is never on its own a reason to hide. Two runs side by side are merged
   only as the resort draws them: two runs (`separate_runs`), one run with two names (one stretch, both names), or one;
+- before a run is hidden by hand, a second reader who has not seen our names looks for it on the resort's map and does not
+  find it. One exception (2026-12-27, Hinteres Edltal at Feuerkogel): where no map of the resort is open to us, a page of the
+  resort that names the line as something other than a run (a marked snowshoe trail) takes the reader's place, together with
+  the resort's own list of runs without it. That the line is merely absent from a list or a page is not enough;
 - lifts are never hidden by geometry: those that fail "a listed run starts at the top and listed terrain reaches the
   bottom" are printed as "lift to review". All 122 flagged on 2026-11-20 were checked by hand and are real public lifts
   (gondolas from town, glacier and beginner lifts, Saalbach's lifts whose runs match by number only).

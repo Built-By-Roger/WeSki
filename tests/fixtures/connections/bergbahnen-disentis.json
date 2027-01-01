@@ -8,6 +8,7 @@
  "uphill": {},
  "doubled": {
   "Plauca Lai Alv: La Nera ~ Plaunca Lai Alv: La Nera": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
+  "Plaunca Lai Alv: La Nera ~ Plaunca Lai Alv: La Nera": "the same pair as the line above, after the first name's spelling is put right (2027-01-01); which of the two lines is right is still open (queue row 214)",
   "Globi ~ Globi-Rennpiste": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"
  }
 }

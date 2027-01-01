@@ -230,6 +230,21 @@
    "source": "our terrain",
    "date": "2026-12-23",
    "method": "steepness, as a guess"
+  },
+  {
+   "run": "Liaison",
+   "from": 2,
+   "to": 1,
+   "way": "257135174",
+   "source": "the Espace San Bernardo trail map 2026-27 (larosiere-plan_des_pistes-hiver-2026_2027.pdf, linked from larosiere.ski), read 2026-12-25, and the openings page (larosiere.ski/fr/ouvertures, 2026-12-25): 26 LIAISON ALTA blue",
+   "date": "2026-12-25",
+   "method": "map and list",
+   "first_read_by": "AI reader (checking session)",
+   "second_read": {
+    "by": "a second AI reader (given only the picture)",
+    "date": "2026-12-25",
+    "result": "two lines from the Belvedere side to the Bellecombe lifts, both blue; 26 blue along its whole length, no red or black line reaches the place"
+   }
   }
  ],
  "same_as": {
@@ -241,13 +256,11 @@
  "notes": {
   "Freeride du Mont-Valaisan": "on the openings page as a freeride run, without a colour (2026-12-24)",
   "CABRI": "green on the openings page; not in OpenStreetMap and not labelled legibly on the 2026-27 trail map, so not placed",
-  "map runs not on the page": "Choucas, Liaison, Fourdaz, Fontaine Froide bis, the kids' gardens, the slalom stadium (STADIO SLALOM on the 2026-27 map) and the return to Séez (drawn on the map) are not named in the page's alpine list; they stay as connecting pieces, unchanged from the live map. Choucas, Fourdaz and Fontaine Froide bis were not found by name on the map at this size"
+  "map runs not on the page": "Choucas, Liaison, Fourdaz, Fontaine Froide bis, the kids' gardens, the slalom stadium (STADIO SLALOM on the 2026-27 map) and the return to Séez (drawn on the map) are not named in the page's alpine list; they stay as connecting pieces, unchanged from the live map. Choucas, Fourdaz and Fontaine Froide bis were not found by name on the map at this size",
+  "2026-12-25": "every piece looked at on the 2026-27 map; all colours agree. Still not placed: Cabri (green)."
  },
  "way_ratings": {
-  "257135174": 2
+  "257135174": 1
  },
- "way_ratings_note": "257135174: 2026-12-23: far too steep for its colour on our terrain; no resort source read, so one level harder, as a guess (steep-missed-ne2.md)",
- "unconfirmed": {
-  "257135174": "too steep for its colour; no resort source read yet"
- }
+ "way_ratings_note": "257135174: 2026-12-23: far too steep for its colour on our terrain; no resort source read, so one level harder, as a guess (steep-missed-ne2.md) 257135174 (2026-12-25): run 26 of the 2026-27 map (26 Liaison Alta on the openings page), blue on both; the guess of 2026-12-23 is taken away. Steepest 30 m on our terrain 26°."
 }

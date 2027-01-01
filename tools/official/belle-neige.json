@@ -6,7 +6,6 @@
   "Benoît Dufresne": 0,
   "Blizzard": 1,
   "Cocotte": 2,
-  "Dynamite": 3,
   "Forêt du Petit Poucet": 0,
   "Gentille": 0,
   "Hibou": 1,
@@ -20,7 +19,9 @@
   "Sentier des Toutous": 0,
   "Tout-Droit": 1,
   "Zermatt": 2,
-  "Zone X": 2
+  "Zone X": 2,
+  "Dynamique": 3,
+  "Cabosse": 3
  },
  "way_ratings": {
   "360610273": 3,

@@ -1,5 +1,5 @@
 {
- "source": "resort map (skimap.org); checked 2026-12-22 against the 2026-27 piste map (skimap.org 49435)",
+ "source": "Auron's own piste map 2026-27 (hiver.auron.com, domaine skiable page, auron-plan-pistes-2026-2027-v10.png), read 2026-12-25; earlier the same season's map on skimap.org (49435), read 2026-12-22",
  "fetched": "2026-12-22",
  "runs": {
   "Alpages": 1,
@@ -12,6 +12,7 @@
   "Chalvet": 2,
   "Champ Roulon": 1,
   "Ciavalet": 2,
+  "Colombier": 2,
   "Combe Armand": 2,
   "Combe des Abris": 3,
   "Courtils": 1,
@@ -43,5 +44,18 @@
   "Vallons": 3
  },
  "scheme": "colour",
- "runs_note": "Checked 2026-12-22 against the 2026-27 piste map (skimap.org 49435), read by a second reader: 37 of the 38 agree, and Baudric (blue on the map) is added. Vallons: the 2026-27 map labels a blue piste 'vallons' beside the PRES chair; OpenStreetMap's Vallons is a longer black line on the other side of the lift, and its blue line beside the chair is named Prés after the lift. The match is not clear, so Vallons stays black and Prés stays a linking piece. La Croix: the map draws the upper part black and the lower part to the Télécorde red; both stay black. Colombier is red on the map; its OpenStreetMap pieces carry mixed ratings (one is a ski route), so it is not added to the list. Yellow lines are ski-touring routes and the Espace Freeride is not a piste."
+ "runs_note": "Checked 2026-12-22 against the 2026-27 piste map (skimap.org 49435), read by a second reader: 37 of the 38 agree, and Baudric (blue on the map) is added. Vallons: the 2026-27 map labels a blue piste 'vallons' beside the PRES chair; OpenStreetMap's Vallons is a longer black line on the other side of the lift, and its blue line beside the chair is named Prés after the lift. The match is not clear, so Vallons stays black and Prés stays a linking piece. La Croix: the map draws the upper part black and the lower part to the Télécorde red; both stay black. Yellow lines are ski-touring routes and the Espace Freeride is not a piste.",
+ "second_reading": "2026-12-25: a second reader saw only pieces of the resort's own map, without our ratings: 40 runs, sure of each colour; every run agrees with ours, La Croix as noted (black above, red below; black kept).",
+ "way_ratings": {
+  "30321551": 0,
+  "1333164247": 0,
+  "1333164248": 0
+ },
+ "way_ratings_note": "Colombier is red on the map (30321545, from the top of the Blainon chair to the village). The three short pieces OpenStreetMap also calls Colombier lie along the Nabines and Éterlou lifts, where the map draws the green lines of the beginner area.",
+ "unconfirmed": {
+  "272269386": "a ski route OpenStreetMap also calls Colombier; the map draws only one Colombier, the red piste"
+ },
+ "not_on_list": {
+  "272269386": "the map draws only one Colombier, the red piste"
+ }
 }

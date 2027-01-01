@@ -76,7 +76,7 @@ export async function fromCloudflare({ today, worker = 'skiwithme', fetchFn = fe
     series.workers_cpu_ms = toSeries(cpu);
     series.workers_cpu = toSeries(new Map([...mine].map(([d, n]) => [d, n ? (100 * (over.get(d) || 0)) / n : 0])));
     const y = addDays(today, -1);
-    if (all.get(y)) notes.push(`Yesterday the ${worker} Worker made ${(mine.get(y) || 0).toLocaleString('en-US')} of the account's ${all.get(y).toLocaleString('en-US')} Worker requests; other Workers in the same Cloudflare account share the free allowance.`);
+    if (all.get(y)) notes.push(`Yesterday the ${worker} Worker made ${(mine.get(y) || 0).toLocaleString('en-US')} of the account's ${all.get(y).toLocaleString('en-US')} Worker requests; other Workers in the same Cloudflare account share the allowance.`);
   });
   await step(['do_requests'], async () => {
     const rows = await gql('durableObjectsInvocationsAdaptiveGroups', '{ sum { requests } dimensions { date } }', vars, fetchFn);
@@ -128,7 +128,7 @@ export async function fromCloudflare({ today, worker = 'skiwithme', fetchFn = fe
 // names for the Worker's own counters (worker/usage.js)
 export const SELF_NAMES = {
   'req:map': 'Map files served (/data)', 'req:graph': 'Directions data served (graph.json)', 'req:weather': 'Weather requests',
-  'req:status': 'Resort status requests', 'req:group-create': 'Groups created', 'req:group-ws': 'Group connections opened',
+  'req:page': 'Mountain pages and sitemap served', 'req:status': 'Resort status requests', 'req:group-create': 'Groups created', 'req:group-ws': 'Group connections opened',
   'req:api': 'Other /api requests', 'out:weather': 'Outside requests: weather sources', 'out:radar': 'Outside requests: radar pictures', 'out:status': 'Outside requests: resort status',
   'out:resend': 'Sign-in emails sent (Resend)', 'out:brevo': 'Emails sent by the backup sender (Brevo)', 'ok:digest': 'Daily map-report job finished',
   'err:paddle': 'Failed: Paddle purchase messages', 'err:resend': 'Failed: emails (Resend)', 'err:brevo': 'Failed: emails (Brevo, the backup sender)', 'err:google': 'Failed: Google Play confirmations',

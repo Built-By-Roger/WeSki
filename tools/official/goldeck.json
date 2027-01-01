@@ -12,18 +12,19 @@
   "7 Seeblickpiste": 1,
   "7a Skiweg Goldeckbahn": 1,
   "7b Skiweg Bärnbiss": 1,
-  "8": 1,
-  "9": 1,
+  "8 Dorfweg": 1,
+  "9 Krendlmarboden": 1,
   "S1 Kälberriegel": 3,
-  "S1 Talabfahrt": 3,
-  "Rennstrecke": 2,
+  "S1 Nord": 3,
+  "1 Moosboden": 2,
   "Eggeralm": 2,
   "Skiroute Eggeralm": 4,
   "Familienabfahrt": 2,
   "4b Fichtenschleuse": 2,
-  "Übungshang": 1
+  "Übungshang": 1,
+  "13 Skiroute Steilhang": 4
  },
- "runs_note": "'Rennstrecke' on our map is number 1, Moosboden, on the resort's; 'S1 Talabfahrt' is the lower part (Nord) of S1; the 'Übungshang' is number 10, Kinderland.",
+ "runs_note": "the 'Übungshang' is number 10, Kinderland.",
  "blue_black": [],
  "way_ratings": {
   "1418401676": 2,
@@ -65,5 +66,7 @@
    "date": "2026-12-22",
    "method": "eye, second reader"
   }
- ]
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 1418401671 is 13 Skiroute Steilhang, dashed black with the number on the line; 1 Moosboden, S1 Nord, 8 Dorfweg, 9 Krendlmarboden, 3 Bärnbiss and 2 Familienabfahrt placed the same way; the upper part of 1592482984 is about where 10 Kinderland is drawn, so it stays shown as a guess",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own list of pistes and lifts (www.sportberg-goldeck.com, winter/skigebiet/pisten-lifte, read 2026-12-26) and its printed map of 2022-23; every level is the same or harder on ours. Shown now: 13 Skiroute Steilhang, a ski route in the list. The list no longer has 8, 9 and the Dorflift and numbers 4a and 4b anew (4a Fichtenschleuse, 4b Sesselhang); nothing is hidden on that alone"
 }

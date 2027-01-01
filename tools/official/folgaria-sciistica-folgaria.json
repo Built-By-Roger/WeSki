@@ -94,12 +94,25 @@
    "source": "way 182261363, the stretch below where Val delle Lanze (26, red) meets the Skiweg: the 2026 trail map draws only blue lines there (25b and 26b), OpenStreetMap tags it ref 25b easy, and the Alpe Cimbra list has 25b Skiweg Costa d'Agra blue. It was red only because OpenStreetMap had it under the name Rives Rosso with the red 26",
    "date": "2026-12-22",
    "method": "map"
+  },
+  {
+   "run": "Panoramica (lower part)",
+   "from": 1,
+   "to": 2,
+   "way": "96887653",
+   "source": "the Alpe Cimbra piste list (alpecimbra.it, piste-skiarea-folgaria-fiorentini, 2026-12-25): 9 Panoramica rossa; the resort's 2026 map (alpecimbra.it/files/content/99577_12053_2_0/tpi-folgarialavarone092026-web-midq.pdf) draws it blue",
+   "date": "2026-12-25",
+   "method": "list against map; sources disagree, so the harder one"
   }
  ],
  "notes": {
   "Mora-Ortesino": "1c: green on the 2026 trail map, blue on the Alpe Cimbra list; blue kept (the harder)",
-  "Larici and Fiorentini": "OpenStreetMap's refs (Fiorentini 29, Larici 30) are the other way round from the map's legend (29 Larici, 30 Fiorentini); both are red, so the names are left as OpenStreetMap has them",
   "list": "the Alpe Cimbra list adds beginner and 'facile' variants not drawn separately on the trail map (Primi Passi, Agonistica, Cargaore facile...); those OpenStreetMap does not have are not drawn",
-  "not drawn": "10b Agonistica is drawn on the trail map as the second black line beside Martinella Nord, where OpenStreetMap has two black Martinella Nord ways; 20 Baby F. Piccolo and 23 Plaut are short blue runs by the beginner carpet and the Passo Coe chairs, covered by unnamed blue OpenStreetMap pieces"
- }
+  "not drawn": "10b Agonistica is drawn on the trail map as the second black line beside Martinella Nord, where OpenStreetMap has two black Martinella Nord ways; 20 Baby F. Piccolo and 23 Plaut are short blue runs by the beginner carpet and the Passo Coe chairs, covered by unnamed blue OpenStreetMap pieces",
+  "2026-12-25": "every run looked at on the 2026 map and the list of 65 pistes; nothing else differs."
+ },
+ "way_ratings": {
+  "96887653": 2
+ },
+ "way_ratings_note": "96887653 (2026-12-25): the lower part of 9 Panoramica, from Francolini to Fondo Grande, as numbered on the resort's 2026 map (alpecimbra.it/files/content/99577_12053_2_0/tpi-folgarialavarone092026-web-midq.pdf). The map draws 9 blue, the list says red: the harder one is kept for both parts. No guess mark: the resort itself prints the harder colour."
 }

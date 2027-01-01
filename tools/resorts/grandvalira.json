@@ -128,5 +128,7 @@
    "end": true,
    "why": "its only onward run (Isards) starts on the lift's line 40 m before the end wheel; read from the lines only, not from the resort's map"
   }
- }
+ },
+ "way_tags": {"52163704": {"aerialway:detachable": "yes"}, "52110421": {"aerialway:detachable": "yes"}, "48928229": {"aerialway:detachable": "yes"}, "48928228": {"aerialway:detachable": "yes"}, "48957256": {"aerialway:detachable": "yes"}, "48957257": {"aerialway:detachable": "yes"}, "48957247": {"aerialway:detachable": "yes"}, "52174956": {"aerialway:detachable": "yes"}, "48957248": {"aerialway:detachable": "yes"}, "48957249": {"aerialway:detachable": "yes"}, "52174946": {"aerialway:detachable": "yes"}, "52174950": {"aerialway:detachable": "yes"}, "48928227": {"aerialway:detachable": "yes"}, "48928232": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "TSD4 Portella, TSD4 Tarter, TSD6 Llosada, TSD6 Tosa Espiolets, TSD6 Pla de les Pedres Soldeu, TSD6 Pla de les Pedres Encamp, TSD4 Cubil, TSD4 Les Antenes, TSD Coma Blanca, TSD6 Pic Blanc, TSD4 Pas de la Casa, TSD6 Font Negre, TSD6 Solana, TSD6 Soldeu: detachable chairs on the resort's own lift bulletin (Lumiplan, https://bulletinv3.lumiplan.pro/bulletin.php?station=grandvalira&lang=fr, type DETACHABLE_CHAIRLIFT, read 2026-12-25); no ride time given"
 }

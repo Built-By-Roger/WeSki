@@ -26,7 +26,11 @@
  "blue_black": [],
  "kept_note": "2026-12-23: Ridge is blue above and green below; the upper piece (310121266) stays blue.",
  "way_ratings": {
-  "310113617": 0
+  "310113617": 0,
+  "647903482": 1,
+  "647903484": 1,
+  "647903478": 2,
+  "310123839": 2
  },
  "changes": [
   {
@@ -37,7 +41,26 @@
    "source": "Mount Cain trail map 2025-26 (www.mountcain.com, Sharpened-Trail-Map-scaled.jpg): 1 Ridge is blue down to the top of the Lower T-Bar, green from there; our two pieces meet at that place",
    "date": "2026-12-23",
    "method": "Read twice on the resort's own map, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. On the live map since 2026-12-24 (corrected copy)."
+  },
+  {
+   "run": "Kokanee",
+   "way": "647903482",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's trail map 2025-26 (www.mountcain.com, Sharpened-Trail-Map-scaled.jpg): 4 X 4 blue, then Kokanee green",
+   "date": "2026-12-26",
+   "method": "by place on the map, two readers (the second without knowing our colour)"
+  },
+  {
+   "run": "Kokanee",
+   "way": "647903484",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's trail map 2025-26 (www.mountcain.com, Sharpened-Trail-Map-scaled.jpg): green",
+   "date": "2026-12-26",
+   "method": "by place on the map, two readers (the second without knowing our colour)"
   }
  ],
- "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)",
+ "way_ratings_note": "By place the 505 m of 647903482 are the resort's 4 X 4 (blue) and then Kokanee (green), and 647903484 is green: both blue here, because two levels easier needs two sources. 647903478 keeps its black: where its green begins is not certain (2026-12-26)"
 }

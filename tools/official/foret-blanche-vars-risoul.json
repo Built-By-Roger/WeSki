@@ -1,6 +1,6 @@
 {
- "source": "Vars and Risoul piste bulletins (Lumiplan, bulletinv3.lumiplan.pro stations vars and risoul), every piste with its colour, read 2026-12-22; earlier: the resort map on skimap.org, read 2026-12-15 (the harder colour kept where the two differ)",
- "fetched": "2026-12-22",
+ "source": "the 2026-27 piste map (vars.com, Vars-Risoul-Fond2027BD.pdf), the Vars and Risoul Lumiplan bulletins and the 2026-27 lift table, all read 2026-12-25; before: Vars and Risoul piste bulletins (Lumiplan, bulletinv3.lumiplan.pro stations vars and risoul), every piste with its colour, read 2026-12-22; earlier: the resort map on skimap.org, read 2026-12-15 (the harder colour kept where the two differ)",
+ "fetched": "2026-12-25",
  "source_check": "2026-12-24: the resort's own site opened (www.vars.com); its piste map page only shows the map of vars.digisnow.app, whose robots.txt refuses every program, so it was not read. No newer map found on the site. Nothing changes; the bulletins of 2026-12-22 stand.",
  "runs": {
   "ACCES RISOUL": 1,
@@ -306,6 +306,18 @@
    "source": "the resort's 2026-27 piste map (www.vars.com), read 2026-12-24",
    "date": "2026-12-24",
    "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
+  },
+  {
+   "run": "Chemin des Ecureuils",
+   "from": 3,
+   "to": 0,
+   "way": "22935313",
+   "source": "Lumiplan Vars bulletin (2026-12-25): CHEMIN DES ECUREUILS green; the resort's 2026-27 piste map (vars.com, Vars-Risoul-Fond2027BD.pdf, made 2026-10-20): the 'écureuils' from the top of the Écrins lift down to Les Claux is green. The black came from the other Ecureuils, on Peynier",
+   "date": "2026-12-25",
+   "method": "list and map",
+   "steepest_30m": "14 degrees",
+   "first_read_by": "Claude",
+   "second_read": "a second AI reader, blind, 2026-12-25: green throughout"
   }
  ],
  "way_ratings": {
@@ -313,9 +325,10 @@
   "22953962": 1,
   "30099867": 3,
   "30099903": 3,
-  "1167740225": 1
+  "1167740225": 1,
+  "22935313": 0
  },
- "way_ratings_note": "The two bulletins share names: Risoul's Lievre and Ecureuil are blue on the Risoul bulletin and on the 2026-27 map, while Vars lists its own Lièvre red and Ecureuils black. Risoul ways 606156201 (Lievre) and 22953962 (Ecureuil) take Risoul's blue; the Vars ways named Ecureuil below Peynier (30099867, 30099903) keep Vars's black (the map draws them blue; the harder source wins). 1167740225: the top of the blue line that leaves the Razis and Platte de la Nonne lifts to the west (further on 'la grande bleue'). It begins on the blue Liaison Vars and ends on the blue 253711884; the black Vautour only starts at its lower end, so blue is right (checked by a third reader 2026-12-24).",
+ "way_ratings_note": "The two bulletins share names: Risoul's Lievre and Ecureuil are blue on the Risoul bulletin and on the 2026-27 map, while Vars lists its own Lièvre red and Ecureuils black. Risoul ways 606156201 (Lievre) and 22953962 (Ecureuil) take Risoul's blue; the Vars ways named Ecureuil below Peynier (30099867, 30099903) keep Vars's black (the 2026-27 map draws them black too, read 2026-12-25). 1167740225: the top of the blue line that leaves the Razis and Platte de la Nonne lifts to the west (further on 'la grande bleue'). It begins on the blue Liaison Vars and ends on the blue 253711884; the black Vautour only starts at its lower end, so blue is right (checked by a third reader 2026-12-24). 22935313, the path from the top of the Écrins lift to Les Claux, is Vars's green 'Chemin des Ecureuils', not the black Ecureuils on Peynier (list and 2026-27 map, 2026-12-25).",
  "unconfirmed": {
   "1193907092": "short link, not settled on the 2026-27 map, read 2026-12-24"
  }

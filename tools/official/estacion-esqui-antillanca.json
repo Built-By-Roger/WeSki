@@ -3,14 +3,14 @@
  "fetched": "2026-12-15",
  "runs": {
   "El Coipo": 3,
-  "El Cóndor": 2,
   "El Lobo": 3,
   "El Peuco": 1,
   "El Puma": 3,
   "El Zorro": 1,
-  "La Güiña": 2,
   "La Loma": 1,
-  "Variante La Loma": 2
+  "Variante La Loma": 2,
+  "Huiña": 2,
+  "Pony": 0
  },
  "runs_note": "Levels, not colours (2026-12-22): the resort's own map page (antillanca.cl, 2026) reads green Principiante, blue Intermedia, red Avanzada, black Experto. Blue is intermediate here, and a colour file would put it in the lowest level for directions, so green is stored as 0, blue 1, red 2 (shown as a black diamond) and black 3 (double black). Ski routes are 3 as well: El Lobo. El Puma raised from red to black 2026-12-22: the resort's piste report (antillanca.cl/reporte-de-pistas/) lists Puma as Negra, its 2026 map (antillanca.cl/ski-y-montana/mapa-de-pistas/) draws it red; the harder is kept. The report lists Coipo as blue and Variante Loma as blue where the map draws black and red, and Lobo as red where the map marks it off-piste for experts: the harder is kept for all three.",
  "blue_black": [],
@@ -20,9 +20,10 @@
   "1239639659": 3,
   "1412277225": 3,
   "1412277226": 3,
-  "1412277233": 2
+  "1412277233": 2,
+  "1412277230": 0
  },
- "way_ratings_note": "2026-12-24, matched by place on the resort's 2026 map (antillanca.cl/ski-y-montana/mapa-de-pistas/), read twice, the second time blind: 53435924 is Bosque (blue); 53417476 is Flecha (red); 1412277233 is the unnamed red branch into Flecha; 1412277226 is Araucano (off-piste, experts only; the report lists it as black); 1239639659 is Super or Pioneros and 1412277225 is Puma or Super: red on the map, but the resort's report lists Super and Puma as black, and the harder is kept. Our 53417471 is Huiña and our 1412277230 is Pony on that map: levels left as they are.",
+ "way_ratings_note": "2026-12-24, matched by place on the resort's 2026 map (antillanca.cl/ski-y-montana/mapa-de-pistas/), read twice, the second time blind: 53435924 is Bosque (blue); 53417476 is Flecha (red); 1412277233 is the unnamed red branch into Flecha; 1412277226 is Araucano (off-piste, experts only; the report lists it as black); 1239639659 is Super or Pioneros and 1412277225 is Puma or Super: red on the map, but the resort's report lists Super and Puma as black, and the harder is kept. Our 53417471 is Huiña and our 1412277230 is Pony on that map: levels left as they are. Read again 2026-12-26 with a plan that is not mirrored, two lifts matched first, a second reader blind: lifts Haique and Don Pedro. Every changed run is the right one and none is still too easy. Not drawn on the map and left: Los Halcones 1412277229 and the outer line 1412277222; the hidden 1412277228 and 1412277223 are not drawn either. The Don Jordi and Pudú lifts and their runs are missing on ours. 2026-12-27: 1412277230 is Pony, green on the resort's 2026 map and Verde in its piste report (antillanca.cl/reporte-de-pistas/); steepest 30 m 12 degrees; both readings of the place agree. It carried the name La Güiña by mistake. Names as on the map: Huiña, Pony, Araucano, Bosque, Flecha. On the map a run called Cóndor lies at the Don Jordi lift, which ours lacks.",
  "changes": [
   {
    "run": "Flecha Bosque",
@@ -77,6 +78,15 @@
    "source": "resort map 2026 and piste report (antillanca.cl)",
    "date": "2026-12-24",
    "method": "by place, two readings"
+  },
+  {
+   "run": "Pony",
+   "way": "1412277230",
+   "from": 2,
+   "to": 0,
+   "source": "resort map 2026 and piste report (antillanca.cl)",
+   "date": "2026-12-27",
+   "method": "by place, two readings; two resort sources"
   }
  ],
  "confirm": {

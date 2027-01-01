@@ -172,9 +172,10 @@
   "Wide Open"
  ],
  "way_ratings": {
-  "129586592": 1
+  "129586592": 1,
+  "1293308186": 1
  },
- "way_ratings_note": "129586592 is the upper half of Ashley Ridge, above South Pass Traverse: the list has 'Ashley Ridge (Upper)' blue and '(Lower)' black, and the map prints the upper label blue and the lower one black",
+ "way_ratings_note": "129586592 is the upper half of Ashley Ridge, above South Pass Traverse: the list has 'Ashley Ridge (Upper)' blue and '(Lower)' black, and the map prints the upper label blue and the lower one black. 1293308186 is the link from Grand to Laramie, a blue line without a name on the map, read 2026-12-26.",
  "notes": [
   "Teewinot Face: double blue on the list, black label on the map: the harder one stays (black)",
   "Laramie Bowl: not on the list, black label on the map",

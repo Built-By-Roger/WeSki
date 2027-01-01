@@ -22,11 +22,6 @@
   "Zalomená": 2
  },
  "runs_note": "18 pistes in the Černá hora area (codes 1a1 to 17a); Ford Černohorská is two pistes (1a1, 1a2), both střední. Pod kabinou (4a) is 'střední až těžká' (red to black): it is listed red, and OpenStreetMap's black piece of it (way 99006700, 712 m) keeps its black (keep_live). Formánek 1+2, Formánek 3 and Košťálka are OpenStreetMap's '10a', '11a' and '13a'.",
- "map_names": {
-  "10a": "Formánek 1+2",
-  "11a": "Formánek 3",
-  "13a": "Košťálka"
- },
  "keep_live": {
   "99006700": 3
  },
@@ -74,5 +69,6 @@
   "Lučiny": "not on the resort's lift list (a separate drag near the area)",
   "Kolínská bouda": "not on the resort's lift list",
   "Černá bouda": "not on the resort's lift list"
- }
+ },
+ "full_check": "2026-12-26: the lines of all 18 pistes laid over ours by their coordinates, names and levels compared, with the resort's own 3D map (mapa.skiresort.cz, map3d.json of 2026-10-23, read 2026-12-26); no point of a piste lies more than 30 m from ours, and every level is the same or harder on ours. Three small drag lifts, Lučiny, Kolínská bouda and Černá bouda, are not on its list of lifts and stay shown. No rescue number found"
 }

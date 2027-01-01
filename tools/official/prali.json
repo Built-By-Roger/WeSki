@@ -9,7 +9,8 @@
   "Pista Baby": 1,
   "Bacias": 3,
   "Bric Rond": 3,
-  "Ciatlet": 1
+  "Ciatlet": 1,
+  "Verde Miandette": 2
  },
  "way_ratings": {
   "298234731": 2,
@@ -21,7 +22,8 @@
   "298234718": 3,
   "298234719": 2,
   "298234729": 3,
-  "298234730": 2
+  "298234730": 2,
+  "20298234723": 2
  },
  "way_ratings_note": "By place, two readers. 3 Bric Rond and 1a (298234729, from the top of the Alpet lift to the foot of the Ciatlet lift) are black; 1b (298234719) red and 1c (298234717) black, told apart only by their order beside the Ciatlet lift, so 1c stays a guess. The live map had 298234729 blue, two levels too easy. 1 is blue. Its last stretch on our map (298234723, below the top of the Alpet lift at about 2236 m down to 2169 m) is not blue 1 on the resort's map, which ends at that top station; it is probably the top of red 6: cut there at the rebuild. 5 Oro and 7 Pra Rond are red on the list and map, black on live. 8 Baby Ghigo is blue. The runs 3a, 6b, 6c and 6d are missing on our map.",
  "unconfirmed": {
@@ -81,6 +83,22 @@
    "source": "the resort's typed run list and new piste map (December 2026) on the home page of www.praliskiarea.com",
    "date": "2026-12-24",
    "method": "read by two readers, the second blind; the number and the place at the Alpet lift are clear. On the live map since 2026-12-24 (corrected copy)"
+  },
+  {
+   "run": "",
+   "way": "20298234723",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's piste map and typed list of December 2026 (www.praliskiarea.com, PIANTINA_DEF_PRINT_ZONA, read 2026-12-26): below the station 1 Ciatlet (blue) is over and the line is red",
+   "date": "2026-12-26",
+   "method": "read twice, the second time blind; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
   }
- ]
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: the five pieces of 6 are red, four sure and one probable; the end of 298234723 is red, probable, as 3a; our first reading took it for 6. All other levels as on ours",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's piste map and typed list of December 2026 (www.praliskiarea.com, PIANTINA_DEF_PRINT_ZONA, read 2026-12-26). The last 226 m of Ciatlet are red; every other level is the same or harder. Not on ours: the upper part of 3a and the variants 6b, 6c and 6d. No rescue number found"
 }

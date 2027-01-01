@@ -1,5 +1,5 @@
 {
- "source": "cimapiazzi.eu: piste map winter 2026-27 (Ski_MAPPA-SITO-2027.jpg, same as skimap 50787) and the list of 22 entries with their colour on /it/inverno/ski-area/impianti/",
+ "source": "cimapiazzi.eu: piste map winter 2026-27 (Ski_MAPPA-SITO-2027.jpg, same as skimap 50787) and the list of 22 entries with their colour on /it/inverno/ski-area/impianti/; the full address of the file was not recorded",
  "fetched": "2026-12-22",
  "runs": {
   "Campo Scuola": 1,
@@ -71,5 +71,6 @@
    "date": "2026-12-22",
    "method": "by position on a plan checked for north and east; link right of the Le Motte lift down to the Cervi: the label there is A2, red; harder"
   }
- ]
+ ],
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map 2027 and its list (www.cimapiazzi.eu, read 2026-12-26; every level is the same or harder on ours. The number of the ski patrol is in src/emergency.json"
 }

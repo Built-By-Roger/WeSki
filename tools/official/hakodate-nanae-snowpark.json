@@ -7,7 +7,7 @@
   "506239105": 0,
   "506239107": 2,
   "1271187837": 0,
-  "506239100": 0,
+  "506239100": 2,
   "506239101": 0,
   "506239102": 2,
   "506239103": 0,
@@ -16,8 +16,25 @@
   "506239110": 0,
   "506239099": 2,
   "506239104": 3,
-  "506239106": 2
+  "506239106": 2,
+  "20506239100": 0
  },
- "changes": [],
- "way_ratings_note": "506239108 Shirakaba, 506239101 Karamatsu, 506239100 Family, 506239109 Onuma and 506239110 Konuma beginner; 506239099 Champion and its second arm 506239102, and 506239107 Challenge intermediate; 506239104 Todomatsu advanced. All as on live. The rest are short links in the beginner area."
+ "changes": [
+  {
+   "run": "unnamed (link to the Family course)",
+   "way": "506239100",
+   "from": 0,
+   "to": 2,
+   "source": "the resort's own course map and list (hakodate-nanae.jp/gelande/): a violet (intermediate) arrow leads from the upper runs to the end of the Champion course, where the green Family course begins",
+   "date": "2026-12-27",
+   "method": "place, two readings, the second without knowing our colours",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-27"
+   }
+  }
+ ],
+ "way_ratings_note": "506239108 Shirakaba, 506239101 Karamatsu, 506239100 Family, 506239109 Onuma and 506239110 Konuma beginner; 506239099 Champion and its second arm 506239102, and 506239107 Challenge intermediate; 506239104 Todomatsu advanced. All as on live. The rest are short links in the beginner area.",
+ "full_check": "2026-12-27: names, levels, lines and lifts compared with the resort's own course map and list (hakodate-nanae.jp/gelande/): the first 288 m of our Family course are the violet link and count as intermediate now. Everything else agrees. No rescue number"
 }

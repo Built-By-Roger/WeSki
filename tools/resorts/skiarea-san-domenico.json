@@ -36,5 +36,17 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "way_names": {
+  "299978774": "Diei uno",
+  "1492121058": "Diei uno variante",
+  "912393390": "Diei quattro",
+  "912393389": "Diei quattro",
+  "872330621": "Baby",
+  "872330620": "Baby"
+ },
+ "way_names_note": "by the numbers on the lines on the resort's own winter map 2026-27 and its list (www.san-domenico.com, read 2026-12-26), two readings agree",
+ "drop_ways": {
+  "1548786194": "chairlift San Domenico - Casa Rossa: neither drawn on nor in the list of lifts (A to F) of the resort's own winter map 2026-27 and its list (www.san-domenico.com, read 2026-12-26), found so by two readers"
  }
 }

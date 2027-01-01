@@ -1,6 +1,6 @@
 {
- "source": "Thunder Ridge trail map 2026",
- "fetched": "2026-12-14",
+ "source": "the resort's own trail map of 2026/27 (thunderridgeski.com/the-mountain/trail-map/, file thunder_ridge_kids_map_2027_web.jpg, read 2026-12-26); and its snow report with a level for each run (read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Blackberry Pass": 2,
   "Bull's Run": 0,
@@ -10,11 +10,32 @@
   "Eagle's Lair": 2,
   "Evergreen": 1,
   "Little Thunder": 0,
-  "Lovers Lane": 0,
+  "Lover's Lane": 0,
   "Sunset Run": 1,
   "The Face": 2,
   "Timber Wolf": 2,
-  "Wildcat": 2
+  "Wildcat": 2,
+  "Birch Grove": 0,
+  "Rob's Road": 0,
+  "Sante-Fe": 1
  },
- "blue_black": []
+ "blue_black": [],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every line placed the same way and every level the same, except that the upper part of our Competition is the top of Sunset Run (blue). Sante-Fe could also be the terrain park Double Overhead beside it",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with map and snow report. The upper part of our Birch Grove is printed as Meryl's Mettle (also green; the place of the change is not clear). Printed there and not on ours: Bear, Alpaca Alley, Fun Run, the runs beside You Can Do It and Movin' Up (green), Fool's Delight (black), the lower part of Sante-Fe, the parks Double Overhead and Low Tide, the Rolling Thunder carpet and the Double Overhead tow",
+ "changes": [
+  {
+   "run": "Sunset Run (the first 191 m of the line Competition)",
+   "way": 547309101,
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own trail map of 2026/27 (thunderridgeski.com/the-mountain/trail-map/, file thunder_ridge_kids_map_2027_web.jpg, read 2026-12-26): the blue line Sunset Run starts at the chair, the black Competition only at the fork; its snow report with a level for each run (read 2026-12-26): Sunset Run blue",
+   "date": "2026-12-26",
+   "method": "map, by place, one level, 6 degrees on average; cut at the fork",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ]
 }

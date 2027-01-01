@@ -1,6 +1,6 @@
 {
- "source": "the resort's own piste map (https://www.saas-fee.ch/en/winter-in-the-saas-valley/piste-map, the plan shown there, drawn 2023-24), read 2026-12-24; robots.txt open",
- "fetched": "2026-12-24",
+ "source": "the resort's own piste map (www.saas-fee.ch, Pistenplan-23-24.jpg, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "scheme": "colour",
  "partial": "short links and variants are not drawn or have no sure line, and keep the level they have: 127871366, 244912214, 127879460, 779858967, 779858970, 949314831, 1229041601, 1229041602, 1242804749, 482082754, 1473714884. The upper part of 482082754 may be red 1 or blue 3, and stays red",
  "runs": {},
@@ -54,5 +54,7 @@
    "date": "2026-12-24",
    "method": "by place on the piste map, with a blind second reader"
   }
- ]
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every line that can be told apart placed the same way and every level the same; 779858968 (red 5) stays red down to the chair, 779858966 (7) is blue",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map (www.saas-fee.ch, Pistenplan-23-24.jpg, read 2026-12-26). Not on ours: the second small lift beside run 4 with its blue run, and the blue link beside the Zum Berg lift"
 }

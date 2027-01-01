@@ -1,6 +1,6 @@
 {
- "source": "Pizol piste report (infosnow.ch/~apgmontagne/?lang=de&id=47&tab=web-wi, the resort's status page, 'Letzte Änderung: 22.12.2026 12:46'): piste number, name and colour icon (13 blue, 14 red, 15 black, 16 yellow = ski route). Earlier read 2026-11-18",
- "fetched": "2026-12-22",
+ "source": "the resort's own piste map and list on infosnow.ch (?id=47, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "scheme": "colour",
  "runs": {
   "Prodboden": 1,
@@ -117,5 +117,61 @@
  "left_untraced_note": "Listed runs with no named line in OpenStreetMap; placing them from the resort's drawn map is left for a later pass (owner item).",
  "kept_harder": {
   "way 909395814": "2026-12-24: the live map shows it harder than this file; a short piece of a run that is otherwise at the file's level. No resort source rates this piece by itself and no reason was written down earlier: kept harder, never easier on a guess"
- }
+ },
+ "way_ratings": {
+  "906998649": 2,
+  "906998648": 2,
+  "906998650": 2
+ },
+ "unconfirmed": {
+  "906998649": "the speed track inside the red run 14 (or its left side); the map gives it no colour of its own, so the level of 14 is held",
+  "906998648": "the speed track inside the red run 14 (or its left side); the map gives it no colour of its own, so the level of 14 is held",
+  "906998650": "the speed track inside the red run 14 (or its left side); the map gives it no colour of its own, so the level of 14 is held"
+ },
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 4 and 2 blue, 14 red and 22 black placed the same way; 906998649, 906998648 and 906998650 are the speed track or the left side of 14, no colour can be told; 1034266510 is not on the map",
+ "changes": [
+  {
+   "run": "speed track at Chli Täli",
+   "way": 906998649,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own piste map and list on infosnow.ch (?id=47, read 2026-12-26): inside 14 Chli Täli, red",
+   "date": "2026-12-26",
+   "method": "map, by place; made harder as a guess",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "speed track at Chli Täli",
+   "way": 906998648,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own piste map and list on infosnow.ch (?id=47, read 2026-12-26): inside 14 Chli Täli, red",
+   "date": "2026-12-26",
+   "method": "map, by place; made harder as a guess",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "speed track at Chli Täli",
+   "way": 906998650,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own piste map and list on infosnow.ch (?id=47, read 2026-12-26): inside 14 Chli Täli, red",
+   "date": "2026-12-26",
+   "method": "map, by place; made harder as a guess",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ],
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map and list on infosnow.ch (?id=47, read 2026-12-26); every numbered run is the same. Hidden: 1034266510, not on the map and not in the list. Not on ours: 12b, 13b and 8b"
 }

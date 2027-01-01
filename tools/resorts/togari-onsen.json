@@ -32,6 +32,36 @@
   "skimap": "1679",
   "web": "https://www.togari.jp/"
  },
+ "way_pts": {
+  "503411276": {
+   "pts": [
+    [138.378451, 36.947332],
+    [138.379009, 36.947633],
+    [138.379208, 36.947791],
+    [138.379337, 36.947989],
+    [138.379331, 36.948099],
+    [138.379207, 36.948292],
+    [138.378993, 36.948452],
+    [138.378725, 36.948541],
+    [138.378167, 36.948563],
+    [138.377754, 36.948451],
+    [138.377647, 36.948379],
+    [138.377607, 36.948286],
+    [138.377532, 36.948167],
+    [138.377306, 36.947225],
+    [138.377235, 36.946682],
+    [138.377219, 36.946159],
+    [138.377149, 36.945915],
+    [138.377046, 36.945642],
+    [138.37696, 36.945364],
+    [138.376961, 36.944108],
+    [138.376869, 36.943902],
+    [138.376719, 36.943795]
+   ],
+   "len": 828,
+   "why": "Hand check with the aerial photo 2026-12-28 (#837): between about 310 and 620 m the line ran through scrub up to 24 m beside the open lane on the GSI photo of 2022 and now follows the lane (score 0.59 to 0.70)."
+  }
+ },
  "area_name": "戸狩温泉スキー場",
  "area_buffer": 300,
  "terrain_source": "GSI Japan 5 m DEM (other 100%)",
@@ -45,7 +75,18 @@
   "503411288": "スカイテールリフト",
   "503411290": "スカイトップリフト",
   "503411286": "ディフェンダークワッドリフト",
-  "503411287": "ホワイトペアリフト"
+  "503411287": "ホワイトペアリフト",
+  "503411274": "バックボーン",
+  "503411268": "バックボーン",
+  "503411272": "ウイングライン",
+  "503411271": "クローライン",
+  "503411270": "クラウドライン",
+  "503411273": "アイズライン",
+  "503411276": "ファングライン",
+  "503411269": "テールライン",
+  "503411266": "スパイクライン",
+  "503411267": "フットライン",
+  "167406886": "コンタクトライン"
  },
  "lift_names_source": "the resort's field map 2026 (togari.jp/winter/gelande/), read 2026-12-24",
  "drop_ways": {
@@ -58,5 +99,6 @@
   "503411282": "members only: the White Dragon Field is open only to members of THE CLUB TOGARI and their guests (togari.jp/theclubtogari/ and the resort's 2026 field map, read 24 Dec 2026)",
   "503411283": "members only: the White Dragon Field is open only to members of THE CLUB TOGARI and their guests (togari.jp/theclubtogari/ and the resort's 2026 field map, read 24 Dec 2026)",
   "503411284": "members only: the White Dragon Field is open only to members of THE CLUB TOGARI and their guests (togari.jp/theclubtogari/ and the resort's 2026 field map, read 24 Dec 2026)"
- }
+ },
+ "way_names_note": "by place on the resort's own field map 2026 and course list (togari.jp/winter/gelande), read 2026-12-27; two readings, the second without knowing our names. The top of 503411274 is also the start of 15 ウィスカーライン (green)"
 }

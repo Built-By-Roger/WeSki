@@ -1,14 +1,17 @@
 {
- "source": "Nax Mont-Noble piste map 11/2026 (naxmontnoble.ch, PDF, read by hand): every piste drawn red; the resort's earlier maps with legend give red = moyen",
- "fetched": "2026-12-15",
+ "source": "the resort's own piste map 11/2026 (naxmontnoble.ch, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Chemin des Ecureuils": 2,
   "Grands Esserts - Roland Collombin": 2,
   "Grands Esserts- Roland Collombin": 2,
-  "La Combe": 2,
+  "La Combe Intérieure": 2,
   "La Dzorniva": 2,
   "La Pastorale": 2,
-  "Le Chiesso": 2
+  "Le Chiesso": 2,
+  "La Combe Extérieure": 2,
+  "La Traverse du Chiesso": 2,
+  "Le Plat des Planards": 2
  },
  "scheme": "colour",
  "way_ratings": {
@@ -72,5 +75,7 @@
     "read": "middle red (sure), the two ends not drawn"
    }
   }
- ]
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every line placed the same way; every piste is red; nothing drawn for the Baby Dzorniva lift",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map 11/2026 (naxmontnoble.ch, read 2026-12-26). The two yellow lines to Prarion and Tsa Crêta have no explanation there and are not on ours"
 }

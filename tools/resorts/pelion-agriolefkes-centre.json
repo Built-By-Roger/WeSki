@@ -36,5 +36,24 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "way_names": {
+  "170305638": "Φαλκονέρα",
+  "170305639": "Φαλκονέρα",
+  "170305640": "Ιάσων",
+  "294940578": "Αρχαρίων",
+  "170305642": "Πανόραμα"
+ },
+ "way_names_note": "2, 3, 6a and 4 on the resort's own list and map (pelionskicentre.gr, 415142232_397754772690763_645626183059001491_V2.jpg, read 2026-12-26); two readings, the second blind, agree. OpenStreetMap gives the top of 2 the name of 2a",
+ "split_ways_note": "170305654: from run 2 to the top of the P2 lift it is the red 2a Θέτις, 205 m (the list says 200 m); below that the blue 6 Αρχαρίων; two readings, the second blind, agree",
+ "split_ways": {
+  "170305654": [
+   [
+    23.083084,
+    39.386732
+   ],
+   "Θέτις",
+   "Αρχαρίων"
+  ]
  }
 }

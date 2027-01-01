@@ -4,16 +4,16 @@
  "trail_map": {
   "season": null,
   "year": 2022,
-  "source": "Beitostølen's own piste map (beito.com, nedfartskart Skirama 2022), read by hand, 2026-12-15",
-  "url": null,
+  "source": "the resort's own piste map (Skirama 2022, linked from beito.com, 22-23-nedfartskart-Skirama-2022, read 2026-12-26)",
+  "url": "https://fnugg.no/content/uploads/sites/15/2025/12/22-23-nedfartskart-Skirama-2022-45x30cm-NY-LOGO-kopi-1-scaled-2.jpg",
   "skimap_area": "14313",
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "Beitostølen's own piste map (beito.com, nedfartskart Skirama 2022), read by hand, 2026-12-15",
-  "fetched": "2026-12-15"
+  "source": "the resort's own piste map (Skirama 2022, linked from beito.com, 22-23-nedfartskart-Skirama-2022, read 2026-12-26)",
+  "fetched": "2026-12-26"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-v.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

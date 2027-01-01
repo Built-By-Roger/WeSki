@@ -33,5 +33,6 @@
   "Verbindung Glattingrat": "3a Verbindung Glattingratbahn",
   "Abfahrt Schlossboden": "11 Schlossboden"
  },
- "map_names_note": "OpenStreetMap spells these runs differently (map name: the leaflet's name)."
+ "map_names_note": "OpenStreetMap spells these runs differently (map name: the leaflet's name).",
+ "full_check": "2026-12-27: numbers, names and levels of all 22 runs compared with the resort's own winter report (www.walsertal.at/klostertal/en/services/winter-report, read 2026-12-27): the same. Its map is by Intermaps, which we do not use. No rescue number found"
 }

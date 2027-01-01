@@ -49,7 +49,9 @@
   }
  },
  "way_names": {
-  "1226344064": "Wedellifte 1+2"
+  "1226344064": "Wedellifte 1+2",
+  "643081206": "Heuriesel-Abfahrt"
  },
- "lift_names_source": "the resort lists the two parallel lifts as one, 255 m (skizentrum.pfronten.de), read 2026-12-24; same name as its twin on our map"
+ "lift_names_source": "the resort lists the two parallel lifts as one, 255 m (skizentrum.pfronten.de), read 2026-12-24; same name as its twin on our map",
+ "way_names_note": "spelled as on the resort's own piste map with its list (skizentrum.pfronten.de, read 2026-12-26)"
 }

@@ -1,8 +1,7 @@
 {
- "source": "the resort's typed list, nowaosada.pl/trasy-i-warunki/, read 2026-12-24; robots.txt open",
- "fetched": "2026-12-24",
+ "source": "the resort's own list of runs and its piste map of December 2024 on the same page (nowaosada.pl/trasy-i-warunki/, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "scheme": "colour",
- "partial": "the three runs of the chairlift; the resort's list and its map disagree on two of them (328472602 and 909178049)",
  "runs": {},
  "way_ratings": {
   "328472597": 2,
@@ -29,5 +28,6 @@
    "date": "2026-12-24",
    "method": "typed list: every run of the chairlift is średni (medium)"
   }
- ]
+ ],
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own list of runs and its piste map of December 2024 on the same page (nowaosada.pl/trasy-i-warunki/, read 2026-12-26). 1 Czerwona, 2 Niebieska and 3 Nartostrada; the list calls all three medium, the map draws 2 and 3 easy, so the harder stays. The lower end of 3 to the carpet is missing on ours. The map prints only the general numbers"
 }

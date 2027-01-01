@@ -56,9 +56,13 @@
   "Luftseilbahn Gerschnialp-Trübsee",
   "719574404",
   "719574405",
-  "969609557"
+  "969609557",
+  "14968171",
+  "1387051174",
+  "26691873",
+  "1079129619"
  ],
- "two_way_lifts_note": "engelberg.ch/bergbahnen/preise-winter: 'Einzelfahrt / Retourfahrt' Engelberg–Trübsee, –Stand and –TITLIS, 'Letzte Talfahrt 17.00'; read 2026-12-24",
+ "two_way_lifts_note": "engelberg.ch/bergbahnen/preise-winter: 'Einzelfahrt / Retourfahrt' Engelberg–Trübsee, –Stand and –TITLIS, 'Letzte Talfahrt 17.00'; read 2026-12-24; the same page, read 2026-12-25, also sells returns Trübsee–TITLIS (the Rotair 14968171 and the Titlis Connect 1387051174), Engstlenalp–Jochpass (1079129619) and Älplerseil Untertrübsee–Obertrübsee (26691873), and gives 'Letzte Berg- & Talfahrt' for the winter season for the last two",
  "isolated_lifts": [
   "Kinderskilift \"Snowtubing\""
  ],
@@ -95,7 +99,9 @@
  },
  "way_names": {
   "111531307": "6 Talabfahrt Kanonenrohr Trübsee - Engelberg",
-  "1503608541": "6 Talabfahrt Kanonenrohr Trübsee - Engelberg"
+  "1503608541": "6 Talabfahrt Kanonenrohr Trübsee - Engelberg",
+  "31910247": "24 Untertrübsee",
+  "31889233": "2c Laubersgrat - Stand"
  },
  "lift_unloading": {
   "105068763": {
@@ -106,5 +112,9 @@
    "end": true,
    "why": "its only onward run (run 899511610) starts on the lift's line 26 m before the end wheel; read from the lines only, not from the resort's map"
   }
+ },
+ "way_names_notes": {
+  "31910247": "engelberg.ch/offene-anlagen, 2026-12-25",
+  "31889233": "engelberg.ch/offene-anlagen, 2026-12-25"
  }
 }

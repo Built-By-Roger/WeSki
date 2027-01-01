@@ -46,5 +46,18 @@
   "1247662676": "the resort took the Kaple chair down and no longer runs it (mujkralicak.cz, winter 2026/27, read 24 Dec 2026)",
   "1247661424": "not on the resort's current map or in its list (mujkralicak.cz, winter 2026/27, read 24 Dec 2026)",
   "1247661425": "not on the resort's current map or in its list (mujkralicak.cz, winter 2026/27, read 24 Dec 2026)"
- }
+ },
+ "way_names": {
+  "1011024870": "Stříbrnická objízdná",
+  "1447684700": "Stříbrnická objízdná",
+  "1447719599": "Stříbrnická objízdná",
+  "206970853": "Stříbrnická FIS",
+  "1447719580": "Magistrála",
+  "1247661421": "Magistrála",
+  "1447719589": "Magistrála",
+  "34329059": "Magistrála",
+  "1447719579": "Magistrála",
+  "1247661422": "Spojka"
+ },
+ "way_names_note": "names in the list on the resort's own winter map 2025-26 with its list (www.mujkralicak.cz, read 2026-12-24 and again 2026-12-26), placed by the numbers 1, 2, 3 and 4"
 }

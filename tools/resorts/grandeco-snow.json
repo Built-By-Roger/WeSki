@@ -30,11 +30,93 @@
   "skimap": "1417",
   "web": "http://www.grandeco.com/hotel_resort/"
  },
+ "way_pts": {
+  "254090118": {
+   "pts": [
+    [140.122483, 37.713305],
+    [140.12333, 37.711898],
+    [140.123692, 37.710989],
+    [140.123677, 37.710833],
+    [140.123909, 37.710561],
+    [140.124548, 37.709929],
+    [140.124684, 37.709657],
+    [140.124766, 37.709232],
+    [140.124827, 37.708664]
+   ],
+   "len": 560,
+   "why": "Tree lay west of its cut; drawn down the middle of the clear strip on the GSI photo of 2016 (aerial check 2026-12-27)"
+  },
+  "254086264": {
+   "pts": [
+    [140.125016, 37.723559],
+    [140.124647, 37.723416],
+    [140.124267, 37.7232],
+    [140.124071, 37.722987],
+    [140.123993, 37.722728],
+    [140.123958, 37.722424],
+    [140.1239, 37.721209],
+    [140.123746, 37.720767],
+    [140.123546, 37.720507],
+    [140.123486, 37.720398],
+    [140.123397, 37.720233],
+    [140.123159, 37.719685],
+    [140.123112, 37.719381],
+    [140.12312, 37.718773],
+    [140.123089, 37.718469],
+    [140.123008, 37.718154]
+   ],
+   "len": 666,
+   "why": "The Rock lay at the west edge of its cut, partly in the trees; drawn down the middle of the clear strip on the GSI photo of 2016 (aerial check 2026-12-27)"
+  }
+ },
  "area_name": "グランデコスノーリゾート",
  "area_buffer": 300,
  "terrain_source": "GSI Japan 5 m DEM (other 100%)",
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "254086264": "The Rock",
+  "254086265": "The Rock",
+  "254090116": "View",
+  "254090117": "Tree",
+  "254090119": "Tree",
+  "254090118": "Tree",
+  "254090103": "Main Street",
+  "254090105": "Main Street",
+  "254090108": "Main Street",
+  "254090104": "Forest",
+  "254090146": "Forest",
+  "254090107": "Fall Line",
+  "254090109": "Alpen",
+  "254090120": "Freeride",
+  "254090121": "Powder",
+  "254090122": "Snow Surf Park",
+  "254090110": "Free Ride Park",
+  "254090111": "Free Ride Park"
+ },
+ "way_names_note": "the resort renamed its runs: names from its own map (GRANDECO_map.pdf) and course page (grandecoresort.co.jp/snow/course/), read 2026-12-27, placed by two readings",
+ "split_ways": {
+  "254090117": [
+   [
+    140.127364,
+    37.720226
+   ],
+   "",
+   "Tree"
+  ]
+ },
+ "split_ways_note": "the piece above the bend of View leads from the top of Powder and has no name on the map; after a rebuild see that it is unnamed",
+ "drop_ways": {
+  "254086284": "a chair beside Powder: not on the resort's own map, not in its lift list (2026-12-27), not found by the second reader"
+ },
+ "links": [
+  [
+   "trail:View",
+   "trail:Powder",
+   "hike"
+  ]
+ ],
+ "links_note": "the walk Road to Powder on the resort's map"
 }

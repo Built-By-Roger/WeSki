@@ -4,16 +4,16 @@
  "trail_map": {
   "season": null,
   "year": 2025,
-  "source": "resort's own piste map MAPA2025 (www.cerrocastor.com)",
-  "url": null,
+  "source": "the resort's own list of runs and lifts",
+  "url": "https://www.cerrocastor.com/es_ar/estado-pistas-medios.html",
   "skimap_area": "1125",
   "skimap_map": null,
-  "read_on": "2026-12-22"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "fetched": "2026-12-22",
-  "source": "resort's own run list (www.cerrocastor.com), 2026-12-22"
+  "source": "Cerro Castor's own run list (www.cerrocastor.com, Estado de pistas y medios: number, name, level; read 2026-12-22); colours checked against the resort's own piste map (MAPA2025_CC_OUT-media.jpg, linked from the same page)",
+  "fetched": "2026-12-22"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": "2026-12-22",
-  "note": "First rating file from the resort's run list and piste map, 30 runs; colours green blue red black; map not rebuilt yet"
+  "date": "2026-12-26",
+  "note": "#837"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

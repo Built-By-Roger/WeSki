@@ -5,15 +5,42 @@
  "runs": {
   "4b": 1,
   "4c": 1,
-  "Geisterbahn": 2
+  "Geisterbahn": 2,
+  "16": 3,
+  "15": 2,
+  "17a": 2,
+  "17": 2,
+  "18": 2,
+  "6": 1,
+  "7": 2,
+  "14": 1,
+  "8": 3,
+  "7a": 3,
+  "9": 2,
+  "11": 3,
+  "10": 2,
+  "19": 1,
+  "12": 1,
+  "2a": 1,
+  "2": 1,
+  "10a": 2,
+  "12a": 2,
+  "13": 1,
+  "1": 3,
+  "1a": 3
  },
  "way_ratings": {
-  "61732908": 2,
+  "61732908": 3,
   "404770785": 3,
   "404770781": 3,
-  "20061732908": 3
+  "404789823": 2,
+  "29461207": 1,
+  "404789824": 2,
+  "404789825": 1,
+  "61732909": 3,
+  "20061732909": 2
  },
- "way_ratings_note": "All at the Rosenkranz lift. 61732908 (blue on live) holds the right arm of red 9, a cross link that is not drawn and the end of black 11 at the bottom station; the harder is kept. 404770785 holds the stretch of black 11 just above that. 404770781 leaves black 11 and is not drawn. 61732909 is red 10 at the resort and stays red as live; its top 290 m or so are possibly on black 11 (30098796 leaves it there), an unclear reading, so look at it at the rebuild. The rebuild should cut 61732908 where red 9 ends",
+ "way_ratings_note": "3 and 4 are red above and blue below, so they are set by way. The others are at the Rosenkranz lift. 61732908 has no number on the map and could not be placed by the second reader: it stays black all the way, and the cut prepared for it is dropped. 61732909 is the black 11 above the branch at 2,037 m and the red 10 below. 404770785 holds the stretch of black 11 just above the bottom station. 404770781 leaves black 11 and is not drawn",
  "runs_note": "Most runs have no name on our map and were compared by place on a true plan. Everything outside the Rosenkranz lift agrees with live: 1 to 1c black, 2, 2a, 3 and 4 below, 5, 5a, 6, 12, 13, 14 and 19 blue, 3 and 4 above, 7, 12a, 15, 17, 17a and 18 red, 7a, 8 and 16 black",
  "changes": [
   {
@@ -52,14 +79,20 @@
    "first_read_by": "hand-check session"
   },
   {
-   "run": "unnamed, 9 and 11 at the Rosenkranz lift (upper part)",
-   "way": "61732908",
-   "from": 3,
-   "to": 2,
-   "source": "the resort's winter brochure 2026/27 (www.kreischberg.at, LS_Winterprospekt_2026-27_DE_Low.pdf, page 2, made 2026-07-22): blue, red and black lines with numbers: the right arm of red 9 above; below it a link the map does not draw and the end of black 11, both kept black",
-   "date": "2026-12-23",
-   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Way cut in two in the config (split_ways)"
+   "run": "11",
+   "way": "61732909",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's winter brochure 2026/27 (www.kreischberg.at, LS_Winterprospekt_2026-27_DE_Low.pdf, page 2, read 2026-12-26): the first 346 m from the lift are the black 11",
+   "date": "2026-12-26",
+   "method": "read twice, the second time blind; made harder, both probable",
+   "second_read": {
+    "to": 3,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
   }
  ],
- "rebuild_note": "2026-12-23: entries for the next rebuild are in this file and split_ways in the config; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: the numbers as named here; the top of 61732909 is 11, probable; 61732908 cannot be placed; 404709495 is 5 or 5a, blue, and not on the red 18",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's winter brochure 2026/27 (www.kreischberg.at, LS_Winterprospekt_2026-27_DE_Low.pdf, page 2, read 2026-12-26). The top of run 10 is the black 11; every other level is the same or harder. Not on ours: the new Rosenkranz chairlift of December 2026, 4a, 1c and second lines of 2a, 10 and 11. No rescue number found, only a sign on the map"
 }

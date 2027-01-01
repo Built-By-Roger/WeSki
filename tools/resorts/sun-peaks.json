@@ -151,5 +151,20 @@
    "len": 631,
    "why": "Father Tom's: an OpenStreetMap edit after 2026-11-23 moved its middle up to 24 m; no aerial photos for Canada to show which is right, so the line on the live map (2026-11-23) is kept"
   }
- }
+ },
+ "way_tags": {
+  "85730843": {
+   "aerialway:detachable": "no"
+  },
+  "258228860": {
+   "aerialway:detachable": "no"
+  },
+  "854343271": {
+   "aerialway:detachable": "no"
+  },
+  "657740361": {
+   "aerialway:detachable": "no"
+  }
+ },
+ "way_tags_note": "\"4 high-speed quad chairlifts, 4 quad chairlifts\": the four fast ones are those named Express (https://www.sunpeaksresort.com/ski-ride/the-mountain/trail-maps-stats, read 2026-12-30). The page does not itself say \"fixed-grip\". (#841)"
 }

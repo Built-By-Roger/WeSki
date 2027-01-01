@@ -13,7 +13,7 @@ The copies are in R2 under `preview/saved/<map id>-middle-station/` (complete fo
 
 | Mountain | Copy | Base (live, compared 2026-12-24 04:05 UTC) | Lift and stop | Place confirmed on the resort's map |
 | --- | --- | --- | --- | --- |
-| `aprica` | 7ed9e77bd540 | 08c81ea87401 | Baradello - Piana Galli, on and off | yes, "Intermedia Baradello 1.450 m" |
+| `aprica` (remake: the live map gets a join and a shown piece at D1, row 720, copy abc3bb90883a of 2026-12-28) | 7ed9e77bd540 | 08c81ea87401 | Baradello - Piana Galli, on and off | yes, "Intermedia Baradello 1.450 m" |
 | `hohenbogen` | 71b67c967890 | efef866c821f | Hohenbogen-Sesselbahn, on and off | yes, "Mittelstation" |
 | `kaprun-kitzsteinhorn-maiskogel` | e6cda4c2f5ba | 9c083ea4534b | MK Maiskogelbahn, on and off | yes, "Mittelstation Stanger 1.137 m" |
 | `roccaraso-rivisondoli` | 8483851a47aa | 036b0fccaa06 | Valle delle Gravare (T2), on and off | yes, same mark as the end stations, no name |
@@ -22,14 +22,39 @@ The copies are in R2 under `preview/saved/<map id>-middle-station/` (complete fo
 | `aletsch-arena` | d9aacdc330fb | c55825d9005a | Blausee, off only | not looked at on a map; run 18a is listed as starting at the middle station |
 | `palisades-tahoe` | a0ffe11a1811 (under `preview/saved/palisades-tahoe-mid/`) | 6de6609efb9c; same as copy 06878038b9bd plus the stops, so remake it from that once live | Base to Base Gondola at KT-22, from both sides, and Treeline Cirque, on the way up; off only | yes: the resort's gondola page for KT-22, "Mid-Unload Station" for Treeline Cirque |
 
-**On release day, remake three copies from the then live builds first** (the copies above are older and would undo the
-two-way lifts of 2026-12-24): `kaprun-kitzsteinhorn-maiskogel` (live becomes 00ec0f508e8e), `juwel-alpbachtal-wildschonau`
-(live becomes b14900eb4f1e) and `aletsch-arena` (live is 22c618b3cd5a).
+**On release day, remake four copies from the then live builds first** (the copies above are older and would undo the
+two-way lifts of 2026-12-24 or the ride times of 2026-12-25): `kaprun-kitzsteinhorn-maiskogel` (live becomes 00ec0f508e8e),
+`juwel-alpbachtal-wildschonau` (live becomes b14900eb4f1e), `aletsch-arena` (live is 22c618b3cd5a) and `center-kopaonik` (live
+becomes 509eddeecbe6).
+
+**Ski Juwel: make the middle-station copy again from the new live map** (the controller, 2026-12-27). The map b14900eb4f1e lies
+about 9 m too far west (row 1871 of `rebuild-queue.md`), and so does the waiting copy in the table above: neither may go live again. The
+corrected copy is 0cbc62fb3622 (`preview/saved/juwel-alpbachtal-wildschonau-eu/`); once it is live, make the release copy from it: add
+the middle station **and this link**, which is left out until then:
+
+- One join (`k` "x", downhill only, 187 m) from the lower end of the green connector 1577210349 at 47.376560, 11.957334 (map 3312.4,
+  3262.3; 1016 m) straight over the meadow to the bottom station of the Acherfeldlift at 47.378228, 11.956992 (map 3279.5, 3446.7; 1008 m).
+  Open meadow all the way on the basemap.at photo marked 2025 and on the laser picture, both looked at 2026-12-27.
+- Why: without it a release newer than v1.3.0 sends a green skier from the bottom of the Galtenberglift to the top of the Acherfeldlift down
+  742 m of red (5 m before). The present way climbs about 26 m on foot, and the limit is 25 m.
+- Why not now: v.1.3.0 keeps the green way without the link, and with it would send 18 green trips 113 m along the bottom of the red run
+  419242662.
+- Then compare trips with that release's directions again.
 
 Getting on at the middle station is live since 2026-12-24 on the first five; these copies are made from those live maps and add getting off.
 
 The settings of these eight mountains carry a `rebuild_note`: a rebuild has both kinds of stop, so it must not go live before the release
 either. Take the notes out after the release.
+
+## A lift to make two-way after the release
+
+| Mountain | Lift | Why it waits | Source |
+| --- | --- | --- | --- |
+| `scopello-alpe-di-mera` | the gondola from Scopello to Alpe di Mera: live goes up only | getting on at its middle station is live; two-way and that station belong in one change, tested together (controller, 2026-12-26) | the resort's own tariff (alpedimera.it, read 2026-12-26) sells it up and down: "Biglietti di andata e ritorno" (row 1396 of `rebuild-queue.md`) |
+
+## A seat number to correct with the next copy
+
+- `val-gardena-groden-gherdeina`: Puflatsch - Bullaccia (49247555) says 86 seats; it is 6 (chairs) and 8 (cabins). The number 6 is in the config; its live map changes with its own copy after the release (row 1522).
 
 ## Left out until something changes
 

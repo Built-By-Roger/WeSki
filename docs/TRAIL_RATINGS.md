@@ -53,6 +53,8 @@ The same holds in China, Korea and anywhere else outside Europe; where there is 
 black) the levels are 0, 1 and 2. In Asia the config then needs `"scheme": "us"`, because the build draws Asian maps in
 colours. Two Chinese files (Dongbeiya, Fulong) are colour files that store the intermediate blue as class 2, red, which
 gives the same level for directions. Say in `runs_note` what the legend reads.
+**Do not switch such a map to piste colours:** `tools/bulk/signs-red-runs.md` lists the twelve, with what it would do to
+directions.
 
 A colour file needs a map drawn in colours. The build takes that from the time zone (Europe and Asia in colours, all
 others with North American symbols), so a resort elsewhere whose blue does mean easy needs `"scheme": "eu"` in
@@ -69,13 +71,19 @@ makes a run easier: those runs are listed as left alone and wait for a normal re
 that the run before it still has a way on. Show the result on the preview
 (`node tools/preview/maps.mjs <id>`) before it goes live.
 
+**From colours to symbols without a rebuild:** `python3 tools/switch_signs.py <id>` draws a map in piste colours with green
+circles, blue squares and black diamonds instead, for a resort whose own map or list uses those. It changes no level, prints
+every run's sign before and after, and writes only with `--write`. It refuses unless the config says `"scheme": "us"` and
+the ratings file is by level and has a `signs_note`.
+
 **Before every live push:** `python3 tools/check_easier.py push <id> [<id> ...]` compares the preview's copy of each map
 with the live one and lists every run that would get easier. It fails unless `changes` in `tools/official/<id>.json`
 records that run with the new rating and the resort's source, so record an easier rating there first. A run nobody can
 record a resort source for stays at its live rating; `--ok <way id>` is for one looked at by hand and found right. A piece
 cut off a run has a number of its own ("now way ..."): the entry or `--ok` must name that number. Run
 it on the branch that holds the newest ratings file. Runs that are no longer on the map are listed, not counted: look at
-them too. `python3 tools/check_easier.py live` checks every live map against its ratings file; on a branch, maps pushed
+them too. It also stops a map where a run's colour and its level do not belong together (Changbaishan's S1 was drawn
+black while directions treated it as red, 2026-12-26); the resort tests check the same. `python3 tools/check_easier.py live` checks every live map against its ratings file; on a branch, maps pushed
 from another branch show up until both are merged, and the output says so. `live` also lists the named runs a ratings file does not have: it compares by name, so look there for a run the resort
 calls something else (`map_names` gives it the listed run's rating; `same_as` only explains the name, it does not rate the run).
 `python3 tools/check_easier.py names` shortens that listing to the runs shown easier than the most similar name in the
@@ -97,17 +105,21 @@ When one map run covers an upper and a lower part with different official rating
 the official json names the whole run. Give the whole run the harder rating (see the note in `cannon-mountain.json`).
 
 **One colour on the list, several on the map.** A list that names a run's hardest part does not contradict a map that
-draws the same run part by part. A part may stay easier than the list's colour only when all four hold; otherwise the
-harder colour is kept:
+draws the same run part by part: when the list has one colour per run, that is the colour of its hardest part. A part
+may be easier than the list's colour only when all six hold; otherwise the harder colour is kept:
 
 1. The resort's current map draws the *line* itself in that colour there. A number badge in two colours is not enough.
 2. The colour changes at a place that can be found on our map (a junction, lift or road). Where it is unclear, the
    harder colour runs down to the next clear junction.
-3. At least one part carries the list's colour. If none does, the sources disagree: keep the harder.
+3. At least one part carries the list's colour. If none does, the sources disagree: keep the harder. That harder part is
+   identified on our map, or the ratings file says that it is missing there.
 4. Nothing else from the resort says otherwise.
+5. Both readers place the part the same way, the second without knowing our colour.
+6. Its steepest 30 m fit the easier colour: at most 25 degrees for blue.
 
 Such parts go in `way_ratings`, and `way_ratings_note` gives the map's year and where the colour changes. Each part
-easier than the list needs a blind second reading. Example: `bjornrike.json`.
+easier than the list needs a blind second reading. Examples: `bjornrike.json`, Bansko, and 7 Alakatti in
+`vuokatinrinteet.json` (the list has it red; the map draws a red 7 and a blue 7).
 
 **Two current resort sources disagree:** the harder counts, except where the trip comparison shows that raising the run
 sends people over ground that is really harder. Example: West to Central Lower Crossover in `three-summits.json`.

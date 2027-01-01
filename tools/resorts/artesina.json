@@ -47,5 +47,22 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "drop_ways": {
+  "44375986": "lift Cima Durand: neither on the resort's own skimap nor in its live table of lifts (artesina.it, read 2026-12-26, the map by two readers)",
+  "44375987": "lift Mondolè: neither on the resort's own skimap nor in its live table of lifts (artesina.it, read 2026-12-26, the map by two readers)",
+  "44376918": "26 Cima Durand Sud: a second line along the old lift; the resort's own skimap (artesina.it, read 2026-12-26 by two readers) draws one run there, A11 Cima Durand, and its table lists one",
+  "20044376917": "the last 143 m of 25 Cima Durand Nord, down to the foot of the old Cima Durand lift: not on the resort's own skimap (artesina.it, read 2026-12-26 by two readers), where A11 goes on into A9 and A10"
+ },
+ "split_ways_note": "25 Cima Durand Nord is cut where A9 Canalone goes on: the resort's own skimap and its live table (artesina.it, read 2026-12-26)",
+ "split_ways": {
+  "44376917": [
+   [
+    7.741296,
+    44.228864
+   ],
+   "25 Cima Durand Nord",
+   null
+  ]
  }
 }

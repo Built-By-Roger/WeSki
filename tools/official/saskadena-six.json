@@ -1,10 +1,12 @@
 {
- "source": "Saskadena Six trail map 2025",
- "fetched": "2026-12-14",
+ "source": "the resort's own trail list with a level per run (www.saskadenasix.com/winter/conditions, read 2026-12-26) and its trail map 2025-26 linked there; earlier: Saskadena Six trail map 2025",
+ "fetched": "2026-12-26",
  "runs": {
+  "Back Scratcher": 3,
   "Backdoor": 1,
   "Bee Line": 1,
   "Bourdon's Bowl": 1,
+  "Bunny's Boulevard": 1,
   "Chimney": 1,
   "Crystal": 2,
   "Double Dip": 1,
@@ -12,18 +14,22 @@
   "Easy Mile": 0,
   "Jug Handle": 2,
   "Laskey Lot": 1,
+  "Mid Face": 3,
   "Milky Way": 0,
   "Pearson's Path": 0,
   "Perley's Peril": 1,
-  "Porcupine": 2,
+  "Pomfret Plunge": 3,
+  "Porcupine": 3,
+  "Showoff": 2,
   "Skyline": 1,
   "Standard": 0,
   "The Chute": 1,
   "The Face": 2,
+  "The Glade": 3,
   "The Gully": 1
  },
  "blue_black": [],
- "kept_harder": {
-  "way 467206117": "2026-12-24: the live map shows it harder than this file; no reason was written down earlier; not looked at on the resort's map since: kept harder"
- }
+ "notes": [
+  "2026-12-26 Porcupine (467206117): \"Expert\" in the resort's list, double black on the live map; this file had black. Six runs that were missing here are added with the resort's level, the one the live map shows."
+ ]
 }

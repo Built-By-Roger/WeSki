@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-25",
+  "note": "#837: levels against the stored list, joins, lifts; the resort's current map read by a second reader; Stock's Chair spelled right; no patrol number: the site printed one, then refused us (403) the same day"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

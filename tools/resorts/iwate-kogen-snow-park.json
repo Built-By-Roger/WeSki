@@ -31,6 +31,36 @@
   "skimap": "1357",
   "web": "https://iwatekogen.jp/"
  },
+ "way_pts": {
+  "871515144": {
+   "pts": [
+    [140.964045, 39.816574],
+    [140.963885, 39.816604],
+    [140.963725, 39.81653],
+    [140.963601, 39.816425],
+    [140.963316, 39.81622],
+    [140.963175, 39.816124],
+    [140.963015, 39.816047],
+    [140.962822, 39.815898]
+   ],
+   "len": 133,
+   "why": "Aerial photo (GSI, 2019): the line lay in the trees beside its cut; moved to the middle of the cut, 2026-12-27"
+  },
+  "871515145": {
+   "pts": [
+    [140.967757, 39.829462],
+    [140.967966, 39.829375],
+    [140.968154, 39.829198],
+    [140.968272, 39.828972],
+    [140.968368, 39.828456],
+    [140.968657, 39.827876],
+    [140.968895, 39.827188],
+    [140.969281, 39.826792]
+   ],
+   "len": 328,
+   "why": "Aerial photo (GSI, 2019): the upper part lay in the trees between two cuts; moved to the middle of its own cut, 2026-12-27"
+  }
+ },
  "area_name": "岩手高原スノーパーク",
  "area_buffer": 300,
  "terrain_source": "GSI Japan 5 m DEM (other 100%)",
@@ -44,7 +74,39 @@
   "737877705": "第4ペアリフト",
   "737877706": "第3ペアリフト",
   "737877707": "第2ペアリフト",
-  "737877708": "第1ペアパラレルリフト"
+  "737877708": "第1ペアパラレルリフト",
+  "871515136": "W1",
+  "871515137": "W2",
+  "871515138": "W3",
+  "871515139": "W4",
+  "871515145": "E1",
+  "871515146": "E2",
+  "871515141": "E3",
+  "871515142": "E4",
+  "871515143": "E5",
+  "871515147": "ファミリーゲレンデ"
  },
- "lift_names_source": "the resort's 2026-27 trail map (iwatekogen.jp/img/2027/top/gelande_map.jpg) and lift list (iwatekogen.jp/gelande/), read 2026-12-24"
+ "lift_names_source": "the resort's 2026-27 trail map (iwatekogen.jp/img/2027/top/gelande_map.jpg) and lift list (iwatekogen.jp/gelande/), read 2026-12-24",
+ "way_names_note": "by place on the resort's own leaflet map and course list (iwatekogen.jp/gelande/), read 2026-12-27; two readings, the second without knowing our names",
+ "way_tags": {
+  "737877704": {
+   "aerialway:occupancy": "2"
+  },
+  "737877705": {
+   "aerialway:occupancy": "2"
+  },
+  "737877706": {
+   "aerialway:occupancy": "2"
+  },
+  "737877707": {
+   "aerialway:occupancy": "2"
+  },
+  "737877708": {
+   "aerialway:occupancy": "2"
+  },
+  "737877710": {
+   "aerialway:occupancy": "6"
+  }
+ },
+ "way_tags_note": "seats: pair lifts and a '6人乗りゴンドラ' on the resort's own leaflet map and course list (iwatekogen.jp/gelande/)"
 }

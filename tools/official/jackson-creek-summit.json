@@ -31,7 +31,8 @@
   "Deer Track": 0,
   "Running Bear": 0,
   "Bear Creek Access": 0,
-  "Sugar Hills": 0
+  "Sugar Hills": 0,
+  "Elkhorn": 1
  },
  "blue_black": [],
  "map_names": {
@@ -67,14 +68,23 @@
    "source": "the resort's trail map 2025-26 (snowriver.com, PDF of 2025-09-29)",
    "date": "2026-12-22",
    "method": "Voyageur's Headwall, two diamonds; made harder"
+  },
+  {
+   "run": "Elkhorn",
+   "way": "997277252",
+   "from": 3,
+   "to": 1,
+   "source": "two of the resort's own sources: its mountain report (www.snowriver.com/mountain-info/mountain-report, read 2026-12-26) lists Elkhorn as Intermediate, and its trail map 2025-26 has a blue square",
+   "date": "2026-12-26",
+   "method": "typed list, one run of that name, and the sign on the map; a second reader who did not see our ratings read blue as well. Before that it was shown as a guess, double black, because the map was the only source",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 1,
+    "by": "a helper given only the map image",
+    "date": "2026-12-26"
+   }
   }
  ],
  "not_on_list_note": "Flow Park (green on our map from OpenStreetMap) has no name or rating on the resort's map, only an unexplained teal line beside Voyageur's Highway: open. The black cut-across from Torrent to Stratus Wall has no line on the resort's map either.",
- "missing_note": "Not drawn: Supercell and the glades Densow's Dream, Catamaran Cliffs, Bowline Bluff, River Ridge, U.P. A Creek, Gitche Gumee Gulch, Coriolis Effect, Gully Washer, Hailstrike, Flash Flood, Papa's and Goldi's Glade.",
- "way_ratings": {
-  "997277252": 3
- },
- "unconfirmed": {
-  "997277252": "Elkhorn: blue square on the 2025-26 map only. The 2022 map has a black diamond, the 2023 and 2024 maps the cross course Family X here without a rating. A change of two levels needs a second resort source, so the double diamond of the live map stays, shown as a guess."
- }
+ "missing_note": "Not drawn: Supercell and the glades Densow's Dream, Catamaran Cliffs, Bowline Bluff, River Ridge, U.P. A Creek, Gitche Gumee Gulch, Coriolis Effect, Gully Washer, Hailstrike, Flash Flood, Papa's and Goldi's Glade."
 }

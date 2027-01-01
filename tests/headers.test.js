@@ -117,6 +117,11 @@ describe('where the headers are sent', () => {
     expect(staticHeaders()['/*']).toEqual(SECURITY_HEADERS);
   });
 
+  it('Apple\'s file for invite links is JSON although its name has no ending (#1089); no other path has rules but the code files', () => {
+    expect(staticHeaders()['/.well-known/apple-app-site-association']).toEqual({ 'content-type': 'application/json' });
+    expect(Object.keys(staticHeaders()).sort()).toEqual(['/*', '/.well-known/apple-app-site-association', '/assets/*']);
+  });
+
   it('the app shell served by the Worker carries them', async () => {
     const res = await call({}, '/');
     expect(res.status).toBe(200);

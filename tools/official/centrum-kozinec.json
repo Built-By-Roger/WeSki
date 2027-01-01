@@ -22,5 +22,6 @@
  },
  "way_ratings_note": "Matched by position. The map looks south, so the main lift (west) is on its right. The long way round is blue, the short run from the ridge (1584564321) and the lower half beside the main lift (1174333809) are black, everything else red.",
  "notes": "Agrees with live in every run. The map shows no names or numbers.",
- "changes": []
+ "changes": [],
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own map (www.hotelhavrania.sk, read 2026-12-26); every level is the same or harder on ours. It gives no names. 1174333806 is probably the black start of the steep run at its top and stays red; 1174333807, 1174333808 and 1174333798 are not drawn by themselves. Not on ours: the second, lower red cross line, a red link round the trees and a red branch down to the blue run. No rescue number found"
 }

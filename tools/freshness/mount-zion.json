@@ -4,7 +4,7 @@
  "trail_map": {
   "season": null,
   "year": 2026,
-  "source": "Mt. Zion trail map 2026",
+  "source": "Mt. Zion trail map 2026 (read 2026-12-14; address not recorded, so the levels are to be confirmed from an open source, queue row 1482)",
   "url": null,
   "skimap_area": "396",
   "skimap_map": null,
@@ -12,7 +12,7 @@
  },
  "feed": [],
  "ratings": {
-  "source": "Mt. Zion trail map 2026",
+  "source": "Mt. Zion trail map 2026 (read 2026-12-14; address not recorded, so the levels are to be confirmed from an open source, queue row 1482)",
   "fetched": "2026-12-14"
  },
  "osm": {
@@ -27,7 +27,7 @@
  },
  "hand_check": {
   "date": null,
-  "note": null
+  "note": "The check of 2026-12-26 used a picture its site closes to programs and does not count (set back 2026-12-27). See tools/bulk/rebuild-queue.md, row 1482."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

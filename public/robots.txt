@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /*?skip=
+Disallow: /get/
+
+Sitemap: https://skiwithme.builtbyroger.app/sitemap.xml

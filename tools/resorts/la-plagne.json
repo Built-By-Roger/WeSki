@@ -87,15 +87,25 @@
   {
    "name": "Jarsey",
    "pts": [
-    [6.63466, 45.52481],
-    [6.635012, 45.52526],
-    [6.635363, 45.52571],
-    [6.635715, 45.52616],
-    [6.636067, 45.52661],
-    [6.636418, 45.52706],
+    [6.63466, 45.524811],
+    [6.63474, 45.524877],
+    [6.634811, 45.524981],
+    [6.634899, 45.525077],
+    [6.634976, 45.525189],
+    [6.635071, 45.525293],
+    [6.635201, 45.525421],
+    [6.635353, 45.52558],
+    [6.635485, 45.52574],
+    [6.635605, 45.525867],
+    [6.635711, 45.525978],
+    [6.635801, 45.526091],
+    [6.635889, 45.526194],
+    [6.635955, 45.526316],
+    [6.636016, 45.526449],
+    [6.636042, 45.526582],
     [6.63677, 45.52751]
    ],
-   "why": "approximate: the 2026-27 map draws jarsey blue from the foot of the red Maignonne down to the junction at the top of the Grangette chair (feed: blue, 1657 to 1630 m, 159 m; the foot of Maignonne is at 1656 m); OpenStreetMap has only the end of Pralioud's loop near there, so this is a straight line between the two points (drawn 2026-12-21)"
+   "why": "approximate: the 2026-27 map draws jarsey blue from the foot of the red Maignonne down to the junction at the top of the Grangette chair (feed: blue, 1657 to 1630 m, 159 m; the foot of Maignonne is at 1656 m); OpenStreetMap has only the end of Pralioud's loop near there, so this line is ours (drawn 2026-12-21 as a straight one; 2026-12-27 its upper 224 m moved up to 25 m out of the forest onto the clear cut beside it, read on the IGN aerial photo)"
   },
   {
    "name": "Roc",

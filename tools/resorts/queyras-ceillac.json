@@ -59,5 +59,11 @@
    "end": true,
    "why": "its onward runs (Coste Belle, Pra Loupet) all start on the lift's line 44 m before the end wheel; read from the lines only, not from the resort's map"
   }
- }
+ },
+ "way_tags": {"191597178": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "Pré Girardin: detachable chair on the resort's own lift bulletin (Lumiplan, https://bulletinv3.lumiplan.pro/bulletin.php?station=queyras&lang=fr, type DETACHABLE_CHAIRLIFT, read 2026-12-25); no ride time given",
+ "way_names": {
+  "251670179": "Aurélie Richard"
+ },
+ "way_names_note": "the red run is called Aurélie Richard on the resort's own piste map 2026-27 (plan-des-pistes-ski-alpin-ceillac-queyras.jpg, linked from lequeyras.com, read 2026-12-26), its name on the line, two readings agree; the chair keeps the name Pré Girardin"
 }

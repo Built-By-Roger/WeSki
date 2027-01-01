@@ -23,7 +23,8 @@
   "大丸山ゲレンデ": 2,
   "尾根コース": 2,
   "山頂ゲレンデ": 3,
-  "源五郎コース": 2
+  "源五郎コース": 2,
+  "林間コース": 0
  },
  "scheme": "colour",
  "runs_note": "Every rated course is on both. The one difference between the two is 24 林間コース (Rinkan): a connecting course in the table, green in the page's course descriptions and on the map. Connecting courses (7, 19, 20, 23) are left out of the list.",
@@ -65,8 +66,8 @@
    "kind": "not_on_list"
   }
  },
- "hide_note": "At the rebuild draw 23 ハツカ石バイパス first: without it or the Kokutai line our map has no way from the main side to the Hatsukaishi side.",
- "missing_note": "On the resort's map, not on ours: 24 林間コース (Rinkan, green, 850 m) from the foot of the Chuo high speed lift to the Hatsukaishi base; the connecting courses 7, 20 and 23. 19 ダイナミックバイパス is the last part of the line our map calls Sunrise Line.",
+ "hide_note": "The connecting course 23 (drawn 2026-12-25) is the way from the main side to the Hatsukaishi side.",
+ "missing_note": "On the resort's map, not on ours: the short connecting courses 7, 19 and 20, the Chuo Family Lift, and an unnumbered connecting line between the top of the Hatsukaishi Super lift and the end of 21. 23 and 24 are drawn by hand since 2026-12-25 (extra_trails in tools/resorts/ishiuchi-maruyama.json).",
  "lifts": [
   "Sunrise Express",
   "Chuo Family Lift",
@@ -96,7 +97,11 @@
   "504529033": 2,
   "504529040": 0,
   "504529024": 0,
-  "1364262559": 0
+  "1364262559": 0,
+  "504529064": 2,
+  "504529032": 3,
+  "9000000000": 0,
+  "9000000001": 0
  },
  "changes": [
   {
@@ -111,6 +116,8 @@
  ],
  "way_ratings_note": "1364262559: a second drawing of the zigzag part of 1 メルヘンコース, green.",
  "unconfirmed": {
-  "1364262561": "which drawn line this is could not be read for sure on the 2025-26 map"
+  "1364262561": "which drawn line this is could not be read for sure on the 2025-26 map",
+  "9000000000": "the resort prints no level for this connecting course (at most 10 degrees); green as a guess because its text on beginner course 21 sends people along it",
+  "9000000001": "the unnumbered connecting line from 25 to the top of 26 on the course map; no level printed, green as a guess like 23"
  }
 }

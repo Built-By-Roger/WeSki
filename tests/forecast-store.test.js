@@ -770,9 +770,10 @@ describe('the history keeper (scheduled recording of mapped mountains)', () => {
     expect(forecastFn).not.toHaveBeenCalled();
   });
 
-  it('each mountain is kept by its own store, which records into itself without calling out', async () => {
+  it('a mountain the run could not record itself is kept by its own store, which records into itself without calling out', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});   // no resort list here, so nothing can be fetched by the run
     const asked = [];
-    const env = { FORECASTHIST: { idFromName: (n) => n, get: (n) => { asked.push(n); return { keep: async (id) => ({ id, kept: true }) }; } } };
+    const env = { FORECASTHIST: { idFromName: (n) => n, get: (n) => ({ keep: async (id) => { asked.push(n); return { id, kept: true }; } }) } };
     const ids = ['a', 'b', 'c', 'd', 'e'];
     const out = await keepHistory(env, ids, 0);
     expect(asked).toEqual(['a', 'b', 'c', 'd']);

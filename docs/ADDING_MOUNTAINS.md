@@ -33,8 +33,8 @@ python3 tools/skimap.py get <map id> <out file>
   OpenStreetMap area or its trail map), finds the ski area's outline, and writes `tools/resorts/<id>.json` with
   the box, area name and time zone (USA: from the state).
 - `pipeline.py` does steps 1 to 7 of "Building and checking a resort, step by step" below. US terrain is found and
-  read automatically: it asks the USGS National Map which 1 m LiDAR surveys cover the box, takes the newest that
-  covers all of it, and reads only the resort's window out of the cloud files (about 30 s, instead of
+  read automatically: `tools/usgs_tiles.py` reads the listing of the USGS's public file store (the National Map search
+  service refuses automated clients) for the 1 m LiDAR surveys that cover the box, takes the newest that covers all of it, and reads only the resort's window out of the cloud files (about 30 s, instead of
   downloading 400 MB tiles). Outside the USA, the config needs `"dem"` (see the top of `tools/pipeline.py`).
   Downloads and full logs go to the work folder (`--work`, default `/tmp/weski-pipe`); the screen shows one
   line per step and a summary table. Rebuilding an existing mountain reuses its built terrain (exact, no download).
@@ -222,6 +222,9 @@ the automatic builder and the AI pass (ratings, held maps, patrol numbers) and i
 (owner, 2026-11-24: "No need for me to even check it through preview. I trust the build process."). Every map still has to
 pass the gate and the tests; held maps stay out until fixed.
 
+**Avalanche regions (#1055):** after adding or rebuilding mountains in the Alps or Norway, run
+`node tools/avalanche_regions.mjs` and commit `worker/avalanche-regions.json`. A mountain that is not in it shows only the link to the official bulletin.
+
 ## Batching
 
 - Group mountains by source: all Alterra feed resorts together, all skimap.org picture maps together, all
@@ -310,7 +313,9 @@ stays in git because the unit tests load it. No other map folder is in git (2026
   map file request counts as a Worker request: 100,000 a day free, about 25,000 mountain opens). Graph files keep
   the pass check. `index.json` and the globe stay in git.
 - `node tools/maps_r2.mjs pull --all` **at the start of any session that builds or tests maps**: nothing outside the
-  repository survives a session, so the folders are not on disk until pulled (about half a minute). `push <id...>`
+  repository survives a session, so the folders are not on disk until pulled (about half a minute). It never replaces a map
+  changed on this machine; when the live one has changed since, it ends with a WARNING and an error code: pull that id by
+  name before you check it or make a copy from it. `push <id...>`
   uploads (only files whose content changed), lists the id in r2.json and keeps the folder out of git;
   `pipeline.py --r2` does both (and nothing goes to R2 without `--r2`, not even for a mountain already listed: R2 is
   what the live app reads, so a trial rebuild is shown on the preview with `tools/preview/deploy.mjs` and pushed once
@@ -328,6 +333,9 @@ stays in git because the unit tests load it. No other map folder is in git (2026
 - The Deploy workflow downloads every R2 map before `npm test`, so the tests still check every mountain. If the maps cannot
   be downloaded it fails and deploys nothing.
 - `build_index.py` keeps index entries for R2 mountains that are not downloaded.
+- **The numbers of runs and lifts on a mountain's card** are what the app shows, without hidden ones (`tools/shown_counts.py`,
+  #817). A change that hides or names a run or lift corrects them in the same pull request: with the corrected map in
+  `public/data/<id>`, `python3 tools/shown_counts.py <id>`. The map tests compare the lifts, not the runs.
 - The summit height and place in the index are the highest point the app shows (`tools/summit.py`), not `summary.top` of the
   map file, which also counts hidden lines. What is closed for one winter only still counts. After a change that moves a
   summit, correct the forecast catalog too (`public/forecast/`; a test compares it with the index) and rerun

@@ -33,5 +33,17 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "1466759094": "1 Waldrasteck",
+  "1466759082": "1 Waldrasteck",
+  "1466759081": "1 Waldrasteck",
+  "28629300": "1 Waldrasteck",
+  "1466759095": "1 Waldrasteck",
+  "29284551": "2 Talabfahrt",
+  "29284871": "6 Lärchenschuss",
+  "1060271268": "6 Lärchenschuss",
+  "1060271269": "6 Lärchenschuss"
+ },
+ "way_names_note": "new numbers on the resort's own list and winter panorama of 2026/27 (www.stubai.at, serlesbahnen_winter_2026_27.pdf, read 2026-12-26); two readings, the second blind, agree. OpenStreetMap still has the old ones. 1060271268 and 1060271269 are the flat ends of 29284871 at the lift"
 }

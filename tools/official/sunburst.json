@@ -23,5 +23,7 @@
   "Two tubing chutes (736279722, 736279723) were shown as blue ski runs. They are dropped (`drop_ways` in the resort config).",
   "Ripper's Run (736279710) lies where the resort has Second Chance: from the top of Chair 1 to the start of Zig Zag. Both are blue; our map now uses the resort's name, and its spelling Frieda's Run (way_names).",
   "Ridge Runner, North Park and South Park are terrain parks; the map gives each a blue square."
- ]
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and every level the same",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared again with the trail map (skisunburst.com/our-hills, read 2026-12-26); every level is the same. The two conveyors of the tubing hill are hidden"
 }

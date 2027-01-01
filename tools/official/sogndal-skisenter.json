@@ -2,7 +2,21 @@
  "source": "the resort's piste map (www.sogndalskisenter.no/loypekart), read 2026-12-24; robots.txt open",
  "fetched": "2026-12-24",
  "scheme": "colour",
- "runs": {},
+ "runs": {
+  "1": 2,
+  "2": 0,
+  "3": 3,
+  "4": 1,
+  "5": 1,
+  "6": 1,
+  "7": 0,
+  "8": 2,
+  "9": 0,
+  "11": 1,
+  "12": 2,
+  "13": 1,
+  "14": 1
+ },
  "way_ratings": {
   "1090441741": 0,
   "1119925470": 0,
@@ -23,5 +37,7 @@
  },
  "way_ratings_note": "By place: 1 red 1119925489; 2 green 1119925470, 1090441741, 1119925476, 1119925477; 3 black 1119925488; 4 blue 1119925486; 5 blue 1119925487; 6 blue 1119925482; 7 green 1119925480; 8 red 1119925481; 9 green 1119925473; 11 blue 1119925475; 12 red 1119925483; 13 blue 1119925484; 14 blue 1119925485. All as on live. 1539356855, 1119925472 and 1119925474 are small pieces without a number on the map: not read.",
  "not_on_map_note": "The lower part of green 2, below which our red 8 ends, and green 10 are not on our map.",
- "changes": []
+ "changes": [],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every number as named here",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own map (www.sogndalskisenter.no/loypekart, read 2026-12-26); every level is the same or harder on ours. Not on ours: the lower part of green 2, green 10 and the park 15. Ski patrol number on the resort's contact page"
 }

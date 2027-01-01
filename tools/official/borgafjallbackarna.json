@@ -34,7 +34,7 @@
  "way_ratings": {
   "1543322812": 0
  },
- "way_ratings_note": "Our Björnungen is Lilla Björn (N) on the resort's map, green.",
+ "way_ratings_note": "Our Björnungen is Lilla Björn (N) on the resort's map, green. Read again 2026-12-26 with a plan that is not mirrored, two lifts matched first, a second reader blind: lifts Borgaliften and Avasjöliften. Björnungen 1543322812 lies where the map draws the green Lilla Björn; the levels of the other runs hold. Järvspåret 1543322813 starts higher than on the map (blue either way).",
  "confirm": {
   "way 1543322812": "Lilla Björn on the resort's own map"
  },
@@ -157,5 +157,6 @@
    "date": "2026-12-24",
    "method": "By name and place, read twice, the second time blind. On the live map since 2026-12-24 (corrected copy)"
   }
- ]
+ ],
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map (borgafjallbackarna.se, Pistkarta_Borgafjall_2023, read 2026-12-26); every level is the same. Not on ours: the ski routes 1 to 10. No rescue number found"
 }

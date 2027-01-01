@@ -5,10 +5,7 @@
  "tz": "Europe/Vienna",
  "auto": true,
  "area_osm": "relation/3603417",
- "include_ways": [
-  29069650,
-  116493747
- ],
+ "include_ways": [29069650, 116493747],
  "osm_bbox": [
   10.6308,
   47.4646,
@@ -31,5 +28,49 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "way_names": {
+  "403079490": "4 - Grat Abfahrt",
+  "403079489": "3a - Skiweg",
+  "1586861965": "3a - Skiweg",
+  "403079491": "3b - 9er Hang",
+  "403079487": "3c - verlängerter 9er Hang",
+  "403079493": "3 - Nordabfahrt",
+  "1586861964": "3 - Nordabfahrt",
+  "403079488": "5 - Alte Bergstation"
+ },
+ "way_names_note": "by number on the resort's own numbered map in its folder of winter 2026/27 (bergwelt-hahnenkamm.at, read 2026-12-26), two readings agree",
+ "way_pts": {
+  "403079487": {
+   "pts": [
+    [10.64243, 47.476438],
+    [10.642504, 47.47628],
+    [10.64258, 47.476122],
+    [10.642655, 47.475964],
+    [10.64273, 47.475806],
+    [10.64285, 47.475661],
+    [10.643016, 47.475528],
+    [10.64318, 47.475397],
+    [10.643265, 47.475263],
+    [10.643352, 47.475102],
+    [10.643445, 47.474916],
+    [10.643566, 47.474739],
+    [10.643697, 47.474597],
+    [10.643817, 47.474488],
+    [10.643971, 47.474323],
+    [10.644125, 47.474159],
+    [10.644333, 47.47403],
+    [10.644583, 47.473964],
+    [10.644805, 47.47396],
+    [10.645048, 47.47396],
+    [10.645313, 47.473962],
+    [10.645579, 47.47397],
+    [10.645845, 47.473982],
+    [10.646074, 47.473994],
+    [10.646169, 47.473999]
+   ],
+   "len": 382,
+   "why": "2026-12-28, written exception: the old line crossed the snowmaking pond at the top station (about 120 m over water, aerial photo of 2023, basemap.at). The resort's map of this winter (https://bergwelt-hahnenkamm.at/wp-content/uploads/2026/12/Pistenplan-Hahnenkamm-2026.jpg, read 2026-12-28) shows 3c passing the pond on the other side and joining run 1 below the station. Led round the outside of the pond's bank over open ground, up to 113 m from the old line, at least 34 m from the shore path; ends on run 1 (268901241). The exact place is ours (row 1885); the level is the resort's"
+  }
  }
 }

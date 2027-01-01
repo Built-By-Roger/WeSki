@@ -1,6 +1,6 @@
 {
- "source": "Kubínska hoľa 2025 piste map legend (skimap.org 43912); several runs list two colours, the harder taken. Read again 2026-12-24 on the resort's own runs page (www.kubinska.sk/stredisko/trate-a-zjazdovky/, state of 2026-12-23): 1a, 1b, 2a, 2b and 4 Pretekárska hard, 3a Turistická I, 5 and 6 Cvičná and 7 Detská easy, 3b Turistická II medium + easy",
- "fetched": "2026-12-15",
+ "source": "the resort's own winter map with its list (www.kubinska.sk, zimna-mapa.jpg, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Pretekárska": 3,
   "Pretekárska Super G": 3,
@@ -10,7 +10,27 @@
  },
  "scheme": "colour",
  "way_ratings": {
-  "1246895412": 3
+  "1246895412": 3,
+  "1227741062": 2
  },
- "kept_note": "2026-12-24: way 1246895412 is named \"1a;2a\", the shared top of Pretekárska Super G I and Pretekárska I. The resort lists both as hard + medium, the harder taken. The map's Turistická and the way named \"3a\" are the resort's 3a Turistická I (easy, 3,320 m). 3b Turistická II (medium + easy, 1,490 m) is not on our map as far as its length shows; check it at the rebuild before the name Turistická is given to another piece."
+ "kept_note": "2026-12-24: way 1246895412 is named \"1a;2a\", the shared top of Pretekárska Super G I and Pretekárska I. The resort lists both as hard + medium, the harder taken. The map's Turistická and the way named \"3a\" are the resort's 3a Turistická I (easy, 3,320 m). 3b Turistická II (medium + easy, 1,490 m) is not on our map as far as its length shows; check it at the rebuild before the name Turistická is given to another piece.",
+ "way_ratings_note": "1227741062 is the first 245 m of 3a from the summit lifts: the list says blue for the whole 3a, but the map paints it red down to the sign 3a, about here; the harder counts",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 3a is red from the summit lifts to about the end of 1227741062 and blue below; 1a, 1b, 2a, 2b and 4 change between red and black several times",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own winter map with its list (www.kubinska.sk, zimna-mapa.jpg, read 2026-12-26). The racing runs stay black all the way: the places where the colour changes have no junction we can be sure of. Not on ours: 3b (red, then blue, the easy way from the first chair to the base), 1b and 2b as lines of their own, 5 or 6 with its lift",
+ "changes": [
+  {
+   "run": "3a Turistická (first 245 m from the summit lifts)",
+   "way": 1227741062,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own winter map with its list (www.kubinska.sk, zimna-mapa.jpg, read 2026-12-26): red from the lifts to the sign 3a",
+   "date": "2026-12-26",
+   "method": "map, by place, both readers; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ]
 }

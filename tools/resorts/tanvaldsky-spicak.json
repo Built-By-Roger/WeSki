@@ -36,5 +36,10 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "1350742831": "Zalomená",
+  "1350742833": "Zalomená"
+ },
+ "way_names_note": "6 Zalomená on the resort's run list and its interactive map (www.skijizerky.cz and intmap.holidayinfo.cz, read 2026-12-26); two readings, the second blind, agree. OpenStreetMap has Slalomák"
 }

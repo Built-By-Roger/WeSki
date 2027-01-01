@@ -5,10 +5,10 @@
   "season": null,
   "year": null,
   "source": "Kungsberget piste map 4.8 (the resort's own PDF, made 2026-10-09, kungsberget.se/pistkarta) with the live list of runs and their level symbols on the resort's page 'Backar och liftar', both read 2026-12-22; earlier list from the resort map on skimap.org",
-  "url": null,
+  "url": "https://www.kungsberget.se/skidakning-i-kungsberget/backar-och-vader/",
   "skimap_area": "14411",
   "skimap_map": null,
-  "read_on": "2026-12-22"
+  "read_on": "2026-12-27"
  },
  "feed": [],
  "ratings": {
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-27",
+  "note": "Partly checked (#837): levels, names and lifts against the resort's own list; its map could not be read. See tools/bulk/full-checks-zzb.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

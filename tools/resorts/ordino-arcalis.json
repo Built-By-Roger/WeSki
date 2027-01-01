@@ -40,5 +40,25 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "split_ways_note": "371470860 is cut where La Basera comes in: above it La Portella del Mig (red), below it the green way through Els Planells and El Pont to the base, the resort's own winter map (www.ordinoarcalis.com, read 2026-12-26)",
+ "way_names": {
+  "52697948": "Creussans",
+  "98005844": "Feixans",
+  "52083655": "els Marrecs"
+ },
+ "way_names_note": "by the names at the lines on the resort's own winter map (www.ordinoarcalis.com, read 2026-12-26), two readings agree; OpenStreetMap has l'Estany, Freeride and a second els Vailets",
+ "drop_ways": {
+  "52099062": "unnamed ski route from La Basera to La Canaleta: neither on the resort's own winter map (www.ordinoarcalis.com, read 2026-12-26), found so by two readers, nor in its list of runs"
+ },
+ "split_ways": {
+  "371470860": [
+   [
+    1.493974,
+    42.627096
+   ],
+   "la Portella del Mig",
+   "El Pont"
+  ]
  }
 }

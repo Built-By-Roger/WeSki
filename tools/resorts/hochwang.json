@@ -36,5 +36,17 @@
  },
  "drop_ways": {
   "614133707": "2026-12-24: Trainingspiste (black in OpenStreetMap, beside Rofnerhalden) is neither drawn on the resort's own piste map of November 2025 (hochwang.ch) nor in its numbered list of pistes 1 to 10"
- }
+ },
+ "way_names": {
+  "614133705": "Rofna",
+  "890203759": "Rofna",
+  "1574159927": "Rofna",
+  "1348774973": "Rofna",
+  "614133704": "Carschiljas"
+ },
+ "way_names_note": "as printed on the resort's own piste map (www.hochwang.ch, read 2026-12-26)",
+ "two_way_lifts": [
+  "304455122"
+ ],
+ "two_way_lifts_note": "the resort's price list 2026/27: 'Sesselbahn einfach' and 'Sesselbahn retour' (www.hochwang.ch/tarife, read 2026-12-26)"
 }

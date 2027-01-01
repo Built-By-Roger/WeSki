@@ -3,14 +3,15 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { PLANS } from '../worker/accounts.js';
+import { FREE_FORECAST_DAYS } from '../src/passrules.js';
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const money = (n) => `$${n.toFixed(2)}`;
 
 describe('prices match PLANS everywhere they are written', () => {
-  it('has the four plans the owner set on 2026-11-23', () => {
-    expect(Object.fromEntries(Object.entries(PLANS).map(([k, p]) => [k, p.price]))).toEqual({ day: 2.99, week: 5.99, season: 24.99, crew: 44.99 });
-    expect(PLANS.crew.seats).toBe(4);
+  it('has the four plans the owner set on 2026-12-29', () => {
+    expect(Object.fromEntries(Object.entries(PLANS).map(([k, p]) => [k, p.price]))).toEqual({ day: 1.99, week: 3.99, season: 15.99, crew: 29.99 });
+    expect(PLANS.crew.seats).toBe(6);
   });
   it('the About page (the website Paddle reviews)', () => {
     const html = read('public/about.html');
@@ -27,6 +28,27 @@ describe('prices match PLANS everywhere they are written', () => {
       expect(row, `PAID_TIER.md has no row for ${p.name}`).toBeTruthy();
       expect(row.includes(money(p.price)), `PAID_TIER.md ${p.name}: ${row}`).toBe(true);
     }
+  });
+  it('the setup lists for Paddle, Apple and Google', () => {
+    const pay = read('docs/PAYMENTS_SETUP.md');
+    for (const p of Object.values(PLANS)) {
+      const rows = pay.split('\n').filter((l) => l.trim().startsWith(`| ${p.name} |`) && /\d\.\d\d/.test(l));
+      expect(rows.length, p.name).toBeGreaterThan(2);
+      for (const row of rows) expect(row).toContain(p.price.toFixed(2));
+    }
+    const store = read('docs/STORE_RELEASE.md');
+    expect(store).toContain(`prices ${money(PLANS.day.price)} and ${money(PLANS.week.price)}`);
+    expect(store).toContain(`price ${money(PLANS.season.price)} and ${money(PLANS.crew.price)}`);
+  });
+  it('how many forecast days are free', () => {
+    expect(read('public/about.html')).toContain(`Ski forecast for ${FREE_FORECAST_DAYS} days`);
+    expect(read('docs/PAID_TIER.md')).toContain(`Ski forecast: ${FREE_FORECAST_DAYS} days`);
+  });
+  it('how many people a Crew Pass covers', () => {
+    const friends = PLANS.crew.seats - 1;
+    expect(read('public/about.html')).toContain(`for you and up to ${friends} friends`);
+    expect(read('docs/PAID_TIER.md')).toContain(`buyer plus ${friends} friends' emails`);
+    expect(read('docs/PAYMENTS_SETUP.md')).toContain(`a year, ${PLANS.crew.seats} people |`);
   });
   it('no legal page names a price (the app shows them before payment)', () => {
     for (const f of ['terms', 'refunds', 'privacy']) expect(read(`public/legal/${f}.html`), f).not.toMatch(/\$\d+\.\d\d/);

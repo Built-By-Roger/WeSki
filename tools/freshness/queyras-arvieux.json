@@ -3,17 +3,17 @@
  "name": "Queyras - Arvieux",
  "trail_map": {
   "season": null,
-  "year": null,
-  "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
-  "url": null,
+  "year": 2026,
+  "source": "Domaines Skiables du Queyras piste map PDF of January 2026 (lequeyras.com), compared run by run 2026-12-23: line colours read again; all agree. First read from: resort's own piste map (skimap.org), read by hand, 2026-12-15",
+  "url": "https://woody.cloudly.space/app/uploads/guillestrois-queyras/2026/10/plan-des-pistes-ski-alpin-arvieux-queyras.jpg",
   "skimap_area": "673",
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
-  "fetched": "2026-12-15"
+  "source": "Domaines Skiables du Queyras piste map PDF of January 2026 (lequeyras.com), compared run by run 2026-12-23: line colours read again; all agree. First read from: resort's own piste map (skimap.org), read by hand, 2026-12-15",
+  "fetched": "2026-12-23"
  },
  "osm": {
   "built": "2026-12-13"
@@ -22,12 +22,12 @@
   "source": "IGN RGE ALTI 1 m (other 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-27",
   "source": "ign"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zp.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

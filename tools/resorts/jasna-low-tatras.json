@@ -73,5 +73,7 @@
    "end": true,
    "why": "its only onward run (Derešská) starts on the lift's line 16 m before the end wheel; read from the lines only, not from the resort's map"
   }
- }
+ },
+ "way_tags": {"9916414": {"aerialway:detachable": "yes"}, "22823462": {"aerialway:detachable": "yes"}, "22823465": {"aerialway:detachable": "yes"}, "265929027": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "Srdiečko - Kosodrevina and Otupné - Luková (TSD-4), Záhradky - Rovná Hoľa (6-CLD-B) and Lúčky - Vyhliadka (CD6C) are detachable in the resort's own table of its lifts (https://www.jasna.sk/fileadmin/resort_upload/jasna/Mapy_a_prevadzka/trate_a_zariadenia_jasna.pdf, read 2026-12-25; season 2018/19). The same table has Jasná - Luková (our Koliesko - Luková, TS-4) and Biela púť (4-CLF) as fixed, so they stay"
 }

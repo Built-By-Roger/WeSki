@@ -46,5 +46,14 @@
  ],
  "isolated_notes": {
   "Snow Tubing Lift": "rule: tubing or sledding lift"
- }
+ },
+ "way_names": {
+  "246969630": "Lakeview Quad",
+  "246969632": "Lookout Quad",
+  "246969629": "Snow Days Triple",
+  "749919242": "Redtail Rope Tow",
+  "256868614": "Little Jibber Rope Tow",
+  "1030840330": "Snow Tubing Carpet"
+ },
+ "way_names_note": "lift names as printed on the resort's own winter trail map 2025/26 (buckhill.com/skiing-snowboarding/winter-trail-map/, read 2026-12-26)"
 }

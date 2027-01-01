@@ -42,5 +42,9 @@
  ],
  "isolated_notes": {
   "Observatoire": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "way_names": {
+  "727050388": "L'Épervier"
+ },
+ "way_names_note": "L'Épervier by the name printed on the line between Le Lièvre and the Tesson lift on the resort's own piste map (www.chamberymontagnes.com, Plan-des-pistes-Alpin-Le-Revard.pdf, December 2024, read 2026-12-26); two readings, the second blind, agree"
 }

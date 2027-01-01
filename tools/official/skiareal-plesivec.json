@@ -2,7 +2,15 @@
  "source": "the resort's piste map (mapa_plesivec.jpg, on app.sendio.cz, linked by www.plesivec.cz), read 2026-12-24; no robots.txt (404)",
  "fetched": "2026-12-24",
  "scheme": "colour",
- "runs": {},
+ "runs": {
+  "Jitka": 3,
+  "Pavla": 1,
+  "Milena": 1,
+  "Hana": 1,
+  "Renata": 1,
+  "Daniela I": 1,
+  "Daniela II": 1
+ },
  "way_ratings": {
   "122029957": 1,
   "122029966": 1,
@@ -29,5 +37,7 @@
   "575519171": 1
  },
  "way_ratings_note": "321100518 is 3 Jitka, black; 321100686 is 4 Aida, black at the top and red below on the map: the harder kept; 1014147722 is the red top of 1 and 2; 321100517, 321100687, 321100689 (5 Pavla) and the summit pieces blue. All as on live.",
- "changes": []
+ "changes": [],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every name as here, sure or likely; 122029970 not found; 4 black in its upper fifth, then red",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map (www.plesivec.cz, mapa_plesivec.jpg, read 2026-12-26); every level is the same or harder on ours. 4 Aida is black at the top and red below: ours keeps black. No rescue number found"
 }

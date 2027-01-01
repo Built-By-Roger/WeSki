@@ -39,5 +39,13 @@
  },
  "rename": {
   "Tiny Tim": "Tiny Tim Connection"
+ },
+ "way_tags": {
+  "256771702": {"aerialway:detachable": "yes", "aerialway:occupancy": "4"},
+  "256771704": {"aerialway:occupancy": "4"}
+ },
+ "way_tags_note": "the resort's lift table (skisugar.com, mountain information): Easy Street Express, quad, detachable; Big Birch Lift, quad, not detachable. Read 2026-12-26",
+ "way_names": {
+  "256771702": "Easy Street Express"
  }
 }

@@ -40,5 +40,13 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "1161400264": "Zeinisroute",
+  "1243556470": "Kopser Jöchl",
+  "1161400253": "Kopser Jöchl",
+  "1161400261": "Sigis Freerideroute",
+  "1243556472": "Ballunspitze"
+ },
+ "way_names_note": "the ski routes 1 to 4 as Silvapark Galtür's own list (www.galtuer.com, geöffnete Anlagen, read 2026-12-26) writes them; where each runs was read twice on the resort's 2026/27 map on 2026-12-22, the second time blind: 2 is sure, 3, 4 and the lower part of 1 are likely"
 }

@@ -42,7 +42,53 @@
   "323049793": "第2ロマンスリフト",
   "323049797": "第3ロマンスリフト",
   "323049791": "第5ロマンスリフト",
-  "323049792": "第6ロマンスリフト"
+  "323049792": "第6ロマンスリフト",
+  "455172547": "第6林間コース",
+  "455172555": "第1ゲレンデ",
+  "455172554": "第2ゲレンデ",
+  "455172553": "明星尾根コース",
+  "455172543": "第3ゲレンデ",
+  "455172544": "第3林間コース",
+  "455172545": "深雪コース",
+  "455172542": "第6ゲレンデ",
+  "455172541": "第5ゲレンデ",
+  "455172540": "第5ゲレンデ",
+  "455172539": "第5林間コース"
  },
- "lift_names_source": "the resort's 2025 course map (seasidevalley.com, gelande_map2025.jpg), read 2026-12-24"
+ "lift_names_source": "the resort's 2025 course map (seasidevalley.com, gelande_map2025.jpg), read 2026-12-24",
+ "way_names_note": "the resort's 2025 course map and course list (https://seasidevalley.com/gelande/), read 2026-12-27",
+ "split_ways": {
+  "455172548": [
+   [
+    137.888037,
+    36.924158
+   ],
+   "",
+   "第6林間コース"
+  ],
+  "455172552": [
+   [
+    137.884383,
+    36.928468
+   ],
+   "大会コース",
+   "大会コース"
+  ]
+ },
+ "split_ways_note": "455172548 where the short link from the top of the 6th lift comes in: the ridge link to the 3rd slope (green on the map; it runs down towards the 3rd slope) and the 6th forest course. 455172552 at its first join, 98 m from the top: the steep part of the 2nd slope above",
+ "way_tags": {
+  "323049792": {
+   "aerialway:occupancy": "2"
+  },
+  "323049793": {
+   "aerialway:occupancy": "2"
+  },
+  "323049797": {
+   "aerialway:occupancy": "2"
+  },
+  "323049791": {
+   "aerialway:occupancy": "2"
+  }
+ },
+ "way_tags_note": "seats: ペア on the same map"
 }

@@ -35,5 +35,14 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "1019988252": "Velký Bleiberg",
+  "52507244": "Velký Bleiberg",
+  "1019988253": "Střední Bleiberg",
+  "52507242": "Střední Bleiberg",
+  "1019988255": "Malý Bleiberg",
+  "52507243": "Malý Bleiberg"
+ },
+ "way_names_note": "names in its typed list of slopes with levels (www.bublava.cz, read 2026-12-26), placed by the numbers 2, 4 and 5 and the letters B, C and D on the resort's own piste map (www.bublava.cz, Mapa areálu, read 2026-12-26)"
 }

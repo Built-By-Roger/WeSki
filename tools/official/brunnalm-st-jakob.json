@@ -2,7 +2,21 @@
  "source": "the resort's own panorama (https://www.stjakob-ski.at/fileadmin/St_Jakob_2023_Jun23_Panorama_Ansicht.jpg), read 2026-12-23. robots.txt leaves it open. The live map on the site comes from Intermaps and was not opened",
  "fetched": "2026-12-23",
  "scheme": "colour",
- "runs": {},
+ "runs": {
+  "10": 3,
+  "11": 3,
+  "15": 1,
+  "1": 2,
+  "1a": 2,
+  "2": 1,
+  "6": 1,
+  "7": 1,
+  "3": 2,
+  "8": 2,
+  "4": 2,
+  "5": 1,
+  "Ta": 2
+ },
  "way_ratings": {
   "784894127": 2,
   "784894157": 1,
@@ -46,9 +60,11 @@
   "784894152": 1,
   "1093547507": 3,
   "1093547508": 3,
-  "1246935793": 2
+  "1246935793": 2,
+  "784894155": 4,
+  "20784894137": 1
  },
- "way_ratings_note": "784894127 is the piece of the red valley run T between its junction above the St. Leonhardlift and run 16. 784894157 is run 16, blue. 2026-12-24: the 41 lines that were compared by place and match the live map are now written down one by one.",
+ "way_ratings_note": "784894127 is the piece of the red valley run T between its junction above the St. Leonhardlift and run 16. 784894157 is run 16, blue. 2026-12-24: the 41 lines that were compared by place and match the live map are now written down one by one. 2026-12-26, by place: 784894155: the orange dashed line marked 'Skiroute' on the resort's panorama, stored as a ski route (4); it ends in St. Veit, away from the lifts, read 2026-12-26, two readings agree.",
  "runs_note": "All other lines were read once and have the same colour as on the live map. For the rebuild: T (red) and 16 (blue) are painted side by side along the St. Leonhardlift, but our map has one line there, 784894157, which stays blue as run 16; T is missing beside it. The hidden line 784894155 is the ski route painted as an orange dashed line.",
  "changes": [
   {
@@ -66,5 +82,10 @@
     "date": "2026-12-23"
    }
   }
- ]
+ ],
+ "unconfirmed": {
+  "784894137": "from the top station to red 3: probably the start of blue 2, but the second reader could not be sure of it. Below red 3 it is 2, with the number on the line, sure in both readings"
+ },
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every number as named here; 11 stands on seven black pieces, but only two have the name here, because one name on all of them sent skiers a little longer over black ground; 3, 6, 7, 8, 10, 15, 1a, 1, 2 below red 3 and T are sure or likely as here. 784894157 may be red T or blue 16, which the map draws side by side: it stays blue without a name (row 192). 784894141 is not the blue 2 and stays red",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own panorama (www.stjakob-ski.at, St_Jakob_2023_Jun23_Panorama_Ansicht.jpg, read 2026-12-26); every level is the same or harder on ours. The way down from red 3 is blue 2 for sure; the 492 m above it stay a guess. No rescue number found"
 }

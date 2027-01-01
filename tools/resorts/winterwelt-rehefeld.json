@@ -33,5 +33,13 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "drop_ways": {
+  "30090892": "the black line along the chairlift: not on the ski area's map and not in its list (www.winterwelt-rehefeld.de: Sachsenabfahrt, Fleischerhang and the drag lift Donnerberg), read 2026-12-24 and 2026-12-26; a second blind reader did not find it"
+ },
+ "way_names": {
+  "205207621": "Donnerberg",
+  "205207622": "Schlepplift am Donnerberg"
+ },
+ "way_names_note": "on the ski area's own map and list (www.winterwelt-rehefeld.de, read 2026-12-26)"
 }

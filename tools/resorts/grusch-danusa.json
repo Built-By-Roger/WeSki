@@ -44,5 +44,27 @@
  },
  "lift_names_source": "the resort's lift list with type, length and height (www.gruesch-danusa.ch/informationen/liftanlagen), read 2026-12-24",
  "two_way_lifts": ["82712779", "1526169871"],
- "two_way_lifts_note": "gruesch-danusa.ch/informationen/tarife: '1 Sektion retour', '2 Sektionen retour'; read 2026-12-24"
+ "two_way_lifts_note": "gruesch-danusa.ch/informationen/tarife: '1 Sektion retour', '2 Sektionen retour'; read 2026-12-24",
+ "split_ways_note": "the first 280 m, down to the start of the FIS-Hang, are drawn as the black 5: the red 4 has left to the other side by then. From the point where 4 joins it, 3 is drawn and numbered as the red 4: the resort's own Pistenplan (www.gruesch-danusa.ch, read 2026-12-26)",
+ "drop_ways": {
+  "458933089": "between 6 and 4: neither the resort's own Pistenplan (www.gruesch-danusa.ch, read 2026-12-26) nor its piste report (www.gruesch-danusa.ch, Pistenbericht, read 2026-12-26) has a piste there"
+ },
+ "split_ways": {
+  "458933084": [
+   [
+    9.641206,
+    46.95324
+   ],
+   "5 FIS-Hang",
+   "4 Familienpiste"
+  ],
+  "458933086": [
+   [
+    9.645282,
+    46.954221
+   ],
+   "3 Fuchspiste",
+   "4 Familienpiste"
+  ]
+ }
 }

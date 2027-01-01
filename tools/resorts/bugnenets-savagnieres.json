@@ -47,5 +47,21 @@
  "isolated_notes": {
   "Petit-Marmet": "rule: not joined to the rest of the lifts on the map",
   "Plan-Marmet": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "way_names": {
+  "331593240": "Plânes",
+  "151542172": "Égasse",
+  "151542180": "Himelette",
+  "151541358": "Pointes",
+  "151541077": "Citerne",
+  "151537885": "Rumont",
+  "151541072": "Stade",
+  "151542174": "Stade",
+  "151541060": "Stade",
+  "151541071": "Stade",
+  "151541076": "Combe",
+  "151541054": "Combe",
+  "151541070": "Combe"
+ },
+ "way_names_note": "on the resort's own piste map (www.chasseral-snow.ch, plan-des-pistes-web.jpg, read 2026-12-26); two readings, the second blind, agree"
 }

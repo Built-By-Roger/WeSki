@@ -7,7 +7,9 @@
  "way_ratings": {
   "627205976": 3,
   "627205978": 0,
-  "627205972": 2
+  "627205972": 2,
+  "627205970": 2,
+  "20627205970": 3
  },
  "changes": [
   {
@@ -18,10 +20,21 @@
    "source": "no permitted source for this piece; harder of the two levels the run name carries",
    "date": "2026-12-23",
    "method": "rule"
+  },
+  {
+   "run": "カモシカA (below the 2nd lift)",
+   "way": "20627205970",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own course map of winter 2026 (www.okutadami.co.jp/ski/gelande.html, map-japan_winter2026)",
+   "date": "2026-12-27",
+   "method": "by name and place, two readings"
   }
  ],
  "unconfirmed": {
-  "627205976": "green on the resort's map (course D), but black by the harder of the two levels its name carries; two levels easier needs a second source of the resort"
+  "627205976": "green on the resort's map (カモシカD); the second reader was not sure of the place, and two levels easier needs a second source of the resort"
  },
- "way_ratings_note": "2026-12-23: Course D 627205976 1088 m: OpenStreetMap gives one run name two levels and nothing we may read settles it, so the easier piece takes the harder level and is shown as a guess. 2026-12-24: 627205978 is green on the resort's map and list. 627205972 (course C) is green on the map but intermediate in the text: the harder counts."
+ "way_ratings_note": "2026-12-23: Course D 627205976 1088 m: OpenStreetMap gives one run name two levels and nothing we may read settles it, so the easier piece takes the harder level and is shown as a guess. 2026-12-24: 627205978 is green on the resort's map and list. 627205972 (course C) is green on the map but intermediate in the text: the harder counts. 2026-12-27: that rule rested on a wrong name. OpenStreetMap calls two runs Course D; 627205971 is カモシカB, black on the resort's map, and only 627205976 is カモシカD. Do not apply the rule of 23 December to it again. D is green on the map; the second reader was not sure that our line is D, so it stays black with the mark. Green needs a second page of the resort that calls D 初級.",
+ "source_check": "2026-12-27: every line compared with the map and the text of the course page",
+ "second_reading": "2026-12-27: a second AI reader who saw the map and a plain plan of our lines, without our names or levels"
 }

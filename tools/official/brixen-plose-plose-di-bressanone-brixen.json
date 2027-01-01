@@ -149,5 +149,7 @@
   "Plose I": "on the map as Plosebahn I",
   "Palmschoss": "on the map as Palmschoß - Plancios",
   "Pfannspitze": "on the map as Pfannspitz - Monte Fana"
- }
+ },
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 48468607 is not on the map; Trametsch, Querfahrt, the red variant of Rossalm and the lower end of Plose placed the same way",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own winter map (plose.org, winterkarte_de.pdf, read 2026-12-26); every level is the same or harder on ours. Hidden: 48468607. The map prints the resort's emergency number, see src/emergency.json"
 }

@@ -4,11 +4,11 @@
  "trail_map": {
   "season": null,
   "year": 2024,
-  "source": "resort's own piste map 2024 (valdelen.com, Mapa de pistas), read by hand, 2026-12-22",
+  "source": "the resort's own course map 2024, still on the site",
   "url": "https://valdelen.com/storage/2024/06/MAPA-DE-PISTAS-2024.png",
   "skimap_area": "1132",
   "skimap_map": null,
-  "read_on": "2026-12-22"
+  "read_on": "2026-12-27"
  },
  "feed": [],
  "ratings": {
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-27",
+  "note": "Full check (#837): every level agrees; one lift to ask about. See tools/bulk/full-checks-world-10.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

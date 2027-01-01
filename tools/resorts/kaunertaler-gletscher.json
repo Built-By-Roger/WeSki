@@ -1,7 +1,7 @@
 {
  "id": "kaunertaler-gletscher",
  "name": "Kaunertaler Gletscher",
- "region": "Bolzano/Bozen, Italy",
+ "region": "Tyrol, Austria",
  "tz": "Europe/Vienna",
  "auto": true,
  "area_osm": "way/601130440",

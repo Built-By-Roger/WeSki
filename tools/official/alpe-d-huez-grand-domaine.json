@@ -55,7 +55,7 @@
   "La Brèche": 3,
   "La Fare": 3,
   "La Forêt": 3,
-  "La Fuma": 1,
+  "La Fuma": 3,
   "La Mine": 2,
   "Lac Blanc": 0,
   "Le Belvédère": 2,
@@ -99,7 +99,7 @@
   "Chez Roger": 0,
   "Ecureuils": 0
  },
- "names_note": "Map labels drop the article (gua = Le Gua, olmet = L'Olmet, rhodos = Les Rhodos, Ch. des demoiselles = Chemin des Demoiselles, Bd. des marmottes = Boulevard des Marmottes, bergerie = Bergeries, chavanus = Chavannus). Read differently from OpenStreetMap: Petit Prince red (OSM blue), Poutran blue (OSM red: the label sits on the blue line below Poutran 2), La Fuma blue (OSM ski route). Map label écureuil = Ecureuils (OpenStreetMap).",
+ "names_note": "Map labels drop the article (gua = Le Gua, olmet = L'Olmet, rhodos = Les Rhodos, Ch. des demoiselles = Chemin des Demoiselles, Bd. des marmottes = Boulevard des Marmottes, bergerie = Bergeries, chavanus = Chavannus). Read differently from OpenStreetMap: Petit Prince red (OSM blue), Poutran blue (OSM red: the label sits on the blue line below Poutran 2), La Fuma black dotted (OSM ski route, blue). Map label écureuil = Ecureuils (OpenStreetMap).",
  "confirm": {
   "Stade": "racing stadium beside the Stade lift above Alpe d'Huez, drawn hatched red as a reserved area",
   "stade": "same racing stadium",
@@ -210,6 +210,16 @@
    "source": "our terrain",
    "date": "2026-12-23",
    "method": "steepness, as a guess"
+  },
+  {
+   "run": "La Fuma",
+   "from": 1,
+   "to": 3,
+   "source": "https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf: 'fuma' on a black dotted line (black, not groomed) from the Maronne chair to Farcis; ways 49152989 and 333651834",
+   "date": "2026-12-25",
+   "method": "eye",
+   "first_read_by": "hand-check session",
+   "second_read": "blind second reader of the whole map (about 115 names), 2026-12-24: black dotted; every other listed run agrees"
   }
  ],
  "way_ratings": {

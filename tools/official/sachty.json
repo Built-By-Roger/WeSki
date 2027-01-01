@@ -8,11 +8,14 @@
   "Poma": 2,
   "Za pomou": 2,
   "Stará": 2,
-  "Nová": 2
+  "Nová": 2,
+  "7": 1,
+  "8": 1
  },
  "way_ratings": {
   "627589877": 1,
-  "627589880": 1
+  "627589880": 1,
+  "21041258425": 2
  },
  "way_ratings_note": "Stará 1 and Nová 2 red, Poma and Za pomou 3 and 4 red, Turistická 5 and 627589877 (7) blue, 627589880 is 8, blue. The last stretch of Turistická, below the join with Nová, is red 2 on the map, a flat run to the lift: blue kept, cut it at the rebuild. Petruška is 6: blue (read by two readers, the second blind), green on live. 627589879, on the other side of lift E, is not on the map: not read.",
  "changes": [
@@ -24,6 +27,22 @@
    "source": "the resort's piste map on www.skisachty.cz",
    "date": "2026-12-24",
    "method": "By name and place (6, at the Petruškovy vrchy lift), read by two readers, the second blind"
+  },
+  {
+   "run": "Nová",
+   "way": "21041258425",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own piste map (www.skisachty.cz, editor-19-112-cs_2.jpg, read 2026-12-26): below the join with 5 Turistická the line is the red 2",
+   "date": "2026-12-26",
+   "method": "read twice, the second time blind; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
   }
- ]
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 627589877 is 7 and 627589880 is 8, blue, sure; the last 121 m of 1041258425 are the red 2, sure; 627589879 is not drawn and stays as it was",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map (www.skisachty.cz, editor-19-112-cs_2.jpg, read 2026-12-26). The last 121 m of Turistická are red with Nová; every other level is the same or harder. Not on ours: the blue way from the foot of lift D to run 5, the children's run 9 with its carpet and the dashed links. No rescue number found"
 }

@@ -29,6 +29,60 @@
   "skimap": "1563",
   "web": "https://sam-hakusan.com/sam-snow/ichirino/"
  },
+ "way_pts": {
+  "452826534": {
+   "pts": [
+    [136.714079, 36.256491],
+    [136.713108, 36.256427],
+    [136.712968, 36.256461],
+    [136.712357, 36.256756],
+    [136.712249, 36.256821],
+    [136.712231, 36.256877],
+    [136.712427, 36.257307],
+    [136.712619, 36.25743],
+    [136.712767, 36.257599],
+    [136.713107, 36.257865],
+    [136.713267, 36.258052],
+    [136.713338, 36.258267],
+    [136.713345, 36.258835],
+    [136.713392, 36.258931],
+    [136.713542, 36.259193],
+    [136.713965, 36.259457],
+    [136.714048, 36.259654],
+    [136.71403, 36.259862],
+    [136.713945, 36.260061],
+    [136.713816, 36.260279],
+    [136.713687, 36.260462],
+    [136.713534, 36.260617],
+    [136.713539, 36.260659]
+   ],
+   "len": 703,
+   "why": "Hand check with the aerial photo 2026-12-28 (#837), looked at again with the corrected picture tool: between about 220 and 640 m from its top it lay up to 27 m beside its road, which shows in the hill shadow on the GSI photo of 2021 once the shadow is made lighter. It now follows the road. Photo score 0.01 to 0.09, climb 9.8 to 1.5 m, steepest 30 m 28.4 to 29.0 degrees, on ground near the top that did not move."
+  },
+  "20452826534": {
+   "pts": [
+    [136.713539, 36.260659],
+    [136.712812, 36.26109],
+    [136.712217, 36.261393],
+    [136.711444, 36.261912],
+    [136.709586, 36.262673],
+    [136.709396, 36.262768],
+    [136.709075, 36.262844],
+    [136.708741, 36.262845],
+    [136.708212, 36.263064],
+    [136.708045, 36.263102],
+    [136.707846, 36.263123],
+    [136.70768, 36.26318],
+    [136.707514, 36.263254],
+    [136.707248, 36.263281],
+    [136.70707, 36.263283],
+    [136.706746, 36.26322],
+    [136.70659, 36.263531]
+   ],
+   "len": 726,
+   "why": "Hand check with the aerial photo 2026-12-28 (#837): its last 250 m lay up to 16 m inside the trees beside the forest road on the GSI photo of 2021 and now follow the road. The score cannot see so narrow a road (0.16 to 0.18), but it is one continuous road by eye; climb 21.2 to 15.4 m, steepest 30 m 15 degrees as before."
+  }
+ },
  "area_name": "白山一里野温泉スキー場",
  "area_buffer": 300,
  "terrain_source": "GSI Japan 5 m DEM (other 100%)",
@@ -40,7 +94,45 @@
   "452826537": "ゴンドラRINO",
   "452826539": "あいあ～る第1リフト",
   "452826538": "あいあ～る第2リフト",
-  "452826535": "のだいら第2リフト"
+  "452826535": "のだいら第2リフト",
+  "452826528": "エキサイトゲレンデ",
+  "452826529": "チャレンジコース",
+  "452826533": "のだいらゲレンデ",
+  "452826531": "あいあ～るゲレンデ上部",
+  "452826530": "あいあ～るゲレンデ下部",
+  "452826536": "あいあ～るゲレンデ下部"
  },
- "lift_names_source": "the resort's course map 2026-27 and lift list with lengths (www.sam-hakusan.com/ichirino/course/), read 2026-12-24"
+ "lift_names_source": "the resort's course map 2026-27 and lift list with lengths (www.sam-hakusan.com/ichirino/course/), read 2026-12-24",
+ "way_names_note": "the resort's course map 2026-27 (https://www.sam-hakusan.com/ichirino/course/), read 2026-12-27",
+ "split_ways": {
+  "452826534": [
+   [
+    136.713539,
+    36.260659
+   ],
+   "らくらくコース（上部）",
+   "らくらくコース（馬の背コース）"
+  ],
+  "452826532": [
+   [
+    136.714114,
+    36.264107
+   ],
+   "あいあ～るゲレンデ上部",
+   "あいあ～るゲレンデ下部"
+  ]
+ },
+ "split_ways_note": "452826534 just after its second crossing under the gondola, 452826532 where エキサイト comes in: the map changes from red to green at both. The last 30 m of the first one, beside the lift at its foot, are 30 degrees steep on our terrain (6 on average); the resort's map and list both say beginner, so it stays green",
+ "way_tags": {
+  "452826535": {
+   "aerialway:occupancy": "2"
+  },
+  "452826538": {
+   "aerialway:occupancy": "2"
+  },
+  "452826539": {
+   "aerialway:occupancy": "2"
+  }
+ },
+ "way_tags_note": "seats: the lift list (https://www.sam-hakusan.com/ichirino/lift/)"
 }

@@ -32,14 +32,14 @@ independent of those checks. It records whether the published map has a resort r
 | Telluride | 2026-12-15, tests pass; live (checked 2026-12-20); aerial check 2026-12-20, tests pass, live (checked 2026-12-20: the live map matches it); full hand check again 2026-12-24 (#788), tests pass; live (75d7d95c1e4c, 2026-12-24) | Andy's Gold and See Forever no longer climb; Wildcat climb noted; a public-works building and a lift house dropped as places; no rating changed; Henry's North and Lower Boomerang moved onto their cuts (aerial photo); 12-24: Lower Galloping Goose joined through, hike-to runs with their real ways, gondola both ways |
 | Stowe | 2026-12-15, tests pass; live (checked 2026-12-19); full hand check again 2026-12-24, tests pass; live 2026-12-24 | map refreshed from OpenStreetMap: Stowe Derby Trail now continues to the base, Home Run shorter; no rating changed (aerial check done 2026-12-19, nothing moved; Hackett's Highway checked 2026-12-20: on its own narrow cut, stays) |
 | Zermatt – Cervinia | 2026-12-15, tests pass; map not yet live | Sunnegga funicular named as in OpenStreetMap; 5 climbing runs re-fitted; 13 numbered and information-board places dropped; no rating changed (aerial check still to do) |
-| Courchevel – Méribel | 2026-12-15, tests pass; map not yet live | 35 run pieces that OpenStreetMap's new Châtelet lift tag had cut off kept on the map; four technical buildings dropped as places; no rating changed (aerial check still to do) |
-| Val Thorens | 2026-12-15, tests pass; map not yet live | Boulevard Cumin kept in full after an OpenStreetMap lift change; Peyron rated as the resort's list says; Caron-Lac du Lou no longer climbs; 22 building and technical places dropped (aerial check still to do) |
+| Courchevel – Méribel | 2026-12-15, tests pass; map not yet live | 35 run pieces that OpenStreetMap's new Châtelet lift tag had cut off kept on the map; four technical buildings dropped as places; no rating changed (aerial check 2026-12-27, nothing moved) |
+| Val Thorens | 2026-12-15, tests pass; map not yet live | Boulevard Cumin kept in full after an OpenStreetMap lift change; Peyron rated as the resort's list says; Caron-Lac du Lou no longer climbs; 22 building and technical places dropped (aerial check 2026-12-27, nothing moved) |
 | Tignes – Val d'Isère | 2026-12-15, tests pass; map not yet live | Termignon summer-only lifts and runs hidden; four closed runs gone; Épena spelled as OpenStreetMap does; Coupe du Monde cut back where it lies on Diebold; Kadjar hidden in full afterwards (not on the resort's interactive map, owner 2026-12-15); 17 board and station places dropped; no listed run changed; 3 runs still climb (aerial check done, nothing moved) |
 | St. Anton am Arlberg | 2026-12-15, tests pass; map not yet live | map unchanged; 23 staff-housing, plant and sign places dropped; Lech-Zürs-Warth side not on this map by design (aerial check done, nothing moved) |
 | Verbier – 4 Vallées | 2026-12-15, tests pass; map not yet live | an old speed-ski course hidden (three '(abandonné)' pieces of La Meina, Les Chottes and Greppon Blanc 3 drawn again afterwards: closed runs on the resort's interactive map, owner 2026-12-15); 23 lift-house and plant places dropped; no rating changed (aerial check done, nothing moved; Fontanet a candidate) |
 | Chamonix: Brévent-Flégère | 2026-12-15, tests pass; map not yet live | map unchanged; five non-places dropped (aerial check done, nothing moved) |
 | Chamonix: Grands Montets | 2026-12-15, tests pass; map not yet live | map unchanged; two private crèche places dropped; whole_check no longer flags the lift under construction (aerial check done, nothing moved) |
-| Kitzbühel (KitzSki) | 2026-12-15, tests pass; map not yet live | map unchanged; 12 technical and sign places dropped; 14 listed runs still not in OpenStreetMap (aerial check not finished: photo server too slow, still to do) |
+| Kitzbühel (KitzSki) | 2026-12-15, tests pass; map not yet live | map unchanged; 12 technical and sign places dropped; 14 listed runs still not in OpenStreetMap (aerial check 2026-12-27, nothing moved) |
 | Stratton | 2026-12-19, tests pass; map on the preview, not yet live | 43 lift-terminal, valve-house and staff buildings dropped as places; no run, rating or lift changed; Tyro Tube named as the resort spells it (aerial check done, nothing moved) |
 | Mount Snow | 2026-12-19, tests pass; map on the preview, not yet live | Pat's Pitch drawn on its own again (an earlier photo fix had laid it on Upper Exhibition, which is now blue all the way, as the resort lists it); 13 lift-hut and staff buildings dropped as places (aerial check done, nothing moved) |
 | Loon Mountain | 2026-12-19, tests pass; map on the preview, not yet live | map unchanged apart from OpenStreetMap splitting Flying Fox; no rating, lift or place changed; ratings checked against the 2026 winter map (aerial check done, nothing moved) |
@@ -115,24 +115,24 @@ independent of those checks. It records whether the published map has a resort r
 | Sugar Bowl | 2026-12-20, tests pass; map not yet live | checked against the resort's 2026-27 map: 4 new listed runs added, Hannes Schroll and The Palisades named, 4 OSM-only runs hidden, Crow's Peak runs joined; 0 different, 0 missing |
 | Aspen Mountain | 2026-12-20, tests pass; live (checked 2026-12-24); full hand check again 2026-12-24 (#815), tests pass; live (b758eda0ae85, 2026-12-24) | checked against the 2026-27 map and the resort's typed grooming list: 7 ratings set from the list (4 harder, 3 easier where list and map agree), Norway added, Tower 7 Road and Beattie Way drawn, Strawpile shown again, 2 OSM-only runs hidden; 0 different, 0 missing; 12-24: Tower 7 Road and Beattie Way named on the road pieces they are, ride times of five lifts as the resort gives them |
 | Aspen Highlands | 2026-12-20, tests pass; map not yet live | checked against the 2026-27 map and the resort's typed grooming list: 4 ratings set (3 easier where list and map agree), 2 kept harder, 5 listed Highland Bowl lines added, Log Jam Gully drawn; 0 different, 0 missing; approximate-line pass 2026-12-21: the list-only lines (A+, Child's Play, G-Zero side zones, catwalks and others) are named nowhere on the 2026-27 map or its insets, so they stay off with a note |
-| Saalbach Hinterglemm | 2026-12-20, tests pass; map not yet live | the resort's Intermaps data read again: numbers unchanged; four numbered ski routes now shown, Skiroute Leogang drawn as a ski route, six joining pieces kept; harder OSM ratings kept |
-| SkiWelt | 2026-12-20, tests pass; map not yet live | the resort's Intermaps data (updated 2026-12-11) read again: unchanged; rebuild differs from live only by small OpenStreetMap edits; harder OSM ratings kept |
-| La Plagne | 2026-12-20, tests pass; map not yet live | the resort's openings feed (139 runs with colours) used as a typed list: 16 runs added, three OpenStreetMap names corrected (Tetras, Rossa, Mouflon), Rossa's lower part blue as listed, four off-piste freeride lines hidden; 2026-12-21 approximate-line pass: Croes named, Sapins, Jarsey and Roc drawn by hand from the resort map, 0 listed runs missing, tests pass on the new and the live map |
-| Les Arcs | 2026-12-20, tests pass; map not yet live | the resort's live run list (115 runs with colours) used as a typed list: 8 runs added, Ninja hidden, OpenStreetMap's Pré named Lys as on the map, Lonzagne gondola now Télévillage; 2026-12-21: Vallée de l'Arc 3 and 4 named as the map numbers them, tests pass on the new and the live map |
-| Alpe d'Huez | 2026-12-20, tests pass; map not yet live | checked against the resort's 2026-27 map: all stored colours match; Ecureuils made green (second reading), Chez Roger added green from the resort's fun-run page, two off-piste routes hidden (Combe du Loup, Château Noir) |
+| Saalbach Hinterglemm | 2026-12-20, tests pass; map not yet live | the resort's Intermaps data read again: numbers unchanged; four numbered ski routes now shown, Skiroute Leogang drawn as a ski route, six joining pieces kept; harder OSM ratings kept (aerial check 2026-12-27, nothing moved) |
+| SkiWelt | 2026-12-20, tests pass; map not yet live | the resort's Intermaps data (updated 2026-12-11) read again: unchanged; rebuild differs from live only by small OpenStreetMap edits; harder OSM ratings kept (aerial check 2026-12-27, nothing moved) |
+| La Plagne | 2026-12-20, tests pass; map not yet live | the resort's openings feed (139 runs with colours) used as a typed list: 16 runs added, three OpenStreetMap names corrected (Tetras, Rossa, Mouflon), Rossa's lower part blue as listed, four off-piste freeride lines hidden; 2026-12-21 approximate-line pass: Croes named, Sapins, Jarsey and Roc drawn by hand from the resort map, 0 listed runs missing, tests pass on the new and the live map (aerial check 2026-12-27, nothing moved) |
+| Les Arcs | 2026-12-20, tests pass; map not yet live | the resort's live run list (115 runs with colours) used as a typed list: 8 runs added, Ninja hidden, OpenStreetMap's Pré named Lys as on the map, Lonzagne gondola now Télévillage; 2026-12-21: Vallée de l'Arc 3 and 4 named as the map numbers them, tests pass on the new and the live map (aerial check 2026-12-27, nothing moved) |
+| Alpe d'Huez | 2026-12-20, tests pass; map not yet live | checked against the resort's 2026-27 map: all stored colours match; Ecureuils made green (second reading), Chez Roger added green from the resort's fun-run page, two off-piste routes hidden (Combe du Loup, Château Noir) (aerial check 2026-12-27, nothing moved) |
 | Val Gardena | 2026-12-20, tests pass; map not yet live | the resort's live slope list (189 slopes with difficulty) read again: unchanged, every stored rating matches; 18 short listed connections OpenStreetMap does not draw separately are noted (the trail map does not name runs) |
 | Alta Badia | 2026-12-20, tests pass; map not yet live | the resort's slope table (101 slopes with colours) used as a typed list: 70 names added under OpenStreetMap's spelling; numbers 5A and 32 corrected to red (OpenStreetMap already red); Doninz, Frara, Bamby left on the harder side |
-| Sölden | 2026-12-20, tests pass; map not yet live | the resort's Intermaps data read again: unchanged; 19a now drawn from OpenStreetMap's new ref 19a ways; 5a and ski routes 60, 63, 80 still not drawn (closed today, not in OpenStreetMap) |
+| Sölden | 2026-12-20, tests pass; map not yet live | the resort's Intermaps data read again: unchanged; 19a now drawn from OpenStreetMap's new ref 19a ways; 5a and ski routes 60, 63, 80 still not drawn (closed today, not in OpenStreetMap) (aerial check 2026-12-27, nothing moved) |
 | Mt. Hood Meadows | 2026-12-20, tests pass; map not yet live | checked against the resort's 2026-27 map: 8 listed runs drawn by hand (approximate), Outrigger and Lower Outrigger named on OpenStreetMap's Park Place and Boardwalk, 2 Nordic trails taken off the list; 0 different, 0 missing |
 | Whitefish Mountain | 2026-12-20, tests pass; map not yet live | checked against the resort's three 2026-27 maps: 6 listed glades drawn by hand (approximate), Big Twig named on an unnamed OpenStreetMap black piece; 0 different, 0 missing |
 | Powder Mountain | 2026-12-20, tests pass; map not yet live | checked against the resort's 2026-27 map and its status list: DMI and James Peak runs added, 4 runs made harder, Dead Horse and Lower Sanctuary made easier with a second reader, 2 runs drawn by hand (approximate), Saddle Horn, Joan's Run and Down the Line hidden; 0 different, 0 missing |
-| Espace Diamant | 2026-12-20, tests pass; map not yet live | checked against the resort's Lumiplan bulletin and its 2026-27 map: colour-split runs rated as the map draws them, 2 links made harder, Mans and Petite Caste named, Montagnette and Piste de l'Enfant added, 8 old runs and Les Prés hidden, 4 kept harder; 0 missing, 2 differences are the intended per-way ratings (Gueux, Plans) |
+| Espace Diamant | 2026-12-20, tests pass; map not yet live | checked against the resort's Lumiplan bulletin and its 2026-27 map: colour-split runs rated as the map draws them, 2 links made harder, Mans and Petite Caste named, Montagnette and Piste de l'Enfant added, 8 old runs and Les Prés hidden, 4 kept harder; 0 missing, 2 differences are the intended per-way ratings (Gueux, Plans) (aerial check 2026-12-27, nothing moved) |
 | GrandValira | 2026-12-20, tests pass; map not yet live (index lifts 74 at the push) | checked against the resort's Lumiplan bulletin and its 2025-26 map: Miquel Baró, Pinet and Os part alta named, Os part alta red from the list, 3 runs kept harder than the bulletin; 0 different, 0 missing beyond the unplaced beginner areas |
-| Les Sybelles | 2026-12-20, tests pass; map not yet live | checked against the resort's Lumiplan bulletins (Sybelles and Saint-Colomban) and its 2026-27 map: 16 runs set from the bulletin, 4 kept harder, 4 off-piste routes hidden, 61 listed lifts all on the map; 0 different, 0 missing; 2026-12-21: Les Deux Croix named (blue), the other list-only names explained |
-| Le Grand Massif | 2026-12-20, tests pass; map not yet live | checked against the resort's Lumiplan bulletin and its 2026-27 map: the Les Carroz Chamois red and the Samoëns one black, Combe and Urban'Z blue, 11 runs added, Sarbotte footpath and 2 old or unrated pieces hidden; 0 different, 13 listed runs not placed yet (approximate-line pass); 2026-12-21: Chemin à Moccand, Pré carré and Stade Soleil named from the map, the other list-only names explained |
-| Serre-Chevalier | 2026-12-20, tests pass; map not yet live | checked by eye against the resort's 2026-27 map (no typed list): all named colours match, Pas de l'Âne top piece blue, 2 spellings fixed, doubled Cibouït lines and the freeride Bois left out, lower traflèche drawn red, Cabane du Berger left out; approximate-line pass placed Arthur Bauchet, Michel Canac, Chambran, Traverse Mioumiou (blue, second reader); 0 different, every listed run on the map |
+| Les Sybelles | 2026-12-20, tests pass; map not yet live | checked against the resort's Lumiplan bulletins (Sybelles and Saint-Colomban) and its 2026-27 map: 16 runs set from the bulletin, 4 kept harder, 4 off-piste routes hidden, 61 listed lifts all on the map; 0 different, 0 missing; 2026-12-21: Les Deux Croix named (blue), the other list-only names explained (aerial check 2026-12-27, nothing moved) |
+| Le Grand Massif | 2026-12-20, tests pass; map not yet live | checked against the resort's Lumiplan bulletin and its 2026-27 map: the Les Carroz Chamois red and the Samoëns one black, Combe and Urban'Z blue, 11 runs added, Sarbotte footpath and 2 old or unrated pieces hidden; 0 different, 13 listed runs not placed yet (approximate-line pass); 2026-12-21: Chemin à Moccand, Pré carré and Stade Soleil named from the map, the other list-only names explained (aerial check 2026-12-27, nothing moved) |
+| Serre-Chevalier | 2026-12-20, tests pass; map not yet live | checked by eye against the resort's 2026-27 map (no typed list): all named colours match, Pas de l'Âne top piece blue, 2 spellings fixed, doubled Cibouït lines and the freeride Bois left out, lower traflèche drawn red, Cabane du Berger left out; approximate-line pass placed Arthur Bauchet, Michel Canac, Chambran, Traverse Mioumiou (blue, second reader); 0 different, every listed run on the map. **2026-12-27: no longer counts as a full check**: that map is on a host closed to programs; the names Michel Canac, Chambran and Traverse Mioumiou were taken out again (queue row 1492) (aerial check 2026-12-27, nothing moved) |
 | Arosa Lenzerheide | 2026-12-20, tests pass; map not yet live | checked against the resort's typed Intermaps list and its 2026-27 panorama map: all 235 colours match, 5 unnamed off-map lines left out, 47 lifts listed; 0 different, 2 listed runs drawn nowhere (left off) |
-| Le Grand Domaine | 2026-12-20, tests pass; map not yet live | first ratings file: Saint-François-Longchamp from its Lumiplan bulletin, Valmorel read by eye from its 2026-27 map: La Cornue blue, Le Loup and Woualand Cross black, 4 blue end pieces red (second reader), 1 rename; 6 listed runs not placed yet (approximate-line pass); index `checked` to set when live; 2026-12-21: La Longchamp named, Le Soleil blue as the map draws it (harder than the bulletin's green, second reader), the other list-only names explained |
+| Le Grand Domaine | 2026-12-20, tests pass; map not yet live | first ratings file: Saint-François-Longchamp from its Lumiplan bulletin, Valmorel read by eye from its 2026-27 map: La Cornue blue, Le Loup and Woualand Cross black, 4 blue end pieces red (second reader), 1 rename; 6 listed runs not placed yet (approximate-line pass); index `checked` to set when live; 2026-12-21: La Longchamp named, Le Soleil blue as the map draws it (harder than the bulletin's green, second reader), the other list-only names explained (aerial check 2026-12-27, nothing moved) |
 | Purgatory | 2026-12-22, tests pass; map on the preview, not yet live | checked against the resort's 2026-27 map (same file as the one the ratings came from): all 115 listed runs drawn, 0 different; Upper and Lower BD&M split as the map draws them (the lower part green), Legends Bypass and BC named, the Columbine beginner area, Skiway, Exodus, Nature Trail and Pinkerton Toll Road drawn as approximate lines, Columbine lifts now in directions, carpets named |
 | Stöten i Sälen | 2026-12-22, tests pass; map on the preview, not yet live | checked against the resort's 2026 map and its typed lists: 52 runs, 0 different, Dvärgen drawn (approximate) and rated with Solvägen, 24 lifts listed (Snurris not in OpenStreetMap, explained), Solliften spelled right; no aerial photos for Sweden |
 | Ski Civetta | 2026-12-22, tests pass; map on the preview, not yet live | checked against the resort's live list (updated 2026-12-21) and the 2026-27 trail map: 51 runs, 0 different, 8 unlisted runs rated from the list and the map's numbers (Palma red, 2000 black above and blue below), Rientro's black piece red as both resort sources show, 22 of 22 lifts, 10 non-places dropped; no aerial photos for Italy |
@@ -172,15 +172,15 @@ independent of those checks. It records whether the published map has a resort r
 | Camelback Mountain | 2026-12-22, tests pass; ready to go live | all eight missing listed runs added (Trails End, Kartrite's Connection and Home Again cut from longer runs; five drawn by hand, approximate); park runs rated as the snow report rates them and three more drawn; Home Again green (was the blue lower part of Lower Cleopatra); Marc Antony and Cleopatra chairs hidden (not on the map or the lift status) (aerial check done, nothing moved) |
 | Blue Mountain (PA) | 2026-12-22, tests pass; ready to go live | ratings checked against the 2025 map (all match); eight listed runs and parks added or named and the Blue Baumer and Sleepy Hollow glades drawn by hand (approximate); Scoliogeddon, Shot 720 and an unlisted carpet hidden; Razorback not drawn (no rating on the map, owner item); unnamed ridge link's last 50 m now drawn only as the runs it lies on (aerial check done, nothing moved) |
 | Seven Springs | 2026-12-22, tests pass; ready to go live | ratings checked against the 2025-26 map (all match); Village Trail kept green (a stub had made it double black in the rebuild); Alpine Meadows Glades drawn again; Helen's Trail drawn by hand (approximate); Southwind lift spelled right; Gunnar Chair Line Slope moved onto its cleared strip (aerial check done) |
-| Nassfeld | 2026-12-22, tests pass; HELD until the owner decides about Intermaps data | ratings checked against the resort's current map data (all match); five listed runs added or named (Zweikofel-Abfahrt, BOBO-Skiweg Lärchenboden, Kuhalm-Abfahrt, Übungsgelände Tröpolach, Trainingsstrecke) and three renamed as the resort names them; a piece of Zweikofel-Abfahrt kept black and one of Lärchenboden kept red (Intermaps alone rates them easier); Slalom 1, a Carnia bypass and a former red run hidden; lift list added, lifts named as the resort names them; aerial check done, nothing moved |
-| Valberg | 2026-12-22, tests pass; ready to go live | ratings checked against the resort's piste bulletin again (all match); Alouettes added as listed (green); the bulletin's spellings of ten runs and three lifts matched to the map's; aerial check done, nothing moved |
+| Nassfeld | 2026-12-22, tests pass; HELD until the owner decides about Intermaps data | ratings checked against the resort's current map data (all match); five listed runs added or named (Zweikofel-Abfahrt, BOBO-Skiweg Lärchenboden, Kuhalm-Abfahrt, Übungsgelände Tröpolach, Trainingsstrecke) and three renamed as the resort names them; a piece of Zweikofel-Abfahrt kept black and one of Lärchenboden kept red (Intermaps alone rates them easier); Slalom 1, a Carnia bypass and a former red run hidden; lift list added, lifts named as the resort names them; aerial check done, nothing moved (aerial check 2026-12-27, nothing moved) |
+| Valberg | 2026-12-22, tests pass; ready to go live | ratings checked against the resort's piste bulletin again (all match); Alouettes added as listed (green); the bulletin's spellings of ten runs and three lifts matched to the map's; aerial check done, nothing moved (aerial check 2026-12-27, nothing moved) |
 | Kronplatz | 2026-12-22, tests pass; ready to go live | ratings checked against the resort's current map data; blue pieces of Ried and Pre da Peres 32 now red as the resort rates them (one black variant of each kept black); Sonne and Rara runs named by number; runs 51 to 59 recorded as separate areas; lift list added; no aerial source for Italy |
 | Three Summits | 2026-12-22, tests pass; ready to go live | official list rewritten from the resort's new 2026 trail maps; Triple 60 Face black and Triple 60 blue (they were swapped), Silver Fir blue, Julie's green with Racer's Row named, Central to West Upper Crossover black; Sarrah's, Lower Sarrah's, Reggie's named; 13 names new on the 2026 maps not drawn yet (owner item); aerial check done, nothing moved |
 | Mount Washington Alpine | 2026-12-22, tests pass; ready to go live | the Outback's 15 runs added from the trail map (four black, not double black as OpenStreetMap had them); Upper and Lower parts of Rick's Ride, Schum's Delight and Exhibition named; Sun Road and Lower West Bull named; Boom Front and Easy Acres not drawn yet; lines kept as on the live map (built from OpenStreetMap as of 2026-11-23; two short connectors differ slightly at one end) |
 | Red Mountain | 2026-12-22, tests pass; ready to go live | ratings checked against the 2025/26 map (all match); T-Bar Slope drawn approximately; Huckleberry Flats, Pale Face and Roots Meadows not drawn yet (owner item); no aerial source for Canada |
 | Planai-Hochwurzen | 2026-12-22, tests pass; HELD until the owner decides about Intermaps data | official list narrowed to Planai and Hochwurzen from the resort's current map data (38 runs, 22 lifts); Golden Line blue as listed, its red piece kept red; Skiroute 43 a ski route as listed; seven names put to the resort's spelling; 33 Waldfriedenhang not drawn yet (not in OpenStreetMap); aerial looked at, nothing moved |
-| Le Grand-Bornand | 2026-12-22, tests pass; ready to go live | colours checked against the resort's piste bulletin (all match); lines kept as on the live map (built from OpenStreetMap as of 2026-12-13, without this week's Chinaillon remap); La Pitchoune, Les Languières, Stade de Prarian and Espace débutants Le Castor left untraced until the remap is checked; Chatillon and Cote lifts still missing |
-| Bad Kleinkirchheim | 2026-12-22, tests pass; ready to go live | ratings match the resort's current data; lift list added (23 of 23); two rating questions kept harder for the owner (Muldenabfahrt piece 2, Priedröfabfahrt 16/a); Priedröfabfahrt and Hirschsprungabfahrt lines off on the photo, too far to move by the rules; 15 m whole-map shift not set |
+| Le Grand-Bornand | 2026-12-22, tests pass; ready to go live | colours checked against the resort's piste bulletin (all match); lines kept as on the live map (built from OpenStreetMap as of 2026-12-13, without this week's Chinaillon remap); La Pitchoune, Les Languières, Stade de Prarian and Espace débutants Le Castor left untraced until the remap is checked; Chatillon and Cote lifts still missing (aerial check 2026-12-27, nothing moved) |
+| Bad Kleinkirchheim | 2026-12-22, tests pass; ready to go live | ratings match the resort's current data; lift list added (23 of 23); two rating questions kept harder for the owner (Muldenabfahrt piece 2, Priedröfabfahrt 16/a); Priedröfabfahrt and Hirschsprungabfahrt lines off on the photo, too far to move by the rules; 15 m whole-map shift not set (aerial check 2026-12-27, nothing moved) |
 | Les Contamines | 2026-12-22, tests pass; ready to go live | checked against the 2026-27 map and the live piste list; Hauteluce's Col now blue as both show (the Roselette Col stays red); Dahu listed; renamed runs matched; La Ruelle and Ludopark not drawn as runs; aerial looked at, nothing moved |
 | Latemar | 2026-12-22, tests pass; ready to go live | checked against the resort's piste list (all match but one); the Pala di Santa way under the Plateau drag lift now black as listed; Variante Bosco kept black (listed red, not made easier); Nightpark and Raccordo Agnello Tresca not drawn yet (owner item); 8 short unnamed side copies left out by today's build; no aerial source for Italy |
 | Obertauern | 2026-12-22, tests pass; ready to go live | ratings checked number by number against the resort's own 2026-27 piste map (all match); source changed from the interactive map to the resort's map; lift list added (26 of 26); Skischule Koch lift not on the resort's lists but drawn on its panorama (kept); aerial looked at, one short unnamed piece moved onto its cut |
@@ -189,9 +189,9 @@ independent of those checks. It records whether the published map has a resort r
 | Grand Targhee | 2026-12-22, tests pass; ready to go live | checked against the resort's own trail report and 2026-27 map (all match; was skimap.org); Screaming Cheetah kept black (report says blue, map black: owner item); three listed runs not drawn yet (owner item); aerial looked at, nothing moved (Rainbow Road and Middle Earth look off by up to 86 m, but the photo shows no clear cut to move them onto: left, 2026-12-22) |
 | Hochoetz-Kühtai | 2026-12-22, tests pass; ready to go live | checked against the resorts' own piste lists (all named runs match; was the interactive map); seven pieces matched by piste number to the resort's ski routes are now ski routes, and two short pieces red: all harder; 12 Wetterkreuz not drawn yet and two belts missing (owner items); aerial looked at, nothing moved |
 | La Thuile | 2026-12-22, tests pass; ready to go live | checked against the resort's own piste report (all match); San Bernardo's two blue pieces now red as listed, harder pieces kept; six listed pistes not matched to a line yet (owner item); the pass-road pieces are now San Bernardo, as the resort's piste map draws them; no aerial source for Italy |
-| Les 7 Laux | 2026-12-22, tests pass; ready to go live | checked against the resort's piste status page and Lumiplan bulletin (all match, no rating changed); Freeski runs, Oursière and lifts added; Chanterelle's long green track shown red and six small runs not drawn (owner items); aerial (IGN) no shift |
-| Dachstein West | 2026-12-22, tests pass; ready to go live | source now the resort's own page and winter folder (was Intermaps); Rock'n Roll red to ski route; Wilde Hilde no longer listed (held at ski route, owner item); small parks and race runs not drawn; aerial (Austria) no shift |
-| Chamrousse | 2026-12-22, tests pass; ready to go live | first resort list, from the resort's own 2026-27 piste map; Bascule red to black; Éterlou's short blue piece held blue; Lac and Mur du Téléski not tied to a line (owner items); aerial (IGN) no shift |
+| Les 7 Laux | 2026-12-22, tests pass; ready to go live | checked against the resort's piste status page and Lumiplan bulletin (all match, no rating changed); Freeski runs, Oursière and lifts added; Chanterelle's long green track shown red and six small runs not drawn (owner items); aerial (IGN) no shift (aerial check 2026-12-27, nothing moved) |
+| Dachstein West | 2026-12-22, tests pass; ready to go live | source now the resort's own page and winter folder (was Intermaps); Rock'n Roll red to ski route; Wilde Hilde no longer listed (held at ski route, owner item); small parks and race runs not drawn; aerial (Austria) no shift (aerial check 2026-12-27, nothing moved) |
+| Chamrousse | 2026-12-22, tests pass; ready to go live | first resort list, from the resort's own 2026-27 piste map; Bascule red to black; Éterlou's short blue piece held blue; Lac and Mur du Téléski not tied to a line (owner items); aerial (IGN) no shift (aerial check 2026-12-27, nothing moved) |
 | Nakiska | 2026-12-22, tests pass; ready to go live | source now the resort's own 2026 trail map and reports (was skimap.org); Lower Homesteader green to blue; three listed runs with no line in OpenStreetMap (owner item); no aerial source for Canada |
 | Nanshan | 2026-12-22, tests pass; ready to go live | source now the resort's own 2026-27 trail map on its site (was skimap.org); every rating matches, none changed; X-Chute kept double black; no aerial source for China |
 | Pila | 2026-12-22, tests pass; ready to go live | source now the resort's own piste report and maps (was skimap.org); no rating changed; Plan de l'Eyvie and Grimod's top piece held red until a second read; Half Pipe hidden (not on the resort's lists or map); no aerial source for Italy |
@@ -254,7 +254,7 @@ independent of those checks. It records whether the published map has a resort r
 | Font-Romeu Pyrénées 2000 | 2026-12-22, checked, rebuilt | 2025-26 map read, all agree; Carlit Express replaces Calme Nord; aerial ign, no shift |
 | Obergurgl-Hochgurgl | 2026-12-22, checked, rebuilt | 2025/26 map numbers read; piste 14 now a ski route (was black); aerial at, no shift |
 | Rukatunturi | 2026-12-22, checked, rebuilt | resort slope list read again; Front Slope no. 2 lower piece red (was black); no aerial source |
-| Le Lioran | 2026-12-22, checked, rebuilt | bulletin and 2025 map read; 3 off-piste lines and the touring route Georges Bouvet hidden |
+| Le Lioran | 2026-12-22, checked, rebuilt | bulletin and 2025 map read; 3 off-piste lines and the touring route Georges Bouvet hidden (aerial check 2026-12-27, nothing moved) |
 | Marmot Basin | 2026-12-22, checked, rebuilt | 2025 map read again; Wallow Traverse green (was blue); S-Turns blue on a stretch shared with Basin Run |
 | Kläppen | 2026-12-22, checked, rebuilt | resort piste list and map read, all agree; no aerial source |
 | Les Orres | 2026-12-22, checked, rebuilt | 2026-27 map read, all agree; aerial ign, no shift; Blanchon line to look at |
@@ -354,8 +354,9 @@ the sign changes) and Soda Springs (Lodge Return, green to blue: the resort's li
 it green, so the harder is taken). The resort's own page is now the source, all agree: Spitzingsee, Mont Ripley, Pomerelle,
 Wildhaus, Marunuma, Yuzawa Nakazato, Togakushi, Mt Baldy, Saint-Léger, Pelvoux, Misery Mountain, Shames, Pass Powderkeg,
 Rabbit Hill, Rifflsee, Vallée Bleue, Snow Trails, Riksgränsen, Ceillac, Tahoe Donner. Easier in the file only: five runs at
-Solnechnaya Dolina, イエローB at Marunuma, La Débarque at Vallée Bleue. No permitted source: Monte Pora, Snow Valley, Pine Creek,
+Solnechnaya Dolina, イエローB at Marunuma, La Débarque at Vallée Bleue (wrong, put back to double black on 2026-12-26). No permitted source: Monte Pora, Snow Valley, Pine Creek,
 White Pine, Karuizawa Prince, Numajiri, Sky Tavern, Sobolinaya, Popova Shapka; Niseko's www.niseko-united.com is only a parked address.
+(White Pine and Sky Tavern are open after all: see the end of `own-site-opened.md`.)
 
 Result of the fourth batch (2026-12-23), 21 mountains. Harder: Monte Bondone (3-Tre Vaneze, 184435037, blue to red: run Q in
 the resort's table of October 2026). The resort's own page is now the source, all agree or live is harder: Saariselkä,
@@ -406,7 +407,7 @@ below, as the resort has it) and P2 at Anilio (explained in its ratings file).
 | 8 | Elatohori (`elatohori`) | Κλειώ | 136179570 | 585 m | red | black | no ratings file | harder level, shown as a guess; copy db748e0a8b11 on the test site |
 | 9 | Beidahu Ski Resort (`beidahu`) | H5 | 1245451195 | 424 m | blue | black | run not on our list | black: the resort's run table says intermediate to advanced; D4 (2 km) too; copy 24e7c3290db0 on the test site |
 | 10 | Pelion Agriolefkes Ski Centre (`pelion-agriolefkes-centre`) | Πανόραμα | 170305644 | 399 m | red | black | no ratings file; its website waits for the owner | harder level, shown as a guess; copy b5fb3c7d5f8a on the test site |
-| 11 | Ski Saint-Bruno (`saint-bruno`) | Rabastalière | 355183298 | 377 m | green | black | no ratings file; its website waits for the owner | harder level, shown as a guess; copy e7d8d3258c38 on the test site |
+| 11 | Ski Saint-Bruno (`saint-bruno`) | Rabastalière | 355183298 | 377 m | green | black | the resort's own list and map, read 2026-12-26: this lower part is 4B, green; the upper part 4A, black | settled: green, see `full-checks-r.md` |
 | 12 | Síaréna Vibe Park (`siarena-vibe-park`) | 3-as | 148462051 | 343 m | blue | black | no ratings file; its website waits for the owner | harder level, shown as a guess; copy d9e9bb42b9db on the test site |
 | 12 | Síaréna Vibe Park (`siarena-vibe-park`) | 4-es | 148462042 | 260 m | blue | black | no ratings file; its website waits for the owner | live rating kept: gentle, and only the name spoke for harder; waits for a resort source |
 | 12 | Síaréna Vibe Park (`siarena-vibe-park`) | 4-es | 1469958254 | 155 m | red | black | no ratings file; its website waits for the owner | harder level, shown as a guess; copy d9e9bb42b9db on the test site |
@@ -486,7 +487,7 @@ runs or more; the other 491 follow by size. "Not looked for yet" means nobody ha
 | 37 | Cypress Mountain (`cypress-mountain`) | 63 | yes: trail list on its own site, 61 runs; compared 2026-12-24, nothing too easy |
 | 38 | Kimberley Alpine (`kimberley-alpine`) | 62 | not readable: www.skikimberley.com refuses programs. Not compared |
 | 39 | Boyne Mountain (`boyne-mountain`) | 62 | yes: trail list on its own site, 65 trails; compared 2026-12-24, nothing too easy |
-| 40 | Bridger Bowl (`bridger-bowl`) | 61 | not looked for here: ne1 has this mountain |
+| 40 | Bridger Bowl (`bridger-bowl`) | 61 | no typed list: bridgerbowl.com opened 2026-12-29 (trail map, snow report, statistics, safety, questions, guide pages); its grooming report has names and "groomed or not" only, no levels. The trail map PDF is on cdn.sanity.io, whose robots.txt closes PDF files. Levels not compared |
 | 41 | Granite Peak (`granite-peak`) | 59 | yes: Mountain Report page, 65 entries; compared 2026-12-24, 1 raised |
 | 42 | Windham Mountain (`windham-mountain`) | 56 | names only: www.windhammountainclub.com/mountain-report names its runs without levels (read 2026-12-24). Levels not compared |
 | 43 | Hemu (Jikepulin) (`resort-xinjiang-uyghur-6230ab`) | 55 | no list we may read (no official page found) |
@@ -498,8 +499,8 @@ runs or more; the other 491 follow by size. "Not looked for yet" means nobody ha
 | 49 | Sunrise Park (`sunrise-park`) | 50 | yes: snow report, 67 trails; compared 2026-12-24, nothing to change |
 | 50 | Sierra-at-Tahoe (`sierra-at-tahoe`) | 50 | yes: sierraattahoe.com/lifts-trails-grooming, 50 runs with levels; compared 2026-12-24: all that match by name agree |
 | 51 | Mount Abram (`mount-abram`) | 50 | yes: Mountain Report page, 45 trails; compared 2026-12-24, 1 raised |
-| 52 | Deer Mountain Village (`deer-mountain-village`) | 50 | not looked for: private, not open to the public |
-| 53 | Songhua Lake (`songhua-lake`) | 49 | not looked for yet |
+| 52 | Deer Mountain Village (`deer-mountain-village`) | 50 | no typed list: deermountainvillage.com/experiences read 2026-12-29, it gives only how many runs each level has, and the map we already read. Private, not open to the public |
+| 53 | Songhua Lake (`songhua-lake`) | 49 | none found: no site of the resort with a run list is known; the operator's pages give totals only (checked 2026-12-22). Its ratings already come from the resort's own map with codes. Not compared |
 | 54 | Welch Village (`welch-village`) | 48 | yes: www.welchvillage.com/snow-report, 53 entries with levels; compared 2026-12-24: none too easy, 1 kept harder (North Cut) |
 | 55 | Titus Mountain (`titus-mountain`) | 48 | no list we may read (the report is a PDF on an outside file host) |
 | 56 | Whitecap Mountain (`whitecap-mountain`) | 47 | yes: whitecapresort.com/winter/snow-report, 46 runs with levels; compared 2026-12-24: all that match by name agree |
@@ -507,19 +508,19 @@ runs or more; the other 491 follow by size. "Not looked for yet" means nobody ha
 | 58 | Beidahu Ski Resort (`beidahu`) | 46 | no new page read: its ratings already come from the typed run table on the resort's own map |
 | 59 | China Peak Mountain (`china-peak-mountain`) | 45 | no list we may read (own site open, no list in its page) |
 | 60 | Pleasant Mountain (`pleasant-mountain`) | 44 | yes: the trail list behind www.pleasantmountain.com/mountain-report, 46 entries with levels; compared 2026-12-24: 1 raised (Poacher's Paradise) |
-| 61 | Jasna Low Tatras (`jasna-low-tatras`) | 42 | not looked for yet |
+| 61 | Jasna Low Tatras (`jasna-low-tatras`) | 42 | yes: the resort's own PDF of runs and lifts for 2026/2027 (on www.jasna.sk, lifts and runs page), 40 runs with colours; compared 2026-12-24: every named run agrees |
 | 62 | Buttermilk (`buttermilk`) | 42 | yes: grooming list on aspensnowmass.com, 52 entries; compared 2026-12-24: none too easy, 1 made green |
-| 63 | Orcières Merlette (`orcieres-merlette`) | 41 | not looked for yet |
+| 63 | Orcières Merlette (`orcieres-merlette`) | 41 | none readable: the openings page of www.orcieres.com loads its list from orcieres.digisnow.app, a host that refuses programs (2026-12-24). Not compared |
 | 64 | Nozawa Onsen (`nozawa-onsen`) | 41 | names only: the course status on en.nozawaski.com gives no levels (read 2026-12-24). Levels not compared |
 | 65 | Cherry Peak (`cherry-peak`) | 41 | no list we may read (site closed to us) |
 | 66 | Blue Mountain (`blue-mountain-pennsylvania`) | 41 | none found: the winter page of www.skibluemt.com read 2026-12-24, no list of runs; its trail map page was not opened. Not compared |
-| 67 | Auron (`auron`) | 41 | not looked for yet |
-| 68 | Canaan Valley (`canaan-valley-west-virginia-231b2f`) | 40 | empty now: the trail report of www.canaanresort.com shows 0 of 0 runs while the area is closed (2026-12-24). Not compared; look again from 26 December |
-| 69 | Arêches Beaufort (`areches-beaufort`) | 40 | not looked for yet |
-| 70 | Antelope Butte (`antelope-butte`) | 40 | not readable: robots.txt of www.skiantelopebutte.com names Claude as refused. Not compared |
+| 67 | Auron (`auron`) | 41 | none readable: the piste report on hiver.auron.com is a booklet on v.calameo.com, whose robots.txt refuses programs (2026-12-24). Not compared; the 2026-27 piste map is on the resort's own site (domaine-skiable page) |
+| 68 | Canaan Valley (`canaan-valley-west-virginia-231b2f`) | 40 | yes: www.canaanresort.com/trail-report, 26 runs with levels; compared 2026-12-29: none too easy, kept harder: C Lift Line, and Meadow 3 (the list's Weiss Meadow 3) |
+| 69 | Arêches Beaufort (`areches-beaufort`) | 40 | none readable: the piste page of www.areches-beaufort.com only embeds areches-beaufort.digisnow.app, a host that refuses programs (2026-12-24). Not compared |
+| 70 | Antelope Butte (`antelope-butte`) | 40 | readable after all (robots.txt read whole, 2026-12-25): it names Claude only in one group with every other client, with a few closed paths (/config, /search, /api/, /static/), and not the pages. Its map of November 2025 was read twice on 2026-12-22; see `full-checks-g.md` |
 | 71 | Alpental (`alpental`) | 40 | yes: trail list behind the Summit's report; compared 2026-12-24, nothing too easy |
 
-Claimed 2026-12-24 (aerial, #824, branch `claude/typed-lists`): the even numbers of this table from 4 on. The odd ones are ne2's.
+Claimed 2026-12-24 (aerial, #824, branch `claude/typed-lists`): the even numbers of this table from 4 on. The odd ones are ne2's, except 53, 61, 63, 67 and 69 (aerial).
 
 ### Second list: printed maps and older lists (2026-12-24)
 
@@ -1520,3 +1521,159 @@ that keeps its mark counts two levels. Compare ways with that rule, not with the
 
 Claimed 2026-12-24 (aerial, #815, branch `claude/aspen-check`): Aspen Snowmass (`aspen-snowmass`), Aspen Mountain (`aspen-mountain`) and Vail (`vail`, stored list only), the full check A to G on the live maps, one at a time.
 Claimed 2026-12-24 (aerial, #809, branch `claude/jackson-hole-check`): Jackson Hole (`jackson-hole`), the full check A to G on the live map, as at Telluride.
+
+## Full hand checks outside the two lists: the first 30 (2026-12-25, #837)
+
+Claimed by aerial. Live mountains that are in neither typed-list table above and not in #836, by the order below and then by size, North America
+first (rows 16 to 30: `full-checks-b.md`; the next twelve: `full-checks-c.md`; the twelve after those: `full-checks-d.md`; a third twelve: `full-checks-e.md`; a fourth: `full-checks-f.md`; a fifth: `full-checks-g.md`; a sixth: `full-checks-h.md`; a seventh: `full-checks-i.md`; an eighth: `full-checks-j.md`; a ninth: `full-checks-k.md`; a tenth: `full-checks-l.md`; an eleventh: `full-checks-m.md`; a twelfth: `full-checks-n.md`; a thirteenth: `full-checks-o.md`; what is left: `north-america-to-check.md`). Left out: Epic resorts and others whose sites refuse us, Wolf Creek and Powder Mountain (ne1), and mountains checked again since 23 December.
+Ratings, joins, lifts, missing and doubled runs and two-way lifts, each against the resort's own current map and list.
+
+| # | Mountain | Runs | Lifts | Result |
+| --- | --- | --- | --- | --- |
+| 1 | Sun Valley - Bald Mountain (`sun-valley-bald-mountain`) | 101 | 12 | 2026-12-25: copy f631c8f47520 (base 1d9d5acc0b2a): 2 runs one level easier (list, map and second reader), 3 ride times, 1 run out of bounds hidden, patrol number; row 929 |
+| 2 | Snowbasin (`snowbasin`) | 138 | 13 | 2026-12-25: levels agree with today's list (139 entries); 2 ride times; patrol number; copy e3b1c014e117 (base 4cba2b34d62b) |
+| 3 | Brighton (`brighton`) | 63 | 8 | 2026-12-25: levels agree with today's list (82 entries); nothing to change; no readable patrol number |
+| 4 | Mt. Bachelor (`mt-bachelor`) | 106 | 15 | 2026-12-25: levels agree with today's list (181 entries); 2 ride times; patrol number; copy 61159f92617b (base 7175c040ec2d) |
+| 5 | Taos Ski Valley (`taos-valley`) | 111 | 14 | 2026-12-25: levels agree with today's list; 2 ride times; patrol number right already; copy ec04fa6c0e1c (base 18674caead94) |
+| 6 | Sun Peaks (`sun-peaks`) | 175 | 13 | 2026-12-25: levels agree with today's list (157 entries); ride times plausible (4 fast chairs, as the resort says); patrol number confirmed; no copy |
+| 7 | Kicking Horse (`kicking-horse`) | 58 | 5 | 2026-12-25: none easier than on today's list (128 entries), four harder and kept; no new lift this winter; patrol number confirmed; no copy |
+| 8 | Fernie Alpine (`fernie-alpine`) | 133 | 10 | 2026-12-25: Lizard blue; 9 ride times; patrol number confirmed; copy 5ef8fabe194c (base aeab2512708a) |
+| 9 | Sugar Bowl (`sugar-bowl`) | 114 | 13 | 2026-12-25: Vanderbilt double black; 12 ride times; patrol number added; copy 87ae2d53ef7e (base ddef017d86e5) |
+| 10 | Aspen Highlands (`aspen-highlands`) | 111 | 6 | 2026-12-25: levels agree with today's list (126 entries); ride times within a minute of the resort's (Thunderbowl 8.5 against 8); phone confirmed; no copy |
+| 11 | Whitefish Mountain (`whitefish-mountain`) | 120 | 16 | 2026-12-25: levels agree with today's list (129 entries); ride times plausible; patrol number added; no copy |
+| 12 | Bretton Woods (`bretton-woods`) | 105 | 9 | 2026-12-25: levels agree with today's list; 1 ride time; patrol number confirmed; copy 345b847ffa57 (base 70bb11986283) |
+| 13 | Silver Star Mountain (`silver-star-mountain`) | 147 | 11 | 2026-12-25: levels agree with today's list (133 runs); ride times plausible; patrol number confirmed; no copy |
+| 14 | Castle Mountain (`castle-mountain`) | 147 | 7 | 2026-12-25: levels agree with today's list (117 runs); ride times plausible; no patrol number on the resort's pages; no copy |
+| 15 | Panorama Mountain (`panorama-mountain`) | 134 | 10 | 2026-12-25: none easier than on today's list (145 entries); 1 ride time; patrol number confirmed; copy 4e2f502f2867 (base 8fe771edc8c7) |
+| 16 | Bromont Montagne d'Expérience (`bromont-montagne-d-experience`) | 110 | 11 | 2026-12-25: Montréal black from the top, Victoriaville named, Cincinnati hidden; Calgary (the green way down lift 9) is missing |
+| 17 | Bogus Basin Mountain Recreation Area (`bogus-basin-mountain-recreation`) | 106 | 11 | 2026-12-25: no level wrong; a lift name and the patrol number |
+| 18 | Purgatory (`purgatory`) | 115 | 12 | 2026-12-25: no level wrong; two names; patrol number confirmed |
+| 19 | Banff Sunshine Village (`banff-sunshine-village`) | 161 | 14 | 2026-12-25: short pass: no level wrong; three names; the lower part of Ecstasy kept harder |
+| 20 | Mount Bohemia (`mount-bohemia`) | 134 | 2 | 2026-12-25: Big Dipper double black |
+| 21 | Bear Valley (`bear-valley`) | 101 | 9 | 2026-12-25: no level wrong; Pooh Bear is a triple; patrol number from the resort's map |
+| 22 | Schweitzer Mountain (`schweitzer-mountain`) | 95 | 10 | 2026-12-25: no level wrong; Stella's ride time; no patrol number found |
+| 23 | Alyeska (`alyeska`) | 92 | 7 | 2026-12-25: no level wrong; the tram also rides down; patrol number |
+| 24 | Grand Targhee (`grand-targhee`) | 94 | 6 | 2026-12-25: no level wrong; three ride times; patrol number |
+| 25 | Lutsen Mountains (`lutsen-mountains`) | 90 | 7 | in part, 2026-12-29: no run easier than on today's list (87 entries), five harder and kept; two listed runs and two lifts are not on ours, and Timberjack is drawn only as a terrain park, not as a run (rows 797, 1563); no patrol number found. Joins and trips not run again since 2026-12-22: on 2027-01-01 (#1070) it was not possible, because they need the live route data (a pass or R2 access), and rows 797 and 1563 need an OpenStreetMap extract (downloads paused, #661) |
+| 26 | Whitewater (`whitewater`) | 96 | 5 | 2026-12-25: nothing to change; no patrol number on the page |
+| 27 | 49° North Mountain (`49-north-mountain`) | 89 | 7 | 2026-12-25: no level wrong; four names, seven ride times, patrol number |
+| 28 | Marmot Basin (`marmot-basin`) | 91 | 6 | 2026-12-25: no level wrong; High Trail named; the Magic Carpet is open (row 966) |
+| 29 | Holiday Valley (`holiday-valley`) | 69 | 13 | 2026-12-25: no level wrong; two fast chairs; no patrol number found |
+| 30 | Loveland Basin (`loveland-basin`) | 86 | 7 | 2026-12-25: no level wrong; Chet's Dream's ride time; patrol numbers |
+
+## Full hand checks in Asia, Australia, New Zealand and South America: the first twelve (2026-12-25, #837)
+
+Claimed by aerial (`claude/full-checks-asia-1`). The biggest and most visited live mountains there that have no full check in
+`docs/MOUNTAIN_CHECKLIST.md`; Japan, Korea and Kazakhstan first, because they are open now. Left out: Niseko United and Thaiwoo (sites closed to us or not
+reachable), Songhua Lake (no list of the resort known) and Epic resorts. Europe is done by another session.
+
+| # | Mountain | Runs | Lifts | Result |
+| --- | --- | --- | --- | --- |
+| 1 | Hakuba Happo One (`hakuba-happo-one`) | 28 | 22 | done 2026-12-25, `full-checks-asia.md`, aerial check 2026-12-27 |
+| 2 | Furano ski resort (`furano`) | 28 | 10 | done 2026-12-25, `full-checks-asia.md`, aerial check 2026-12-27 |
+| 3 | Tomamu (`tomamu`) | 29 | 7 | done 2026-12-25, `full-checks-asia.md`, aerial check 2026-12-27 |
+| 4 | Ishiuchi Maruyama (`ishiuchi-maruyama`) | 18 | 14 | done 2026-12-25, `full-checks-asia.md`, aerial check 2026-12-27 |
+| 5 | Sapporo Teine (`sapporo-teine`) | 14 | 12 | done 2026-12-25, `full-checks-asia.md`, aerial check 2026-12-27 |
+| 6 | Muju Deogyusan Resort (`muju-deogyusan-muju-deogyusan`) | 24 | 11 | done 2026-12-25, `full-checks-asia.md` |
+| 7 | Shymbulak (`shymbulak`) | 13 | 11 | done 2026-12-25, `full-checks-asia.md` |
+| 8 | The Remarkables (`the-remarkables`) | 36 | 7 | done 2026-12-25, `full-checks-asia.md` |
+| 9 | Mount Hutt (`mount-hutt`) | 32 | 5 | done 2026-12-25, `full-checks-asia.md` |
+| 10 | Las Leñas (`las-lenas`) | 33 | 13 | done 2026-12-26, `full-checks-asia.md` |
+| 11 | Chapelco (`chapelco`) | 24 | 16 | done 2026-12-26, `full-checks-asia.md` |
+| 12 | Cerro Bayo (`cerro-bayo`) | 31 | 13 | done 2026-12-26, `full-checks-asia.md` |
+
+The next nine, claimed by aerial 2026-12-26 (`claude/full-checks-asia-2`), by size, Japan first because it is open now. Left out: Yunding Secret Garden (no
+present map or list on its site), Snow Ruyi (no site of its own known), Yabuli (no list read yet).
+
+| # | Mountain | Runs | Lifts | Result |
+| --- | --- | --- | --- | --- |
+| 13 | White World Oze Iwakura (`white-world-oze-iwakura`) | 15 | 11 | done 2026-12-26, `full-checks-asia.md`, aerial check 2026-12-27 |
+| 14 | Sahoro (`sahoro`) | 20 | 9 | done 2026-12-26, `full-checks-asia.md`, aerial check 2026-12-27 |
+| 15 | Gransnow Okuibuki (`gransnow-okuibuki`) | 11 | 11 | done 2026-12-26, `full-checks-asia.md`, aerial check 2026-12-27 |
+| 16 | Hachikogen (`hachikogen`) | 10 | 11 | done 2026-12-26, `full-checks-asia.md`, aerial check 2026-12-27 |
+| 17 | Kamui Ski Links (`kamui-links`) | 24 | 6 | done 2026-12-26, `full-checks-asia.md`, aerial check 2026-12-27 |
+| 18 | Marunuma Kogen (`marunuma-kogen`) | 17 | 8 | done 2026-12-26, `full-checks-asia.md`, aerial check 2026-12-27 |
+| 19 | Corralco (`corralco`) | 33 | 8 | done 2026-12-26, `full-checks-asia.md` |
+| 20 | Portillo (`portillo`) | 7 | 14 | done 2026-12-26, `full-checks-asia.md` |
+| 21 | Selwyn Snow (`selwyn-snow`) | 22 | 8 | done 2026-12-26, `full-checks-asia.md` |
+
+The next twelve, claimed by aerial 2026-12-26 (`claude/full-checks-asia-3`): mountains whose own site shows a current map we may read, those open now first.
+Left out: Thredbo and Mount Buller (lists only in season), Zao Onsen and Hakuba Cortina (looked at again this week), Cerro Catedral (no levels of its own).
+
+| # | Mountain | Runs | Lifts | Result |
+| --- | --- | --- | --- | --- |
+| 22 | Nozawa Onsen (`nozawa-onsen`) | 41 | 15 | done 2026-12-26, `full-checks-asia.md` |
+| 23 | Kiroro (`kiroro`) | 24 | 9 | done 2026-12-26, `full-checks-asia.md`, aerial check 2026-12-27 |
+| 24 | Yongpyong (`yongpyong`) | 22 | 12 | done 2026-12-26, `full-checks-asia.md` |
+| 25 | Gala Yuzawa Snow (`gala-yuzawa-snow`) | 19 | 11 | done 2026-12-26, `full-checks-asia.md`, aerial check 2026-12-27 |
+| 26 | Madarao Kogen Mountain (`madarao-kogen-mountain`) | 30 | 9 | done 2026-12-26, `full-checks-asia.md`, aerial check 2026-12-27 |
+| 27 | Togakushi (`togakushi`) | 19 | 7 | done 2026-12-26, `full-checks-asia.md`, aerial check 2026-12-27 |
+| 28 | Yuzawa Nakazato (`yuzawa-nakazato`) | 9 | 10 | done 2026-12-26, `full-checks-asia.md`, aerial check 2026-12-27 |
+| 29 | Osorakan Snow Park (`osorakan-snow-park`) | 15 | 8 | done 2026-12-26, `full-checks-asia.md`, aerial check 2026-12-27 |
+| 30 | Shahdag Mountain Resort (`sahdag-xizk-kompleksi-shahdag-mountain`) | 18 | 13 | done 2026-12-26, `full-checks-asia.md` |
+| 31 | La Parva (`la-parva`) | 55 | 15 | done 2026-12-26, `full-checks-asia.md` |
+| 32 | Cerro Castor (`cerro-castor`) | 26 | 11 | done 2026-12-26, `full-checks-asia.md` |
+| 33 | Charlotte Pass (`charlotte-pass`) | 24 | 5 | done 2026-12-26, `full-checks-asia.md` |
+
+## Second, blind readings of maps that one reader had read (2026-12-25, #836)
+
+For mountains with no typed list of levels we may read. The reader gets only enlarged pieces of the resort's own current map, not our ratings, and
+writes down name, colour or symbol and how sure they are; then it is compared with the live map. The full text of each result is under
+`second_reading` in `tools/official/<id>.json`. Mountains on the lists above and Epic resorts are left out.
+
+| Mountain | Map read | Runs read | Result |
+| --- | --- | --- | --- |
+| Orcières Merlette (`orcieres-merlette`) | not read: the 2026-27 map lies on woody.cloudly.space, which gives no usable robots.txt | - | not compared |
+| Arêches Beaufort (`areches-beaufort`) | 2026-27, own site | 37 | all agree |
+| Auron (`auron`) | 2026-27, own site | 40 | all agree; Colombier (red) wrongly said "not named on the resort's trail list": copy made |
+| Canaan Valley (`canaan-valley-west-virginia-231b2f`) | 2026, own site | 27 | all with a symbol agree; dashed lines have no symbol, so Meadow 2 (two lines), The Glades and Lower "C" Lift Line stay black with a guess mark: copy made |
+| Blue Mountain (`blue-mountain-pennsylvania`) | 2023-24, still the one on the own site | 40 | all agree |
+| Pebble Creek (`pebble-creek`) | 2025, own site | 55 | all agree |
+| Nozawa Onsen (`nozawa-onsen`) | 2027, own site | 43 | all agree |
+| Superbagnères (`superbagneres`) | 2026-27, own site | 28 | all agree |
+| Pra-Loup (`pra-loup-1600`) | 2026-27, own site | 50 | all agree |
+| Super-Besse and Le Mont-Dore (`super-besse`) | 2025-26 and February 2026, own site | 70 | all agree |
+| Levi (`levin-hiihtokeskus-levi`) | 2026-27, own site | 43 | all agree |
+| Big White (`big-white`) | 2026-27, own site | 112 names, 94 with a colour | all agree or are harder on ours; 17 glades and areas have no symbol on the map |
+| Kelly Canyon (`kelly-canyon`) | January 2026, own site | 47 | all agree or are harder on ours |
+| Deer Mountain Village (`deer-mountain-village`) | 2023, still the one on the own site | 56 | all agree |
+| Piani di Bobbio-Valtorta (`piani-di-bobbio-valtorta-skiarea`) | 2022, still the one on the own site | 17 | all agree |
+| Balderschwang (`balderschwang-hochschelpen-riedberger-ho`) | November 2022, on the home page | 17 numbers | all agree; 16 and 17 are numbered differently on ours |
+| Domobianca (`domobianca`) | 2026-27 map and typed list with levels, own site | 24 | none too easy; black Lavancale bis and Moncucco are not on our map |
+| Monte Pora (`monte-pora`) | typed list with levels, own site | 24 | none too easy; Stradina del Vareno is not in the list any more, so it gets a guess mark: copy made |
+| Betelberg (`betelberg`) | typed list with levels, own site | 17 | none too easy |
+| Mt Timothy (`mount-timothy`) | 2023, still the one on the own site | 30 | all agree |
+| Le Melette (`lemelette`) | 2026-27 leaflet, own site | 14 | none too easy; some numbers have changed |
+| Mijanès-Donezan (`mijanes-donezan`) | own site | 15 | all agree |
+| Centre Vorlage (`centre-vorlage`) | winter 2025, own site | 18 | all agree; 19 to 29 (glades, climbing and bike trails) are not on ours |
+| Chantecler (`chantecler`) | 2023, still the one on the own site | 25 | all agree |
+| Rothwald (`rothwald`) | own site | 8 | all agree; the blue 4 Jochtwald is not on ours |
+| Numajiri (`numajiri`) | 2026-27 map and typed course list, own site | 7 | all agree or are harder on ours |
+| Tignes – Val d'Isère (`tignes-val-disere`) | 2026-27, own site | about 140 | all agree |
+| Courchevel – Méribel (`courchevel-meribel`), Courchevel side | own map, and the live list of les3vallees.com, which now has Courchevel too | 87, and 120 on the list | all agree; Freeride Lab is red on the list and black on ours |
+| Kaprun (`kaprun-kitzsteinhorn-maiskogel`) | 2026-27, own site | 33 numbers | all agree |
+| Perfect North (`perfect-north-slopes`) | 2026-27, own site | 23 | all agree |
+| Wachusett (`wachusett`) | 2025, own site | 26 | all agree |
+| Mt. Holly (`mt-holly-snowboard`) | December 2025, own site | 21 | all agree; North Face is easier there, the harder stays |
+| Otis Ridge (`otis-ridge`) | October 2026, own site | 15 | all agree; John's Cliff has one diamond there, two on ours |
+| Lakeridge (`lakeridge`) | 2025, own site | 17 | all agree; Upper Chute is easier there, the harder stays |
+| Royal Mountain (`royal-mountain`) | November 2025 with a typed key, own site | 26 | all agree |
+| Powder Ridge, Minnesota (`powder-ridge-minnesota`) | 2023, still the one on the own site | 13 | all agree |
+| Coffee Mill (`coffee-mill`) | two maps, own site | 12 | all agree |
+| Mitterdorf (`mitterdorf`) | March 2026 with a legend, own site | 10 | all agree; the toboggan run is left out by the config, as on the live map (`unlisted-runs-2.md`) |
+| Marbachegg (`marbachegg`) | 2026-27, own site | 7 | H Kinderparadies is blue there, green in our file: blue now, as on the live map. The yellow B and C are written down as ski routes, as on the live map. The red piece of A stays red from the top |
+
+The eleven before the last two are of 2026-12-30, the last two of 2027-01-01. On 2026-12-30 the `source` texts of all live mountains with no second reading, no comparison with a list and no full check
+that covers them were read (1,346 live mountains, 360 texts). Most rest on a typed list, a feed or two readers. One reader by eye and nothing else, most
+green and blue runs first: the eleven above, and these, whose map we could not open: Serre Chevalier (75 runs; the full-size map lies on a closed host,
+the open copy is too small to read), Tänndalen (40), Hochkar (21), Steeplechase (15), Holiday Mountain (13), Bousquet (12): robots.txt of the place where
+the map lies refuses us or cannot be read. Mitterdorf and Marbachegg were read on 2027-01-01, the two rows above. The Epic resorts and the resorts whose site is closed
+to us also rest on one reader; they are named below or in `full-checks-*.md` as far as they were tried.
+
+Not read, because the resort's site or the place where its map lies is closed to us (2026-12-25): Kimberley (www.skikimberley.com
+names us in its robots.txt; the same resort's address without www does not, but a no from the resort counts for both), Titus and
+China Peak (map on static.wixstatic.com), Thredbo (map on cdn.thredbo.com.au), Bolsterlang (list from Intermaps), Tarvisio,
+Zieleniec, Gore, Belleayre, Colere, Waterville Valley, Sansicario, Crévacol, Seven Springs. No map or list with levels found on
+the own site: Tschiertschen, Nevis Range. Second round, closed too: Poley Mountain, Showdown, Dundret, Mystery Mountain, San
+Bernardino and White Pine (robots.txt names us; White Pine is open after all, see `own-site-opened.md`), Mountain High (closed to all), Nara (robots.txt
+not readable then; readable on 2026-12-26, open, 10 s delay).

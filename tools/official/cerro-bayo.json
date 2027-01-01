@@ -1,6 +1,6 @@
 {
- "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15; the resort's own run list (cerrobayo.com.ar, estado de pistas), read 2026-12-22",
- "fetched": "2026-12-22",
+ "source": "the resort's own piste status list (www.cerrobayo.com.ar/montana/estado/, 24 pistes with their level) and its piste map with the enlarged 1500 area (www.cerrobayo.com.ar/montana/mapa/), both read 2026-12-26, the map also by a second reader who did not see ours; first read 2026-12-15 and 2026-12-22",
+ "fetched": "2026-12-26",
  "runs": {
   "4": 1,
   "Cornisa": 2,
@@ -23,12 +23,27 @@
   "Conexión 1200": 1,
   "Conexión 18": 1,
   "Camino Provinciales": 1,
-  "Conexión 1500": 0
+  "Conexión 1500": 0,
+  "Panorámico": 0,
+  "Travesia": 1,
+  "1": 0,
+  "2": 0,
+  "3": 0,
+  "Trineos": 0,
+  "El Balcón": 3,
+  "Canaleta": 3,
+  "Tobogan": 3,
+  "Cañadón": 3
  },
- "runs_note": "Levels, not colours (2026-12-22): the resort's own run list (cerrobayo.com.ar, read 2026-12-22) has Fácil, Intermedio, Difícil and Muy difícil, and calls Pista 4 Intermedio, which its map draws blue. Blue is intermediate here, and a colour file would put it in the lowest level for directions, so green is stored as 0, blue 1, red 2 (shown as a black diamond) and black 3 (double black). Added from that list: T-Bar (Muy difícil), Fuga, Central, Media Luna, 9, 18, Conexión 1200, Conexión 18 and Camino Provinciales (Intermedio), Conexión 1500 (Fácil).",
+ "runs_note": "Levels, not colours (2026-12-22): the resort's own run list (cerrobayo.com.ar, read 2026-12-22) has Fácil, Intermedio, Difícil and Muy difícil, and calls Pista 4 Intermedio, which its map draws blue. Blue is intermediate here, and a colour file would put it in the lowest level for directions, so green is stored as 0, blue 1, red 2 (shown as a black diamond) and black 3 (double black). Added from that list: T-Bar (Muy difícil), Fuga, Central, Media Luna, 9, 18, Conexión 1200, Conexión 18 and Camino Provinciales (Intermedio), Conexión 1500 (Fácil). 2026-12-26: Travesía is blue and Trineos green on the map; 1, 2 and 3 are Principiantes 1 to 3 on the list (Fácil). El Balcón, Canaleta, Tobogán and Cañadón are dashed yellow on the map: the resort's four itineraries, off-piste of extreme difficulty by its own key, so level 3. The short piece 1362073539 beside the fourth carpet is called 4 here, the map draws it green as Jardín (Pista 4 is the blue run from the Panorámica chair): it stays blue, because only the map says so.",
  "blue_black": [],
  "way_ratings": {
-  "294553151": 0
+  "294553151": 0,
+  "1362073540": 0
  },
- "way_ratings_note": "2026-12-24: the resort's own piste status page (www.cerrobayo.com.ar, read 2026-12-24) lists Camino Panorámico and Panorámico Inferior, both FACIL: green, no longer a guess."
+ "way_ratings_note": "2026-12-24: the resort's own piste status page (www.cerrobayo.com.ar, read 2026-12-24) lists Camino Panorámico and Panorámico Inferior, both FACIL: green, no longer a guess. 2026-12-26: 1362073540 is run 3, beside the third carpet (map).",
+ "left_untraced": [
+  "Bosque"
+ ],
+ "left_untraced_note": "red, from Estadio to run 9 between Estadio and Tren Fantasma, on the list and the map; not in OpenStreetMap"
 }

@@ -1,6 +1,6 @@
 {
- "source": "Grüsch-Danusa piste report (gruesch-danusa.ch/pistenbericht, 2026/27): piste number, name and colour, checked against the resort's 9/2026 piste map",
- "fetched": "2026-12-15",
+ "source": "the resort's own Pistenplan (www.gruesch-danusa.ch, read 2026-12-26) and its piste report (www.gruesch-danusa.ch, Pistenbericht, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "1 Danusapiste/Skicross": 1,
   "10 Cavadura-Talabfahrt": 4,
@@ -13,5 +13,56 @@
   "8 Herbstgaden": 2,
   "9 Vacca-Talabfahrt": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "458933084": 3,
+  "945543081": 2
+ },
+ "way_ratings_note": "458933084 is the start of 5 FIS-Hang; 945543081 is the link from the top of Vacca to the base of Schwendi, red on the map",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and every level the same; the link to Schwendi is red; the first piece of 458933084 is black 5; 458933086 is 3 (black) down to where 4 joins and 4 (red) from there on; nothing drawn where 458933089 runs",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own Pistenplan (www.gruesch-danusa.ch, read 2026-12-26) and its piste report (www.gruesch-danusa.ch, Pistenbericht, read 2026-12-26). 458933082 and 945543075 (Danusa) are the only blue runs. 945543082, 458933087, 945543079 and the piece of 4 below the start of 5 have no line of their own; everything round them is red. The middle of the old line of 4, from the start of the FIS-Hang to the lower 4, is not drawn on its own. Drawn there and not on ours: small links of 1, 4 and 6b",
+ "changes": [
+  {
+   "run": "4 Familienpiste (from where 4 joins 3 down to the middle station, was 3 Fuchspiste)",
+   "way": 20458933086,
+   "from": 3,
+   "to": 2,
+   "source": "the resort's own Pistenplan (www.gruesch-danusa.ch, read 2026-12-26) and its piste report (www.gruesch-danusa.ch, Pistenbericht, read 2026-12-26): 4 Familienpiste, red",
+   "date": "2026-12-26",
+   "method": "map by the number printed on this piece, list by name; easier",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "5 FIS-Hang (first 280 m, was 4 Familienpiste)",
+   "way": 458933084,
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own Pistenplan (www.gruesch-danusa.ch, read 2026-12-26): 5, black",
+   "date": "2026-12-26",
+   "method": "map, by place; made harder",
+   "second_read": {
+    "to": 3,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "link Vacca - Schwendi (no name)",
+   "way": 945543081,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own Pistenplan (www.gruesch-danusa.ch, read 2026-12-26): red",
+   "date": "2026-12-26",
+   "method": "map, by place; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ]
 }

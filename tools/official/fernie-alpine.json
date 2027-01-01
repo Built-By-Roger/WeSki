@@ -152,9 +152,10 @@
  "blue_black": [],
  "way_ratings": {
   "371431361": 1,
-  "1356288224": 3
+  "1356288224": 3,
+  "371431362": 1
  },
- "way_ratings_note": "Way 371431361 is OpenStreetMap's 'Lizard', from the Bear's Den down the right side of the Great Bear chair to its bottom station. The resort's 2026 map prints 58 Lower Ballet (blue) there; 43 Lizard (green) starts left of the chair and only shares the last part below it (read 2026-12-23). 1356288224: the ridge line from the top of the Polar Peak chair, drawn black without a number; every numbered run that leaves it is a double black diamond, so it stays double black.",
+ "way_ratings_note": "Way 371431361 is OpenStreetMap's 'Lizard', from the Bear's Den down the right side of the Great Bear chair to its bottom station. The resort's 2026 map prints 58 Lower Ballet (blue) there; 43 Lizard (green) starts left of the chair and only shares the last part below it (read 2026-12-23). 1356288224: the ridge line from the top of the Polar Peak chair, drawn black without a number; every numbered run that leaves it is a double black diamond, so it stays double black. Way 371431362 is the lower part of Lizard (43): green on the 2026-27 map, blue in the resort's grooming report, both read 2026-12-25; the harder is taken.",
  "lifts": [
   "Boomerang Triple Chair",
   "Deer Triple Chair",
@@ -205,6 +206,16 @@
    "source": "Fernie Alpine Resort 2026 trail map, Polar Peak inset (skifernie.com), read 2026-12-24",
    "date": "2026-12-24",
    "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
+  },
+  {
+   "run": "Lizard",
+   "way": "371431362",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's grooming report, skifernie.com/conditions/grooming-report/, read 2026-12-25: blue; its 2026-27 trail map prints green",
+   "date": "2026-12-25",
+   "method": "by name; harder of two current sources"
   }
- ]
+ ],
+ "list_note": "2026-12-25: the grooming report (84 runs, each with its sign) compared run by run. Lizard (43) is blue there and green on the 2026-27 map: two current sources disagree, so the harder, blue. No green trip is lost by it and none gets harder ground. Polar Coaster and Polar Circus are blue there and double black on the map: the harder stays."
 }

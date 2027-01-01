@@ -52,6 +52,21 @@
  "drop_ways": {
   "1061407840": "Funivia ENEL Lago Cavia: the power company's private cable car to its dam, which skiers cannot ride (owner's decision, 2026-12-13)"
  },
- "two_way_lifts": ["109471543"],
- "two_way_lifts_note": "fassa.com, lifts for pedestrians in winter: Molino - Le Buse, 4 December to 4 April, 'andata', 'ritorno', 'a/r'; read 2026-12-24"
+ "two_way_lifts": [
+  "109471543",
+  "25916955",
+  "106305159",
+  "160043791"
+ ],
+ "two_way_lifts_note": "fassa.com, lifts for pedestrians in winter: Molino - Le Buse, 4 December to 4 April, 'andata', 'ritorno', 'a/r'; read 2026-12-24; the resort's winter tariffs 2026-27, 'Andata-Ritorno / roundtrip' for people on foot: Costabella, Col Margherita, Saline-Laresei (https://www.skiareasanpellegrino.it/wp-content/uploads/2026/12/Tariffe_San_Pellegrino_2026_27.pdf, made 2026-12-07, read 2026-12-25); every other lift there is 'Salita / up' only",
+ "way_names": {
+  "199070681": "Le Buse - Molino (Rossignol)",
+  "145005767": "Col Margherita - Lago Cavia",
+  "553528387": "Zingari"
+ },
+ "way_names_notes": {
+  "199070681": "the run drawn there on the resort's 2026-27 ski map (skiareasanpellegrino.it, SKI-MAP-2027__-1.pdf, made 2026-09-28), read 2026-12-25; the level is unchanged",
+  "145005767": "the run drawn there on the resort's 2026-27 ski map (skiareasanpellegrino.it, SKI-MAP-2027__-1.pdf, made 2026-09-28), read 2026-12-25; the level is unchanged",
+  "553528387": "the run drawn there on the resort's 2026-27 ski map (skiareasanpellegrino.it, SKI-MAP-2027__-1.pdf, made 2026-09-28), read 2026-12-25; the level is unchanged"
+ }
 }

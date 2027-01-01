@@ -48,5 +48,7 @@
  "skip_pois": [
   "Private crèche parking",
   "Private crèche playground (enclosed)"
- ]
+ ],
+ "way_tags": {"23266370": {"aerialway:detachable": "yes"}, "624174241": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "La Herse, Tabé: detachable chairs on the resort's own lift bulletin (Lumiplan, https://bulletinv3.lumiplan.pro/bulletin.php?station=chamonix&lang=fr, type DETACHABLE_CHAIRLIFT, read 2026-12-25); no ride time given"
 }

@@ -40,7 +40,41 @@
   "613656069": "センタークワッド",
   "613656071": "第1ペアリフト",
   "871518223": "第2ペアリフト",
-  "613656070": "ファミリーリフト"
+  "613656070": "ファミリーリフト",
+  "871518226": "パノラマAコース",
+  "871518228": "パノラマBコース",
+  "871518222": "コニーデAコース",
+  "871518219": "コニーデBコース",
+  "871518231": "ファミリーコース"
  },
- "lift_names_source": "the resort's 2026-27 course map (www.hachimantai.co.jp, gerenndemapu.jpg), read 2026-12-24"
+ "lift_names_source": "the resort's 2026-27 course map (www.hachimantai.co.jp, gerenndemapu.jpg), read 2026-12-24",
+ "way_names_note": "the resort's course map of December 2026 (https://www.hachimantai.co.jp/winter/panorama/course/), read 2026-12-27",
+ "split_ways": {
+  "871518225": [
+   [
+    140.979251,
+    39.879564
+   ],
+   "パノラマAコース",
+   "パノラマAコース"
+  ],
+  "871518224": [
+   [
+    140.979259,
+    39.878058
+   ],
+   "",
+   "パノラマCコース"
+  ]
+ },
+ "split_ways_note": "871518225 where パノラマB turns off: the map changes from red to green there. 871518224 where it crosses パノラマA: above it is the unnamed cross link, below パノラマC",
+ "way_tags": {
+  "613656071": {
+   "aerialway:occupancy": "2"
+  },
+  "613656070": {
+   "aerialway:occupancy": "2"
+  }
+ },
+ "way_tags_note": "seats: 第1ペアリフト on the map; ファミリーリフト, pair, in the lift list (https://www.hachimantai.co.jp/winter/panorama/lift/)"
 }

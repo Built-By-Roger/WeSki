@@ -7,9 +7,19 @@
   "Napoléon": 1,
   "Sapet": 2,
   "Sapins": 1,
-  "Varney": 3
+  "Vernet": 3,
+  "Zénith": 1,
+  "Boucle": 2,
+  "Gentianes": 2,
+  "Forest": 1,
+  "Écureuils": 0,
+  "Prévost": 2,
+  "Saut de l'armée": 2,
+  "Clots de Moutte": 2,
+  "Mélèzes": 1,
+  "Vallons": 1,
+  "Crocus": 0
  },
- "runs_note": "'Varney' on our map is 'Vernet' on the resort's.",
  "blue_black": [],
  "way_ratings": {
   "161883565": 1,
@@ -87,5 +97,7 @@
   "1172620246": 2,
   "229596736": 1
  },
- "keep_live_note": "2026-12-23: pinned at the rating the live map has. A plain rebuild from OpenStreetMap could have shown them easier, and no source allows that (tools/bulk/easier_at_rebuild.py). Take a pin out only with a clear reading of the resort's own map or list."
+ "keep_live_note": "2026-12-23: pinned at the rating the live map has. A plain rebuild from OpenStreetMap could have shown them easier, and no source allows that (tools/bulk/easier_at_rebuild.py). Take a pin out only with a clear reading of the resort's own map or list.",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every name used here is sure, except Napoléon and the lower Zénith, which are probable. 1336835012 is Écureuils for one reading and Retour Zénith for the other and keeps no name",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map, linked from its home page (ancelleski.fr, AncelleAlpin2023-2024, read 2026-12-26); every level is the same or harder on ours. Not on ours: the middle and the start of Vallons, La rando belle, Chat'peauté, most of Champ la croix and the green links at Pré Joubert. Rescue number: Pôle de secours, on the map"
 }

@@ -40,5 +40,15 @@
   "30m": 100.0
  },
  "two_way_lifts": ["22715771"],
- "two_way_lifts_note": "bergeralm.net/preise-und-tarife: 'Einzelfahrten Tal - Mitte + Retour, Mitte - Tal'; read 2026-12-24"
+ "two_way_lifts_note": "bergeralm.net/preise-und-tarife: 'Einzelfahrten Tal - Mitte + Retour, Mitte - Tal'; read 2026-12-24",
+ "drop_ways": {
+  "647901126": "Skiroute Manni Pranger, black, under the lift: neither drawn on nor in the list of the resort's own piste map 2025/26 and its list (www.bergeralm.net, read 2026-12-26), found so by two readers",
+  "22717690": "3b - Buckelpiste, black: neither drawn on nor in the list of the resort's own piste map 2025/26 and its list (www.bergeralm.net, read 2026-12-26), found so by two readers",
+  "22717688": "the link to 3b - Buckelpiste, black: neither drawn on nor in the list of the resort's own piste map 2025/26 and its list (www.bergeralm.net, read 2026-12-26), found so by two readers"
+ },
+ "way_names": {
+  "368538293": "1b - Manni Pranger Piste",
+  "566447321": "6b - Zufahrt Hochsonnlift"
+ },
+ "way_names_note": "by the numbers and names on the resort's own piste map 2025/26 and its list (www.bergeralm.net, read 2026-12-26)"
 }

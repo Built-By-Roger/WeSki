@@ -29,7 +29,7 @@ and Big Sky (Lone Peak Tram), copy d42edd5436ba; their trips are below.
 | Aletsch Arena | Fiescheralp - Eggishorn 23384640 | the timetable pages read name only the valley lifts |
 | Disentis | Disentis-Caischavedra 27771237, Salins - Cuolm da Vi 639767947 | the operator's pages read do not say it |
 | Rotenflue | Rotenfluebahn 286067653 | hours and ticket pages do not say it |
-| Kopaonik | Brzeće - Mali karaman 828223514 | not looked up yet |
+| Kopaonik | Brzeće - Mali karaman 828223514 | looked up 2026-12-30: the operator's lift page (skijalistasrbije.rs) lists it from 08:30 to 15:30 and the operator's 2026 price list (cenovnik_sr_kopaonik_2026.pdf) sells a "single ride by gondola", for sightseeing too, without saying that it goes down. Stays one way |
 | Grindelwald | Firstbahn 25076686 | the pages read do not say it |
 | Grindelwald | Pfingsteggbahn 25076711 | timetable from May to October only; perhaps not running in winter at all |
 | Jackson Hole | Bridger Gondola 15778727 | no page says it carries people down in winter (the tram and the Sweetwater Gondola do, see below) |
@@ -186,6 +186,10 @@ Zao and Silvretta have none in v1.3.0.
 
 - `skiwelt`: not changed. 11 blue trips would go from 1338 to 1352 m above the level, and more than 700 blue, red and
   black trips would ride down to save less than a minute. It waits for the rule in #803.
+  2026-12-30: the resort's Winter Walker's Pass (skiwelt.at/en/winter-walkers-pass.html, 2026/27) "includes 2 lift rides up and 2 lift rides down per day",
+  valid on "all SkiWelt entry lifts (except KiWest)", only without ski equipment. So the entry lifts carry people down and KiWest is not covered. The page
+  does not name the entry lifts, and Salvenbahn II and Hohe Salve start on the mountain: they stay one way. Which lifts to add is still open, and the 11
+  blue trips above are more ground above the level, so nothing was changed.
 
 Palisades Tahoe and Mammoth came with their own full checks, see below.
 
@@ -203,7 +207,7 @@ Palisades Tahoe and Mammoth came with their own full checks, see below.
 | Poiana Brașov | Capra Neagră 43797777 | up-and-down ticket exists, the lift is not named |
 | Val Gardena | three lifts | listed for people without skis, down not said |
 | Hoch-Imst | Untermarkter Alm | the price page does not say down |
-| Saas-Fee | Längfluh cable car 26316092 | a return ticket is on the resort's page; not added yet |
+| Saas-Fee | Längfluh cable car 26316092 | in the config since 2026-12-30: winter 26/27 prices for people on foot, "Spielboden – Längfluh", "Ascent / Descent" and "Ascent and Descent". The live map (build b7e78666d3ca) still has it one way. The trips must be compared before a push: that needs the directions file, which is only given out with a pass or from R2 |
 | Jackson Hole | Bridger Gondola | with the full check |
 | Alpe d'Huez, La Molina, Paganella | several | their pages could not be opened |
 | La Thuile, Les Contamines, Sestriere, Zoncolan, Heavenly, Northstar, Park City | | their sites refuse us |
@@ -302,3 +306,20 @@ The resort's winter sports report (arosalenzerheide.swiss, one page for Arosa an
 ("Letzte Talfahrt") for Weisshornbahn 1 and 2, Rothorn 1, Heidbüel, Urdenfürggli, Motta, Heimberg, Scalottas and Tgantieni.
 8,372 trips between lift ends at each level: none lost. Green: 555 trips take more than 5 minutes longer (up to 26) and have 193 to 2,526 m less
 ground above the level. 16 trips show 1 m more (rounding, accepted). About 119 trips ride down where one could ski (#803).
+
+## Hachi Kogen: five chairs (2026-12-26)
+
+The lift page (www.hachi-hachikita.co.jp/hachi/lift.html, read 2026-12-26) marks five chairs 下りも乗車可能 (may also be ridden down), the others 上り専用.
+924 trips between lift ends at all levels: none lost, none with more ground above the level, 47 with less, 6 more than 5 minutes longer (green and blue,
+all with less hard ground, 105 to 302 m on foot). v1.3.0: the same.
+
+## Marunuma Kogen: Nikko Shiranesan Ropeway (2026-12-26)
+
+The resort's page for visitors on foot in the snow season (www.marunuma.jp/winter/mountain/, read 2026-12-26) says that going down on foot or by sledge is
+forbidden and to use the ropeway. 7 green trips ride down (1,863 m above green before, none now), nobody who could ski down is sent into it.
+
+## Gransnow Okuibuki: Tenguiwa and Challenge pair lifts (2026-12-26)
+
+The questions page (www.okuibuki.co.jp/gelande/safety_rules/, read 2026-12-26) says that only these two lifts may be ridden down.
+924 trips between lift ends at all levels: none lost, none with more ground above the level, 54 with less, 19 more than 5 minutes longer (green and blue
+from the top of Tenguiwa, 5 to 9 minutes, 719 to 1,036 m above the level before and none now, no extra metres on foot). v1.3.0: the same.

@@ -50,7 +50,9 @@
  },
  "drop_ways": {
   "688051099": "OpenStreetMap's own name calls it a former piste. On neither the resort's piste panorama (bergbahnen-gstaad.ch, no season printed): every run ends at Lengebrand, nor its live list (Parwengesattel-Lengebrand there is the blue and the red run above Lengebrand) (both read 2026-12-24). Not the only way for any run or lift trip (tools/bulk/run-ends-no-way-on.md)",
-  "1422976151": "OpenStreetMap's own name calls it a former piste. On neither the resort's piste panorama (bergbahnen-gstaad.ch, no season printed): every run ends at Lengebrand, nor its live list (Parwengesattel-Lengebrand there is the blue and the red run above Lengebrand) (both read 2026-12-24). Not the only way for any run or lift trip (tools/bulk/run-ends-no-way-on.md)"
+  "1422976151": "OpenStreetMap's own name calls it a former piste. On neither the resort's piste panorama (bergbahnen-gstaad.ch, no season printed): every run ends at Lengebrand, nor its live list (Parwengesattel-Lengebrand there is the blue and the red run above Lengebrand) (both read 2026-12-24). Not the only way for any run or lift trip (tools/bulk/run-ends-no-way-on.md)",
+  "34203408": "OpenStreetMap's own name calls it a former piste (no. 30); on neither the resort's piste panorama nor its live list (both bergbahnen-gstaad.ch, read 2026-12-22 and 2026-12-26), and a second blind reader did not find it",
+  "688051554": "the end of the former piste no. 30 (34203408); on neither the resort's piste panorama nor its live list (both bergbahnen-gstaad.ch, read 2026-12-22 and 2026-12-26), and a second blind reader did not find it"
  },
  "lift_unloading": {
   "31763085": {
@@ -71,5 +73,26 @@
    "",
    ""
   ]
- }
+ },
+ "way_names": {
+  "34486020": "5",
+  "86249807": "6",
+  "95409400": "10",
+  "95409401": "12",
+  "655063732": "13",
+  "86249814": "15",
+  "34560160": "16",
+  "34374760": "17",
+  "1462649804": "20",
+  "34411771": "21",
+  "86249816": "24",
+  "675595008": "25",
+  "34374997": "25",
+  "34374759": "25",
+  "34325252": "26",
+  "34325255": "30",
+  "93374485": "32",
+  "20034203406": "33"
+ },
+ "way_names_note": "on the lift company's own piste panorama (bergbahnen-gstaad.ch/winter/informationen/pistenplan, read 2026-12-26), which gives numbers and no names; two readings, the second blind, agree"
 }

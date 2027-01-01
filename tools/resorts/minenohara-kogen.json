@@ -37,10 +37,39 @@
  },
  "way_names": {
   "502981087": "ブルーリフト",
-  "502981085": "ブラウンリフト"
+  "502981085": "ブラウンリフト",
+  "165252687": "アルプスビュー",
+  "502981067": "グライド",
+  "502981068": "メインバーン",
+  "502981069": "フリコ",
+  "502981070": "モンスター",
+  "502981071": "シルキー",
+  "502981073": "リンクス",
+  "502981074": "ネコライン"
  },
- "lift_names_source": "the resort's course map with lift names and lengths (minenoharakogen.com/gelande/), read 2026-12-24; the third chair, 502981088, is not on it and stays unnamed",
+ "lift_names_source": "the resort's course map with lift names and lengths (minenoharakogen.com/gelande/), read 2026-12-24; the third chair, 502981088, is not on it and stays unnamed. Second source, 2026-12-27: the safety report for 令和8年度 on the same site calls it \"イエローリフト（停止中）\" (stopped)",
  "drop_ways": {
-  "502981088": "not on the resort's course map or its lift list, which have two lifts, ブルーリフト and ブラウンリフト (minenoharakogen.com/gelande/, read 2026-12-24)"
- }
+  "502981088": "not on the resort's course map or its lift list, which have two lifts, ブルーリフト and ブラウンリフト (minenoharakogen.com/gelande/, read 2026-12-24)",
+  "502981072": "the upper 200 m only (the lower part, スカイ, has the number 20502981072 and stays): not on the resort's course map and not in its course list (minenoharakogen.com/gelande/, read 2026-12-27); two readings"
+ },
+ "way_names_note": "the resort's course map (https://minenoharakogen.com/gelande/), read 2026-12-27; lift names: see lift_names_source",
+ "split_ways": {
+  "165252862": [
+   [
+    138.356962,
+    36.561315
+   ],
+   "アルプスビュー",
+   "ネコライン"
+  ],
+  "502981072": [
+   [
+    138.357792,
+    36.557936
+   ],
+   "",
+   "スカイ"
+  ]
+ },
+ "split_ways_note": "165252862 where ネコライン comes in: the map draws the ground below as its line. 502981072 where it crosses 165252687: スカイ starts there on the map, the 200 m above lead only from the lift that is gone and are hidden"
 }

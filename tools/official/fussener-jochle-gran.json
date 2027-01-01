@@ -1,9 +1,83 @@
 {
- "source": "Tannheimer Tal Bergbahnen live status page (tannheimertal.com/de/live/geoeffnete-anlagen, 2026/27): piste number, name and difficulty; Füssener Jöchle names a red (11) and a black (11a) run, harder taken",
- "fetched": "2026-12-15",
+ "source": "the valley's own piste plan (www.tannheimertal.com/pdfs/skigebiete/pistenplan-tannheimer-tal.pdf, November 2024, read 2026-12-26) and its live list of runs (tannheimertal.com/de/live/geoeffnete-anlagen, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Füssener Jöchle": 3,
   "Jochalpe": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "numbers": {
+  "10": 1
+ },
+ "way_ratings": {
+  "1226344053": 1,
+  "1226344057": 1,
+  "1226344055": 1,
+  "198930487": 3,
+  "245364390": 2,
+  "92342009": 2,
+  "1410336197": 2,
+  "1410336198": 2
+ },
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every numbered line placed the same way with the same colour; 1226344054 and 1226344056 are not found on the plan",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the valley's own piste plan (www.tannheimertal.com/pdfs/skigebiete/pistenplan-tannheimer-tal.pdf, November 2024, read 2026-12-26) and its live list of runs (tannheimertal.com/de/live/geoeffnete-anlagen, read 2026-12-26). The first part of 245364390 at the top is the link of 12, red as well. 1073535035 is on the plan the lower part of blue 10, but the number does not stand on that part, so it stays black. 8 is blue on the plan, not green. Not on ours: the second upper line of 9 (blue), the red link from the middle line of 12 to its lower line. No rescue number is printed",
+ "way_ratings_note": "the number 11 stands on the outer, red line from the top to the gondola base, 11a on the inner, black line (198930487). Both readers placed them the same way; the list has 11 mittel and 11a schwer",
+ "changes": [
+  {
+   "run": "11 Talabfahrt Füssener Jöchle",
+   "way": 245364390,
+   "from": 3,
+   "to": 2,
+   "source": "the valley's own piste plan (www.tannheimertal.com/pdfs/skigebiete/pistenplan-tannheimer-tal.pdf, November 2024, read 2026-12-26): 11, red; its live list of runs (tannheimertal.com/de/live/geoeffnete-anlagen, read 2026-12-26): 11 mittel. Steepest 30 m on our terrain: 21.7 degrees",
+   "date": "2026-12-26",
+   "method": "map, by number, both readers, and list; made easier",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "11 Talabfahrt Füssener Jöchle",
+   "way": 92342009,
+   "from": 3,
+   "to": 2,
+   "source": "the valley's own piste plan (www.tannheimertal.com/pdfs/skigebiete/pistenplan-tannheimer-tal.pdf, November 2024, read 2026-12-26): 11, red; its live list of runs (tannheimertal.com/de/live/geoeffnete-anlagen, read 2026-12-26): 11 mittel. Steepest 30 m on our terrain: 24.6 degrees",
+   "date": "2026-12-26",
+   "method": "map, by number, both readers, and list; made easier",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "11 Talabfahrt Füssener Jöchle",
+   "way": 1410336197,
+   "from": 3,
+   "to": 2,
+   "source": "the valley's own piste plan (www.tannheimertal.com/pdfs/skigebiete/pistenplan-tannheimer-tal.pdf, November 2024, read 2026-12-26): 11, red; its live list of runs (tannheimertal.com/de/live/geoeffnete-anlagen, read 2026-12-26): 11 mittel. Steepest 30 m on our terrain: 17.3 degrees",
+   "date": "2026-12-26",
+   "method": "map, by number, both readers, and list; made easier",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "11 Talabfahrt Füssener Jöchle",
+   "way": 1410336198,
+   "from": 3,
+   "to": 2,
+   "source": "the valley's own piste plan (www.tannheimertal.com/pdfs/skigebiete/pistenplan-tannheimer-tal.pdf, November 2024, read 2026-12-26): 11, red; its live list of runs (tannheimertal.com/de/live/geoeffnete-anlagen, read 2026-12-26): 11 mittel. Steepest 30 m on our terrain: 0 degrees",
+   "date": "2026-12-26",
+   "method": "map, by number, both readers, and list; made easier",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ]
 }

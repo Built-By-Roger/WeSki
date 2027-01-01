@@ -22,7 +22,8 @@
   "Le Chal": 2,
   "Savine": 2,
   "Le Mur": 2,
-  "Les Vous": 3
+  "Les Vous": 3,
+  "Le Grand Souvroz": 2
  },
  "map_names": {
   "La Chanterelle": "Chanterelles",
@@ -89,5 +90,7 @@
   "386909523": 2,
   "386909526": 2
  },
- "way_ratings_note": "Les Lanches (904857554): OpenStreetMap joined the old top of La Chanterelle (blue) to it on 2026-12-22, and the resort lists Les Lanches in green, blue and red parts. The piece keeps blue, the harder. 2026-12-22: rated piece by piece, because the resort lists the name in more than one colour or under another name; placed on the resort's own map, and every piece keeps the colour it had. Graydon is 11 (blue, north of the lift) and 12 (red, south of it); Les Favières 18 (green) and 19 (blue); Les Têtes 2 (red) and 3 (blue); Les Lanches 7 (blue) and 8 (red, beside the lift). OpenStreetMap's Chemin de la Chèvrerie à Foron and the unnamed pieces above it are 20 Le Grand Souvroz, red, the long run from the Col de Graydon to La Chèvrerie."
+ "way_ratings_note": "Les Lanches (904857554): OpenStreetMap joined the old top of La Chanterelle (blue) to it on 2026-12-22, and the resort lists Les Lanches in green, blue and red parts. The piece keeps blue, the harder. 2026-12-22: rated piece by piece, because the resort lists the name in more than one colour or under another name; placed on the resort's own map, and every piece keeps the colour it had. Graydon is 11 (blue, north of the lift) and 12 (red, south of it); Les Favières 18 (green) and 19 (blue); Les Têtes 2 (red) and 3 (blue); Les Lanches 7 (blue) and 8 (red, beside the lift). OpenStreetMap's Chemin de la Chèvrerie à Foron and the unnamed pieces above it are 20 Le Grand Souvroz, red, the long run from the Col de Graydon to La Chèvrerie.",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: the long red line on the Torchon side is 20 Le Grand Souvroz; three unnamed red pieces by Graydon and Chargeau are not on the map; 1596600655 is red, 1 La Grande Terche or 30 La Terche",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the sector map 2026-27 (www.portesdusoleil.com, PDS_PLAN-HIVER-2026-27_ROC-DENFER.pdf, read 2026-12-26); every level is the same. Hidden: three unnamed red pieces. The map prints the rescue number, see src/emergency.json"
 }

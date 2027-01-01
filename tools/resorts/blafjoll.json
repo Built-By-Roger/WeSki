@@ -42,5 +42,8 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "drop_ways": {
+  "1034551343": "Gamla parkið: the resort's own slope map (blafjollkort.png) has no colour where it runs, and the resort's list of open slopes (skidasvaedi.is, ski slopes) does not name it, both read 2026-12-27; a blind second reader finds nothing on it either. The name means the old park"
  }
 }

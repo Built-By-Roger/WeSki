@@ -44,5 +44,7 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_tags": {"1351199585": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "Västexpressen: the name is the only sign that this chair is an express chair; no resort page read that says so, and no ride time found (2026-12-25)"
 }

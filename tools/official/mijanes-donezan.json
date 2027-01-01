@@ -4,7 +4,7 @@
  "scheme": "colour",
  "runs": {
   "Coumeille": 1,
-  "En Mathieu": 3,
+  "En Matthieu": 3,
   "L'Orry": 3,
   "Rami Haut": 2,
   "Lagopède": 1,
@@ -12,12 +12,12 @@
   "Coutibe": 1,
   "Gentiane": 1,
   "Hêtre": 1,
-  "Latrabe": 0,
+  "La Trabe": 0,
   "Lièvre": 2,
   "Ruisseau": 0,
   "Salies 2": 0,
   "Saline": 1,
-  "Tapis": 0
+  "Salies 1": 0
  },
  "way_ratings": {
   "297560564": 3,
@@ -25,5 +25,7 @@
   "297560562": 2
  },
  "way_ratings_note": "Every named piste has the colour of the list, as on live. 297560564 is the black link from L'Orry to Coumeille; 297560562 the red link to the Canrusc lift; 297560561 the blue link at the Trabe lifts.",
- "changes": []
+ "changes": [],
+ "second_reading": "2026-12-25: a second reader saw only pieces of the resort's own map, without our ratings: 15 pistes; every one agrees with ours. No. 6 La Trabe has a blue figure in the list, but its name, its badge and its line are green: taken as a slip in print, green kept.",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map with its list (www.ski-mijanes.fr, read 2026-12-26); every level is the same. Not on ours: the lift Tapis. No rescue number found"
 }

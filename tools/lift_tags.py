@@ -26,11 +26,26 @@ def summer_ride(t):
             or bool(re.search(r"sommerrodel|summer toboggan|alpine ?(coaster|slide)|luge d'été", t.get("name") or "", re.I)))
 
 
+# the most people one chair, cabin or T-bar of each kind can carry; more than that is a slip (often people per hour)
+MOST_SEATS = {"chair": 10, "gondola": 40, "tram": 250, "train": 600, "funicular": 600, "surface": 4, "carpet": 4}
+
+
+def lift_seats(kind, occupancy):
+    """People per chair or cabin from OpenStreetMap's aerialway:occupancy, 0 when it is not known. Chairs and cabins on
+    one rope ("6,8", "8/10") count as the smaller of the two, so a group is never told that it fits when it may not."""
+    said = [int(n) for n in re.findall(r"\d+", occupancy or "")]
+    if not said:
+        return 0
+    seats = said[0] if kind in ("tram", "train", "funicular") else min(said)   # "80+1" is 80 riders and an attendant
+    return seats if seats <= MOST_SEATS.get(kind, 0) else 0
+
+
 # normal speeds in m/s along the line, and the slowest and fastest a tagged ride time may come to (#816)
 SPEED = {"tram": 8.0, "gondola": 5.0, "chair": 2.4, "carpet": 0.8, "surface": 2.5, "train": 6.0, "funicular": 8.0}
 FASTEST = {"tram": 12.5, "gondola": 8.0, "chair": 7.0, "surface": 5.0, "rope": 12.0, "train": 12.5, "funicular": 12.5}
 SLOWEST = 0.6
 FAST_CHAIR = 5.0
+FAST_NAME = re.compile(r"xpress|ekspress|\bexpres\b|\bhi(gh)?[- ]?speed\b|高速", re.I)   # a chair whose own name says that it is fast (#841)
 WHOLE = {"gondola": (2.0, 6.3), "chair": (2.0, 6.1)}   # slowest and fastest for a lift put together from its pieces
 
 
@@ -81,7 +96,8 @@ def share_ride_time(lifts, meet=10):
 
 
 def ride_times(lifts):
-    """Sets "dur", the seconds a ride takes, on every lift: {name, kind, len, ends: (bottom, top), tag, seats, style, ours}.
+    """Sets "dur", the seconds a ride takes, on every lift: {name, kind, len, ends: (bottom, top), tag, seats, style, ours,
+    detach}.
     A tagged time the lift cannot have is left out and it gets the normal speed of its kind. `ours`: the time stands in our own
     config, from the resort, and is never refused. Returns the warnings."""
     out = []
@@ -94,7 +110,10 @@ def ride_times(lifts):
         refused = x["dur"] > 0
         if refused:
             out.append(f"lift {x['name']}: a ride time of {x['tag']} would be {x['len'] / x['dur']:.2g} m/s over {x['len']:.0f} m, left out")
-        # a chair with six or more seats that has a time at all is a fast one; so is an "Express", unless it is a carpet
-        fast = "Express" in x["name"] and x["kind"] != "carpet" or refused and x["kind"] == "chair" and x.get("seats", 0) >= 6
+        # fast (#841): a chair OpenStreetMap or our config calls detachable, or named an express; else one with six or more seats that
+        # has a time at all. detach False ("no" in the config) keeps a chair slow whatever its name says. The number of seats alone
+        # says nothing: many quads are slow
+        d = x.get("detach")
+        fast = x["kind"] == "chair" and d is not False and (d or FAST_NAME.search(x["name"]) or refused and x.get("seats", 0) >= 6)
         x["dur"] = x["len"] / (FAST_CHAIR if fast else SPEED[x["kind"]])
     return out

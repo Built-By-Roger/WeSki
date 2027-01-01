@@ -1,7 +1,13 @@
 {
  "checked": "2026-12-13",
  "note": "problems tools/check_connections.py lists for this mountain that are known and left, with the reason; tests/connections.test.js fails on any other",
- "unreachable": {},
+ "unreachable": {
+  "Racing Line A": "no way: the Shuttle Gondola is closed in winter 2026-27 and the resort says the runs from the summit need a walk up (山頂エリアからの滑走にはハイクアップが必要です, yubari-resort.co.jp/weather_traffic/, read 2026-12-26). Take this out when the gondola runs again",
+  "Racing Line B": "no way: the Shuttle Gondola is closed in winter 2026-27 and the resort says the runs from the summit need a walk up (山頂エリアからの滑走にはハイクアップが必要です, yubari-resort.co.jp/weather_traffic/, read 2026-12-26). Take this out when the gondola runs again",
+  "Carving Line": "no way: the Shuttle Gondola is closed in winter 2026-27 and the resort says the runs from the summit need a walk up (山頂エリアからの滑走にはハイクアップが必要です, yubari-resort.co.jp/weather_traffic/, read 2026-12-26). Take this out when the gondola runs again",
+  "Panorama Line A / Dancing Line B": "no way: the Shuttle Gondola is closed in winter 2026-27 and the resort says the runs from the summit need a walk up (山頂エリアからの滑走にはハイクアップが必要です, yubari-resort.co.jp/weather_traffic/, read 2026-12-26). Take this out when the gondola runs again",
+  "Panorama Line C": "no way: the Shuttle Gondola is closed in winter 2026-27 and the resort says the runs from the summit need a walk up (山頂エリアからの滑走にはハイクアップが必要です, yubari-resort.co.jp/weather_traffic/, read 2026-12-26). Take this out when the gondola runs again"
+ },
  "dead_end": {},
  "outside_core": {},
  "lift_end": {},

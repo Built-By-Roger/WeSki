@@ -152,7 +152,7 @@ Order: the most used mountains first (`hand-check-priority.md`), then by metres 
 | 135 | Gunstock Recreation Area (`gunstock-recreation`) | 2 | 302 | no name 1230197291 green 186 not listed; no name 1230197286 black 116 not listed | short unnamed pieces, not worth it (not read) |
 | 136 | Aramón Cerler (`aramon-cerler`) | 2 | 295 | no name 1580010775 red 154 not listed; no name 1290235190 blue 141 not listed | short unnamed pieces, not worth it (not read) |
 | 137 | Christmas Mountain (`christmas-mountain`) | 1 | 294 | Jim's Jump 1446639565 blue 294 not listed | 2026-12-24: no site of the resort answered, stays |
-| 138 | Sky Tavern (`sky-tavern`) | 1 | 292 | 5 Bowl 1211522986 black 292 not listed | 2026-12-24: site refuses us, stays |
+| 138 | Sky Tavern (`sky-tavern`) | 1 | 292 | 5 Bowl 1211522986 black 292 not listed | 2026-12-26: stays. By place it is Race Hill or CB's on the resort's map, both black, but which one is not certain |
 | 139 | Ehrwalder Alm (`ehrwalder-alm`) | 1 | 284 | Ziehweg von 11/13 auf 10 1351554653 blue 284 not listed | 2026-12-24: not drawn, stay |
 | 140 | Bormio Ski (`bormio`) | 2 | 282 | no name 1135764521 red 181 not listed; Skiweg Palo 2 1595782821 red 101 not listed | short unnamed pieces, not worth it (not read) |
 | 141 | The Remarkables (`the-remarkables`) | 1 | 268 | no name 1300637875 blue 268 not listed | 2026-12-24: 1300637875 blue confirmed (Upper White Water), mark off |
@@ -169,7 +169,7 @@ Order: the most used mountains first (`hand-check-priority.md`), then by metres 
 | 152 | Afton Alps (`afton-alps`) | 1 | 250 | no name 1318146191 green 250 not listed | not opened: Epic site |
 | 153 | Kristberg-Silbertal (`kristberg-silbertal`) | 1 | 244 | no name 151474730 blue 244 not listed | short unnamed pieces, not worth it (not read) |
 | 154 | Montagnes de Lans (`montagnes-de-lans`) | 2 | 243 | no name 674081361 blue 141 not listed; no name 674082618 blue 102 not listed | short unnamed pieces, not worth it (not read) |
-| 155 | Bald Mountain (`bald-mountain`) | 1 | 239 | no name 923545054 green 239 | short unnamed pieces, not worth it (not read) |
+| 155 | Bald Mountain (`bald-mountain`) | 1 | 239 | no name 923545054 green 239 | 2026-12-26: the hill's map has it as West Boundary, green: mark taken off |
 | 156 | OC Bjelašnica ZOI '84 (`oc-bjelasnica-zoi-84`) | 1 | 239 | no name 1168906106 blue 239 not listed | short unnamed pieces, not worth it (not read) |
 | 157 | Vuokatinrinteet (`vuokatinrinteet`) | 1 | 239 | no name 24243368 red 239 not listed | short unnamed pieces, not worth it (not read) |
 | 158 | Mount Zion (`mount-zion`) | 1 | 234 | Tubing Hill 1218935301 green 234 not listed | short unnamed pieces, not worth it (not read) |

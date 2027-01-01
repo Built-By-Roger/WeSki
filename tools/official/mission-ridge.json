@@ -47,7 +47,7 @@
   "Lowmax": 2,
   "Maggi": 3,
   "Main Bowl": 3,
-  "Main Chute": 2,
+  "Main Chute": 3,
   "Micro 2": 3,
   "Micro 3": 3,
   "Micro 5": 3,
@@ -55,7 +55,7 @@
   "Mimi": 0,
   "Nastar": 1,
   "Nertz": 2,
-  "No Name": 2,
+  "No Name": 3,
   "North Bomber": 1,
   "Otto's Outback": 2,
   "Paradise Bowl": 3,
@@ -137,7 +137,7 @@
   "Upper Upper Toke": "on the 2022 trail map; not in OpenStreetMap and not traced",
   "Windy Ridge Road": "in the resort's mountain report (2026-12-22); no line of that name in the built map yet"
  },
- "note": "Bowl 4 and Microwave are drawn in OpenStreetMap as one line each; the chutes the map names inside them (all double black except Main Chute, black) are listed under same_as. Named areas without a symbol (Otto's Outback, Paradise Bowl, Ka-Wham Chutes, Bomber Cliffs, Windy Ridge) keep OpenStreetMap's rating. Windy 2, 4, 5 and 6 carry a single diamond on the map (OpenStreetMap: double). Lip Lip is blue low down and black at the top: the whole run is black.",
+ "note": "Bowl 4 and Microwave are drawn in OpenStreetMap as one line each; the chutes the map names inside them (all double black; Main Chute was read as black before 2026-12-25) are listed under same_as. Named areas without a symbol (Otto's Outback, Paradise Bowl, Ka-Wham Chutes, Bomber Cliffs, Windy Ridge) keep OpenStreetMap's rating. Windy 2, 4, 5 and 6 carry a single diamond on the map (OpenStreetMap: double). Lip Lip is blue low down and black at the top: the whole run is black.",
  "changes": [
   {
    "run": "Tillikum",
@@ -155,6 +155,22 @@
    "source": "Mission Ridge trail map 2022 (VistaMap), the resort's own PDF at missionridge.com/maps",
    "date": "2026-12-23",
    "method": "map: starts at the hiking gate signed 'Experts only beyond this point'"
+  },
+  {
+   "run": "Main Chute",
+   "from": 2,
+   "to": 3,
+   "source": "https://www.missionridge.com/wp-content/uploads/2023/10/MR-trail-map.png",
+   "date": "2026-12-25",
+   "method": "a second reader, without knowing our level, reads two diamonds; the harder counts. Not drawn on its own on our map"
+  },
+  {
+   "run": "No Name",
+   "from": 2,
+   "to": 3,
+   "source": "https://www.missionridge.com/wp-content/uploads/2023/10/MR-trail-map.png",
+   "date": "2026-12-25",
+   "method": "a second reader, without knowing our level, reads two diamonds; the harder counts. Not drawn on its own on our map"
   }
  ],
  "runs_note": "Added from the resort's mountain report (2026-12-22): Pika Peak, Tumwater 2, 3 and 4, Lower Tumwater, Hot Dog Hill, Bomber Access Road, Windy Ridge Road, Tower 10, Lower WaWa, Road to Chair 3 and Road to Chair 4. The report spells some map names differently: Chilli Fries (Chilli Frys), Sun Spot (Sunspot), Bypass (The Bypass), WaWa (Wawa), KaWham (Ka-Wham), Lomax (Lowmax). Held harder where the two disagree: Lip Lip stays black (report blue; the map shows black at the top), Lomax stays black (report blue-black, map black).",

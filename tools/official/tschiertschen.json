@@ -16,5 +16,6 @@
   "Spinazman;Spina": 2
  },
  "scheme": "colour",
- "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (the slope report and map of tschiertschen.ch are on siscontrol.ch, which gives no readable robots.txt); the ratings stay as they are"
+ "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (the slope report and map of tschiertschen.ch are on siscontrol.ch, which gives no readable robots.txt); the ratings stay as they are",
+ "full_check": "2026-12-26: not possible: the resort's report and map stand on a server without a readable robots.txt, so its levels stay as they are"
 }

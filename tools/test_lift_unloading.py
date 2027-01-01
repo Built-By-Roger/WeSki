@@ -67,7 +67,7 @@ class Invented(unittest.TestCase):
         with open(f"{d}/cfg.json", "w") as f:
             json.dump({"id": "invented-hill", "name": "Invented Hill", "region": "Nowhere", "tz": "Europe/Rome", "summary": "", **extra}, f)
         with mock.patch.object(sys, "argv", ["build_data.py", f"{d}/cfg.json", f"{d}/map.osm", f"{d}/out", f"{d}/dem.tif"]), \
-                contextlib.redirect_stdout(io.StringIO()) as out:
+                mock.patch.dict(os.environ, {"WESKI_OFFLINE": "1"}), contextlib.redirect_stdout(io.StringIO()) as out:
             build_data.main()
         with open(f"{d}/out/resort.json") as f:
             return json.load(f), out.getvalue()

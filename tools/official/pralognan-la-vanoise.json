@@ -57,5 +57,6 @@
    "method": "On the live map since 2026-12-24 (corrected copy)"
   }
  ],
- "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)",
+ "full_check": "2026-12-27: the resort's own page (www.pralognan.com/remontees-mecaniques/, updated 26 December 2026, read 2026-12-27) counts 9 green, 3 blue, 7 red and 5 black runs, as many as ours. Its map is a PDF that its robots.txt closes. The number of the ski patrol is in src/emergency.json"
 }

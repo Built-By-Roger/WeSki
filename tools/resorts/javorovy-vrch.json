@@ -32,5 +32,8 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "drop_ways": {
+  "1047221776": "a second drawing of 125038370, within 8 m of it all the way, with the same level (the lines themselves, looked at 2027-01-01)"
  }
 }

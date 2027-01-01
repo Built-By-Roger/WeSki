@@ -47,9 +47,10 @@
   "Stechelberg - Mürren",
   "Stechelberg – Gimmelwald",
   "230567297",
-  "25010926"
+  "25010926",
+  "230567296"
  ],
- "two_way_lifts_note": "schilthorn.ch, Fahrplan und Tarife (valid to 11 Dec 2027): 'Mürren – Schilthorn retour'; read 2026-12-24",
+ "two_way_lifts_note": "schilthorn.ch, Fahrplan und Tarife (valid to 11 Dec 2027): 'Mürren – Schilthorn retour'; read 2026-12-24; Stechelberg – Gimmelwald – Mürren is one public line, single and return fares to 11 Dec 2027; read 2026-12-25",
  "isolated_lifts": [],
  "isolated_notes": {},
  "extra_lifts": [
@@ -100,5 +101,94 @@
  "links_notes": {
   "Bergbahn Grütschalp - Mürren (BLM) (base) -> Mürrenbahn (top)": "the Lauterbrunnen cable car and the Mürren mountain railway meet at Grütschalp station (41 m apart on the map)",
   "Bergbahn Grütschalp - Mürren (BLM) (top) -> Mürren - Birg (base)": "from Mürren railway station through the village to the Schilthorn cable car, about 800 m on foot"
+ },
+ "split_ways": {
+  "208114584": [
+   [
+    7.871609,
+    46.556316
+   ],
+   "Gimmeln",
+   "Apollo"
+  ],
+  "20208114584": [
+   [
+    7.874837,
+    46.551524
+   ],
+   "Apollo",
+   "Abfahrtsroute Schiltgrat - Gimmeln"
+  ],
+  "40208114584": [
+   [
+    7.87907,
+    46.550268
+   ],
+   "Abfahrtsroute Schiltgrat - Gimmeln",
+   "Gimmeln"
+  ]
+ },
+ "split_ways_note": "2026-12-25: OpenStreetMap's 'Schilt Apollo' is one way over four things on the resort's 2026-27 map: the start from the Schiltgrat chair to run 24 (kept), the Apollo sledge run (hidden), the end of ski route 27 below the junction with way 566822760, and the last 98 m by the Gimmeln lift, which run 23 also uses",
+ "way_names": {
+  "208114584": "Gimmeln",
+  "20208114584": "Apollo",
+  "40208114584": "Abfahrtsroute Schiltgrat - Gimmeln",
+  "60208114584": "Gimmeln",
+  "566822760": "Abfahrtsroute Schiltgrat - Gimmeln",
+  "208096188": "Palace-Run",
+  "208096181": "Palace-Run",
+  "155330152": "Schilthorn",
+  "155330151": "Engetal",
+  "566822761": "Bond",
+  "208096174": "Muttleren",
+  "208096170": "Bietenhorn",
+  "1454949886": "Bietenhorn",
+  "208096173": "Kanonenrohr – Mürren",
+  "208096172": "Fis",
+  "468000311": "Abfahrtsroute Gimmelwald",
+  "208096185": "Riggli",
+  "208096191": "Riggli",
+  "155330156": "Riggli",
+  "208096171": "Direttissima",
+  "208114586": "Bob-Run",
+  "208096194": "Maulerhubel",
+  "208114565": "Suppen/Rad",
+  "208096190": "Winteregg – Oberberg",
+  "208114580": "Gimmeln",
+  "208114583": "Gimmeln",
+  "208096187": "Palace-Run",
+  "373695816": "Lauterbrunnen",
+  "154475630": "Allmiboden"
+ },
+ "way_names_notes": {
+  "208114584": "the resort's name on its 2026-27 map and list, read 2026-12-25",
+  "20208114584": "the resort's name on its 2026-27 map and list, read 2026-12-25",
+  "40208114584": "the resort's name on its 2026-27 map and list, read 2026-12-25",
+  "60208114584": "the resort's name on its 2026-27 map and list, read 2026-12-25",
+  "566822760": "the resort's name on its 2026-27 map and list, read 2026-12-25",
+  "208096188": "the resort's name on its 2026-27 map and list, read 2026-12-25",
+  "208096181": "the resort's name on its 2026-27 map and list, read 2026-12-25",
+  "155330152": "the resort's name on its 2026-27 map and list, read 2026-12-25",
+  "155330151": "the resort's name on its 2026-27 map and list, read 2026-12-25",
+  "566822761": "the resort's name on its 2026-27 map and list, read 2026-12-25",
+  "208096174": "the resort's name on its 2026-27 map and list, read 2026-12-25",
+  "208096170": "the resort's name on its 2026-27 map and list, read 2026-12-25",
+  "1454949886": "the resort's name on its 2026-27 map and list, read 2026-12-25",
+  "208096173": "the resort's name on its 2026-27 map and list, read 2026-12-25",
+  "208096172": "the resort's name on its 2026-27 map and list, read 2026-12-25",
+  "468000311": "the resort's name on its 2026-27 map and list, read 2026-12-25",
+  "208096185": "the resort's name on its 2026-27 map and list, read 2026-12-25",
+  "208096191": "the resort's name on its 2026-27 map and list, read 2026-12-25",
+  "155330156": "the resort's name on its 2026-27 map and list, read 2026-12-25",
+  "208096171": "the resort's name on its 2026-27 map and list, read 2026-12-25",
+  "208114586": "the resort's name on its 2026-27 map and list, read 2026-12-25",
+  "208096194": "the resort's name on its 2026-27 map and list, read 2026-12-25",
+  "208114565": "the resort's name on its 2026-27 map and list, read 2026-12-25",
+  "208096190": "the resort's name on its 2026-27 map and list, read 2026-12-25",
+  "208114580": "the resort's name on its 2026-27 map and list, read 2026-12-25",
+  "208114583": "the resort's name on its 2026-27 map and list, read 2026-12-25",
+  "208096187": "the resort's name on its 2026-27 map and list, read 2026-12-25",
+  "373695816": "the resort's name on its 2026-27 map and list, read 2026-12-25",
+  "154475630": "the resort's name on its 2026-27 map and list, read 2026-12-25"
  }
 }

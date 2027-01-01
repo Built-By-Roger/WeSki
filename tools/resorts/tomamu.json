@@ -38,5 +38,11 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_tags": {
+  "912892852": {
+   "piste:grooming": "no"
+  }
+ },
+ "way_tags_note": "2026-12-26: 912892852: dotted line from the Powder Express top to 1. In OpenStreetMap backcountry lines without a name; drawn on the resort's own map, read 2026-12-26, two readings agree."
 }

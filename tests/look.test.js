@@ -29,13 +29,12 @@ describe('fun items (#477)', () => {
     expect(hasFun(parseLook('girl-board~k1h2t3a3c0g1p0q2b0n1'))).toBe(false);
   });
 
-  it('are locked when skiing alone without a pass, and come back when unlocked', async () => {
+  it('need a pass, in a group too (owner, 2026-12-31), and come back with one', async () => {
     const { parseLook, shownLook, hasFun } = await import('../src/look.js');
     const L = { ...parseLook('boy-ski'), outfit: 1, eyes: 2 };
-    expect(hasFun(shownLook(L, { pass: false, inGroup: false }))).toBe(false);
-    expect(shownLook(L, { pass: false, inGroup: false }).hair).toBe(L.hair);   // the basic look is kept
-    expect(shownLook(L, { pass: true, inGroup: false })).toBe(L);
-    expect(shownLook(L, { pass: false, inGroup: true })).toBe(L);
+    expect(hasFun(shownLook(L, false))).toBe(false);
+    expect(shownLook(L, false).hair).toBe(L.hair);   // the basic look is kept
+    expect(shownLook(L, true)).toBe(L);
     expect(L.outfit).toBe(1);                                              // the saved choice is not changed
   });
 });

@@ -22,5 +22,7 @@
   "23119557": 2
  },
  "way_ratings_note": "As on live. The map has Familieløypa, Fjellsvingen and the lowest parts of Nordløypa and Midtløypa in green (very easy); live has them blue or, on the shared lowest parts, red: the harder kept. 1458556164 is not on the map and stays a guess.",
- "changes": []
+ "changes": [],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: the stub on the line of lift B is not drawn as a lift; 1458556164 and the top of 22925474 are not drawn; 22925470 is the green end of 2 and 3",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map (vassfjellet.no, VF-loypekart_20221207.jpg, read 2026-12-26); every level is the same or harder on ours. Hidden: the lift stub 1230263390. The number of the ski patrol is in src/emergency.json"
 }

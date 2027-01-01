@@ -4,11 +4,11 @@
  "trail_map": {
   "season": null,
   "year": 2025,
-  "source": "Kashimayari field map 2025 (skimap.org 41141): legend markers (green circle beginner, red square intermediate, black diamond advanced), read by hand",
-  "url": null,
+  "source": "the resort's own field map and course list",
+  "url": "https://www.kashimayari.net/snow/fields/",
   "skimap_area": "1675",
   "skimap_map": "41141",
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-27"
  },
  "feed": [],
  "ratings": {
@@ -22,12 +22,12 @@
   "source": "GSI Japan 5 m DEM (other 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-27",
   "source": "gsi"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-27",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-world-2.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

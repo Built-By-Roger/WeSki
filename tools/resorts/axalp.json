@@ -43,5 +43,9 @@
    "end": true,
    "why": "its only onward run (Chiemad) starts on the lift's line 62 m before the end wheel; read from the lines only, not from the resort's map"
   }
- }
+ },
+ "way_names": {
+  "404360051": "Horbigen"
+ },
+ "way_names_note": "the start of 6 on the resort's own piste map with its list (picture on image.jimcdn.com, shown on www.axalp.ch, read 2026-12-26)"
 }
