@@ -599,8 +599,10 @@ Which maps were read, and the count behind the list: `docs/TWO_COLOUR_CHECK_WORL
 | Revelstoke (`revelstoke-mountain`) | 3754c3d8aff3 | 1faff97013e1 | 335 m **harder** | none | 364, no change |
 | Castle Mountain (`castle-mountain`) | 9ced93ca7ffb | e16c6f16a45d | Mid-Traverse, 762 m, green → blue: **harder** (its name is red on the map, its line blue) | none | 364, no change |
 | Killington (`killington`) | 9be475fcd119 | 8187843bd942 | last 104 m of Great Bear and the 166 m loop beside Bittersweet, blue → black: **harder** | none (cut at the existing node 285) | 3120, no change |
+| Magic Mountain (`magic-mountain`) | fc3c100632b8 | 86a8f0625713 | last 212 m of Upper Wizard and first 177 m of Trick, blue-black → black: **harder** | none (cut at the existing node 12) | 180, no change |
+| Red River (`red-river`) | 47c63f7723ae | 910565c514a2 | Hollywood, 621 m, guess green → guess blue: **harder**, still marked as a guess | none | 364, no change |
 
-On the copy: 0 trips lost, no shown run lost (99); tests/resorts, tests/connections and tests/run-ends pass. Card: 73 runs and 7 lifts, as before.
+On every copy: 0 trips lost, no shown run lost; tests/resorts, tests/connections and tests/run-ends pass. Cards as before.
 
 - **Revelstoke (27-map.pdf, made 2026-11-24):** the map prints Critical Path in black at the top, blue from Greenhorn down, and black again from The Last Spike - Upper to The Last Spike - Mid. Ours had everything below Greenhorn blue. The last 335 m are black now (steepest 30 m 24.7 degrees). The cut is in the config (`split_ways`, key 20373396434) and the level in the ratings file.
 
