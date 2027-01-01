@@ -2,13 +2,13 @@
  "id": "marbachegg",
  "name": "Marbachegg",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": null,
   "source": null,
-  "url": null,
+  "url": "https://www.marbachegg.ch/de/winter/skifahren-snowbarden/pistenplan",
   "skimap_area": "3720",
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2027-01-01"
  },
  "feed": [],
  "ratings": null,

@@ -1526,12 +1526,14 @@ writes down name, colour or symbol and how sure they are; then it is compared wi
 | Royal Mountain (`royal-mountain`) | November 2025 with a typed key, own site | 26 | all agree |
 | Powder Ridge, Minnesota (`powder-ridge-minnesota`) | 2023, still the one on the own site | 13 | all agree |
 | Coffee Mill (`coffee-mill`) | two maps, own site | 12 | all agree |
+| Mitterdorf (`mitterdorf`) | March 2026 with a legend, own site | 10 | all agree; the toboggan run is hidden on the live map only (`unlisted-runs-2.md`) |
+| Marbachegg (`marbachegg`) | 2026-27, own site | 7 | H Kinderparadies is blue there, green in our file: blue now, as on the live map. The yellow B and C are written down as ski routes, as on the live map. The red piece of A stays red from the top |
 
-The last eleven are of 2026-12-30. That day the `source` texts of all live mountains with no second reading, no comparison with a list and no full check
+The eleven before the last two are of 2026-12-30, the last two of 2027-01-01. On 2026-12-30 the `source` texts of all live mountains with no second reading, no comparison with a list and no full check
 that covers them were read (1,346 live mountains, 360 texts). Most rest on a typed list, a feed or two readers. One reader by eye and nothing else, most
 green and blue runs first: the eleven above, and these, whose map we could not open: Serre Chevalier (75 runs; the full-size map lies on a closed host,
 the open copy is too small to read), Tänndalen (40), Hochkar (21), Steeplechase (15), Holiday Mountain (13), Bousquet (12): robots.txt of the place where
-the map lies refuses us or cannot be read. Not looked at yet: Mitterdorf (3 runs) and Marbachegg. The Epic resorts and the resorts whose site is closed
+the map lies refuses us or cannot be read. Mitterdorf and Marbachegg were read on 2027-01-01, the two rows above. The Epic resorts and the resorts whose site is closed
 to us also rest on one reader; they are named below or in `full-checks-*.md` as far as they were tried.
 
 Not read, because the resort's site or the place where its map lies is closed to us (2026-12-25): Kimberley (www.skikimberley.com

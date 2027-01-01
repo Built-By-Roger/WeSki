@@ -1,5 +1,5 @@
 {
- "source": "the resort's piste map with legend (March 2026) on www.mitterdorf.info, read 2026-12-24; robots.txt open",
+ "source": "the resort's piste map with legend (March 2026) on www.mitterdorf.info, read 2026-12-24 and again by a second reader 2027-01-01; robots.txt open",
  "fetched": "2026-12-24",
  "scheme": "colour",
  "runs": {
@@ -19,6 +19,6 @@
   "567195578": 1
  },
  "way_ratings_note": "396128215 is 1 and 396128216 is 2, red; 396128217 is 3, 444863980 is 3b, 567195574, 567195578 and 567195576 are 3c, 396128218 is 4, all blue; Kißlinger Hang is 5, black. All as on live.",
- "not_on_map_note": "1a, 1b, 3a, 2a and 4b (all blue) are not on our map as runs of their own.",
+ "not_on_map_note": "1a, 1b, 2a, 3a, 4a and 4b (all blue) are not on our map as runs of their own. Abfahrt beim Förderband (444872463) lies where the map draws 6, the toboggan run; the live map hides it, this file does not record that yet (an owner's yes is needed, tools/bulk/unlisted-runs-2.md).",
  "changes": []
 }
