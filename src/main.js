@@ -1095,6 +1095,13 @@ function openJoinLink() {
   const link = (globe || S.map) && takeJoinLink();
   if (link) startJoinAsk(link);
 }
+/** A link tapped while the phone app is open (ios-beta/native.js) waits until no other box is open and no mountain is loading. */
+let joinLinkWait = 0;
+function joinLinkWhenFree() {
+  clearTimeout(joinLinkWait);
+  const busy = !(globe || S.map) || S.joining || !isHidden('#modal') || $('#consent') || document.body.classList.contains('flying');
+  if (busy) joinLinkWait = setTimeout(joinLinkWhenFree, 1000); else openJoinLink();
+}
 
 async function startJoinGo(btn) {
   const kid = childCode($('#f-join').value);
@@ -1708,6 +1715,7 @@ const lockFriendsOn = () => prefs.get('lockFriends', true) !== false;
 let lockStats = null;   // the stats run through every point of the day: worked out again after 5 s at the earliest
 const booted = boot();
 booted.then(openJoinLink);
+window.SkiWithMeLinks?.onJoin(() => booted.then(joinLinkWhenFree));
 // a tapped notification in the phone apps (#1057, ios-beta/native.js), also the one that started the app
 window.SkiWithMePush?.onTap((at) => booted.then(() => S.acctReady).catch(() => {}).then(() => { if (isHidden('#modal') && !S.nav) openForecastFromAlert(at); }));
 

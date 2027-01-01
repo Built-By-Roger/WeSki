@@ -1472,4 +1472,9 @@ export default {
   3772: "Het bijhouden en het delen met de groep gaan gewoon door.",
   3773: "GPS blijft aan.",
   3774: "Kijk niet op je telefoon terwijl je beweegt. Stop op een veilige plek om de kaart te bekijken, of gebruik de gesproken route.",
+  3780: "Brons",
+  3781: "Zilver",
+  3782: "Goud",
+  3783: "Platina",
+  3784: "Diamant",
 };

@@ -2,7 +2,7 @@
 // one short notice after a day is saved. The rules are in src/badges.js; everything is worked out on the phone.
 import { t } from './i18n.js';
 import { esc } from './safetext.js';
-import { badgeState, badgesFrom, sessionSummary } from './badges.js';
+import { TIERS, badgeState, badgesFrom, sessionSummary } from './badges.js';
 
 const svg = (d) => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const ICONS = {
@@ -26,6 +26,8 @@ const NAMES = {
   season1: 'Back again', season2: 'Winter tradition', dist1: 'Marathon', dist2: 'Long haul',
 };
 
+const TIER_NAMES = { bronze: 'Bronze', silver: 'Silver', gold: 'Gold', platinum: 'Platinum', diamond: 'Diamond' };
+
 /** ctx: {sessions: src/store.js, place(id): the mountain list's entry, resortOf(s), fmtVert, fmtDist, fmtDay(day): a date as YYYY-MM-DD in words, toast(text), quiet(): not now, changed()} */
 export function createBadges(ctx) {
   let days = null, loading = null;
@@ -44,11 +46,18 @@ export function createBadges(ctx) {
     full: () => t('Five hours from your first ride to your last, between 7:00 and 17:00'),
     row: (b) => t('{0} ski days in a row', b.need), seasons: (b) => t('Ski days in {0} seasons', b.need),
   };
-  const medal = (b) => `<span class="medal${b.at === null ? '' : ' won'}">${/* safe: our own drawings above */ ICONS[b.metric]}</span>`;
+  // the medal in its tier's colour: earned with a ribbon, still to earn as an outline
+  const medal = (b) => `<span class="medal ${/* safe: a word from TIERS */ b.tier}${b.at === null ? '' : ' won'}"><i>${/* safe: our own drawings above */ ICONS[b.metric]}</i></span>`;
+  const tierName = (b) => `<span class="tier ${/* safe: a word from TIERS */ b.tier}">${t(TIER_NAMES[b.tier])}</span>`;
+  /** One medal per tier with how many of it are earned, highest first. */
+  const shelf = (list) => `<div class="card shelf">${[...TIERS].reverse().map((tier) => {
+    const all = list.filter((b) => b.tier === tier), got = all.filter((b) => b.at !== null).length;
+    return `<div>${medal({ tier, metric: 'seasons', at: got ? 0 : null })}<b>${t(TIER_NAMES[tier])}</b><span>${esc(t('{0} of {1}', got, all.length))}</span></div>`;
+  }).join('')}</div>`;
   const name = (b) => t(NAMES[b.id]);
   const row = (b) => {
     const pct = Math.floor((100 * b.have) / b.need);
-    return `<li class="badge">${medal(b)}<div class="grow"><b>${esc(name(b))}</b><div class="sub">${esc(NEEDS[b.metric](b))}</div>${b.at !== null ? `<div class="when">${esc(t('Earned on {0}', ctx.fmtDay(b.day)))}</div>`
+    return `<li class="badge">${medal(b)}<div class="grow"><b>${esc(name(b))}</b>${tierName(b)}<div class="sub">${esc(NEEDS[b.metric](b))}</div>${b.at !== null ? `<div class="when">${esc(t('Earned on {0}', ctx.fmtDay(b.day)))}</div>`
       : b.need > 1 ? `<div class="bar" aria-hidden="true"><i style="width:${Math.min(pct, 100)}%"></i></div><div class="when">${esc(t('{0} of {1}', amount(b, b.have), amount(b, b.need)))}</div>` : ''}</div></li>`;
   };
 
@@ -61,22 +70,22 @@ export function createBadges(ctx) {
     onHistory([title, html, small]) {
       const all = this.days();
       if (!all) return [title, html, small];
-      const { list, earned, next } = badgeState(all);
+      const { list, earned, next } = badgeState(all), best = [...TIERS].reverse().find((x) => list.some((b) => b.tier === x && b.at !== null));
       const sub = next && earned ? t('Next: {0}', name(next)) : t('Earned from your saved ski days');
-      return [title, `<button class="day-card" data-act="open-sheet" data-s="badges">${medal({ metric: 'seasons', at: earned ? 0 : null })}<div class="grow"><div class="t">${t('Badges')} · ${esc(t('{0} of {1}', earned, list.length))}</div><div class="s">${esc(sub)}</div></div><span class="chev" aria-hidden="true">›</span></button>${/* safe: the finished History panel from src/main.js */ html}`, small];
+      return [title, `<button class="day-card" data-act="open-sheet" data-s="badges">${medal({ tier: best || TIERS[0], metric: 'seasons', at: earned ? 0 : null })}<div class="grow"><div class="t">${t('Badges')} · ${esc(t('{0} of {1}', earned, list.length))}</div><div class="s">${esc(sub)}</div></div><span class="chev" aria-hidden="true">›</span></button>${/* safe: the finished History panel from src/main.js */ html}`, small];
     },
     sheet() {
       const all = this.days();
       if (!all) return [t('Badges'), `<p class="sub">${t('Loading…')}</p>`];
       const { list } = badgeState(all), won = list.filter((b) => b.at !== null).sort((a, b) => b.at - a.at), open = list.filter((b) => b.at === null);
-      return [t('Badges'), `${won.length ? `<div class="card"><h3>${t('Earned')}</h3><ul class="badges">${won.map(row).join('')}</ul></div>` : ''}
+      return [t('Badges'), `${shelf(list)}${won.length ? `<div class="card"><h3>${t('Earned')}</h3><ul class="badges">${won.map(row).join('')}</ul></div>` : ''}
         ${open.length ? `<div class="card"><h3>${t('Still to earn')}</h3><ul class="badges">${open.map(row).join('')}</ul></div>` : ''}
         <p class="note">${t('Worked out on this phone from your saved ski days at every mountain; nothing is sent. Simulated days do not count. Deleting a saved day takes away what it added.')}</p>`];
     },
     /** On a saved day: the badges it brought, or nothing. */
     dayCard(id) {
       const got = days ? badgesFrom(days, id) : [];
-      return got.length ? `<div class="card"><h3>${t('Badges from this day')}</h3><ul class="badges">${got.map((b) => `<li class="badge">${medal(b)}<div class="grow"><b>${esc(name(b))}</b><div class="sub">${esc(NEEDS[b.metric](b))}</div></div></li>`).join('')}</ul></div>` : '';
+      return got.length ? `<div class="card"><h3>${t('Badges from this day')}</h3><ul class="badges">${got.map((b) => `<li class="badge">${medal(b)}<div class="grow"><b>${esc(name(b))}</b>${tierName(b)}<div class="sub">${esc(NEEDS[b.metric](b))}</div></div></li>`).join('')}</ul></div>` : '';
     },
     /** A day was saved: once its own message has been read, say which badge it brought. Not while the skier moves or a
      *  new day records: the badge is on the saved day and in the list anyway. */

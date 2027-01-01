@@ -213,6 +213,9 @@ if CARD_ON:
 # Sign in with Apple (#625) needs its own entitlement, which the profile carries once the App ID has the Sign in with
 # Apple capability. The signing step keeps only the entitlements the profile carries, so a build never fails for one.
 entitlements = {"com.apple.developer.declared-age-range": True, "com.apple.developer.applesignin": ["Default"]}
+# Invite links open the app (#1089): Associated Domains, with the site that carries public/.well-known/apple-app-site-association.
+entitlements["com.apple.developer.associated-domains"] = ["applinks:" + re.search(
+    r'"routes":\s*\[\{\s*"pattern":\s*"([a-z0-9.-]+)"', Path("../wrangler.assets.jsonc").read_text()).group(1)]
 # Powder alerts as notifications (#1057): only when an owner has switched PHONE_PUSH on (ios-beta/prepare.mjs).
 PUSH = os.environ.get("PHONE_PUSH") == "on"
 if PUSH:

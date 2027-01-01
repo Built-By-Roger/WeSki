@@ -1374,8 +1374,18 @@ html.tablet #layers, html.tablet #layer-panel { left: calc(var(--side) + 12px); 
 .badges { list-style: none; margin: 0; padding: 0; }
 .badge { display: flex; align-items: center; gap: 12px; padding: 10px 0; } .badge + .badge { border-top: 1px solid var(--edge); }
 .badge .grow { flex: 1; min-width: 0; overflow-wrap: anywhere; } .badge b { font-size: 16px; } .badge .sub { margin: 1px 0 0; font-size: 14px; } .badge .when { margin-top: 3px; font-size: 13px; color: var(--cap); }
-.medal { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; color: var(--muted); border: 1.5px dashed var(--edge2); }
-.medal.won { color: var(--teal-ink); background: linear-gradient(160deg, var(--teal), var(--teal2)); border: 0; box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .28); }
+.medal { --m1: #e9ab78; --m2: #a5602f; --m3: #6b3413; --r: #b4532a; flex: none; position: relative; width: 48px; height: 48px; display: grid; place-items: center; color: var(--m1); }
+.medal.silver { --m1: #f2f6fa; --m2: #9fadbb; --m3: #2b3947; --r: #5f7488; } .medal.gold { --m1: #ffe48a; --m2: #dd9a17; --m3: #5a3700; --r: #c03434; }
+.medal.platinum { --m1: #a5f5e6; --m2: #1fa894; --m3: #013a33; --r: #15796c; } .medal.diamond { --m1: #c9d8ff; --m2: #6c5cf0; --m3: #160d5c; --r: #4636c4; }
+.medal i { position: relative; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1.5px dashed; opacity: .6; }
+.medal.won { height: 58px; align-items: start; color: var(--m3); }
+.medal.won i { opacity: 1; border: 2px solid var(--m1); background: radial-gradient(circle at 32% 24%, #fff 0, var(--m1) 22%, var(--m2) 82%); box-shadow: inset 0 0 0 3px var(--m2), inset 0 0 0 4px rgba(255, 255, 255, .45), 0 2px 5px rgba(0, 0, 0, .35); }
+.medal.won::before { content: ''; position: absolute; left: 11px; top: 32px; width: 26px; height: 26px; background: linear-gradient(90deg, var(--r) 0 42%, rgba(255, 255, 255, .85) 42% 58%, var(--r) 58%); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%); }
+.tier { --c: #e0a06e; display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--c); border: 1px solid; vertical-align: 1px; }
+.tier.silver { --c: #c5d0db; } .tier.gold { --c: #f5c451; } .tier.platinum { --c: #5fe0cb; } .tier.diamond { --c: #a9b4ff; }
+[data-theme="light"] .tier { --c: #8f4a1c; } [data-theme="light"] .tier.silver { --c: #4b5b6b; } [data-theme="light"] .tier.gold { --c: #7d5600; } [data-theme="light"] .tier.platinum { --c: #0b6a5d; } [data-theme="light"] .tier.diamond { --c: #4636c4; }
+[data-theme="light"] .medal:not(.won) { color: var(--r); } [data-theme="light"] .medal.gold:not(.won) { color: #946300; } [data-theme="light"] .medal.won i { border-color: var(--m2); }
+.shelf { display: flex; justify-content: space-between; gap: 4px; text-align: center; } .shelf > div { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; font-size: 12px; color: var(--cap); overflow-wrap: anywhere; } .shelf .medal { height: 58px; } .shelf b { margin-top: 4px; font-size: 12.5px; color: var(--ink); }
 .badge .bar { height: 6px; margin-top: 7px; border-radius: 3px; background: var(--edge); overflow: hidden; } .badge .bar i { display: block; height: 100%; border-radius: 3px; background: var(--teal); }
 .cmp { table-layout: fixed; width: 100%; margin: 10px 0 4px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .cmp th, .cmp td { padding: 9px 4px; text-align: right; font-size: 15px; } .cmp th:first-child { padding-left: 0; text-align: left; overflow-wrap: anywhere; }

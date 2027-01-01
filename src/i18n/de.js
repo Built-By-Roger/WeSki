@@ -1472,4 +1472,9 @@ export default {
   3772: "Aufzeichnung und Standortfreigabe in der Gruppe laufen weiter.",
   3773: "GPS bleibt an.",
   3774: "Schau nicht aufs Telefon, während du fährst. Halte an einer sicheren Stelle an, um auf die Karte zu sehen, oder nutze die gesprochene Wegführung.",
+  3780: "Bronze",
+  3781: "Silber",
+  3782: "Gold",
+  3783: "Platin",
+  3784: "Diamant",
 };

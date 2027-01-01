@@ -1472,4 +1472,9 @@ export default {
   3772: "O registro e o compartilhamento com o grupo continuam funcionando.",
   3773: "O GPS continua ligado.",
   3774: "Não olhe o telefone enquanto se move. Pare em um lugar seguro para ver o mapa, ou use as rotas faladas.",
+  3780: "Bronze",
+  3781: "Prata",
+  3782: "Ouro",
+  3783: "Platina",
+  3784: "Diamante",
 };

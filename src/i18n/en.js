@@ -1982,4 +1982,9 @@ export default {
   3772: "Tracking and group sharing keep going.",
   3773: "GPS stays on.",
   3774: "Do not look at your phone while moving. Stop in a safe place to check the map, or use spoken directions.",
+  3780: "Bronze",
+  3781: "Silver",
+  3782: "Gold",
+  3783: "Platinum",
+  3784: "Diamond",
 };

@@ -1472,4 +1472,9 @@ export default {
   3772: "Il tracciamento e la condivisione con il gruppo continuano.",
   3773: "Il GPS resta attivo.",
   3774: "Non guardare il telefono mentre ti muovi. Fermati in un posto sicuro per guardare la mappa, oppure usa le indicazioni vocali.",
+  3780: "Bronzo",
+  3781: "Argento",
+  3782: "Oro",
+  3783: "Platino",
+  3784: "Diamante",
 };

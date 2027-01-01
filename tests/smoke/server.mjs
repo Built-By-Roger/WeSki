@@ -449,11 +449,25 @@ try {
   const benSees = await ben.evaluate(() => globalThis.window.skiwithme.group?.state?.members.map((m) => m.name));
   if (benSees.includes('Sparrow') || (await ben.locator('#sheet').innerText()).includes('Sparrow')) throw new Error(`Ben can see the child (${benSees.join(', ')})`);
   // a link to another group cannot take the child's phone out of the parent's group
+  await kid.addInitScript(() => { globalThis.window.SkiWithMeLinks = { onJoin(cb) { globalThis.linkTapped = cb; } }; });   // as in the phone apps
   await kid.goto(`${ORIGIN}/join#ABCDEF`);
   await until(kid, 'the child\'s phone to refuse the link', () => /cannot join another group from a link/.test(globalThis.document.querySelector('#modal:not(.hidden)')?.textContent));
   if (await kid.locator('#modal [data-act="start-join-go"]').count()) throw new Error("the child's phone offers to join another group");
   await kid.locator('#modal [data-act="modal-cancel"]').click();
   await until(kid, 'the child to be back in the parent\'s group', (code) => globalThis.window.skiwithme?.group?.code === code && !!globalThis.window.skiwithme?.group.state?.kid, famCode);
+  // the same in the phone app while it is open (#1089): ios-beta/native.js keeps the code and calls back. A second link
+  // waits until the first box is closed.
+  const refusal = (n) => until(kid, `the child's app to refuse link ${n}`, () => /cannot join another group from a link/.test(globalThis.document.querySelector('#modal:not(.hidden)')?.textContent));
+  const tapLink = () => kid.evaluate(() => { globalThis.sessionStorage.setItem('weski:joinlink', 'ABCDEF'); globalThis.linkTapped(); });
+  await tapLink();
+  await refusal(1);
+  await tapLink();
+  await kid.waitForTimeout(1500);
+  if (!(await kid.evaluate(() => globalThis.sessionStorage.getItem('weski:joinlink')))) throw new Error('a second link did not wait for the open box');
+  await kid.locator('#modal [data-act="modal-cancel"]').click();
+  await refusal(2);
+  await kid.locator('#modal [data-act="modal-cancel"]').click();
+  if (await kid.evaluate(() => globalThis.window.skiwithme.group?.code) !== famCode) throw new Error("a link in the app took the child out of the parent's group");
   // Anna removes the child, which deletes it at once
   await anna.locator('#sheet [data-act="kid-remove"]').click();
   await until(kid, 'the child to be out of the group', () => !globalThis.window.skiwithme.group);
