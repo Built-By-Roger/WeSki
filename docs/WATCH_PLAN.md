@@ -53,7 +53,9 @@ one of two places, never both on purpose:
   one permission for all of SkiWithMe's notifications, powder alerts too. Refused, directions work as before and only the watch
   app taps.
 
-**Limits.** Silent or Focus settings, or notifications switched off for SkiWithMe in the iPhone's Watch app, can stop the tap.
+**Limits.** The iPhone has to be locked: put away with SkiWithMe still open and the screen on, it makes no notification (the
+app says so once when directions start, and in More). Locked, directions go on, as background location stays on.
+Silent or Focus settings, or notifications switched off for SkiWithMe in the iPhone's Watch app, can stop the tap.
 With the iPhone in use in another app, or the watch off the wrist, the turn shows on the iPhone. If the watch app plays the
 tap but its answer is lost, the notification still comes; the watch app silences it while it is in front. A watch app older
 than the phone app may tap twice while it is open. **Not tried on a real iPhone or Apple Watch:** whether the tap is felt,

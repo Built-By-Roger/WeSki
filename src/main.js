@@ -2342,9 +2342,9 @@ function liftNote(s) {
 
 async function startNav(target) {
   if (!(await needRouter())) return;
-  S.nav = { target, route: null, problem: null, lastCalc: 0, key: '', fresh: true };
+  S.nav = { target, route: null, problem: null, lastCalc: 0, key: '', fresh: true, first: true };
   S.map.setNavPin(target.type === 'pin' && Number.isFinite(target.x) ? target : null);
-  guide.reset(); turnCues.reset();
+  guide.reset(); turnCues.reset(); window.SkiWithMeWatch?.endTaps();
   ensureLocation(); wakeLock();
   closeSheet();
   recalcNav(true);
@@ -2490,11 +2490,21 @@ function speakNav() {
       S.lastCue = cue.id;
       window.SkiWithMeWatch.tap(cue, cueLine(cue.kind, nav, spokenDist));
       setTimeout(() => pushWatch(true), 0);
-      // a route was found with the phone in hand: the moment to ask, once ever, for what carries the taps
-      if (cue.kind === 'start' && document.visibilityState === 'visible' && !S.mlock?.locked) window.SkiWithMeWatch.askTaps(() => toast(t('Allow notifications so your Apple Watch taps your wrist before each turn.'), 9000));
+      if (nav.first && cue.kind === 'start') watchTapHelp();
     }
   }
-  nav.fresh = false; nav.rerouted = false;
+  nav.fresh = false; nav.rerouted = false; nav.first = false;
+}
+
+/** New directions with the phone in hand (never a reroute, or the voice switched on): ask, once ever, for the notifications that
+ *  carry the taps, and say once that the phone has to be locked, as they stay away while the app is in front. */
+async function watchTapHelp() {
+  const calm = () => document.visibilityState === 'visible' && !S.mlock?.locked;
+  if (!calm()) return;
+  const state = await window.SkiWithMeWatch.askTaps(() => toast(t('Allow notifications so your Apple Watch taps your wrist before each turn.'), 9000));
+  if (state !== 'granted' || !S.nav || !calm() || prefs.get('watchLockTip', false)) return;
+  prefs.set('watchLockTip', true);
+  toast(t('Lock your iPhone before you put it away, so your Apple Watch can tap your wrist.'), 9000);
 }
 
 function setVoice(on) {
@@ -3309,7 +3319,7 @@ function sheetMore() {
     <div class="card"><button class="row-link" data-act="open-sheet" data-s="pass">${ICON.ticket}<div class="grow">SkiWithMe Pass<small>${acct.config().paywall ? (me?.signedIn ? esc(passStatus(me)) : 'Sign in, plans and prices') : 'Free during the preview · plans and prices'}</small></div><span class="chev">›</span></button></div>
     <div class="card"><button class="row-link" data-act="open-sheet" data-s="routeprefs">${ICON.route}<div class="grow">Route preferences<small>Hardest trail: ${esc(levelName(S.resort, S.maxDiff))} · Uphill: ${esc(TOLERANCE[S.uphill].label)}</small></div><span class="chev">›</span></button></div>
     <div class="card"><div class="rowf"><div class="grow"><h4>Spoken directions${voiceBadge()}</h4><div class="sub">Turn-by-turn voice through the speaker or headphones, timed ahead of each turn for your speed.</div></div><label class="switch"><input type="checkbox" id="f-voice" ${voiceOn() ? 'checked' : ''} /><i></i></label></div>
-      <div class="rowf sub" style="margin-top:10px;gap:12px">${ICON.phone}<span>${POCKET ? 'Keep screen on for directions • Use Pocket mode while riding.' : 'Keep the screen on for directions.'}</span></div></div>
+      <div class="rowf sub" style="margin-top:10px;gap:12px">${ICON.phone}<span>${POCKET ? 'Keep screen on for directions • Use Pocket mode while riding.' : window.SkiWithMeWatch?.active ? 'Lock your iPhone before you put it away, so your Apple Watch can tap your wrist.' : 'Keep the screen on for directions.'}</span></div></div>
     <div class="card"><div class="rowf"><div class="grow"><h4>Closures</h4><div class="sub">${n.length ? `${n.length} marked closed: ${esc(n.slice(0, 4).join(', '))}${n.length > 4 ? '…' : ''}` : 'Avoid trails and lifts you mark closed.'}</div></div><button class="btn sm" data-act="open-closures">Edit</button></div>${S.group ? '<p class="note">Closures are shared with your group.</p>' : ''}</div>
     <div class="card"><button class="row-link" data-act="open-sheet" data-s="livestatus">${ICON.info}<div class="grow">Lift &amp; run status<small>${esc(liveSummary())}</small></div><span class="chev">›</span></button></div>
     <div class="card"><h4>Offline map</h4>${offlineBlock(S.place.id, S.place.name)}</div>

@@ -240,12 +240,12 @@ describe('watch link: asking for a wrist tap', () => {
   });
   it('asks for notifications only when the phone never asked, and says why first', async () => {
     const p = plugin(), order = [];
-    p.tapPermission.mockImplementation(async ({ ask }) => { order.push(ask); return { state: 'prompt' }; });
-    await (await started(p)).askTaps(() => order.push('why'));
+    p.tapPermission.mockImplementation(async ({ ask }) => { order.push(ask); return { state: ask ? 'granted' : 'prompt' }; });
+    expect(await (await started(p)).askTaps(() => order.push('why'))).toBe('granted');
     expect(order).toEqual([false, 'why', true]);
     for (const state of ['granted', 'denied']) {
       const q = plugin(true, state), explain = vi.fn();
-      await (await started(q)).askTaps(explain);
+      expect(await (await started(q)).askTaps(explain)).toBe(state);
       expect(q.tapPermission.mock.calls).toEqual([[{ ask: false }]]);
       expect(explain).not.toHaveBeenCalled();
     }
