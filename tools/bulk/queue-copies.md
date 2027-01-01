@@ -256,6 +256,39 @@ On every copy, with both kinds of directions: 0 trips lost, 0 more than 5 minute
 
 **Not checked:** the pages with the ride times were not opened again, they were read on 2026-12-30. Nothing was tried on a real phone.
 
+## The photo rows of Europe (2027-01-01)
+
+Rows in France and Austria that asked for a look at the aerial photo, looked at on the photos of the IGN (data.geopf.fr) and basemap.at, one tile at a time.
+
+| Mountain | Live before | Copy | Row | New node on a run | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- | --- |
+| Golm (`golm`) | 7ecd6931d670 | cead7f3ece1b (`-chk`) | 1878 | none | 612: 9 with less above the level, none with more, none over 5 minutes longer |
+| Galtür (`galtur`) | aec83379cd36 | afe6b867a322 (`-chk`) | 1880 in part | none | 612, nothing changed |
+
+On both: 0 trips lost, no shown run lost; tests/resorts, tests/connections and tests/run-ends pass.
+
+- **Golm:** the practice drag lift Innerbach stands on its masts now, up to 22 m from where it was.
+- **Galtür:** the new Kopsseebahn takes 4.2 minutes instead of 7.5, the Breitspitzbahn 5 instead of 6, as the resort's own lift page says (https://www.galtuer.com/de/winter/skigebiet-silvapark/geoeffnete-anlagen?type=lift, read 2027-01-01 at 15:08 UTC).
+- **No change after the photo:** rows 1185, 1186, 1206, 1380, 1386, 1449, 1505, 1861, 1868 (b) and 1875. What each photo shows is in its row; the rows now say what they still need, a new extract or the resort's word.
+- **Still "photo" in Austria and France:** Saalbach, Galtür, Glungezer and Sainte-Foy wait for a photo newer than the lift or link, SkiWelt for one without the shade.
+- Golm and Galtür are live since 2027-01-01.
+
+## Easy runs that begin on a harder one: the search, and the first two maps (2027-01-01)
+
+On some maps our line gives the first metres of an easy run to the harder run beside it, so directions never send an easy skier down it. `tools/harder_way_in.py` lists such places; what has to be true before one is changed is in "An easy run that begins on a harder one" in `docs/TRAIL_RATINGS.md`.
+
+| Mountain | Live before | Copy | Rows | New node on a run | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- | --- |
+| Brandnertal (`brandnertal-brand-burserberg`) | 4cc97bb386e0 | 224cbda6330f (`-chk`) | 273 | none | 1,104: 48 with less above the level, none with more, none over 5 minutes longer |
+| Park Snow Donovaly (`park-snow-donovaly`) | 6309e889026c | ed6b8f2bc4cc (`-chk`, live since 2027-01-01) | 1190 in part | none | 3,784, nothing changed |
+
+On both: 0 trips lost, no shown run lost; tests/resorts, tests/connections and tests/run-ends pass.
+
+- **Brandnertal:** the first 210 m of run 8 (30584477) are blue, as on the resort's leaflet for 2026/27 and in its winter report. They were red. **Merge first, then push.**
+- **Donovaly:** run numbers only, as on the resort's own winter map. No level changed.
+
+**Not checked:** nothing was tried on a real phone.
+
 ## The copy list, outside Europe, groups 8 and 9 (2027-01-01)
 
 | Mountain | Live before | Copy | Rows | Trips, both kinds of directions |
