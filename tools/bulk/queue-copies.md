@@ -568,6 +568,28 @@ On the copy: 0 trips lost, no shown run lost; tests/resorts, tests/connections a
 - **Cerro Catedral:** no map on the two pages opened, and the levels of its snow report come from an outside service. Nothing could be compared.
 - **Hemu:** no official page found (earlier check).
 
+## Easy runs that begin on a harder one, outside Europe, group 11 (2027-01-01)
+
+| Mountain | Live before | Copy | Place | New node on a run | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- | --- |
+| Sunrise Park (`sunrise-park`) | 069d178d295f | 6acb40075385 | one, stays; 963 m **harder** | 137 on Lupe's Rainbow and 138 on Lonestar, where they are cut | 364, no change |
+| Timberline Lodge (`timberline-lodge`) | 4616e5d4a859 | f0b77d9b9d2b | 466 m green now; the places lower down stay | none | 1,104: 112 with less ground above the level, none with more, 6 over 5 minutes longer |
+| Deer Mountain (`deer-mountain-village`) | 87493fc79464 | none | one, stays | | |
+| Mount Ashland (`mount-ashland`) | cdc39066b557 | none | two, stay | | |
+| Belleayre (`belleayre-mountain-center`) | 6b00d45a76e4 | none | two, stay | | |
+
+On both copies: 0 trips lost, no shown run lost; tests/resorts, tests/connections and tests/run-ends pass. Card: Sunrise Park 51 runs (was 50: Lower Lupe's Rainbow has its own name now), Timberline 51, as before.
+
+- **Sunrise Park (map 2024-25 and the snow report), harder:** the map draws Lupe's Rainbow green only down to Shorty and black below, and the list has Lower Lupe's Rainbow as a black diamond. Ours was green to the end. The lower 459 m are black now (steepest 30 m 25.6 degrees). Shorty is not on our map: the cut is about 50 m above the bend at which the map has it.
+  The map also draws a piece of Lonestar blue, with the green Easy Out round it. Ours was green all the way. 504 m are blue now (steepest 30 m 18.8 degrees), from the join of Phoenician to where the steep ground ends. Easy Out is not on our map (row 948), so Lonestar has no green way past the blue piece here; Denny's Way and Sunset Meadow are the green way down from that side.
+  El Khorn stays: the map has Lupe's Rainbow begin beside Wikieup, not on Elk Horn, so our fork is not the map's.
+- **Timberline Lodge (map PDF of September 2025 and the conditions page), easier:** the map draws Main Run Pucci green from the top of the Pucci lift to West Leg Road and blue below, and the list has Main Run Pucci-Upper green and -Lower blue; a second AI reader saw the same. Steepest 30 m 15.3 degrees. A green skier gets from the top of Pucci to its foot on green runs now.
+  The six longer trips are all for green skiers and avoid a walk or the blue run: from the foot of Magic Mile to the foot of Jeff Flood 14 to 19 minutes (112 m of blue and 78 m on foot before, none now); from the Magic carpet to Magic Mile 4 to 10, to Palmer 13 to 19 and, three times, to the FTC Handle Tow 6 more (57 m less on foot each).
+  The lower part of Main Run Pucci and Brother Beau are blue on the map and the list, so the green Waterline and Walt's Baby still begin below blue ones.
+- **Deer Mountain (map of May 2023):** Chute is black to its end, where the blue Milk Way begins. Every level agrees with ours.
+- **Mount Ashland (map of 2024 and the mountain report):** Circe is black to its end, and the two boundary lines that leave it are not on the map. Every level agrees with ours or is the harder of the two sources.
+- **Belleayre:** the site refuses us. Nothing could be compared.
+
 ## Eight European mountains from the open rows (2027-01-01)
 
 | Mountain | Live before | Copy | Rows | New node on a run | Trips, both kinds of directions |

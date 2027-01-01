@@ -499,4 +499,6 @@ Closed: media.whakapapa.com (robots.txt answers 403), so Whakapapa's map PDF.
 
 Group 10, open: Cranmore (cranmore.com, map picture there), La Parva (laparva.cl, map picture there), Tenney Mountain (skitenney.com, map picture there), Cerro Catedral's pages (catedralaltapatagonia.com). Hemu: no official page found.
 
+Group 11, open: Timberline Lodge (timberlinelodge.com, map PDF there; the www address sends on to it), Deer Mountain (deermountainvillage.com, map picture there), Sunrise Park (sunrise.ski, map picture there), Mount Ashland (www.mtashland.com, map picture there). Closed: Belleayre (belleayre.com and www answer 403 for robots.txt).
+
 **The stricter reading (2027-01-01).** A STOP from either tool is a stop: first `robots.mjs`, then `fetch_allowed.mjs`. A robots.txt that names Claude or Anthropic closes the site to us, also when the group closes only a few paths, so White Pine, Sky Tavern and Waterville Valley are closed. The one exception is a file that names us to allow us (Poley Mountain): open, and `fetch_allowed.mjs` decides page by page. The 71 other addresses used or tried in this work that day were checked with `robots.mjs`: none names us. Addresses that had refused (403, 429, bot check) were not asked again.
