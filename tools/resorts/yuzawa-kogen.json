@@ -34,6 +34,30 @@
   "web": "https://www.yuzawakogen.com/"
  },
  "way_pts": {
+  "504419763": {
+   "pts": [
+    [138.800907, 36.941004],
+    [138.800892, 36.94109],
+    [138.800877, 36.941175],
+    [138.800864, 36.941262],
+    [138.800849, 36.941347],
+    [138.800932, 36.941365],
+    [138.801015, 36.941382],
+    [138.801099, 36.9414],
+    [138.801182, 36.941418],
+    [138.801263, 36.94147],
+    [138.801344, 36.941523],
+    [138.801425, 36.941576],
+    [138.801505, 36.941628],
+    [138.801587, 36.941681],
+    [138.801667, 36.941733],
+    [138.801748, 36.941785],
+    [138.801829, 36.941838],
+    [138.80191, 36.94189]
+   ],
+   "len": 153,
+   "why": "Only the middle piece, between the two runs it joins: above it led from the closed Nunoba lift, below it ended nowhere (2027-01-01)"
+  },
   "504419760": {
    "pts": [
     [138.790697, 36.938236],
@@ -68,6 +92,8 @@
  ],
  "two_way_lifts_note": "yuzawakogen.com/faq: in winter the last ropeway down is at 17:00 (冬季の下り最終17:00); read 2026-12-24",
  "drop_ways": {
+  "404929201": "布場ロマンスリフト: not on the resort's course map of December 2026 nor in its lift list (www.yuzawakogen.com); the Nunoba slope closed in March 2019 (tabiris.com/archives/nunoba/), read 2027-01-01",
+  "504419764": "the Nunoba slope, closed in March 2019 (tabiris.com/archives/nunoba/); not on the resort's course map, read 2027-01-01",
   "504457840": "Landau, the ropeway to GALA Yuzawa: closed for the winter 2026-27 (GALA Yuzawa's notice of 2026-09-15, gala.co.jp, read 2026-12-23; a shuttle bus runs instead). Remove this entry when it runs again",
   "1238347536": "not on the resort's course map and not in its written list of lifts (www.yuzawakogen.com, both read 24 Dec 2026)"
  }

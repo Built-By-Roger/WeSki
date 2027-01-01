@@ -38,5 +38,9 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "drop_ways": {
+  "92623919": "第3ペアリフト: not on the resort's own lift list nor on its live map of 2026-27, which have lifts 1, 2, 4, 5, 6 and the gondola (www.fujimipanorama.com/snow/course/, read 2027-01-01)",
+  "454065636": "not on the resort's course list; its only way up was lift 3, which is gone (read 2027-01-01)"
  }
 }

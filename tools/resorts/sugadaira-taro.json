@@ -109,5 +109,8 @@
    "aerialway:occupancy": "3"
   }
  },
- "way_tags_note": "seats: the lift names in the resort's list (クワッド 4, トリプル 3)"
+ "way_tags_note": "seats: the lift names in the resort's list (クワッド 4, トリプル 3)",
+ "drop_ways": {
+  "610873290": "ステージ2: not in the resort's lift list of 2026-27, which leaves out its number 8 (sugadaira-snowresort.com/condition/), and the resort's article of 24 November 2026 counts 18 lifts, as that list has (sugadaira-snowresort.com/article/1550/), read 2027-01-01. The course map it still links is a drawing of 2018"
+ }
 }
