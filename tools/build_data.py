@@ -36,6 +36,7 @@ import not_places
 import official_ratings
 import rail_lifts
 import ski_joins
+import walk_up
 from lift_tags import in_config, lift_seats, ride_times, summer_ride, winter_oneway   # #662, #816
 from run_names import dkey as _dkey
 
@@ -1290,6 +1291,9 @@ def main():
         "isolated": [L["id"] for L in lift_out if in_config(cfg, "isolated_lifts", L["osm"], L["name"])],
         "graph": {"nodes": [[round(p[0], 1), round(p[1], 1), round(elev(*p), 1)] for p in G.pts], "edges": edges},
     }
+    # the part of a run that is climbed on foot is a walk in the directions ("walk_up")
+    for way, far, up in walk_up.apply(out, cfg.get("walk_up", {}), elev):
+        print(f"walk_up: {far:.0f} m of run {way} are a walk, {up:.0f} m up")
     with open(f"{out_dir}/resort.json", "w") as f:
         json.dump(out, f, separators=(",", ":"))
     if loops:
