@@ -46,11 +46,14 @@
  "terrain_shares": {
   "30m": 100.0
  },
+ "way_names": {
+  "322899859": "The Jungle"
+ },
  "isolated_lifts": [
-  "Baby 2000"
+  "The Jungle"
  ],
  "isolated_notes": {
-  "Baby 2000": "rule: not joined to the rest of the lifts on the map"
+  "The Jungle": "rule: not joined to the rest of the lifts on the map"
  },
  "way_pts": {
   "32488626": {

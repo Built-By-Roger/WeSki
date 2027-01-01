@@ -151,6 +151,47 @@ On every copy: 0 trips lost, 0 on harder ground, 0 more than 5 minutes longer, n
 - **Andermatt-Sedrun:** three made-up joins at up to 53 degrees from the top of the hidden Militärbahn Oberalp are out. Directions never told them.
 - **Revelstoke:** Critical Path is black down to the first crossing with Greenhorn (574 m) and blue below (1,393 m), as on the resort's winter map 2026-27, read again today. A second AI reader who had only the picture read the same, and the resort's list has the run blue.
 - **Lost Trail:** "Bill's Run" is now called Bill's Bluff, as on the resort's map.
-- **Whitewater (row 652), not done:** the gentle way to Trash Traverse and Faceplant is 250 m, over our limit of 200 m. The resort's two addresses send on to each other, so its map could not be opened.
+- **Whitewater (row 652), not done:** the gentle way to Trash Traverse and Faceplant is 250 m, over our limit of 200 m, and goes through about 150 m of closed forest. The join stays as it is. The resort's two addresses send on to each other, so its map could not be opened.
 
 **Not checked:** the maps of Stevens Pass, White Pass, Andermatt-Sedrun and Lost Trail were not opened again. Nothing was tried on a real phone.
+
+## The copy list from the top, group 4 (2027-01-01)
+
+| Mountain | Live before | Copy | Rows | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- |
+| Riserva Bianca (`riserva-bianca`) | 3706fffae68a | 52820b1402dd | 31, 32 | 2,520, 54 with less hard ground |
+| Greek Peak (`greek-peak-mountain`) | 2e9840c20764 | bbaaf5712dc3 | 293 | 612, nothing changed |
+| Schönried - Saanenmöser - Zweisimmen - St. Stephan (`schonried-saanenmoser-zweisimmen-st-step`) | 0d39d9e496ba | f1fae664b150 | 660 | 1,984, nothing changed |
+| Bormio (`bormio`) | b8b83feefe9a | dca90e8c1839 | 439, the name | 1,104, nothing changed |
+
+On every copy: 0 trips lost, 0 on harder ground, 0 more than 5 minutes longer, no run lost; tests/resorts, tests/connections and tests/run-ends pass.
+
+- **Riserva Bianca:** the resort's map 2026-27 and the typed list on it (riservabianca.it, read again today) split two runs:
+  - Gegia (7 Maneggio): "7 alta" red, "7 bassa" blue. The list: Maneggio alta red, Maneggio bassa blue. Blue from 250 m down; its steepest 30 m is 14 degrees.
+  - Vallone dei Pastori (30A): "30A alta" black, "30A bassa" red. The list prints a black and a red dot. Red from 400 m down; its steepest 30 m is 22 degrees.
+  - Both places were read on 2026-12-23 by two AI readers, the second with only the picture.
+- **Greek Peak:** Keres ends where it meets Thanatos (28 m shorter).
+- **Schönried:** a made-up join of 102 m, 27 degrees, 19 m up, beside the bridge at Oeschseite is out. Directions never told it.
+- **Bormio:** the drag lift "Baby 2000" is now called The Jungle, as number 11 on the resort's map and lift list (bormioski.eu, read today; the map file is of November 2025). The snowpark of that name is still missing.
+
+**Not checked:** the maps of Greek Peak and Schönried were not opened again. Nothing was tried on a real phone.
+
+## The copy list from the top, group 5 (2027-01-01)
+
+| Mountain | Live before | Copy | Rows | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- |
+| Mad River Glen (`mad-river-glen`) | ea61883498b7 | e780f17feff1 | 38 | 180, nothing changed |
+| Coronet Peak (`coronet-peak`) | f376bca5cc63 | e6c9a212b0a9 | 152 | 480, nothing changed |
+| Disentis (`bergbahnen-disentis`) | f0008f4e2eed | c65fccb0a78c | 214, the spelling | 1,104, nothing changed |
+| Ishiuchi Maruyama (`ishiuchi-maruyama`) | 4b030a39b00f | 423c5b925294 | 228 | 1,300, nothing changed |
+
+On every copy: 0 trips lost, 0 on harder ground, 0 more than 5 minutes longer, no run lost; tests/resorts, tests/connections and tests/run-ends pass.
+
+- **Mad River Glen:** the first 150 m of Snail, down to just above the Birdland Chair, are green, as on the resort's map 2026-27 (read on 2026-12-23 by two AI readers, the second without names or levels; not opened again today). Steepest 30 m: 12 degrees.
+- **Coronet Peak:** Express Way, Million Dollar and Lunch Rocks, as the resort writes them.
+- **Disentis:** "Plauca Lai Alv: La Nera" is now Plaunca Lai Alv: La Nera. The two lines now share one name, so the card says 29 runs instead of 30. The known doubled pair is in the connection test's list under the new name too.
+- **Ishiuchi Maruyama:** an unnamed second drawing (507 m) of the lower part of メルヘンコース is hidden.
+
+**Not done:** drag lifts at Sudelfeld (747), La Bresse (752) and Heuberg (756) wait for a resort's map that shows where skiers let go. Kals (58) is closed: nothing shows that the 42 m are blue.
+
+**Not checked:** no resort map was opened again for this group. Nothing was tried on a real phone.
