@@ -319,6 +319,24 @@ On every copy: 0 trips lost, no run lost, and 0 trips on harder ground but one; 
 
 **Not checked:** nothing was tried on a real phone.
 
+## Rows that waited for the resort, outside Europe, group 3 (2027-01-01)
+
+| Mountain | Live before | Copy | Rows | New node on a run | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- | --- |
+| Whiteface (`whiteface`) | a43cdee6b32c | 70f38f7e7181 | 650 | none | 924, nothing changed |
+| The Remarkables (`the-remarkables`) | 493a7e1476f7 | 915344ec3549 | 1067 in part | none | 364, nothing changed |
+| Mount Hutt (`mount-hutt`) | 569b7f6e71db | 3115c54ff0ec | 1068 in part | none | 180: 6 with less hard ground today, 0 with v.1.3.0 |
+| Las Leñas (`las-lenas`) | 9215e1114f87 | e597049eebe2 | 1072 in part | none | 1300: 13 with less hard ground today, 0 with v.1.3.0 |
+| White Pine (`white-pine`) | 41260bc3f1ea | 70c9dbb100c7 | 1009 in part | none | 60, nothing changed |
+
+On every copy, with both kinds of directions: 0 trips lost, 0 on harder ground, 0 more than 5 minutes longer, no run lost; tests/resorts, tests/connections and tests/run-ends pass.
+
+- **Whiteface, The Remarkables, Mount Hutt, Las Leñas:** nine made-up links go round on the ground instead of straight over it, at most 18 degrees instead of up to 30. Where they run rests on our terrain only.
+- **White Pine:** Lower Freemont and Upper Freemont, as the resort spells them.
+- Rows 1005, 1006, 1007 and 1013 only wait for new map data: their word is "extract" now.
+
+**Not checked:** no resort page was opened for this group; the sites of The Remarkables and Mount Hutt are closed to us. Nothing was tried on a real phone.
+
 ## Eight European mountains from the open rows (2027-01-01)
 
 | Mountain | Live before | Copy | Rows | New node on a run | Trips, both kinds of directions |

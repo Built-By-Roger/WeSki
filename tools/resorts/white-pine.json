@@ -29,5 +29,10 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
- }
+ },
+ "way_names": {
+  "353299079": "Lower Freemont",
+  "353299088": "Upper Freemont"
+ },
+ "way_names_note": "Lower and Upper Freemont: the resort's spelling on its trail map, read 2026-12-26; OpenStreetMap has Fremont and Upper Fremont"
 }
