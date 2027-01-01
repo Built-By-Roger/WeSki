@@ -75,6 +75,7 @@
  "two_way_lifts": ["504529069", "504529068", "504529067"],
  "two_way_lifts_note": "the same map marks A-1 Sunrise Express, A-3 Tirol (already two-way), B-1 and B-2 Kanko Express with an asterisk: lifts that can be ridden down",
  "drop_ways": {
+  "1364262559": "drawn a second time: the lower part of メルヘンコース (226377952)",
   "592152120": "a chair by the ski jump, joined to no run; it is in neither the resort's lift table, https://ishiuchi.or.jp/winter/ski/lift-course/ (read 2026-12-25), nor on its 2025-26 course map (a second reader, asked which lifts are drawn there, found none by the ski jump)"
  },
  "skip_pois": ["新潟みらい建設(株)石内アスファルトプラント"],
