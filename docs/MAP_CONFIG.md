@@ -101,6 +101,13 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
   **A new walk or hike to a run needs a resort source** (its map, its page or the name of a gate, with the date); our terrain
   alone is not enough, because it does not show whether the slope beside the way is safe or open (2026-12-28). Short joins
   where two drawn lines simply end beside each other stay allowed.
+- Config `walk_up`, `{"<way>": [[lon, lat], [lon, lat]]}`, names the part of a run that is climbed on foot, from where the climb
+  starts to where it ends, in the order the run is skied (Cannon's The Saddle). The directions count a drawn run as skiing and
+  never its climb, so without this they lead people up a hill without a word. The run stays drawn whole; that part becomes a plain
+  walk (`k: "w"`, both ways), which every released version of the app counts with its climb. Put the resort's own words, page and date in
+  `walk_up_note`. On a built map: `python3 tools/walk_up.py --write <map folder>`. How it fits with `"hike"` above: a link
+  adds a walk from a lift or a run to the top of a run, `walk_up` turns a piece of a run into one. Both end as the same kind
+  of edge, and both take the mark `hike` from `tools/hike_marks.py` when they climb 30 m or more.
 - `two_way_lifts` in a resort config marks a lift that carries skiers both ways (Zermatt's Rote Nase), by its
   name or its way number. Use the way number when the lift has no name of its own or shares it: "Lift" means every
   lift without a name (at Biwako Valley it opened two chairs for riding down). `isolated_lifts` takes numbers too. OpenStreetMap's
