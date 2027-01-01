@@ -21,6 +21,11 @@
   168.7597,
   -44.9092
  ],
+ "way_names": {
+  "1202226869": "Express Way",
+  "1202226871": "Million Dollar",
+  "1225421836": "Lunch Rocks"
+ },
  "dem": {
   "source": "copernicus"
  },
