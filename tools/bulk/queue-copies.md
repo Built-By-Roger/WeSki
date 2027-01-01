@@ -496,6 +496,24 @@ On the Mt Norquay copy: 0 trips lost, no run lost, no ground two levels above an
 - **Holiday Valley (file of 2025-05-02 and the run list):** the first 9 m of Moonshadow and the 79 m of Wall Top have no line in an easier colour on the map. None of ours is easier, as at the full check of 2026-12-25.
 - **Loon:** the map PDF lies on cdn.sanity.io, whose robots.txt closes PDF files, and the mountain report shows no list of runs without scripts.
 
+## Easy runs that begin on a harder one, outside Europe, group 7 (2027-01-01)
+
+| Mountain | Live before | Copy | Place | New node on a run | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- | --- |
+| Nakiska (`nakiska`) | e32b31e2b46a | d407cdf31ef0 | Easy Street and Homesteader Easy Way, made easier | none; cut at node 103 | 264: 29 with less ground above the level, none with more, none over 5 minutes longer |
+| Mont-Sainte-Anne (`mont-sainte-anne`) | 5752b36bf692 | none | one, stays; a question below | | |
+| Lost Trail (`lost-trail`) | 4db4754fefb2 | none | one, stays | | |
+| Waterville Valley (`waterville-valley`) | 6061d78fa574 | none | not read | | |
+| Whiteface (`whiteface`) | a43cdee6b32c | none | not read | | |
+
+On the Nakiska copy: 0 trips lost, no run lost; tests/resorts, tests/connections and tests/run-ends pass. The cut and the name are in the config, the levels in the ratings file. The app counts 70 runs as before.
+
+- **Nakiska (map 2026-27, open runs and grooming reports of 2027-01-01):** below the point where Grand Trunk (5) ends, the map draws Easy Street (65) on in green for 296 m, and from there Homesteader Easy Way (30) in green for 876 m. Ours had them blue, as parts of Grand Trunk and Lower Homesteader. Both reports have 65 and 30 green; a second AI reader with only the picture agrees; the forks are the same; steepest 30 m 12.9 and 14.2 degrees. Lower Homesteader itself stays blue. Two places of the search stay: the first 152 m of Big Bear (blue on the map) and 51 m of North Axe (black). None of ours is easier than the map or the reports.
+- **Mont-Sainte-Anne (south map of 2026-12, north map of 2024-01):** La Montmorency is black from its top, so the first 78 m on the way to La Palette stay black. None of ours is easier than the two maps. **Question:** the map draws the lower end of La Crête (from the foot of the Panorama Express, 599 m, steepest 30 m 13.2 degrees) and of La Montmorency (from L'Érablière, 525 m, 21.0 degrees) in blue, at forks that are the same as ours. The printed list gives each run one level, black. By the four conditions both stay black; no second reader was asked.
+- **Lost Trail (map file of 2023-10, still the one on the site):** Lower Oreo has a blue line down to the slow zone, so its first 69 m stay blue. None of ours is easier than the map.
+- **Waterville Valley:** two pages were opened, no map was read; then the site answered 429 (about 16:33 UTC). The place stays.
+- **Whiteface:** whiteface.com answers 403 to a request for robots.txt. The place stays.
+
 ## Eight European mountains from the open rows (2027-01-01)
 
 | Mountain | Live before | Copy | Rows | New node on a run | Trips, both kinds of directions |

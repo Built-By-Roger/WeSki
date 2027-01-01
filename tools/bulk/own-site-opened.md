@@ -489,3 +489,5 @@ Group 5, open: 49 Degrees North (ski49n.com), Bolton Valley (www.boltonvalley.co
 Closed: www.stratton.com (bot check).
 Group 6, open: Brundage (brundage.com), Mount Rose (skirose.com), Mt Norquay (banffnorquay.com, map PDF and conditions there), Holiday Valley (www.holidayvalley.com, map PDF on the azurefd.net address it sends on to), Loon's pages (www.loonmtn.com).
 Closed: PDF files on cdn.sanity.io (robots.txt), so Loon's map.
+Group 7, open: Mont-Sainte-Anne (mont-sainte-anne.com, both map PDFs there), Nakiska (skinakiska.com, map and two reports), Lost Trail (losttrail.com, map PDF there).
+Closed: whiteface.com (robots.txt answers 403) and Waterville Valley (www.waterville.com: 429 on 2027-01-01; its map lies on static1.squarespace.com and was not fetched).
