@@ -54,5 +54,8 @@
  },
  "two_way_lifts": [
   "Télériou"
- ]
+ ],
+ "drop_ways": {
+  "1015028041": "not drawn on the resort's piste map 2026-27, and not among the three drag lifts its site counts (hiver.auron.com, read 2027-01-01)"
+ }
 }
