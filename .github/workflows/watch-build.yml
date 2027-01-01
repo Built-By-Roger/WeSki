@@ -9,6 +9,8 @@ on:
     paths:
       - 'ios-beta/**'
       - 'src/watchlink.js'
+      - 'src/watchmap.js'
+      - 'tools/dev/watch_demo.mjs'
       - '.github/workflows/watch-build.yml'
   workflow_dispatch:
 permissions:
@@ -80,28 +82,20 @@ jobs:
           xcrun simctl bootstatus "$watch" -b
           xcrun simctl install "$watch" "$RUNNER_TEMP/sim/Build/Products/Debug-watchsimulator/SkiWithMeWatch.app"
           mkdir -p "$RUNNER_TEMP/watch-shots"
-          # the empty start (no phone), then each screen with made-up data
+          # the empty start (no phone)
           xcrun simctl launch "$watch" app.builtbyroger.skiwithme.watchkitapp
           sleep 8
           xcrun simctl io "$watch" screenshot "$RUNNER_TEMP/watch-shots/0-no-phone.png"
           xcrun simctl terminate "$watch" app.builtbyroger.skiwithme.watchkitapp
-          for page in 0 1 2 3; do
-            xcrun simctl launch "$watch" app.builtbyroger.skiwithme.watchkitapp -demo 1 -page "$page"
-            sleep 6
-            xcrun simctl io "$watch" screenshot "$RUNNER_TEMP/watch-shots/demo-page-$page.png"
-            xcrun simctl terminate "$watch" app.builtbyroger.skiwithme.watchkitapp
+          # every screen with what the phone would send (tools/dev/watch_demo.mjs)
+          node tools/dev/watch_demo.mjs "$RUNNER_TEMP/watch-demo"
+          for shot in $(ls "$RUNNER_TEMP/watch-demo" | grep '^[0-9].*\.json$' | sed 's/\.json$//' | sort -n); do
+            xcrun simctl launch "$watch" app.builtbyroger.skiwithme.watchkitapp -demo "$RUNNER_TEMP/watch-demo" -shot "$shot"
+            sleep 5
+            xcrun simctl io "$watch" screenshot "$RUNNER_TEMP/watch-shots/$shot.png"
+            # a picture of the watch face would mean the app stopped
+            xcrun simctl terminate "$watch" app.builtbyroger.skiwithme.watchkitapp || { echo "The watch app stopped on $shot"; exit 1; }
           done
-          # following directions, in English, then in German (the longest words) and Japanese
-          for lang in en de ja; do
-            xcrun simctl launch "$watch" app.builtbyroger.skiwithme.watchkitapp -demo 1 -nav 1 -lang "$lang"
-            sleep 6
-            xcrun simctl io "$watch" screenshot "$RUNNER_TEMP/watch-shots/directions-$lang.png"
-            xcrun simctl terminate "$watch" app.builtbyroger.skiwithme.watchkitapp
-          done
-          xcrun simctl launch "$watch" app.builtbyroger.skiwithme.watchkitapp -demo 1 -page 3 -lang de
-          sleep 6
-          xcrun simctl io "$watch" screenshot "$RUNNER_TEMP/watch-shots/emergency-de.png"
-          xcrun simctl terminate "$watch" app.builtbyroger.skiwithme.watchkitapp
       - name: The iPhone app still starts
         run: |
           set -euo pipefail

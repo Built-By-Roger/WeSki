@@ -14,6 +14,10 @@ struct Snapshot: Codable, Equatable {
     var resort: String?
     var track: Track?
     var here: Here?
+    /// The small map that belongs to this mountain (MountainMap.id); sent once, as a file.
+    var map: String?
+    /// Where the skier is on that map, and which way is up on the watch.
+    var pos: Position?
     var speed: String?
     var speedUnit: String?
     var moving: Bool?
@@ -44,6 +48,19 @@ struct Here: Codable, Equatable {
     var name: String
     var color: String?
     var sym: String?
+    /// The run's or lift's number on the map.
+    var id: Int?
+    /// Riding the lift down.
+    var down: Bool?
+    /// Minutes left on the lift.
+    var mins: Int?
+}
+
+/// Map metres (x east, y north) and the compass direction at the top of the watch's map.
+struct Position: Codable, Equatable {
+    var x: Double
+    var y: Double
+    var up: Double
 }
 
 struct DayStats: Codable, Equatable {
@@ -53,6 +70,8 @@ struct DayStats: Codable, Equatable {
     var top: String
     var lifts: Int
     var time: String
+    /// The day's ups and downs, 0 to 99.
+    var profile: [Int]?
 }
 
 struct Friend: Codable, Equatable, Identifiable {
@@ -66,10 +85,18 @@ struct Friend: Codable, Equatable, Identifiable {
     var stale: Bool?
     var age: String?
     var what: String?
+    /// Place on the map, only while on the mountain.
+    var x: Double?
+    var y: Double?
+    /// The picture of their own rider, and the plain drawing shown until it has arrived.
+    var pic: String?
+    var who: String?
 }
 
 struct MeetingPoint: Codable, Equatable {
     var name: String
+    var x: Double?
+    var y: Double?
     var m: Int?
     var dist: String?
     var deg: Int?
@@ -91,6 +118,11 @@ struct Directions: Codable, Equatable {
     var arrived: Bool
     var problem: String?
     var step: String
+    /// The big arrow: turn (by `turn` degrees, right is positive), on (straight on), lift, walk or end.
+    var icon: String?
+    var turn: Double?
+    /// The run to turn onto.
+    var onto: Here?
     /// Distance to the next turn ("300 ft").
     var left: String?
     /// The wrist tap due now; a new id means tap once.

@@ -29,7 +29,7 @@ import { closeDay } from './dayend.js';
 import { goodDay, markAsked, noteLaunch, readRate, shouldAsk, writeRate } from './rateprompt.js';
 import { reopened } from './resume.js';
 import { COLORS, ZONES, fmtAge, DEFAULT_ANTIALIAS } from './mapstyle.js';
-import { LiveCard, cardContent } from './livecard.js';
+import { LiveCard, cardContent, rideTimes } from './livecard.js';
 // The 3D map (three.js) loads when the first mountain opens, not with the start screen.
 let mapCodeP = null;
 const mapCode = () => (mapCodeP ||= import('./map.js'));
@@ -75,7 +75,8 @@ import { FC_SHEETS } from './forecast/sheets.js';
 import { isUprightTablet } from './tablet.js';
 import { debounce, pageRows, LIST_FIRST, LIST_STEP } from './listpage.js';
 import { emergencyFor, mainNumber, telHref, fmtCoords, nearestLift, nearestRun, sourceHost } from './emergency.js';
-import { watchFriends, watchMeet, watchSos, watchNav, watchSnapshot, unescapeHtml, TurnCues, watchLift } from './watchlink.js';
+import { watchFriends, watchMeet, watchSos, watchNav, watchSnapshot, unescapeHtml, TurnCues, watchLift, watchTurn, faceKey } from './watchlink.js';
+import { watchMap, WayUp, dayProfile } from './watchmap.js';
 import { FEEDBACK_TAGS, FEEDBACK_LABELS, FEEDBACK_MAX_AGE_DAYS, feedbackAsked, answerFeedback, flushFeedback } from './feedback.js';
 import { createErrorNotes, appKind } from './errornotes.js';
 import { RidePose, POSE, sharedSpeed } from './ridepose.js';
@@ -4816,7 +4817,8 @@ let ticks = 0;
 // ---------- Apple Watch (#312, docs/WATCH_PLAN.md)
 // The iPhone app's native layer (ios-beta/native.js) sets window.SkiWithMeWatch; the website and Android never do,
 // and a phone without a paired watch running SkiWithMe sends nothing. The watch only shows what is sent here.
-const watchCache = { stats: null, statsAt: 0, sos: null, sosAt: 0, sosKey: '' };
+const watchCache = { stats: null, statsAt: 0, sos: null, sosAt: 0, sosKey: '', profile: null, profileAt: 0, map: null, mapOf: null };
+let wayUp = new WayUp();
 async function startWatch() {
   const bridge = window.SkiWithMeWatch;
   if (!bridge) return;
@@ -4827,11 +4829,12 @@ async function startWatch() {
 }
 
 function watchStats() {
-  if (!S.tracker) return null;
+  if (!S.tracker) { watchCache.stats = watchCache.profile = null; watchCache.profileAt = 0; return null; }
   const now = Date.now();
+  if (now - watchCache.profileAt > 60000) { watchCache.profile = dayProfile(S.tracker.points); watchCache.profileAt = now; }
   if (!watchCache.stats || now - watchCache.statsAt > 5000) {
     const st = S.tracker.stats;
-    watchCache.stats = { runs: st.runCount, vert: fmtVert(st.vert), dist: distParts(st.skiDist).join(' '), top: `${fmtSpeed(st.topSpeed)} ${speedUnit()}`, lifts: st.liftCount, time: fmtDur(st.skiTime) };
+    watchCache.stats = { runs: st.runCount, vert: fmtVert(st.vert), dist: distParts(st.skiDist).join(' '), top: `${fmtSpeed(st.topSpeed)} ${speedUnit()}`, lifts: st.liftCount, time: fmtDur(st.skiTime), profile: watchCache.profile };
     watchCache.statsAt = now;
   }
   return watchCache.stats;
@@ -4875,8 +4878,28 @@ function watchNavNow() {
     step: r ? r.steps.slice(0, 2).map((x) => `${x.kind}:${x.name || ''}`).join('|') + (nav.arrived ? '|arrived' : '') : '',
     left: r && s && !nav.arrived ? fmtDist(s.dist) : null,
     cue: turnCues.last,
+    ...(r && !nav.arrived ? watchTurn(r.steps, (x) => { const tr = S.resort.trails[x.ref]; return tr ? { name: x.name, color: runColor(S.resort, tr), sym: runSym(S.resort, tr) } : null; }) : { icon: nav.arrived ? 'end' : null }),
     lift: r && !nav.arrived ? watchLift({ steps: r.steps, text: waitText }) : null,
   });
+}
+
+/** The mountain's small map and the friends' pictures: each goes to the watch once, when it is first needed. */
+function watchFiles(bridge, list) {
+  if (S.resort && S.geo && watchCache.mapOf !== S.resort) {
+    watchCache.mapOf = S.resort; wayUp = new WayUp();
+    watchCache.map = watchMap(S.resort, S.geo, S.place?.id);
+  }
+  const map = S.resort && S.geo ? watchCache.map : null;
+  if (map) bridge.file('map', map.id, () => JSON.stringify(map));
+  // the 3D riders can only be drawn while the app is on screen; until then the watch shows the plain drawing
+  if (document.visibilityState === 'visible' && list.length) {
+    if (!avatarView) loadAvatarView();
+    else for (const f of list) {
+      const color = /^#[0-9a-f]{6}$/i.test(f.color || '') ? f.color : '#2fb6a6';
+      if (f.avatar && bridge.file('face', faceKey(f.avatar, color), () => { try { return avatarView.avatarFace(f.avatar, color).split(',')[1]; } catch { return null; } })) break;   // one at a time
+    }
+  }
+  return map?.id || null;
 }
 
 /** Build the watch's snapshot from the app's state and send it (the bridge skips repeats and waits 2 s between sends). */
@@ -4886,15 +4909,20 @@ function pushWatch(force = false) {
   const fresh = S.me && Date.now() - S.me.t < 120000;
   const me = fresh && S.geo ? S.me : null;
   const fmt = { dist: fmtDist, age: (s) => fmtAge(s) };
-  const here = S.here?.lift ? { kind: 'lift', name: S.here.lift.name, color: COLORS.lift, sym: '↑' }
-    : S.here?.run ? { kind: 'run', name: runName(S.here.run) || t('a connecting run'), color: runColor(S.resort, S.here.run), sym: runSym(S.resort, S.here.run) } : null;
+  const here = S.here?.lift ? { kind: 'lift', name: S.here.lift.name, color: COLORS.lift, sym: '↑', id: S.here.lift.id, down: !!S.lift?.down, mins: liftMins() }
+    : S.here?.run ? { kind: 'run', name: runName(S.here.run) || t('a connecting run'), color: runColor(S.resort, S.here.run), sym: runSym(S.resort, S.here.run), id: S.here.run.id } : null;
+  const inMap = me && me.inBounds && S.resort;
+  const up = wayUp.update({ me: inMap ? me : null, run: S.here?.run, lift: S.here?.lift, ride: S.lift, geo: S.geo, now: Date.now() });
   let group = null;
+  let list = [];
   if (S.group && S.place) {
-    const list = S.geo ? friends().map((f) => ({ ...f, st: f.pos?.st, liftName: f.lift ? S.resort.lifts[f.lift.id]?.name : null })) : [];
+    list = S.geo ? friends().map((f) => ({ ...f, st: f.pos?.st, liftName: f.lift ? S.resort.lifts[f.lift.id]?.name : null })) : [];
     const meet = S.map?.meet ? watchMeet(S.map.meet, me, fmt, t) : null;
     group = { code: S.group.code, online: S.group.status === 'online', sharing: S.sharing, friends: watchFriends(list, me, fmt, t), meet };
   }
+  const map = watchFiles(bridge, list);
   bridge.push(watchSnapshot({
+    map, pos: inMap ? { x: me.x, y: me.y, up } : null,
     units: S.units, lang: getLang(), resort: S.place?.name || null,
     track: { on: !!S.tracker, kind: S.session?.kind || null, state: S.tracker ? ['idle', 'ski', 'lift'][S.tracker.state] : null, gps: !!fresh },
     here, speed: fresh ? fmtSpeed(S.me.speed || 0) : null, speedUnit: speedUnit(),
@@ -4905,8 +4933,15 @@ function pushWatch(force = false) {
   }), force);
 }
 
+/** Whole minutes left on the lift being ridden, from its own ride time, or null. */
+function liftMins() {
+  const left = rideTimes(S.here.lift, S.lift, Date.now());
+  return left && Math.max(1, Math.round(left.to / 60 - Date.now() / 60000));
+}
+
 /** A button pressed on the watch. Each does what the same button on the phone does. */
 function watchCommand(c) {
+  if (c.type === 'map') window.SkiWithMeWatch?.resend();
   if (S.place && S.resort) {
     if (c.type === 'start' && !S.tracker) { startSession('solo'); renderSheet(); renderChrome(); toast(t('Tracking started from your watch.')); }
     // a group ski day ends when the skier leaves the group, on the phone, as on the phone's own Group tab

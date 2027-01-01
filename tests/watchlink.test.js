@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { TurnCues, watchLift, bearing, compass, watchFriends, watchMeet, watchSos, watchNav, watchSnapshot, parseCommand, unescapeHtml, byteSize, WatchBridge, WATCH_MAX_BYTES, WATCH_V } from '../src/watchlink.js';
+import { TurnCues, watchLift, bearing, compass, watchFriends, watchMeet, watchSos, watchNav, watchTurn, faceKey, riderOf, watchSnapshot, parseCommand, unescapeHtml, byteSize, WatchBridge, WATCH_MAX_BYTES, WATCH_V } from '../src/watchlink.js';
 import { emergencyFor, mainNumber } from '../src/emergency.js';
 
 const fmt = { dist: (m) => `${Math.round(m)} m`, age: (s) => `${Math.round(s)}s` };
@@ -48,8 +48,8 @@ describe('watch link: directions to friends', () => {
 
   it('places the meeting point', () => {
     expect(watchMeet(null, null, fmt)).toBe(null);
-    expect(watchMeet({ name: 'Summit hut', x: 0, y: 200 }, { x: 0, y: 0 }, fmt)).toEqual({ name: 'Summit hut', m: 200, dist: '200 m', deg: 0, dir: 'N' });
-    expect(watchMeet({ x: 5, y: 5 }, null, fmt)).toEqual({ name: 'Meeting point' });
+    expect(watchMeet({ name: 'Summit hut', x: 0, y: 200 }, { x: 0, y: 0 }, fmt)).toEqual({ name: 'Summit hut', x: 0, y: 200, m: 200, dist: '200 m', deg: 0, dir: 'N' });
+    expect(watchMeet({ x: 5, y: 5 }, null, fmt)).toEqual({ name: 'Meeting point', x: 5, y: 5 });
   });
 });
 
@@ -238,5 +238,35 @@ describe('watch link: lift waits', () => {
     const n = watchNav({ to: 'Anna', next: 'x', cue: { id: 'a-1', kind: 'turn' }, left: '300 ft', lift: { name: 'Quad', wait: '6 min' } });
     expect(n).toMatchObject({ cue: { id: 'a-1', kind: 'turn' }, left: '300 ft', lift: { name: 'Quad', wait: '6 min' } });
     expect(watchSnapshot({ lift: { name: 'Quad', wait: '2 min' } }).lift).toEqual({ name: 'Quad', wait: '2 min' });
+  });
+});
+
+describe('watch link: map, pictures and the big arrow', () => {
+  const plugin = () => { const sent = []; return { sent, addListener: async () => {}, status: async () => ({ paired: true, installed: true }), update: async () => {}, file: async (f) => { sent.push(f); } }; };
+  it('sends each file once, and again when the watch asks', async () => {
+    const p = plugin(), b = new WatchBridge(p); await b.start();
+    expect(b.file('map', 'jay-1', () => '{}')).toBe(true);
+    expect(b.file('map', 'jay-1', () => '{}')).toBe(false);
+    expect(b.file('face', 'k', () => null)).toBe(false);
+    b.resend();
+    expect(b.file('map', 'jay-1', () => '{}')).toBe(true);
+    expect(p.sent.map((f) => f.key)).toEqual(['jay-1', 'jay-1']);
+    expect(parseCommand({ cmd: 'map' })).toEqual({ type: 'map' });
+  });
+  it('sends nothing without a watch', () => { expect(new WatchBridge(plugin()).file('map', 'a', () => '{}')).toBe(false); });
+  it('places friends on the map only when they are on it, with their own picture', () => {
+    const f = { id: 'a', name: 'Anna', color: '#ff0000', avatar: 'girl-board~x', has: true, x: 10.4, y: 20.6, age: 1, inBounds: true };
+    const [on] = watchFriends([f], null, fmt), [off] = watchFriends([{ ...f, inBounds: false }], null, fmt);
+    expect(on).toMatchObject({ x: 10, y: 21, who: 'girl-board', pic: faceKey('girl-board~x', '#ff0000') });
+    expect(off.x).toBe(undefined);
+    expect(riderOf('??')).toBe('boy-ski');
+  });
+  it('shows the turn at the end of the step you are on', () => {
+    const chip = (s) => ({ name: s.name, color: '#1fa750', sym: '●' }), ski = (turn) => ({ kind: 'ski', name: 'Ridge', turn });
+    expect(watchTurn([ski(0), ski(-80)], chip)).toEqual({ icon: 'turn', turn: -80, onto: { name: 'Ridge', color: '#1fa750', sym: '●' } });
+    expect(watchTurn([ski(0), ski(10)], chip).icon).toBe('on');
+    expect(watchTurn([ski(0), { kind: 'lift', name: 'Quad' }], chip)).toEqual({ icon: 'lift' });
+    expect(watchTurn([ski(0), { kind: 'walk' }], chip)).toEqual({ icon: 'walk' });
+    expect(watchTurn([ski(0)], chip)).toEqual({ icon: 'end' });
   });
 });

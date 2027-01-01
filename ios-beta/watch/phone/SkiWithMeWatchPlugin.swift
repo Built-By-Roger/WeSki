@@ -2,7 +2,8 @@
 // ios-beta/watch/add_watch.py. JavaScript (src/watchlink.js, WatchBridge) calls `status` and `update`, and hears
 // "watch" (paired, installed, reachable) and "command" (a button pressed on the watch).
 //
-// What is sent: one small JSON snapshot of plain text (resort, run, stats, friends' distances, emergency numbers).
+// What is sent: one small JSON snapshot of plain text (resort, run, stats, friends and where they are, emergency
+// numbers), and as files, once each: the mountain's small map and the pictures of the friends' riders.
 // Never a sign-in token or anything secret: application context is stored on disk on both devices.
 import Foundation
 import Capacitor
@@ -15,6 +16,7 @@ public class SkiWithMeWatchPlugin: CAPPlugin, CAPBridgedPlugin, WCSessionDelegat
     public let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "status", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "update", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "file", returnType: CAPPluginReturnPromise),
     ]
 
     /// The newest snapshot that arrived before the session was ready (main queue only). Sent once it is.
@@ -49,6 +51,42 @@ public class SkiWithMeWatchPlugin: CAPPlugin, CAPBridgedPlugin, WCSessionDelegat
             self.send(json)
             call.resolve()
         }
+    }
+
+    /// A file for the watch: kind "map" or "face", its name, and its text. The system delivers it even when the watch
+    /// app is closed.
+    @objc func file(_ call: CAPPluginCall) {
+        guard let kind = call.getString("kind"), ["map", "face"].contains(kind),
+              let key = call.getString("key"), !key.isEmpty, key.count <= 80, key.allSatisfy({ $0.isASCII && ($0.isLetter || $0.isNumber || $0 == "-") }),
+              let text = call.getString("text"), text.utf8.count < 2_000_000 else {
+            call.reject("A kind, a key and a text under 2 MB are needed")
+            return
+        }
+        DispatchQueue.main.async {
+            guard WCSession.isSupported(), WCSession.default.activationState == .activated,
+                  WCSession.default.isPaired, WCSession.default.isWatchAppInstalled else {
+                call.reject("No watch to send to")
+                return
+            }
+            let session = WCSession.default
+            // an older map still waiting to go is no longer wanted
+            if kind == "map" {
+                for waiting in session.outstandingFileTransfers where waiting.file.metadata?["kind"] as? String == "map" { waiting.cancel() }
+            }
+            let url = FileManager.default.temporaryDirectory.appendingPathComponent("watch-\(kind)-\(key)")
+            do {
+                try Data(text.utf8).write(to: url, options: .atomic)
+                session.transferFile(url, metadata: ["kind": kind, "key": key])
+                call.resolve()
+            } catch {
+                call.reject("Could not write the file for the watch")
+            }
+        }
+    }
+
+    public func session(_ session: WCSession, didFinish fileTransfer: WCSessionFileTransfer, error: Error?) {
+        if let error { CAPLog.print("SkiWithMe watch: a file did not arrive: \(error.localizedDescription)") }
+        try? FileManager.default.removeItem(at: fileTransfer.file.fileURL)
     }
 
     /// Main queue only.

@@ -1,8 +1,10 @@
 // The Apple Watch link (#312, docs/WATCH_PLAN.md). The watch app is small native code that only draws screens: the
-// iPhone app works everything out here and sends one small snapshot of plain text, so the watch never needs the map.
+// iPhone app works everything out here and sends one small snapshot of plain text every few seconds, plus two kinds of file
+// sent once: a small map of the mountain (src/watchmap.js) and a picture of each friend's rider.
 // Pure functions (tested in tests/watchlink.test.js) plus WatchBridge, which talks to the native plugin
 // (ios-beta/native.js on the iPhone app; nothing on the website or Android, where window.SkiWithMeWatch is undefined).
 import { LEAD_S, GPS_SLACK, PREP_S } from './voice.js';
+import { hash } from './watchmap.js';
 
 /** Version of the snapshot's shape. The watch shows "Update SkiWithMe on your iPhone" for a newer major version. */
 export const WATCH_V = 1;
@@ -42,11 +44,13 @@ export function compass(deg) {
 export function watchFriends(list, me, fmt, t = plain) {
   const out = (list || []).map((f) => {
     const row = { id: String(f.id), name: clip(f.name || t('Skier'), 24), color: /^#[0-9a-f]{6}$/i.test(f.color || '') ? f.color : '#2fb6a6' };
+    if (f.avatar) { row.pic = faceKey(f.avatar, row.color); row.who = riderOf(f.avatar); }
     if (!f.has) { row.what = f.paused ? t('Paused') : t('No location yet'); row.stale = true; return row; }
     if (me) {
       const dx = f.x - me.x, dy = f.y - me.y, m = Math.hypot(dx, dy);
       row.m = Math.round(m); row.dist = fmt.dist(m); row.deg = bearing(dx, dy); row.dir = compass(row.deg);
     }
+    if (f.inBounds !== false) { row.x = Math.round(f.x); row.y = Math.round(f.y); }   // on the watch's map
     row.stale = !!f.stale;
     row.age = fmt.age(f.age);
     row.what = f.paused ? t('Paused') : f.inBounds === false ? t('Away from the mountain') : f.liftName ? t('On {0}', f.liftName) : f.st === 'lift' ? t('On lift') : f.st === 'ski' ? t('Skiing') : '';
@@ -58,10 +62,19 @@ export function watchFriends(list, me, fmt, t = plain) {
   return out.slice(0, MAX_FRIENDS);
 }
 
+/** The plain drawing a rider falls back to on the watch until their own picture is there (ios-beta/livecard/riders). */
+export function riderOf(avatar) {
+  const m = /^(boy|girl)-(ski|board)/.exec(String(avatar || ''));
+  return m ? m[0] : 'boy-ski';
+}
+/** The name of a rider's picture on the watch: a new look or jacket colour is a new picture. */
+export const faceKey = (avatar, color) => hash(`${avatar}|${color}`);
+
 /** The group's meeting point for the watch: {name, dist, deg, dir} (distance only when my position is known). */
 export function watchMeet(meet, me, fmt, t = plain) {
   if (!meet) return null;
   const row = { name: clip(meet.name || t('Meeting point'), 40) };
+  if (Number.isFinite(meet.x)) { row.x = Math.round(meet.x); row.y = Math.round(meet.y); }
   if (me && Number.isFinite(meet.x)) {
     const dx = meet.x - me.x, dy = meet.y - me.y, m = Math.hypot(dx, dy);
     row.m = Math.round(m); row.dist = fmt.dist(m); row.deg = bearing(dx, dy); row.dir = compass(row.deg);
@@ -93,6 +106,10 @@ export function watchNav(nav) {
     to: clip(nav.to, 40), next: clip(nav.next || '', 90), meta: clip(nav.meta || '', 60),
     arrived: !!nav.arrived, problem: nav.problem ? clip(nav.problem, 90) : null,
     step: clip(nav.step || '', 120),
+    // the big arrow: degrees to turn (right is positive), or lift, straight on, on foot, the finish
+    turn: Number.isFinite(nav.turn) ? Math.round(nav.turn) : null,
+    icon: ['turn', 'lift', 'on', 'walk', 'end'].includes(nav.icon) ? nav.icon : null,
+    onto: nav.onto ? { kind: 'run', name: clip(nav.onto.name, 50), color: nav.onto.color || null, sym: nav.onto.sym || null } : null,
     // how far to the next turn ("300 ft"), shown big while skiing
     left: nav.left ? clip(nav.left, 20) : null,
     // the wrist tap due now: the watch taps once each time `cue.id` changes
@@ -100,6 +117,20 @@ export function watchNav(nav) {
     // the next lift on the route and its wait ("6 min wait now"), when known
     lift: nav.lift ? { name: clip(nav.lift.name, 40), wait: clip(nav.lift.wait, 40) } : null,
   };
+}
+
+/**
+ * What the big arrow on the directions screen shows for a route's steps: the turn at the end of the step you are on.
+ * `chip(step)` gives a run's {name, color, sym}. Turns under 25 degrees are "continue", as in the spoken directions.
+ */
+export function watchTurn(steps, chip) {
+  const next = steps?.[1];
+  if (!steps?.length) return {};
+  if (!next) return { icon: 'end' };
+  if (next.kind === 'lift') return { icon: 'lift' };
+  if (next.kind !== 'ski') return { icon: 'walk' };
+  const turn = next.turn ?? 0;
+  return { icon: Math.abs(turn) < 25 ? 'on' : 'turn', turn, onto: next.name ? chip(next) : null };
 }
 
 /**
@@ -160,7 +191,9 @@ export function watchSnapshot(p) {
     lang: typeof p.lang === 'string' && /^[a-z]{2}$/.test(p.lang) ? p.lang : 'en',
     resort: p.resort ? clip(p.resort, 40) : null,
     track: p.track || { on: false },
-    here: p.here ? { kind: p.here.kind === 'lift' ? 'lift' : 'run', name: clip(p.here.name, 50), color: p.here.color || null, sym: p.here.sym || null } : null,
+    here: p.here ? { kind: p.here.kind === 'lift' ? 'lift' : 'run', name: clip(p.here.name, 50), color: p.here.color || null, sym: p.here.sym || null, id: Number.isInteger(p.here.id) ? p.here.id : null, down: !!p.here.down, mins: p.here.mins ?? null } : null,
+    map: p.map || null,
+    pos: p.pos ? { x: Math.round(p.pos.x), y: Math.round(p.pos.y), up: p.pos.up } : null,
     speed: p.speed ?? null, speedUnit: p.speedUnit || '',
     moving: !!p.moving,
     stats: p.stats || null,
@@ -181,7 +214,7 @@ export function parseCommand(raw) {
   const c = typeof raw === 'string' ? safeJson(raw) : raw;
   if (!c || typeof c !== 'object') return null;
   const type = c.cmd ?? c.type;
-  if (['start', 'stop', 'meet', 'endnav', 'refresh'].includes(type)) return { type };
+  if (['start', 'stop', 'meet', 'endnav', 'refresh', 'map'].includes(type)) return { type };
   if (type === 'friend' && typeof c.id === 'string' && c.id.length > 0 && c.id.length <= 64) return { type, id: c.id };
   return null;
 }
@@ -204,7 +237,19 @@ export class WatchBridge {
     this.paired = false; this.installed = false; this.reachable = false;
     this.lastJson = ''; this.lastBody = ''; this.lastAt = -Infinity;
     this.onCommand = () => {};
+    this.sent = new Set();   // files the watch has been given since this app started
   }
+  /** Send a file once: kind 'map' (key: the map's id) or 'face' (key: faceKey()). Returns true if it left now. */
+  file(kind, key, make) {
+    if (!this.active || !key || this.sent.has(`${kind}:${key}`)) return false;
+    const text = make();
+    if (!text) return false;
+    this.sent.add(`${kind}:${key}`);
+    Promise.resolve(this.plugin.file({ kind, key, text })).catch((e) => { this.sent.delete(`${kind}:${key}`); console.warn('watch file failed', e); });
+    return true;
+  }
+  /** The watch says it has no map or pictures (a new watch, its storage cleared): send them again. */
+  resend() { this.sent.clear(); }
   /** True when a watch with the app is there to send to. */
   get active() { return this.paired && this.installed; }
   async start() {

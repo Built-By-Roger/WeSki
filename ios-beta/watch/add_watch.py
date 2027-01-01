@@ -117,6 +117,16 @@ def watch_icon(out: Path, source: Path) -> None:
     (icon / "Contents.json").write_text(json.dumps({"images": images, "info": {"author": "xcode", "version": 1}}))
 
 
+def rider_pictures(assets: Path, riders: Path = HERE.parent / "livecard/riders") -> None:
+    """The plain riders of the lock screen card, for a friend whose own picture has not arrived yet."""
+    for picture in sorted(riders.glob("*.png")):
+        folder = assets / f"{picture.stem}.imageset"
+        folder.mkdir()
+        shutil.copy(picture, folder / picture.name)
+        (folder / "Contents.json").write_text(json.dumps({"images": [{"filename": picture.name, "idiom": "universal"}],
+                                                          "info": {"author": "xcode", "version": 1}}))
+
+
 def copy_sources(app_dir: Path, version: str, build: str, icon_source: Path) -> Path:
     """Copy the watch sources into ios/App/SkiWithMeWatch and give their Info.plists the iPhone app's numbers."""
     dest = app_dir / WATCH_DIR
@@ -130,6 +140,7 @@ def copy_sources(app_dir: Path, version: str, build: str, icon_source: Path) -> 
         info["CFBundleVersion"] = build
         plist.write_bytes(plistlib.dumps(info))
     watch_icon(dest / "app/Assets.xcassets", icon_source)
+    rider_pictures(dest / "app/Assets.xcassets")
     return dest
 
 

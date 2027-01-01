@@ -2,6 +2,7 @@
 // taps the wrist ahead of each turn during directions.
 import Foundation
 import SwiftUI
+import UIKit
 import WatchConnectivity
 import WatchKit
 import WidgetKit
@@ -11,9 +12,17 @@ final class WatchModel: NSObject, ObservableObject {
     @Published private(set) var snap: Snapshot?
     @Published private(set) var reachable = false
     /// A short line after a button press: sent, or why it could not be.
-    @Published var notice: String?
+    @Published private(set) var notice: String?
     /// The phone sent a snapshot shape this watch does not know.
     @Published private(set) var phoneIsNewer = false
+
+    /// The mountain's map, once its file is here.
+    @Published private(set) var map: MountainMap?
+    /// Friends' own riders, by Friend.pic.
+    @Published private var faces: [String: UIImage] = [:]
+    private var missingSince: Date?
+    private var lastAsked = Date.distantPast
+    private var noticeCount = 0
 
     /// Presses made before the link was ready, sent once it is (never dropped).
     private var queued: [[String: Any]] = []
@@ -28,10 +37,15 @@ final class WatchModel: NSObject, ObservableObject {
             L10n.use(demo.lang)
             snap = demo
             reachable = true
+            map = DemoData.file("map.json").flatMap(MountainMap.init)
+            for f in demo.group?.friends ?? [] { if let pic = f.pic, let d = DemoData.file("face-\(pic).png") { faces[pic] = UIImage(data: d) } }
             return
         }
         snap = SnapshotStore.load()
         L10n.use(snap?.lang)
+        if let data = WatchFiles.read(WatchFiles.map) { map = MountainMap(data) }
+        checkMap()
+        loadFaces()
         lastCue = snap?.nav?.cue?.id ?? ""   // never tap again for a cue already felt before the app restarted
         if WCSession.isSupported() {
             WCSession.default.delegate = self
@@ -51,19 +65,19 @@ final class WatchModel: NSObject, ObservableObject {
     private func send(_ message: [String: Any], done: String?) {
         guard activated else {
             queued.append(message)
-            notice = tr("Connecting to your iPhone…")
+            say(tr("Connecting to your iPhone…"))
             return
         }
         guard WCSession.default.isReachable else {
-            notice = tr("Open SkiWithMe on your iPhone, then try again.")
+            say(tr("Open SkiWithMe on your iPhone, then try again."))
             WKInterfaceDevice.current().play(.failure)
             return
         }
-        notice = done
+        say(done)
         WCSession.default.sendMessage(message, replyHandler: { _ in }, errorHandler: { error in
             let text = error.localizedDescription
             Task { @MainActor in
-                self.notice = tr("Your iPhone did not answer. {0}", text)
+                self.say(tr("Your iPhone did not answer. {0}", text))
                 WKInterfaceDevice.current().play(.failure)
             }
         })
@@ -79,8 +93,50 @@ final class WatchModel: NSObject, ObservableObject {
         SnapshotStore.save(json)
         L10n.use(new.lang)
         snap = new
+        checkMap()
+        loadFaces()
         tapForDirections(new.nav?.cue)
         reloadWidgetIfNeeded(new)
+    }
+
+    /// Shows the map only when it is this mountain's. When its file has not come after a while (a new watch, its storage
+    /// cleared), asks the phone to send its files again.
+    private func checkMap() {
+        guard let want = snap?.map else { map = nil; return }
+        if map?.id == want { missingSince = nil; return }
+        map = nil
+        if let data = WatchFiles.read(WatchFiles.map), let kept = MountainMap(data), kept.id == want { map = kept; missingSince = nil; return }
+        let now = Date()
+        if missingSince == nil { missingSince = now }
+        guard let since = missingSince, now.timeIntervalSince(since) > 10, now.timeIntervalSince(lastAsked) > 60, activated, reachable else { return }
+        lastAsked = now
+        WCSession.default.sendMessage(["cmd": "map"], replyHandler: { _ in }, errorHandler: { _ in })
+    }
+
+    func face(_ key: String?) -> UIImage? { key.flatMap { faces[$0] } }
+
+    /// Pictures already on the watch, read once each.
+    private func loadFaces() {
+        for f in snap?.group?.friends ?? [] {
+            guard let pic = f.pic, faces[pic] == nil, let data = WatchFiles.read(WatchFiles.face(pic)) else { continue }
+            faces[pic] = UIImage(data: data)
+        }
+    }
+
+    private func arrived(kind: String, key: String) {
+        if kind == "map" { checkMap() } else { loadFaces() }
+    }
+
+    /// Shown for a few seconds, then gone.
+    private func say(_ text: String?) {
+        notice = text
+        noticeCount += 1
+        let mine = noticeCount
+        guard text != nil else { return }
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 5_000_000_000)
+            if self.noticeCount == mine { self.notice = nil }
+        }
     }
 
     /// One tap per cue from the phone (src/watchlink.js TurnCues, the spoken directions' timing): a light one when a turn
@@ -140,8 +196,41 @@ extension WatchModel: WCSessionDelegate {
         Task { @MainActor in self.apply(json: json) }
     }
 
+    /// The mountain's map or a friend's picture. The file is gone when this returns, so it is kept first.
+    nonisolated func session(_ session: WCSession, didReceive file: WCSessionFile) {
+        guard let kind = file.metadata?["kind"] as? String, let key = file.metadata?["key"] as? String,
+              let data = try? Data(contentsOf: file.fileURL) else { return }
+        switch kind {
+        case "map": WatchFiles.write(data, WatchFiles.map)
+        case "face": if let png = Data(base64Encoded: data) { WatchFiles.write(png, WatchFiles.face(key)) }
+        default: return
+        }
+        Task { @MainActor in self.arrived(kind: kind, key: key) }
+    }
+
     nonisolated func session(_ session: WCSession, didReceiveMessage message: [String: Any]) {
         guard let json = message["s"] as? String else { return }
         Task { @MainActor in self.apply(json: json) }
+    }
+}
+
+/// The phone's files on the watch. The system may clear them; the phone then sends them again.
+enum WatchFiles {
+    static let map = "map.json"
+    static func face(_ key: String) -> String { "face-" + key.filter { $0.isLetter || $0.isNumber } + ".png" }
+    private static var folder: URL? { FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first }
+
+    static func read(_ name: String) -> Data? { folder.flatMap { try? Data(contentsOf: $0.appendingPathComponent(name)) } }
+
+    static func write(_ data: Data, _ name: String) {
+        guard let folder else { return }
+        try? data.write(to: folder.appendingPathComponent(name), options: .atomic)
+        // pictures of riders met long ago do not pile up
+        let keys: [URLResourceKey] = [.contentModificationDateKey]
+        let faces = ((try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: keys)) ?? [])
+            .filter { $0.lastPathComponent.hasPrefix("face-") }
+        guard faces.count > 80 else { return }
+        func date(_ u: URL) -> Date { (try? u.resourceValues(forKeys: Set(keys)))?.contentModificationDate ?? .distantPast }
+        for old in faces.sorted(by: { date($0) < date($1) }).prefix(faces.count - 60) { try? FileManager.default.removeItem(at: old) }
     }
 }
