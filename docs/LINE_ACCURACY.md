@@ -27,8 +27,13 @@ Photo cells are cached in `$ALIGN_CACHE`.
   a metre grid. Never stretch one photo between two corners of a box: our maps are turned by up to about 2 degrees, so
   points read from such a picture are 7 to 34 m off. The tool looks up every pixel on its own, and
   `tools/test_map_picture.py` checks that a dot at a known lift station shows up within 1 m of it.
-- **Do not run the photo step for now** (2026-12-24): `imagery.nationalmap.gov`, the host of the USGS photos, refused its
-  robots.txt (403), which counts as a no. Nobody runs it until someone has read the host's terms.
+- **US and Swiss photos may be downloaded** (owner, 2027-01-01, after both hosts' terms were read that day): one picture at a
+  time, at least 2 seconds apart, and the run stops at the first refusal. They were paused on 2026-12-24 because
+  `imagery.nationalmap.gov` refuses its robots.txt (403). The USGS says its map services and data are in the public domain
+  with "no restrictions"
+  (https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map); swisstopo allows commercial
+  use with the source named and asks for moderate use, no bots "with high query intensities"
+  (https://www.geo.admin.ch/en/general-terms-of-use-fsdi).
 - Safety rules for `--write`: only with clear evidence (strip found on 60% of the run, forest on both sides); never
   more than 70 m (beyond that it can be the neighbouring run); never onto a strip that is already another mapped run;
   never for glades or tree runs (their nearby strips are other runs).
