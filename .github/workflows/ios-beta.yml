@@ -77,6 +77,10 @@ jobs:
           APP_VERSION: ${{ needs.version.outputs.version }}
           # "on" puts "Save to Apple Health" in the app (#1056): only after the steps in docs/STRAVA_AND_HEALTH.md
           APPLE_HEALTH: ${{ vars.APPLE_HEALTH }}
+          # The Apple Watch app (#312) goes into the TestFlight build only once the repository variable
+          # WATCH_IN_TESTFLIGHT is "true": it needs the watch's bundle ids, app group and profiles first
+          # (docs/WATCH_PLAN.md, "Signing"). Until then this build is the iPhone app alone, exactly as before.
+          SKIWITHME_WATCH: ${{ vars.WATCH_IN_TESTFLIGHT == 'true' && '1' || '0' }}
         run: |
           npm ci --prefix ios-beta --no-audit --no-fund
           node ios-beta/prepare.mjs
@@ -144,6 +148,9 @@ jobs:
           CERT: ${{ secrets.IOS_CERTIFICATE_BASE64 }}
           CERT_PASSWORD: ${{ secrets.IOS_CERTIFICATE_PASSWORD }}
           PROFILE: ${{ secrets.IOS_PROFILE_BASE64 }}
+          WATCH_PROFILE: ${{ secrets.IOS_WATCH_PROFILE_BASE64 }}
+          WIDGET_PROFILE: ${{ secrets.IOS_WATCH_WIDGET_PROFILE_BASE64 }}
+          SKIWITHME_WATCH: ${{ vars.WATCH_IN_TESTFLIGHT == 'true' && '1' || '0' }}
           CARD_PROFILE: ${{ secrets.IOS_CARD_PROFILE_BASE64 }}
           API_KEY: ${{ secrets.ASC_API_KEY_BASE64 }}
           KEY_ID: P23JUVP933
@@ -167,6 +174,22 @@ jobs:
           profiles="$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"
           mkdir -p "$profiles"
           cp "$signing/profile.mobileprovision" "$profiles/$uuid.mobileprovision"
+          # with the watch app: one more profile each for the watch app and its widget, checked the same way
+          watch_uuid='' widget_uuid=''
+          if [ "$SKIWITHME_WATCH" = 1 ]; then
+            : "${WATCH_PROFILE:?Missing IOS_WATCH_PROFILE_BASE64}" "${WIDGET_PROFILE:?Missing IOS_WATCH_WIDGET_PROFILE_BASE64}"
+            install_profile() {  # base64 profile, expected bundle id -> prints the profile's UUID
+              printf '%s' "$1" | base64 -D > "$signing/extra.mobileprovision"
+              security cms -D -i "$signing/extra.mobileprovision" > "$signing/extra.plist"
+              local id; id=$(/usr/libexec/PlistBuddy -c 'Print Entitlements:application-identifier' "$signing/extra.plist")
+              test "$id" = "$team.$2" || { echo "Profile is for $id, not $2" >&2; exit 1; }
+              local u; u=$(/usr/libexec/PlistBuddy -c 'Print UUID' "$signing/extra.plist")
+              cp "$signing/extra.mobileprovision" "$profiles/$u.mobileprovision"
+              echo "$u"
+            }
+            watch_uuid=$(install_profile "$WATCH_PROFILE" app.builtbyroger.skiwithme.watchkitapp)
+            widget_uuid=$(install_profile "$WIDGET_PROFILE" app.builtbyroger.skiwithme.watchkitapp.widget)
+          fi
           # the lock screen card is a second small program inside the app, with its own profile (#1083)
           card_uuid=
           if [ "$LOCK_CARD" = on ]; then
@@ -187,11 +210,11 @@ jobs:
           "$ssl" pkcs12 -export -legacy -in "$signing/identity.pem" -out "$signing/import.p12" -passout env:CERT_PASSWORD
           security import "$signing/import.p12" -P "$CERT_PASSWORD" -T /usr/bin/codesign -t cert -f pkcs12 -k "$keychain"
           api_key_b64="$API_KEY"
-          unset CERT CERT_PASSWORD PROFILE CARD_PROFILE API_KEY
+          unset CERT CERT_PASSWORD PROFILE CARD_PROFILE WATCH_PROFILE WIDGET_PROFILE API_KEY
           security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$keypass" "$keychain" >/dev/null
           security list-keychains -d user -s "$keychain" "$HOME/Library/Keychains/login.keychain-db"
           # Scope signing to the application target so Swift package resources use their own settings.
-          export TEAM_ID="$team" PROFILE_UUID="$uuid" PROFILE_PLIST="$signing/profile.plist" CARD_UUID="$card_uuid"
+          export TEAM_ID="$team" PROFILE_UUID="$uuid" PROFILE_PLIST="$signing/profile.plist" CARD_UUID="$card_uuid" WATCH_UUID="$watch_uuid" WIDGET_UUID="$widget_uuid"
           python3 - <<'PY'
           from pathlib import Path
           import os, plistlib, subprocess
@@ -219,13 +242,19 @@ jobs:
                       Path('ios/App/App/App.entitlements').write_bytes(plistlib.dumps(kept))
                       config['buildSettings']['CODE_SIGN_ENTITLEMENTS'] = 'App/App.entitlements'
           profiles = {'app.builtbyroger.skiwithme': os.environ['PROFILE_UUID']}
-          if os.environ['CARD_UUID']:
-              profiles['app.builtbyroger.skiwithme.card'] = os.environ['CARD_UUID']
-              card = next(x for x in objects.values() if x.get('isa') == 'PBXNativeTarget' and x.get('name') == 'LiveCard')
-              for cid in objects[card['buildConfigurationList']]['buildConfigurations']:
+          # the lock screen card, and the watch app with its widget: each only when it was added, with its own profile
+          extras = {'LiveCard': ('app.builtbyroger.skiwithme.card', os.environ['CARD_UUID']),
+              'SkiWithMeWatch': ('app.builtbyroger.skiwithme.watchkitapp', os.environ['WATCH_UUID']),
+              'SkiWithMeWidget': ('app.builtbyroger.skiwithme.watchkitapp.widget', os.environ['WIDGET_UUID'])}
+          for name, (bundle, uuid) in extras.items():
+              if not uuid:
+                  continue
+              profiles[bundle] = uuid
+              extra = next(x for x in objects.values() if x.get('isa') == 'PBXNativeTarget' and x.get('name') == name)
+              for cid in objects[extra['buildConfigurationList']]['buildConfigurations']:
                   if objects[cid]['name'] == 'Release':
                       objects[cid]['buildSettings'].update(CODE_SIGN_STYLE='Manual', DEVELOPMENT_TEAM=os.environ['TEAM_ID'],
-                          CODE_SIGN_IDENTITY='Apple Distribution', PROVISIONING_PROFILE_SPECIFIER=os.environ['CARD_UUID'])
+                          CODE_SIGN_IDENTITY='Apple Distribution', PROVISIONING_PROFILE_SPECIFIER=uuid)
           path.write_bytes(plistlib.dumps(project))
           options = dict(method='app-store-connect', destination='upload', signingStyle='manual',
               teamID=os.environ['TEAM_ID'], signingCertificate='Apple Distribution', manageAppVersionAndBuildNumber=False,

@@ -29,7 +29,7 @@ import { closeDay } from './dayend.js';
 import { goodDay, markAsked, noteLaunch, readRate, shouldAsk, writeRate } from './rateprompt.js';
 import { reopened } from './resume.js';
 import { COLORS, ZONES, fmtAge, DEFAULT_ANTIALIAS } from './mapstyle.js';
-import { LiveCard, cardContent } from './livecard.js';
+import { LiveCard, cardContent, rideTimes } from './livecard.js';
 // The 3D map (three.js) loads when the first mountain opens, not with the start screen.
 let mapCodeP = null;
 const mapCode = () => (mapCodeP ||= import('./map.js'));
@@ -75,6 +75,9 @@ import { FC_SHEETS } from './forecast/sheets.js';
 import { isUprightTablet } from './tablet.js';
 import { debounce, pageRows, LIST_FIRST, LIST_STEP } from './listpage.js';
 import { emergencyFor, mainNumber, telHref, fmtCoords, nearestLift, nearestRun, sourceHost } from './emergency.js';
+import { watchFriends, watchMeet, watchSos, watchNav, watchSnapshot, unescapeHtml, TurnCues, watchLift, watchTurn, routeLine, faceKey } from './watchlink.js';
+import { watchMap, WayUp, dayProfile } from './watchmap.js';
+import { facePicture } from './softface.js';
 import { FEEDBACK_TAGS, FEEDBACK_LABELS, FEEDBACK_MAX_AGE_DAYS, feedbackAsked, answerFeedback, flushFeedback } from './feedback.js';
 import { createErrorNotes, appKind } from './errornotes.js';
 import { RidePose, POSE, sharedSpeed } from './ridepose.js';
@@ -573,6 +576,7 @@ async function boot() {
   if (!consentOk()) { hideSplash(); await showConsent(); }
   if (inPhoneApp()) noteLaunch();   // the first app start never asks for a rating (src/rateprompt.js)
   prefs.set('simFree', false);   // older versions kept the simulation on between launches
+  startWatch();
   acct.setSimFree(S.simFree);
   const acctReady = S.acctReady = acct.loadConfig().then(() => acct.refreshMe()).then(() => { acct.syncConsent(TERMS_V).catch(() => {}); settingSync.sync().catch(() => {}); tidyMaps(); watchPassEnd(); renderAcctChip(); if (S.sheet === 'more' || S.sheet === 'pass') renderSheet(); powder.sync().catch(() => {}); });
   {
@@ -2441,6 +2445,7 @@ const spokenDist = (m) => {
   return ft < 1000 ? t('{0} feet', Math.max(50, Math.round(ft / 50) * 50)) : t('{0} miles', (m / 1609.34).toFixed(1));
 };
 const guide = new Guide(spokenDist);
+const turnCues = new TurnCues();   // wrist taps on the Apple Watch, on the same timing as the spoken directions
 
 /** The voice is the part of directions that needs a pass, or the pass of the group's creator (src/passrules.js). */
 /** The safety screen's rule about the phone: spoken directions are named only to someone who has them (owner, 2027-01-01). */
@@ -2478,6 +2483,10 @@ function speakNav() {
   const nav = S.nav;
   if (!nav || !nav.route) return;
   if (voiceOn()) for (const line of guide.update(nav, S.me?.speed || 0)) speaker.say(line, nav.fresh);
+  if (window.SkiWithMeWatch?.active) {
+    const cue = turnCues.update(nav, S.me?.speed || 0);
+    if (cue && cue.id !== S.lastCue) { S.lastCue = cue.id; setTimeout(() => pushWatch(true), 0); }   // a tap is due: send at once
+  }
   nav.fresh = false; nav.rerouted = false;
 }
 
@@ -2727,6 +2736,7 @@ function renderChrome() {
   // bottom bar: the run or lift you are on while skiing, the mountain's name otherwise (owner, 2026-11-29)
   const here = fresh && S.me.inBounds && S.resort ? hereNow(S.resort, S.me, S.lift, S.hereRun) : null;
   S.hereRun = here?.run || null;
+  S.here = here;
   showLockCard(here);
   const nm = $('#info-name');
   const hereHtml = !here ? esc(S.place?.name || '')
@@ -4804,6 +4814,143 @@ $('#map').addEventListener('pointerdown', () => { if (S.savedRouteShown && !S.na
 
 /** Once a second: refresh "last updated" ages, stale flags, autosave. */
 let ticks = 0;
+// ---------- Apple Watch (#312, docs/WATCH_PLAN.md)
+// The iPhone app's native layer (ios-beta/native.js) sets window.SkiWithMeWatch; the website and Android never do,
+// and a phone without a paired watch running SkiWithMe sends nothing. The watch only shows what is sent here.
+const watchCache = { stats: null, statsAt: 0, sos: null, sosAt: 0, sosKey: '', profile: null, profileAt: 0, map: null, mapOf: null };
+let wayUp = new WayUp();
+async function startWatch() {
+  const bridge = window.SkiWithMeWatch;
+  if (!bridge) return;
+  bridge.onCommand = (c) => { try { watchCommand(c); } catch (e) { console.warn('watch command failed', e); } };
+  await bridge.start();
+  setInterval(() => pushWatch(), 2000);
+  pushWatch(true);
+}
+
+function watchStats() {
+  if (!S.tracker) { watchCache.stats = watchCache.profile = null; watchCache.profileAt = 0; return null; }
+  const now = Date.now();
+  if (now - watchCache.profileAt > 60000) { watchCache.profile = dayProfile(S.tracker.points); watchCache.profileAt = now; }
+  if (!watchCache.stats || now - watchCache.statsAt > 5000) {
+    const st = S.tracker.stats;
+    watchCache.stats = { runs: st.runCount, vert: fmtVert(st.vert), dist: distParts(st.skiDist).join(' '), top: `${fmtSpeed(st.topSpeed)} ${speedUnit()}`, lifts: st.liftCount, time: fmtDur(st.skiTime), profile: watchCache.profile };
+    watchCache.statsAt = now;
+  }
+  return watchCache.stats;
+}
+
+/** The emergency screen's numbers and position, worked out again only every 10 s or when the mountain changes. */
+function watchSosNow() {
+  const now = Date.now(), key = S.place?.id || '';
+  if (watchCache.sos && key === watchCache.sosKey && now - watchCache.sosAt < 10000) return watchCache.sos;
+  const E = emergencyFor(S.place?.id);
+  let pos = null;
+  if (S.me) {
+    const near = [];
+    const on = S.me.inBounds && S.resort && trailAt(S.resort, S.me.x, S.me.y, { acc: S.me.acc });
+    const run = on ? null : S.me.inBounds && S.resort && nearestRun(S.resort, S.me.x, S.me.y);
+    const lift = S.me.inBounds && S.resort && nearestLift(S.resort, S.me.x, S.me.y);
+    if (on) near.push(t('On {0}', on.t.name || t('a connecting run'))); else if (run) near.push(t('Near {0}', run.name));
+    if (lift) near.push(t('Near lift {0}', lift.name));
+    const elev = S.me.inBounds ? S.geo.elev(S.me.x, S.me.y) : S.me.alt;
+    if (elev != null && Number.isFinite(elev)) near.push(t('Elevation {0}', fmtVert(elev)));
+    if (S.me.acc) near.push(t('Accuracy about {0}', fmtDist(S.me.acc)));
+    pos = { coords: fmtCoords(S.me.lat, S.me.lon).human, near, old: now - S.me.t > 120000 ? t('Last GPS fix at {0}', fmtClock(S.me.t)) : null };
+  }
+  watchCache.sos = watchSos(E, mainNumber(E.general), pos);
+  watchCache.sosAt = now; watchCache.sosKey = key;
+  return watchCache.sos;
+}
+
+/** "6 min wait now" (reported by skiers in the last half hour) or "usual wait 6 min". */
+const waitText = (sec, live) => { const d = sec < 60 ? t('under 1 min') : fmtDur(sec); return live ? t('{0} wait now', d) : t('usual wait {0}', d); };
+
+function watchNavNow() {
+  const nav = S.nav;
+  if (!nav) { turnCues.update(null); return null; }
+  const r = nav.route, s = r?.steps[0];
+  return watchNav({
+    to: nav.name || nav.target.name || t('Meeting point'),
+    next: nav.arrived ? t("You've arrived") : s ? unescapeHtml(r.steps[1] ? t('{0}, then {1}', stepText(s), stepText(r.steps[1], true)) : stepText(s)) : '',
+    meta: r && !nav.arrived ? `${fmtDur(r.time)} · ${fmtDist(r.dist)}` : '',
+    arrived: nav.arrived, problem: nav.problem?.title || null,
+    step: r ? r.steps.slice(0, 2).map((x) => `${x.kind}:${x.name || ''}`).join('|') + (nav.arrived ? '|arrived' : '') : '',
+    left: r && s && !nav.arrived ? fmtDist(s.dist) : null,
+    cue: turnCues.last, line: r && !nav.arrived ? routeLine(r.pts) : null,
+    ...(r && !nav.arrived ? watchTurn(r.steps, (x) => { const tr = S.resort.trails[x.ref]; return tr ? { name: x.name, color: runColor(S.resort, tr), sym: runSym(S.resort, tr) } : null; }) : { icon: nav.arrived ? 'end' : null }),
+    lift: r && !nav.arrived ? watchLift({ steps: r.steps, text: waitText }) : null,
+  });
+}
+
+/** The mountain's small map and the friends' pictures: each goes to the watch once, when it is first needed. */
+function watchFiles(bridge, list) {
+  if (S.resort && S.geo && watchCache.mapOf !== S.resort) {
+    watchCache.mapOf = S.resort; wayUp = new WayUp();
+    watchCache.map = watchMap(S.resort, S.geo, S.place?.id);
+  }
+  const map = S.resort && S.geo ? watchCache.map : null;
+  if (map) bridge.file('map', map.id, () => JSON.stringify(map));
+  // drawn without the graphics chip, so this also works with the phone in a pocket (src/softface.js)
+  for (const f of list) {
+    const color = /^#[0-9a-f]{6}$/i.test(f.color || '') ? f.color : '#2fb6a6';
+    if (f.avatar && bridge.file('face', faceKey(f.avatar, color), () => { try { return facePicture(f.avatar, color); } catch { return null; } })) break;   // one at a time
+  }
+  return map?.id || null;
+}
+
+/** Build the watch's snapshot from the app's state and send it (the bridge skips repeats and waits 2 s between sends). */
+function pushWatch(force = false) {
+  const bridge = window.SkiWithMeWatch;
+  if (!bridge?.active) return;
+  const fresh = S.me && Date.now() - S.me.t < 120000;
+  const me = fresh && S.geo ? S.me : null;
+  const fmt = { dist: fmtDist, age: (s) => fmtAge(s) };
+  const here = S.here?.lift ? { kind: 'lift', name: S.here.lift.name, color: COLORS.lift, sym: '↑', id: S.here.lift.id, down: !!S.lift?.down, mins: liftMins() }
+    : S.here?.run ? { kind: 'run', name: runName(S.here.run) || t('a connecting run'), color: runColor(S.resort, S.here.run), sym: runSym(S.resort, S.here.run), id: S.here.run.id } : null;
+  const inMap = me && me.inBounds && S.resort;
+  const up = wayUp.update({ me: inMap ? me : null, run: S.here?.run, lift: S.here?.lift, ride: S.lift, geo: S.geo, now: Date.now() });
+  let group = null;
+  let list = [];
+  if (S.group && S.place) {
+    list = S.geo ? friends().map((f) => ({ ...f, st: f.pos?.st, liftName: f.lift ? S.resort.lifts[f.lift.id]?.name : null })) : [];
+    const meet = S.map?.meet ? watchMeet(S.map.meet, me, fmt, t) : null;
+    group = { code: S.group.code, online: S.group.status === 'online', sharing: S.sharing, friends: watchFriends(list, me, fmt, t), meet };
+  }
+  const map = watchFiles(bridge, list);
+  bridge.push(watchSnapshot({
+    map, pos: inMap ? { x: me.x, y: me.y, up } : null,
+    units: S.units, lang: getLang(), resort: S.place?.name || null,
+    track: { on: !!S.tracker, kind: S.session?.kind || null, state: S.tracker ? ['idle', 'ski', 'lift'][S.tracker.state] : null, gps: !!fresh },
+    here, speed: fresh ? fmtSpeed(S.me.speed || 0) : null, speedUnit: speedUnit(),
+    moving: !!S.mlock?.locked, stats: watchStats(), group, nav: watchNavNow(),
+    // not following directions: the wait at the lift just ahead, when skiers have reported one
+    lift: !S.nav && S.resort && S.waitsPub ? watchLift({ lifts: S.resort.lifts, me: me && S.me.inBounds ? me : null, riding: !!S.lift, ...currentWaits(S.waitsPub, S.resort.lifts), text: waitText }) : null,
+    sos: S.place ? watchSosNow() : null,
+  }), force);
+}
+
+/** Whole minutes left on the lift being ridden, from its own ride time, or null. */
+function liftMins() {
+  const left = rideTimes(S.here.lift, S.lift, Date.now());
+  return left && Math.max(1, Math.round(left.to / 60 - Date.now() / 60000));
+}
+
+/** A button pressed on the watch. Each does what the same button on the phone does. */
+function watchCommand(c) {
+  if (c.type === 'map') window.SkiWithMeWatch?.resend();
+  if (S.place && S.resort) {
+    if (c.type === 'start' && !S.tracker) { startSession('solo'); renderSheet(); renderChrome(); toast(t('Tracking started from your watch.')); }
+    // a group ski day ends when the skier leaves the group, on the phone, as on the phone's own Group tab
+    else if (c.type === 'stop' && S.tracker && S.session?.kind !== 'group') endSession(t('Tracking ended from your watch.')).then(() => { S.historyLoaded = false; renderSheet(); });
+    else if (c.type === 'friend') { const f = friends().find((m) => m.id === c.id); if (f) startNav({ type: 'friend', id: f.id, name: f.name }).catch(console.warn); }
+    else if (c.type === 'meet' && S.map?.meet) startNav({ type: 'meet', name: S.map.meet.name || 'Meeting point' }).catch(console.warn);
+    else if (c.type === 'endnav' && S.nav) endNav();
+  }
+  watchCache.statsAt = 0;
+  setTimeout(() => pushWatch(true), 300);
+}
+
 function tick() {
   ticks++;
   // hidden (another app in front, screen off): only what tracking, directions and saving need keeps running (#327)
