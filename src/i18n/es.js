@@ -1220,6 +1220,7 @@ export default {
   2818: "Parte del camino es una caminata",
   2819: "Parte del camino es una caminata: {0}.",
   2820: "Hay terreno empinado en el camino o justo al lado. Respeta las señales de la estación y pregunta a los pisteros.",
+  2821: "{0} a pie, {1} de subida, {2} de bajada",
   2850: "Nieve y lluvia",
   2851: "Inclinación",
   2852: "Sol y sombra",

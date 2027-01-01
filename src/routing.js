@@ -19,7 +19,7 @@ const WALK_CLIMB = 6;               // seconds per metre climbed on foot
 // The straight walk between a place off the runs and the runs crosses ground nobody has checked. It counts as steep when
 // STEEP_MIN metres or more of it lie on ground of STEEP_DEG or more (about where avalanche ground begins).
 const STEEP_DEG = 30, STEEP_MIN = 20;
-const BESIDE = [0, 12, -12, 24, -24];   // metres to the sides of a hike where the ground is looked at (each over 24 m)
+const BESIDE = [0, 12, -12, 24, -24];   // metres to the sides of a walk where the ground is looked at (each over 24 m)
 const STEEP_EXTRA = 300;            // a gentler walk may be this many metres longer than the shortest one
 const STEEP_TIME = 600;             // and the whole way there this many seconds longer
 const STEEP_SLACK = 8;
@@ -247,9 +247,9 @@ export class Router {
     return on;
   }
 
-  /** What a marked hike (graph edge: hike) says beyond its length: rise, the metres it climbs along its line, and beside, the
-   *  metres of it with ground of STEEP_DEG or more under it or close to its sides. */
-  _hikeFacts(pts, bits) {
+  /** What a walk says beyond its length: beside, the metres of it with ground of STEEP_DEG or more under it or close to its
+   *  sides, and for a marked hike (graph edge: hike) rise and drop, the metres it climbs and descends along its line. */
+  _walkFacts(pts, bits, hike) {
     if (!this.geo) return {};
     const g = this.geo, lim = Math.tan((STEEP_DEG * Math.PI) / 180) * 24, line = [];
     for (const b of bits) line.push(...pts.slice(b.i0 + (line.length ? 2 : 0), b.i1));
@@ -262,7 +262,8 @@ export class Router {
         return Math.hypot(g.elev(x + 12, y) - g.elev(x - 12, y), g.elev(x, y + 12) - g.elev(x, y - 12)) >= lim;
       })) beside += total / n;
     }
-    return { rise: this._joinProfile({ pts: line })?.up ?? 0, ...(beside >= STEEP_MIN ? { beside } : {}) };
+    const p = hike && this._joinProfile({ pts: line });
+    return { ...(hike ? { rise: p?.up ?? 0, drop: p?.down ?? 0 } : {}), ...(beside >= STEEP_MIN ? { beside } : {}) };
   }
 
   /** A run's steepest 30 m in degrees, measured like a join's (memoised). */
@@ -989,7 +990,7 @@ export class Router {
     const list = tidy.length ? tidy : steps;
     list.forEach((s, i) => {
       s.over = s.lvl > max && s.dist >= TOUCH;
-      if (s.bits) { const on = this._steepOn(pts, s.bits, max); if (on) s.steepOn = on; if (s.hike) Object.assign(s, this._hikeFacts(pts, s.bits)); delete s.bits; }
+      if (s.bits) { const on = this._steepOn(pts, s.bits, max); if (on) s.steepOn = on; Object.assign(s, this._walkFacts(pts, s.bits, s.hike)); delete s.bits; }
       // a cut-across is described by the trail (or lift) it brings you to
       if (s.kind === 'cross') s.to = list.slice(i + 1).find((n) => n.name)?.name || null;
       // a walk off the trails at the start leads to the first trail or lift; at the end it leads to the destination

@@ -37,9 +37,17 @@ describe('hikes the map marks', () => {
     expect(hikeWarning(r, metres, metres).text).toContain('There is steep ground on the way or close beside it.');
     expect(go(map({ mark: hike })).steps.at(-1).beside).toBeUndefined();
   });
-  it('a map without the mark says what it said before', () => {
+  it('a walk without the mark stays a walk, with the same word about steep ground beside it', () => {
     const r = go(map({ cliff: true })), s = r.steps.at(-1);
-    expect([s.kind, s.hike, s.gate, s.rise, s.beside, walkNote(s), hikeWarning(r, metres, metres)]).toEqual(['walk', undefined, undefined, undefined, undefined, null, null]);
+    expect([s.kind, s.hike, s.gate, s.rise, s.drop, hikeWarning(r, metres, metres)]).toEqual(['walk', undefined, undefined, undefined, undefined, null]);
+    expect(walkNote(s).text).toBe('steep ground close beside');
+    expect(go(map()).steps.at(-1).beside).toBeUndefined();
+  });
+  it('the metres down are told beside the metres up, when there are enough of them', () => {
+    const hump = (down) => { const m = map({ mark: hike }); m.geo.elev = (x) => 1500 + (x < 200 ? Math.max(0, x) * 0.2 : 40 - ((Math.min(400, x) - 200) / 200) * down); return new Router(m.resort, m.geo); };
+    expect(hikeWarning(go(hump(25)), metres, metres).text).toBe('400 m on foot, 40 m up, 25 m down.');
+    expect(hikeWarning(go(hump(8)), metres, metres).text).toBe('400 m on foot, 40 m up.');
+    expect(new Guide(metres).update({ route: go(hump(25)), name: 'Bowl', fresh: true }, 1).join(' ')).toContain('400 m on foot, 40 m up, 25 m down.');
   });
   it('the mark changes no way, distance or time', () => {
     const a = go(map({ cliff: true })), b = go(map({ mark: gate, cliff: true }));

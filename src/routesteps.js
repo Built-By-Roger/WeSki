@@ -100,6 +100,8 @@ export const stepClimb = (s) => s.rise ?? s.climb ?? 0;
 
 /** A climb worth a word beside a distance. */
 const CLIMB_TELL = 5;
+/** A descent on a hike worth a word: less is the ground's ups and downs. */
+const DROP_TELL = 10;
 
 /** A step on a marked hike: "Hike 670 m, 77 m up". fmtUp: metres of height to text. */
 export function hikeText(s, fmtDist, fmtUp, lower = false) {
@@ -111,11 +113,14 @@ export function hikeText(s, fmtDist, fmtUp, lower = false) {
 /** The line under a hike through the resort's own gate, or ''. */
 export const gateNote = (s) => (s?.gate ? t('Through the resort’s gate: check that it is open.') : '');
 
-/** Warning before the start when the way has a marked hike in it: how long, how high, its gate and steep ground near it. */
+/** The hikes among these steps together, for footText(): {dist, up, down}. */
+export const hikeTotal = (steps) => ({ ...onFoot({ steps }), down: steps.reduce((n, s) => n + (s.drop || 0), 0) });
+
+/** Warning before the start when the way has a marked hike in it: how long, metres up and down, its gate and steep ground near it. */
 export function hikeWarning(r, fmtDist, fmtUp) {
   const all = (r?.steps || []).filter((s) => s.hike);
   if (!all.length) return null;
-  const sum = onFoot({ steps: all });
+  const sum = hikeTotal(all);
   const steep = all.some((s) => s.beside || s.steepOn === 'link');
   return { title: t('Part of the way is a hike'), text: [t('{0}.', footText(sum, fmtDist, fmtUp)), gateNote(all.find((s) => s.gate)),
     steep && t('There is steep ground on the way or close beside it. Follow the resort’s signs and ask ski patrol.')].filter(Boolean).join(' ') };
@@ -129,5 +134,5 @@ export function onFoot(r) {
   return dist >= 50 || up >= CLIMB_TELL || s.some((x) => x.hike) ? { dist, up: up >= CLIMB_TELL ? up : 0 } : null;
 }
 
-/** onFoot() in words: "311 m on foot, 9 m up". */
-export const footText = (f, fmtDist, fmtUp) => (f.up ? t('{0} on foot, {1} up', fmtDist(f.dist), fmtUp(f.up)) : t('{0} on foot', fmtDist(f.dist)));
+/** onFoot() or hikeTotal() in words: "311 m on foot, 9 m up", with the metres down of a hike that has them. */
+export const footText = (f, fmtDist, fmtUp) => (f.down >= DROP_TELL ? t('{0} on foot, {1} up, {2} down', fmtDist(f.dist), fmtUp(f.up), fmtUp(f.down)) : f.up ? t('{0} on foot, {1} up', fmtDist(f.dist), fmtUp(f.up)) : t('{0} on foot', fmtDist(f.dist)));

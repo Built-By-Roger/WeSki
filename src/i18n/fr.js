@@ -1220,6 +1220,7 @@ export default {
   2818: "Une partie du trajet se fait à pied",
   2819: "Une partie du trajet se fait à pied : {0}.",
   2820: "Il y a du terrain raide sur le chemin ou juste à côté. Suis les panneaux de la station et demande aux pisteurs.",
+  2821: "{0} à pied, {1} de montée, {2} de descente",
   2850: "Neige et pluie",
   2851: "Inclinaison",
   2852: "Soleil et ombre",

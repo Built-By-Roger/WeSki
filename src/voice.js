@@ -6,7 +6,7 @@ export const GPS_SLACK = 15;    // metres: GPS fixes arrive about a second late 
 export const PREP_S = 25;       // early "in 300 feet…" heads-up
 
 import { t, nameText, speechLang, onLangChange } from './i18n.js';
-import { walkNote, downNote, gateNote, hikeText, onFoot, footText } from './routesteps.js';
+import { walkNote, downNote, gateNote, hikeText, hikeTotal, footText } from './routesteps.js';
 
 /** A lift step's text, with where to get off when that is not the top (config lift_unloading). */
 export const getOff = (s, ride) => (s.off ? t('{0}, get off at the middle station', ride) : ride);
@@ -63,7 +63,7 @@ export class Guide {
     // a walk off the runs over steep ground, at the start or the end: said once, as soon as the way includes one
     const steepWalk = r.steepWalk && once('steep walk:' + nav.name) ? t('Caution: part of the way is off the runs, over steep ground. The app does not know a safe way.') : '';
     // a marked hike: how long and how high, once as soon as the way includes it (not the numbers when it is the step said now), and its gate
-    const hikes = steps.filter((s) => s.hike), total = onFoot({ steps: hikes });
+    const hikes = steps.filter((s) => s.hike), total = hikeTotal(hikes);
     const hike = hikes.length && once('hike:' + nav.name) ? [nav.fresh && cur.hike ? '' : t('Part of the way is a hike: {0}.', footText(total, this.fmt, this.fmt)), gateNote(hikes.find((s) => s.gate))].filter(Boolean).join(' ') : '';
     const caution = (s) => {
       const w = s.steep && steepWalk ? null : walkNote(s), down = downNote(s);

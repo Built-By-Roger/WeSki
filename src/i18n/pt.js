@@ -1220,6 +1220,7 @@ export default {
   2818: "Parte do caminho é a pé",
   2819: "Parte do caminho é a pé: {0}.",
   2820: "Há terreno íngreme no caminho ou mesmo ao lado. Segue a sinalização da estância e pergunta à patrulha de esqui.",
+  2821: "{0} a pé, {1} de subida, {2} de descida",
   2850: "Neve e chuva",
   2851: "Inclinação",
   2852: "Sol e sombra",

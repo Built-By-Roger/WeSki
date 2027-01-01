@@ -19,7 +19,7 @@ function map({ deg = 0, steepFor = 60, up = false, pieces = [[0, 200]], mapped =
   edges.push({ a: nodes.length - 1, b: 0, k: 'p', r: 0, len: 3200, bi: false });
   for (const e of edges) e.pts ??= [...nodes[e.a].slice(0, 2), ...nodes[e.b].slice(0, 2)];
   const R = { trails: [{ id: 0, name: 'Home', d: 0 }], lifts: [{ id: 0, name: 'Chair', dur: 400 }], graph: { nodes, edges } };
-  return new Router(R, { elev: (x, y) => (y > 1 ? 1000 : z(x)) });
+  return new Router(R, { elev: (x, y) => (y > 100 ? 1000 : z(x)) });
 }
 const walkOf = (r, maxDiff = 1) => {
   const x = r.route({ node: 1 }, { node: 0 }, { maxDiff, closed: new Set(), tol: 'high' });
@@ -40,8 +40,10 @@ describe('steep walks inside a route', () => {
       expect(walkNote(s)).toEqual({ text: 'steep walk', say: 'Caution: steep walk.', strong: true });
     }
   });
-  it('a mapped path is told with a milder wording', () => {
-    const { s } = walkOf(map({ deg: 34, mapped: true }));
+  it('a mapped path is told with a milder wording, until the ground is steep enough beside it', () => {
+    const steep = walkOf(map({ deg: 34, mapped: true })).s;
+    expect([steep.steepOn, walkNote(steep).text]).toEqual(['path', 'steep ground close beside']);
+    const { s } = walkOf(map({ deg: 28, mapped: true }), 0);
     expect(s.steepOn).toBe('path');
     expect(walkNote(s)).toEqual({ text: 'may be steep in places', say: 'This path may be steep in places.', strong: false });
   });

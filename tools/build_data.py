@@ -30,6 +30,7 @@ from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import substring
 
 import barriers
+import hike_marks
 import loose_start
 import not_places
 import official_ratings
@@ -1065,15 +1066,13 @@ def main():
     links, over, climbers = ski_joins.sort_out(kept, G.pts, bar.between, elev)
     if walked or dropped:
         print(f"uphill ski joins: {walked} made walks, {dropped} left out (they climbed)")
-    def run_is(w, ref):
-        """A config link names a run by its name, or an unnamed OpenStreetMap piece by its way id ("trail:#123")."""
-        T = trails[w["ref"]]
-        return T["name"] == ref or (ref.startswith("#") and T.get("osm") is not None and str(T["osm"]) == ref[1:])
-
-    ends = {P["name"]: P for P in pois if P["kind"] in ("lift", "lifttop")}
+    run_is = lambda w, ref: hike_marks.run_is(trails[w["ref"]], ref)
+    ends = hike_marks.lift_ends(pois)
+    if bad := hike_marks.unknown_names(cfg.get("links", []), trails, ends):
+        raise AssertionError(f"links: nothing on the map is called {', '.join(map(repr, bad))}")   # all at once, not one a build
     via, made_up, marks = {}, len(links), {}
     for a_name, b_name, *how in cfg.get("links", []):
-        if how[:1] in (["hike"], ["hike gate"]):
+        if how[:1] in hike_marks.HIKES:
             # hike-to terrain: walk from a lift end (or a run's top) to where a run starts, e.g. a bowl
             # reached on foot along a ridge. Directions show it as a walk, in both directions.
             cb = [w for w in gw if w["k"] == "p" and run_is(w, b_name[6:])]
@@ -1089,7 +1088,7 @@ def main():
             top = wb["line"].coords[0][:2]
             start = cut(wa, top) if wa else A["n"]
             links.append((start, cut(wb, top), "w", True))
-            marks[frozenset(links[-1][:2])] = {"hike": 1, **({"gate": 1} if how[0] == "hike gate" else {})}   # directions say so
+            marks[links[-1][:2]] = how[0] == "hike gate" or marks.get(links[-1][:2], False)   # directions say so
             if len(how) > 1:      # points in between: round a lake
                 e_n = [tf.transform(lon, lat) for lon, lat in how[1]]
                 via[links[-1][:2]] = [(e - x0, n - y0) for e, n in e_n]
@@ -1201,7 +1200,9 @@ def main():
             print(f"LOOK: a link of the config leads through a {what}: {link_text(a, b_)}")
     for e in edges:
         if e["k"] == "w" and e["r"] < 0:
-            e.update(marks.get(frozenset((e["a"], e["b"])), {}))
+            for (start, run), gate in marks.items():   # a walk that climbs enough on the way to the run is a hike
+                if {start, run} == {e["a"], e["b"]}:
+                    e.update(hike_marks.mark(e["pts"] if start == e["a"] else hike_marks.back(e["pts"]), elev, gate))
 
     # A join through water, over a railway or a cliff goes along a mapped path when one leads there: over its bridge, round the lake
     cand, by_path = {}, 0

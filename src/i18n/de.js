@@ -1220,6 +1220,7 @@ export default {
   2818: "Ein Teil des Wegs geht zu Fuß",
   2819: "Ein Teil des Wegs geht zu Fuß: {0}.",
   2820: "Auf dem Weg oder dicht daneben ist steiles Gelände. Beachte die Schilder des Skigebiets und frag die Pistenrettung.",
+  2821: "{0} zu Fuß, {1} bergauf, {2} bergab",
   2850: "Schnee und Regen",
   2851: "Steilheit",
   2852: "Sonne und Schatten",

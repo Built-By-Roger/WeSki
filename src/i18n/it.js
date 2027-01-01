@@ -1220,6 +1220,7 @@ export default {
   2818: "Una parte del percorso è a piedi",
   2819: "Una parte del percorso è a piedi: {0}.",
   2820: "C’è terreno ripido sul percorso o subito accanto. Segui i cartelli della stazione e chiedi al soccorso piste.",
+  2821: "{0} a piedi, {1} di salita, {2} di discesa",
   2850: "Neve e pioggia",
   2851: "Pendenza",
   2852: "Sole e ombra",
