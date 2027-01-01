@@ -38,6 +38,7 @@ The five places were looked at again on that build before anything was moved. Bo
 ### Kelle: red above the fork, black below it
 
 - The upper part (22941637) goes from black to red. The lower part (53764523) stays black and is now called Kelle Schwarz. Sources: the printed map of 2026-27 and the operator's live map, each read on 2027-01-01, and a second reader who did not know our level (`docs/TWO_COLOUR_CHECK.md`).
+- **Kelle Schwarz is the operator's own name.** Its live piste map lists two entries with the number 29: "Kelle" with the red sign and "Kelle Schwarz" with the black one (page saved 2027-01-01 at 18:39 and 19:21 UTC, the same both times). It has no 29a; only the printed map calls the red way round 29a.
 - **Our fork lies where the printed map's fork lies.** The printed map of 2026-27 (Cervino Ski Paradise, linked from www.cervinia.it) was opened again on 2027-01-01 to check this. It draws number 29 red from Gifthittli down to a tight double bend. Right after that bend it splits: black 29 to one side, red 29a to the other. White Hare (28) joins 29a, and then the black piece comes back in. From there 29 is red down to Breitboden.
 - Our map has the same order: Kelle red from Gifthittli, the double bend at about (12310, 12550), the fork at (12196, 12613), White Hare joining Umfahrung Kelle at (12620, 12970), and the black piece coming back in at (12387, 13132).
 - The swisstopo photo shows a track under both branches at the fork.

@@ -12,6 +12,8 @@ Findings only, no line moved. Every map was pulled fresh, and its build compared
 | Anzère (`anzere`) | e21b388374e3 | 2,250 m | 14 / 14 | 26 of 26 | 1 |
 | Pizol (`pizol`) | 4ca72e274bac | 2,250 m | 21 / 21 | 27 of 28 | 2 |
 | Saas-Fee (`saas-fee`) | 8370088681a7 | 2,250 m | 9 / 9 | 28 of 54 | 1 |
+| Schönried/Saanenmöser/Zweisimmen (`schonried-saanenmoser-zweisimmen-st-step`) | f1fae664b150 | 2,000 m | 27 / 27 | 32 of 32 | 2 |
+| Bürchen-Törbel (`burchen-torbel`) | 946ac9cb6e61 | 2,250 m | 7 / 7 | 13 of 14 | 1 |
 
 ## Andermatt-Sedrun
 
@@ -50,3 +52,16 @@ Findings only, no line moved. Every map was pulled fresh, and its build compared
 - **Nothing to move.** Waldweg, Wang and Kalbermatten lie on their forest roads, Galen and Sperwerzucht in their open strips.
 - No offset of the whole map was found. No picture was refused and none was missing.
 - **Sperwerzucht (779855676, red) crosses a mountain stream at (2040 to 2068, 5412 to 5433) where the summer photo shows no bridge (row 1944).** The track ends on the eastern bank.
+
+## Schönried/Saanenmöser/Zweisimmen
+
+- **Nothing to move.** Most runs are drawn with few points over open meadow, where the photo does not show where they go. Ostgrat West (95409409) and Parwengesattel (34486000) lie in their strips between the trees.
+- No offset of the whole map was found. No picture was refused and none was missing.
+- Run 33 (20034203406) crosses two small groups of trees at (990 to 1060, 2350) and (1100 to 1145, 2350), and Horneggli - Schönried (95407386) touches the edge of some. No continuous cut lies beside them. Left.
+- Railway (list only, nothing changed): Talabfahrt Zweisimmen (86249809) crosses it at (6597, 7095), where the photo shows a small structure on the line. Whether it is a bridge, a tunnel or a level crossing must be read from the resort's map before anything is hidden.
+
+## Bürchen-Törbel
+
+- **Nothing to move.** Ronalpa (1349525816) lies on its forest road, with short cuts at the bends; the others lie in their open strips or along the village road.
+- Schwenni (586897161) passes 40 m of trees at (2030, 1345 to 1390), under 10 m beside a gap. Left.
+- No offset of the whole map was found. No picture was refused and none was missing.

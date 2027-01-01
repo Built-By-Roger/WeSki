@@ -37,5 +37,12 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "drop_ways": {
+  "92129464": "Pekelný vrch: neither on the resort's list of lifts and runs in use nor on its winter map, which shows lifts A to F and runs 1 to 5 (mladebuky.cz/lyzarske-centrum-ski-buky/), read 2027-01-01",
+  "1020097718": "Šmejkalka: neither on the resort's list of lifts and runs in use nor on its winter map, which shows lifts A to F and runs 1 to 5 (mladebuky.cz/lyzarske-centrum-ski-buky/), read 2027-01-01",
+  "211195164": "a run of the chair Pekelný vrch, which is gone: neither on the resort's list of lifts and runs in use nor on its winter map, which shows lifts A to F and runs 1 to 5 (mladebuky.cz/lyzarske-centrum-ski-buky/), read 2027-01-01",
+  "211195165": "a run of the chair Pekelný vrch, which is gone: neither on the resort's list of lifts and runs in use nor on its winter map, which shows lifts A to F and runs 1 to 5 (mladebuky.cz/lyzarske-centrum-ski-buky/), read 2027-01-01",
+  "211195166": "a run of the chair Pekelný vrch, which is gone: neither on the resort's list of lifts and runs in use nor on its winter map, which shows lifts A to F and runs 1 to 5 (mladebuky.cz/lyzarske-centrum-ski-buky/), read 2027-01-01"
  }
 }
