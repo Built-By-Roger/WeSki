@@ -3,6 +3,7 @@
 import Foundation
 import SwiftUI
 import UIKit
+import UserNotifications
 import WatchConnectivity
 import WatchKit
 import WidgetKit
@@ -28,6 +29,7 @@ final class WatchModel: NSObject, ObservableObject {
     private var queued: [[String: Any]] = []
     private var activated = false
     private var lastCue = ""
+    private var lastCuePlayed = false
     private var lastWidgetKey = ""
     private var lastWidgetReload = Date.distantPast
 
@@ -47,12 +49,13 @@ final class WatchModel: NSObject, ObservableObject {
         checkMap()
         loadFaces()
         lastCue = snap?.nav?.cue?.id ?? ""   // never tap again for a cue already felt before the app restarted
+        UNUserNotificationCenter.current().delegate = self
         if WCSession.isSupported() {
             WCSession.default.delegate = self
             WCSession.default.activate()
         }
         #if targetEnvironment(simulator)
-        watchSimulatorFolder()
+        startSimulatorLink()
         #endif
     }
 
@@ -66,6 +69,14 @@ final class WatchModel: NSObject, ObservableObject {
     func refresh() { if activated && reachable { send(["cmd": "refresh"], done: nil) } }
 
     private func send(_ message: [String: Any], done: String?) {
+        #if targetEnvironment(simulator)
+        if SimulatorLink.on {
+            say(done)
+            SimulatorLink.press(message)
+            if done != nil { WKInterfaceDevice.current().play(.click) }
+            return
+        }
+        #endif
         guard activated else {
             queued.append(message)
             say(tr("Connecting to your iPhone…"))
@@ -98,7 +109,7 @@ final class WatchModel: NSObject, ObservableObject {
         snap = new
         checkMap()
         loadFaces()
-        tapForDirections(new.nav?.cue)
+        if let cue = new.nav?.cue, cue.asked != true { play(cue.id, cue.kind) }
         reloadWidgetIfNeeded(new)
     }
 
@@ -143,17 +154,28 @@ final class WatchModel: NSObject, ObservableObject {
     }
 
     /// One tap per cue from the phone (src/watchlink.js TurnCues, the spoken directions' timing): a light one when a turn
-    /// is coming, a strong one at the turn, and distinct ones for a new route and for arriving.
-    private func tapForDirections(_ cue: TurnCue?) {
-        guard let cue, cue.id != lastCue else { return }
-        lastCue = cue.id
+    /// is coming, a strong one at the turn, and distinct ones for a new route and for arriving. False when it could not be
+    /// felt: the system plays nothing for an app that is not active (wrist down).
+    @discardableResult
+    private func play(_ id: String, _ kind: String) -> Bool {
+        guard id != lastCue else { return lastCuePlayed }
+        lastCue = id
+        lastCuePlayed = WKApplication.shared().applicationState == .active
+        guard lastCuePlayed else { return false }
         let device = WKInterfaceDevice.current()
-        switch cue.kind {
+        switch kind {
         case "prep": device.play(.click)
         case "turn": device.play(.directionUp)
         case "arrive": device.play(.success)
         default: device.play(.start)
         }
+        return true
+    }
+
+    /// The phone asks for a tap and waits 1.5 s for the answer before it shows a notification instead, so one that took
+    /// more than a second to get here is not played.
+    private func tap(_ id: String, _ kind: String, sent: Double) -> Bool {
+        Date().timeIntervalSince1970 - sent < 1 && play(id, kind)
     }
 
     /// The watch face only needs a fresh picture when what it shows changes, and the system limits reloads.
@@ -197,7 +219,7 @@ extension WatchModel: WCSessionDelegate {
     nonisolated func session(_ session: WCSession, didReceiveApplicationContext applicationContext: [String: Any]) {
         guard let json = applicationContext["s"] as? String else { return }
         #if targetEnvironment(simulator)
-        NSLog("SWMLINK watch got context \(json.count)")
+        SimulatorLink.note("watch got a real context, \(json.count) letters")
         #endif
         Task { @MainActor in self.apply(json: json) }
     }
@@ -207,7 +229,7 @@ extension WatchModel: WCSessionDelegate {
         guard let kind = file.metadata?["kind"] as? String, let key = file.metadata?["key"] as? String,
               let data = try? Data(contentsOf: file.fileURL) else { return }
         #if targetEnvironment(simulator)
-        NSLog("SWMLINK watch got a real file \(kind)")
+        SimulatorLink.note("watch got a real file \(kind)")
         #endif
         keep(data, kind: kind, key: key)
     }
@@ -224,29 +246,63 @@ extension WatchModel: WCSessionDelegate {
     nonisolated func session(_ session: WCSession, didReceiveMessage message: [String: Any]) {
         guard let json = message["s"] as? String else { return }
         #if targetEnvironment(simulator)
-        NSLog("SWMLINK watch got message \(json.count)")
+        SimulatorLink.note("watch got a real message, \(json.count) letters")
         #endif
         Task { @MainActor in self.apply(json: json) }
+    }
+
+    nonisolated func session(_ session: WCSession, didReceiveMessage message: [String: Any], replyHandler: @escaping ([String: Any]) -> Void) {
+        guard let id = message["tap"] as? String, let kind = message["kind"] as? String, let sent = message["at"] as? Double else {
+            replyHandler([:])
+            return
+        }
+        Task { @MainActor in replyHandler(["played": self.tap(id, kind, sent: sent)]) }
+    }
+}
+
+extension WatchModel: UNUserNotificationCenterDelegate {
+    /// With this app in front, also with the wrist down, the system silences the phone's notifications unless told
+    /// otherwise here. A turn already played by `play` stays silent.
+    nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
+                                            withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+        let cue = notification.request.content.userInfo["cue"] as? String
+        Task { @MainActor in completionHandler(cue != nil && cue == self.lastCue && self.lastCuePlayed ? [] : [.banner, .list, .sound]) }
     }
 }
 
 #if targetEnvironment(simulator)
-/// Files do not travel between two simulators, so there the phone also leaves them in a folder on the Mac
-/// (SimulatorFiles in SkiWithMeWatchPlugin.swift). From here on they take the same way as a file from a real phone.
+/// Only in the simulator: the other end of the folder described in SkiWithMeWatchPlugin.swift.
+enum SimulatorLink {
+    static let folder = URL(fileURLWithPath: "/tmp/skiwithme-link")
+    static var on: Bool { FileManager.default.fileExists(atPath: folder.appendingPathComponent("on").path) }
+    static func press(_ message: [String: Any]) {
+        guard let data = try? JSONSerialization.data(withJSONObject: message) else { return }
+        try? data.write(to: folder.appendingPathComponent("press_\(Int(Date().timeIntervalSince1970 * 1000))"), options: .atomic)
+    }
+    static func note(_ text: String) {
+        let url = folder.appendingPathComponent("notes-watch.txt"), old = (try? Data(contentsOf: url)) ?? Data()
+        try? (old + Data("\(Date().timeIntervalSince1970) \(text)\n".utf8)).write(to: url)
+    }
+}
+
 extension WatchModel {
-    private func watchSimulatorFolder() {
+    /// Looks for snapshots and files from the phone ten times a second. What is found takes the same way as from a real phone.
+    private func startSimulatorLink() {
         Task { @MainActor in
-            let folder = URL(fileURLWithPath: "/tmp/skiwithme-simulator-files")
             var seen: [String: Date] = [:]
+            var linked = false
             while true {
-                for url in (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? [] {
-                    let name = url.lastPathComponent
-                    let date = (try? FileManager.default.attributesOfItem(atPath: url.path))?[.modificationDate] as? Date ?? .distantPast
-                    guard seen[name] != date, let cut = name.firstIndex(of: "_"), let data = try? Data(contentsOf: url) else { continue }
+                if SimulatorLink.on && !linked { linked = true; linkReady(reachable: true) }
+                for name in (try? FileManager.default.contentsOfDirectory(atPath: SimulatorLink.folder.path)) ?? [] where name == "state" || name.hasPrefix("file_") {
+                    let url = SimulatorLink.folder.appendingPathComponent(name)
+                    guard let date = (try? FileManager.default.attributesOfItem(atPath: url.path))?[.modificationDate] as? Date,
+                          seen[name] != date, let data = try? Data(contentsOf: url) else { continue }
                     seen[name] = date
-                    keep(data, kind: String(name[..<cut]), key: String(name[name.index(after: cut)...]))
+                    if name == "state" { apply(json: String(decoding: data, as: UTF8.self)); continue }
+                    let parts = name.split(separator: "_", maxSplits: 2).map(String.init)
+                    if parts.count == 3 { keep(data, kind: parts[1], key: parts[2]) }
                 }
-                try? await Task.sleep(nanoseconds: 500_000_000)
+                try? await Task.sleep(nanoseconds: 100_000_000)
             }
         }
     }

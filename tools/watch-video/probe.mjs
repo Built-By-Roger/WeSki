@@ -1,9 +1,9 @@
 // A short first try: do the two simulators pair, does the link carry messages both ways, and how smooth are the films?
 //   node tools/watch-video/probe.mjs <built folder> <results folder>
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { Friend, CAST, lift, newGroup, run, startServer, wait } from './world.mjs';
-import { Gps, Hand, devices, film, install, deadline, listen, settle, say, shot, simctl } from './mac.mjs';
+import { Gps, Hand, devices, film, install, bridge, deadline, freshLink, keepNotes, settle, say, shot, simctl } from './mac.mjs';
 
 const built = resolve(process.argv[2]), out = resolve(process.argv[3]);
 mkdirSync(out, { recursive: true });
@@ -12,7 +12,8 @@ const server = await startServer(), code = await newGroup(server.origin);
 say(`server up, group ${code}`);
 const d = await devices();
 await settle(240); install(d, built); await settle(120);
-const logs = ['phone', 'watch'].map((w) => listen(d[w], join(out, `log-${w}.txt`)));
+freshLink();
+say(`inside the phone app: ${readdirSync(join(built, 'App.app')).filter((f) => f === 'Watch')} ${existsSync(join(built, 'App.app/Watch')) ? readdirSync(join(built, 'App.app/Watch')) : 'no watch app'}`);
 const gps = new Gps(d.phone);
 gps.stand(lift('Jet Triple Chair').at(-1));
 const phone = new Hand('phone', d.phone, built, out), watch = new Hand('watch', d.watch, built, out);
@@ -27,8 +28,15 @@ try {
   await wait(15000); both('launched');
   await attempt('dumps', async () => { await dump(phone, 'start'); await dump(watch, 'start'); });
   await attempt('terms', async () => {
-    await phone.tap('I have read and agree', { wait: 30 });
-    await wait(700); both('ticked');
+    const box = { text: 'I have read and agree', kind: 'switch', wait: 30 };
+    for (const [name, how] of [['square', { dx: -163 }], ['element', { how: 'element' }], ['press', { dx: -163, hold: 0.12 }], ['relaunch', null], ['square again', { dx: -163 }]]) {
+      if (how) await phone.do('tap', { ...box, ...how }); else { await phone.do('launch', {}, 120000); await wait(20000); }
+      await wait(2000);
+      const now = await phone.do('find', box);
+      say(`tick by ${name}: value ${now.value}`);
+      if (now.value === '1') break;
+    }
+    both('ticked');
     await phone.tap('I understand and agree');
   });
   await wait(6000); both('start-screen');
@@ -42,6 +50,7 @@ try {
   filming = await film(d, out);
   await attempt('ski here', async () => { await phone.tap('Ski Here', { wait: 20 }); });
   await wait(20000); both('mountain'); await dump(phone, 'mountain'); await dump(watch, 'mountain');
+  if (!(await watch.do('find', { text: 'Start tracking', wait: 20 })).ok) { say('the real link brought nothing'); bridge(); await wait(6000); both('bridged'); }
   await attempt('start tracking', async () => { await watch.tap('Start tracking'); });
   await wait(4000); both('tracking');
   const down = run('The Jet');
@@ -57,7 +66,7 @@ try {
   });
 } finally {
   if (filming) { const end = await filming.stop(); writeFileSync(join(out, 'film.json'), JSON.stringify({ ...filming.starts, end, taps: [...phone.log, ...watch.log] }, null, 1)); }
-  for (const l of logs) l.kill();
+  keepNotes(out);
   say(simctl('list', 'pairs'));
   for (const h of [phone, watch]) if (!h.gone) await h.do('quit').catch(() => {});
   await wait(5000);

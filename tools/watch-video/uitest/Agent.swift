@@ -55,10 +55,11 @@ final class Agent: XCTestCase {
                 let f = e.frame
                 label = e.label
                 at = CGPoint(x: f.midX + (num(c, "dx") ?? 0), y: f.midY + (num(c, "dy") ?? 0))
-                if c["op"] as? String == "find" { return ["ok": true, "label": label, "x": f.midX, "y": f.midY, "fw": f.width, "fh": f.height] }
+                if c["op"] as? String == "find" { return ["ok": true, "label": label, "x": f.midX, "y": f.midY, "fw": f.width, "fh": f.height, "value": "\(e.value ?? "")", "enabled": e.isEnabled] }
+                if c["how"] as? String == "element" { let t0 = now(); e.tap(); return ["ok": true, "label": label, "x": f.midX, "y": f.midY, "t0": t0, "t1": now()] }
             }
             let t0 = now()
-            point(at!.x, at!.y).tap()
+            if let hold = num(c, "hold") { point(at!.x, at!.y).press(forDuration: Double(hold)) } else { point(at!.x, at!.y).tap() }
             return ["ok": true, "label": label, "x": at!.x, "y": at!.y, "t0": t0, "t1": now()]
         case "drag":
             let x = num(c, "x")!, y = num(c, "y")!, x2 = num(c, "x2")!, y2 = num(c, "y2")!

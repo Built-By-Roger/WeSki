@@ -135,10 +135,11 @@ export async function film({ phone, watch }, out) {
 }
 
 export const shot = (udid, file) => quiet('io', udid, 'screenshot', file);
-/** Notes the link's own lines (SWMLINK) and the phone page's messages while everything runs. */
-export function listen(udid, file) {
-  const fd = openSync(file, 'w');
-  return spawn('xcrun', ['simctl', 'spawn', udid, 'log', 'stream', '--style', 'compact', '--level', 'info', '--predicate', 'eventMessage CONTAINS "SWMLINK" OR (process == "App" AND eventMessage CONTAINS "⚡️") OR (process == "SkiWithMeWatch" AND messageType >= 16)'], { stdio: ['ignore', fd, fd] });
-}
+/** The folder the two apps share in the simulator (SimulatorLink in both apps). */
+export const NOTES = '/tmp/skiwithme-link';
+export function freshLink() { rmSync(NOTES, { recursive: true, force: true }); mkdirSync(NOTES, { recursive: true }); }
+/** Carry messages through the folder from now on, where WatchConnectivity does not between simulators. */
+export function bridge() { writeFileSync(join(NOTES, 'on'), ''); say('messages go through the folder from now on'); }
+export function keepNotes(out) { for (const w of ['phone', 'watch']) if (existsSync(join(NOTES, `notes-${w}.txt`))) writeFileSync(join(out, `notes-${w}.txt`), readFileSync(join(NOTES, `notes-${w}.txt`))); }
 /** Nothing may hold the Mac for long: ends everything after `mins` minutes. */
 export function deadline(mins) { setTimeout(() => { say(`out of time after ${mins} minutes`); process.exit(3); }, mins * 60000).unref(); }
