@@ -54,3 +54,28 @@ lacks it too. Nothing here was tried on a real phone.
 | `czarna-gora` | no list may be read | robots.txt names our kind of client |
 | `tarvisio-tarvis` | no list may be read | one site is closed to us, the other does not answer |
 | `kals-matrei` | no list may be read | robots.txt did not answer, three times |
+
+## Third twenty, 2027-01-01
+
+| Mountain | The resort's list | Result |
+| --- | --- | --- |
+| `bormio` | www.bormioski.eu, 12 | all match. The two planned chairs Ciuk - La Rocca are not on it and are already hidden on ours |
+| `jakobshorn` | www.davos.ch, 10 and the three valley lifts | all match. Ours alone: four small practice lifts at the valley station |
+| `grachen` | graechen.ch, 10 | all match. Ours alone: four carpets |
+| `center-lavarone` | www.alpecimbra.it, 14 numbered 1 to 15 | all match. Ours alone: the Baby tow and the 23 m carpet Lait; number 12 is missing on the list, perhaps one of them. Kept, one source only |
+| `espace-cambre-d-aze` | its piste map 2026-27, 11 | all match. Ours alone: four small practice tows |
+| `sonnenkopf` | winter report on www.walsertal.at, 9 lifts A to I and Fuchslochbühel | all match. Ours alone: two carpets |
+| `pralognan-la-vanoise` | www.pralognan.com, 12 | all match |
+| `raurisertal` | its winter folder 2026/27, lifts A to H | all match |
+| `kappl` | www.kappl-see.com, 10 lifts A to J | all match. Ours alone: two carpets of about 10 m |
+| `spitzingsee-tegernsee` | www.alpenbahnen-spitzingsee.de, 11 | all match. Taubenstein, a separate hill, is closed |
+| `niederau-wildschonau` | www.skijuwel.com, M1 to M11 | all match |
+| `oberwiesenthal` | othal.de, 7 | all match. Ours alone: five short carpets |
+| `skimore-oslo` | www.skimore.no, 8 | all match; its Big Air Arena lift is our Superpipe, by its place. Ours alone: small lifts of the children's area |
+| `skeikampen` | skeikampen.no gives only a count, 11 | ours has 11 too; no names to compare |
+| `resort-leningrad` | no list may be read | one of its two sites names our kind of client; the other has only text about its slopes |
+| `leysin` | no list may be read | the map is on a host that refuses us, and the village's site does not answer |
+| `gausta-skisenter` | no list may be read | the lift status is filled in by a supplier, the map is on a host that refuses us |
+| `bergbahnen-disentis` | no list may be read | the lift status comes over a supplier's data service, left alone. Its map of 2026/27 was read for the levels in December |
+| `spieljoch-fugen` | no list may be read | robots.txt did not answer on most tries |
+| `sirdal-skisenter` | no list may be read | its address is for sale |
