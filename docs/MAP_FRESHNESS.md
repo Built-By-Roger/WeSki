@@ -42,7 +42,7 @@ skimap.org page title). Mountains with no id are flagged in the queue: find them
 
 | Source | What counts as new | How it asks, and its limits |
 | --- | --- | --- |
-| OpenStreetMap | pistes or lifts in the mountain's box edited since the day of its build (the way's tags, or the points of its line), or fewer of them than at the first look (deleted or untagged) | Overpass (`overpass-api.de`), one query per mountain, one at a time, 3 s apart, at most 4 tries with growing waits on 429 or 504: about 200 queries a day, far inside the public usage policy (10,000 queries and 1 GB a day). A deletion is only seen after the detector's first count of that mountain |
+| OpenStreetMap | pistes or lifts in the mountain's box edited since the day of its build (the way's tags, or the points of its line), or fewer of them than at the first look (deleted or untagged) | **Switched off until an owner agrees to the server** (next section). Then one query per mountain, about 200 a day, through `tools/osm_source.py`. A deletion is only seen after the detector's first count of that mountain |
 | skimap.org | a winter trail map of a later year than the recorded one, or a map uploaded since the last look (summer, bike and hiking maps are left out by their caption) | the ski area's page, about 200 a day, 3 s apart, User-Agent `weski-build`; its robots.txt allows every path to that agent (read 2026-12-20). Only the list of maps is read: no map is downloaded. skimap.org is credited in `public/legal/credits.html` |
 | Resort feed (mtnpowder) | a run the feed rates harder than our list (safety), a rating that changed since the last look, runs on the feed not on our list | the feed used for ratings today (`tools/resort_snapshot.py`, robots.txt first), 27 mountains. Our list harder than the feed is not flagged: a run that changes part way down keeps the harder rating on purpose |
 | Skier reports | map mistakes reported in the app since the last full check | `/api/reports/<id>` and `/api/heat/<id>` on the live site, for that day's seventh only |
@@ -57,6 +57,40 @@ again. Every run's full queue and state are kept for 30 days in the run's files 
 that changes the detectors the workflow makes a dry run on five mountains and writes no issue. The workflow reads
 only; it has no deploy secret and writes nothing but the issue.
 
+## OpenStreetMap: one source, one switch
+
+Every map tool that reads OpenStreetMap (`tools/dev/osmget.py`, `enrich_osm.py`, `fetch_names.py`, the detector above)
+asks through `tools/osm_source.py`, and `tools/test_osm_source.py` fails if a direct address comes back in `tools/`.
+
+- **The switch:** `OWNER_APPROVED_HOST` in `tools/osm_source.py`. It is `None`: nothing is sent and every tool says that an
+  owner decides. After an owner's yes, set it to `"overpass.private.coffee"`. Any other name is refused.
+- **What stops while it is off:** no mountain can be added, and none can be rebuilt unless its extract is already on disk
+  (cloud sessions and GitHub start without any).
+  - Map Studio: "Save and rebuild" always downloads afresh, so every Studio rebuild fails at once and its status line
+    says why. The edits are kept. "Publish", "Put this back" and "Run the checks" still work, but publish a
+    waiting rebuild before pressing Save: as after any failed rebuild, it can no longer be published.
+  - The re-check queue: `recheck.py` downloads afresh by default, so its rebuild step fails. With the extract in the work
+    folder use `--offline`. `--keep-osm` also avoids the download, but the map then loses its lift and building details,
+    because `enrich_osm.py` cannot fetch them. With no extract, `--no-build` still checks the map as it is.
+  - `pipeline.py` needs `<work>/<id>.osm` with its `.box` file; when the resort reaches past it, only `--offline` finishes.
+    `whole_check.py` and `tools/bulk/apply_official.py` skip or fail each mountain whose extract is not in their folder.
+  - The daily workflow's other checks (skimap.org, feeds, skier reports, the season) run as before. New OpenStreetMap
+    edits are not noticed. Edits seen earlier stay on the queue, which says that the check is off.
+- **The rules in the module:** that one server only; User-Agent `weski-build` with the app's public address; one request
+  at a time, 3 s apart; at most 500 a day (UTC), counted across runs in `~/.cache/weski-osm.json` (`WESKI_OSM_STATE` names
+  another file); no retries; after a refusal nothing more that day; no other server is tried.
+- **The limit and the stop after a refusal are per computer, not for the whole project.** Each cloud session, each owner's
+  computer and each GitHub run counts for itself (only the "Map freshness" workflow carries its count to its next run).
+  Several sessions at once can together send more than 500, and one can go on after another was refused.
+- **Why not the servers used before** (read 2026-12-29): OpenStreetMap's editing server is "not for read-only purposes or
+  projects" (operations.osmfoundation.org/policies/api), and the OpenStreetMap wiki says of overpass-api.de that use "in
+  commercial apps and websites is against the usage policy in pretty much all cases". Private.coffee's own page allows
+  "any project ... including commercial use" and sets no limit; it asks for a User-Agent with a way to reach us, few
+  requests at once, notice before large operations, and credit to OpenStreetMap (already in `public/legal/credits.html`).
+  The OpenStreetMap wiki adds "Please notify us in advance if you intend to use our service in a large scale project". Its
+  terms also say not to use it "where incorrect data could cause serious consequences".
+- **Before the first real use:** compare one small extract with an earlier one of the same mountain.
+
 ## Reading the queue
 
 The issue **"Map re-check queue"** (label `map-recheck`) shows the top 100. Each row: the mountain, why it is there,
@@ -70,7 +104,7 @@ changes its score card or freshness record). The order:
 Inside each group, mountains skiers use more come first (ski days that helped the map plus ten times the reports),
 then fame and size as in `tools/bulk/hand-check-priority.md`. While nobody uses the app the use column is empty and fame
 decides. Run it yourself without writing the issue: `python3 tools/freshness_detect.py run --only vail,stowe --md q.md`
-(this container cannot reach Overpass: add `--skip osm`).
+(OpenStreetMap is left out by itself while its source is switched off).
 
 ## Working the queue (the cycle)
 
@@ -82,6 +116,7 @@ decides. Run it yourself without writing the issue: `python3 tools/freshness_det
 - **Rules:** the "Standing rules" section of `tools/bulk/hand-check-method.md` holds the owner's rules for every
   hand-check session. Read it at the start of every mountain, not from a copy: a rule added there (or sent by the
   controller) applies at once, to the mountain you are on and every one after it, without stopping to ask.
+- **While OpenStreetMap is switched off** the rebuild step only works from an extract on disk (`--offline`, see above).
 - **Checking it:** `python3 tools/recheck.py <id>` runs every automatic step in order and prints a summary; then the
   judgement steps of `tools/bulk/hand-check-method.md`. Always look for the resort's newest trail map first.
 - **Finishing it:** record every source and date (`python3 tools/freshness.py set <id> ...`, including

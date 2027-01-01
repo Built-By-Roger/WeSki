@@ -29,6 +29,10 @@ python3 tools/skimap.py maps <area id>              # its maps of the last two y
 python3 tools/skimap.py get <map id> <out file>
 ```
 
+- **OpenStreetMap downloads are switched off until an owner agrees to the server** (#661; the switch and the rules:
+  "OpenStreetMap: one source, one switch" in `docs/MAP_FRESHNESS.md`). Until then no mountain can be added, and
+  none can be rebuilt unless its extract is already on disk. For a rebuild from such an extract use `--offline`: without
+  it the map would lose its lift and building details, which `enrich_osm.py` cannot fetch.
 - `new_resort.py` downloads OpenStreetMap around the point (a point on the mountain, from the resort's
   OpenStreetMap area or its trail map), finds the ski area's outline, and writes `tools/resorts/<id>.json` with
   the box, area name and time zone (USA: from the state).
@@ -287,12 +291,13 @@ line: reports arrive at `/api/reports/<id>`. Fix reported runs first in the next
   `--keep-marker` leaves the marker alone, `--json` prints JSON. Pull the maps first so run names can be looked up.
 - **Skiers' anonymous counts:** `python3 tools/evidence.py <id>` now also reads `/api/heat/<id>` (from skiers who
   switched on "Help improve the maps"; a run or 20 m square is published only once 5 different ski days reached it)
-  and prints, per run, the public GPS traces next to the app's ski days, then groups of three or more touching
+  and prints, per run, the stored count of public GPS traces next to the app's ski days, then groups of three or more touching
   squares skied off the shown runs as possible missing runs (size, ski days, nearest run, OpenStreetMap link). Both go
   into `tools/evidence/<id>.json` (`"ski"` per run and `"ski": {"days", "k", "off"}`). `--heat-only` refreshes only
-  the ski counts without downloading GPS traces again. With nothing published yet (or the server unreachable) it
-  carries on with zero counts. Public traces are sparse (tens per resort); the app's own counts are meant to become the
-  main source.
+  the ski counts and leaves the photo results alone. No new GPS traces are downloaded (#661): only OpenStreetMap's
+  editing server has them, and its rules do not allow tools that only read. The stored counts are kept. With nothing
+  published yet (or the server unreachable) it carries on with zero counts. Public traces are sparse (tens per resort);
+  the app's own counts are meant to become the main source.
 
 ## Owners' edits in the Map Studio (2026-11-29)
 
@@ -435,7 +440,7 @@ python3 tools/build_index.py public/data                 # the committed index l
 
 `tools/pipeline.py` runs these. By hand, the order matters; every step is in `tools/`.
 
-1. OSM extract: `python3 tools/dev/osmget.py <out.osm> <west> <south> <east> <north> [splits]`. The bounding
+1. OSM extract: `python3 tools/dev/osmget.py <out.osm> <west> <south> <east> <north>` (once the source is switched on). The bounding
    boxes used so far are in `tools/dev/getosm*.sh`. Extracts are large and are not in the repository.
 2. Terrain: USGS 1 m tiles for the USA (see `tools/dev/getdem*.sh`), `tools/fetch_dem.py` elsewhere.
    To rebuild an existing resort without downloading terrain again:

@@ -1,40 +1,16 @@
-"""usage: osmget.py out.osm w s e n [n_split]  - fetch an OSM bbox in tiles and merge."""
-import sys, time, urllib.request, xml.etree.ElementTree as ET
+"""usage: osmget.py out.osm w s e n [n_split]  - fetch an OSM bbox as one .osm file, through tools/osm_source.py.
 
+n_split is accepted but no longer used: the module splits a box only when it is long, to send as few requests as possible."""
 import os
+import sys
+
 if os.environ.get("WESKI_OFFLINE"):   # tools/pipeline.py --offline: this step downloads, so it must not run
-    raise SystemExit("osmget.py: refused with --offline (WESKI_OFFLINE is set): it downloads from api.openstreetmap.org")
-out, w, s, e, n = sys.argv[1], *map(float, sys.argv[2:6])
-k = int(sys.argv[6]) if len(sys.argv) > 6 else 2
-def fetch(b, depth=0):
-    url = "https://api.openstreetmap.org/api/0.6/map?bbox=%.5f,%.5f,%.5f,%.5f" % b
-    for attempt in range(4):
-        try:
-            return [ET.fromstring(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "weski-build"}), timeout=180).read())]
-        except urllib.error.HTTPError as err:
-            if err.code == 400 and depth < 3:   # too many nodes: split in four
-                mx, my = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
-                r = []
-                for q in ((b[0], b[1], mx, my), (mx, b[1], b[2], my), (b[0], my, mx, b[3]), (mx, my, b[2], b[3])):
-                    r += fetch(q, depth + 1)
-                return r
-            if err.code in (403, 429, 509):     # refused or over the download limit: do not ask again
-                raise SystemExit(f"OpenStreetMap refused the download ({err.code}): stop and wait before trying again")
-            time.sleep(60)
-        except Exception:
-            time.sleep(60)                      # at most one attempt a minute after an error
-    raise SystemExit("failed " + url)
-roots = []
-for i in range(k):
-    for j in range(k):
-        roots += fetch((w + (e - w) * i / k, s + (n - s) * j / k, w + (e - w) * (i + 1) / k, s + (n - s) * (j + 1) / k))
-        time.sleep(1)
-seen, merged = set(), ET.Element("osm", version="0.6")
-for kind in ("node", "way", "relation"):
-    for r in roots:
-        for el in r.findall(kind):
-            key = (kind, el.get("id"))
-            if key not in seen:
-                seen.add(key); merged.append(el)
-ET.ElementTree(merged).write(out, encoding="utf-8", xml_declaration=True)
-print(out, len(roots), "tiles", len(seen), "elements")
+    raise SystemExit("osmget.py: refused with --offline (WESKI_OFFLINE is set): it downloads from OpenStreetMap")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import osm_source  # noqa: E402
+
+if len(sys.argv) < 6:
+    raise SystemExit(__doc__)
+out = sys.argv[1]
+requests, elements = osm_source.extract(tuple(map(float, sys.argv[2:6])), out)
+print(out, requests, "requests", elements, "elements")

@@ -3,12 +3,11 @@
 
 usage: python3 -I tools/enrich_osm.py <id> [<id> ...]
 
-Lifts (by their OpenStreetMap way id, from api.openstreetmap.org):
+Lifts (by their OpenStreetMap way id):
   seats   aerialway:occupancy (people per chair or cabin), when it differs from the build
   cap     aerialway:capacity (people an hour): the app spaces the chairs from it
   bubble  aerialway:bubble=yes (a weather cover)     heat  aerialway:heating=yes     detach  aerialway:detachable
-Buildings (matched by footprint centre, within 12 m; from overpass-api.de, or when it does not answer, from an
-OpenStreetMap extract downloaded in tiles with tools/dev/osmget.py into $PIPE_WORK):
+Buildings (matched by footprint centre, within 12 m):
   roofShape  roof:shape (flat, gabled, hipped, pyramidal, skillion, ...)
   roofCol    roof:colour, or a colour for roof:material (metal, tiles, slate, wood)
   wallCol    building:colour, or a colour for building:material (wood, stone, brick, concrete, glass, metal)
@@ -16,29 +15,24 @@ OpenStreetMap extract downloaded in tiles with tools/dev/osmget.py into $PIPE_WO
   st         the building's look (tools/building_style.py: lodge, rest, hut, hotel, chapel, tower, service, garage),
              from its tags, named points inside it, size, and whether it stands at a lift station or a summit
 Writes public/data/<id>/resort.json in place (the routing graph is kept) and prints what it added.
-Re-runnable: fields are replaced each time. Requests use the User-Agent weski-build.
+Re-runnable: fields are replaced each time. It asks OpenStreetMap through tools/osm_source.py; when that does not answer
+(or is switched off), it stops and the map stays as it was.
 """
 import json
 import math
 import os
 import sys
-import time
-import urllib.parse
-import urllib.request
-
-import subprocess
-import xml.etree.ElementTree as ET
 
 if os.environ.get("WESKI_OFFLINE"):   # tools/pipeline.py --offline: this step downloads, so it must not run
-    raise SystemExit("enrich_osm.py: refused with --offline (WESKI_OFFLINE is set): it downloads from api.openstreetmap.org and overpass-api.de")
+    raise SystemExit("enrich_osm.py: refused with --offline (WESKI_OFFLINE is set): it downloads from OpenStreetMap")
 
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import building_style  # noqa: E402  (tools/building_style.py: the building looks)
+import osm_source  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-UA = {"User-Agent": "weski-build"}
 NAMED = {"white": "#f2f2f2", "black": "#2b2b2b", "grey": "#8a8f96", "gray": "#8a8f96", "darkgrey": "#5c6168", "darkgray": "#5c6168",
          "lightgrey": "#c4c7cb", "lightgray": "#c4c7cb", "silver": "#b9bec4", "red": "#a8352c", "darkred": "#7a2620", "maroon": "#6e2a24",
          "brown": "#7a5236", "saddlebrown": "#7a4a26", "sienna": "#8a5134", "tan": "#c8ab84", "beige": "#d8ccb0", "wheat": "#dbc9a0",
@@ -61,58 +55,18 @@ def colour(v):
     return NAMED.get(v)
 
 
-def get(url, data=None, tries=4):
-    for k in range(tries):
-        try:
-            req = urllib.request.Request(url, data=data, headers=UA)
-            with urllib.request.urlopen(req, timeout=180) as r:
-                return json.loads(r.read())
-        except Exception as e:
-            if k == tries - 1:
-                raise
-            print(f"  retry after {e}")
-            time.sleep(60)                      # at most one attempt a minute after an error
-
-
 def basis(a, b):
     return np.array([1, a, b, a * a, a * b, b * b, a ** 3, a * a * b, a * b * b, b ** 3])
 
 
-def buildings(rid, w, s, e, n):
+def buildings(w, s, e, n):
     """([(lon, lat, tags)] of every building in the box, [(lon, lat, tags)] of named or amenity / tourism / shop /
-    leisure points, which often sit inside an untagged building): Overpass, or an extract from the main API."""
+    leisure points, which often sit inside an untagged building)."""
     q = (f'[out:json][timeout:120];(way["building"]({s},{w},{n},{e});node["amenity"]({s},{w},{n},{e});'
          f'node["tourism"]({s},{w},{n},{e});node["shop"]({s},{w},{n},{e});node["leisure"]({s},{w},{n},{e}););out tags center;')
-    try:
-        j = get("https://overpass-api.de/api/interpreter", data=urllib.parse.urlencode({"data": q}).encode(), tries=1)
-        els = j.get("elements", [])
-        return ([(el["center"]["lon"], el["center"]["lat"], el.get("tags", {})) for el in els if el["type"] == "way" and el.get("center")],
-                [(el["lon"], el["lat"], el.get("tags", {})) for el in els if el["type"] == "node" and "lon" in el])
-    except Exception as err:
-        print(f"  overpass did not answer ({err}); downloading an extract instead")
-    work = os.environ.get("PIPE_WORK", "/tmp/weski-pipe")
-    os.makedirs(work, exist_ok=True)
-    osm = f"{work}/{rid}.enrich.osm"
-    if not os.path.exists(osm):
-        split = max(2, round(max((e - w) * 111 * math.cos(math.radians((s + n) / 2)), (n - s) * 111) / 3))
-        subprocess.run([sys.executable, f"{ROOT}/tools/dev/osmget.py", osm, str(w), str(s), str(e), str(n), str(split)], check=True)
-    root = ET.parse(osm).getroot()
-    nodes, points = {}, []
-    for nd in root.iter("node"):
-        ll = (float(nd.get("lon")), float(nd.get("lat")))
-        nodes[nd.get("id")] = ll
-        t = {tg.get("k"): tg.get("v") for tg in nd.findall("tag")}
-        if any(k in t for k in ("amenity", "tourism", "shop", "leisure")):
-            points.append((*ll, t))
-    out = []
-    for way in root.iter("way"):
-        t = {tg.get("k"): tg.get("v") for tg in way.findall("tag")}
-        if "building" not in t:
-            continue
-        p = [nodes[r.get("ref")] for r in way.findall("nd") if r.get("ref") in nodes]
-        if p:
-            out.append((sum(x for x, _ in p) / len(p), sum(y for _, y in p) / len(p), t))
-    return out, points
+    els = osm_source.ask_json(q)["elements"]
+    return ([(el["center"]["lon"], el["center"]["lat"], el.get("tags", {})) for el in els if el["type"] == "way" and el.get("center")],
+            [(el["lon"], el["lat"], el.get("tags", {})) for el in els if el["type"] == "node" and "lon" in el])
 
 
 def enrich(rid):
@@ -125,11 +79,7 @@ def enrich(rid):
                                  basis(lon - P["lon0"], lat - P["lat0"]) @ np.array(P["cy"]))
     # ---- lifts, by way id
     ids = [l["osm"] for l in R["lifts"] if l.get("osm")]
-    tags = {}
-    for i in range(0, len(ids), 200):
-        j = get("https://api.openstreetmap.org/api/0.6/ways.json?ways=" + ",".join(str(x) for x in ids[i:i + 200]))
-        for e in j.get("elements", []):
-            tags[e["id"]] = e.get("tags", {})
+    tags = osm_source.tags_by_id("way", ids)
     n_l = {"seats": 0, "cap": 0, "bubble": 0, "heat": 0, "detach": 0}
     for l in R["lifts"]:
         for k in n_l:
@@ -149,7 +99,7 @@ def enrich(rid):
     corners = [to_ll(0, 0), to_ll((g["nx"] - 1) * g["cell"], (g["ny"] - 1) * g["cell"])]
     s, w = min(c[1] for c in corners), min(c[0] for c in corners)
     n, e = max(c[1] for c in corners), max(c[0] for c in corners)
-    blist, plist = buildings(rid, w, s, e, n)
+    blist, plist = buildings(w, s, e, n)
     osm_b = [(*to_local(lon, lat), t) for lon, lat, t in blist]
     points = [(*to_local(lon, lat), t) for lon, lat, t in plist]
     b_tags = []
