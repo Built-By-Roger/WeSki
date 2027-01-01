@@ -129,6 +129,9 @@ struct MapCanvas: View, Animatable {
                     }
                 }
                 .allowsHitTesting(false).accessibilityHidden(true)
+                // but never through the clock
+                Capsule().fill(.black.opacity(0.9)).frame(width: 50, height: 20).blur(radius: 3)
+                    .position(x: free.maxX - 31, y: free.minY - 17).allowsHitTesting(false)
             }
             if let turn {
                 // the next turn of the directions
