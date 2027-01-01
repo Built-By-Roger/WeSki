@@ -45,7 +45,7 @@ been read.
 | Boyne Mountain (`boyne-mountain`) | 2027-01-01 | 2f57447538c4 | yes (map on its page) | nothing harder; missing: Dave's Glade (black), Patty Lane (blue) |
 | Bretton Woods (`bretton-woods`) | 2027-01-01 | 754a518b173d | yes (map 2026-27) | nothing harder |
 | Brian Head (`brian-head`) | 2027-01-01 | c21a6235f0b8 | yes | nothing harder |
-| Bristol Mountain (`bristol-mountain`) | 2027-01-01 | 80ed42b7178a (no build number on the live map) | yes (map 2024-25) | nothing harder |
+| Bristol Mountain (`bristol-mountain`) | 2027-01-01 | 88dc9a5fcc6e (no build number on the live map) | yes (map 2024-25) | nothing harder |
 | Bromley Mountain (`bromley-mountain-bromley-mountain`) | 2027-01-01 | 40045e1bf533 | yes (map 2026) | nothing harder |
 | Bromont Montagne d'Expérience (`bromont-montagne-d-experience`) | 2027-01-01 | 343f5cb1adc0 | yes | nothing harder; easier: lower New York green, lower Knowlton, Carmel, Los Angeles blue, lower Max Parrot green |
 | Brundage Mountain (`brundage`) | 2027-01-01 | 1510fce37ecd | yes | nothing harder |
