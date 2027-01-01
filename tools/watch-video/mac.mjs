@@ -49,6 +49,13 @@ export async function settle(most = 300) {
 }
 
 export function install({ phone, watch }, built) {
+  // The turning globe of the start screen is too much for the runner while filming. The app has its own way past it
+  // (?skip=<mountain>, boot() in src/main.js): the film's copy of the app starts with that.
+  const pub = join(built, 'App.app/public'), page = join(pub, 'index.html'), html = readFileSync(page, 'utf8');
+  if (!html.includes('straight.js')) {
+    writeFileSync(join(pub, 'straight.js'), "history.replaceState(null, '', location.pathname + '?skip=jay-peak');\n");
+    writeFileSync(page, html.replace(/<head>/i, '<head><script src="/straight.js"></script>'));
+  }
   simctl('install', phone, join(built, 'App.app')); say('phone app installed');
   simctl('install', watch, join(built, 'SkiWithMeWatch.app')); say('watch app installed');
   for (const what of ['location-always', 'location', 'motion']) quiet('privacy', phone, 'grant', what, PHONE_APP);

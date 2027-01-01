@@ -55,7 +55,7 @@ jobs:
         run: |
           rm -rf "$RUNNER_TEMP"/out/*.xcresult
           ls -la "$RUNNER_TEMP/out"; df -h /; ps aux -r | head -8
-          find "$RUNNER_TEMP/out" -size +150M -delete
+          find "$RUNNER_TEMP/out" -size +600M -delete
       - uses: actions/upload-artifact@v7
         if: always()
         timeout-minutes: 8

@@ -12,14 +12,14 @@ const server = await startServer(), code = await newGroup(server.origin);
 say(`server up, group ${code}`);
 const d = await devices();
 await settle(240); install(d, built); await settle(120);
-freshLink(); bridge();      // three tries: the real link says the watch app is not installed
+freshLink();
 say(`inside the phone app: ${readdirSync(join(built, 'App.app')).filter((f) => f === 'Watch')} ${existsSync(join(built, 'App.app/Watch')) ? readdirSync(join(built, 'App.app/Watch')) : 'no watch app'}`);
 const gps = new Gps(d.phone);
 gps.stand(lift('Jet Triple Chair').at(-1));
 const phone = new Hand('phone', d.phone, built, out), watch = new Hand('watch', d.watch, built, out);
 let n = 0;
 const both = (name) => { n++; for (const w of ['phone', 'watch']) shot(d[w], join(out, `${String(n).padStart(2, '0')}-${name}-${w}.png`)); };
-const dump = async (h, name) => { const r = await h.do('dump', {}, 120000); writeFileSync(join(out, `tree-${h.who}-${name}.txt`), r.tree || ''); };
+const dump = async (h, name) => { try { const r = await h.do('dump', {}, 120000); writeFileSync(join(out, `tree-${h.who}-${name}.txt`), r.tree || ''); } catch (e) { say(e.message); } };
 const attempt = async (what, f) => { try { await f(); } catch (e) { say(`FAILED ${what}: ${e.message}`); both(`failed-${what}`); } };
 let filming;
 try {
@@ -40,16 +40,8 @@ try {
     both('ticked');
     await phone.tap('I understand and agree');
   });
-  await wait(6000); both('start-screen');
-  await attempt('search', async () => {
-    await phone.tap('Search mountains', { wait: 15 });
-    await wait(1500); await phone.must('type', { text: 'Jay Peak' });
-    await wait(2000); both('typed'); await dump(phone, 'typed');
-    await phone.tap('Vermont, USA');
-    await wait(5000); both('picked');
-  });
-  await attempt('ski here', async () => { await phone.tap('Ski Here', { wait: 20 }); });
   await wait(20000); both('mountain'); await dump(phone, 'mountain'); await dump(watch, 'mountain');
+  if (!(await watch.do('find', { text: 'Start tracking', wait: 30 })).ok) { say('the real link brought nothing'); bridge(); await wait(8000); both('bridged'); }
   await attempt('start tracking', async () => { await watch.tap('Start tracking'); });
   await wait(4000); both('tracking');
   const down = run('The Jet');
