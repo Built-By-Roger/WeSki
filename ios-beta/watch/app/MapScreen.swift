@@ -108,7 +108,11 @@ struct MapScreen: View {
     private func camera(_ map: MountainMap, _ free: CGRect) -> MapCamera {
         // no position: the whole mountain
         let middle = look ?? me ?? CGPoint(x: map.ground.midX, y: map.ground.midY)
-        return .looking(at: middle, heading: heading, zoom: me == nil && look == nil ? 1 : zoom, map: map, keep: me, free: free.size)
+        let close = me == nil && look == nil ? 1 : zoom
+        let view = MapCamera.looking(at: middle, heading: heading, zoom: close, map: map, keep: me, free: free.size)
+        guard look == nil, target == nil, me != nil, let nav = snap?.nav, nav.line != nil, !nav.arrived else { return view }
+        // directions: you stand lower, so that most of the map shows the way ahead
+        return .looking(at: view.slid(by: CGSize(width: 0, height: free.height * 0.24 * (1 - close))), heading: heading, zoom: close, map: map, keep: me, free: free.size)
     }
 
     private func mountain(_ map: MountainMap, _ free: CGRect) -> some View {

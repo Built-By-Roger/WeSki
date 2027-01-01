@@ -26,7 +26,7 @@ about 40 KB for Jay Peak) and sends it as a file; after that only positions cros
 - **Find a friend:** tap one. Their ring turns orange; in view, a dotted line leads to them. "Take me there" starts
   directions on the phone.
 - **Directions:** the map stays. The phone's route line is drawn on it in the same blue (`routeLine`), with a dot where the
-  next turn is, and the bar changes from the day's numbers to the next turn: arrow, distance, run.
+  next turn is. You stand lower on the screen, so more of the way ahead shows. The bar changes from the day's numbers to the next turn: arrow, distance, run.
 - **Skiing fast** (the phone's motion lock): the map follows but cannot be moved. SOS always works.
 - **The bar:** run and day's numbers, or the lift and the minutes left, or the next turn. Tap it or swipe it up for
   Friends, Today, Directions and Emergency.
