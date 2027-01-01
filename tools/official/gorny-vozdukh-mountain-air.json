@@ -157,7 +157,7 @@
    "to": 2,
    "source": "the resort's own run pages (https://ski-gv.ru/hills/1/1/, /2/1/, /3/1/, /4/1/ and /hills/tracks/...): a typed list with a level for every run (простая green, средняя blue, сложная red, очень сложная black), its length and drop, and drawn schematics with each run as its own coloured line: black while it shares the top with Армейка, red (сложная) from where the two part",
    "date": "2026-12-23",
-   "method": "Two sources of the resort: its typed list has the whole run red, its schematic draws it as a line of its own. Steepest 30 m of the red part: 19 degrees. On a corrected copy since 2027-01-01; the page did not answer that day. Way cut in two in the config (split_ways)"
+   "method": "Made easier because the resort's own typed list gives the whole run as red (сложная), read on 2026-12-23; we keep the upper part harder (black), where it shares the top with Армейка. Steepest 30 m of the red part: 19 degrees. On a corrected copy since 2027-01-01; the site did not answer on 2027-01-01. Way cut in two in the config (split_ways)"
   },
   {
    "run": "Юг",
