@@ -66,6 +66,10 @@
   "32679059"
  ],
  "two_way_lifts_note": "planai.at, winter gondola tickets: 'Planai Hauptseilbahn Fußgänger Berg- & Talfahrt', 'Gipfelbahn Hochwurzen Berg- & Talfahrt'; read 2026-12-24",
+ "drop_ways": {
+  "172672379": "a second drawing of Skiweg zur Jagerabfahrt (1583795215), which lies on the same track",
+  "1009649559": "a second drawing of Skiweg zur Jagerabfahrt (1583795215), which lies on the same track"
+ },
  "rename": {
   "Weitmoomittelsabfahrt": "Weitmoosmittelabfahrt",
   "MIttelabfahrt": "Mittelabfahrt"
