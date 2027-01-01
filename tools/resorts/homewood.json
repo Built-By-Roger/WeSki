@@ -47,7 +47,13 @@
  "way_tags": {
   "258142253": {
    "aerialway:detachable": "no"
+  },
+  "258140909": {
+   "aerialway": "gondola",
+   "name": "Homewood Gondola",
+   "aerialway:occupancy": "8",
+   "aerialway:duration": "3.68"
   }
  },
- "way_tags_note": "The lift table calls the Old Homewood Express \"High-speed chairlift\" and the Ellis Chair \"Chairlift\" (https://skihomewood.com/snowreport/, read 2026-12-30). The page does not itself say \"fixed-grip\". (#841)"
+ "way_tags_note": "The lift table calls the Old Homewood Express \"High-speed chairlift\" and the Ellis Chair \"Chairlift\" (https://skihomewood.com/snowreport/, read 2026-12-30). The page does not itself say \"fixed-grip\". (#841) Homewood Gondola: open since 2026-12-11 in place of the Madden Chair, its top just above the old one; the exact line waits for an extract (row 426) (skihomewood.com/gondola/, read 2027-01-01)"
 }

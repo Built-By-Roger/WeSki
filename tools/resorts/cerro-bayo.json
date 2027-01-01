@@ -48,10 +48,18 @@
   },
   "259067305": {
    "aerialway:occupancy": "4"
+  },
+  "259067303": {
+   "name": "Bosque Express",
+   "aerialway:occupancy": "4",
+   "aerialway:duration": "5.9",
+   "aerialway:capacity": "1600"
   }
  },
- "way_tags_note": "the resort's technical page (www.cerrobayo.com.ar/montana/ficha/, read 2026-12-26) calls both gondolas telecabinas cuádruples",
- "poi_kinds": {"El Oso": "food"},
+ "way_tags_note": "the resort's technical page (www.cerrobayo.com.ar/montana/ficha/, read 2026-12-26) calls both gondolas telecabinas cuádruples Bosque Express: a fixed quad since 2026 in place of Telesilla del Bosque; its longer line waits for an extract (row 2209). Press, not the resort: nevasport.com's lift table of June 2026 (art 49359) and noticiasnqn.com.ar, read 2027-01-01",
+ "poi_kinds": {
+  "El Oso": "food"
+ },
  "pois_note": "2026-12-26: a restaurant on the resort's piste map and its page of places to eat (www.cerrobayo.com.ar/servicios/gastronomia/, Oso Point)",
  "area_name": "Cerro Bayo",
  "area_buffer": 300,

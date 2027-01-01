@@ -87,5 +87,17 @@
   "30099151": "1",
   "404696404": "1a"
  },
- "way_names_note": "the numbers on the resort's winter brochure 2026/27 (www.kreischberg.at, LS_Winterprospekt_2026-27_DE_Low.pdf, page 2, read 2026-12-26); two readings, the second blind, agree"
+ "way_names_note": "the numbers on the resort's winter brochure 2026/27 (www.kreischberg.at, LS_Winterprospekt_2026-27_DE_Low.pdf, page 2, read 2026-12-26); two readings, the second blind, agree",
+ "way_tags": {
+  "29426349": {
+   "aerialway": "chair_lift",
+   "name": "Rosenkranz",
+   "aerialway:occupancy": "8",
+   "aerialway:detachable": "yes",
+   "aerialway:bubble": "yes",
+   "aerialway:duration": "4.95",
+   "aerialway:capacity": "4000"
+  }
+ },
+ "way_tags_note": "Rosenkranz: a new eight-seat detachable chair with a hood since December 2026, in place of the T-bar; the exact line waits for an extract (row 1437) (www.kreischberg.at, news and lift page, read 2027-01-01)"
 }

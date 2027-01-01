@@ -78,6 +78,23 @@
   "329171130": "Glacièr"
  },
  "way_names_note": "Resort names from its 2026-27 map, placed by two independent readers (2026-12-22): OpenStreetMap's Egua 3 is Shivau, Cabanes is Ta Dossau, Lenhadors is Glacièr.",
- "way_tags": {"149658901": {"aerialway:detachable": "yes"}},
- "way_tags_note": "TSD Bosque: TSD in the name (Spanish and French for a detachable chair) is the only sign; no resort page read that says so, and no ride time found (2026-12-25)"
+ "way_tags": {
+  "149658901": {
+   "aerialway:detachable": "yes"
+  },
+  "149658913": {
+   "aerialway:occupancy": "6",
+   "aerialway:duration": "7.23",
+   "aerialway:capacity": "3000"
+  },
+  "157676936": {
+   "aerialway": "magic_carpet",
+   "name": "CT Rabadà",
+   "aerialway:occupancy": "",
+   "aerialway:duration": "",
+   "aerialway:capacity": "",
+   "aerialway:detachable": ""
+  }
+ },
+ "way_tags_note": "TSD Bosque: TSD in the name (Spanish and French for a detachable chair) is the only sign; no resort page read that says so, and no ride time found (2026-12-25) TSD Mirador: a new six-seat chair, and CT Rabadà a carpet in place of the drag lift, both for winter 2026-27. Press, not the resort: nevasport.com (art 70679) and iloveski.org (2026-11-05), read 2027-01-01; the resort's 2026-27 map lists CT Rabadà"
 }

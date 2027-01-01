@@ -80,9 +80,17 @@
    "name": "Shin Mori-no Gondola",
    "kind": "gondola",
    "pts": [
-    [140.67732, 42.84726],
-    [140.6706, 42.85502]
-   ]
+    [
+     140.67732,
+     42.84726
+    ],
+    [
+     140.6706,
+     42.85502
+    ]
+   ],
+   "seats": 8,
+   "minutes": 4
   }
  ],
  "skip_pois": [
@@ -91,5 +99,15 @@
   "WEST棟",
   "日本ハーモニー・リゾート株式会社"
  ],
- "skip_pois_note": "hand check 2026-12-20 (#487): a parking sign, two building wings ('east block', 'west block') and a company office: not places a skier goes to"
+ "skip_pois_note": "hand check 2026-12-20 (#487): a parking sign, two building wings ('east block', 'west block') and a company office: not places a skier goes to",
+ "way_tags": {
+  "22650071": {
+   "name": "Ace Quad #3",
+   "aerialway:occupancy": "4",
+   "aerialway:detachable": "yes",
+   "aerialway:bubble": "yes",
+   "aerialway:duration": "2.88"
+  }
+ },
+ "way_tags_note": "Ace Quad #3: a detachable quad with a hood in place of the pair chair (www.grand-hirafu.jp/news/a3-renewal/, read 2027-01-01). Shin Mori-no Gondola, under extra_lifts: eight seats and four minutes, from tabiris.com (press)"
 }
