@@ -343,18 +343,37 @@ On every copy, with both kinds of directions: 0 trips lost, 0 on harder ground, 
 | --- | --- | --- | --- | --- | --- |
 | Black River Basin (`black-river-basin`) | 754e3f21c80a | 675e62b39ca5 | 1016 in part | none; cut at node 56 | 112, nothing changed |
 | Mount Washington Alpine (`mount-washington-alpine`) | ed938f895636 | none | 519, live is right | | |
-| The Summit at Snoqualmie (`three-summits`) | d317195f5d11 | none | 269, live stays | | |
-| Eaglecrest (`eaglecrest`) | b31e5c42ab6b | none | 691, a question | | |
+| Eaglecrest (`eaglecrest`) | b31e5c42ab6b | none | 691, live stays | | |
 
 On the copy, with both kinds of directions: 0 trips lost, 0 on harder ground, 0 more than 5 minutes longer, no run lost; tests/resorts, tests/connections and tests/run-ends pass.
 
 - **Black River Basin:** the old name Steiger's Mill is gone. The run is Draw Stroke down to the crossing with the lift and Yooperlite below, both black as before. The app counts 20 runs instead of 19.
 - **Mount Washington Alpine:** the way along the ridge is joined on today's map, and the resort's map shows it blue.
-- **The Summit at Snoqualmie:** the cut that the row planned was wrong. The lower part of Wildside Cat Track is blue on the resort's map. Its first 341 m from the top of the chair may be black there, but the map does not show it clearly; black would send blue skiers over 149 m more black ground.
-- **Eaglecrest:** the gentler way up to Vertigo follows a run that the resort's map shows only downhill.
+- **Eaglecrest:** the gentler way up to Vertigo follows a run that the resort's map shows only downhill. Today's way stays.
 - Rows 1012, 1017, 1018, 1104 and 1105 only wait for new map data: their word is "extract" now.
 
 **Not checked:** the map of Black River Basin was not opened again today. Nothing was tried on a real phone.
+
+## Rows that waited for the resort, outside Europe, group 5 (2027-01-01)
+
+| Mountain | Live before | Copy | Rows | New node on a run | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- | --- |
+| The Summit at Snoqualmie (`three-summits`) | d317195f5d11 | b32135e745cb | 269 | none; cut at node 461 | 3,120: 38 with more ground above the level, 11 over 5 minutes longer, see below |
+| Fernie Alpine (`fernie-alpine`) | c4a1381a7753 | a513e76e4fe6 | 692 | 639 on Freeway | 760, nothing changed |
+| Crested Butte (`crested-butte-mountain`) | 444dccac439c | 8a344380f2de | 634 | none | 1,740, nothing changed |
+| Taos (`taos-valley`) | 73a9cde30960 | none | 521, 734 | | |
+| Kicking Horse (`kicking-horse`) | b88d6f54adb3 | none | 697 | | |
+
+On every copy, with both kinds of directions: 0 trips lost, no run lost; tests/resorts, tests/connections and tests/run-ends pass.
+
+- **The Summit at Snoqualmie:** the first 341 m of Wildside Cat Track, from the top of the Wildside chair to where the blue way begins, are black instead of blue. The resort's Summit West map of 2026 has only black symbols there. A second AI reader who had only the picture read black too; both readings are "probable". The ground did not change, only its level: from the top of the chair, 19 trips of blue skiers now count up to 149 m more black, and 19 trips of green skiers up to 46 m more black with about 118 m less blue. 11 blue trips from the foot of the chair avoid it and take about 7 minutes longer. The cut that row 269 planned (blue above, black below) was the wrong way round.
+- **Fernie:** Window Chute #2 is reached from Freeway on skis, as on the resort's map of December 2026, instead of a climb of 33 m from Window Chute #1. Where exactly the link runs rests on our terrain.
+- **Crested Butte:** the link to Upper Forest goes round on the ground: at most 17 degrees instead of 28. Terrain only; the resort's site is closed to us.
+- **Taos:** a bent link was tried and not kept: it would send green and blue skiers through a chain of made-up links.
+- **Kicking Horse:** the map of December 2026 shows no way to the runs of T2.
+- The ski patrol numbers in the app for Fernie and Kicking Horse are the ones printed on these two maps.
+
+**Not checked:** the lines and levels of Fernie and Kicking Horse were not compared with the new maps again. Nothing was tried on a real phone.
 
 ## Eight European mountains from the open rows (2027-01-01)
 
