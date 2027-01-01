@@ -1,6 +1,8 @@
-# Aerial photo check, Switzerland, part 1: Zermatt, Swiss side (2027-01-01, #837)
+# Aerial photo check, Switzerland, part 1: Zermatt (Swiss side) and 4 Vallées (2027-01-01, #837)
 
-Findings only: no line was moved and no copy made. Live map, build 87b33f95cffb, pulled fresh before the photos were looked at; if a newer Zermatt map goes live, the places below are looked at again. Photo: swisstopo SWISSIMAGE from wms.geo.admin.ch, one picture at a time with 2 seconds between them. Its year was not read. Positions were read with the drawing code of `tools/dev/map_picture.py`, by eye, off the grid.
+## Zermatt, Swiss side
+
+The findings came first; the copy made from them is described in the next part. Live map looked at: build 87b33f95cffb, pulled fresh before the photos were looked at; if a newer Zermatt map goes live, the places below are looked at again. Photo: swisstopo SWISSIMAGE from wms.geo.admin.ch, one picture at a time with 2 seconds between them. Its year was not read. Positions were read with the drawing code of `tools/dev/map_picture.py`, by eye, off the grid.
 
 **The host:** asked for robots.txt at about 19:28 UTC, it answered with an ordinary web page (HTTP 200, "MapServer Message"), which holds no rules. The check went on there for two reasons: the owner approved this source by name on 2027-01-01, and swisstopo's own terms allow moderate use. No picture was refused and none was missing.
 
@@ -17,7 +19,22 @@ Findings only: no line was moved and no copy made. Live map, build 87b33f95cffb,
 - Lift ends were seen on the same pictures, not on a sheet of their own.
 - Steepness, climb and trips of the moves below. They come with a copy.
 
-## To be moved (queue rows 1921 to 1923)
+## The copy (from the live build 7f421fc6e50f)
+
+The five places were looked at again on that build before anything was moved. Both ends of every line are still joined and no level changed because of a move.
+
+| Run | Moved within (east, north) | At most | Climb | Steepest 30 m |
+| --- | --- | --- | --- | --- |
+| Stafelalp 237290009, red | 6298 to 7231, 14021 to 14244 | 58 m | 3.2 to 6.1 m | 14.4 to 17.8 degrees |
+| Schweigmatten 1390418643, red | 9298 to 9595, 13350 to 13422 | 37 m | 2.8 m, the same | 26 degrees, the same |
+| Furgg - Furi 23398342, black | 8403 to 8465, 13262 to 13448 | 17 m | 4.7 to 4.8 m | 27 degrees, the same |
+| Untere National 22467267, red | 11453 to 11580, 16396 to 16531 | 13 m | 0 m, the same | 24 degrees, the same |
+| Ried 399077978, red | 11440 to 11541, 16612 to 16851 | 21 m | 0.6 to 1.0 m | 25.5 to 25.6 degrees |
+
+- Stafelalp climbs 2.9 m more, which is beyond the usual 0.3 m. The line follows a built track, and our ground heights are a grid of 26 m that cannot show a track cut into a slope.
+- **The second, smaller Stafelalp piece (x 7462 to 7718) stays as live:** it is under about 15 m off, and on the track our ground heights would show a false climb of 11.6 m.
+
+## Found on the first build (queue rows 1921 to 1923)
 
 Each time our line lies in trees and the lane beside it is seen as one continuous strip. Points in the map's own metres (east, north), by eye, to be read again when the copy is made.
 
@@ -43,3 +60,19 @@ Each time our line lies in trees and the lane beside it is seen as one continuou
 - The map's own joins cross it at Riffelalp, Riffelberg, Rotenboden and Gornergrat.
 - **Walks cross it at many more places,** most of them between Zermatt and Findelbach, x 10010 to 10290, y 14390 to 16120, and one long one of 295 m above Riffelalp at (10668, 12886).
 - None of these was checked for a real crossing, bridge or tunnel. Whether each is a bridge, a tunnel or a level crossing must be read from the resort's map before anything is hidden (rows 1926 to 1933).
+
+## 4 Vallées: Verbier, La Tzoumaz, Nendaz, Veysonnaz
+
+Findings only, no line moved. Live map, build 65b6a4a3b4f8, pulled fresh before the photos were looked at. Same photo source and the same way of working. No picture was refused and none was missing.
+
+**No offset of the whole map was found.** Forest tracks, roofs, cable lines and towers fit within a few metres, from Bruson to Veysonnaz.
+
+| Mountain | Live build | Squares of 1 km needed / opened | Lift ends inside those squares | Enlarged pictures opened |
+| --- | --- | --- | --- | --- |
+| 4 Vallées (`4-vallees-verbier-la-tzoumaz-nendaz-veys`) | 65b6a4a3b4f8 | 75 / 75 | 122 of 150 | 7 |
+
+- "Needed" is every square with a shown run below 2,200 m. The open ground above it was not looked at, and neither were the 28 lift ends there.
+- **Nothing to move:** nowhere does a clear lane lie more than about 10 m beside a line that is in trees.
+- **Four runs go through trees with no cut under them (rows 1934 to 1937).** The photo does not show where they really go, so they stay as live.
+- Two ski routes, Les Otanes (93354319) and Clambin (114439028), go through trees without a cut, as ski routes may. Nothing to do.
+- No run was seen to cross a lake or a reservoir.
