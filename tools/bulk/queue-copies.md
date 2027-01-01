@@ -332,7 +332,7 @@ On every copy: 0 trips lost, no run lost, and 0 trips on harder ground but one; 
 On every copy, with both kinds of directions: 0 trips lost, 0 on harder ground, 0 more than 5 minutes longer, no run lost; tests/resorts, tests/connections and tests/run-ends pass.
 
 - **Whiteface, The Remarkables, Mount Hutt, Las Leñas:** nine made-up links go round on the ground instead of straight over it, at most 18 degrees instead of up to 30. Where they run rests on our terrain only.
-- **White Pine:** Lower Freemont and Upper Freemont, as the resort spells them.
+- **White Pine:** Lower Freemont and Upper Freemont, as the resort spells them. The spelling was read on the resort's site, whose robots.txt names us among others; by the stricter reading of 2027-01-01 that site is closed to us, so the copy waits for a word.
 - Rows 1005, 1006, 1007 and 1013 only wait for new map data: their word is "extract" now.
 
 **Not checked:** no resort page was opened for this group; the sites of The Remarkables and Mount Hutt are closed to us. Nothing was tried on a real phone.
@@ -501,7 +501,7 @@ On the Mt Norquay copy: 0 trips lost, no run lost, no ground two levels above an
 | Mountain | Live before | Copy | Place | New node on a run | Trips, both kinds of directions |
 | --- | --- | --- | --- | --- | --- |
 | Nakiska (`nakiska`) | e32b31e2b46a | d407cdf31ef0 | Easy Street and Homesteader Easy Way, made easier | none; cut at node 103 | 264: 29 with less ground above the level, none with more, none over 5 minutes longer |
-| Mont-Sainte-Anne (`mont-sainte-anne`) | 5752b36bf692 | none | one, stays; a question below | | |
+| Mont-Sainte-Anne (`mont-sainte-anne`) | 5752b36bf692 | none | one, stays | | |
 | Lost Trail (`lost-trail`) | 4db4754fefb2 | none | one, stays | | |
 | Waterville Valley (`waterville-valley`) | 6061d78fa574 | none | not read | | |
 | Whiteface (`whiteface`) | a43cdee6b32c | none | not read | | |
@@ -509,7 +509,7 @@ On the Mt Norquay copy: 0 trips lost, no run lost, no ground two levels above an
 On the Nakiska copy: 0 trips lost, no run lost; tests/resorts, tests/connections and tests/run-ends pass. The cut and the name are in the config, the levels in the ratings file. The app counts 70 runs as before.
 
 - **Nakiska (map 2026-27, open runs and grooming reports of 2027-01-01):** below the point where Grand Trunk (5) ends, the map draws Easy Street (65) on in green for 296 m, and from there Homesteader Easy Way (30) in green for 876 m. Ours had them blue, as parts of Grand Trunk and Lower Homesteader. Both reports have 65 and 30 green; a second AI reader with only the picture agrees; the forks are the same; steepest 30 m 12.9 and 14.2 degrees. Lower Homesteader itself stays blue. Two places of the search stay: the first 152 m of Big Bear (blue on the map) and 51 m of North Axe (black). None of ours is easier than the map or the reports.
-- **Mont-Sainte-Anne (south map of 2026-12, north map of 2024-01):** La Montmorency is black from its top, so the first 78 m on the way to La Palette stay black. None of ours is easier than the two maps. **Question:** the map draws the lower end of La Crête (from the foot of the Panorama Express, 599 m, steepest 30 m 13.2 degrees) and of La Montmorency (from L'Érablière, 525 m, 21.0 degrees) in blue, at forks that are the same as ours. The printed list gives each run one level, black. By the four conditions both stay black; no second reader was asked.
+- **Mont-Sainte-Anne (south map of 2026-12, north map of 2024-01):** La Montmorency is black from its top, so the first 78 m on the way to La Palette stay black. None of ours is easier than the two maps. The map draws the lower end of La Crête (from the foot of the Panorama Express, 599 m, steepest 30 m 13.2 degrees) and of La Montmorency (from L'Érablière, 525 m, 21.0 degrees) in blue, at forks that are the same as ours. The printed list gives each run one level, black. The list decides, so both stay black (as at Elm). A place to ask the resort about: blue La Traverse ends at the foot of the Panorama Express, and the way on to the village is La Crête.
 - **Lost Trail (map file of 2023-10, still the one on the site):** Lower Oreo has a blue line down to the slow zone, so its first 69 m stay blue. None of ours is easier than the map.
 - **Waterville Valley:** two pages were opened, no map was read; then the site answered 429 (about 16:33 UTC). The place stays.
 - **Whiteface:** whiteface.com answers 403 to a request for robots.txt. The place stays.

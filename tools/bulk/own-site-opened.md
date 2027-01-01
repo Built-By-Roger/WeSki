@@ -491,3 +491,5 @@ Group 6, open: Brundage (brundage.com), Mount Rose (skirose.com), Mt Norquay (ba
 Closed: PDF files on cdn.sanity.io (robots.txt), so Loon's map.
 Group 7, open: Mont-Sainte-Anne (mont-sainte-anne.com, both map PDFs there), Nakiska (skinakiska.com, map and two reports), Lost Trail (losttrail.com, map PDF there).
 Closed: whiteface.com (robots.txt answers 403) and Waterville Valley (www.waterville.com: 429 on 2027-01-01; its map lies on static1.squarespace.com and was not fetched).
+
+**The stricter reading (2027-01-01).** A STOP from either tool is a stop: first `robots.mjs`, then `fetch_allowed.mjs`. A robots.txt that names Claude or Anthropic closes the site to us, also when the group closes only a few paths, so White Pine, Sky Tavern and Waterville Valley are closed. The one exception so far is a file that names us to allow us (Poley Mountain), and that waits for a word too. The 71 other addresses used or tried in this work that day were checked with `robots.mjs`: none names us. Addresses that had refused (403, 429, bot check) were not asked again.
