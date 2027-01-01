@@ -1,7 +1,7 @@
 # Runs we show although the resort's file does not mention them (#736)
 
 Counted again and read by hand on 2026-12-30, and the next part on 2027-01-01. **12 runs are hidden in the configs** since the owner's yes of
-2026-12-30, and one is renamed. The live maps change only with a corrected copy (`rebuild-queue.md`, rows 1564 to 1575).
+2026-12-30, eight more since the one of 2027-01-01, and two names are changed. The live maps change only with a corrected copy (`rebuild-queue.md`, rows 1564 to 1575).
 
 ## The count
 
@@ -16,9 +16,10 @@ mountains that `tools/official/<id>.json` does not mention, after today's config
 | 2026-12-30, with the rename and the 12 runs hidden | 1,997 | 429 of 1,086 |
 | 2027-01-01, before that day's work (the same live copies) | 1,996 | 429 of 1,086 |
 | 2027-01-01, with the Zermatt entries below | 1,981 | 429 of 1,086 |
+| 2027-01-01, with that day's hides as well | 1,974 | 429 of 1,086 |
 
 The two dates were not counted by the same script, so the difference is a direction, not a measured gain.
-Of the 1,981: **167** have no way back to a lift, **78** end over 800 m from a lift, **1,736** are the rest. A candidate
+Of the 1,974: **166** have no way back to a lift, **72** end over 800 m from a lift, **1,736** are the rest. A candidate
 is not a mistake: links, parts of runs and other spellings are normal.
 
 **Order:** no way back to a lift, then far from a lift, then the rest; inside each, hardest level first, then longest.
@@ -74,10 +75,11 @@ Sources, all read 2026-12-30:
 - **Mt. Rose.** Map: https://skirose.com/wp-content/uploads/2025/08/MtROSE-frontside-1.jpg (August 2025, the one its
   trail map page shows). Run list: https://skirose.com/snow-report/.
 
-## Proposed on 2027-01-01: needs an owner's yes
+## Hidden: approved by an owner on 2027-01-01
 
-Nothing here is hidden yet, and nothing is in the configs. Each is missing from both the resort's current map and its own run
-list, read by one reader: **a second reader has to agree first**. `--without` cuts off no other run; the router check is still to do.
+Each is missing from both the resort's current map and its own run list, and an independent second reader agreed. They are in
+`drop_ways` in the configs; the live maps change only with a corrected copy. `--without`, all of a mountain together: no run, no
+lift and no unnamed piece is cut off. **The router check on each corrected copy is still to do.**
 
 | # | Mountain | Run (way) | Level, length | Why |
 | --- | --- | --- | --- | --- |
@@ -87,12 +89,15 @@ list, read by one reader: **a second reader has to agree first**. `--without` cu
 | 202 | Jackson Hole | **Pucker Face** (1297466408) | double black, 234 m | faded. As above |
 | 204 | Jackson Hole | **Four Shadows** (1297466409) | double black, 176 m | faded. As above |
 | 206 | Jackson Hole | **No Shadows** (1297466411) | double black, 119 m | faded. As above |
-| 688 | Courchevel – Méribel | **Jockeys** (1158270521) | black, 213 m | **not faded**. Leaves L'Éclipse above Le Praz and ends on Murettes. The map draws no line between those two there |
 | 108 | Courchevel – Méribel | **Chandon** (1550497830) | red, 232 m | faded. Leaves Villages for the hamlet of Chandon and stops there. The map prints the place name and a bus stop, but no line |
+| none | Mitterdorf | **Abfahrt beim Förderband** (444872463) | blue, 270 m | the toboggan run, number 6 on the map. The live map hides it already; now a rebuild does too |
 
-**To write down, already so on the live map:** Mitterdorf, Abfahrt beim Förderband (444872463, blue). The live map hides it as the toboggan
-run, and the resort's map of March 2026 draws the toboggan run (6) there. Neither the config nor the ratings file says so,
-so a rebuild would show it as a blue ski run again. With a yes: `"hide": {"way 444872463": ...}` in `tools/official/mitterdorf.json`.
+No drawn line touches the ten lines at Jackson Hole. The nearest piste, South Hoback, passes within 40 m of Rock Springs Bowl, but its top and foot lie 290 m
+or more away. Near Chandon only Villages is drawn, and it stays.
+
+**Open, still shown: Jockeys** (688, Courchevel – Méribel, 1158270521, black, 213 m, not faded). It leaves L'Éclipse above Le Praz and ends on
+Murettes. It is not on the list, and the map draws no line between those two there, but the second reader was less sure and
+directions use it today. The router check comes first: what do skiers get in its place?
 
 Sources, all read 2027-01-01:
 
@@ -114,7 +119,11 @@ Sources, all read 2027-01-01:
 The 2026-27 map gives eight numbers the yellow of its ski routes ("Abfahrtsroute", "Freeride"): 10 Paradise, 16 Chamois, 17 Marmotte,
 18 Arbzug, 30 Mittelritz, 31 Platte, 32 Grieschumme, 33 Triftji. Our ratings file had all eight red; it now has them as ski routes.
 **The live map still shows five of them red** (Chamois 55083674, Marmotte 55083670, Arbzug 55083672, Grieschumme 1390418644,
-Triftji 245285065) until a corrected copy goes live. The other three are not on our map under these names.
+Triftji 245285065) until a corrected copy goes live. **Paradise, Mittelritz and Platte are missing from our map**, although the resort lists and draws
+them (`missing-runs.md`).
+
+**Gobba di Rollin** (44334079, 803858804; number 86) has no level from the resort. Our blue is OpenStreetMap's, so the ratings file now marks it
+as a guess (`unconfirmed`); its level stays.
 
 ## Kept
 
@@ -135,7 +144,7 @@ Triftji 245285065) until a corrected copy goes live. The other three are not on 
 | 103 | Mont Ste. Marie | Serpent | printed on the map, blue |
 | rest | Les Arcs | Stade Slalom Peisey | printed on the map |
 | 116, 125, 180 to 182, 232, 235, 243, 274, 278, 299, 327, 500, 830, 841, 1095, 1199, 1290, 1956 and 51 | Zermatt – Cervinia | all 20 names, one of them renamed above | On the map's printed list: Stockhorn, Bielti, Bardoney, Gobba di Rollin (these four not drawn), Momatt, Tiefbach, Hermetje, Tumigu, Garten Buckelpiste, Gran Roc, Fornet 1. Drawn: Canestrini bis (as 5a), Easy Run via Paradies (the red 6), Weisse Perle Traverse (second line of 51). Parts and links: two pieces of Gran Sometta, Grenzpiste (63 m), Zen Steckenstrasse (88 m). Bordercross Cervinia lies where the map draws a snowpark, red; ours stays black |
-| 113, 178, 233, 354, 788, 880, 955, 1341, 1348, 1358, 1515, 1575 | 4 Vallées (Verbier) | all 12 names | Drawn: Vallon d'Arbi / Col des Mines (shared top of two listed routes), Gentianes - La Chaux, Petite Combe, Saxon, Chassoure - Lacs, Mix, Route des Ruinettes, Altiport, Route des Planards. Short links: Medran, Esserts-Le Rouge, Chemin de Daboné |
+| 113, 178, 233, 354, 788, 880, 955, 1341, 1348, 1358, 1515, 1575 | 4 Vallées (Verbier) | all 12 names | Drawn: Vallon d'Arbi / Col des Mines (shared top of two listed routes), Gentianes - La Chaux, Petite Combe, Saxon, Chassoure - Lacs, Mix, Route des Ruinettes, Altiport, Route des Planards. Short links: Medran, Esserts-Le Rouge, Chemin de Daboné. Read 2027-01-01 on the resort's interactive map (https://infosnow.ch/~apgmontagne/?id=45&lang=fr&tab=map-wi) and its piste report (https://www.infosnow.ch/~apgmontagne/?lang=fr&id=36&tab=web-wi) |
 | 577 | Courchevel – Méribel | Turcs | the map draws a black line without a name from Park City down to Suisses, which is its lower part. Its upper part is red on the map (Park City); ours stays black |
 | 479, 526, 892 | Courchevel – Méribel | Stade Courchevel 1850, Stade de compétition, Stade Epicea | race slopes the map draws: the Emile Allais stadium, "Stade de compétition", Slalom Park |
 | 953, 1003, 1006, 975, 991, 1104, 1602 | Courchevel – Méribel | the two Chemin Vizelle-Combe, Marmottons, Boulevard des Coqs, Chemin Facile, Forêt-Dou, Boulevard du Hameau | all drawn: Vizelle-Combe is on the list too; Marmottons as the foot of Park City, Coqs as the head of Pouillard, Chemin Facile as the second loop of Roc Mugnier, Hameau as the green Easy Way at Mottaret (not renamed: Courchevel has a blue Easy Way) |
@@ -178,11 +187,14 @@ Feldberg, Apex.
 ## What is left
 
 - The router check of the 12 hidden runs, on each corrected copy before it goes live.
-- The proposals of 2027-01-01: a second reader, then an owner's yes, then the router check.
-- A corrected copy for Zermatt: five ski routes shown red.
-- The rest of the list. **Covered on 2027-01-01: every name at Jackson Hole's boundary, Zermatt, 4 Vallées and Courchevel – Méribel**, 51 settled or
-  proposed and 7 left open. From number 47 on the mountains not named on this page have not been looked at.
+- Corrected copies, each with the router check: Jackson Hole and Courchevel – Méribel (the hides of 2027-01-01) and Zermatt (five ski
+  routes shown red).
+- Jockeys at Courchevel – Méribel: the router check, then decide.
+- **Plan Fontaine (103060525) at Courchevel – Méribel:** `correct_live.py` would turn these 282 m from green to red on a corrected copy, because
+  they are shared with the red Bouc Blanc. The ratings file's entry of 2026-12-24 says green by name and place. Decide before the copy goes up.
+- The rest of the list. **Covered on 2027-01-01: every name at Jackson Hole's boundary, Zermatt, 4 Vallées and Courchevel – Méribel**, 51 settled, Jockeys still to decide
+  among them, and 7 left open. From number 47 on the mountains not named on this page have not been looked at.
 - Next, with a robots.txt that is open: Andermatt 99, Les Arcs 111, 126, 129, 237, La Plagne 110, 159, 231, 477, Ischgl 118, 127, 139, 146,
   Mont Ripley 117, 144, 145, Wildkogel 120, Sun Peaks 131, 155, 174, 239, Mount Timothy 187, 283, Boyne 78, Beech Mountain 112. Les Arcs' own list
   (www.lesarcs.com) and La Plagne's (https://ouvertures.la-plagne.com/datas_statics.json) give every run by name.
-- The 78 far from a lift: Vallée Perdue and those at Jackson Hole and Zermatt were read.
+- The 72 far from a lift: Vallée Perdue and those at Jackson Hole and Zermatt were read.

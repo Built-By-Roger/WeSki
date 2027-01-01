@@ -358,5 +358,9 @@
   "Canestrini bis": "drawn red as 5a; Cervino Ski Paradise piste map 2026-27 (https://cervinia-api.devtherocks.it/wp-content/uploads/2026/11/Ski-Map-Cervino-Ski-Paradise-26-27.pdf, linked from www.cervinia.it), read 2027-01-01",
   "Easy Run via Paradies": "the red line numbered 6 on the map, beside the blue Easy Run; Cervino Ski Paradise piste map 2026-27 (https://cervinia-api.devtherocks.it/wp-content/uploads/2026/11/Ski-Map-Cervino-Ski-Paradise-26-27.pdf, linked from www.cervinia.it), read 2027-01-01",
   "Weisse Perle Traverse": "the second line of number 51; Cervino Ski Paradise piste map 2026-27 (https://cervinia-api.devtherocks.it/wp-content/uploads/2026/11/Ski-Map-Cervino-Ski-Paradise-26-27.pdf, linked from www.cervinia.it), read 2027-01-01"
+ },
+ "unconfirmed": {
+  "44334079": "Gobba di Rollin: number 86 in the 2026-27 map's printed list, without a level and not drawn, and on no typed list with a level (read 2027-01-01 by two readers): the blue is OpenStreetMap's, so it is shown as a guess",
+  "803858804": "Gobba di Rollin: number 86 in the 2026-27 map's printed list, without a level and not drawn, and on no typed list with a level (read 2027-01-01 by two readers): the blue is OpenStreetMap's, so it is shown as a guess"
  }
 }

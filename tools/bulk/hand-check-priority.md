@@ -1420,7 +1420,7 @@ Ratings, joins, lifts, missing and doubled runs and two-way lifts, each against 
 | 22 | Schweitzer Mountain (`schweitzer-mountain`) | 95 | 10 | 2026-12-25: no level wrong; Stella's ride time; no patrol number found |
 | 23 | Alyeska (`alyeska`) | 92 | 7 | 2026-12-25: no level wrong; the tram also rides down; patrol number |
 | 24 | Grand Targhee (`grand-targhee`) | 94 | 6 | 2026-12-25: no level wrong; three ride times; patrol number |
-| 25 | Lutsen Mountains (`lutsen-mountains`) | 90 | 7 | in part, 2026-12-29: no run easier than on today's list (87 entries), five harder and kept; two listed runs and two lifts are not on ours, and Timberjack is drawn only as a terrain park, not as a run (rows 797, 1563); no patrol number found. Joins and trips not run again since 2026-12-22 |
+| 25 | Lutsen Mountains (`lutsen-mountains`) | 90 | 7 | in part, 2026-12-29: no run easier than on today's list (87 entries), five harder and kept; two listed runs and two lifts are not on ours, and Timberjack is drawn only as a terrain park, not as a run (rows 797, 1563); no patrol number found. Joins and trips not run again since 2026-12-22: on 2027-01-01 (#1070) it was not possible, because they need the live route data (a pass or R2 access), and rows 797 and 1563 need an OpenStreetMap extract (downloads paused, #661) |
 | 26 | Whitewater (`whitewater`) | 96 | 5 | 2026-12-25: nothing to change; no patrol number on the page |
 | 27 | 49° North Mountain (`49-north-mountain`) | 89 | 7 | 2026-12-25: no level wrong; four names, seven ride times, patrol number |
 | 28 | Marmot Basin (`marmot-basin`) | 91 | 6 | 2026-12-25: no level wrong; High Trail named; the Magic Carpet is open (row 966) |
@@ -1526,7 +1526,7 @@ writes down name, colour or symbol and how sure they are; then it is compared wi
 | Royal Mountain (`royal-mountain`) | November 2025 with a typed key, own site | 26 | all agree |
 | Powder Ridge, Minnesota (`powder-ridge-minnesota`) | 2023, still the one on the own site | 13 | all agree |
 | Coffee Mill (`coffee-mill`) | two maps, own site | 12 | all agree |
-| Mitterdorf (`mitterdorf`) | March 2026 with a legend, own site | 10 | all agree; the toboggan run is hidden on the live map only (`unlisted-runs-2.md`) |
+| Mitterdorf (`mitterdorf`) | March 2026 with a legend, own site | 10 | all agree; the toboggan run is left out by the config, as on the live map (`unlisted-runs-2.md`) |
 | Marbachegg (`marbachegg`) | 2026-27, own site | 7 | H Kinderparadies is blue there, green in our file: blue now, as on the live map. The yellow B and C are written down as ski routes, as on the live map. The red piece of A stays red from the top |
 
 The eleven before the last two are of 2026-12-30, the last two of 2027-01-01. On 2026-12-30 the `source` texts of all live mountains with no second reading, no comparison with a list and no full check
