@@ -53,7 +53,9 @@ export function install({ phone, watch }, built) {
   // (?skip=<mountain>, boot() in src/main.js): the film's copy of the app starts with that.
   const pub = join(built, 'App.app/public'), page = join(pub, 'index.html'), html = readFileSync(page, 'utf8');
   if (!html.includes('straight.js')) {
-    writeFileSync(join(pub, 'straight.js'), "history.replaceState(null, '', location.pathname + '?skip=jay-peak');\n");
+    writeFileSync(join(pub, 'straight.js'), "history.replaceState(null, '', location.pathname + '?skip=jay-peak');\n"
+      // the questions a phone asks once ever, answered before the film: 13 or over, and no to map help
+      + "for (const [k, v] of [['ageGate', '\"ok\"'], ['minor', '{\"minor\":false,\"at\":1}'], ['contribAsked', '1']]) localStorage.setItem('weski:' + k, v);\n");
     writeFileSync(page, html.replace(/<head>/i, '<head><script src="/straight.js"></script>'));
   }
   simctl('install', phone, join(built, 'App.app')); say('phone app installed');
@@ -103,7 +105,14 @@ export class Hand {
 export class Gps {
   constructor(udid) { this.udid = udid; }
   stand([x, y]) { this.stop(); this.at = [x, y]; const [lat, lon] = latLon([x, y]); simctl('location', this.udid, 'set', `${lat.toFixed(7)},${lon.toFixed(7)}`); }
-  stop() { if (this.child && this.child.exitCode == null) this.child.kill('SIGINT'); this.child = null; }
+  /** Standing still: a few metres to and fro, as the phone hears nothing from a position that never changes. */
+  idle() {
+    clearInterval(this.still);
+    let n = 0;
+    const move = () => { const [lat, lon] = latLon([this.at[0] + (n++ % 2 ? 3 : 0), this.at[1]]); spawn('xcrun', ['simctl', 'location', this.udid, 'set', `${lat.toFixed(7)},${lon.toFixed(7)}`]); };
+    move(); this.still = setInterval(move, 15000);
+  }
+  stop() { clearInterval(this.still); if (this.child && this.child.exitCode == null) this.child.kill('SIGINT'); this.child = null; }
   /** Follow `pts` at `speed` m/s; resolves when the end is reached (the caller may also just wait less). */
   async follow(pts, speed) {
     this.stop();
@@ -148,6 +157,8 @@ export const shot = (udid, file) => quiet('io', udid, 'screenshot', file);
 export const NOTES = '/tmp/skiwithme-link';
 export function freshLink() { rmSync(NOTES, { recursive: true, force: true }); mkdirSync(NOTES, { recursive: true }); }
 /** Carry messages through the folder from now on, where WatchConnectivity does not between simulators. */
+/** Only the watch's button presses: in the simulator its system says "Companion app is not installed". */
+export function bridgePresses() { writeFileSync(join(NOTES, 'presses'), ''); say('presses on the watch go through the folder'); }
 export function bridge() { writeFileSync(join(NOTES, 'on'), ''); say('messages go through the folder from now on'); }
 export function keepNotes(out) { for (const w of ['phone', 'watch']) if (existsSync(join(NOTES, `notes-${w}.txt`))) writeFileSync(join(out, `notes-${w}.txt`), readFileSync(join(NOTES, `notes-${w}.txt`))); }
 /** Nothing may hold the Mac for long: ends everything after `mins` minutes. */

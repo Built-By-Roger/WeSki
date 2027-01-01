@@ -254,10 +254,12 @@ public class SkiWithMeWatchPlugin: CAPPlugin, CAPBridgedPlugin, WCSessionDelegat
 
 #if targetEnvironment(simulator)
 /// Only in the simulator: the same messages and files through a folder on the Mac, because two simulators do not carry
-/// them reliably (docs/WATCH_PLAN.md). Messages use it only while the folder holds a file called "on"; files always.
+/// them reliably (docs/WATCH_PLAN.md). Messages use it only while the folder holds a file called "on" (or "presses": only
+/// those from the watch); files always.
 enum SimulatorLink {
     static let folder = URL(fileURLWithPath: "/tmp/skiwithme-link")
     static var on: Bool { FileManager.default.fileExists(atPath: folder.appendingPathComponent("on").path) }
+    static var presses: Bool { FileManager.default.fileExists(atPath: folder.appendingPathComponent("presses").path) }
     static func write(_ data: Data, _ name: String) { try? data.write(to: folder.appendingPathComponent(name), options: .atomic) }
     static func note(_ text: String) {
         let url = folder.appendingPathComponent("notes-phone.txt"), old = (try? Data(contentsOf: url)) ?? Data()
@@ -273,8 +275,8 @@ extension SkiWithMeWatchPlugin {
             guard let self else { return }
             ticks += 1
             if ticks % 20 == 0, case let s = "\(self.statusDict())", s != said { said = s; SimulatorLink.note("phone link \(s)") }
-            guard SimulatorLink.on else { return }
-            if !was { was = true; self.announce() }
+            guard SimulatorLink.on || SimulatorLink.presses else { return }
+            if SimulatorLink.on && !was { was = true; self.announce() }
             let all = (try? FileManager.default.contentsOfDirectory(atPath: SimulatorLink.folder.path)) ?? []
             for name in all.filter({ $0.hasPrefix("press_") }).sorted() {
                 let url = SimulatorLink.folder.appendingPathComponent(name)

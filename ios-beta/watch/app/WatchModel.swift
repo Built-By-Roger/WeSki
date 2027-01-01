@@ -70,7 +70,7 @@ final class WatchModel: NSObject, ObservableObject {
 
     private func send(_ message: [String: Any], done: String?) {
         #if targetEnvironment(simulator)
-        if SimulatorLink.on {
+        if SimulatorLink.on || SimulatorLink.presses {
             say(done)
             SimulatorLink.press(message)
             if done != nil { WKInterfaceDevice.current().play(.click) }
@@ -275,6 +275,7 @@ extension WatchModel: UNUserNotificationCenterDelegate {
 enum SimulatorLink {
     static let folder = URL(fileURLWithPath: "/tmp/skiwithme-link")
     static var on: Bool { FileManager.default.fileExists(atPath: folder.appendingPathComponent("on").path) }
+    static var presses: Bool { FileManager.default.fileExists(atPath: folder.appendingPathComponent("presses").path) }
     static func press(_ message: [String: Any]) {
         guard let data = try? JSONSerialization.data(withJSONObject: message) else { return }
         try? data.write(to: folder.appendingPathComponent("press_\(Int(Date().timeIntervalSince1970 * 1000))"), options: .atomic)
