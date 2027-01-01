@@ -6,6 +6,8 @@ import { weatherRoute } from '../tools/preview/testsite.js';
 import { routeKey } from '../worker/usage.js';
 
 vi.mock('cloudflare:workers', () => ({ DurableObject: class {} }));
+vi.mock('./static/manifest.js', () => ({ FILES: {} }));
+vi.mock('../worker/static/manifest.js', () => ({ FILES: {} }));   // the same file once a build has written it
 
 const NOW = Date.UTC(2027, 0, 10, 15, 20), DAY0 = Date.UTC(2027, 0, 10, 7), H = 3600e3;   // 8:20 in Denver; its day starts at 7 UTC
 const US = { id: 'us-hill', place: { lat: 40.457, lon: -106.805, blat: 40.457, blon: -106.805, top: 3200, base: 2100, tz: 'America/Denver' } };
