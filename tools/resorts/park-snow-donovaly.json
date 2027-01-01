@@ -59,5 +59,13 @@
  ],
  "two_way_lifts_note": "the winter price list sells 'Obojsmerný Telemix Nová hoľa' (both ways), and the questions page says walkers may use it in winter (www.parksnow.sk/sk/zima/cennik/, read 2026-12-26)",
  "way_tags": {"99893664": {"aerialway:occupancy": "6"}},
- "way_tags_note": "Telemix Nová hoľa: OpenStreetMap's tag holds two sizes, chairs and cabins on one rope; the smaller counts. The resort names 'chairs and 8-person cabins' (https://www.parksnow.sk/en/summer/Summer-activities/, read 2026-12-27), so the 6 are the chairs"
+ "way_tags_note": "Telemix Nová hoľa: OpenStreetMap's tag holds two sizes, chairs and cabins on one rope; the smaller counts. The resort names 'chairs and 8-person cabins' (https://www.parksnow.sk/en/summer/Summer-activities/, read 2026-12-27), so the 6 are the chairs",
+ "way_names": {
+  "339553904": "Nová hoľa 9",
+  "321515900": "Nová hoľa 10",
+  "1149668032": "Nová hoľa 1-9",
+  "321515899": "Patočiny 2",
+  "1149668031": "Patočiny 2"
+ },
+ "way_names_note": "the numbers on the resort's own winter map (www.parksnow.sk/sk/zima/mapa-strediska/, read 2026-12-26 and again 2027-01-01, 15:20 UTC); levels are the same"
 }
