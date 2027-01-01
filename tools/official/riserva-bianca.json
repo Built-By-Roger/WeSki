@@ -95,7 +95,7 @@
    "to": 1,
    "source": "the resort's piste map 2026-27 with its typed list (read 2026-12-23): 7 Maneggio bassa, blue",
    "date": "2026-12-23",
-   "method": "Read twice, the second time by a reader who had only the map picture and a plain plan; both agree. Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Way cut in two in the config (split_ways)"
+   "method": "Read twice, the second time by a reader who had only the map picture and a plain plan; both agree. On a corrected copy since 2027-01-01; the map and its typed list were read again that day: the same. Way cut in two in the config (split_ways)"
   },
   {
    "run": "Vallone dei Pastori (30A) (lower part)",
@@ -104,18 +104,18 @@
    "to": 2,
    "source": "the resort's piste map 2026-27 with its typed list (read 2026-12-23): 30A bassa, red",
    "date": "2026-12-23",
-   "method": "Read twice, the second time by a reader who had only the map picture and a plain plan; both agree. Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Way cut in two in the config (split_ways)"
+   "method": "Read twice, the second time by a reader who had only the map picture and a plain plan; both agree. On a corrected copy since 2027-01-01; the map and its typed list were read again that day: the same. Way cut in two in the config (split_ways)"
   }
  ],
  "way_ratings": {
-  "44643031": 2,
   "44643039": 2,
   "401804209": 3,
   "401804195": 3,
   "20044643039": 1,
-  "20401804195": 2
+  "20401804195": 2,
+  "44643031": 2
  },
  "way_ratings_note": "2026-12-23: Gegia 44643039: run 7 Maneggio: the upper part is red, the lower part blue; one line here, so red; Pancani agonistica 401804209: run 22 Pancani Agonistica is black; Vallone dei Pastori 401804195: run 30A Vallone dei Pastori: the upper part is black, the lower part red; one line here, so black",
- "rebuild_note": "2026-12-23: entries for the next rebuild are in this file and split_ways in the config; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)",
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file and split_ways in the config; on a corrected copy since 2027-01-01 (tools/bulk/queue-copies.md)",
  "not_shown_note": "Alpetta - Pian del Sole (44643031) is not a name on the resort's 2026-27 map or list (riservabianca.it, read 2026-12-24, the map by two readers). The map draws a continuous red line there, from the bottom of the Alpetta chair to the bottom of the Pian del Sole chair, with the numbers 11 (Baracca Verde) and 17 (Laghetti), both red: shown red instead of blue. The name stays, because the map does not show where 11 ends and 17 begins. Marmotte diretta stays: the map draws an unlisted black run 34 from the Colle di Tenda chair to Del Colle, which is probably this one."
 }

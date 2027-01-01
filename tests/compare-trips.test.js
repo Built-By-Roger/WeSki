@@ -36,4 +36,17 @@ describe('trips after a correction (tools/compare_trips.mjs)', () => {
     expect(compareTrips(map(60), map(600)).longer.map((t) => t.why)).toEqual(expect.arrayContaining(['the same way with slower lifts']));
     expect(compareTrips(map(60), map(600)).harder).toEqual([]);
   });
+  // The queue's rows 749, 751, 981 and 989: people let go of a drag lift before its end wheel, so its top is another point on the new map.
+  it('starts from where a lift ends on each map, when its top was moved', () => {
+    const moved = (run) => {
+      const { R } = map(20000), g = R.graph;
+      g.nodes.push([0, 860, 1290]);
+      g.edges.find((e) => e.k === 'l' && e.r === 0).b = 5;
+      const easy = g.edges.find((e) => e.k === 'p' && e.r === 0);
+      if (run) easy.a = 5; else g.edges.splice(g.edges.indexOf(easy), 1);
+      return { R, router: new Router(R) };
+    };
+    expect(compareTrips(map(20000), moved(true)).lost).toEqual([]);
+    expect(compareTrips(map(20000), moved(false)).lost).toContainEqual({ from: 'Low (top)', to: 'High (bottom)', level: 0 });
+  });
 });

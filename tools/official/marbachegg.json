@@ -1,11 +1,9 @@
 {
- "source": "the resort's piste map 2026-27 on www.marbachegg.ch, read 2026-12-24; robots.txt open",
+ "source": "the resort's piste map 2026-27 on www.marbachegg.ch, read 2026-12-24 and again by a second reader 2027-01-01; robots.txt open",
  "fetched": "2026-12-24",
  "scheme": "colour",
  "runs": {},
  "way_ratings": {
-  "662318163": 4,
-  "662318164": 4,
   "131884197": 2,
   "519139291": 1,
   "548908743": 1,
@@ -22,58 +20,48 @@
   "1460756495": 2,
   "548909308": 1,
   "548909309": 1,
-  "548908745": 1
+  "548908745": 1,
+  "662318163": 4,
+  "662318164": 4
  },
- "way_ratings_note": "E Schafport red 548908747, F Mittelpiste blue 548908746, G Burehof blue 548908745. A Talabfahrt has a red and a blue sign in the legend and is drawn blue with one short red piece: our red upper part keeps the harder. The short links at the lifts stay guesses.",
- "not_on_map_note": "B Abfahrt Obersidenmoos (662318163) and C Abfahrt Sidenmoos (662318164) are shown since 2026-12-26 in the resort's yellow; the legend does not explain yellow, so they count as ski routes, the hardest class. On 2026-12-26 the resort's status page had all its runs closed, B and C like the others. 548908742 is not on the resort's map and stays hidden.",
+ "way_ratings_note": "E Schafport red 548908747, F Mittelpiste blue 548908746, G Burehof blue 548908745. A Talabfahrt has a red and a blue sign in the legend and is drawn blue with one short red piece: our red upper part keeps the harder. The short links at the lifts stay guesses. B Obersidenmoos 662318163 and C Sidenmoos 662318164 are yellow, ski routes. H Kinderparadies (548909308, 548909309) is blue in the legend.",
+ "not_on_map_note": "548908742, a backcountry line without a name, stays hidden. The yellow routes B and C are shown.",
  "changes": [
   {
-   "run": "Abfahrt Obersidenmoos",
-   "way": "662318163",
-   "from": "hidden",
-   "to": 4,
-   "source": "the resort's piste map 2026-27 and its list of runs (marbachegg.ch/de/bahnen/anlagen), read 2026-12-26; robots.txt open",
-   "date": "2026-12-26",
-   "method": "shown again: hidden only because OpenStreetMap calls it backcountry and gives no name; the resort draws it on this season's map and names it in its list",
-   "second_read": {
-    "by": "a helper given only the map and a plan without levels, not told the first reading",
-    "date": "2026-12-26",
-    "to": 4,
-    "read": "B Obersidenmoos, yellow, sure"
-   }
-  },
-  {
-   "run": "Abfahrt Sidenmoos",
-   "way": "662318164",
-   "from": "hidden",
-   "to": 4,
-   "source": "the resort's piste map 2026-27 and its list of runs (marbachegg.ch/de/bahnen/anlagen), read 2026-12-26; robots.txt open",
-   "date": "2026-12-26",
-   "method": "shown again: hidden only because OpenStreetMap calls it backcountry and gives no name; the resort draws it on this season's map and names it in its list",
-   "second_read": {
-    "by": "a helper given only the map and a plan without levels, not told the first reading",
-    "date": "2026-12-26",
-    "to": 4,
-    "read": "C Abfahrt, yellow, sure"
-   }
+   "run": "H Kinderparadies",
+   "way": 548909308,
+   "from": 0,
+   "to": 1,
+   "source": "Marbachegg piste map 2026-27 (https://www.marbachegg.ch/de/winter/skifahren-snowbarden/pistenplan), read 2027-01-01",
+   "date": "2027-01-01",
+   "method": "blue in the map's legend; harder, and what the live map shows"
   },
   {
    "run": "H Kinderparadies",
-   "way": "548909308",
+   "way": 548909309,
    "from": 0,
    "to": 1,
-   "source": "the resort's piste map 2026-27 on www.marbachegg.ch, read 2026-12-24; robots.txt open",
-   "date": "2026-12-26",
-   "method": "blue in the legend and as drawn at the children's lift; both sides of the lift are the one slope H"
+   "source": "Marbachegg piste map 2026-27 (https://www.marbachegg.ch/de/winter/skifahren-snowbarden/pistenplan), read 2027-01-01",
+   "date": "2027-01-01",
+   "method": "blue in the map's legend; harder, and what the live map shows"
   },
   {
-   "run": "H Kinderparadies",
-   "way": "548909309",
-   "from": 0,
-   "to": 1,
-   "source": "the resort's piste map 2026-27 on www.marbachegg.ch, read 2026-12-24; robots.txt open",
-   "date": "2026-12-26",
-   "method": "blue in the legend and as drawn at the children's lift; both sides of the lift are the one slope H"
+   "run": "B Abfahrt Obersidenmoos",
+   "way": 662318163,
+   "from": null,
+   "to": 4,
+   "source": "Marbachegg piste map 2026-27 (https://www.marbachegg.ch/de/winter/skifahren-snowbarden/pistenplan), read 2027-01-01",
+   "date": "2027-01-01",
+   "method": "yellow on the map; what the live map shows"
+  },
+  {
+   "run": "C Abfahrt Sidenmoos",
+   "way": 662318164,
+   "from": null,
+   "to": 4,
+   "source": "Marbachegg piste map 2026-27 (https://www.marbachegg.ch/de/winter/skifahren-snowbarden/pistenplan), read 2027-01-01",
+   "date": "2027-01-01",
+   "method": "yellow on the map; what the live map shows"
   }
  ]
 }
