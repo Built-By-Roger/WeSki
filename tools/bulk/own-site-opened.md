@@ -476,3 +476,8 @@ Closed: www.lottehotel.com (Arai, 403). Not answering: dolina.su and www.dolina.
 Not read: the map of Tanay (its picture is on static.tildacdn.com, whose robots.txt could not be read: 204).
 
 **Niseko, Hanazono part (2026-12-27): open:** hanazononiseko.com and www (robots.txt closes only /admin): course list and park page read. Its pictures and trail maps lie on cdn.hanazononiseko.com, whose robots.txt answers 403: closed to us, do not open.
+
+**Europe, second readings (2027-01-01).** Open: www.tanndalen.com (map 2026-27 read; not its closed addresses such as /umbraco, /webcam/, /td/, /login/, /admin/ and the lift status data), www.guzet.ski (map read; not the cart), www.diedamskopf.at (but its only map is an Intermaps one, so nothing read).
+Closed: www.vialattea.it (Sansicario, 403), funasfjallen.s3.amazonaws.com (Funäsdalen's map, robots.txt 403), sanbernardino-swissalps.com and telgartresort.sk (robots.txt names our kind of client), www.colereski.it (robots.txt does not answer).
+Bardonecchia and Jafferau: the map picture on www.bardonecchiaski.com is linked only at an address that robots.txt closes, so the map counts as closed.
+Funäsdalen after all open: funasdalen.se (downhill page) links its 2026 map on b4328020.assetcdn.net (no robots.txt there), read. Hörnerbahn Bolsterlang (www.hoernerbahn.de) is open, but shows its pistes only through Intermaps: nothing read.

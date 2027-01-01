@@ -1,6 +1,6 @@
 {
- "source": "Funäsdalsberget's own 2026 piste map PDF (funasfjallen.s3.amazonaws.com), legend read by hand",
- "fetched": "2026-12-15",
+ "source": "Funäsdalsberget's own piste map, September 2026 (linked from funasdalen.se, downhill skiing page), with its numbered legend; read 2027-01-01 and a second time blind the same day",
+ "fetched": "2027-01-01",
  "runs": {
   "Brännan": 3,
   "Byslingan": 0,
@@ -13,11 +13,38 @@
   "Lolandet": 0,
   "Lospåret": 0,
   "Lundinsmotet": 1,
+  "Lövhusbacken": 2,
   "Nol i Egga": 3,
   "Smebacken": 2,
   "Tuffingen": 2,
   "Tvären": 1,
   "Wallstamsbacken": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "changes": [
+  {
+   "run": "Knölpisten (top 139 m of the line called Lilltrôt)",
+   "way": 260297662,
+   "from": 1,
+   "to": 3,
+   "source": "Funäsdalsberget's own piste map, September 2026 (linked from funasdalen.se, downhill skiing page), with its numbered legend; read 2027-01-01 and a second time blind the same day",
+   "date": "2027-01-01",
+   "method": "position on the map: the black 10 runs on below the chairlift until the green 15 from the top of Loliften joins it; both readers; harder"
+  },
+  {
+   "run": "Novan (the rest of that line)",
+   "way": 260297662,
+   "from": 1,
+   "to": 0,
+   "source": "Funäsdalsberget's own piste map, September 2026 (linked from funasdalen.se, downhill skiing page), with its numbered legend; read 2027-01-01 and a second time blind the same day",
+   "date": "2027-01-01",
+   "method": "position on the map: green 15 from that junction to the valley; both readers; the same level in directions"
+  }
+ ],
+ "kept_harder": {
+  "Bybacken": "319982102 lies where the map draws the green 18 Byslingan beside the red 1 Gamla backen; it stays red.",
+  "Lövhusbacken": "260307539, the upper part, is red 6 on the map; it stays black as OpenStreetMap has it.",
+  "Crossen": "1365718677 ends where the map draws a green line beside the lift; it stays red."
+ },
+ "second_reading": "2027-01-01, blind, on the resort's 2026 map turned the same way as our plan: every other line has the map's colour or a harder one. On the map and not on ours: 7 Brännan (black), 14 Funäsparken (red, with a black line beside it), the lower part of 1 Gamla backen (red)."
 }

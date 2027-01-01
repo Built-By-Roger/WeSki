@@ -2,18 +2,18 @@
  "id": "funasdalen",
  "name": "Funäsdalen",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": 2026,
-  "source": "Funäsdalsberget's own 2026 piste map PDF (funasfjallen.s3.amazonaws.com), legend read by hand",
-  "url": null,
+  "source": "Funäsdalsberget's own piste map, September 2026 (linked from funasdalen.se, downhill skiing page), with its numbered legend; read 2027-01-01 and a second time blind the same day",
+  "url": "https://b4328020.assetcdn.net/2.0/4328020/wp-content/uploads/2026/09/Pistkarta-Funasdalsberget-2026.webp",
   "skimap_area": "2008",
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2027-01-01"
  },
  "feed": [],
  "ratings": {
-  "source": "Funäsdalsberget's own 2026 piste map PDF (funasfjallen.s3.amazonaws.com), legend read by hand",
-  "fetched": "2026-12-15"
+  "source": "Funäsdalsberget's own piste map, September 2026 (linked from funasdalen.se, downhill skiing page), with its numbered legend; read 2027-01-01 and a second time blind the same day",
+  "fetched": "2027-01-01"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2027-01-01",
+  "note": "Every line read twice on the 2026 map, the second time blind. One piece made harder (the end of Knölpisten). Open: queue rows 951 and 952."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
