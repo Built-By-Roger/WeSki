@@ -47,6 +47,29 @@
   "skimap": "1002",
   "web": "https://www.adelboden-lenk.ch/de/Erlebnis/Skiregion/Adelboden-Lenk"
  },
+ "way_pts": {
+  "148806213": {
+   "pts": [
+    [7.491816, 46.458046],
+    [7.492004, 46.457941],
+    [7.492518, 46.457852],
+    [7.493263, 46.457691],
+    [7.494144, 46.457479],
+    [7.49498, 46.457233],
+    [7.496066, 46.456765],
+    [7.497045, 46.456321],
+    [7.497461, 46.456075],
+    [7.49763, 46.456008],
+    [7.497881, 46.455979],
+    [7.49802, 46.455976],
+    [7.498373, 46.455999],
+    [7.498611, 46.455977],
+    [7.498962, 46.45598]
+   ],
+   "len": 603,
+   "why": "2027-01-01: led along the lower edge of a small pond at (3580, 2540), over open grass; the line before crossed about 17 m of water (swisstopo photo). The resort's own map (infosnow.ch id 62, read 2027-01-01 23:11 UTC) draws 50 Lägerpiste black from 49 to the blue 48, as ours, but is too coarse to show the pond"
+  }
+ },
  "area_name": "Adelboden - Lenk",
  "area_buffer": 300,
  "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
