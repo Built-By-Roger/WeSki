@@ -139,7 +139,11 @@
   "1459564618": "Howette",
   "1461647517": "Murmelbodmen"
  },
- "names_note": "Matched by the numbers on the 2026-27 Cervino Ski Paradise map and its piste list: OpenStreetMap's no. 3 (named Riedweg) is Howette, no. 15b (named Tufternkumme) is Murmelbodmen, and the unnamed run that leaves Kelle and rejoins lower down is Umfahrung Kelle (29a on the list; OSM puts 29a on Kelle's lower part).",
+ "names_note": "Matched by the numbers on the 2026-27 Cervino Ski Paradise map and its piste list: OpenStreetMap's no. 3 (named Riedweg) is Howette, no. 15b (named Tufternkumme) is Murmelbodmen, and the unnamed run that leaves Kelle and rejoins lower down is Umfahrung Kelle (29a on the list; OSM puts 29a on Kelle's lower part). Number 1 on the same map and list is Reine Blanche (Alta, Media, Bassa): OpenStreetMap spells its upper part Reine Bianche and calls the lower part Gran Pista di Valtournenche (2027-01-01).",
+ "rename": {
+  "Reine Bianche": "Reine Blanche",
+  "Gran Pista di Valtournenche": "Reine Blanche"
+ },
  "way_pts": {
   "22941645": {
    "pts": [

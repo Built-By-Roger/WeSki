@@ -7,6 +7,7 @@
 // Run it twice: with the app of today, and with --app for the release people have on their phones (git worktree add <folder> v1.3.0).
 // An old way that only exists because of an impossible time (a lift faster than FASTEST in tools/lift_tags.py) does not count as
 // "before": Val Gardena's Col Raiser gondola once took 8 seconds, and 31 trips had 36 m less red ground because of it.
+// Each trip starts and ends where the lift ends on that map: a correction may move a lift's top to where people let go of it.
 // "Harder" is more metres above the level without ground of a still harder kind going away. Ends with 1 when a trip is harder or lost.
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -40,14 +41,25 @@ function why(p, q, less) {
   return onFoot(q) < onFoot(p) - 1 ? 'less on foot' : 'no reason found';
 }
 
+/** The lifts of a map's directions, each under a key that is the same on the map before and after: its way, and which ride of it. */
+function rides({ R, router }) {
+  const seen = new Map();
+  return new Map(router.edges.filter((e) => e.k === 'l').map((e) => {
+    const way = R.lifts[e.r].osm ?? e.r, n = seen.get(way) ?? 0;
+    seen.set(way, n + 1);
+    return [`${way}/${n}`, e];
+  }));
+}
+
 /** {trips, harder: [{from, to, level, one: [before, after], two: [before, after], lifts}], easier, longer: [{from, to, level, min, why}], lost} */
 export function compareTrips(before, after) {
-  const lifts = before.router.edges.filter((e) => e.k === 'l'), name = (e) => before.R.lifts[e.r].name;
+  const old = rides(before), now = rides(after), lifts = [...old.values()], name = (e) => before.R.lifts[e.r].name;
+  const then = new Map([...old].map(([key, e]) => [e, now.get(key) ?? e]));
   const out = { trips: 0, harder: [], easier: 0, longer: [], lost: [] };
   for (const up of [false, true]) for (let level = 0; level < 4; level++) for (const s of lifts) for (const t of lifts) {
     if (up && s === t) continue;
-    const from = { node: up ? s.a : s.b }, to = { node: up ? t.b : t.a }, opts = { maxDiff: level, tol: 'normal', closed: new Set() };
-    const p = before.router.route(from, to, opts), q = after.router.route(from, to, opts);
+    const ends = (s, t) => [{ node: up ? s.a : s.b }, { node: up ? t.b : t.a }], opts = { maxDiff: level, tol: 'normal', closed: new Set() };
+    const p = before.router.route(...ends(s, t), opts), q = after.router.route(...ends(then.get(s), then.get(t)), opts);
     out.trips++;
     const trip = { from: `${name(s)} (${up ? 'bottom' : 'top'})`, to: `${name(t)} (${up ? 'top' : 'bottom'})`, level };
     if (p.ok && !q.ok) out.lost.push(trip);
