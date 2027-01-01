@@ -192,9 +192,11 @@ On every copy: 0 trips lost, 0 on harder ground, no run lost; tests/resorts, tes
 | Javorový Vrch (`javorovy-vrch`) | 7e9ab999976d | 2a3924bb151b (`-chk`) | 260 | none | 60, nothing changed |
 
 On every copy: 0 trips lost, no shown run lost but the ones hidden on purpose; tests/resorts, tests/connections and tests/run-ends pass. Cards: Tignes 179 to 171 runs, Lélex 21 to 20, Ratschings 19 to 20; the others stay the same.
+Live since 2027-01-01: Saas-Fee, Bolshoy Vudyavr, Javorový Vrch and Zadní Telnice. The other four follow after this record is merged.
 
 - **Tignes:** the eight runs that an owner approved on 2026-12-30 are hidden (11 lines). The last 84 m of 89751998 ended nowhere after that and are cut off; a walking link of 117 m along the same line replaces them. Without the link, 231 trips from the top of the Grande Motte would get up to 1,471 m more red.
   The little more, all for green skiers: 154 trips from the tops of Signal 1 and 2 ski the black Signal for 556 instead of 527 m, because the directions used to step across the hidden Col Pers near its end; 29 from the top of the Grande Motte ski 41 m more of a red connector instead of leaving it over the cut piece. Trips down to Val Claret have 84 m less red and 84 m more on foot.
+  Accepted on 2027-01-01: it is the same run to its true end, and it follows from the hiding that an owner approved.
 - **Ratschings:** the lower 288 m of Enzian I are the blue Enzian III (12b), steepest 30 m 15.3 degrees. The longer trips have up to 311 m less red, with up to 497 m more on foot. The blue part ends on the red Enzian II, so a green or blue skier still has red below it or walks.
 - **Saas-Fee:** the Längfluh cable car takes skiers down as well. The longer trips have up to 268 m less red and 200 m less on foot, and take up to about 10 minutes more.
 - **Makov:** run 1 is blue for its last 221 m, steepest 30 m 7.5 degrees. Run 2 stays red.
