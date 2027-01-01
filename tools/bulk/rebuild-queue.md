@@ -1888,3 +1888,31 @@ piece has the way number with 20 in front). Cuts read "by eye" go on the easier 
 | 2115 | Winghills Shiratori (`winghills-shiratori`) | red run 3-3 is not on ours | the resort's map draws 3-3 in red (900 m, up to 12 degrees by its list) beside the greens | draw 3-3 | the resort's course map and list, and a blind second reader, 2026-12-26 | waits for a permitted source of the line |
 | 2116 | Owani Onsen (`owani-onsen-international`) | the green 雨池パノラマコース (4,200 m) is not on ours | the resort's map draws it from the hotel at the top in long bends down to the family slopes | draw it | the resort's map 2027, owani-ski.com, and a blind second reader, 2026-12-26 | waits for a permitted source of the line |
 | 2117 | Megahira (`megahiraonsen-megahira`) | 451787833 is one green line | the resort draws two pistes side by side there: red Center 2300 Bottom and a green beginners' line | draw both, red and green | the resort's map and list, megahira.co.jp/ski/map, and a blind second reader, 2026-12-26 | green until then: the green line is there; waits for a permitted source of the second line |
+
+## 20. Runs where two of our readings disagree (2027-01-01)
+
+Two sessions read these mountains and got different colours. The map keeps the colour it shows today, which is the newer reading;
+the other one is harder. A third reading of the resort's own map decides. Until then nothing here is made easier.
+
+| No. | Mountain | Run | Shown today | The other reading | State |
+| --- | --- | --- | --- | --- | --- |
+| 2118 | Verbier – 4 Vallées (`4-vallees-verbier-la-tzoumaz-nendaz-veys`) | the lines called Lac (23214323, 23214324, 256281778, 23153669, 1053563775; 23153667) | blue; 23153667 red; the last 173 m of 23214324 black | black: the list has Lacs (black) and Lacs II (red), and no name is the same as ours | read the resort's map again |
+| 2119 | Jackson Hole (`jackson-hole`) | Lander Bowl (318672166), Ashley Ridge (129586592), Kemmerer (Lower) (445005199) | blue | black | read the resort's map again |
+| 2120 | Mont Gleason (`du-mont-gleason`) | La Côte à Georges (397546859, 397798646) | blue | black | read the resort's map again |
+| 2121 | Herlíkovice (`herlikovice`) | Sportovní (28994540); Pětistovka (151990178, 151990193) | red; blue | black; red, as other parts of the same runs | read the resort's map again |
+| 2122 | Osa (`osa`) | the unnamed line 112651603 and レストハウス前ゲレンデ (451859162) | blue | red | read the resort's map again |
+| 2123 | Pal-Arinsal (`pal-arinsal`) | Coll de la Botella (152826440) | blue | red | read the resort's map again |
+| 2124 | Reiteralm (`reiteralm`) | Muldenliftabfahrt (48000172) | red | black | read the resort's map again |
+| 2125 | San Pellegrino - Falcade (`san-pellegrino-falcade`) | Le Buse - Molino (Rossignol), the part 199070681 | red | black, as the rest of the run | read the resort's map again |
+| 2126 | Scopello / Alpe di Mera (`scopello-alpe-di-mera`) | Camparient, the part 972884255 (see also row 2105) | blue | red | read the resort's map again |
+| 2127 | Snowcruse Onze (`snowcruse-onze`) | パノラマコース, the part 506722283 | blue | red, as the rest of the run | read the resort's map again |
+| 2128 | Sun Valley - Bald Mountain (`sun-valley-bald-mountain`) | Flying Squirrel (342092653), French Dip (342092655) | blue | black, as Lower Flying Squirrel and Lower French Dip | read the resort's map again |
+| 2129 | Val Gardena (`val-gardena-groden-gherdeina`) | Leo Demetz - Mezdí (814912656, 1483661798) | blue | red | read the resort's map again |
+| 2130 | Vigo di Fassa - Ciampedie (`vigo-di-fassa-ciampedie`) | Thöni, the part 904659816 | red | black | read the resort's map again |
+| 2131 | Vivaldi Park (`vivaldi-park-skiworld`) | Funky (996683275) | red | black | read the resort's map again |
+
+**A cut that waits for the next rebuild:**
+
+| No. | Mountain | What waits | What to do | State |
+| --- | --- | --- | --- | --- |
+| 2132 | Mammoth (`mammoth`) | the last 83 m of Main Park (87096654) get their own rating as 20087096654. The config already cuts the run there, but the live map was built before the cut, so `check_easier.py live` says the number is not on the map | nothing to correct: rebuild the map, then run the check again | waits for the next rebuild |
