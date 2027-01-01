@@ -4,16 +4,16 @@
  "trail_map": {
   "season": null,
   "year": 2024,
-  "source": "the resort's own piste map, shown on its lift status page (hochkar.com/liftstatus, image Hochkar_Winter_Berg_WEB_2024.jpg), number and line colour of every run read from enlarged crops 2026-12-22",
-  "url": null,
+  "source": "the resort's own piste map, shown on its lift status page (www.hochkar.com/liftstatus, image Hochkar_Winter_Berg_WEB_2024.jpg on the resort's own site), number and line colour of every run; read 2026-12-22, again by two readers 2027-01-01",
+  "url": "https://www.hochkar.com/liftstatus",
   "skimap_area": "591",
   "skimap_map": null,
-  "read_on": "2026-12-22"
+  "read_on": "2027-01-01"
  },
  "feed": [],
  "ratings": {
-  "source": "the resort's own piste map, shown on its lift status page (hochkar.com/liftstatus, image Hochkar_Winter_Berg_WEB_2024.jpg), number and line colour of every run read from enlarged crops 2026-12-22",
-  "fetched": "2026-12-22"
+  "source": "the resort's own piste map, shown on its lift status page (www.hochkar.com/liftstatus, image Hochkar_Winter_Berg_WEB_2024.jpg on the resort's own site), number and line colour of every run; read 2026-12-22, again by two readers 2027-01-01",
+  "fetched": "2027-01-01"
  },
  "osm": {
   "built": "2026-12-22"
@@ -26,8 +26,8 @@
   "source": "at"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2027-01-01",
+  "note": "Read a second time on the resort's own map: no level changes; eight links lose the words that the resort does not list them."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

@@ -1,6 +1,6 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-15",
+ "source": "the resort's own piste map, shown on www.oetscher.at/en/operating-hours (2400-pixel picture on the resort's own site), nine numbered runs with names and colours; read 2027-01-01",
+ "fetched": "2027-01-01",
  "runs": {
   "Distelpiste": 2,
   "Eibenkoglabfahrt": 1,
@@ -12,5 +12,6 @@
   "Riffelabfahrt": 2
  },
  "scheme": "colour",
- "full_check": "2026-12-26: partly: the region's page (www.mostviertel.at, read 2026-12-26) gives only totals (19 km: 7 blue, 8 red, 4 black); the piste map is on a host that refuses us. Names, levels and lines were not compared"
+ "full_check": "2027-01-01: names, levels, lines and lifts compared with the resort's own piste map (www.oetscher.at, operating hours page): all nine runs have the map's colour, all seven lifts are there, and the unnamed link 143300236 to the Familienabfahrt is blue on the map too. Missing here: the red side arm of the Riffelabfahrt that zigzags to the Große Ötscherpiste (queue row 953)",
+ "second_reading": "2027-01-01: the levels taken from an older copy of the map (skimap.org, 2026-12-15) read again on the resort's own picture: all the same."
 }

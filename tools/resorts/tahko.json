@@ -52,7 +52,21 @@
  },
  "way_names": {
   "572779073": "Länsiväylä",
-  "572779072": "Pollenpotku"
+  "572779072": "Pollenpotku",
+  "572704112": "Lännen Helpon hissi",
+  "41339695": "Panoramahissi",
+  "41339696": "Korpihissi",
+  "41339697": "Tahko Mountain Express",
+  "41339698": "Vauhdin tuolihissi",
+  "41339699": "Kisahissi 4",
+  "41339700": "Lumilaakson hissi 13",
+  "41339701": "Länsi 3 hissi",
+  "41339712": "Sompahissi",
+  "41426720": "Kisahissi 5",
+  "41428209": "Mattohissi",
+  "49782675": "Lumilaakson hissi 8",
+  "49791042": "Länsi 4 hissi",
+  "106436804": "Siirtymähissi"
  },
  "split_ways": {
   "41428210": [
@@ -63,5 +77,19 @@
    "",
    ""
   ]
+ },
+ "way_tags": {
+  "41339697": {
+   "name": "Tahko Mountain Express",
+   "aerialway": "chair_lift",
+   "aerialway:occupancy": "6",
+   "aerialway:capacity": "3200",
+   "aerialway:detachable": "yes",
+   "aerialway:bubble": "yes"
+  }
+ },
+ "way_tags_note": "2027-01-01: the resort replaced the two front T-bars by a covered six-seat chair in the same place in summer 2026 (https://www.tahkomountain.fi/tietoja-meista/tahkon-tuolihissi/); its lift list has it as number 1. Look whether a new extract draws the chair itself.",
+ "drop_ways": {
+  "41428208": "taken down in summer 2026, when the chair Tahko Mountain Express replaced the two T-bars (www.tahkomountain.fi, read 2027-01-01)"
  }
 }

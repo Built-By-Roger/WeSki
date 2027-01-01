@@ -2,18 +2,18 @@
  "id": "lackenhof-otscher",
  "name": "Lackenhof - Ötscher",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": null,
-  "source": "resort map (skimap.org)",
-  "url": null,
+  "source": "the resort's own piste map, shown on www.oetscher.at/en/operating-hours (2400-pixel picture on the resort's own site), nine numbered runs with names and colours; read 2027-01-01",
+  "url": "https://www.oetscher.at/en/operating-hours",
   "skimap_area": "594",
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2027-01-01"
  },
  "feed": [],
  "ratings": {
-  "source": "resort map (skimap.org)",
-  "fetched": "2026-12-15"
+  "source": "the resort's own piste map, shown on www.oetscher.at/en/operating-hours (2400-pixel picture on the resort's own site), nine numbered runs with names and colours; read 2027-01-01",
+  "fetched": "2027-01-01"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": "at"
  },
  "hand_check": {
-  "date": "2026-12-26",
-  "note": "Partly checked (#837): only the region's totals could be read, no map of the resort. See tools/bulk/full-checks-z.md."
+  "date": "2027-01-01",
+  "note": "Full check on the resort's own map: nothing changes. Open: queue row 953."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
