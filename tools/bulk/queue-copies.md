@@ -256,6 +256,22 @@ On every copy, with both kinds of directions: 0 trips lost, 0 more than 5 minute
 
 **Not checked:** the pages with the ride times were not opened again, they were read on 2026-12-30. Nothing was tried on a real phone.
 
+## The photo rows of Europe (2027-01-01)
+
+Rows in France and Austria that asked for a look at the aerial photo, looked at on the photos of the IGN (data.geopf.fr) and basemap.at, one tile at a time.
+
+| Mountain | Live before | Copy | Row | New node on a run | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- | --- |
+| Golm (`golm`) | 7ecd6931d670 | cead7f3ece1b (`-chk`) | 1878 | none | 612: 9 with less above the level, none with more, none over 5 minutes longer |
+| Galtür (`galtur`) | aec83379cd36 | afe6b867a322 (`-chk`) | 1880 in part | none | 612, nothing changed |
+
+On both: 0 trips lost, no shown run lost; tests/resorts, tests/connections and tests/run-ends pass.
+
+- **Golm:** the practice drag lift Innerbach stands on its masts now, up to 22 m from where it was.
+- **Galtür:** the new Kopsseebahn takes 4.2 minutes instead of 7.5, the Breitspitzbahn 5 instead of 6, as the resort's own lift page says (https://www.galtuer.com/de/winter/skigebiet-silvapark/geoeffnete-anlagen?type=lift, read 2027-01-01 at 15:08 UTC).
+- **No change after the photo:** rows 1185, 1186, 1206, 1380, 1386, 1449, 1505, 1861, 1868 (b) and 1875. What each photo shows is in its row; the rows now say what they still need, a new extract or the resort's word.
+- **Still "photo" in Austria and France:** Saalbach, Galtür, Glungezer and Sainte-Foy wait for a photo newer than the lift or link, SkiWelt for one without the shade.
+
 ## Eight European mountains from the open rows (2027-01-01)
 
 | Mountain | Live before | Copy | Rows | New node on a run | Trips, both kinds of directions |
