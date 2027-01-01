@@ -597,6 +597,8 @@ Which maps were read, and the count behind the list: `docs/TWO_COLOUR_CHECK_WORL
 | Mountain | Live before | Copy | Place | New node on a run | Trips, both kinds of directions |
 | --- | --- | --- | --- | --- | --- |
 | Revelstoke (`revelstoke-mountain`) | 3754c3d8aff3 | 1faff97013e1 | 335 m **harder** | none | 364, no change |
+| Castle Mountain (`castle-mountain`) | 9ced93ca7ffb | e16c6f16a45d | Mid-Traverse, 762 m, green → blue: **harder** (its name is red on the map, its line blue) | none | 364, no change |
+| Killington (`killington`) | 9be475fcd119 | 8187843bd942 | last 104 m of Great Bear and the 166 m loop beside Bittersweet, blue → black: **harder** | none (cut at the existing node 285) | 3120, no change |
 
 On the copy: 0 trips lost, no shown run lost (99); tests/resorts, tests/connections and tests/run-ends pass. Card: 73 runs and 7 lifts, as before.
 
