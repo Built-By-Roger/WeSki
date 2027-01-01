@@ -394,6 +394,26 @@ On both copies, with both kinds of directions: 0 trips lost, 0 on harder ground,
 
 **Not checked:** the other lines of these maps were not compared again. Nothing was tried on a real phone.
 
+## Easy runs that begin on a harder one, outside Europe, group 1 (2027-01-01)
+
+`tools/harder_way_in.py` over the 650 live mountains outside Europe found 325 places (a way in counted once); 105 are too steep for the easier level and stay. The other 220, on 151 mountains, are checked biggest mountains first. A piece gets easier only when all four conditions in `docs/TRAIL_RATINGS.md` hold.
+
+| Mountain | Live before | Copy | Place | New node on a run | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- | --- |
+| Wolf Creek (`wolf-creek`) | a7c944538714 | b826e155e582 | Park Avenue | none; cut at node 132 | 924: 22 with less ground above the level, none with more |
+| Sun Peaks (`sun-peaks`) | 053d96a462ee | none | three, all stay | | |
+| Deer Valley (`deer-valley`) | 4d204d17f91c | none | one, stays | | |
+| Palisades Tahoe (`palisades-tahoe`) | 575285ac8c4d | none | one, stays | | |
+| Alta - Snowbird, Steamboat | not opened | none | five, all stay | | |
+
+On the Wolf Creek copy: 0 trips lost, 0 more than 5 minutes longer, no run lost; tests/resorts, tests/connections and tests/run-ends pass.
+
+- **Wolf Creek:** the first 170 m from the Alberta Lift are Park Avenue, blue, not Coyote Park Trail, black. The resort's map of 2026 draws the two beside each other from the lift top, the grooming report of 2027-01-01 has Park Avenue under Blues, a second AI reader with only the picture agrees, and the steepest 30 m are 13 degrees. Coyote Park Trail stays black from where Park Avenue turns away. The cut is in the config. Scrambler over the first 158 m of Lower Windjammer stays black: the map draws that piece blue, but the report lists neither run.
+- **Sun Peaks (map 2026-27):** Ausfahrt to our lower East Village Skiway, and Highway 22 to Mid-Mountain Cat Track, stay: the resort's map shows neither easier run there. Shortcut over Broadway (84 m, 18 degrees) stays: on the map Shortcut's blue line begins beside the top of Broadway, and the piece above it is not drawn.
+- **Deer Valley (map 2026-27):** the map draws upper Bluebell and Silver Buck green, the trail report read on 2026-12-22 has them blue. The sources disagree, so blue stays.
+- **Palisades Tahoe (Alpine map of October 2025):** the blue line of Wolverine begins below the piece in question, which the map does not draw.
+- **Alta - Snowbird:** Snowbird's map picture is on cms.snowbird.com, closed by its robots.txt. **Steamboat:** www.steamboat.com answered with a bot check (15:55 UTC). Neither was tried any further.
+
 ## Eight European mountains from the open rows (2027-01-01)
 
 | Mountain | Live before | Copy | Rows | New node on a run | Trips, both kinds of directions |

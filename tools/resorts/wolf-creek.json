@@ -64,13 +64,14 @@
   "1563629994": "Snuffy's Hollow"
  },
  "way_names_note": "the names as printed on the resort's trail map 2026 (wolfcreekski.com, WolfCreekTrailMap_2026_small.pdf, made 2026-01-27), read 2026-12-26, two readers. Lonesome Dove stands between Dos Ballenos and Knife Ridge Gully #3, where OpenStreetMap has Lonesome Cornice; Snuffy's Hollow stands below Scat",
- "split_ways_note": "Feather Duster is black down to where Laverty Lane comes in and Lower Feather Duster, blue, from there (the same map and the grooming report, read 2026-12-26, two readers)",
+ "split_ways_note": "Feather Duster is black down to where Laverty Lane comes in and Lower Feather Duster, blue, from there (the same map and the grooming report, read 2026-12-26, two readers). Coyote Park Trail: the first 170 m from the Alberta Lift are Park Avenue, blue: the resort's trail map 2026 (wolfcreekski.com, WolfCreekTrailMap_2026_small.pdf) draws the two beside each other from the lift top, blue and black, until Park Avenue turns away, and the grooming report of 2027-01-01 has Park Avenue under Blues; a second AI reader who saw only the picture agrees; steepest 30 m 13 degrees",
  "split_ways": {
   "1252155667": [
    [-106.77561, 37.461574],
    "Feather Duster",
    "Lower Feather Duster"
-  ]
+  ],
+  "686215386": [[-106.787032, 37.45556], "Park Avenue", "Coyote Park Trail"]
  },
  "walks": [
   [

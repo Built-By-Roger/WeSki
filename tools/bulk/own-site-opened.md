@@ -476,3 +476,6 @@ Closed: www.lottehotel.com (Arai, 403). Not answering: dolina.su and www.dolina.
 Not read: the map of Tanay (its picture is on static.tildacdn.com, whose robots.txt could not be read: 204).
 
 **Niseko, Hanazono part (2026-12-27): open:** hanazononiseko.com and www (robots.txt closes only /admin): course list and park page read. Its pictures and trail maps lie on cdn.hanazononiseko.com, whose robots.txt answers 403: closed to us, do not open.
+
+**Outside Europe, easy runs that begin on a harder one (2027-01-01): open, maps read:** Palisades Tahoe (www.palisadestahoe.com), Deer Valley (www.deervalley.com), Wolf Creek (wolfcreekski.com), Sun Peaks (www.sunpeaksresort.com).
+Closed: cms.snowbird.com, where Snowbird's trail map lies (robots.txt); www.snowbird.com itself is open. Steamboat (www.steamboat.com) answers its home page with a bot check: a refusal, do not open.
