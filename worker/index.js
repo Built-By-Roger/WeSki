@@ -21,6 +21,7 @@ import { SECURITY_HEADERS } from './headers.js';
 import { radarResponse } from './radar.js';
 import { avalancheResponse } from './avalanche.js';
 import { weatherResponse, historyResponse, ENSEMBLE_STORE, keepHistory } from './capture.js';
+import { snowMapResponse } from './snowmap.js';
 import { liftStatusResponse, statusResponse } from './resort-status.js';
 import { feedbackResponse, archiveExportResponse, networkOf } from './calibration.js';
 import { elevationResponse } from './elevation.js';
@@ -136,12 +137,11 @@ async function passOk(request, env) {
   return accounts(env).hasPass(session(request));
 }
 
-/** A request for a mountain's directions data from a member of a group on that mountain: the headers
- *  `x-group: CODE` and `x-member: MEMBER` (#228: kept out of the address, which logs can record). The older
- *  `?g=CODE&m=MEMBER` is still read for phones that have not updated the app yet. */
-async function groupOk(request, url, env, resort) {
-  const h = request.headers;
-  const code = (h.get('x-group') || url.searchParams.get('g') || '').toUpperCase(), member = h.get('x-member') || url.searchParams.get('m') || '';
+/** Is this a member of a group on that mountain whose creator has a pass? Their directions to friends and to the meeting
+ *  point are spoken without a pass of their own. The headers `x-group: CODE` and `x-member: MEMBER` name them (#228: kept
+ *  out of the address, which logs can record). */
+async function groupOk(request, env, resort) {
+  const code = (request.headers.get('x-group') || '').toUpperCase(), member = request.headers.get('x-member') || '';
   if (!CODE_RE.test(code) || !/^[A-Za-z0-9_-]{8,40}$/.test(member)) return false;
   return env.GROUPS.get(env.GROUPS.idFromName(code)).isMember(member, resort);
 }
@@ -323,6 +323,8 @@ async function api(request, env, url, ctx) {
   if (path === '/api/admin/usage' && method === 'GET') return usageResponse(request, url, env);
   if (path === '/api/admin/usage/mail' && method === 'POST') return mailResponse(request, env);
   if (path === '/api/weather' && method === 'GET') return weatherResponse(url, env, ctx, { allow: () => netAllow(request, env, 'weather'), pass: () => passOk(request, env) });
+  const snowMapId = method === 'GET' && /^\/api\/snowmap\/([a-z0-9-]{2,40})$/.exec(path)?.[1];
+  if (snowMapId) return snowMapResponse(snowMapId, env, ctx, { allow: () => netAllow(request, env, 'snowmap') });
   if ((path === '/api/radar' || path === '/api/radar/img' || path === '/api/radar/tile') && method === 'GET') return radarResponse(url, { count, allow: () => netAllow(request, env, 'radar'), env });
   if (path === '/api/elevation' && method === 'GET') return elevationResponse(url, { allow: () => netAllow(request, env, 'elevation') });
   const historyId = method === 'GET' && /^\/api\/history\/([a-z0-9-]{2,40})$/.exec(path)?.[1];
@@ -732,10 +734,7 @@ export default {
     // a rough count for the usage alerts (docs/USAGE_ALERTS.md); written out at most once a minute
     count(routeKey(url.pathname, request.method));
     flush(env, ctx);
-    // directions data is part of the paid tier: served only with a pass when the paywall is on
-    const graph = url.pathname.match(/^\/data\/([a-z0-9-]{2,40})\/graph\.json$/);
-    // Members of a group get it too, for meeting points and friends, while the group's creator has a pass.
-    if (graph && !(await passOk(request, env)) && !(await groupOk(request, url, env, graph[1]))) return json({ error: 'pass_required' }, 402);
+    // every map file is free, the directions data (graph.json) too (owner, 2026-12-31)
     const map = await fromR2(request, env, url);
     if (map) return map;
     // a public page for every mountain, and the sitemap that lists them (worker/mountainpage.js)
@@ -749,6 +748,8 @@ export default {
       if (res) return res;
     }
     if (url.pathname === '/api/groups' && request.method === 'POST') return createGroup(request, env);
+    const voice = request.method === 'GET' && url.pathname.match(/^\/api\/groups\/voice\/([a-z0-9-]{2,40})$/);
+    if (voice) return json({ voice: await groupOk(request, env, voice[1]) });
     // Looking up a code and connecting to it are limited per network: only tries that find no group count, so a
     // group's own members reconnecting are never slowed, while guessing codes is (#223).
     const info = url.pathname.match(/^\/api\/groups\/([A-Za-z0-9]{6})$/);
@@ -904,7 +905,7 @@ export class GroupRoom extends DurableObject {
     return true;
   }
 
-  /** May this member have the mountain's directions data: in the group, on this mountain, and its creator has a pass? */
+  /** May this member have directions spoken: in the group, on this mountain, and its creator has a pass? */
   async isMember(member, resort) {
     const room = await this.load(), now = Date.now();
     if (!room || room.resort !== resort || !Object.hasOwn(room.members, member) || room.members[member].wait) return false;

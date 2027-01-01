@@ -180,12 +180,14 @@ tapped, as with a typed code.
   own storage only until the box is shown.
 - **Already in a group:** the box says so and asks; the old group is left only after the new one is found and has room.
 - **A child in a parent's family group:** the link is refused in the browser where the child joined. Another browser, or the
-  website when the child joined in the app, cannot tell: the year-of-birth question guards there, as with a typed code. A family group's own code works as when typed: the
+  website when the child joined in the app (a link that did not open the app), cannot tell: the year-of-birth question guards there, as with a typed code. A family group's own code works as when typed: the
   person waits until the parent lets them in. The child code (`?child=`) is a different code and is not accepted here.
 - **Ended group, wrong or incomplete code:** the box says so. Tries count towards the same hourly limit as typed codes.
-- **Phone apps:** the link opens the website, also where the app is installed; the box says how to get the app and to enter
-  the code there. Opening the app itself needs the owners' accounts: "Invite links that open the apps" in
-  `docs/STORE_RELEASE.md`.
+- **Phone apps (#1089):** where the app is installed the link opens it on the same box, also while it is already open; there it
+  waits until no other box is open and no mountain is loading. On a child's phone in a parent's group the app refuses the
+  link, as the browser does. The code is never written to a log. Without the app, or where the phone or a chat app keeps the
+  link in a browser, the website opens and its box says how to get the app and to enter the code there. Set-up, and what the
+  iPhone still needs: "Invite links that open the apps" in `docs/STORE_RELEASE.md`. Not tried on a real phone.
 
 ## Video of the day (2026-12-29, issue #1026)
 
@@ -220,14 +222,19 @@ There is no badge for speed, hard runs, closed terrain, skiing in the dark, skii
 must not push a tired skier on. An early lift counts from 7:00 to 9:00 and a full day is 5 hours between 7:00 and 17:00, in
 the mountain's own time. They open from the top of History. A new badge shows one short note after the day is saved, never
 while recording, moving or under the motion lock.
+Every badge has a tier by how hard it is to get (owner, 2026-12-31): bronze, silver, gold, platinum, diamond, each its own
+colour and always with the tier's name beside it. An earned one is a medal with a ribbon, one still to earn an outline.
 
 **Compare with friends** (`src/compare.js`, card on the Group screen): a table of vertical, runs and ski days, today and
 this season, for the members who switched on "Show my totals to this group". Off at first in every group. A season starts on
 1 August (1 January south of the equator). What is sent and kept: "Groups" in `docs/PRIVACY_DATA.md`.
 
 **Picture of the day** (`src/daypic.js`, button on a saved day): a 1080 × 1920 picture drawn on the phone, with mountain,
-date, vertical, runs, distance, time and the runs and lifts ridden over the mountain's own ground heights, with the terrain
-credit. Only finished runs and lifts close to the resort's own lines are drawn, so the way from a car or a house never is. It
+date, vertical, runs, distance and time over the app's own 3D map, without its runs, lifts, labels, people, zones and
+map layers: only what was ridden is drawn (owner, 2027-01-01, issue #1094, `src/daymap.js`), by difficulty or, with the
+switch under the picture, all in one color. Where the GPS track follows a run or a lift, the map's own line is drawn as far as it was ridden;
+a run that was only crossed is left out, and ground away from every run keeps the track itself, in grey. The map's sources
+are credited in full. Where the 3D view is not to be had, the older drawing on white ground is made instead. Only finished runs and lifts close to the resort's own lines are drawn, so the way from a car or a house never is. It
 covers one recording. It opens the share sheet where there is one, else it is saved as a file; the Android app uses its own
 small plugin (`ios-beta/SharePicturePlugin.java`), since its web view has no share sheet.
 

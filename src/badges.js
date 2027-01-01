@@ -4,18 +4,20 @@
 // terrain, skiing in the dark or alone, and no "biggest day" (it would push tired people to go on). Totals grow slowly on
 // their own; an early lift and a full day count between 7:00 and 17:00 only. Simulated days never count.
 
-/** [id, what is counted, how much is needed]. Names and pictures are in src/badgesui.js. */
+/** Lowest first. How hard a badge is to get decides its tier; the colours are in src/styles.css (.medal.bronze and so on). */
+export const TIERS = ['bronze', 'silver', 'gold', 'platinum', 'diamond'];
+/** [id, what is counted, how much is needed, tier (place in TIERS)]. Names and pictures are in src/badgesui.js. */
 export const BADGES = [
-  ['days1', 'days', 1], ['days5', 'days', 5], ['days10', 'days', 10], ['days25', 'days', 25], ['days50', 'days', 50],
-  ['vert1', 'vert', 1000], ['vert2', 'vert', 4806], ['vert3', 'vert', 8849], ['vert4', 'vert', 25000], ['vert5', 'vert', 100000],
-  ['runs1', 'runs', 10], ['runs2', 'runs', 50], ['runs3', 'runs', 100], ['runs4', 'runs', 500],
-  ['mtn1', 'mountains', 2], ['mtn2', 'mountains', 5], ['mtn3', 'mountains', 10],
-  ['ctry1', 'countries', 2], ['ctry2', 'countries', 3],
-  ['early1', 'early', 1], ['early2', 'early', 5], ['full1', 'full', 1],
-  ['row1', 'row', 3], ['row2', 'row', 5],
-  ['season1', 'seasons', 2], ['season2', 'seasons', 3],
-  ['dist1', 'dist', 42195], ['dist2', 'dist', 500000],
-].map(([id, metric, need]) => ({ id, metric, need }));
+  ['days1', 'days', 1, 0], ['days5', 'days', 5, 1], ['days10', 'days', 10, 2], ['days25', 'days', 25, 3], ['days50', 'days', 50, 4],
+  ['vert1', 'vert', 1000, 0], ['vert2', 'vert', 4806, 1], ['vert3', 'vert', 8849, 2], ['vert4', 'vert', 25000, 3], ['vert5', 'vert', 100000, 4],
+  ['runs1', 'runs', 10, 0], ['runs2', 'runs', 50, 1], ['runs3', 'runs', 100, 2], ['runs4', 'runs', 500, 4],
+  ['mtn1', 'mountains', 2, 0], ['mtn2', 'mountains', 5, 2], ['mtn3', 'mountains', 10, 4],
+  ['ctry1', 'countries', 2, 1], ['ctry2', 'countries', 3, 3],
+  ['early1', 'early', 1, 0], ['early2', 'early', 5, 1], ['full1', 'full', 1, 1],
+  ['row1', 'row', 3, 1], ['row2', 'row', 5, 2],
+  ['season1', 'seasons', 2, 2], ['season2', 'seasons', 3, 3],
+  ['dist1', 'dist', 42195, 1], ['dist2', 'dist', 500000, 4],
+].map(([id, metric, need, tier]) => ({ id, metric, need, tier: TIERS[tier] }));
 
 const EARLY = 9 * 60, MORNING = 7 * 60, EVENING = 17 * 60; // minutes of the day at the mountain
 export const FULL_DAY_MS = 5 * 3600 * 1000;
@@ -63,7 +65,7 @@ const dayNumber = (day) => Date.parse(`${day}T00:00:00Z`) / 864e5;
 
 /**
  * Every badge with the day it was earned and the progress so far, from session summaries in any order.
- * Returns {list: [{id, metric, need, have, at (start of the session that earned it, or null), day (its date at
+ * Returns {list: [{id, metric, need, tier, have, at (start of the session that earned it, or null), day (its date at
  * the mountain), session}], earned (count),
  * next (the badge closest to being earned, or null)}. have never goes above need.
  */

@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.builtbyroger.skiwithme",
+      "sha256_cert_fingerprints": [
+        "88:04:E6:3B:9E:71:C6:39:6C:2C:24:86:C2:90:6C:40:81:81:E9:74:12:48:1F:C1:CA:96:DB:45:E1:2D:6E:8C"
+      ]
+    }
+  }
+]

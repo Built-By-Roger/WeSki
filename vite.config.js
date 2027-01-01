@@ -15,8 +15,8 @@ function swManifest() {
     apply: 'build',
     closeBundle() {
       const dist = 'dist';
-      // Directions data is part of the paid pass: move each resort's routing graph out of resort.json into
-      // graph.json, which the Worker serves only to a signed-in phone with a pass (when the paywall is on).
+      // Directions data: move each resort's routing graph out of resort.json into graph.json, a file of its own, so
+      // the map opens without waiting for it.
       for (const id of readdirSync(join(dist, 'data'))) {
         const f = join(dist, 'data', id, 'resort.json');
         let R;
@@ -38,8 +38,8 @@ function swManifest() {
             const url = '/' + relative(dist, p).replace(/\\/g, '/');
             // each resort's map (data/<id>/...) is fetched and cached when that resort is opened,
             // not up front: only the app shell, globe and resort list are precached
-            // the owners' Map Studio (/studio/) is not part of the app and never goes on phones
-            if (!/^\/(data\/[^/]+|forecast|studio)\//.test(url)) files.push(url);
+            // the owners' Map Studio (/studio/) is not part of the app and never goes on phones; /.well-known/ is for Apple and Google
+            if (!/^\/(data\/[^/]+|forecast|studio|\.well-known)\//.test(url)) files.push(url);
           }
         }
       };

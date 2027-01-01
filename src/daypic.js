@@ -1,5 +1,6 @@
 // The picture of a ski day to share (issue #1015): 1080 x 1920 for phone stories, drawn on the phone on a canvas. It says
-// the mountain, the date, vertical, runs, distance and ski time, with the day's track. Never a speed, a name or a group
+// the mountain, the date, vertical, runs, distance and ski time, over the 3D map with only what was ridden on it
+// (src/daymap.js), or over a drawn mountain where the 3D view is not to be had. Never a speed, a name or a group
 // code, and the track shows only skiing and lift rides close to the mountain's own runs and lifts, turned so that uphill is
 // at the top, with no start or end mark: where someone came from or stays cannot be read from it.
 import { t } from './i18n.js';
@@ -7,6 +8,8 @@ import { esc } from './safetext.js';
 import { nearSkiing } from './activity.js';
 
 export const W = 1080, H = 1920;
+/** Where the track is kept on the picture of the map: between the date and the numbers. */
+export const FRAME = { w: W, h: H, mid: 900, half: 400 };
 const NEAR_M = 60, STEP_M = 15;
 
 /**
@@ -81,6 +84,14 @@ export function wrap(text, width, measure, max = 2) {
  *  ("(30 m 100%)") are left out: no licence asks for them. */
 export const creditLines = (credit, measure) => wrap(credit.replace(/\s*\((?:[^()]|\([^()]*\))*\d%\)$/, ''), 960, measure);
 
+/** The map's credits in full, however long: their licences ask for every word. Smaller where six lines are not enough. */
+export function creditFit(text, width, measureAt, size = 15, least = 10) {
+  for (; ; size--) {
+    const lines = wrap(text, width, measureAt(size), Infinity);
+    if (lines.length <= 6 || size <= least) return { size, lines };
+  }
+}
+
 export const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif';
 const poly = (c, pts, fill) => { c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.closePath(); c.fillStyle = fill; c.fill(); };
 
@@ -127,16 +138,27 @@ function drawTrack(c, laid) {
   line(runs, 10, '#f4511e');   // no colour of a run rating
 }
 
+/** The picture of the map, darker behind the words above and below it. */
+function photo(c, shot) {
+  c.drawImage(shot, 0, 0);
+  for (const [y0, y1, a, b] of [[0, 330, 0.9, 0.72], [330, 560, 0.72, 0], [1180, 1350, 0, 0.72], [1350, H, 0.72, 0.96]]) {
+    const g = c.createLinearGradient(0, y0, 0, y1);
+    g.addColorStop(0, `rgba(8,24,39,${a})`); g.addColorStop(1, `rgba(8,24,39,${b})`);
+    c.fillStyle = g; c.fillRect(0, y0, W, y1 - y0);
+  }
+}
+
 /**
  * Draw the picture on a 1080 x 1920 canvas. d: {mountain, date, sim, track: from trackParts, facts: [[label, value, unit]
  * x 4], geo: the map's ground (src/geo.js), credit:
- * where that ground comes from}, logo: a loaded image or null.
+ * where that ground comes from, mapCredit: all the sources of the 3D map}, logo: a loaded image or null, shot: the 3D map
+ * with the day on it (src/daymap.js) or null.
  */
-export function drawDay(canvas, d, logo) {
+export function drawDay(canvas, d, logo, shot = null) {
   canvas.width = W; canvas.height = H;
   const c = canvas.getContext('2d');
   const box = { x: 130, y: 640, w: 820, h: 560 }, view = viewOf(d.track, box);
-  backdrop(c, view, d.geo);
+  if (shot) photo(c, shot); else backdrop(c, view, d.geo);
   const font = (size, weight = 800) => { c.font = `${weight} ${size}px ${FONT}`; };
   c.textAlign = 'center'; c.textBaseline = 'alphabetic';
   // stories lay their own buttons over the top and bottom 250 px or so: nothing that matters goes there
@@ -151,7 +173,7 @@ export function drawDay(canvas, d, logo) {
   font(42, 600); c.fillStyle = '#c7deee';
   c.fillText(wrap(d.date, 940, width, 1)[0], W / 2, y);
   if (d.sim) { y += 54; font(36, 700); c.fillStyle = '#ffb547'; c.fillText(d.sim, W / 2, y); }
-  drawTrack(c, layTrack(d.track, box, view));
+  if (!shot) drawTrack(c, layTrack(d.track, box, view));
   d.facts.forEach(([label, value, unit], i) => {
     const x = W / 2 + (i % 2 ? 235 : -235), top = 1350 + Math.floor(i / 2) * 172;
     c.fillStyle = 'rgba(40,80,112,.62)'; c.beginPath(); c.roundRect?.(x - 220, top, 440, 152, 30); c.fill();
@@ -170,7 +192,11 @@ export function drawDay(canvas, d, logo) {
   if (logo) c.drawImage(logo, left, 1712, 76, 76);
   c.textAlign = 'left'; c.fillStyle = '#ffffff';
   c.fillText('SkiWithMe', left + (logo ? 92 : 0), 1768);
-  if (view && d.credit) {      // the ground's source, whose licence may ask for the credit
+  if (shot) {
+    c.textAlign = 'center'; c.fillStyle = 'rgba(199,222,238,.75)';
+    const credit = creditFit(d.mapCredit, 1000, (size) => { font(size, 500); return width; }, 21, 13);
+    credit.lines.forEach((l, i) => c.fillText(l, W / 2, 1822 + i * credit.size * 1.25));
+  } else if (view && d.credit) {      // the ground's source, whose licence may ask for the credit
     c.textAlign = 'center'; c.fillStyle = 'rgba(199,222,238,.6)'; font(22, 500);
     creditLines(d.credit, width).forEach((l, i) => c.fillText(l, W / 2, 1832 + i * 28));
   }
@@ -197,9 +223,9 @@ export async function sharePicture(blob, name, { nav = globalThis.navigator, nat
   return 'saved';
 }
 
-/** The "Picture of the day" panel. ctx: {data(id): what drawDay needs plus {alt}, or null; redraw(); toast(text); inApp}. */
+/** The "Picture of the day" panel. ctx: {data(id): what drawDay needs plus {alt, shoot(style): the 3D map with the day on it, or null}, or null; redraw(); toast(text); inApp}. */
 export function createDayPicture(ctx) {
-  let cur = { id: null, url: null, blob: null, alt: '', failed: false };
+  let cur = { id: null, url: null, blob: null, alt: '', failed: false }, style = 'rating';
   const clear = (id) => { if (cur.url) URL.revokeObjectURL(cur.url); cur = { id, url: null, blob: null, alt: '', failed: false }; };
   async function make(id) {
     clear(id);
@@ -211,7 +237,11 @@ export function createDayPicture(ctx) {
       logo.src = '/icons/icon-192.png';
       await Promise.all([logo.decode().catch(() => { me.noLogo = true; }), document.fonts?.load('50px "Bowlby One"').catch(() => {})]);
       const canvas = document.createElement('canvas');
-      drawDay(canvas, d, me.noLogo ? null : logo);
+      let shot = null;
+      if (cur !== me) return;
+      try { shot = d.shoot?.(style) ?? null; } catch (e) { console.warn('day picture: no 3D map', e); }
+      me.choice = !!shot;
+      drawDay(canvas, d, me.noLogo ? null : logo, shot);
       const blob = await new Promise((res) => canvas.toBlob(res, 'image/jpeg', 0.92));
       if (!blob) throw new Error('no picture');
       if (cur !== me) return;
@@ -222,10 +252,13 @@ export function createDayPicture(ctx) {
   return {
     /** Start on a day's picture; the panel shows it when it is ready. */
     open(id) { make(id); },
+    /** 'rating': the runs in the colours of their ratings; 'one': all in one colour. */
+    setStyle(v) { if (v === style) return; style = v; make(cur.id); ctx.redraw(); },
     sheet() {
-      const { url, alt, failed } = cur;
+      const { url, alt, failed, choice } = cur;
+      const styles = choice ? `<div class="seg" role="group" aria-label="${t('Run colors')}">${[['rating', t('By difficulty')], ['one', t('One color')]].map(([k, l]) => `<button data-act="daypic-style" data-v="${k}" class="${style === k ? 'on' : ''}" aria-pressed="${style === k}">${l}</button>`).join('')}</div>` : '';
       return [t('Picture of the day'), `${failed ? `<p class="sub">${t('The picture could not be made.')}</p>` : url ? `<img class="daypic" src="${esc(url)}" alt="${esc(alt)}" />` : `<p class="sub">${t('Making the picture…')}</p>`}
-        ${failed ? '' : `<button class="btn" data-act="daypic-share" ${url ? '' : 'disabled'}>${t('Share picture')}</button>`}
+        ${styles}${failed ? '' : `<button class="btn" data-act="daypic-share" ${url ? '' : 'disabled'}>${t('Share picture')}</button>`}
         <p class="note">${t('Made on this phone. It shows only runs and lifts you rode on the mountain: no speed, no names, and nothing of the way there.')}</p>`];
     },
     async share() {

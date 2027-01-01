@@ -14,11 +14,23 @@ const part = (from, to = '\n}\n') => {
 };
 
 describe('main.js is wired to the tested modules', () => {
-  it('directions data: the address and headers come from graphRequest', () => {
-    const f = part('function fetchGraph(');
-    expect(f).toMatch(/\{url,headers\}=graphRequest\(id,\{/);
-    expect(f).toMatch(/fetch\(url,\{[^}]*headers\}/);
+  it('directions data: the address comes from graphUrl', () => {
+    expect(part('function fetchGraph(')).toContain('fetch(graphUrl(id),');
     expect(main).not.toContain('graph.json');
+  });
+  it('directions never ask for a pass; only their voice does (owner, 2026-12-31)', () => {
+    for (const f of ['async function needRouter(', 'async function startNav(', 'function recalcNav(', 'async function proposeMeet(']) expect(part(f), f).not.toMatch(/hasPass|upsell\(/);
+    expect(part('function speakNav(')).toMatch(/if\(voiceOn\(\)\)for\(constlineofguide\.update\(/);
+    expect(main).toContain('voiceOn=()=>S.voice&&voiceAllowed()');
+    expect(part('async function switchVoice(')).toContain("if(on&&!voiceAllowed()){upsell('voice');return;}");
+    expect(part('async function askGroupVoice(')).toMatch(/\{url,headers\}=voiceRequest\(S\.place\.id,\{.*fetch\(url,\{headers/);
+  });
+  it('the group only ever gets the look a skier may show', () => {
+    expect(main).toMatch(/sentProfile=\(nick\)=>\(\{\.\.\.S\.profile,avatar:myAvatar\(\)/);
+    expect(part('async function joinGroup(')).toContain('newGroupClient(code,sentProfile(kidNick),');
+    for (const [, arg] of main.matchAll(/client\.updateProfile\((.{12})/g)) expect(arg).toBe('sentProfile(');
+    expect(part('function lookChanged(')).toContain('c.updateProfile({...c.profile,avatar})');
+    for (const f of ['function watchPassEnd(', 'function setSimFree(']) expect(part(f), f).toContain('lookChanged()');
   });
   it('timer: nothing returns before renderChrome, which runs hidden too', () => {
     const f = part('function tick('), chrome = f.search(/if\(due\.chrome\)\{?renderChrome\(\)/);
@@ -26,9 +38,9 @@ describe('main.js is wired to the tested modules', () => {
     expect(chrome).toBeGreaterThan(0);
     expect(f.slice(0, chrome)).not.toContain('return');
   });
-  it('pass sheet: "See plans" in the pop-up about directions to a friend leads to the same explanation', () => {
+  it('pass sheet: "See plans" in the pop-up about spoken directions leads to the same explanation', () => {
     expect(part('function upsell(')).toContain('data-act=\'up-plans\'data-why=\'${esc(why)}\'');
-    expect(part('function sheetPass(')).toMatch(/constreason=\{[^;]*friend:UPSELL\.friend\[1\],[^;]*\}\[why\];/);
+    expect(part('function sheetPass(')).toMatch(/constreason=\{[^;]*voice:UPSELL\.voice\[1\],[^;]*\}\[why\];/);
   });
   it('saved days, their replays and creating a group never ask for a pass (owners, 2026-12-29)', () => {
     for (const f of ['async function renderDayList(', 'function sheetHistory(', 'function sheetSession(', 'async function startFamilyGroup(']) expect(part(f), f).not.toMatch(/hasPass|upsell\(/);

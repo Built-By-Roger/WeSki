@@ -67,7 +67,7 @@ R2 has no plan to upgrade: past the free amount it keeps working and bills the c
 - **Static files** (the app's own pages, scripts, icons): served without running the Worker, free and unlimited. Only
   `/api/*`, `/data/*`, `/get/*`, `/mountains/*` and `/sitemap.xml` run the Worker (`run_worker_first` in `wrangler.assets.jsonc`), so only those count.
 - **Outside requests** (weather from NWS and MET Norway, resort status): not billed; the free plan allows 50 per
-  incoming request and the app makes one or two. The Worker's own count (below) shows how many a day.
+  incoming request and the app makes one or two, or up to 35 for a map layer's grid. The Worker's own count (below) shows how many a day.
 - **KV**: not used. **GitHub Actions**: the repository is public, so minutes cost nothing (macOS runners included).
 - **Paddle**: no plan limits (5% + 50 cents a sale). **TestFlight / Apple**: not needed.
 
@@ -135,6 +135,8 @@ Resend. Counts wait in memory and are written to the existing Accounts Durable O
 most once a minute per running copy of the Worker, so the count adds very few Durable Object requests. A copy that is
 shut down loses up to a minute of counts; it is a guide next to Cloudflare's figures, not a bill.
 
+- Weather requests include the map layer's grid (`/api/snowmap/<id>`): opened for a mountain nobody looked at in the last hour, it
+  makes up to 35 outside requests (`docs/FORECAST_SOURCES.md`, "The grid round one mountain"), so `out:weather` can rise faster than `req:weather`.
 - `GET /api/admin/usage?days=35` with header `x-admin-key: <USAGE_SECRET>`: `{days: {date: {counter: n}}}`.
 - `POST /api/admin/usage/mail` with the same header and `{subject, text}`: sends the email (step 4).
 - Both answer 404 while `USAGE_SECRET` is not set, and 401 for a wrong key.
