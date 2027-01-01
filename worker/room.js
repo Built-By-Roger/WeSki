@@ -28,7 +28,7 @@ export const AWAY_MS = 3 * 60 * 60 * 1000;
 export const PINGS_KEEP_MS = 24 * 60 * 60 * 1000;
 // How often a group asks whether its creator still has a pass, at the latest (a renewal, a refund or a deleted account)
 export const PASS_CHECK_MS = 24 * 60 * 60 * 1000;
-// A group with no record of its creator's pass has directions this long from the first request: a week's trip can finish.
+// A group with no record of its creator's pass has spoken directions this long from the first request: a week's trip can finish.
 export const OLD_GROUP_PASS_MS = 7 * 24 * 60 * 60 * 1000;
 // A group with nobody in it for this long gives up its place when its creator needs it for a new one
 export const EMPTY_MS = 10 * 60 * 1000;
@@ -88,6 +88,23 @@ export function rude(s) {
 }
 /** Text with filtered words replaced, for longer free text (map-report notes). */
 export const unrude = (s) => String(s ?? '').replace(/[^\s]+/g, (w) => (rude(w) ? '[removed]' : w));
+
+// Comparing totals (#1015): the most a member's own numbers can say, far above any real skier (metres, runs, ski days).
+export const TOTALS_MAX = { today: { v: 40000, r: 300 }, season: { v: 5000000, r: 20000, d: 366 } };
+/** A member's totals as sent, cut to the caps above, or null when anything is missing or not a number from 0 up. Nothing
+ *  else in the message is kept (no speed, place or mountain). */
+export function cleanTotals(msg) {
+  const out = {};
+  for (const [span, caps] of Object.entries(TOTALS_MAX)) {
+    out[span] = {};
+    for (const [k, max] of Object.entries(caps)) {
+      const v = num(msg?.[span]?.[k], 0, Infinity);
+      if (v === null) return null;
+      out[span][k] = Math.min(Math.round(v), max);
+    }
+  }
+  return out;
+}
 
 const num = (v, lo, hi) => (typeof v === 'number' && Number.isFinite(v) && v >= lo && v <= hi ? v : null);
 
@@ -207,6 +224,7 @@ export function applyMessage(room, memberId, msg, now) {
       pos: existing ? existing.pos : null,
       joined: existing && !msg.back ? existing.joined : now, // back: they had left, and the "leave" may still be on its way
       seen: now,
+      ...(existing?.totals && !msg.back && { totals: existing.totals }), // shown by choice (#1015); a new stay starts without
       ...(key && { key }),
       ...(from && { from }), // the number the phone gave when the server gave it another one; never sent to phones
       ...(kid && { kid: true }),                       // a child added by the parent: seen by the parent only
@@ -269,6 +287,18 @@ function act(room, memberId, me, msg, now) {
       if (!!msg.on === me.sharing && !msg.clear) return { changed: false };   // said again on every connection
       me.sharing = !!msg.on;
       if (msg.clear) me.pos = null; // member chose to remove their last location too
+      return { changed: true };
+    }
+    case 'totals': {
+      // "Show my totals to this group" (#1015): only the newest numbers, gone when switched off and with the member
+      if (msg.on !== true) {
+        if (!me.totals) return { changed: false };
+        delete me.totals;
+        return { changed: true };
+      }
+      const totals = cleanTotals(msg);
+      if (!totals) return { error: 'bad_totals', message: 'Bad totals' };
+      me.totals = { ...totals, at: now };
       return { changed: true };
     }
     case 'meet': {
@@ -406,6 +436,7 @@ export function publicState(room, onlineIds, now, viewer = null) {
     members: present(room, now).filter((m) => !hidden(m.id) && !famHidden(m)).map((m) => ({
       id: m.id, name: m.name, avatar: m.avatar, color: m.color,
       sharing: m.sharing, online: onlineIds.has(m.id), pos: m.pos, ...(m.kid && { kid: true }),
+      ...(me?.totals && m.totals && { totals: m.totals }), // totals only between members who both show theirs
     })),
     ...(fam && { family: true }),
     ...(me?.kid && { kid: true }),

@@ -44,7 +44,8 @@ Breckenridge (Peaks 7 and 8).
 
 Ratings follow local convention (`src/rating.js`): green circle / blue square / black diamond in North America; green,
 blue, red and black pistes plus yellow freeride routes in Europe and Japan, where lifts are drawn in slate because red is
-a piste colour. Each resort has a treeline, above which open ground is drawn as snow and rock instead of forest.
+a piste colour. Each resort has a treeline, above which open ground is drawn as snow and rock instead of forest. How the ground
+is painted (snow, rock, forest, lakes): "The landscape" in `docs/VISUALS_PLAN.md`.
 
 Ratings are checked against each resort's own published list: `python3 tools/official_ratings.py check <id>` compares
 the map with `tools/official/<id>.json`, and the zones step applies that file on every build, so the resort's rating
@@ -106,6 +107,12 @@ climbs more. When no route keeps within the limit (hike-to terrain, a lodge up a
 the routes that climb least, so one unavoidable walk never opens the way to more climbing elsewhere; the steps show
 the climb.
 
+**Riding down or skiing (#803).** A route that rides a gondola or cable car down (one the config or OpenStreetMap
+marks as also carrying people down, #801) is swapped for a way on snow when that way is at most five minutes slower
+(`RIDE_DOWN_SAVE`), has no more ground above the skier's limit, nothing of a harder kind and no more climbing
+(`Router._onSnow`). A skier who can ski down at their level skis; a beginner with no way down at their level keeps the
+ride. Someone already riding the lift down is not sent off it. Lift steps ridden down carry `down`.
+
 In the steps list, pieces in a row with the same name are one step only while they have the same colour and count as
 the same level; a harder piece is its own step, so its "above your limit" warning and colour are never folded into an
 easier one, and a step above the limit is never dropped as too short. A route that ends on a place whose easiest way on
@@ -151,6 +158,8 @@ edge `k: 'x'`). Directions measure each join on the terrain along its whole line
 - A join of 50 m or more, or one above the limit, is its own step: "Link 200 m off the marked runs", spoken the same
   way. Shorter ones are folded into the step before, as they were.
 - Without terrain (some tests) joins behave as before.
+- The map build measures its joins by the same rule (`tools/ski_joins.py`): it leaves out those directions never use, and the
+  score card lists the long, steep and climbing ones. A wrong one is taken out with `drop_links` (`docs/MAP_CONFIG.md`).
 
 ## Building a resort by hand
 

@@ -222,6 +222,9 @@ the automatic builder and the AI pass (ratings, held maps, patrol numbers) and i
 (owner, 2026-11-24: "No need for me to even check it through preview. I trust the build process."). Every map still has to
 pass the gate and the tests; held maps stay out until fixed.
 
+**Avalanche regions (#1055):** after adding or rebuilding mountains in the Alps or Norway, run
+`node tools/avalanche_regions.mjs` and commit `worker/avalanche-regions.json`. A mountain that is not in it shows only the link to the official bulletin.
+
 ## Batching
 
 - Group mountains by source: all Alterra feed resorts together, all skimap.org picture maps together, all

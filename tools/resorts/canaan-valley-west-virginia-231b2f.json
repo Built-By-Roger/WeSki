@@ -42,6 +42,8 @@
   "Magic carpet": "rule: not joined to the rest of the lifts on the map"
  },
  "drop_ways": {
+  "1154483625": "Lower Prophecy Glades: on neither the resort's trail map 2026 (2026-Canaan-Valley-Trail-Map-Final-2.pdf, canaanresort.com) nor its run list (canaanresort.com/trail-report), both read 2026-12-30; the map draws only forest between Prosperity and Dark Side of the Moon. Upper and Lower go together: Upper is the way into Lower. Read twice, the second time by an independent reader. Approved by an owner 2026-12-30. (#736)",
+  "1237430318": "Upper Prophecy Glades: on neither the resort's trail map 2026 (2026-Canaan-Valley-Trail-Map-Final-2.pdf, canaanresort.com) nor its run list (canaanresort.com/trail-report), both read 2026-12-30; the map draws only forest between Prosperity and Dark Side of the Moon. Upper and Lower go together: Upper is the way into Lower. Read twice, the second time by an independent reader. Approved by an owner 2026-12-30. (#736)",
   "1237430302": "Meadows 2, a second line of Meadow 2 (651084687); the resort has one Meadow 2 (join review 2026-12-23, not rebuilt yet: check its joins at the rebuild)"
  },
  "way_names": {

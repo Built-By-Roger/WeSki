@@ -10,8 +10,8 @@
 //   node tools/maps_r2.mjs drop                   delete the local copies of R2 resorts, and of resorts no longer in r2.json (before the app build in CI)
 //   node tools/maps_r2.mjs status                 which resorts are in R2 and which are on disk
 //
-// The upload is the same split the app build makes: the routing graph goes into graph.json (served only with a
-// pass), the rest of resort.json stays public. Files whose content is already in R2 are not sent again (saves the
+// The upload is the same split the app build makes: the routing graph goes into graph.json, a file of
+// its own, and the rest stays in resort.json. Files whose content is already in R2 are not sent again (saves the
 // free allowance of writes). Uses Cloudflare's REST API with curl: in a cloud session the token is a network secret
 // the proxy adds; in GitHub Actions it comes from CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID.
 import { execFileSync } from 'node:child_process';

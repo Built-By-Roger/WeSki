@@ -49,6 +49,18 @@ beforeEach(() => { logs = vi.spyOn(console, 'error').mockImplementation(() => {}
 afterEach(() => { logs.mockRestore(); vi.unstubAllGlobals(); });
 const logged = () => logs.mock.calls.map((a) => a.join(' ')).join('\n');
 
+describe('a plan with an older price id kept for its subscribers', () => {
+  it('the upgrade to Crew asks Paddle for the same price as the checkout', async () => {
+    const f = fakeEnv({ answers: { seasonToUpgrade: { sub: 'sub_1' } }, env: { PADDLE_API_KEY: 'k', PADDLE_CLIENT_TOKEN: 'live_x', PADDLE_PRICES: JSON.stringify({ pri_old: 'crew', pri_new: 'crew' }) } });
+    const asked = vi.fn(async () => new Response('{}'));
+    vi.stubGlobal('fetch', asked);
+    expect((await call(f.env, '/api/pass/upgrade', { method: 'POST' })).status).toBe(200);
+    const checkout = (await (await call(f.env, '/api/config')).json()).paddle.prices.crew;
+    expect(JSON.parse(asked.mock.calls[0][1].body).items[0].price_id).toBe(checkout);
+    expect(checkout).toBe('pri_new');
+  });
+});
+
 describe('Paddle purchase messages (#316)', () => {
   const cases = [
     ['address list unavailable', 503, 'err:paddle', false, () => { paddleIps.mockResolvedValueOnce(null); return signed(purchase('pri_day')); }],

@@ -4,14 +4,15 @@
 //   data/<id>/<file>, so every mountain opens and the ones rebuilt for the branch show the new data.
 // - Sign-in, groups and purchases run the branch's own server code (worker/) with the preview's own stores, Paddle's
 //   test account and email to testers only: tools/preview/testsite.js (#426).
-// - GET /api/weather and /api/history/<id> run this branch's code with no stores and the test site's model files (#555).
+// - GET /api/weather, /api/snowmap/<id>, /api/history/<id> and /api/avalanche/<id> run this branch's code with no stores and the test site's model files (#555).
 // - Other GET /api/* (forecast, resort status) is passed to the live site, without the visitor's sign-in; other
 //   changes (map help, reports, the Map Studio) answer with an empty reply.
 // - Pages and files carry the live site's security headers, with the full content policy enforced (docs/SECURITY_HEADERS.md).
 import { FILES } from './.build/manifest.js';
 import { radarResponse } from '../../worker/radar.js';
 import live, { GroupRoom as LiveGroupRoom, Accounts as LiveAccounts, ResortLog as LiveResortLog } from '../../worker/index.js';
-import { accountsEnv, ownRoute, refuseSignIn, storeEnv, testEnv, testHeaders } from './testsite.js';
+import { mountainResponse } from '../../worker/mountainpage.js';
+import { accountsEnv, markPage, ownRoute, refuseSignIn, storeEnv, testEnv, testHeaders } from './testsite.js';
 import { sessionFromCookie } from '../../worker/accounts.js';
 import { weatherEnv, weatherRoute } from './testsite.js'; // #555
 
@@ -20,15 +21,12 @@ export class Accounts extends LiveAccounts { constructor(ctx, env) { super(ctx, 
 export class ResortLog extends LiveResortLog { constructor(ctx, env) { super(ctx, storeEnv(env)); } }
 
 const PREVIEW_TESTER = { signedIn: true, email: 'preview tester', pass: { active: true, comp: true }, trialUsed: true, purchases: [], terms: [], paywall: true };
-const REAL = 'sw_preview_real';
-/** Not signed in, and has not signed out of the tester pass on this phone. */
-const previewTester = (req) => {
-  const c = req.headers.get('cookie') || '';
-  return !sessionFromCookie(c) && !new RegExp(`(?:^|;\\s*)${REAL}=1`).test(c);
-};
+const REAL = 'sw_preview_buy';
+/** Has not signed out of the tester pass on this phone in the last day: every paid feature is open, signed in or not. */
+const testerPass = (req) => !new RegExp(`(?:^|;\\s*)${REAL}=1`).test(req.headers.get('cookie') || '');
+const previewTester = (req) => testerPass(req) && !sessionFromCookie(req.headers.get('cookie') || '');
 const LIVE = 'https://skiwithme.builtbyroger.app';
 const TYPES = { json: 'application/json', bin: 'application/octet-stream', z16: 'application/octet-stream', z8: 'application/octet-stream' };
-const allowed = { fetch: () => new Response(null, { status: 204 }) };
 
 async function answer(req, env, ctx) {
   const url = new URL(req.url);
@@ -37,17 +35,27 @@ async function answer(req, env, ctx) {
   // Owner's choice (2026-12-13): someone not signed in on the preview counts as a tester with a pass, so the paid
   // features can be tried at once; "Simulate free tier" (Appearance & advanced) shows the free app. "Sign out" on the
   // pass screen ends that on the phone, and then a tester's email signs in with the preview's own accounts and Paddle's
-  // test mode (#426).
+  // test mode (#426). Signed in, a tester has the pass too (owner, 2026-12-29), and "Sign out" lasts a day: before, a phone
+  // that had once signed in or out stayed locked for a year.
   if (req.method === 'GET' && url.pathname === '/api/me' && previewTester(req)) {
     return new Response(JSON.stringify(PREVIEW_TESTER), { headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
   }
+  if (req.method === 'GET' && url.pathname === '/api/me' && testerPass(req)) {
+    const res = await live.fetch(req, testEnv(env), ctx);
+    if (!res.ok) return res;
+    const me = await res.json();
+    if (!me.signedIn) return new Response(JSON.stringify(PREVIEW_TESTER), { headers: res.headers });   // the session has ended
+    return new Response(JSON.stringify(me.pass?.active ? me : { ...me, pass: PREVIEW_TESTER.pass }), { headers: res.headers });
+  }
+  // a tester who is not signed in counts as someone with an account, so may create a group too (as while the paywall is off)
+  if (req.method === 'POST' && url.pathname === '/api/groups' && previewTester(req)) return live.fetch(req, { ...testEnv(env), PAYWALL: 'off' }, ctx);
   if (ownRoute(url.pathname)) {
     const refused = url.pathname === '/api/auth/start' && req.method === 'POST' && await refuseSignIn(req, env);
     const res = refused || await live.fetch(req, testEnv(env), ctx);
     // "Sign out" ends the tester pass on this phone too, so a tester's own email can be signed in to try real purchases
     if (req.method === 'POST' && url.pathname.startsWith('/api/auth/signout')) {
       const out = new Response(res.body, res);
-      out.headers.append('set-cookie', `${REAL}=1; Path=/; Secure; SameSite=Lax; Max-Age=31536000`);
+      out.headers.append('set-cookie', `${REAL}=1; Path=/; Secure; SameSite=Lax; Max-Age=86400`);
       return out;
     }
     return res;
@@ -69,12 +77,6 @@ async function answer(req, env, ctx) {
     out.headers.set('cache-control', 'no-cache');
     return out;
   }
-  // directions need a pass here too; the live code decides, the file itself comes from below
-  // a preview tester (not signed in) has a pass, so directions are open to them
-  if (/^\/data\/[a-z0-9-]+\/graph\.json$/.test(url.pathname) && !previewTester(req)) {
-    const res = await live.fetch(req, { ...testEnv(env), ASSETS: allowed }, ctx);
-    if (res.status !== 204) return res;
-  }
   const m = url.pathname.match(/^\/data\/([a-z0-9-]{2,40})\/([a-z]+\.(json|bin|z16|z8))$/);
   if (m && env.MAPS) {
     let obj = await env.MAPS.get(`preview/data/${m[1]}/${m[2]}`);
@@ -86,6 +88,9 @@ async function answer(req, env, ctx) {
     if (obj) return new Response(obj.body, { headers: { 'content-type': TYPES[m[3]], 'cache-control': 'no-cache' } });
     if (!FILES[url.pathname]) return new Response('Not found', { status: 404 });
   }
+  // the mountains' public pages (#1022), made from the same map files as the maps here
+  const page = await mountainResponse(req, url, (path) => answer(new Request(url.origin + path), env, ctx), ctx);
+  if (page) return page.body && /html/.test(page.headers.get('content-type')) ? new Response(markPage(await page.text()), page) : page;
   let f = FILES[url.pathname === '/' ? '/index.html' : url.pathname] || FILES[url.pathname + '.html'];
   if (!f && !/\.[a-z0-9]+$/i.test(url.pathname)) f = FILES['/index.html'];          // app pages
   if (!f) return new Response('Not found', { status: 404 });

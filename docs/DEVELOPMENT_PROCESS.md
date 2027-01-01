@@ -27,7 +27,7 @@ reaches the live site, the live site changes only when an owner publishes a rele
    `esc()`, see `tools/escape_rule.mjs`), a syntax check of the Python tools, a dry run of the
    Worker deploy, and a browser smoke test (`npm run smoke`: opens Jay Peak in headless Chrome). Its last part
    (`tests/smoke/server.mjs`) starts the real server on the same machine with the pass needed, and tries in the browser
-   what needs a server: the "pass needed" answers, signing in with a code, directions and a group with a pass, two people
+   what needs a server: what is free and what needs a pass, signing in with a code, directions and a group with a pass, two people
    seeing each other in a group, and the weather figures. It uses a made-up account, weather answers of its own
    (`tests/smoke/server-worker.js`) and an empty store, sends no email and needs no Cloudflare login. Build first
    (`VITE_TEST_TOOLS=1 npm run build:assets`), then run it alone with `node tests/smoke/server.mjs`. Run `npm run lint` and
@@ -114,10 +114,14 @@ built on the branch of an urgent fix may be missing from the list too. The issue
 4. Leave **"Set as a pre-release" unticked**: a pre-release does not go live.
 5. Press **Publish release**. Nothing starts while it is only saved as a draft.
 
-**Version numbers** start with a small `v`. Without it the tests run but nothing goes live; with a capital `V` the live
-job starts and GitHub refuses it. The first is `v1.0.0`. An
+**Version numbers** are a small `v` and three numbers with dots between them, nothing else: `v1.4.0`. The first is `v1.0.0`. An
 ordinary release raises the middle number (`v1.1.0`, `v1.2.0`), an urgent fix the last (`v1.1.1`). Never use a number twice.
-The version in the App Store and Google Play is separate and is still set in the apps' own files.
+The iPhone and Android apps get the same number from the tag ("Version numbers" in `docs/STORE_RELEASE.md`).
+
+**A mistyped tag** (`V1.4.0`, `v.1.4.0`, `v1.4`, `v1.4.0-beta`) is refused, for a pre-release too: "Deploy", "iPhone beta" and
+"Android beta" each stop at their first job, "version", which says what is wrong (#1029, `tools/release_version.mjs`). Nothing
+is built and the live site keeps its version. Delete that release **and its tag** on GitHub, then publish it again with the
+right tag: a tag left behind can count as the newest version, and "Waiting for release" would take that release for the live one.
 
 **What starts by itself:** "Deploy" (all the tests on exactly that code, then the live site), "iPhone beta" (TestFlight) and
 "Android beta". A merge does not cancel or overtake a release that is waiting, and a release does not touch the test site.
@@ -129,6 +133,29 @@ The version in the App Store and Google Play is separate and is still set in the
    but only if no newer release has been published since: it would put this older version over the newer one.
 2. Open https://skiwithme.builtbyroger.app, close it and open it again, and look at what changed.
 3. "iPhone beta" and "Android beta" are green. They run on their own: one can fail while the website is fine.
+4. **"iPhone beta" found no Mac?** Nothing to do at first. When GitHub has no free `xcode-27` Mac, the job "build" gives up after
+   about 15 minutes. That run stays red, and its job "check-mac" starts a second run on the spare Mac, `macos-26-intel` (#1076).
+   The second run is called "iPhone beta on the spare Mac, for run …" in the list. **When that one is green, testers have the app.**
+   The summary page of a run says which Mac built it.
+   - **Only a build that never started goes to the spare.** One that started and failed, ran out of time or was cancelled is
+     not tried again, because it may already have sent the app to TestFlight.
+   - **To stop it:** cancel the run that is going. Once the second run is there, cancel that one. A run cancelled in the seconds
+     while "check-mac" is working can still start the second run: look at the list, and cancel that one too.
+   - **"Re-run failed jobs" on the first, red run:** not needed. If a Mac is free by then, "build" sees that the spare has this
+     build and stops ("Already on the spare Mac"). Go on in the second run; if its build is green and only "distribute" failed,
+     "Re-run failed jobs" there is right and does not build again.
+   - **"No free Mac" in red, in the second run:** the spare was not free either. Nothing was built. Press "Re-run failed jobs"
+     on the second run later.
+   - **"The spare Mac was not started" in red:** the message says why, for example that `main` has moved on since. If "build"
+     never started and the list shows no run on the spare Mac, go to Actions → iPhone beta → Run workflow → under "Use workflow
+     from" open **Tags** and choose this release → set the Mac to `macos-26-intel` → Run workflow. Leave "the run that found no
+     Mac" empty. It goes to TestFlight as the release's own build would.
+   - **Three runs at the same time:** only one build can wait while another is being made, and a third takes its place. The job
+     that lost its place says "Canceling since a higher priority waiting request exists". Nothing was built in it. Once the
+     other runs are done, press "Re-run failed jobs" on its run if you still need that build; the newest release matters most.
+     So start no "iPhone beta" by hand while two runs are going.
+   - The spare is an older kind of Mac with an older iOS SDK: see "The Mac that builds the iPhone app" in `docs/STORE_RELEASE.md`.
+   - Not seen yet in a real shortage: "check-mac" starting the second run by itself.
 
 **Good to know:**
 
@@ -149,6 +176,8 @@ with the last number raised (`v1.1.0` → `v1.1.1`).
 **When `main` holds something that must not go live yet**, release the fix without it:
 
 1. Start the branch from the last release, not from `main`: `git fetch --tags && git switch -c claude/<issue>-urgent v1.1.0`.
+   From `v.1.3.0`, bring the change of #1029 into the branch first: without it the apps are built as 1.2.3 and a mistyped tag
+   is not refused.
 2. Fix it, push, and open a pull request into `main`, so the checks run. The test site cannot show this branch: it only takes
    branches that hold the newest `main`. If the fix conflicts with `main`, the pull request's checks do not start: carry on,
    the release's own tests still cover what goes live, and the conflict is solved in step 4.
@@ -161,7 +190,8 @@ with the last number raised (`v1.1.0` → `v1.1.1`).
 
 Actions → Deploy → **Run workflow** → under "Use workflow from" open **Tags** and choose the earlier release → Run workflow.
 It runs the tests on that code and puts it live (the test site and the phone apps stay as they are). Then fix the fault on
-`main` and publish a new, higher release.
+`main` and publish a new, higher release. A run on a tag uses the rules of that release's own time, so `v.1.3.0`, published
+before mistyped tags were refused, can still be chosen.
 
 **Never press "Re-run" on a Deploy run from before this change (#433, December 2026).** It uses the old rules and puts that old
 code live. GitHub offers the button for about 30 days.
@@ -188,9 +218,9 @@ sends sign-in codes to the testers only, and that server code gets no access to 
 1. Bring the branch up to date with `main`, then run `node tools/preview/deploy.mjs`. The next merge to
    `main` replaces it with `main` plus the features being tried there (below), and the job "test-site" of that Deploy run must be
    green. To keep it there after merges, give its pull request the label `test-site` (below).
-2. Open the site. Someone not signed in counts as a tester with a pass (owner, 2026-12-13; "Simulate free tier" in
+2. Open the site. Everyone counts as a tester with a pass, signed in or not (owner, 2026-12-13 and 2026-12-29; "Simulate free tier" in
    Appearance & advanced shows the free app). To try real sign-in: pass screen → Sign out (this ends the tester pass on
-   that phone), then sign in with a tester's address.
+   that phone for a day), then sign in with a tester's address.
 3. Buy a Day Pass with the test card 4242 4242 4242 4242 (any future date, security code 100).
 4. Create a group, and join it from a second phone.
 
@@ -222,7 +252,7 @@ needed. When one is merged it is part of `main`, and after the merge the others 
   "test-site" until it is merged (the test site then keeps its previous version).
 
 It holds the newest `main` and the features being tried, so it is ahead of the live site until the next release: a mountain that is merged but not
-released shows there. Weather (`/api/weather`) and history (`/api/history/<id>`) run the test site's own code since #555,
+released shows there. Weather (`/api/weather`), history (`/api/history/<id>`) and the avalanche level (`/api/avalanche/<id>`) run the test site's own code since #555,
 with no stores (so no recording, and no MeteoSwiss ranges there), the second models from R2 `preview/forecast/models/` and
 the SNODAS snow estimate from `preview/forecast/snow/` (#562).
 Still passed on to the live site, read-only: forecasts and resort status, so a change to that server code, and the resort
@@ -231,6 +261,8 @@ and reports, and App Store or Google Play purchases.
 
 **Good to know:**
 
+- A group can be created there without signing in, until someone taps "Sign out" on the pass screen: then that phone is
+  without the tester pass for a day.
 - Accounts, groups and passes made there stay for the next branch. A branch that changes the stores' tables or adds a
   `migrations` step leaves them changed: only put it there shortly before merging it, and undo nothing by hand.
 - A failed job "test-site" in a Deploy run means the test site may still show older code. The live site is not affected.
@@ -254,6 +286,7 @@ put one in a chat or an issue.
 6. Sign in with Apple and Google (#625): `APPLE_SIGNIN_KEY` and, optionally, `BREVO_API_KEY` (steps and the ids in
    `docs/SIGN_IN_SETUP.md`). Only a confirmed email on `TEST_EMAILS` gets in that way; to try Hide My Email and "Link an
    existing account", add that Apple forwarding address (Apple Account → Sign in with Apple → SkiWithMe) to the list.
+7. Strava (#1056, optional): `STRAVA_CLIENT_ID` and `STRAVA_CLIENT_SECRET` (steps in `docs/STRAVA_AND_HEALTH.md`).
 
 With a live Paddle token or API key the test site offers no checkout at all (`tools/preview/testsite.js`), and
 `tests/testsite.test.js` fails if its settings point at a live store or at the live Paddle account.

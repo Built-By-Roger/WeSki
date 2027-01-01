@@ -43,5 +43,11 @@
  "drop_ways": {
   "258140910": "Happy Platter: not on the 2026-27 trail map and not among the 7 lifts of the resort's own report (skihomewood.com/snowreport/), read 24 Dec 2026",
   "258140911": "Alpine Platter: not on the 2026-27 trail map and not among the 7 lifts of the resort's own report (skihomewood.com/snowreport/), read 24 Dec 2026"
- }
+ },
+ "way_tags": {
+  "258142253": {
+   "aerialway:detachable": "no"
+  }
+ },
+ "way_tags_note": "The lift table calls the Old Homewood Express \"High-speed chairlift\" and the Ellis Chair \"Chairlift\" (https://skihomewood.com/snowreport/, read 2026-12-30). The page does not itself say \"fixed-grip\". (#841)"
 }

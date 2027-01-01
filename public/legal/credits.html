@@ -109,6 +109,19 @@ the reported state; LiftRadar reads its sources a few times a day, so the status
 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We change it to fit the app: we pick the forecast point nearest each
 mountain's summit and base, adjust temperatures to their real heights, work out snowfall from precipitation and temperature, and turn the
 10% and 90% ensemble values into a range of ski scores.</p>
+<p id="avalanche">Avalanche danger level, taken from the official bulletins and shortened by us to the danger level, its heights, area and times; the
+words in other languages are ours. The services do not endorse this app, and only their own bulletin is complete.
+Switzerland: <a href="https://www.slf.ch">WSL Institute for Snow and Avalanche Research SLF, www.slf.ch</a>, licensed under
+<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+Tyrol, South Tyrol, Trentino and Carinthia: <a href="https://avalanche.report/">avalanche.report</a> (Avalanche Warning Service of the
+Province of Tyrol, of the Autonomous Province of Bolzano, of the Autonomous Province of Trento, and Avalanche Warning Service Carinthia,
+Office of the Carinthian Provincial Government), licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+Piedmont, Aosta Valley, Lombardy, Veneto and Friuli Venezia Giulia: <a href="https://bollettini.aineva.it/">AINEVA</a> and the regional
+services (Arpa Piemonte, Regione Autonoma Valle d'Aosta, ARPA Lombardia, ARPA Veneto, Regione Autonoma Friuli Venezia Giulia), licensed
+under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+Norway: Varsler fra Snøskredvarslingen i Norge og <a href="https://www.varsom.no">www.varsom.no</a>, under the
+<a href="https://data.norge.no/nlod/en">Norwegian Licence for Open Government Data (NLOD)</a>.
+Outlines of the warning regions: <a href="https://gitlab.com/eaws/eaws-regions">European Avalanche Warning Services</a> (CC0 1.0) and NVE (NLOD).</p>
 <p id="wx-measured">Measured weather and snow depth for the recent past, asked when a forecast is opened and kept only in Cloudflare's
 short-term cache (never stored by us). We pick the nearest station within a set distance and height of each summit and base, correct
 temperatures to the real height, and split measured precipitation into snow or rain by the station's own temperature; a value a station
@@ -132,13 +145,13 @@ France (switched on only once a key exists): Source : <a href="https://meteo.dat
 <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/">Licence Ouverte Etalab 2.0</a>, with the date of each reading.
 Norway (switched on only once a key exists): Based on data from <a href="https://frost.met.no">MET Norway</a> (Frost), licensed under
 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
-<p id="wx-models">Second forecast models, used to rate how sure a forecast is (they never change a shown number), and GFS's snowfall of the last 14 days to tell how old the snow is:
+<p id="wx-models">Second forecast models, used to rate how sure a 7 day forecast is (they never change its shown numbers), for the rough outlook for days 8 to 15, and GFS's snowfall of the last 14 days to tell how old the snow is:
 NOAA's <a href="https://www.nco.ncep.noaa.gov/pmb/products/gfs/">GFS</a> (Global Forecast System, public domain), and
 <a href="https://www.ecmwf.int/en/forecasts/datasets/open-data">ECMWF open data</a> (IFS): Copyright © 2026 European Centre for
 Medium-Range Weather Forecasts (ECMWF). Source: <a href="https://www.ecmwf.int">www.ecmwf.int</a>. This data is published under a Creative
 Commons Attribution 4.0 International (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). ECMWF does not accept any
 liability whatsoever for any error or omission in the data, their availability, or for any loss or damage arising from their use.
-We changed the data: four times a day we take only the grid points nearest each mountain's summit and base, correct temperatures to
+We changed the data: up to four times a day we take only the grid points nearest each mountain's summit and base, correct temperatures to
 their real heights and spread precipitation over hours (the same for GFS). In Austria GeoSphere Austria's 1 km
 model and in Switzerland the MeteoSwiss central forecast (both credited above) are used the same way.</p>
 <p id="wx-snow-analysis">Estimated snow depth at the base and summit of US resorts (an estimate, never shown as a measurement):

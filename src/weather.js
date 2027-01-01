@@ -2,6 +2,7 @@
 // both free for commercial use. Two points are requested: summit and base, each at its real elevation, because
 // conditions differ a lot over 2,000 vertical feet. The server returns Open-Meteo's field names and units.
 import { prefs } from './store.js';
+import { validGrid } from './fallmap.js';
 
 const CACHE_MS = 20 * 60 * 1000;
 
@@ -22,18 +23,19 @@ export function describeCode(c) {
 /**
  * place: {lat, lon, top (m), base (m), tz}. Returns {at, cached, summit, base} where each of
  * summit/base is the raw Open-Meteo object (metric units: °C, cm snowfall, m/s wind, m depth).
+ * outlook: also ask for days 8 to 15, part of the pass; the server decides, and a copy saved without them is not enough then.
  */
-export async function loadWeather(place, force = false, { allowStale = false } = {}) {
+export async function loadWeather(place, force = false, { allowStale = false, outlook = false } = {}) {
   // keyed by the points asked for too: the map screen asks for its map's points, the Forecast tab for the forecast list's
   // (a few metres apart). The server adds the second models and the snow estimate only for the listed points, so one
   // shared copy let the map screen's answer hide them in the Forecast tab for 20 minutes.
   const key = `weather2:${place.id}:${place.lat},${place.lon},${place.baseLat ?? place.lat},${place.baseLon ?? place.lon}`;
   const hit = prefs.get(key, null);
-  if (hit && !force && Date.now() - hit.at < CACHE_MS) return { ...hit, cached: true };
+  if (hit && !force && Date.now() - hit.at < CACHE_MS && (!outlook || 'outlook' in hit)) return { ...hit, cached: true };
   const url = `/api/weather?lat=${place.lat}&lon=${place.lon}&blat=${place.baseLat ?? place.lat}&blon=${place.baseLon ?? place.lon}`
     + `&top=${Math.round(place.top)}&base=${Math.round(place.base)}&tz=${encodeURIComponent(place.tz)}`
     + (/^[a-z0-9-]{2,40}$/.test(place.id || '') ? `&id=${place.id}` : '')
-    + (allowStale ? '&stale=1' : '');
+    + (allowStale ? '&stale=1' : '') + (outlook ? '&outlook=1' : '');
   try {
     const res = await fetch(url);
     const data = await res.json();
@@ -46,6 +48,9 @@ export async function loadWeather(place, force = false, { allowStale = false } =
       ...(data.snowpack ? { snowpack: data.snowpack } : {}),
       // GFS's snowfall of the last 14 days (score 2.1.0, issue #582): dates the snow age for every mountain
       ...(data.modelSnow ? { modelSnow: data.modelSnow } : {}),
+      // days 8 to 15 from GFS and ECMWF (issue #1014), apart from the 7 day forecast; read with src/forecast/outlook.js;
+      // null: this account may have them, but the place has none
+      ...('outlook' in data ? { outlook: data.outlook } : {}),
     };
     const models = validModels(data.models); // second forecast models (issue #555): confidence only
     if (models.length) out.models = models;
@@ -56,6 +61,18 @@ export async function loadWeather(place, force = false, { allowStale = false } =
     if (hit) return { ...hit, cached: true, stale: true, error: e.message };
     throw e;
   }
+}
+
+/**
+ * The server's grid of snow and rain round a mountain (`/api/snowmap/<id>`, src/fallmap.js), only for the map layer that
+ * draws it, or null: a pin, no signal, no answer. Not kept on the phone: without signal the layer is drawn by height.
+ */
+export async function loadSnowMap(id) {
+  if (!/^[a-z0-9-]{2,40}$/.test(id || '') || id.startsWith('pin-')) return null;
+  try {
+    const res = await fetch(`/api/snowmap/${id}`, { signal: AbortSignal.timeout(30000) });
+    return res.ok ? validGrid(await res.json()) : null;
+  } catch { return null; }
 }
 
 const historyKey = (id) => `history1:${id}`;

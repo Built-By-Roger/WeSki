@@ -38,5 +38,11 @@
  "names_note": "From the trail map and NAIP photos: the unnamed western branch of the Little Dipper loop is Rabbit Run, and the short unnamed run beside lower Hocus Pocus is Abracadabra.",
  "drop_ways": {
   "233126116": "Tubing Park Tow: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released"
- }
+ },
+ "way_tags": {
+  "1230989230": {
+   "aerialway:detachable": "no"
+  }
+ },
+ "way_tags_note": "\"Two lifts are one-mile long fixed-grip chairlifts\": the Red Chair and the Black Line Quad (https://www.magicmtn.com/about-magic, read 2026-12-30). (#841)"
 }

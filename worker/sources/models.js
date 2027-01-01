@@ -42,7 +42,7 @@ async function gunzipText(stream) {
  * key). Not through Cloudflare's cache: there a miss costs three subrequests (match, R2 get, put) and a hit one, the same
  * as the R2 get itself, so the cache saved nothing of the free plan's 50 per call (overseer review of #557).
  */
-const MEMORY_MAX = 24;
+const MEMORY_MAX = 36;
 const memory = new Map();
 export async function r2Text(env, key, ttl) {
   const now = Date.now();
@@ -73,13 +73,13 @@ export const forgetModels = () => memory.clear();
 const runKey = (iso) => iso.replace(/[-:TZ]/g, '');
 
 /** The cells of one resort in a model's newest run, or null when R2 has none for it. */
-export async function readModel(env, model, id, now = Date.now(), read = r2Text) {
+export async function readModel(env, model, id, now = Date.now(), read = r2Text, maxAgeH = MAX_AGE_H) {
   const prefix = prefixOf(env);
   const latest = await read(env, `${prefix}/${model}/latest.json`, LATEST_TTL_S);
   if (!latest) return null;
   const m = JSON.parse(latest);
   const runMs = Date.parse(m.run.replace(/Z$/, ':00Z'));
-  if (!Number.isFinite(runMs) || now - runMs > MAX_AGE_H * HOUR) return null;
+  if (!Number.isFinite(runMs) || now - runMs > maxAgeH * HOUR) return null;
   const text = await read(env, `${prefix}/${model}/${runKey(m.run)}/${shardOf(id)}.json.gz`, SHARD_TTL_S);
   if (!text) return null;
   const shard = JSON.parse(text);
@@ -88,6 +88,7 @@ export async function readModel(env, model, id, now = Date.now(), read = r2Text)
   const snow = shard.snow?.[id];
   return {
     model, family: shard.family, label: shard.label, km: shard.km, run: shard.run, runMs, steps: shard.steps, summit: shard.cells[pair[0]], base: shard.cells[pair[1]],
+    ...(shard.zeroSteps ? { zeroSteps: shard.zeroSteps } : {}),
     ...(Array.isArray(snow) && typeof shard.snowStart === 'string' ? { snow: { start: Date.parse(shard.snowStart.replace(/Z$/, ':00Z')), step: shard.snowStep ?? 6, summit: snow[0], base: snow[1] } } : {}),
   };
 }

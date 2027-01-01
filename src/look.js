@@ -71,15 +71,10 @@ export const isBasic = (k, i) => k === 'eyes' && EYES[i]?.[0] === 'bare';
 /** Whether a look wears any fun item (costume, headgear, eyes or back item). */
 export const hasFun = (L) => FUN.some((k) => L[k] > 0 && !isBasic(k, L[k]));
 
-/**
- * Who may show fun items (#477, owner 2026-12-14): a pass holder always; without a pass only while in a group.
- * Skiing alone without a pass shows the basic rider.
- */
-export const funUnlocked = ({ pass = false, inGroup = false } = {}) => pass || inGroup;
-
-/** The look to draw and send to the group: fun items are left off while locked (the saved choice is kept). */
-export function shownLook(L, access) {
-  if (funUnlocked(access) || !hasFun(L)) return L;
+/** The look to draw and send to the group. Fun items need a pass, in a group too (owner, 2026-12-31): without one they
+ *  are left off and the basic rider shows (the saved choice is kept and comes back with a pass). */
+export function shownLook(L, pass) {
+  if (pass || !hasFun(L)) return L;
   const out = { ...L };
   for (const k of FUN) if (!isBasic(k, out[k])) out[k] = 0;
   return out;
