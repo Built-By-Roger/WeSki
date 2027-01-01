@@ -108,7 +108,7 @@
   "MH Cut Thru": 1,
   "Toss-Up Freestyle Terrain": 2
  },
- "note": "Baron's Run is black on its upper part and blue below; the map draws it as one run, so the whole run is rated black here (the safe side).",
+ "note": "Baron's Run is black down to the Access Trail and blue below it (2027-01-01, see changes).",
  "same_as": {
   "Tossup Park": "Toss-Up Freestyle Terrain",
   "Middle Hardscrabble Cut-Thru": "MH Cut Thru"
@@ -126,5 +126,25 @@
  ],
  "lifts_source": "Cannon Mountain 2025-26 trail map, 'no tram this season' (skimap.org map 36374): the printed Lifts table A to T (9 lifts); the Aerial Tramway is closed this season and not on the list",
  "same_as_note": "Middle Hardscrabble Cut-Thru is the resort's full name for the cut-through its map marks MH Cut Thru; OpenStreetMap maps it as MH Cut Thru since 2026, so the hand-drawn copy was removed (2026-11-23).",
- "list_check": "2026-12-24: every shown run compared with the resort's mountain report (www.cannonmt.com/mountain-report, 102 runs with levels); nothing here is easier than the list. Kept harder: Stinky Street (green on the list, blue here). The list rates Baron's Run in two parts, Upper black and Lower blue; our one line stays black."
+ "list_check": "2026-12-24: every shown run compared with the resort's mountain report (www.cannonmt.com/mountain-report, 102 runs with levels); nothing here is easier than the list. Kept harder: Stinky Street (green on the list, blue here). The list rates Baron's Run in two parts, Upper black and Lower blue; so do we since 2027-01-01.",
+ "way_ratings": {
+  "463133944": 2,
+  "20463133944": 1
+ },
+ "way_ratings_note": "2027-01-01: Baron's Run is cut at the Access Trail (config split_ways): 1,043 m black, 407 m blue. Cannon Mountain trail map 2025-26, the one www.cannonmt.com/trail-map shows on 2027-01-01 (admin.cannonmt.com, 2526_Cannon_TrailMap_Digital.jpg): the black line of Baron's Run ends where the Access Trail meets it, and a blue line with a blue square goes on to the bottom; the resort's mountain report of 2027-01-01 lists Baron's Run, Upper (black, 3,627 ft) and Lower (blue, 1,209 ft)",
+ "changes": [
+  {
+   "run": "Baron's Run (way 20463133944, the 407 m below the Access Trail)",
+   "from": 2,
+   "to": 1,
+   "source": "Cannon Mountain trail map 2025-26, the one www.cannonmt.com/trail-map shows on 2027-01-01 (admin.cannonmt.com, 2526_Cannon_TrailMap_Digital.jpg): the black line of Baron's Run ends where the Access Trail meets it, and a blue line with a blue square goes on to the bottom; the resort's mountain report of 2027-01-01 lists Baron's Run, Upper (black, 3,627 ft) and Lower (blue, 1,209 ft); steepest 30 m 14 degrees",
+   "date": "2027-01-01",
+   "method": "map+list",
+   "second_read": {
+    "to": 1,
+    "by": "a second AI reader given only the map crop",
+    "date": "2027-01-01"
+   }
+  }
+ ]
 }

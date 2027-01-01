@@ -2,18 +2,18 @@
  "id": "tanndalen",
  "name": "Tänndalen",
  "trail_map": {
-  "season": "2025-26",
-  "year": 2025,
-  "source": "Tänndalen's own 2025 piste map (funasfjallen.s3.amazonaws.com, tanndalen_pistkarta_A3_2025.pdf), read by hand, 2026-12-15",
-  "url": "https://skimap.org/maps/view/33005",
+  "season": "2026-27",
+  "year": 2026,
+  "source": "Tänndalen's own 2026-27 piste map (https://www.tanndalen.com/media/ahjpjfk2/tanndalen_pistkarta_2026-2027_webb.pdf, made 2026-10-23, read 2027-01-01). First read from the 2025 map on 2026-12-15 (funasfjallen.s3.amazonaws.com, a host whose robots.txt now answers 403 and is not opened again); all 45 runs have the same colour on both",
+  "url": "https://www.tanndalen.com/media/ahjpjfk2/tanndalen_pistkarta_2026-2027_webb.pdf",
   "skimap_area": "14406",
   "skimap_map": "33005",
-  "read_on": "2026-12-22"
+  "read_on": "2027-01-01"
  },
  "feed": [],
  "ratings": {
-  "source": "Tänndalen's own 2025 piste map (funasfjallen.s3.amazonaws.com, tanndalen_pistkarta_A3_2025.pdf), read by hand, 2026-12-15",
-  "fetched": "2026-12-15"
+  "source": "Tänndalen's own 2026-27 piste map (https://www.tanndalen.com/media/ahjpjfk2/tanndalen_pistkarta_2026-2027_webb.pdf, made 2026-10-23, read 2027-01-01). First read from the 2025 map on 2026-12-15 (funasfjallen.s3.amazonaws.com, a host whose robots.txt now answers 403 and is not opened again); all 45 runs have the same colour on both",
+  "fetched": "2027-01-01"
  },
  "osm": {
   "built": "2026-12-22"
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": "2026-12-22",
-  "note": null
+  "date": "2027-01-01",
+  "note": "Levels read a second time, blind, on the resort's 2026-27 map: all the same or harder. Open: queue rows 949 and 950."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
