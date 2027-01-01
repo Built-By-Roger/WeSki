@@ -1457,4 +1457,9 @@ export default {
   3739: "Apri SkiWithMe per aggiornare",
   3740: "SOS: apri la pagina di emergenza",
   3741: "1 discesa",
+  3780: "Bronzo",
+  3781: "Argento",
+  3782: "Oro",
+  3783: "Platino",
+  3784: "Diamante",
 };

@@ -1967,4 +1967,9 @@ export default {
   3739: "Open SkiWithMe to update",
   3740: "SOS: open the emergency page",
   3741: "1 run",
+  3780: "Bronze",
+  3781: "Silver",
+  3782: "Gold",
+  3783: "Platinum",
+  3784: "Diamond",
 };

@@ -1457,4 +1457,9 @@ export default {
   3739: "Open SkiWithMe om bij te werken",
   3740: "SOS: noodpagina openen",
   3741: "1 afdaling",
+  3780: "Brons",
+  3781: "Zilver",
+  3782: "Goud",
+  3783: "Platina",
+  3784: "Diamant",
 };

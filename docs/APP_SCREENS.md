@@ -220,6 +220,8 @@ There is no badge for speed, hard runs, closed terrain, skiing in the dark, skii
 must not push a tired skier on. An early lift counts from 7:00 to 9:00 and a full day is 5 hours between 7:00 and 17:00, in
 the mountain's own time. They open from the top of History. A new badge shows one short note after the day is saved, never
 while recording, moving or under the motion lock.
+Every badge has a tier by how hard it is to get (owner, 2026-12-31): bronze, silver, gold, platinum, diamond, each its own
+colour and always with the tier's name beside it. An earned one is a medal with a ribbon, one still to earn an outline.
 
 **Compare with friends** (`src/compare.js`, card on the Group screen): a table of vertical, runs and ski days, today and
 this season, for the members who switched on "Show my totals to this group". Off at first in every group. A season starts on
