@@ -44,6 +44,12 @@
   "Littlefoot Carpet Lift": "rule: not joined to the rest of the lifts on the map"
  },
  "way_names": {
+  "894701604": "Baby Bowl",
   "374403552": "Coagi's"
+ },
+ "drop_ways": {
+  "990999521": "Baby Bowl Hike: on neither the resort's current ski map (sasquatchmountain.ca, SMR-Ski-Map.png, September 2025) nor the run list printed on its numbered map (Trail-Map.pdf; read 2026-12-24, the map by two readers); right of the Sasquatch Triple the map draws only East View Road, Abominable and one black run, Baby Bowl",
+  "990999522": "Baby Bowl North Line: on neither the resort's current ski map (sasquatchmountain.ca, SMR-Ski-Map.png, September 2025) nor the run list printed on its numbered map (Trail-Map.pdf; read 2026-12-24, the map by two readers); right of the Sasquatch Triple the map draws only East View Road, Abominable and one black run, Baby Bowl",
+  "990999523": "Baby Bwol Runout: on neither the resort's current ski map (sasquatchmountain.ca, SMR-Ski-Map.png, September 2025) nor the run list printed on its numbered map (Trail-Map.pdf; read 2026-12-24, the map by two readers); right of the Sasquatch Triple the map draws only East View Road, Abominable and one black run, Baby Bowl"
  }
 }

@@ -123,6 +123,7 @@
   }
  },
  "way_ratings": {
+  "1260642557": 2,
   "1359790204": 4
  },
  "way_ratings_note": "1359790204: an 86 m steep piece beside Pegrà (ref 17), tagged expert in OpenStreetMap (2025-02-14) and shown yellow, the hardest sign, on the live map. Both resort sources rate Pegrà red, but it is not clear that this short piece is part of the official line, so it keeps the live map's harder sign.",
@@ -134,5 +135,8 @@
  "map_names": {
   "(40) Presena Paradiso": "Variante Presena Paradiso"
  },
- "map_names_note": "OpenStreetMap's 34 m piece 1143699300 is labelled (40). 40 is Variante Presena Paradiso, blue on the resort's live list and on the 2026-27 trail map; 39 Presena Paradiso is the red one. Blue is right, on purpose."
+ "map_names_note": "OpenStreetMap's 34 m piece 1143699300 is labelled (40). 40 is Variante Presena Paradiso, blue on the resort's live list and on the 2026-27 trail map; 39 Presena Paradiso is the red one. Blue is right, on purpose.",
+ "unconfirmed": {
+  "1260642557": "up to 27 degrees over 60 m, too steep for blue; no resort rating tied to it"
+ }
 }

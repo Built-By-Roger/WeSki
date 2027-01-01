@@ -33,6 +33,7 @@
  "map_names_note": "OpenStreetMap spells these runs differently (map name: the resort's name); each pair checked by hand",
  "runs_note": "The map's scale is green easy, blue intermediate, red difficult, black very difficult. Our map joins D Mugs Alley (green) and E Bunny Run (blue) in one line, 'Bunny Run / Mugs Alley', which keeps the harder blue.",
  "way_ratings": {
+  "23444413": 2,
   "21043974": 2
  },
  "way_ratings_note": "21043974 is the unnamed 287 m line from the lift tops at the summit to the top of Spring Run and Fly Paper; the map draws it red.",
@@ -181,6 +182,7 @@
   }
  ],
  "unconfirmed": {
+  "23444413": "up to 32.5 degrees over 60 m, a little steep for red; no resort rating tied to it",
   "21043976": "the resort's map draws one red run here (N, Rannoch Glades) where we have two lines; which of them it is cannot be told (2026-12-24)",
   "847122056": "neither drawn nor in the key on the resort's own piste map (www.glencoemountain.co.uk, A4-PisteMapdownload.pdf, read 2026-12-26); OpenStreetMap's red is kept as a guess. It stays shown because it is the only way onto the black itinerary run 847122048"
  },

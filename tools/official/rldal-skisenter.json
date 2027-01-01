@@ -6,6 +6,7 @@
   "Røldalsfjellet": 0
  },
  "way_ratings": {
+  "543781516": 2,
   "543781517": 0,
   "543781518": 0,
   "543781519": 0,
@@ -74,6 +75,15 @@
    "source": "the resort's trail map Løypekart 2020 on www.roldal.com/loypekart (black Krevende, red Middels, blue Lett, green Meget lett)",
    "date": "2026-12-24",
    "method": "read by two readers, the second blind. Prepared for the rebuild; the live map still shows the harder sign"
+  },
+  {
+   "run": "",
+   "way": "543781516",
+   "from": 1,
+   "to": 2,
+   "source": "our terrain",
+   "date": "2026-12-23",
+   "method": "steepness, as a guess"
   }
  ]
 }

@@ -37,5 +37,8 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
+ },
+ "drop_ways": {
+  "1487772567": "Detour Detour: Detour Detour: on neither the resort's numbered trail map nor its list (montcascades.ca, read 2026-12-24, the map by two readers); the map draws no line between runs 19 and 5 there"
  }
 }

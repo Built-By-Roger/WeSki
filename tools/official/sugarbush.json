@@ -332,9 +332,23 @@
   "Grand Stand": "on the resort's trail report (mtnpowder.com feed 70, 'Wooded Areas', read 2026-12-20) and drawn as a glade on the 2025-26 trail map; missing from OpenStreetMap, drawn by hand (extra_trails); the resort gives glades no level ('Glades'), so its level is a guess"
  },
  "unconfirmed": {
+  "9000000001": "Wood Lot: a tree run the resort gives no level; steep for blue on our terrain, so black as a guess (steepest 60 m 20°)",
+  "9000000002": "Ruffed Up: a tree run the resort gives no level; steep for blue on our terrain, so black as a guess (steepest 60 m 19°)",
+  "9000000003": "Big Birch: a tree run the resort gives no level; steep for blue on our terrain, so black as a guess (steepest 60 m 17°)",
+  "9000000004": "Wild Turkey: a tree run the resort gives no level; steep for blue on our terrain, so black as a guess (steepest 60 m 18°)",
+  "9000000005": "Fisher Cat: a tree run the resort gives no level; steep for blue on our terrain, so black as a guess (steepest 60 m 21°)",
+  "9000000006": "Witch Hazel: a tree run the resort gives no level; steep for blue on our terrain, so black as a guess (steepest 60 m 14°)",
+  "9000000008": "Grand Stand: a tree run the resort gives no level; steep for blue on our terrain, so black as a guess (steepest 60 m 19°)",
   "235493842": "Stein's Woods: the resort's 2025-26 map (skimap.org 36317) marks it as woods with a tree sign and no level, and the trail report does not rate it"
  },
  "way_ratings": {
+  "9000000001": 2,
+  "9000000002": 2,
+  "9000000003": 2,
+  "9000000004": 2,
+  "9000000005": 2,
+  "9000000006": 2,
+  "9000000008": 2,
   "235493842": 2
  },
  "way_ratings_note": "2026-12-23: pinned at the rating the live map has. A plain rebuild from OpenStreetMap could have shown it easier, and no source allows that (tools/bulk/easier_at_rebuild.py). Take a pin out only with a clear reading of the resort's own map or list. Ways: 235493842."

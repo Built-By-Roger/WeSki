@@ -22,7 +22,7 @@ import { tmpdir } from 'node:os';
 import { API, curl, list } from './r2_api.mjs';
 import { packResort, isPackedCopy } from './heights_pack.mjs';
 import { splitGraph, joinGraph } from './graph_split.mjs';
-import { pullReason, shouldPull, savedState, staleFolders, groupById, olderThanLive } from './r2_fresh.mjs';
+import { pullReason, shouldPull, savedState, staleFolders, groupById, olderThanLive, writeNew, keptNote } from './r2_fresh.mjs';
 
 const DATA = 'public/data';
 const LIST = join(DATA, 'r2.json');
@@ -106,7 +106,7 @@ async function pull(id, known) {
   rmSync(tmp, { recursive: true, force: true });
   // what R2 held and what landed on disk: pull --all downloads the resort again only when R2 has changed since
   // (a compact copy left out is not recorded, so the next pull --all tries it again)
-  writeFileSync(join(dir, STATE), JSON.stringify(savedState(have, leftOut, localSums(dir))));
+  writeNew(join(dir, STATE), JSON.stringify(savedState(have, leftOut, localSums(dir))));
   console.log(`${id}: downloaded into ${dir}`);
 }
 
@@ -166,6 +166,7 @@ if (cmd === 'status') {
   }
   console.log(`${all.length - failed.length} resorts downloaded${failed.length ? `, ${failed.length} failed: ${failed.join(', ')}` : ''}`);
   if (failed.length) process.exitCode = 1;
+  if (kept.length) console.error(keptNote(kept));
   // last, so nobody misses it: a check or a copy made from one of these starts from an old map
   if (old.length) {
     console.error(`\nWARNING: ${old.length} MAPS HERE ARE NOT TODAY'S LIVE MAPS. They were changed on this machine, so they were not replaced.\nFetch the live map with: node tools/maps_r2.mjs pull ${old.join(' ')}`);

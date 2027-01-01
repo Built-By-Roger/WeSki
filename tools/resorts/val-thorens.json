@@ -1086,5 +1086,11 @@
   "Lavoirs",
   "Passerelle",
   "Point Tri Carton"
- ]
+ ],
+ "drop_ways": {
+  "1373159991": "Caron-Lac du Lou: on neither the resort's trail maps (les3vallees.com plans of Val Thorens, Orelle and Les Menuires) nor the 3 Vallées opening list (read 2026-12-24, the map by two readers); no run is drawn on the slopes behind Cime Caron",
+  "474023491": "Le Lac de Lou par la Masse: on neither the resort's trail maps (les3vallees.com plans of Val Thorens, Orelle and Les Menuires) nor the 3 Vallées opening list (read 2026-12-24, the map by two readers); no run is drawn from La Masse towards the Lac du Lou; 'Vallon du Lou' is printed as the name of a valley",
+  "47370329": "Le Lac de Lou par la Masse: on neither the resort's trail maps (les3vallees.com plans of Val Thorens, Orelle and Les Menuires) nor the 3 Vallées opening list (read 2026-12-24, the map by two readers); no run is drawn from La Masse towards the Lac du Lou; 'Vallon du Lou' is printed as the name of a valley",
+  "330430165": "Bouchet - Lory: on neither the resort's trail maps (les3vallees.com plans of Val Thorens, Orelle and Les Menuires) nor the 3 Vallées opening list (read 2026-12-24, the map by two readers); only La croix d'Antide joins the Bouchet lift to Lory"
+ }
 }

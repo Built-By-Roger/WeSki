@@ -105,5 +105,15 @@
    "kind": "not_on_map"
   }
  },
- "runs_note": "Checked 2026-12-22 against the bulletin (35 pistes, all the same) and the piste map (skimap.org 41648, 11/2024), with a second reader for the small labels. The map also draws Renato (red), La Cotelette (black), Côte 2200 (blue) and Les Bois (red), shown as OpenStreetMap rates them, the same colours. La Ticky is blue on the map and red in the bulletin: red kept. Four OpenStreetMap off-piste routes the resort does not mark are hidden; 'Dôme Hors Piste' stays as a linking piece because it is the only way OpenStreetMap joins the top of TK Le Dôme to the upper Les Bergères and Les Marmottes, which the map draws from that lift."
+ "runs_note": "Checked 2026-12-22 against the bulletin (35 pistes, all the same) and the piste map (skimap.org 41648, 11/2024), with a second reader for the small labels. The map also draws Renato (red), La Cotelette (black), Côte 2200 (blue) and Les Bois (red), shown as OpenStreetMap rates them, the same colours. La Ticky is blue on the map and red in the bulletin: red kept. Four OpenStreetMap off-piste routes the resort does not mark are hidden; 'Dôme Hors Piste' stays as a linking piece because it is the only way OpenStreetMap joins the top of TK Le Dôme to the upper Les Bergères and Les Marmottes, which the map draws from that lift.",
+ "way_ratings": {
+  "1426292330": 2,
+  "1426293384": 1,
+  "1426472492": 2
+ },
+ "unconfirmed": {
+  "1426292330": "up to 23.3 degrees over 60 m, too steep for blue; no resort rating tied to it",
+  "1426293384": "up to 21.3 degrees over 60 m, a little steep for blue; no resort rating tied to it",
+  "1426472492": "up to 23.7 degrees over 60 m, too steep for blue; no resort rating tied to it"
+ }
 }

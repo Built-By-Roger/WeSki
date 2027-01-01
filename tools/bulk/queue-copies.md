@@ -686,6 +686,128 @@ Live since 2027-01-01: Saas-Fee, Bolshoy Vudyavr, Javorový Vrch and Zadní Teln
 
 **Not checked:** no other map was opened again; those copies rest on the readings of December. Nothing was tried on a real phone.
 
+## Easy runs that began on a harder one: groups 1 and 2 (2027-01-01)
+
+Found with `tools/harder_way_in.py`. A piece gets easier only when the resort's current map draws that exact piece in the
+easier colour, its list has the run at that level, a second reader with only the picture says the same, our fork is the
+map's fork, and its steepest 30 m fit the easier level. Every copy: 0 trips and 0 runs lost, none over 5 minutes longer.
+All are merged first, then pushed.
+
+| mountain | change | copy | build | trips with less hard ground, today / v.1.3.0 |
+| --- | --- | --- | --- | --- |
+| Arosa Lenzerheide | 30421543 (249 m, 20.3°), 574761845 (104 m, 13.1°): black to red 22a | `arosa-lenzerheide-chk2` | 413dc20ac524 | 220 / 220 |
+| Elm | 1035416205 (147 m, 16.2°): red to blue, 6a Verbindungspiste | `elm-chk` | 080d675b60ae | 24 / 24 |
+| Les Arcs | 1080055023 (105 m, 12.3°), 42838061 (828 m, 12.0°): red to blue Dents du Peigne | `les-arcs-chk` | 2eb0d222afbb | 3 / 3 |
+| Grand Massif | about 425 m Labérieu (8.3°): red to blue Doina; Saphir 55792206 blue to red | `le-grand-massif-chk2` | 235f4376b795 | 2 / 1 |
+| Montgenèvre | 652720904, 44398748: black to red Chauvet; first 321 m of 44398743: red to black Chauvet | `montgenevre-chk4` | c495aaa50fba | 0 / 0 |
+
+Left alone. The map starts the easy run on the harder one: Planai (4 places), Hauser Kaibling, Espace Diamant (Petit
+Tétras), Snow Space, Hafjell, Werfenweng, San Domenico. Unclear or not drawn: Steinplatte, Sainte-Foy (Les Combes),
+Schnalstal, Hinterstoder, Nassfeld. No usable map: Bukovel, La Bresse, Serfaus, Carezza, 4 Vallées. The list is harder than
+the map: Obertauern 10a and 15b. Blue on the map but no run list could be read: Tignes Génépy, Alpe d'Huez Chevreuils,
+Val Cenis La Forestière (first 182 m of 1419355002). Elm: the lower parts of 6 and 7 carry blue number signs on the map,
+the list has both runs red; a sign on the map is the map again, so red stays. Králičák: the lower 156 m of Magistrála
+(1447719589, below Spojka) are blue on the map, but the resort's list gives no colours; red stays (copy b4dcf617ea36 is
+not used).
+
+**Brandnertal (224cbda6330f, above):** the first 210 m of run 8 were read by a blind second reader on 2027-01-01, after
+the record was written: blue, clear. Steepest 30 m 10.7°.
+
+## Easy runs that began on a harder one: groups 3 and 4 (2027-01-01)
+
+The same conditions, and for every copy again 0 trips and 0 runs lost, none with more ground above the level, none over
+5 minutes longer, both with today's directions and with v.1.3.0. No new junctions. All are merged first, then pushed.
+
+| mountain | change | copy | build | trips with less hard ground, today / v.1.3.0 |
+| --- | --- | --- | --- | --- |
+| Madonna di Campiglio (`campiglio-dolomiti-di-brenta`) | Boch gets its own first 124 m from the lift top (drawn, 13.1°); it crosses Nube d'oro | `-chk3` | 81ef4486399f | 236 / 230 |
+| Pizol (`pizol`) | 906998659 (47 m, 1.4°) is the start of blue Täli | `-chk` | 4ca72e274bac | 0 / 0 |
+| Tignes - Val d'Isère (`tignes-val-disere`) | Diebold: its 42 m gap is closed; 17 wrong "not on the list" marks are gone as well | `-chk5` | 788b1ec253f1 | 0 / 0 |
+| Rinerhorn (`rinerhorn`) | blue 8 Standard starts at the top of the Nüllisch lifts (drawn, 142 m, 14.8°), no longer 146 m down red 9; it crosses red 9 | `-chk2` | a2ec2695b184 | 24 / 24 |
+| Saint-Luc - Chandolin (`saint-luc-chandolin`) | the blue parts of the two-colour runs 13 (882 m, 17.9°), 15 (1,221 m, 9.0°), 17 (762 m, 15.1°) and 25 (847 m, 11.1°): red to blue | `-chk2` | af5bdfc4bc04 | 200 / 200 |
+
+Left alone. The map starts the easy run on the harder one: Chamrousse (Liaison Roche), Campiglio (Clump), Alpe Cermis
+(Via del Bosco), Isola 2000 (Clairière). The picture is too small: Gstaad 80. An easy way already lies beside it: Val
+Thorens (Boulevard de la Lance). No map could be read: Serre Chevalier (Col du Vent), Fellhorn. Not clear: Saint-Luc
+(Cabane Bella-Tola). Les Arcs, Bois de Saule: the run has a gap of about 218 m (822092032 to 819377314). The IGN photo
+(data.geopf.fr, read 2027-01-01) shows closed forest there and no hairpin, so nothing was drawn.
+
+## Easy runs that began on a harder one: group 5 (2027-01-01)
+
+| mountain | change | copy | build | trips with less hard ground, today / v.1.3.0 |
+| --- | --- | --- | --- | --- |
+| Le Melette (`lemelette`) | the old black "7 Nera 3 Pali" (755636800) is gone: its first 224 m (12.8°) are red 2, its last 340 m (21.2°) blue 5, the 280 m between are hidden. The chair Busa Fonda - Meletta also carries people down (price list 2026-27: "risalita pedoni, andata e ritorno") | `-chk` | 7ced3bdc122f | 31 / 30 |
+| Courchevel - Méribel (`courchevel-meribel`) | see the note in its config (`rebuild_note`); Chandon is hidden as well (#1118) | `-chk5` | 3170b4644d31 | 2,217 / 2,165 (v.1.3.0 counted before Chandon was hidden) |
+
+Le Melette: of 264 trips none is lost. 18 trips of green skiers ride down instead: 821 to 1,069 m less red each, 7 to 14 minutes
+longer, at most 205 m more on foot. With v.1.3.0 one green trip gets 60 m more red (997 to 1,057 m); with today's
+directions the same trip has 100 m less. Merged first, then pushed. The price list names the ride
+down for people on foot ("pedoni"): check this again if the resort says that skiers may not use it.
+
+Courchevel - Méribel: no trip is lost. With today's directions 6 trips of green skiers, from the tops of Saulire 2, Saulire
+and Pas du Lac 2 to the bottoms of Rhodos 1 and the Magic carpet, get more hard ground: 202 m one level above becomes 242
+or 258 m, or 0 becomes 77 or 93 m; none of it is black. With v.1.3.0 no trip gets more. 17 trips (v.1.3.0: 3) are more than
+5 minutes longer, all with less hard ground. Accepted so on 2027-01-01.
+
+Left alone. Himos (Himmin rinne) and Hochwang (Los): the map gives the run its own start, but no trip changes, so nothing
+was drawn. Bürchen (24) and Vemdalsskalet (Till Pers): the map starts the run on the harder one. Brunni-Haggenegg: its map
+has no names or numbers and there is no list. Ancelle (Écureuils): green on its map, but no list could be read. La Norma
+(Retour Granges): which piece is Grange 1 is not settled. Gréolières: only crossings, and the 150 m link is red.
+
+## Easy runs that began on a harder one: group 6 (2027-01-01)
+
+| mountain | change | copy | build | trips with less hard ground, today / v.1.3.0 |
+| --- | --- | --- | --- | --- |
+| Rauland (`rauland-skisenter-2`) | 10 Holtarbakken below Fjelløypa (388 m, 9.3°) and 16 Støylsrenna below Skileiken (365 m, 10.7°): blue; 11b Nordsia (386 m, 11.3°), 4a (454 m, 9.4°) and 4c (1,875 m, 6.5°) Skiløypa: green; the last 196 m before the lifts are called Silkedalen (red) | `-chk` | 9ca5c2a6bde1 | 0 / 0 |
+| Branäs (`branas`) | 10 Säterbacken between Mattesstigen and Säterdalen (351 m, 13.5°) and the last part of 11 Ekorrbacken (233 m, 9.0°): red to blue. Use this folder only: `-chk` and `-chk2` hold versions that were not accepted | `-chk3` | 03cf1546d4de | 0 / 0 |
+
+Rauland: of 924 trips none is lost and none is longer. 3 trips of green skiers now ski 74 m of flat red instead of walking
+1,326 m. Branäs: of 8,580 trips none is lost, longer or harder; only the colours change. Merged first, then pushed.
+
+Left alone. Branäs 16: the map draws its lower part blue and so does the list, but two links into it carry no number (queue
+row 1582). Rauland 7a stays black as a whole: the second reader called its top 340 m only "probably" red. 7b, 7c and
+676215324: not clear. Bellwald: its list has 1 half blue and half red and 10 half red and half black, but the map draws each
+in one colour, so nobody can tell which half. Hemavan: the host of its new map refuses our client. Zillertal Arena: no run
+list could be read.
+
+## Runs the resort's map draws harder than ours (2027-01-01)
+
+Found by reading the resorts' own maps for runs printed in two colours (`docs/TWO_COLOUR_CHECK.md`).
+
+| mountain | change | copy | build |
+| --- | --- | --- | --- |
+| Alta Badia (`alta-badia`) | see its ratings file; live since 2027-01-01 | `-chk` | a4a9206ae433 |
+| Lindvallen (`lindvallen`) | 32 Oskar: green to blue, as on SkiStar's list; live since 2027-01-01 | `-chk` | fc10f7211d89 |
+| Hirmentaz - Les Habères (`hirmentaz-les-haberes`) | Le Pély (261 m) is the plan's 5 La 1964: blue to red; Liaison Les Crêtes (858 m) and Liaison La Frastaz (261 m) are 8 Les Routes and 9 La Forêt: green to blue; live since 2027-01-01 | `-chk` | 89b38e0fdfeb |
+| Ylläs (`yllas-akaslompolo`) | 51 Kulkurinrinne (544 m) is a sledge run on the resort's list and maps, we had it as a green ski run: no longer shown; the crest link 32 gets its right name, Yhdysyläreitti | `-chk` | 3a6353fdc736 |
+| Zermatt and Cervinia (`zermatt`) | 16 Chamois, 17 Marmotte, 18 Arbzug, 32 Grieschumme and 33 Triftji (7,446 m) are ungroomed ski routes on the 2026-27 map and on the operator's live piste map: red to ski route; names and numbers stay | `-chk` | 7f421fc6e50f |
+| Val Gardena (`val-gardena-groden-gherdeina`) | Sanon 1 (584 m, steepest 30 m 13.3 degrees): blue to red. The resort's German and Italian lists say medium, only the English page says easy for it | `-chk2` | 289fbd473e48 |
+| Sierra Nevada (`estacion-de-esqui-y-montana-de-sierra-ne`) | Variante Loma Dílar (416 m, steepest 30 m 18.4 degrees): blue to red. The run table printed on the 2026-27 map gives it a red triangle, the painted line is blue; the harder is kept | `-chk` | 78dd9d75b8e8 |
+| 4 Vallées (`4-vallees-verbier-la-tzoumaz-nendaz-veys`) | the itinerary from the bottom of the Drus lift to Les Mayens (822 m, without a name or number) is shown as a ski route; Les Esserts is called Planards - Esserts; the works cable car at Champsec is no longer shown (rows 713 and 882) | `-chk` | e96919c13db8 |
+
+Hirmentaz: of 2,812 trips none is lost, longer or harder, with today's directions and with v.1.3.0.
+Ylläs: of 1,984 trips none is lost, longer or harder, with today's directions and with v.1.3.0.
+Sierra Nevada: of 4,140 trips none is lost, longer or harder, with today's directions and with v.1.3.0.
+4 Vallées: of 44,700 trips none is lost, longer or harder, 256 cross less ground above the skier's level, with today's
+directions and with v.1.3.0.
+Val Gardena: of 54,780 trips none is lost, longer or harder, with today's directions and with v.1.3.0.
+Zermatt: of 34,584 trips none is lost. Trips that used the five routes as red runs now count them as ski routes or go round
+them: 307 get more ground above the skier's level (33 with v.1.3.0, all blue skiers), and every one of them already had some
+before. 31 trips (v.1.3.0: 33) are more than 5 minutes longer. The same five routes are in the ratings file since #1117.
+Second copy after this one is live: Kelle's upper part (22941637) red, its lower part (53764523) called Kelle Schwarz, and
+Gobba di Rollin (44334079, 803858804) marked as a guess (#1118). The printed map has 29 on the black part and 29a on the
+red one, the operator's live map the other way round; the names follow the live map.
+
+## Runs the resort draws easier than ours (2027-01-01)
+
+The resort's map, its list and a second, blind reader agree on each; merged first, then pushed.
+
+| mountain | change | copy | build |
+| --- | --- | --- | --- |
+| Himos (`hiihtokeskus-himosvuori`) | 25 West Park (570 m, steepest 30 m 15.5 degrees): red to blue | `-chk` | 038327864712 |
+
+Himos: of 924 trips none is lost, longer or harder, 33 cross less ground above the skier's level, with today's directions and with v.1.3.0.
+
 ## Open rows in Europe where a run may be shown too easy (2027-01-01)
 
 All open rows in Europe that wait for the resort were read for a run that may be too easy. Twelve were looked at on today's live maps.

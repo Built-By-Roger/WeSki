@@ -5,6 +5,13 @@
  "tz": "Europe/Helsinki",
  "auto": true,
  "area_osm": "relation/10948689",
+ "drop_ways": {
+  "154038565": "a sledge run (Snow-Kart), not a ski run: 51 on the resort's live run list ('Kulkuri Snow-Kart', own colour) and on its live slope map (orange line), both read 2027-01-01, and a sledge run on its printed map 2026"
+ },
+ "way_names": {
+  "1378175578": "Yhdysyläreitti siirtymä"
+ },
+ "way_names_note": "32 on the resort's live run list is Yhdysyläreitti (read 2027-01-01); the line carries the number 32, its old name belongs to 31",
  "include_ways": [
   33433978,
   51441962,

@@ -51,5 +51,7 @@
   "676215326": "Tiur",
   "676052957": "Hotellbakken"
  },
- "way_names_note": "by the numbers on the lines on the resort's own piste map, edition 5.2 (visitrauland.com, read 2026-12-26), two readings agree; OpenStreetMap has older names"
+ "way_names_note": "by the numbers on the lines on the resort's own piste map, edition 5.2 (visitrauland.com, read 2026-12-26), two readings agree; OpenStreetMap has older names",
+ "split_ways": {"678194118": [[8.1544334, 59.7177929], "Holtarbakken", "Holtarbakken"], "678194124": [[8.1536013, 59.7182895], "", ""], "678194122": [[8.1526614, 59.7205851], "Nordsia", "Nordsia"], "20678194122": [[8.146064, 59.7207004], "Nordsia", "Silkedalen"]},
+ "split_ways_note": "Where the colour changes on the resort's piste map, edition 5.2 (visitrauland.com, read again 2027-01-01): 10 Holtarbakken turns from red to blue where 20 Fjelløypa joins, 16 Snarvegen (OpenStreetMap: Støylsrenna) from red to blue where 14 Skileiken joins, 11 Nordsia from red 11a to green 11b where 14 Skileiken begins. Below the crossing with Fjellsteggen the line is the red end of 23 Silkedalen."
 }

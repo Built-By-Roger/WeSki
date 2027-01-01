@@ -76,5 +76,12 @@
   "S1 Stormlift 1",
   "S2 Stormlift 2"
  ],
- "second_reading": "2027-01-01, a second reader who was given only the 2026-27 map and a plan without names and levels: every named run has the colour we show, and every line that could be placed is the same or harder on ours. Two places are not certain. The upper 150 m of 260506360 (Komfort, red) look like the end of the black 45 Vargstupet; they are flat (12.5 degrees at most) and only reached from Vargstupet. 260506361 (Santa Crus, red) lies on the side of the Hamra Komfort lift where the map draws the black 56 Lämmelstupet, and crosses to the side of 46 Santa Cruz in its lower part"
+ "second_reading": "2027-01-01, a second reader who was given only the 2026-27 map and a plan without names and levels: every named run has the colour we show, and every line that could be placed is the same or harder on ours. Two places are not certain. The upper 150 m of 260506360 (Komfort, red) look like the end of the black 45 Vargstupet; they are flat (12.5 degrees at most) and only reached from Vargstupet. 260506361 (Santa Crus, red) lies on the side of the Hamra Komfort lift where the map draws the black 56 Lämmelstupet, and crosses to the side of 46 Santa Cruz in its lower part",
+ "way_ratings": {
+  "901929452": 1
+ },
+ "unconfirmed": {
+  "901929452": "up to 20.2 degrees over 60 m, a little steep for blue; no resort rating tied to it"
+ },
+ "not_shown_note": "Lift names from the resort's 2026-27 trail map (PDF on tanndalen.com) and its lift list (read 2026-12-24, the map by two readers): Poman in OpenStreetMap is S1 Stormlift 1, Skogsliften is S2 Stormlift 2, Familjeliften is L5 Parkliften, and Fädboknappen is spelt Fäbodknappen. The resort runs the storm lifts only in bad weather or storm. On its map and not on ours: S3 Stormlift 3, beside Valliften."
 }

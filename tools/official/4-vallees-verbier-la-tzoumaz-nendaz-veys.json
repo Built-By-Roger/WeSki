@@ -192,7 +192,15 @@
  "hide": {
   "Course Ancienne Speedski": "an 'old' (ancienne) speed-skiing course added to OpenStreetMap, tagged backcountry; not a run on the resort's list (2026-12-15 hand check)"
  },
+ "keep_ways": {
+   "267831678": "ski route (itinerary) from the bottom of the Drus lift to Les Mayens, drawn yellow on the resort's live winter map (infosnow.ch, id 45, read 2027-01-01) and on its itineraries map; no name or number on it",
+   "267831675": "ski route (itinerary) from the bottom of the Drus lift to Les Mayens, drawn yellow on the resort's live winter map (infosnow.ch, id 45, read 2027-01-01) and on its itineraries map; no name or number on it",
+   "267831677": "ski route (itinerary) from the bottom of the Drus lift to Les Mayens, drawn yellow on the resort's live winter map (infosnow.ch, id 45, read 2027-01-01) and on its itineraries map; no name or number on it"
+ },
  "way_ratings": {
+  "267831675": 4,
+  "267831677": 4,
+  "267831678": 4,
   "1375779129": 4,
   "1519056897": 4,
   "1519056898": 4,

@@ -1,5 +1,8 @@
 import { describe, it, expect } from 'vitest';
-import { pullReason, shouldPull, savedState, staleFolders, groupById, olderThanLive } from '../tools/r2_fresh.mjs';
+import { linkSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { pullReason, shouldPull, savedState, staleFolders, groupById, olderThanLive, writeNew, keptNote } from '../tools/r2_fresh.mjs';
 
 const r2 = { 'data/a/resort.json': 'e1', 'data/a/terrain.bin': 'e2' };
 const local = { 'resort.json': 'm1', 'terrain.bin': 'm2' };
@@ -61,4 +64,28 @@ describe('olderThanLive', () => {
   it('a map changed here while the live map changed too is older', () => expect(olderThanLive({ r2, local: {} }, { 'data/a/resort.json': 'e2' })).toBe(true));
   it('a map with no record of its download may be older', () => expect(olderThanLive(null, r2)).toBe(true));
   it('a map built here that is not live yet is not older', () => expect(olderThanLive(null, {})).toBe(false));
+});
+
+describe('maps left as they are', () => {
+  it('the record of a download stays in its own folder, also when two folders share their files', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'r2-record-'));
+    try {
+      const mine = join(dir, 'mine.json'), other = join(dir, 'other.json');
+      writeFileSync(mine, 'old');
+      linkSync(mine, other);
+      writeNew(mine, 'new');
+      expect([readFileSync(mine, 'utf8'), readFileSync(other, 'utf8')]).toEqual(['new', 'old']);
+      writeNew(join(dir, 'first.json'), 'x');   // no file there yet
+    } finally { rmSync(dir, { recursive: true }); }
+  });
+  it('the last lines name them and the command that replaces them', () => {
+    expect(keptNote([])).toBe('');
+    expect(keptNote(['vail', 'tandadalen'])).toMatch(/NOT REPLACED: 2 maps here differ.*: vail, tandadalen\n.*pull vail tandadalen$/);
+    expect(keptNote(['vail'])).toContain('1 map here differs');
+  });
+  it('the download tool uses both', () => {
+    const src = readFileSync('tools/maps_r2.mjs', 'utf8');
+    expect(src).toContain('writeNew(join(dir, STATE)');
+    expect(src.lastIndexOf('keptNote(kept)')).toBeGreaterThan(src.indexOf('resorts downloaded'));
+  });
 });

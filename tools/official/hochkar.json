@@ -1,6 +1,6 @@
 {
  "source": "the resort's own piste map, shown on its lift status page (hochkar.com/liftstatus, image Hochkar_Winter_Berg_WEB_2024.jpg), number and line colour of every run read from enlarged crops 2026-12-22",
- "fetched": "2026-12-22",
+ "fetched": "2027-01-01",
  "scheme": "colour",
  "runs": {
   "0": 1,
@@ -171,7 +171,13 @@
   "1347541210": 2,
   "135169693": 1,
   "1125691510": 1,
-  "1370312444": 1
+  "1370312444": 1,
+  "1339008375": 2,
+  "561686117": 2,
+  "1370312445": 2,
+  "28914706": 2,
+  "1345414963": 2,
+  "1345414964": 2
  },
  "way_ratings_note": "2026-12-22, from the resort's piste map: the link from run 9 to the Kinderland (561687865) and the short link from 9.1 to car park P2 (1347541210) are red. 1347541217 (Familienabfahrt, oberer Teil, along the ridge) lies where the map draws the blue run 1; it is red on our map and is kept red, because the map gives no name to match. 135169693 (4a, Carvingstrecke) is blue on the resort's map and on our live map; OpenStreetMap has it as red since this rebuild, and the resort's own rating, matched by its number 4a, is kept. 1125691510, 1370312444: matched by place, not by name, to the resort's own map or list; the reason is in the notes of this file, source and date as above.",
  "lifts": [
@@ -230,5 +236,17 @@
   "7c (black) and 9a (red) have their number in a diamond, which the legend does not explain. Both are rated as ski routes, the harder reading.",
   "Unnamed pieces the map does not clearly draw keep their colour: 1344800752, 1344800753, 1344800754, 28914706, 1345414963, 1345414964 and 561686116, all red, and 564223767, black. 1125691510 and 1370312444 beside the Kinderland are blue on both.",
   "The resort's page also embeds a Feratel list; that site's robots.txt does not allow automated reading, so it was not used."
- ]
+ ],
+ "confirm": {
+  "way 1339008375": "the resort's piste map (www.hochkar.com/liftstatus, Hochkar_Winter_Berg_WEB_2024.jpg), read by two readers 2027-01-01: red link between 1.1/1a and 6",
+  "way 561686117": "the resort's piste map (www.hochkar.com/liftstatus, Hochkar_Winter_Berg_WEB_2024.jpg), read by two readers 2027-01-01: red link from 6 to 7a",
+  "way 1125691510": "the resort's piste map (www.hochkar.com/liftstatus, Hochkar_Winter_Berg_WEB_2024.jpg), read by two readers 2027-01-01: blue, Kinderland (0)",
+  "way 1370312444": "the resort's piste map (www.hochkar.com/liftstatus, Hochkar_Winter_Berg_WEB_2024.jpg), read by two readers 2027-01-01: blue, Kinderland (0)",
+  "way 1370312445": "the resort's piste map (www.hochkar.com/liftstatus, Hochkar_Winter_Berg_WEB_2024.jpg), read by two readers 2027-01-01: red link from 6.1 to ticket office 2",
+  "way 28914706": "the resort's piste map (www.hochkar.com/liftstatus, Hochkar_Winter_Berg_WEB_2024.jpg), read by two readers 2027-01-01: red, run 10",
+  "way 1345414963": "the resort's piste map (www.hochkar.com/liftstatus, Hochkar_Winter_Berg_WEB_2024.jpg), read by two readers 2027-01-01: red dashed link to the 10/10a line",
+  "way 1345414964": "the resort's piste map (www.hochkar.com/liftstatus, Hochkar_Winter_Berg_WEB_2024.jpg), read by two readers 2027-01-01: red, last stretch of run 10"
+ },
+ "second_reading": "2027-01-01: the same map, which the resort serves from its own site (www.hochkar.com, robots.txt allows it), read twice, the second time by a reader who did not see our levels: every line we show has the map's colour or a harder one. Run 9 is red on the map and stays black here, 1347541217 is blue on the map and stays red here, and 9a and 7c (numbers in a diamond) stay ski routes: the harder is kept, because the map gives numbers only. Eight short links the map does draw lose the words that they are not on the resort's list.",
+ "full_check": "2027-01-01: levels, lines and lifts compared with that map: all nine lifts are there. On the map and not here, all beside runs we show: a second arm of 5, a lower arm of 4, an upper arm of 2 and the link from 7a back to 6."
 }

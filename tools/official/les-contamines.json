@@ -97,6 +97,7 @@
  },
  "same_as_note": "The live piste list's names for runs the printed map names differently (the map still prints retour lay, retour gorge, coins, col-signal and route col-ruelle). Le Col is the Hauteluce-side Col (blue), see way_ratings",
  "way_ratings": {
+  "1265516486": 1,
   "770896931": 1,
   "813176061": 2
  },

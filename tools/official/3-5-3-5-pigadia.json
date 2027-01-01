@@ -5,6 +5,7 @@
  "partial": "three lines are open: 136634104 and 136634125 (the readers place them differently or see no line), and 136634100 (one reader black, the other red). Every other run was read by two readers, the second blind, 2026-12-24",
  "runs": {},
  "way_ratings": {
+  "136634125": 2,
   "136634118": 1,
   "136634092": 3,
   "136634090": 2,

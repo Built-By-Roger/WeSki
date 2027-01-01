@@ -53,5 +53,12 @@
  },
  "way_names": {
   "694499488": "Snezhanka 4a"
- }
+ },
+ "way_tags": {
+  "98512806": {
+   "aerialway:occupancy": "4",
+   "aerialway:capacity": "1200"
+  }
+ },
+ "way_tags_note": "2027-01-01: lift 3 Malina - Studenets is a four-seat chair for 1200 people an hour on the resort's own lift page (srv.pamporovo.me) and its winter 2026 map; OpenStreetMap still has one seat and 475."
 }

@@ -1,0 +1,52 @@
+{
+ "source": "the lift company's own winter map with a legend (Erlebniskarte, November 2024), read by eye, read 2026-12-24",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {
+  "Skipiste": 2,
+  "Klösterpiste": 3
+ },
+ "way_ratings": {
+  "49449691": 2,
+  "49449756": 3,
+  "54236402": 3,
+  "93489507": 2,
+  "93489510": 2
+ },
+ "way_ratings_note": "The left line from the top (49449691) is red, the right one (49449756, 54236402) black. 2026-12-26: the two short pieces from the Rietbach chair (93489507, 93489510) are part of the red loop between Rietbach and the Wolzenalp base; the map has no easy category.",
+ "partial": "the runs from the top and the valley run, read by eye",
+ "changes": [
+  {
+   "run": "no name, top of the Rietbach chair",
+   "way": "93489507",
+   "from": 1,
+   "to": 2,
+   "source": "the lift company's own winter map (Erlebniskarte, November 2024)",
+   "date": "2026-12-26",
+   "method": "line colour, placed by the Rietbach chair and the children's lifts",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 2,
+    "by": "a helper given only the map and a plan without levels, not told the first reading",
+    "date": "2026-12-26",
+    "read": "red (sure)"
+   }
+  },
+  {
+   "run": "no name, beside the children's lift at Rietbach",
+   "way": "93489510",
+   "from": 1,
+   "to": 2,
+   "source": "the lift company's own winter map (Erlebniskarte, November 2024)",
+   "date": "2026-12-26",
+   "method": "line colour, placed by the Rietbach chair and the children's lifts",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 2,
+    "by": "a helper given only the map and a plan without levels, not told the first reading",
+    "date": "2026-12-26",
+    "read": "red (sure)"
+   }
+  }
+ ]
+}

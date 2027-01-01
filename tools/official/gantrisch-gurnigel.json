@@ -12,5 +12,8 @@
  "scheme": "colour",
  "unconfirmed": {
   "572935461": "the resort's site was opened; no map file found there now (2026-12-24)"
+ },
+ "way_ratings": {
+  "572935461": 2
  }
 }
