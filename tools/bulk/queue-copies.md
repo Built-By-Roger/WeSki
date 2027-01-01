@@ -306,10 +306,10 @@ On every copy, with today's directions and those of v.1.3.0: 0 trips lost, 0 on 
 | Mountain | Live before | Copy | Rows | New node on a run | Trips, both kinds of directions |
 | --- | --- | --- | --- | --- | --- |
 | Arizona Snowbowl (`arizona-snowbowl`) | 32ffdb9f3156 | fa8b8cfeb910 | 688 | none | 480, nothing changed |
-| Schweitzer (`schweitzer-mountain`) | a9a426cb3de1 | f9a762b59d6a | 413 | none | 760: 62 with less hard ground, 36 more than 5 minutes longer |
+| Schweitzer (`schweitzer-mountain`) | a9a426cb3de1 | f9a762b59d6a | 413 | none | 760: 62 with less hard ground (61 with v.1.3.0), 36 more than 5 minutes longer |
 | Mission Ridge (`mission-ridge`) | 085bfe1a3a6a | ebe51a064080 | 430 | none | 364, nothing changed |
 
-On every copy: 0 trips lost, 0 on harder ground, no run lost; tests/resorts, tests/connections and tests/run-ends pass.
+On every copy: 0 trips lost, no run lost, and 0 trips on harder ground but one; tests/resorts, tests/connections and tests/run-ends pass. The one is at Schweitzer with v.1.3.0: a green skier from the top of the T-bar to the bottom of Stella gets 2355 instead of 2336 m of blue.
 
 - **Schweitzer:** Little Blue Ridge Run leads on to Cedar Park and the Stella lift, as the resort's map draws it. The longer trips are for green and blue skiers from the T-bar: they now stay on blue runs most of the way instead of crossing up to 430 m of expert ground, and take up to about 23 minutes more. The link is 298 m, longer than a made-up link may be, but it lies on the resort's drawn line.
 - **Arizona Snowbowl:** the hike to the Upper Bowl starts at the gondola, 71 m up instead of 145.
