@@ -222,11 +222,31 @@
    "source": "a 57 m OpenStreetMap piece of it (way 1499453988) lies on the listed Vallon (black) and 5 m from Boe - Campolongo (red on https://www.altabadia.org/en/open-lifts-snow-report-dolomites (slope overview table, all 9 pages, 101 slopes with number and colour, season 04.12.2026 - 04.04.2027)); the build gives a piece lying on a listed run that run's harder rating",
    "date": "2026-12-20",
    "method": "list"
+  },
+  {
+   "run": "Arlara 1, from Piz Arlara to the fork with 4½",
+   "way": 919755858,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own 2025-26 ski map (www.altabadia.org, CARTINA_DSS_Alta_Badia_2025-2026_.pdf), read 2027-01-01",
+   "date": "2027-01-01",
+   "method": "map, by the number on the line and the fork; HARDER"
+  },
+  {
+   "run": "Arlara 1, from Piz Arlara to the fork with 4½",
+   "way": 919755859,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own 2025-26 ski map (www.altabadia.org, CARTINA_DSS_Alta_Badia_2025-2026_.pdf), read 2027-01-01",
+   "date": "2027-01-01",
+   "method": "map, by the number on the line and the fork; HARDER"
   }
  ],
  "list_note": "Names from the resort's table stored under OpenStreetMap's spelling (Raccordo / Collegamento / Pista di collegamento X - Y = OpenStreetMap's X - Y; Cherz 1/2 = Cherz I/II; Arlara = Arlara 1; Collegamento Crep de Munt - Boé = Crep de Mont - Boè). The table corrects the stored numbers 5A and 32 to red (Pralongià I - Arlara, La Vizza; OpenStreetMap already red) and confirms Sponata and Boè - Crep de Mont red. Left as they were, harder side kept: Doninz (table blue, number 26; OpenStreetMap's 201 m Doninz piece is red and the table also gives 26 to Gardenaccia A, red, so the piece cannot be told apart); Frara (table 40 blue; the map draws 40 red from the Frara chair, OpenStreetMap red there, blue from Plans); Bamby (table 16A red is OpenStreetMap's Bamby 1, already red; OpenStreetMap's blue Bamby is the link down to La Villa, table 24 blue); Seggiovia Pralongià (table has 21A red and 21B both blue and red).",
  "way_ratings": {
-  "51998108": 1
+  "51998108": 1,
+  "919755858": 2,
+  "919755859": 2
  },
- "way_ratings_note": "Crep de Mont - Boè (OpenStreetMap ref 1A, easy) is the table's 'Boé variante' 1A blue / 'Collegamento Crep de Munt - Boé' 35 blue; the name check ignores word order and would give it the red of 'Raccordo Boé - Crep de Mont' (2 red, OpenStreetMap's Boè - Crep de Mont). Source: https://www.altabadia.org/en/open-lifts-snow-report-dolomites (slope overview table, all 9 pages, 101 slopes with number and colour, season 04.12.2026 - 04.04.2027), read 2026-12-20"
+ "way_ratings_note": "Crep de Mont - Boè (OpenStreetMap ref 1A, easy) is the table's 'Boé variante' 1A blue / 'Collegamento Crep de Munt - Boé' 35 blue; the name check ignores word order and would give it the red of 'Raccordo Boé - Crep de Mont' (2 red, OpenStreetMap's Boè - Crep de Mont). Source: https://www.altabadia.org/en/open-lifts-snow-report-dolomites (slope overview table, all 9 pages, 101 slopes with number and colour, season 04.12.2026 - 04.04.2027), read 2026-12-20. 919755858 and 919755859, the top 751 m of run 5 from Piz Arlara to the fork with 4½: red. The resort's table has Arlara blue, its 2025-26 map (https://www.altabadia.org/fileadmin/user_upload/Documenti/Dolomiti_Superski/CARTINA_DSS_Alta_Badia_2025-2026_.pdf, the newest it offers, read 2027-01-01) draws this part red with a red 5 on the line and the rest of 5 blue: the harder counts"
 }

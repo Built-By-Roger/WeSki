@@ -64,5 +64,16 @@
    "aerialway:duration": "3.2"
   }
  },
- "way_tags_note": "The resort's own trail map page lists Mystic as \"4 Person | High Speed\" (banffnorquay.com/trail-map, read 2026-12-25); no ride time given. The slow time came from OpenStreetMap, so the time is the length at 5 m/s"
+ "way_tags_note": "The resort's own trail map page lists Mystic as \"4 Person | High Speed\" (banffnorquay.com/trail-map, read 2026-12-25); no ride time given. The slow time came from OpenStreetMap, so the time is the length at 5 m/s",
+ "split_ways": {
+  "1347463008": [
+   [
+    -115.607807,
+    51.214085
+   ],
+   "The Big Easy",
+   "Easy Out"
+  ]
+ },
+ "split_ways_note": "2027-01-01: the resort's map numbers the part above the link from Knight Flight 59a, The Big Easy, and only the part below it 59, Easy Out. Its conditions page lists The Big Easy as Intermediate."
 }

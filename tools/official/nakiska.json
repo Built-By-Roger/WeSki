@@ -176,6 +176,26 @@
    "source": "not on the resort's 2026 map, its printed list or its open runs report; the resort's own named glades are black",
    "date": "2026-12-25",
    "method": "a guess, made harder only: not drawn by the resort"
+  },
+  {
+   "run": "Easy Street",
+   "way": "305777794, below the point where Grand Trunk ends",
+   "from": 1,
+   "to": 0,
+   "source": "the resort's 2026-27 trail map (65 Easy Street and 30 Homesteader Easy Way drawn green along this piece), and its open runs and grooming reports of 2027-01-01 (65 and 30 green, 5 and 4 blue)",
+   "date": "2027-01-01",
+   "second_read": "2027-01-01, a second AI reader given only the picture: green along this piece",
+   "method": "made easier: the piece was drawn as Grand Trunk; same fork as on the map; steepest 30 m 12.9 degrees"
+  },
+  {
+   "run": "Homesteader Easy Way",
+   "way": "305777796",
+   "from": 1,
+   "to": 0,
+   "source": "the resort's 2026-27 trail map (65 Easy Street and 30 Homesteader Easy Way drawn green along this piece), and its open runs and grooming reports of 2027-01-01 (65 and 30 green, 5 and 4 blue)",
+   "date": "2027-01-01",
+   "second_read": "2027-01-01, a second AI reader given only the picture: green along this piece",
+   "method": "made easier: the piece was named Lower Homesteader; same fork as on the map; steepest 30 m 14.2 degrees. Lower Homesteader itself (way 841518902) stays blue"
   }
  ],
  "lifts_source": "the 2026 trail map (3 high-speed quads, 1 double chair and 2 magic carpets, drawn and named Gold, Silver, Olympic, Bronze)",

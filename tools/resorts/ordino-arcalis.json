@@ -49,6 +49,7 @@
  },
  "way_names_note": "by the names at the lines on the resort's own winter map (www.ordinoarcalis.com, read 2026-12-26), two readings agree; OpenStreetMap has l'Estany, Freeride and a second els Vailets",
  "drop_ways": {
+  "52697936": "Woodpark: on neither the resort's 2025-26 winter map nor its slope status list (ordinoarcalis.com/es/estacion/mapa-pistas and /estado-pistas, read 2026-12-24, the map by two readers); the map draws no run left of L'Estadi, only forest marked as a freeride area",
   "52099062": "unnamed ski route from La Basera to La Canaleta: neither on the resort's own winter map (www.ordinoarcalis.com, read 2026-12-26), found so by two readers, nor in its list of runs"
  },
  "split_ways": {

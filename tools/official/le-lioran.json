@@ -107,6 +107,9 @@
    "kind": "other"
   }
  },
+ "map_names": {
+  "Stade": "STADE FAGEOL"
+ },
  "way_ratings": {
   "83832184": 1
  },

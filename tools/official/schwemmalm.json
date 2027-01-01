@@ -12,6 +12,11 @@
  },
  "scheme": "colour",
  "way_ratings": {
+  "33684006": 3,
+  "33684008": 3,
+  "33684010": 2,
+  "33684011": 2,
+  "33684022": 2,
   "33684021": 2,
   "198334662": 2,
   "33684004": 2,
@@ -98,7 +103,73 @@
    "source": "Schwemmalm piste plan 2026 and piste list (merano-suedtirol.it/de/schwemmalm/winter/pisten-lifte.html): the line from the top of lift 4 to the lower part of run 7 is 7a Breitlahner, red",
    "date": "2026-12-23",
    "method": "list"
+  },
+  {
+   "run": "no name, top of lift 4 Schwemmeregg towards Breiteben, upper part",
+   "way": "33684011",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's piste map (PDF of 2026-11-18, linked on www.merano-suedtirol.it/de/schwemmalm/winter/pisten-lifte.html)",
+   "date": "2026-12-26",
+   "method": "line colour, placed by lift 4 and the junction of 4, 10 and 12",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 2,
+    "by": "a helper given only the map and a plan without levels, not told the first reading",
+    "date": "2026-12-26",
+    "read": "red (likely); a second helper read it as blue 10 and 12, so the readings differ and the harder stays"
+   }
+  },
+  {
+   "run": "no name, start of red 4 Kircheler",
+   "way": "33684010",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's piste map (PDF of 2026-11-18, linked on www.merano-suedtirol.it/de/schwemmalm/winter/pisten-lifte.html)",
+   "date": "2026-12-26",
+   "method": "line colour, placed by lift 4 and run 4",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 2,
+    "by": "a helper given only the map and a plan without levels, not told the first reading",
+    "date": "2026-12-26",
+    "read": "red (likely), by two helpers"
+   }
+  },
+  {
+   "run": "no name, between run 8 and Asmol",
+   "way": "33684006",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's piste map (PDF of 2026-11-18, linked on www.merano-suedtirol.it/de/schwemmalm/winter/pisten-lifte.html)",
+   "date": "2026-12-26",
+   "method": "line colour, placed by lift 5 and run 8",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 3,
+    "by": "a helper given only the map and a plan without levels, not told the first reading",
+    "date": "2026-12-26",
+    "read": "black (likely), by two helpers"
+   }
+  },
+  {
+   "run": "Asmol, upper part to the junction with the link from runs 7 and 8 (now Freeride Mutegg)",
+   "way": "33684008",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's piste map (PDF of 2026-11-18, linked on www.merano-suedtirol.it/de/schwemmalm/winter/pisten-lifte.html)",
+   "date": "2026-12-26",
+   "method": "line colour; cut at the junction where 8a meets red 6",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 3,
+    "by": "a helper given only the map and a plan without levels, not told the first reading",
+    "date": "2026-12-26",
+    "read": "black 8a from the top to the join with 33684007 (likely), red 6 below it; an earlier helper had read the whole line as red 6"
+   }
   }
  ],
- "kept_note": "2026-12-23: run 11 Schwemmeregg (red) runs beside the blue 12 and 12a; our one line there is the skiway and stays blue. Asmol 2 (6a) and Freeride Mutegg (8a), both black, are not on our map."
+ "kept_note": "2026-12-23: run 11 Schwemmeregg (red) runs beside the blue 12 and 12a; our one line there is the skiway and stays blue. Asmol 2 (6a) and Freeride Mutegg (8a), both black, are not on our map.",
+ "not_shown_note": "Names from the resort's 2026 map and piste list (read 2026-12-24, the map by two readers): Talabfahrt - Discesa (33684022) is run 1, Sinkmoos (red). Schwemmalm - Malga Guazza (33684019) is run 3, Training Schwemmalm (red, reserved), at the top and run 7a, Breitlahner (red), below; one line for both, so its name stays.",
+ "trips_note": "2026-12-26: with 33684010 and 33684011 red, three beginner trips from the top of Mutegg use 204 m of Muteggpiste (33682620, black on our map) from the start of red 6 to where Dreimandler leaves. The resort's own map draws runs 7 and 8 together there, in red, so by the resort the way holds no black. Accepted for that reason; the stretch stays black here until it gets its own cut (rebuild queue, row 2112)."
 }

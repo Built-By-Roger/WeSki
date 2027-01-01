@@ -1,0 +1,14 @@
+{
+ "source": "no list from the resort read yet",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "partial": "only the runs named here, as guesses, because our terrain is steeper than their colour allows: raised one level, or colour kept where the reason says so. Replace this file when the resort's own list is read",
+ "runs": {},
+ "way_ratings": {
+  "130682327": 1
+ },
+ "unconfirmed": {
+  "130682327": "up to 22.3 degrees over 60 m, too steep for blue; colour kept because it is the only easy way"
+ },
+ "way_ratings_note": "2026-12-24: Familienabfahrt 130682327: steepest 60 m 22.3 degrees on our terrain. Colour kept, as a guess: a harder one would cut off level 0: way down from Oberpartnum 41727693; level 0: run  1442899477; level 0: run  1442899478."
+}

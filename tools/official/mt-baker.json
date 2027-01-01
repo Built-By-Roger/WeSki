@@ -76,5 +76,8 @@
  },
  "unconfirmed": {
   "1150066229": "not drawn on the resort's own map (2026-27, www.mtbaker.us) (2026-12-24)"
+ },
+ "way_ratings": {
+  "1150066229": 2
  }
 }

@@ -12,6 +12,7 @@
   "68": 1
  },
  "way_ratings": {
+  "95407321": 2,
   "95407371": 1,
   "95407373": 1,
   "95407381": 2,
@@ -63,5 +64,8 @@
   }
  ],
  "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 62, 63, 64, 65, 67 and 68 as named here, sure or likely",
- "full_check": "2026-12-26: names, levels, lines and lifts compared with the lift company's own piste panorama (bergbahnen-gstaad.ch/winter/informationen/pistenplan, read 2026-12-26); every level is the same or harder on ours. 95407380 stays black all the way: on the map it is black, then a short red, then blue, and its lowest part is not drawn. 1551982193 is not drawn by itself and stays red. The purple line above Wispile is no piste run on ours. Rescue number: the company's own page"
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the lift company's own piste panorama (bergbahnen-gstaad.ch/winter/informationen/pistenplan, read 2026-12-26); every level is the same or harder on ours. 95407380 stays black all the way: on the map it is black, then a short red, then blue, and its lowest part is not drawn. 1551982193 is not drawn by itself and stays red. The purple line above Wispile is no piste run on ours. Rescue number: the company's own page",
+ "unconfirmed": {
+  "95407321": "up to 25 degrees over 60 m, too steep for blue; no resort rating tied to it"
+ }
 }

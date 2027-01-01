@@ -44,5 +44,15 @@
    "aerialway:detachable": "no"
   }
  },
- "way_tags_note": "\"Two lifts are one-mile long fixed-grip chairlifts\": the Red Chair and the Black Line Quad (https://www.magicmtn.com/about-magic, read 2026-12-30). (#841)"
+ "way_tags_note": "\"Two lifts are one-mile long fixed-grip chairlifts\": the Red Chair and the Black Line Quad (https://www.magicmtn.com/about-magic, read 2026-12-30). (#841)",
+ "split_ways": {
+  "231029074": [
+   [
+    -72.76545,
+    43.189081
+   ],
+   "Upper Wizard",
+   "Upper Wizard"
+  ]
+ }
 }

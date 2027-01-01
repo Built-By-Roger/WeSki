@@ -65,6 +65,7 @@
   "Lynx": 2,
   "Magnificent 7": 2,
   "Maverick": 2,
+  "Mid-Traverse": 1,
   "Mountainside Road": 0,
   "Mouse Trap": 2,
   "Murphy's Law": 3,
@@ -134,7 +135,7 @@
   "Tamarack (Red) Chair"
  ],
  "confirm": {
-  "Mid-Traverse": "traverse drawn in red on the 2026 Gravenstafel map (no rating symbol)"
+  "Mid-Traverse": "blue: the 2026 Gravenstafel map prints its name in red and draws its line in blue (no rating symbol)"
  },
  "lifts_source": "Castle Mountain 2026 trail maps, Gravenstafel Peak and Mount Haig (skimap.org maps 38072 and 38071): lift names printed on the maps",
  "lifts_explained": {
@@ -148,6 +149,14 @@
   "Skidaddle Traverse": "Ski Daddle Traverse"
  },
  "changes": [
+  {
+   "run": "Mid-Traverse",
+   "from": 0,
+   "to": 1,
+   "source": "25-26 Gravenstafel Peak map, skicastle.ca/wintermaps: the line of Mid-Traverse is blue, its name red",
+   "date": "2027-01-01",
+   "method": "map"
+  },
   {
    "run": "Goat Glades",
    "from": 2,
@@ -307,7 +316,7 @@
   "Shotgun and Shotgun Lower": "OpenStreetMap's names for the stretch N. Shotgun and S. Shotgun share down to North Road; black like both, left as drawn",
   "connectors": "1st Cutoff, 2nd Cutoff, Q-tip, Funk's Bowl exit, Whiskey Jack access, the two Sideshow accesses and the sled access are short OpenStreetMap links between listed runs, left as drawn",
   "Freestyle Competition Site": "shown in the 25-26 map legend and on the Gravenstafel map",
-  "Mid-Traverse": "drawn in red without a symbol on the 25-26 Gravenstafel map and not on the run list; OpenStreetMap's green kept (see confirm)",
+  "Mid-Traverse": "name in red, line in blue, no symbol on the 25-26 Gravenstafel map; not on the run list; blue since 2027-01-01 (see confirm)",
   "Minus 3": "the 25-26 Gravenstafel map draws the Skyline Traverse on past -2 to one more double black line at the far end of the Far Chutes, without a name; the run list names only Zero, Minus One and Minus Two, so OpenStreetMap's Minus 3 is kept, double black, unlisted"
  },
  "unconfirmed": {

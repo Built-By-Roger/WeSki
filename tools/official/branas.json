@@ -46,8 +46,43 @@
   "Västersjöbacken": 1
  },
  "scheme": "colour",
- "runs_note": "Every run in the map's legend matches this list. Nötbacken (18, green) is the run OpenStreetMap names after the hamlet Nötåsen (renamed in the resort config), from Nötknappen 1 down to Nötknappen 2. Four runs are drawn in two colours: Säterbacken (10) and Ekorrbacken (11) red above, blue below; Mattesgapet (16) black at the top, blue below; Långsvängen (33) blue and green. Each keeps its harder colour along its whole length until the split points are placed on the right pieces. Speedski, STIGA Snowracerland (the map's Branäs Snowracerland), Elan Skicross and Kvdbil Vrålåket Air Bag are attractions marked on the map.",
+ "runs_note": "Every run in the map's legend matches this list. Nötbacken (18, green) is the run OpenStreetMap names after the hamlet Nötåsen (renamed in the resort config), from Nötknappen 1 down to Nötknappen 2. Four runs are drawn in two colours: Säterbacken (10) and Ekorrbacken (11) red above, blue below; Mattesgapet (16) black at the top, blue below; Långsvängen (33) blue and green. 10 and 11 are cut since 2027-01-01, 16 stays black as a whole (way_ratings_note); 33 stays blue to its end, as on the list. Speedski, STIGA Snowracerland (the map's Branäs Snowracerland), Elan Skicross and Kvdbil Vrålåket Air Bag are attractions marked on the map.",
  "notes": [
   "2026-12-23 easier on the resort's page than here, kept: Ekorrbacken (blue, here red), Mattesgapet (blue, here black), Säterbacken (blue, here red)."
+ ],
+ "way_ratings": {
+  "20204869733": 1,
+  "21161734996": 1
+ },
+ "way_ratings_note": "2027-01-01: the resort's typed list has 10, 11 and 16 blue (16 with the words 'Nedre delen', the lower part), and its live map draws their upper parts red or black and the lower parts blue. The pieces of 10 and 11 below the first sure junction are blue; above it each keeps the harder colour. 16 stays black as a whole: two links into its lower part, from the top of Parkliften (1572407502) and of Snöelvan (1161734993), are drawn blue but carry no number, so the list cannot confirm them, and with only the lower part blue (21037437594, 1161735053) 21 trips of red skiers would use 99 m of the first link. The lower part and both links are one question for the resort (rebuild-queue.md, row 1582).",
+ "changes": [
+  {
+   "run": "Säterbacken, middle part",
+   "way": 20204869733,
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own live piste map (live.reintzmap.com, shown on www.branas.se/pistkarta/) and its typed list (www.branas.se/skidakning-i-branas/backar-och-vader/), both read 2027-01-01",
+   "date": "2027-01-01",
+   "method": "map and list, with the fork; EASIER; steepest 30 m 14 degrees",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2027-01-01"
+   }
+  },
+  {
+   "run": "Ekorrbacken, last part",
+   "way": 21161734996,
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own live piste map (live.reintzmap.com, shown on www.branas.se/pistkarta/) and its typed list (www.branas.se/skidakning-i-branas/backar-och-vader/), both read 2027-01-01",
+   "date": "2027-01-01",
+   "method": "map and list, with the fork; EASIER; steepest 30 m 9 degrees",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2027-01-01"
+   }
+  }
  ]
 }

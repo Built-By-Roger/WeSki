@@ -71,5 +71,11 @@
   "Chair Run": "Mahre Run",
   "Roller Cat Track": "Roller Cattrack"
  },
- "runs_note": "The 2023-24 map's black Chair Run, beside Great White Express between Midway and Roller Cattrack, is labelled Mahre Run on the May 2026 map in the same place, still black; OpenStreetMap still calls it Chair Run. Waterfall (black), Cascade Cat Track (blue) and Roller Cattrack (black) are labelled on both maps. Chair 4 of the 2023-24 map is The Birds. The named tree areas in OpenStreetMap (Berserker, Rock Slide, Rock Slide Chute, Rock Slide Cliff, Three Creeks, Enchanted Forest, Star Wars, Donut, Disneyland, Bermuda Triangle, Tree Farm) and the West Ridge lines are not labelled on either resort map; the 2023-24 map drew the West Ridge as dashed off-piste skiing inside the boundary, the May 2026 map shows only the dashed West Ridge Access to a backcountry gate. They stay marked as not listed by the resort; a hide needs a second source"
+ "runs_note": "The 2023-24 map's black Chair Run, beside Great White Express between Midway and Roller Cattrack, is labelled Mahre Run on the May 2026 map in the same place, still black; OpenStreetMap still calls it Chair Run. Waterfall (black), Cascade Cat Track (blue) and Roller Cattrack (black) are labelled on both maps. Chair 4 of the 2023-24 map is The Birds. The named tree areas in OpenStreetMap (Berserker, Rock Slide, Rock Slide Chute, Rock Slide Cliff, Three Creeks, Enchanted Forest, Star Wars, Donut, Disneyland, Bermuda Triangle, Tree Farm) and the West Ridge lines are not labelled on either resort map; the 2023-24 map drew the West Ridge as dashed off-piste skiing inside the boundary, the May 2026 map shows only the dashed West Ridge Access to a backcountry gate. They stay marked as not listed by the resort; a hide needs a second source",
+ "way_ratings": {
+  "1373234385": 0
+ },
+ "unconfirmed": {
+  "1373234385": "up to 20.1 degrees over 60 m, a little steep for green; no resort rating tied to it"
+ }
 }

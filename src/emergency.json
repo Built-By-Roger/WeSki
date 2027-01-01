@@ -2589,7 +2589,12 @@
   },
   "greek-peak-mountain": {
    "country": "US",
-   "checked": "2026-12-13"
+   "phone": "844-972-8765",
+   "tel": "+18449728765",
+   "label": "Greek Peak Ski Patrol",
+   "source": "https://www.greekpeak.net/ski-patrol/",
+   "source_note": "The page's direct line, (844) 9-PATROL; the resort's trail map 2026-27 prints the same number.",
+   "checked": "2027-01-01"
   },
   "greenpia-onuma": {
    "country": "JP",
@@ -2677,7 +2682,13 @@
   },
   "gunstock-recreation": {
    "country": "US",
-   "checked": "2026-11-24"
+   "phone": "603-737-4300",
+   "tel": "+16037374300",
+   "label": "Gunstock Ski Patrol",
+   "hours": "During normal hours of operation",
+   "source": "https://www.gunstock.com/mountain-safety/",
+   "source_note": "The resort's trail map (2019) prints the same number.",
+   "checked": "2027-01-01"
   },
   "guzet-neige": {
    "country": "FR",

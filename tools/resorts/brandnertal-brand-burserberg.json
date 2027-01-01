@@ -51,6 +51,14 @@
   "Schedlerhoflift": "rule: not joined to the rest of the lifts on the map"
  },
  "split_ways": {
+  "30584477": [
+   [
+    9.7047372,
+    47.1083987
+   ],
+   "",
+   ""
+  ],
   "31693513": [
    [
     9.7200968,
@@ -68,5 +76,5 @@
    ""
   ]
  },
- "split_ways_note": "Ski route 9 ends where it meets blue 25 (resort maps 2025-26 and 2026-27, skimap.org 36856 and 49771); OpenStreetMap draws both as one line down to Parpfienz. Blue 23 from the Loischkopf leaves to the left just below the Loischkopfbahn's mid station, where red 22 begins (same map); OpenStreetMap draws the start of 22 as the tail of 23."
+ "split_ways_note": "Ski route 9 ends where it meets blue 25 (resort maps 2025-26 and 2026-27, skimap.org 36856 and 49771); OpenStreetMap draws both as one line down to Parpfienz. Blue 23 from the Loischkopf leaves to the left just below the Loischkopfbahn's mid station, where red 22 begins (same map); OpenStreetMap draws the start of 22 as the tail of 23. 30584477 (2027-01-01): its first 210 m are blue 8 from the Glattjochbahn; red 6b leaves it where 47460764 goes on."
 }

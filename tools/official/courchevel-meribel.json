@@ -206,6 +206,7 @@
   "Piste luge - Courchevel 1850 à Courchevel Village": "racing stadium, slalom zone or sledge run on the live list (2026-12-15), not a separate run to draw"
  },
  "way_ratings": {
+  "103060525": 0,
   "1435609118": 2,
   "73410837": 2,
   "201295566": 2,
@@ -218,7 +219,9 @@
   "329041293": 0,
   "267582584": 1,
   "976730681": 1,
-  "1437088432": 1
+  "1437088432": 1,
+  "199361314": 2,
+  "1463994308": 1
  },
  "way_ratings_note": "1435609118 (Chardonneret, 425 m, from Mauduit down to the foot of Saulire 2): the resort's piste map (plan-meribel.pdf, read 2026-12-24) ends blue Chardonneret at Mauduit and draws the link from there to the lift foot red; red wins as the harder. The live list also has a \"Chardonneret Rouge\", which could not be matched to this piece for certain; the red here rests on the piste map alone. The twelve ways of Stade de slalom, Biollay M, Vizelle - Creux, Bellecôte-Pralong, Belvedere-Granges, Plantrey and Petit Moriond (added 2026-12-25): each is on the list of les3vallees.com with the colour we already show (compared 2026-12-24, #832), so the note \"not on the resort's list\" goes off.",
  "confirm": {
@@ -366,7 +369,9 @@
  },
  "unconfirmed": {
   "1592814867": "not drawn on the resort's map, read 2026-12-24",
-  "108006192": "Stade Emile Allais: red on the 3 Vallées live list, drawn as a closed race stadium on the map; black is kept (one source for easier), read 2026-12-24"
+  "108006192": "Stade Emile Allais: red on the 3 Vallées live list, drawn as a closed race stadium on the map; black is kept (one source for easier), read 2026-12-24",
+  "199361314": "up to 25 degrees over 60 m, too steep for blue; no resort rating tied to it",
+  "1463994308": "up to 21.6 degrees over 60 m, a little steep for blue; no resort rating tied to it"
  },
  "second_reading": "2026-12-30 (#836), read again without our levels in view, then compared by script with this list and the live map: the Courchevel map (les3vallees.com/media/download/plan-courchevel.pdf), 87 names, all as we show them; its Renard is OpenStreetMap's Renards, green (the red Renard is at Méribel). The live page (les3vallees.com/fr/live/ouverture-des-pistes-et-remontees, read 2026-12-30) now also lists the Courchevel valley, 120 lines with a colour: every one whose name is on our map agrees, Ariondaz and Grandes Combes (blue) included, but Freeride Lab, red there and black here (the harder stays)"
 }

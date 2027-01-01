@@ -86,6 +86,7 @@
   "La Serra inferior": "la Serra"
  },
  "way_ratings": {
+  "269224750": 1,
   "152826454": 1,
   "1242377782": 1,
   "152826456": 1,
@@ -228,5 +229,8 @@
  "confirm_lifts": {
   "La Massana gondola": "the resort's Telecabina de la Massana, from La Massana village up to the Pal sector (status page and interactive map)",
   "els Orriols": "the resort's Telecabina Els Orriols, from Arinsal village up to the Arinsal sector (status page and interactive map)"
+ },
+ "unconfirmed": {
+  "269224750": "up to 20.2 degrees over 60 m, a little steep for blue; no resort rating tied to it"
  }
 }

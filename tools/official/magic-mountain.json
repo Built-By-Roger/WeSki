@@ -72,5 +72,30 @@
   "Black Summit Quad": "the map's Black Line Quad (fixed-grip quad, base to summit; it replaced the old Black Chair)",
   "Abracadabra Area Tow": "the map's Terrain Park Tow (handle tow in the Abracadabra area, where the snow report puts the terrain park; 600 ft on the report, 183 m on our map)",
   "Learn-to-Ski Lift": "the map's Learning Center conveyor (100 ft on the report)"
- }
+ },
+ "way_ratings": {
+  "20231029074": 2,
+  "231025596": 2
+ },
+ "way_ratings_note": "Magic Mountain's 2026 trail map (www.magicmtn.com): below the fork with Slide of Hans, Upper Wizard has a black diamond; the top of Trick has a black diamond too. The rest of both keeps the blue-black sign, as the snow report has them",
+ "changes": [
+  {
+   "run": "Upper Wizard",
+   "way": "20231029074",
+   "from": 1,
+   "to": 2,
+   "source": "Magic Mountain's 2026 trail map (www.magicmtn.com): black from the fork with Slide of Hans down (212 m)",
+   "date": "2027-01-01",
+   "method": "map"
+  },
+  {
+   "run": "Trick",
+   "way": "231025596",
+   "from": 1,
+   "to": 2,
+   "source": "Magic Mountain's 2026 trail map (www.magicmtn.com): black in its first 177 m",
+   "date": "2027-01-01",
+   "method": "map"
+  }
+ ]
 }

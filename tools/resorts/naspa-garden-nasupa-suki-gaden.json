@@ -37,5 +37,9 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "way_names": {
+  "504418451": "Cコース",
+  "504418450": "Dコース"
  }
 }

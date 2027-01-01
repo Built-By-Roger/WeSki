@@ -151,5 +151,8 @@
    "aerialway:duration": "1.5"
   }
  },
- "way_tags_note": "2026-12-25: average ride times from the resort's lift table, www.sugarbowl.com/stats."
+ "way_tags_note": "2026-12-25: average ride times from the resort's lift table, www.sugarbowl.com/stats.",
+ "drop_ways": {
+  "1474532200": "Chute 2.5: on neither the resort's 2026-27 trail map nor its conditions page's list of runs (sugarbowl.com/trailmaps and /conditions, read 2026-12-24, the map by two readers); the map shows no run between Hellman's Chute and Crowley's Fingers"
+ }
 }

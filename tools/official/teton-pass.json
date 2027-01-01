@@ -1,14 +1,53 @@
 {
- "source": "the resort's own site www.skitetonmt.com/ was tried on 2026-12-24 and could not be used: the map or list lies on a host, folder or viewer closed to us",
- "fetched": "2026-12-24",
- "partial": "only the runs named here, shown as a guess because our terrain is too steep for their colour. Replace this file when the resort's own list is read",
- "runs": {},
- "way_ratings": {
-  "1213982827": 0
+ "source": "Teton Pass trail map 2026 on the resort's own site (www.skitetonmt.com/mountain, picture trail-map-2026b), read from enlarged crops on 2027-01-01 by two readers, the second without knowing our levels: all agree",
+ "fetched": "2027-01-01",
+ "runs": {
+  "1910": 2,
+  "Ambush": 1,
+  "Buck's Pass": 1,
+  "Buffalo Jump": 2,
+  "Bulldog": 1,
+  "Cherokee": 2,
+  "Crazy Horse": 1,
+  "Cree": 1,
+  "Devil's Drop": 1,
+  "Easiest Way Down": 0,
+  "Emma's": 2,
+  "Fat Belly Burn": 2,
+  "Firewater": 2,
+  "Fool Creek": 2,
+  "Gros Ventre": 1,
+  "Heep Steep": 2,
+  "Hidden Luck Trail": 2,
+  "Hourglass": 1,
+  "Joe's Folly": 1,
+  "Lazy Moose": 1,
+  "Lost Scout Loop": 0,
+  "Lower Big Bear": 2,
+  "Many Falls": 2,
+  "North Gully": 2,
+  "North Gully Escape": 2,
+  "North Star Trail": 1,
+  "Orloff": 2,
+  "Papoose": 0,
+  "Plenty Coups": 1,
+  "Slim Jim": 2,
+  "South Star Trail": 2,
+  "Sundance": 1,
+  "Thunderbird": 0,
+  "Travois Trail": 0,
+  "Upper Big Bear": 2,
+  "War Path": 1,
+  "Whoop Up": 1,
+  "Widow Maker": 2
  },
- "way_ratings_note": "2026-12-24, our terrain only: tools/bulk/hand-check-priority.md",
+ "runs_note": "Green circle, blue square, one black diamond; the map has no double black. It prints: \"This system is specific to Teton Pass Ski Area and does not reflect the same degree of difficulty as similarly rated trails at other areas.\"",
+ "left_untraced": [
+  "Tomahawk (black on the 2026 map, between Crazy Horse and Sundance): no line in our data"
+ ],
+ "open_note": "The map says \"No-Name Lift, not operating\" (lift 257010002) and the page counts two lifts (Big Bear Chair, conveyor). Eleven runs start beyond that lift. Travois Trail is green on the map but 21.1 degrees over 30 m on our terrain. The map draws a circle part way up Big Bear Chair without words.",
  "unconfirmed": {
-  "1213982827": "steep for its colour (21.1 degrees over 30 m on our terrain); the resort's own site could not be used"
+  "1213982827": "green on the resort's 2026 map, but steep for it (21.1 degrees over 30 m on our terrain)"
  },
  "changes": []
 }

@@ -116,5 +116,11 @@
    }
   }
  ],
- "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste panorama (www.reiteralm.at, read 2026-12-26); every other level is the same. Open: Reiteralm I (38537124) is two-way on ours; the pages read do not say that people ride down. The map prints the number of the piste rescue, see src/emergency.json"
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste panorama (www.reiteralm.at, read 2026-12-26); every other level is the same. Open: Reiteralm I (38537124) is two-way on ours; the pages read do not say that people ride down. The map prints the number of the piste rescue, see src/emergency.json",
+ "way_ratings": {
+  "24271038": 1
+ },
+ "unconfirmed": {
+  "24271038": "up to 21.1 degrees over 60 m, a little steep for blue; no resort rating tied to it"
+ }
 }

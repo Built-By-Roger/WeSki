@@ -98,5 +98,23 @@
  "lifts_source": "the resort's snow report (lift list, 2026-12-22) and the 2025 trail map",
  "lifts_explained": {
   "Rug Rat": "the snow report's Rug Rat lift; on our map as OpenStreetMap's Magic carpet (28 m) beside the Youth Center"
- }
+ },
+ "way_ratings": {
+  "331312361": 1
+ },
+ "way_ratings_note": "Hollywood: terrain park without a level on the 2025 trail map; it ends on blue Broadway and is as steep, so the guess is blue, not green",
+ "unconfirmed": {
+  "331312361": "terrain park without a level on the 2025 trail map; it ends on blue Broadway and is as steep, so the guess is blue, not green"
+ },
+ "changes": [
+  {
+   "run": "Hollywood",
+   "way": "331312361",
+   "from": 0,
+   "to": 1,
+   "source": "Red River's 2025 trail map: terrain park without a level on the 2025 trail map; it ends on blue Broadway and is as steep, so the guess is blue, not green (a guess, marked as one)",
+   "date": "2027-01-01",
+   "method": "map"
+  }
+ ]
 }

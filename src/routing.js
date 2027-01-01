@@ -16,6 +16,13 @@ export const SNAP_MAX = 250;        // further than this from every trail/lift/w
 export const WALK_MAX = 1000;       // directions walk off the trails this far, to a building, a pin or a friend
 const OFF_SLACK = 20;               // closer than this to a trail is GPS error, not a walk
 const WALK_CLIMB = 6;               // seconds per metre climbed on foot
+// The straight walk between a place off the runs and the runs crosses ground nobody has checked. It counts as steep when
+// STEEP_MIN metres or more of it lie on ground of STEEP_DEG or more (about where avalanche ground begins).
+const STEEP_DEG = 30, STEEP_MIN = 20;
+const BESIDE = [0, 12, -12, 24, -24];   // metres to the sides of a walk where the ground is looked at (each over 24 m)
+const STEEP_EXTRA = 300;            // a gentler walk may be this many metres longer than the shortest one
+const STEEP_TIME = 600;             // and the whole way there this many seconds longer
+const STEEP_SLACK = 8;
 const WALK_COST = 2;                // a walk in ski boots counts double, so the route keeps to the trails where it can
 
 // Lifts a skier cannot use as the map draws them (#662). A tubing, sledding or summer toboggan lift is never ridden:
@@ -25,13 +32,15 @@ const WALK_COST = 2;                // a walk in ski boots counts double, so the
 // "Tube" alone is not enough: Snowbird's Thunder Tube is a carpet skiers ride through a tunnel. A lift whose name also
 // says it is for skiing, for beginners or a connection ("Ski und Rodelteppich", Jasná's "Connecting and Sledding Lift")
 // is shared, and stays.
-export const NOT_FOR_SKIERS = /tubing|\btubes?\s+(tow|lift|carpet|park|hill|conveyor|run|ride)\b|sled|snow ?coaster|luge|(\b|sommer)rodel|toboggan/i;
-const ALSO_SKIERS = /ski|connect|beginner|verbindung|anfänger|übungs/i;
+export const NOT_FOR_SKIERS = /tubing|snow ?tube|\btubes?\s+(tow|town|time|express|lifts?|carpet|park|hill|conveyor|run|ride)\b|sled|snow ?coaster|luge|(\b|sommer)rodel|toboggan|slittin|t[ée]l[ée]bob|тюбинг/i;
+export const ALSO_SKIERS = /ski|connect|beginner|verbindung|anfänger|übungs|lava tube/i;
 const SURFACE_KINDS = new Set(['carpet', 'surface']);
 const DRAG_DOWN_GRADE = 0.1;
 const LEVEL_RISE = 25, LEVEL_GRADE = 0.05;   // a two-way chairlift below both is a link (Park City's Flatiron), not a ride down
 // a way inside the limit takes the "way on" warning away only when it asks for no more than this (metres)
 const EASY_CLIMB = 10, EASY_WALK = 100;
+export const WAY_ON_MIN = 10;       // metres above the limit on the way on: less is where two lines meet, not a run to ski
+export const overMetres = (r) => r?.over?.reduce((n, s) => n + s.dist, 0) || 0;
 export function notForSkiers(L) {
   return !!L && SURFACE_KINDS.has(L.kind) && NOT_FOR_SKIERS.test(L.name || '') && !ALSO_SKIERS.test(L.name || '');
 }
@@ -238,6 +247,28 @@ export class Router {
     return on;
   }
 
+  /** What a walk says beyond its length: beside, the metres of it with ground of STEEP_DEG or more under it or close to its
+   *  sides (sure: STEEP_MIN or more of them on a straight link, where no building or road cut deceives), and for a marked hike (graph edge: hike) rise and drop, the metres it climbs and descends along its line. */
+  _walkFacts(pts, bits, hike) {
+    if (!this.geo) return {};
+    const g = this.geo, lim = Math.tan((STEEP_DEG * Math.PI) / 180) * 24, line = [], ends = [];   // ends: as in _steepOn()
+    for (const b of bits) { line.push(...pts.slice(b.i0 + (line.length ? 2 : 0), b.i1)); ends.push(lineLength(line)); }
+    const total = lineLength(line), n = Math.max(1, Math.ceil(total / JOIN_STEP));
+    let beside = 0, made = 0;
+    for (let i = 0; i < n; i++) {
+      const [ax, ay] = pointAlong(line, (i * total) / n), [bx, by] = pointAlong(line, ((i + 1) * total) / n), d = Math.hypot(bx - ax, by - ay) || 1;
+      if (!BESIDE.some((o) => {
+        const x = (ax + bx) / 2 - ((by - ay) / d) * o, y = (ay + by) / 2 + ((bx - ax) / d) * o;
+        return Math.hypot(g.elev(x + 12, y) - g.elev(x - 12, y), g.elev(x, y + 12) - g.elev(x, y - 12)) >= lim;
+      })) continue;
+      beside += total / n;
+      const mid = ((i + 0.5) * total) / n;
+      if (bits[ends.findIndex((x) => x >= mid - 1e-6)].made) made += total / n;
+    }
+    const p = hike && this._joinProfile({ pts: line });
+    return { ...(hike ? { rise: p?.up ?? 0, drop: p?.down ?? 0 } : {}), ...(beside >= STEEP_MIN ? { beside, ...(made >= STEEP_MIN ? { sure: true } : {}) } : {}) };
+  }
+
   /** A run's steepest 30 m in degrees, measured like a join's (memoised). */
   _runPitch(r) {
     this._pitch ??= new Map();
@@ -325,6 +356,7 @@ export class Router {
     // runs not on the resort's own map (often ungroomed, unpatrolled) only when the skier asks for them
     if (e.k === 'p' && !opts.unofficial && this.resort.trails[e.r]?.unof) return 'unofficial';
     if (opts.within && this.over(e, opts)) return 'above the limit';   // only wayOn() asks for this
+    if (opts.noHike && e.hike) return 'a hike';   // and for this: the way on without hiking back
     return null;
   }
 
@@ -362,6 +394,11 @@ export class Router {
   chairDown(e) {
     const rise = Math.abs(this.nodes[e.b][2] - this.nodes[e.a][2]);
     return this.resort.lifts[e.r].kind === 'chair' && (rise >= LEVEL_RISE || rise > LEVEL_GRADE * e.len);
+  }
+
+  /** Is this lift edge, taken this way, a ride down a chairlift? Also a ride down to the middle station (e.off, drawn from the top). */
+  ridesDown(e, rev) {
+    return this.chairDown(e) && (rev || (!!e.off && this.nodes[e.b][2] < this.nodes[e.a][2]));
   }
 
   /** Is this edge a trail harder than the skier's chosen maximum? */
@@ -489,7 +526,7 @@ export class Router {
    * reason: 'from_off_network' | 'to_off_network' | 'no_route' | 'no_route_closures'
    */
   route(from, to, opts = {}) {
-    const res = this._onSnow(from, to, opts, this._withinClimb(from, to, opts));
+    const res = this._gentler(from, to, opts, this._onSnow(from, to, opts, this._withinClimb(from, to, opts)));
     if (res.reason !== 'no_route') return res;
     // Would it work if nothing were closed? Then say the closures are the reason.
     const free = this._withinClimb(from, to, { ...opts, closed: new Set() });
@@ -511,18 +548,139 @@ export class Router {
   }
 
   /**
+   * When the straight walk at the start or the end crosses steep ground: the same directions with a gentle place to join or
+   * leave the runs, if there is one that is worth it (_worthIt). Otherwise the route as it is.
+   */
+  _gentler(from, to, opts, res) {
+    const w = res.steepWalk;
+    if (!w) return res;
+    let best = res;
+    // Both ends off the runs and closer to each other than by way of the runs (half way over to a pin): straight there.
+    // STEEP_SLACK: the same ground sampled at other points gives a few metres more or less.
+    const first = res.steps[0], last = res.steps[res.steps.length - 1];
+    if (first !== last && first.kind === 'offwalk' && last.kind === 'offwalk' && Math.hypot(to.x - from.x, to.y - from.y) <= first.dist + last.dist) {
+      const r = this._describe([{ hop: this._walkOff(to, from, false) }], opts);
+      if (this._worthIt(r, res, opts)) { if (!r.steepWalk) return r; best = r; }
+      else if (this._noWorse(r, res, opts) && (r.steepWalk?.steep || 0) <= w.steep + STEEP_SLACK && r.time <= res.time) best = r;
+    }
+    // Places within the limit first; those above it only help when the route is above it anyway.
+    for (const above of res.over.length ? [false, true] : [false]) {
+      const easier = (p) => { const snaps = this._gentleSnaps(p, opts, above); return snaps.length ? { ...p, snaps } : null; };
+      const f = w.start ? easier(from) : null, g = w.end ? easier(to) : null;
+      for (const [a, b] of f && g ? [[f, g], [null, g], [f, null]] : f || g ? [[f, g]] : []) {
+        const r = this._withinClimb(a || from, b || to, opts);
+        if (this._worthIt(r, best, opts)) return r;
+      }
+    }
+    return best;
+  }
+
+  /**
+   * Is a route with a gentler walk worth taking instead of `res`? Only for clearly fewer steep metres, never for more than
+   * STEEP_TIME extra or for anything _noWorse rules out.
+   */
+  _worthIt(r, res, opts) {
+    if (!r.ok || (r.steepWalk?.steep || 0) > res.steepWalk.steep - STEEP_SLACK) return false;
+    return r.time <= res.time + STEEP_TIME && this._noWorse(r, res, opts);
+  }
+
+  /**
+   * Never a harder run, more metres above the limit at any level, a ride down a lift more, a climb (walks off the runs
+   * included) that the uphill setting does not allow, or a walk across a closed or harder run that `res` does not walk across.
+   */
+  _noWorse(r, res, opts) {
+    if (r.over.length && !res.over.length) return false;
+    const above = (x, lvl) => x.over.reduce((n, s) => n + (s.lvl >= lvl ? s.dist : 0), 0);
+    if (r.over.some((s) => above(r, s.lvl) > above(res, s.lvl) + 1)) return false;
+    const cap = (TOLERANCE[opts.tol] || TOLERANCE.normal).cap;
+    if (r.climb > Math.max(cap, res.climb) || climbed(r) > climbed(res) + cap) return false;
+    if (r.steps.filter((s) => s.down).length > res.steps.filter((s) => s.down).length) return false;
+    const crossed = this._crossed(res, opts);
+    return [...this._crossed(r, opts)].every((t) => crossed.has(t));
+  }
+
+  /** The closed runs and the runs above the limit whose line the walks off the runs of a route cross (not the run such a walk starts from). */
+  _crossed(r, opts) {
+    const out = new Set(), hard = this.edges.filter((e) => e.k === 'p' && (this.over(e, opts) || opts.closed?.has('t' + e.r)));
+    for (const { kind, start: [ax, ay], end: [bx, by] } of r.steps) {
+      const len = Math.hypot(bx - ax, by - ay);
+      if (kind !== 'offwalk' || len < 5) continue;
+      const ux = (bx - ax) / len, uy = (by - ay) / len;
+      for (const e of hard) for (let i = 0; i + 3 < e.pts.length; i += 2) {
+        const px = e.pts[i] - ax, py = e.pts[i + 1] - ay, qx = e.pts[i + 2] - ax, qy = e.pts[i + 3] - ay;
+        const p = ux * py - uy * px, q = ux * qy - uy * qx;   // how far each end of the piece is beside the walk
+        if (p * q > 0 || p === q) continue;
+        const at = ux * px + uy * py + ((ux * (qx - px) + uy * (qy - py)) * p) / (p - q);
+        if (at > 2 && at < len - 2) { out.add(e.r); break; }
+      }
+    }
+    return out;
+  }
+
+  /** Metres of a straight line on ground of STEEP_DEG or more (the slope over 24 m, every 4 m), 0 when under STEEP_MIN. */
+  _steep(x0, y0, x1, y1) {
+    if (!this.geo) return 0;
+    const g = this.geo, len = Math.hypot(x1 - x0, y1 - y0), n = Math.max(1, Math.ceil(len / 4)), lim = Math.tan((STEEP_DEG * Math.PI) / 180) * 24;
+    let m = 0;
+    for (let i = 0; i < n; i++) {
+      const x = x0 + ((x1 - x0) * (i + 0.5)) / n, y = y0 + ((y1 - y0) * (i + 0.5)) / n;
+      if (Math.hypot(g.elev(x + 12, y) - g.elev(x - 12, y), g.elev(x, y + 12) - g.elev(x, y - 12)) >= lim) m += len / n;
+    }
+    return m >= STEEP_MIN ? m : 0;
+  }
+
+  /**
+   * Places from which the straight walk to a place is not steep, nearest first: on the walkways and on the open runs within
+   * the skier's limit, or (above) on open runs above it.
+   */
+  _gentleSnaps(place, opts, above) {
+    const all = [], box = this._boxes(), { x, y } = place;
+    let near = Infinity, far = WALK_MAX;   // nothing further away than this can be chosen: its box is enough to tell
+    this.edges.forEach((e, i) => {
+      if (e.k !== 'p' && e.k !== 'w') return;
+      if (Math.hypot(Math.max(box[4 * i] - x, 0, x - box[4 * i + 1]), Math.max(box[4 * i + 2] - y, 0, y - box[4 * i + 3])) > far + 1e-3) return;
+      const n = nearestOnLine(e.pts, x, y);
+      near = Math.min(near, n.d); far = Math.min(far, near + STEEP_EXTRA);
+      if (n.d > WALK_MAX || this.blocked(e, opts) || (e.k === 'p' && this.level(e.r) > (opts.maxDiff ?? 3)) !== above) return;
+      all.push({ e: i, d: n.d, along: (n.along * e.len) / (lineLength(e.pts) || 1), x: n.x, y: n.y, walk: true });
+    });
+    all.sort((a, b) => a.d - b.d);
+    const out = [];
+    for (const s of all) {
+      if (s.d > near + STEEP_EXTRA || out.length >= 40) break;
+      if (!this._steep(place.x, place.y, s.x, s.y)) out.push(s);
+    }
+    return out;
+  }
+
+  /**
    * The easiest way on from a place (a destination) to a lift the skier can ride, with the same limit, closures and
    * uphill setting as a route (#665). Returns the route there ({ok, over, steps, ...} as route() gives), or null when
    * the place is off the network or no lift can be reached. over is empty when the way on stays within the limit.
+   * Riding a chairlift down may not be allowed, so it is not an easy way on: when it is the only one within the limit,
+   * ride names that chairlift, and other is the way above the limit, if there is one, for when the staff refuse.
    */
   wayOn(place, opts = {}) {
+    const w = this._wayOnSnow(place, opts), far = overMetres(w) >= WAY_ON_MIN;
+    if (w && !w.chairTop && !far) return w;
+    const down = this._withinClimb(place, { anyLift: true }, { ...opts, within: true, rideDown: true });
+    const ride = down.ok && overMetres(down) < WAY_ON_MIN && down.climb <= (TOLERANCE[opts.tol] || TOLERANCE.normal).cap && down.steps.find((s) => s.ask)?.name;
+    return ride ? { ...down, ride, ...(far && { other: w }) } : w;
+  }
+
+  /** wayOn() without riding a chairlift down. chairTop: it only leads to the top of a chairlift. */
+  _wayOnSnow(place, opts) {
     const r = this._withinClimb(place, { anyLift: true }, opts);
     if (!r.ok) {
       // only the top of a chairlift is left: still no easy way on, but the runs to it must not go unsaid
       const top = this._withinClimb(place, { anyLift: true, chairTops: true }, opts);
-      return top.ok ? top : null;
+      return top.ok ? { ...top, chairTop: true } : null;
     }
-    if (!r.over.length) return r;
+    if (!r.over.length) {
+      // hiking back the way one came is no easy way on: the runs up there are what the hike is for, so their level is told
+      const ski = r.steps.some((s) => s.hike) && this._withinClimb(place, { anyLift: true }, { ...opts, noHike: true });
+      return ski && ski.ok && overMetres(ski) >= WAY_ON_MIN ? ski : r;
+    }
     // the quickest way can take a short harder run where a long easy one goes round: ask once more for that one
     const easy = this._withinClimb(place, { anyLift: true }, { ...opts, within: true });
     const walk = easy.ok ? easy.steps.reduce((n, s) => n + (s.kind === 'walk' || s.kind === 'offwalk' ? s.dist : 0), 0) : 0;
@@ -555,8 +713,8 @@ export class Router {
 
   /** The straight hop between where someone actually stands and a nearby trail (free for the nearest one: that is GPS error). */
   _hop(place, s, first, toTrail, T) {
-    if (first && s.d > OFF_SLACK) return this._walkOff(place, s, toTrail);
-    if (first || !this.geo) return first ? { t: 0, c: 0, up: 0, band: -1, pts: null } : null;
+    if ((first || s.walk) && s.d > OFF_SLACK) return this._walkOff(place, s, toTrail);
+    if (first || s.walk || !this.geo) return first ? { t: 0, c: 0, up: 0, band: -1, pts: null } : null;
     const prof = toTrail ? this._profile(place.x, place.y, s.x, s.y) : this._profile(s.x, s.y, place.x, place.y);
     const m = this._crossEffort(prof, false, T);
     return m && { ...m, len: prof.len, pts: toTrail ? [place.x, place.y, s.x, s.y] : [s.x, s.y, place.x, place.y] };
@@ -568,7 +726,7 @@ export class Router {
     const za = this.geo ? this.geo.elev(place.x, place.y) : 0, zb = this.geo ? this.geo.elev(s.x, s.y) : 0;
     const up = Math.max(0, toTrail ? zb - za : za - zb);
     const t = len / WALK_SPEED + up * WALK_CLIMB;
-    return { t, c: t * WALK_COST, up: 0, climbOnFoot: up, band: -1, len, walk: true,
+    return { t, c: t * WALK_COST, up: 0, climbOnFoot: up, band: -1, len, walk: true, steep: this._steep(place.x, place.y, s.x, s.y),
       pts: toTrail ? [place.x, place.y, s.x, s.y] : [s.x, s.y, place.x, place.y] };
   }
 
@@ -620,7 +778,9 @@ export class Router {
     const move = (k) => {   // k: 2 * edge, + 1 backwards. The answer is good until the next call
       const ei = k >> 1, e = this.edges[ei];
       if (!shut[ei]) shut[ei] = this.blocked(e, opts) ? 2 : 1;
-      if (shut[ei] === 2 || (to.anyLift && e.k === 'l')) return null;   // the way on ends at the first lift
+      if (shut[ei] === 2) return null;
+      // the way on ends at the first lift (rideDown: unless that is a chairlift ridden down)
+      if (to.anyLift && e.k === 'l' && !(opts.rideDown && this.ridesDown(e, !!(k & 1)))) return null;
       go.c = kept.c[k]; go.up = kept.up[k];
       if (Number.isNaN(go.c)) {
         const m = this.leg(e, !!(k & 1), e.len, opts);
@@ -633,6 +793,7 @@ export class Router {
     const ride = from.lift != null ? this.edges.findIndex((e) => e.k === 'l' && e.r === from.lift) : -1;
     const beside = (p) => {
       const known = opts.known.snaps;
+      if (p.snaps) return p.snaps;   // chosen by _gentler()
       if (!known.has(p)) known.set(p, this._snaps(p.x, p.y, NEAR_START, WALK_MAX));
       return known.get(p);
     };
@@ -771,13 +932,13 @@ export class Router {
     const onFoot = (seg, made) => { walk.push(seg.slice()); (steps[steps.length - 1].bits ??= []).push({ i0: at, i1: pts.length, made }); };
     const push = (kind, name, ref, d, len, m, seg, level, apart = false) => {
       const last = steps[steps.length - 1], end = [seg[seg.length - 2], seg[seg.length - 1]], lvl = level ?? (d < 0 ? -1 : this.level(ref));
-      if (last && !apart && !last.off && last.kind === kind && last.name === name && last.d === d && last.lvl === lvl) { last.dist += len; last.time += m.t; last.climb += m.up; last.grade = Math.max(last.grade, m.band); last.end = end; }
-      else steps.push({ kind, ref, name, d, lvl, dist: len, time: m.t, climb: m.up, grade: m.band, start: [seg[0], seg[1]], end, i0: at });
+      if (last && !apart && !last.off && last.kind === kind && last.name === name && last.d === d && last.lvl === lvl) { last.dist += len; last.time += m.t; last.climb += m.up; last.grade = Math.max(last.grade, m.band); last.end = end; if (m.steep) last.steep = (last.steep || 0) + m.steep; }
+      else steps.push({ kind, ref, name, d, lvl, dist: len, time: m.t, climb: m.up, grade: m.band, start: [seg[0], seg[1]], end, i0: at, ...(m.steep ? { steep: m.steep } : {}) });
     };
     for (const part of parts) {
       if (part.hop) {
         const h = part.hop;
-        at = Math.max(0, pts.length - 2); add(h.pts); dist += h.len; time += h.t; climb += h.up;
+        at = Math.max(0, pts.length - 2); add(h.pts); dist += h.len; time += h.t; climb += h.up; vertUp += h.climbOnFoot ?? h.up;
         if (h.walk) { walk.push(h.pts.slice()); push('offwalk', null, -1, -1, h.len, { ...h, up: h.climbOnFoot }, h.pts); }
         else push('cross', null, -1, -1, h.len, h, h.pts);
         continue;
@@ -791,13 +952,13 @@ export class Router {
       if (seg.length < 4) continue;
       const len = Math.abs(a1 - a0);
       const za = this._z(e, a0), zb = this._z(e, a1);
-      if (zb < za) vertDown += za - zb; else vertUp += zb - za;
+      vertDown += Math.max(0, za - zb);
       at = Math.max(0, pts.length - 2);
       add(seg);
       dist += len;
       let m = this.leg(e, rev, len, opts, true) || { t: len / LINK_SPEED, up: 0, band: -1 };
       if (riding) m = { ...m, t: m.t - this.waitOf(e.r, opts) };   // already on it: no queue
-      time += m.t; climb += m.up;
+      time += m.t; climb += m.up; vertUp += Math.max(0, zb - za, m.up);   // never less than what is climbed on foot
       const last = steps[steps.length - 1], link = e.k === 'x' && e.jp ? this.joinLevelOf(e, rev, true) : -1;
       if (e.k === 'v') push('cross', null, -1, -1, len, m, seg);
       else if (e.k === 'p' && rev) push('up', this.resort.trails[e.r].name || 'the trail', e.r, this.resort.trails[e.r].d, len, m, seg);
@@ -813,12 +974,19 @@ export class Router {
         const st = steps[steps.length - 1], w = opts.waits?.[e.r];
         if (e.off) st.off = true;   // get off partway, at the middle station
         if (rev && this.descends(e)) st.down = true;   // ridden down the mountain
+        if (this.ridesDown(e, rev) && !riding) st.ask = true;   // a chairlift down: ask the staff first (not when already on it)
         // the usual queue here at this hour (seconds), when known and not already riding; and whether the group must split
         if (Number.isFinite(w) && !riding) st.wait = w;
         if (st.wait != null && opts.live?.[e.r]) st.live = opts.live[e.r];   // reported by this many skiers in the last half hour
         if (opts.group > 1 && this.resort.lifts[e.r].seats > 0) { st.seats = this.resort.lifts[e.r].seats; st.split = this.splits(e.r, opts); }
       }
-      else { push('walk', null, -1, -1, len, m, seg); onFoot(seg, e.pts.length === 4); }   // two points: a straight link, not a mapped path
+      else {
+        push('walk', null, -1, -1, len, m, seg, undefined, last?.kind === 'walk' && !!last.hike !== !!e.hike);   // a hike is its own step
+        onFoot(seg, e.pts.length === 4);   // two points: a straight link, not a mapped path
+        const st = steps[steps.length - 1];
+        if (e.hike) st.hike = true;
+        if (e.gate) st.gate = true;
+      }
       if (link > max) { const st = steps[steps.length - 1]; st.named = Math.max(st.named ?? -1, this.joinLevelOf(e, rev)); }   // for overNames()
     }
     // Fold tiny leftover fragments into their neighbours so the list reads cleanly.
@@ -826,7 +994,8 @@ export class Router {
     const list = tidy.length ? tidy : steps;
     list.forEach((s, i) => {
       s.over = s.lvl > max && s.dist >= TOUCH;
-      if (s.bits) { const on = this._steepOn(pts, s.bits, max); if (on) s.steepOn = on; delete s.bits; }
+      if (s.bits) { const on = this._steepOn(pts, s.bits, max); if (on) s.steepOn = on; Object.assign(s, this._walkFacts(pts, s.bits, s.hike)); delete s.bits; }
+      if (s.rise > s.climb) vertUp += s.rise - s.climb;   // a hike's ups and downs: its climb is told along its line
       // a cut-across is described by the trail (or lift) it brings you to
       if (s.kind === 'cross') s.to = list.slice(i + 1).find((n) => n.name)?.name || null;
       // a walk off the trails at the start leads to the first trail or lift; at the end it leads to the destination
@@ -834,7 +1003,10 @@ export class Router {
       s.turn = i ? turnAt(pts, s.i0) : 0;   // degrees, + = right, - = left
     });
     const over = list.filter((s) => s.over);
-    return { ok: true, time, dist, pts, walk, steps: list, vertDown, vertUp, climb, over, overNow: !!list[0]?.over };
+    // straight walks over steep ground: at the start, at the end, and how many metres of them are steep
+    const st = list.filter((s) => s.steep);
+    const steepWalk = st.length ? { only: list.length === 1, start: list.length > 1 && !!list[0].steep, end: !!list[list.length - 1].steep, dist: st.reduce((n, s) => n + s.dist, 0), steep: st.reduce((n, s) => n + s.steep, 0) } : null;
+    return { ok: true, time, dist, pts, walk, steps: list, vertDown, vertUp, climb, over, overNow: !!list[0]?.over, steepWalk };
   }
 
   _z(e, along) {
@@ -842,6 +1014,9 @@ export class Router {
     return za + (zb - za) * (e.len ? along / e.len : 0);
   }
 }
+
+/** Metres climbed under your own power, walks off the runs included. */
+const climbed = (r) => r.steps.reduce((n, s) => n + (s.climb || 0), 0);
 
 /** Change of heading (degrees, + = right) where a route line passes index i: ~30 m in, ~40 m out. */
 function turnAt(pts, i) {

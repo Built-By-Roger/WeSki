@@ -31,5 +31,12 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
+ },
+ "drop_ways": {
+  "141914145": "1600' Double Chair 2: not on the resort's lift status (Chair 1 and Conveyor Lift only, saskadenasix.com/winter/conditions) and not on its trail map 2025-26, which draws and counts 1 quad chair and 1 covered conveyor; both read 2026-12-24",
+  "255800296": "Beginners' J-Bar: not on the resort's lift status (Chair 1 and Conveyor Lift only, saskadenasix.com/winter/conditions) and not on its trail map 2025-26, which draws and counts 1 quad chair and 1 covered conveyor; both read 2026-12-24"
+ },
+ "way_names": {
+  "467206122": "Showoff"
  }
 }

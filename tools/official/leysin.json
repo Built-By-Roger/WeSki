@@ -5,6 +5,10 @@
  "partial": "only the practice slope in way_ratings is rated from here; the other runs were compared by place, read once, and match the live map except where noted (runs_note, unconfirmed)",
  "runs": {},
  "way_ratings": {
+  "48740061": 1,
+  "48740066": 1,
+  "98297860": 1,
+  "48740101": 2,
   "404548826": 1,
   "48740079": 2
  },

@@ -63,6 +63,8 @@
  "two_way_lifts": [
   "Village"
  ],
+ "split_ways": {"48572334": [[-116.215352, 50.427915], "Lower Canadian Way", "Schober's Dream"], "20048572334": [[-116.224453, 50.429166], "Schober's Dream", "Schober's Dream"]},
+ "split_ways_note": "Two cuts in one line (the second cuts what the first left over, so keep the order). The first 49 m from the foot of the Summit Quad are Lower Canadian Way, blue. Schober's Dream is black from there to the top of Alive Glades and blue below, down to Village Way. The resort's What's Open map of 2026-12-21 (panoramaresort.com) draws it so, a second AI reader with only the picture agrees, and the daily snow report of 2027-01-01 has Schober's Dream - Upper black, Schober's Dream - Lower and both parts of Canadian Way blue. Levels in way_ratings",
  "way_names": {
   "774866292": "Sundog"
  },

@@ -84,6 +84,7 @@
   "TK de l'Aiguille": "the map's 'Aiguille' surface lift"
  },
  "way_ratings": {
+  "210631968": 1,
   "153259948": 1,
   "675669939": 3
  },
@@ -106,5 +107,8 @@
   "Lac": "printed blue on the resort's piste map; probably one of the map's unnamed blue pieces, not tied to a line yet (owner item)"
  },
  "left_untraced_note": "A short piece whose map line could not be told for certain from the print; it would not change colour.",
- "mur_du_teleski_note": "2026-12-26: 675669939 is the Mur du Téléski, by place on the 2026-27 map, two readings agree: no longer untraced"
+ "mur_du_teleski_note": "2026-12-26: 675669939 is the Mur du Téléski, by place on the 2026-27 map, two readings agree: no longer untraced",
+ "unconfirmed": {
+  "210631968": "up to 21.5 degrees over 60 m, a little steep for blue; no resort rating tied to it"
+ }
 }

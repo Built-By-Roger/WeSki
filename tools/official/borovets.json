@@ -42,6 +42,7 @@
   "2026-12-23: the resort's list also has Сухар (Suhar), beginner, and Фонфон (Fonfon) and Червено знаме (Cherveno zname), hard: our map has all three marked as not on the list. The next rebuild should drop that mark; Suhar stays blue until its line is checked."
  ],
  "way_ratings": {
+  "895939644": 2,
   "895951938": 1
  },
  "unconfirmed": {

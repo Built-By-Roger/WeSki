@@ -1,0 +1,34 @@
+{
+ "source": "the resort's own trail map (skeikampen.no, file of 2019, still the one on its maps page; the resort still counts 21 runs), read by eye twice, read 2026-12-24",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "32601900": 3,
+  "32601896": 3,
+  "32601863": 3,
+  "613408874": 2,
+  "32601879": 2,
+  "32642514": 2,
+  "32601890": 2,
+  "32601877": 2,
+  "32639172": 2,
+  "32601872": 2,
+  "32601856": 2,
+  "32601855": 1,
+  "32601869": 1,
+  "32601860": 1,
+  "32639177": 1,
+  "32601878": 1,
+  "32601882": 1,
+  "32601883": 1,
+  "32601881": 1
+ },
+ "way_ratings_note": "Unnamed in OpenStreetMap, placed on the map: 3 Skeibakken (32601896, 32601900) and 16 Vinkelbakken (32601863) black; 7 Zorroløypa (613408874, 32642514), 4 Petterbakken (32601879), 13 Knutbakken (32601890), 21 (32601877), 18 Snarvegen (32639172), 19 Galtenbakken (32601872, 32601856) red; 20 Leiteløypa (32601855), 17 Familieløype (32601869, 32601860), 14 Einarløypa (32639177), 11 Ågebakken (32601878) blue. Read again 2026-12-26 on a north-up plan by two readers: 2 Skogsløypa (32601882) from the top of Aidonheisen is blue; the map draws one blue link from 8 to 2, and it is not clear which of ours it is, so both (32601883, 32601881) are blue. East of Skeiheisen the map draws two lines from the same start, 9 Terrengpark black and 10 Terrengpark blue, and we have one (32601886, 32639206, 32639209); it touches the lift halfway like 9 and swings out above like 10, so it is not clear which it is. Its ground is as gentle as the resort's blue runs (steepest 100 m 14.3 degrees; the blue ones 6.5 to 15.5, the black ones 17.9 to 24.9), but 9 is a terrain park, whose level need not come from the slope. It stays blue, shown as a guess (decided 2026-12-26).",
+ "partial": "the red, blue and black runs that could be placed; the green ones agree",
+ "unconfirmed": {
+  "32601886": "one line where the resort's map draws two: 9 Terrengpark (black) and 10 (blue); as gentle as the blue runs, but 9 is a terrain park, so blue is a guess",
+  "32639206": "one line where the resort's map draws two: 9 Terrengpark (black) and 10 (blue); as gentle as the blue runs, but 9 is a terrain park, so blue is a guess",
+  "32639209": "one line where the resort's map draws two: 9 Terrengpark (black) and 10 (blue); as gentle as the blue runs, but 9 is a terrain park, so blue is a guess"
+ }
+}

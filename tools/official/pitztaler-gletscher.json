@@ -1,0 +1,29 @@
+{
+ "source": "the resort's own list of pistes and lifts (www.pitztaler-gletscher.at/pistenplan-und-liftstatus: number, name, difficulty word); the resort's panorama of 2023/24 was used to place the numbers, read 2026-12-24",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {
+  "Wisbi Run": 2
+ },
+ "way_ratings": {
+  "1417462875": 2,
+  "23511333": 3,
+  "1576713381": 3,
+  "23511337": 2,
+  "1434035962": 2,
+  "23511341": 2,
+  "1417462874": 2,
+  "23511332": 2,
+  "23511347": 2,
+  "513976555": 2,
+  "23511329": 1,
+  "23511344": 2,
+  "47422474": 2
+ },
+ "way_ratings_note": "Unnamed in OpenStreetMap: 23511333 is 26 Wildspitz and 1576713381 the top of 27 (black); 1434035962, 23511337 and 1417462874 are 28 Panorama, 23511341 is 29 Downhill, 23511332 and 513976555 are 36 Mittelberg, 23511347 is 33 Schweizer Weg (red); 23511329 is 20 Mittagskogel (blue). 23511344 is 23 Brunnenkogel Longline (red on the resort's panorama); 47422474 starts at the same place and is not drawn on it on its own: red until it is settled.",
+ "runs_note": "21 WISBI and 23 Brunnenkogel Longline are red on the resort's panorama of 2023/24 and easy on today's list on its lift-status page: the two disagree, so the harder one, red, is kept.",
+ "partial": "the numbered runs that could be placed on the panorama",
+ "unconfirmed": {
+  "47422474": "the resort's map does not draw this piece; the harder level of the runs beside it"
+ }
+}

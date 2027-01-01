@@ -2,12 +2,14 @@
 //   node tools/dev/fetch_allowed.mjs <https address> [file to save it in]     without a file it only answers yes or no
 // Read the site first with `node tools/dev/robots.mjs <host>`, in a command of its own. That shows the rules; this holds
 // us to them. (2026-12-27: two maps were read from folders that robots.txt closes, because only the page was compared.)
+// It looks the address up in our own notes before asking (site_notes.mjs; --note-read once you have read them).
 // It reads robots.txt of the site with and without "www", and the stricter one counts. It never follows a redirect: it
 // prints where the site sends us, and that address needs its own call. Exit code 0: allowed (and saved); 1: stop.
 import { execFileSync } from "node:child_process";
 import { rmSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { judge } from "./robots.mjs";
+import { held } from "./site_notes.mjs";
 
 const US = /^(\*|weski-build|claude.*|anthropic.*)$/i;
 const NO_AI = /ai-input\s*=\s*no\b/i;
@@ -35,16 +37,17 @@ function rules(text) {
 // %69mages and images are the same folder; an escape that is not text stays as it is.
 const plain = s => { try { return decodeURIComponent(s); } catch { return s; } };
 
-function matches(rule, path) {
+/** A closed folder stays closed when a link spells it with other capitals (/CMS/Servidor/ for /CMS/servidor/); Allow does not. */
+function matches(rule, path, allow) {
   const end = rule.endsWith("$"), body = plain(end ? rule.slice(0, -1) : rule);
   const re = body.split("*").map(p => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join(".*");
-  return new RegExp(`^${re}${end ? "$" : ""}`, "s").test(path);
+  return new RegExp(`^${re}${end ? "$" : ""}`, allow ? "s" : "si").test(path);
 }
 
 /** The Disallow line that closes this address for us, or null. In each group the longest line decides, Allow on a tie. */
 export function closedBy(text, url) {
   const u = new URL(url), path = plain(u.pathname + u.search), groups = new Map();
-  for (const r of rules(text)) if (matches(r.path, path)) groups.set(r.group, [...(groups.get(r.group) || []), r]);
+  for (const r of rules(text)) if (matches(r.path, path, r.allow)) groups.set(r.group, [...(groups.get(r.group) || []), r]);
   for (const hits of groups.values()) {
     const best = hits.sort((a, b) => b.path.length - a.path.length || b.allow - a.allow)[0];
     if (!best.allow) return best.path;
@@ -55,14 +58,16 @@ export function closedBy(text, url) {
 /** The same site under its other name: with "www." or without. */
 export const twin = host => host.startsWith("www.") ? host.slice(4) : `www.${host}`;
 
-/** robots.txt of `host` with `get(url)` → { status, type, next, text }; a redirect counts only between the two names. */
+/** robots.txt of `host` with `get(url)` → { status, type, next, text }. A redirect is followed (RFC 9309) only between
+    the two names of the site: the rules found there count for both. */
 function read(host, get) {
   let url = `https://${host}/robots.txt`;
   for (let hop = 0; hop < 6; hop++) {
     const a = get(url);
     if (a.status < 300 || a.status >= 400 || !a.next) return a;
     const to = new URL(a.next, url);
-    if (![host, twin(host)].includes(to.hostname) || to.protocol !== "https:") return { status: a.status, text: "", to: to.hostname };
+    if (![host, twin(host)].includes(to.hostname)) return { status: a.status, text: "", to: to.hostname };
+    to.protocol = "https:"; // some sites send on to http:// first; we ask the same address over https
     url = to.href;
   }
   return { status: 310, text: "" };
@@ -99,8 +104,9 @@ function curl(url, file) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const [url, file] = process.argv.slice(2);
+  const args = process.argv.slice(2), [url, file] = args.filter(a => a !== "--note-read");
   if (!URL.canParse(url || "")) { console.error("usage: node tools/dev/fetch_allowed.mjs <https address> [file]"); process.exit(2); }
+  if (held(new URL(url).hostname, args)) process.exit(1);
   let { ok, why } = plan(url, u => curl(u));
   if (ok && file) {
     const a = curl(url, file);

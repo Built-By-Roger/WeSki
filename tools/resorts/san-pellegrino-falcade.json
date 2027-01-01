@@ -50,6 +50,8 @@
   "30m": 100.0
  },
  "drop_ways": {
+  "198760145": "Skiweg Laresei: Skiweg Laresei: on neither the resort's 2026-27 ski map (skiareasanpellegrino.it, SKI-MAP-2027) nor its piste table (read 2026-12-24, the map by two readers); between Laresei and Dies Bis the map draws only a dashed walking path, no piste",
+  "200908168": "Skiweg Laresei: Skiweg Laresei: on neither the resort's 2026-27 ski map (skiareasanpellegrino.it, SKI-MAP-2027) nor its piste table (read 2026-12-24, the map by two readers); between Laresei and Dies Bis the map draws only a dashed walking path, no piste",
   "1061407840": "Funivia ENEL Lago Cavia: the power company's private cable car to its dam, which skiers cannot ride (owner's decision, 2026-12-13)"
  },
  "two_way_lifts": [
@@ -60,6 +62,8 @@
  ],
  "two_way_lifts_note": "fassa.com, lifts for pedestrians in winter: Molino - Le Buse, 4 December to 4 April, 'andata', 'ritorno', 'a/r'; read 2026-12-24; the resort's winter tariffs 2026-27, 'Andata-Ritorno / roundtrip' for people on foot: Costabella, Col Margherita, Saline-Laresei (https://www.skiareasanpellegrino.it/wp-content/uploads/2026/12/Tariffe_San_Pellegrino_2026_27.pdf, made 2026-12-07, read 2026-12-25); every other lift there is 'Salita / up' only",
  "way_names": {
+  "199070679": "Raccordo Pradazzo - Zingari",
+  "913615150": "Gigante Funpark",
   "199070681": "Le Buse - Molino (Rossignol)",
   "145005767": "Col Margherita - Lago Cavia",
   "553528387": "Zingari"
