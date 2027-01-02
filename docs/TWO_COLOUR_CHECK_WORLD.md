@@ -702,6 +702,6 @@ The number in the app (`src/emergency.json`) beside the one printed on the map, 
 | Eaglecrest (`eaglecrest`) | 907-790-2000 ext. 4300 | 907-790-2000 x345 | 2019 | ext. 4300 (skieaglecrest.com/info/) | the app agrees with the page; the map is older |
 | Mt. Baker (`mt-baker`) | 360-300-7070 | same | 2026-27 | same (the map page) | agrees |
 | Snow King Mountain (`snow-king-mountain`) | 307-733-7348 | same | winter 2023 | not looked up again | agrees |
-| Montage Mountain (`montage-mountain`) | none | 570-344-4621 | winter 2026 | not looked for on another page | missing in the app; asked of the owners |
-| Marunuma Kogen (`marunuma-kogen`) | none | 080-2671-5508 | course map 2025 | not looked for on another page | missing in the app; for the owners |
-| Fujimi Panorama (`fujimi-panorama`) | none | 090-2499-3446 | course page, read 2027-01-01 | not looked for on another page | missing in the app; for the owners |
+| Montage Mountain (`montage-mountain`) | none | 570-344-4621 | winter 2026 | only on the map (contact page, read 2027-01-02) | added to the app 2027-01-02 (owners' decision) |
+| Marunuma Kogen (`marunuma-kogen`) | none | 080-2671-5508 | course map 2025 | only on that map, still the download on the course page; the 2026 picture has the heading without a number (read 2027-01-02) | added to the app 2027-01-02 (owners' decision); look again when a new map is out |
+| Fujimi Panorama (`fujimi-panorama`) | none | 090-2499-3446 | course page, read 2027-01-01 | same (the course page, read again 2027-01-02) | added to the app 2027-01-02 (owners' decision) |
