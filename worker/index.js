@@ -712,6 +712,7 @@ export default {
           .catch((e) => console.error('powder alerts: the daily clean-up failed', e?.message || e)),
         // Strava keys nobody used for weeks (#1056)
         accounts(env).stravaTidy(now).catch((e) => console.error('strava clean-up failed', e?.message || e)),
+        accounts(env).limitsTidy(now).catch((e) => console.error('limits clean-up failed', e?.message || e)),
       ]).then(() => flush(env, ctx, { force: true })));
       return;
     }
@@ -891,7 +892,37 @@ export class GroupRoom extends DurableObject {
 
   mail(msg) {
     const env = this.env;
-    if (env?.RESEND_API_KEY && env?.MAIL_FROM) this.ctx.waitUntil(sendMail(env, REPORTS_TO, msg, this.ctx).catch(() => false));
+    if (!env?.RESEND_API_KEY || !env?.MAIL_FROM) return Promise.resolve(false);
+    const sent = sendMail(env, REPORTS_TO, msg, this.ctx).catch(() => false);
+    this.ctx.waitUntil(sent);
+    return sent;
+  }
+
+  /** A member's report: kept first, emailed at once up to the daily number, and let go of when that email went out.
+   *  false when it could be neither kept nor emailed. */
+  async takeReport({ report, mail }) {
+    if (!this.env?.RESEND_API_KEY || !this.env?.MAIL_FROM) return false;
+    const room = this.room, key = `held:${report.at}:${report.by.id}:${report.target.id}`;
+    const full = (await this.ctx.storage.list({ prefix: 'held:', limit: HELD_MAX })).size >= HELD_MAX;
+    if (!full) await this.ctx.storage.put(key, report);
+    if (mail === 'notice') this.mail(reportNoticeEmail(report.code));
+    if (mail === 'each') {
+      const sent = this.mail(reportEmail(report));
+      if (!full) {
+        this.ctx.waitUntil(sent.then((ok) => (ok ? this.ctx.storage.delete(key) : this.retryReports())));
+        return true;
+      }
+      if (await sent) return true;
+    }
+    if (full) room.heldExtra = (room.heldExtra || 0) + 1;
+    return !full;
+  }
+
+  /** An email about a report failed: the alarm sends what is kept within the hour. */
+  async retryReports() {
+    if (!this.room) return;   // the group ended: wipe() sent what was kept, or set the alarm for it
+    this.room.heldDue = Math.min(this.room.heldDue ?? Infinity, Date.now() + RETRY_MS);
+    await this.save();
   }
 
   /** Create the room; false if the code is already in use. passUntil: the end of its creator's pass. pk: a family
@@ -1018,14 +1049,11 @@ export class GroupRoom extends DurableObject {
       return;
     }
     if (res.report) {
-      // a member's report reaches us by email at once (terms section 8); without the mail settings it is dropped
-      if (res.mail === 'each') this.mail(reportEmail(res.report));
-      else {
-        if (res.mail === 'notice') this.mail(reportNoticeEmail(res.report.code));
-        if ((await this.ctx.storage.list({ prefix: 'held:', limit: HELD_MAX })).size >= HELD_MAX) room.heldExtra = (room.heldExtra || 0) + 1;
-        else await this.ctx.storage.put(`held:${res.report.at}:${res.report.by.id}:${res.report.target.id}`, res.report);
-      }
-      ws.send(JSON.stringify({ t: 'reported', id: res.report.target.id }));
+      // "Thank you" only when the report was emailed or is kept to be emailed (terms section 8)
+      const taken = await this.takeReport(res);
+      ws.send(JSON.stringify(taken ? { t: 'reported', id: res.report.target.id }
+        : { t: 'error', code: 'report_limit', message: 'You cannot send more reports in this group. Write to hello@builtbyroger.app instead.' }));
+      if (!this.room) return;   // the group ended while the email was being sent
     }
     if (res.left) { ws.serializeAttachment({ id: att.id }); ws.close(1000, 'left'); }
     if (res.kick) {

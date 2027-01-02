@@ -26,6 +26,8 @@ import { powderTables, powderTidy, powderSame, powderSave, powderDaily, powderDe
 export const POWDER_SAVES_PER_HOUR = 30;   // changes to the powder alerts of one account
 export const LIVE_BUILD_TTL_MS = 3600e3;
 export const LIVE_BUILD_RETRY_MS = 300e3;
+/** How long the one-time key of a ski-day upload is kept, to drop a second copy of the same day. */
+const SEEN_KEEP_MS = 3 * 86400e3;
 const OLD_CREW_FIELDS = 3;
 export const NET_PER_HOUR = { weather: 600, snowmap: 120, elevation: 120, radar: 600, groups: 60 };
 export const GROUP_MISSES_ALL_PER_HOUR = 500;
@@ -644,6 +646,8 @@ export class Accounts extends DurableObject {
   }
   stravaRenew(old, k) { this.sql.exec('UPDATE strava SET access = ?, refresh = ?, expires = ? WHERE refresh = ?', k.access, k.refresh, k.expires, old); }
   stravaForget(refresh) { this.sql.exec('DELETE FROM strava WHERE refresh = ?', refresh); }
+  /** Once a day: the abuse limits' counters whose time is over (a new count clears them too, in allow). */
+  limitsTidy(now = Date.now()) { this.sql.exec('DELETE FROM limits WHERE until < ?', now); }
   stravaTidy(now = Date.now()) { this.sql.exec('DELETE FROM strava WHERE used < ?', now - STRAVA_UNUSED_MS); }
   /** Deletes the key at once: {refresh} to end it at Strava too (null when there was none), or null when signed out. */
   async stravaRemove(session) {
@@ -1057,6 +1061,34 @@ export class ResortLog extends DurableObject {
       if (!cols.has(c)) this.sql.exec(`ALTER TABLE reports ADD COLUMN ${c} ${type}`);
     }
     if (![...this.sql.exec('PRAGMA table_info(live)')].some((r) => r.name === 'net')) this.sql.exec('ALTER TABLE live ADD COLUMN net TEXT');
+    this.sweep();
+  }
+
+  // ---- short-lived rows: live waits, the one-time keys of ski days and the codes of the abuse limits
+  /** Delete the ones whose time is over. */
+  sweep(now = Date.now()) {
+    this.sql.exec('DELETE FROM live WHERE at <= ?', now - LIVE_KEEP_S * 1000);
+    this.sql.exec('DELETE FROM seen WHERE at <= ?', now - SEEN_KEEP_MS);
+    this.sql.exec('DELETE FROM limits WHERE until < ?', now);
+  }
+
+  /** When the next one is over, or null. Limit codes are cleared at most once an hour, so a busy store is not woken for each. */
+  sweepDue(now = Date.now()) {
+    const min = (q) => [...this.sql.exec(q)][0]?.t ?? Infinity;
+    const due = Math.min(Math.max(now + 60e3, min('SELECT MIN(at) AS t FROM live') + LIVE_KEEP_S * 1000),
+      Math.max(now + 60e3, min('SELECT MIN(at) AS t FROM seen') + SEEN_KEEP_MS), Math.max(now + 3600e3, min('SELECT MIN(until) AS t FROM limits') + 1));
+    return Number.isFinite(due) ? due : null;
+  }
+
+  /** Have the store's one alarm go off by `at`; an earlier one stays. One at a time, so that two callers cannot both find
+   *  no alarm and the later time win. An alarm, never a timer: the store can sleep until then. */
+  wake(at) {
+    const p = (this.waking || Promise.resolve()).catch(() => {}).then(async () => {
+      const cur = await this.ctx.storage.getAlarm();
+      if (!cur || cur > at) await this.ctx.storage.setAlarm(at);
+    });
+    this.waking = p;
+    return p;
   }
 
   // ---- group-code guessing (#223), on the object named GROUP_GATE only: misses per network key and hour
@@ -1115,7 +1147,11 @@ export class ResortLog extends DurableObject {
     const now = Date.now();
     this.sql.exec('DELETE FROM limits WHERE until < ?', now);
     const r = [...this.sql.exec('SELECT n, until FROM limits WHERE k = ?', key)][0];
-    if (!r || r.until < now) { this.sql.exec('INSERT OR REPLACE INTO limits VALUES (?, 1, ?)', key, now + windowMs); return true; }
+    if (!r || r.until < now) {
+      this.sql.exec('INSERT OR REPLACE INTO limits VALUES (?, 1, ?)', key, now + windowMs);
+      this.wake(now + Math.max(windowMs + 1, 3600e3)).catch((e) => console.error('clean-up alarm not set', e?.message || e));
+      return true;
+    }
     if (r.n >= n) return false;
     this.sql.exec('UPDATE limits SET n = n + 1 WHERE k = ?', key);
     return true;
@@ -1151,12 +1187,12 @@ export class ResortLog extends DurableObject {
         else this.sql.exec('INSERT OR REPLACE INTO limits VALUES (?, ?, ?)', 'cells:' + ipKey, s.cells.size, Date.now() + 86400e3);
       }
     }
-    this.sql.exec('DELETE FROM seen WHERE at < ?', Date.now() - 3 * 86400e3);
+    this.sql.exec('DELETE FROM seen WHERE at <= ?', Date.now() - SEEN_KEEP_MS);
     if ([...this.sql.exec('SELECT key FROM seen WHERE key = ?', s.key)].length) return { ok: true, duplicate: true };
     this.sql.exec('INSERT INTO seen VALUES (?, ?)', s.key, Date.now());
     await this.liveBuild(s.resort);
     this.sql.exec('INSERT INTO pending (v) VALUES (?)', JSON.stringify({ build: s.build || undefined, runs: [...s.runs], cells: [...s.cells], day: s.day, on: s.on ?? null, waits: s.waits?.length ? s.waits : undefined }));
-    if (!(await this.ctx.storage.getAlarm())) await this.ctx.storage.setAlarm(Date.now() + 5 * 60e3);
+    await this.wake(Date.now() + 5 * 60e3);
     return { ok: true };
   }
 
@@ -1192,7 +1228,17 @@ export class ResortLog extends DurableObject {
   cachedBuild() { return JSON.parse(this.kvGet('liveBuild') || '{}').build || ''; }
 
   async alarm() {
-    const t = this.load(), rows = this.pendingRows(), bands = new Set(), live = this.cachedBuild();
+    this.addPending();
+    this.sweep();
+    const due = this.sweepDue();
+    if (due) await this.wake(due);
+  }
+
+  /** Add the waiting uploads into the totals. */
+  addPending() {
+    const rows = this.pendingRows();
+    if (!rows.length) return;
+    const t = this.load(), bands = new Set(), live = this.cachedBuild();
     const band = cellBand;
     for (const { s } of rows) { addSummary(t, s, live); for (const c of s.cells) bands.add(band(c)); }
     this.sql.exec('INSERT OR REPLACE INTO buckets VALUES (?, ?)', 'meta', JSON.stringify({ runs: t.runs, days: t.days, old: t.old, builds: t.builds }));
@@ -1205,7 +1251,7 @@ export class ResortLog extends DurableObject {
       for (const [c, n] of Object.entries(t.cells)) if (band(c) === b) part[c] = n;
       this.sql.exec('INSERT OR REPLACE INTO buckets VALUES (?, ?)', 'b' + b, JSON.stringify(part));
     }
-    if (rows.length) this.sql.exec('DELETE FROM pending WHERE id <= ?', rows[rows.length - 1].id);
+    this.sql.exec('DELETE FROM pending WHERE id <= ?', rows[rows.length - 1].id);
   }
 
   heat(live = this.cachedBuild()) {
@@ -1223,11 +1269,12 @@ export class ResortLog extends DurableObject {
   }
 
   /** One live wait, sent as a skier boards. Kept LIVE_KEEP_S; a phone's repeat for the same lift within 4 minutes is dropped. */
-  addLive(row, ipKey, now = Date.now()) {
+  async addLive(row, ipKey, now = Date.now()) {
     if (!this.allow('live:' + ipKey, 120, 86400e3)) return { error: 'too_many' };
-    this.sql.exec('DELETE FROM live WHERE at < ?', now - LIVE_KEEP_S * 1000);
+    this.sql.exec('DELETE FROM live WHERE at <= ?', now - LIVE_KEEP_S * 1000);
     if ([...this.sql.exec('SELECT at FROM live WHERE key = ? AND k = ? AND at >= ?', row.key, row.k, now - 240e3)].length) return { ok: true, duplicate: true };
     this.sql.exec('INSERT INTO live (at, k, min, key, net) VALUES (?, ?, ?, ?, ?)', now, row.k, row.min, row.key, ipKey);
+    await this.wake(now + LIVE_KEEP_S * 1000);
     return { ok: true };
   }
 

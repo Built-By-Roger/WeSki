@@ -161,7 +161,9 @@ when the terms change), after 365 days, or when the record is missing. Signed-in
     refund or a chargeback, end that Day or Week Pass at the time of the refund (`refundFromEvent`, `applyRefund`);
     passes queued behind it move up by the time taken away. A partial refund leaves the pass. A refund that arrives
     before its purchase is remembered, so the purchase is recorded as refunded. Subscriptions are not ended by an
-    adjustment; cancelling one in Paddle sends `subscription.canceled`, which ends it. A reversed chargeback does not give the pass back
+    adjustment; cancelling one in Paddle sends `subscription.canceled`, which ends it. **Owner's step when refunding a Season or Crew
+    pass bought on the website:** in Paddle, refund the payment, then also open its subscription and cancel it **immediately** (not "at
+    the end of the billing period"). The refund alone leaves the pass running, and our refund policy says that a refunded pass ends. A reversed chargeback does not give the pass back
     by itself; an owner can grant it again (for example through `COMP_EMAILS` or a new purchase).
 - **Free, nothing to enforce:** directions data. The build still moves each resort's routing graph out of `resort.json` into
   `graph.json` (`vite.config.js`), and the Worker serves it to everyone. App versions from before 2026-12-31 ask for it as

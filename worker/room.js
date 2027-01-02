@@ -135,7 +135,7 @@ export function heldReportsEmail(code, list, extra = 0) {
   const total = list.length + extra, more = total - Math.min(list.length, HELD_LISTED);
   return {
     subject: `Group member reports: ${code} (${total} kept)`,
-    text: [`These ${total} reports from group ${code} arrived after its daily email limit.`,
+    text: [`These ${total} reports from group ${code} were kept to be emailed together: they came after its daily email limit, or an earlier email could not be sent.`,
       ...list.slice(0, HELD_LISTED).map((r) => reportEmail(r).text), ...(more ? [`And ${more} more.`] : [])].join('\n\n----\n\n'),
   };
 }

@@ -1389,3 +1389,50 @@ describe('groups and their creator\'s pass', () => {
     expect((await w.create('', '8.8.8.8')).status).toBe(200);
   });
 });
+
+describe('group room: a report whose email fails', () => {
+  let sent, fail;
+  beforeEach(() => {
+    vi.useFakeTimers(); vi.setSystemTime(1_000_000);
+    sent = []; fail = true;
+    vi.stubGlobal('fetch', async (url, init) => { if (fail) return new Response('{}', { status: 500 }); sent.push(JSON.parse(init.body)); return new Response('{}', { status: 200 }); });
+  });
+  afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
+  const held = (f) => [...f.stored.keys()].filter((k) => k.startsWith('held:'));
+  const report = async (env = true) => {
+    const f = fakeRoom(), room = f.wake(env);
+    await room.create('ABCDEF');
+    await f.join(room, 0);
+    const ws = await f.join(room, 1);
+    await ws.say({ t: 'report', id: 'member-0000', why: 'other', note: 'please look' });
+    await vi.advanceTimersByTimeAsync(10);
+    return { f, room, ws, last: () => ws.got.filter((m) => m.t === 'reported' || m.t === 'error').at(-1) };
+  };
+
+  it('is kept and sent again within the hour', async () => {
+    const { f, room, last } = await report();
+    expect(last()).toMatchObject({ t: 'reported' });
+    expect(held(f)).toHaveLength(1);
+    expect(f.stored.get('room').heldDue).toBe(f.log.alarm);
+    expect(f.log.alarm).toBeLessThanOrEqual(Date.now() + 3600e3);
+    fail = false;
+    vi.setSystemTime(f.log.alarm);
+    await room.alarm();
+    expect(sent.at(-1).text).toContain('please look');
+    expect(held(f)).toHaveLength(0);
+  });
+
+  it('is not kept once its email went out', async () => {
+    fail = false;
+    const { f, last } = await report();
+    expect(last()).toMatchObject({ t: 'reported' });
+    expect(sent).toHaveLength(1);
+    expect(held(f)).toHaveLength(0);
+  });
+
+  it('is never called sent when it was neither emailed nor kept', async () => {
+    const { f, last } = await report({});   // no mail settings
+    expect(last()).toMatchObject({ t: 'error', code: 'report_limit' });
+    expect(held(f)).toHaveLength(0);
+  });
+});

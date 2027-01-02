@@ -479,10 +479,10 @@ off; if sharing was on, the map offers "Resume sharing", and location is not ask
 Group safety (2026-12-11, App Review 1.2): display names and meeting-point names with an offensive word (`rude` in
 `worker/room.js`) are replaced by "Skier N" / "Meeting point"; map-report notes have such words replaced by
 "[removed]". The creator can remove a member (`remove`): their entry and position are deleted at once and their member
-number goes on the room's `removed` list (at most 100, wiped with the room) so that phone cannot rejoin. When the
+number goes on the room's `removed` list (at most 100, wiped with the room) so that this membership cannot be used again. When the
 server gave the phone another number than it asked for, the member's entry keeps the asked one too (`from`, never sent to phones);
 it goes on the list as well, unless a member with that number was active meanwhile or has left. "Report this
-person" on a member's card opens an email to hello@ with the group code and the name shown; nothing else is sent.
+person" on a member's card is an in-app form that the server emails to us ("Group member reports" at the end of this page).
 
 The group code is the only key to a group (#223, 2026-11-30):
 - Looking a code up (`GET /api/groups/<code>`) tells only the group's mountain and how many are in it. It no longer
@@ -559,9 +559,9 @@ Plan, law and lawyer questions: `docs/FAMILY_SHARING_PLAN.md`; store forms: `doc
 - The child's phone keeps on the phone only what any member's phone keeps (the group code and its key), plus a `kid`
   flag in `weski:group` so the store age check does not take it out of the group.
 - The confirmation email goes to the parent's account email 24 hours after consent (5 minutes on the test site, and only
-  to the testers' addresses there). It is sent through Resend, as the sign-in codes are.
+  to the testers' addresses there). It is sent as the sign-in codes are: through Resend, or Brevo when Resend cannot send.
 - Backups: Cloudflare's point-in-time recovery keeps about 30 days of each SQLite store, so a deleted row can exist in
-  that copy for that time. Nobody reads it unless we restore a store.
+  that copy for that time. Nobody reads it unless we restore a store. The privacy policy ("Security") and the family notice say so.
 
 ## App Store labels, privacy manifest and licence text (2026-12-11, #329)
 
@@ -576,18 +576,19 @@ An audit of iPhone build 721 checked every data flow against Apple's definitions
   is collected (held in the group's room with the position): "Other Data Types", linked, App Functionality. No push,
   crash, analytics or advertising SDK; no IDFA or IDFV.
 - **Fitness, linked (#1015, from 1.4.0):** the totals shown to a group are ski stats that leave the phone, by choice, for people 18 and
-  over. This settles the #1015 to-do below: the privacy policy, the terms (sections 7 and 8), the store answers (Apple: Fitness; Google:
+  over. The privacy policy, the terms (sections 7 and 8), the store answers (Apple: Fitness; Google:
   Fitness info, not Physical activity) and the manifest say so since 2026-12-30.
 - **Crash Data, not linked:** the app error notes (#317, above) are sent by the app's own code and carry no identifier.
 - **Third parties seen by the phone directly:** the Forecast pin map loads MapLibre from cdnjs.cloudflare.com and map data
   from tiles.openfreemap.org (they see the phone's IP address). Workers Logs (`observability` in the wrangler configs) keep
   request URLs, including a forecast pin's position, for a few days.
-- **To do before the release with #1015:** the totals shown to a group are ski stats that leave the phone. The privacy
-  policy, the terms ("Your ski days, their tracks, stats and replays … stay on your phone"), the store answers (Apple: Fitness; Google: Physical activity) and the manifest still say they never do. (The "Your data" card in the app, text 710, already says it.)
-- **To do before Strava is switched on (#1056):** the same terms line and store answers (`docs/STORE_RELEASE.md`, "Strava").
+- **To do before Strava is switched on (#1056):** the store answers (`docs/STORE_RELEASE.md`, "Strava").
 - Any new data the app sends must update the privacy policy, this file, the store answers and the manifest together.
+- **Short-lived rows (#1168):** live lift waits go an hour after they came, the one-time key of a ski day after 3 days, and the abuse
+  codes about a day after they were made, each on the store's own alarm (`sweep` in `ResortLog`, `worker/stores.js`). The accounts
+  store clears its codes at the next count or in the daily job.
 - The terms carry Apple's required route-guidance notice (Developer Program License Agreement 3.3.3) and Apple's minimum
-  licence terms (section 4a). `docs/APP_STORE_EULA.txt` is the same text for App Store Connect's custom licence box;
+  licence terms (section 15a). `docs/APP_STORE_EULA.txt` is the same text for App Store Connect's custom licence box;
   `python3 tools/eula_text.py` rewrites it and `tests/legal.test.js` fails when it falls behind the terms.
 
 ## Legal points to keep true
@@ -603,7 +604,9 @@ An audit of iPhone build 721 checked every data flow against Apple's definitions
   that parent only. Email plus is allowed only because nothing about the child is disclosed to anyone else: never send a
   child's data to other members, a report, an email or a third party without a stronger consent method first. Any change
   to what a child's phone sends needs a new `FAMILY_NOTICE_V`, the privacy policy's "Children" and terms section 1.
-- Group member reports (`report` in `worker/room.js`): emailed to hello@ at once with both members' display names and
-  member numbers, reason, note and group code; the room keeps only who reported whom (wiped with the room).
+- Group member reports (`report` in `worker/room.js`, `takeReport` in `worker/index.js`): kept in the group's room, emailed to hello@ at
+  once and let go of when the email went out; after 20 in a day from one group the rest go together at the next midnight UTC or when the
+  group ends, and a failed email is tried again every hour. The phone is told "thank you" only when a report was sent or is kept. It holds both members' display names and
+  member numbers, reason, note and group code; afterwards the room keeps only who reported whom (wiped with the room).
 - Store age signals (Texas SB 2420, `src/agesignal.js`, `ios-beta/native.js`): read only where the store says the law
   requires it; only "ok" or "under" is kept on the phone, nothing is sent to the server.

@@ -445,3 +445,67 @@ describe('GET /api/heat/<id> is shared through the cache (#224)', () => {
     } finally { globalThis.caches = real; }
   });
 });
+
+describe('the ResortLog store deletes its short-lived rows on its alarm', () => {
+  const HOUR = 3600e3;
+  const store = async (start) => {
+    vi.useFakeTimers(); vi.setSystemTime(start);
+    const { DatabaseSync } = createRequire(import.meta.url)('node:sqlite');
+    const { ResortLog } = await import('../worker/stores.js');
+    const db = new DatabaseSync(':memory:');
+    const sql = { exec: (q, ...a) => (a.length || !q.includes(';') ? db.prepare(q).all(...a) : (db.exec(q), [])) };
+    const st = { alarm: null }, ctx = { storage: { sql, getAlarm: async () => st.alarm, setAlarm: async (t) => { st.alarm = t; } } };
+    const log = new ResortLog(ctx, {});
+    const n = (table) => sql.exec(`SELECT COUNT(*) AS n FROM ${table}`)[0].n;
+    /** The platform's alarm: cleared, then run at its time. */
+    const ring = async () => { vi.setSystemTime(st.alarm); st.alarm = null; await log.alarm(); };
+    return { log, n, st, ring, again: () => new ResortLog(ctx, {}) };
+  };
+  const wait = (key) => ({ k: 'L1', min: 5, key: key.repeat(32) });
+
+  it('live waits an hour after they came, and the abuse codes after their day', async () => {
+    try {
+      const { log, n, st, ring } = await store(NOW);
+      await log.addLive(wait('a'), 'net-a');
+      expect(st.alarm).toBe(NOW + HOUR);
+      vi.setSystemTime(NOW + 10 * 60e3);
+      await log.addLive(wait('b'), 'net-b');
+      expect(st.alarm).toBe(NOW + HOUR);                                     // the earlier alarm stays
+      await ring();
+      expect(n('live')).toBe(1);
+      await ring();
+      expect(Date.now()).toBe(NOW + 70 * 60e3);
+      expect(n('live')).toBe(0);
+      expect(n('limits')).toBe(2);
+      while (st.alarm) await ring();
+      expect(n('limits')).toBe(0);
+      expect(Date.now()).toBeLessThanOrEqual(NOW + 26 * HOUR);
+    } finally { vi.useRealTimers(); }
+  });
+
+  it('the one-time key of a ski day after three days, and the totals still come first', async () => {
+    try {
+      const { log, n, st, ring } = await store(NOW);
+      await log.addLive(wait('a'), 'net-a');
+      await log.addDay(cleanSummary({ resort: 'stowe', key: KEY, day: '2026-11-23', runs: [1], cells: [[1, 1]] }, NOW), 'net-a');
+      expect(st.alarm).toBe(NOW + 5 * 60e3);
+      await ring();
+      expect(n('pending')).toBe(0);
+      expect(n('seen')).toBe(1);
+      while (st.alarm) await ring();
+      expect(n('seen')).toBe(0);
+      expect(Date.now()).toBe(NOW + 72 * HOUR);
+      expect(log.load().days).toBe(1);
+    } finally { vi.useRealTimers(); }
+  });
+
+  it('rows from before the alarm existed go when the store is next opened', async () => {
+    try {
+      const { log, n, again } = await store(NOW);
+      await log.addLive(wait('a'), 'net-a');
+      vi.setSystemTime(NOW + 30 * 24 * HOUR);
+      again();
+      expect([n('live'), n('limits')]).toEqual([0, 0]);
+    } finally { vi.useRealTimers(); }
+  });
+});

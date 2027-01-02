@@ -538,7 +538,7 @@ function hideSplash() {
 // ---------- terms and safety agreement
 // Shown before anything else until agreed. Asked again when the terms change (TERMS_V, the date on the legal pages),
 // after a year, or whenever this phone has no record of it (cleared data, new phone, a browser that dropped it).
-const TERMS_V = '2027-01-01', CONSENT_MAX_MS = 365 * 864e5;
+const TERMS_V = '2027-01-02', CONSENT_MAX_MS = 365 * 864e5;
 function consentOk() {
   const c = prefs.get('consent', null);
   return !!c && c.v === TERMS_V && Date.now() - c.at < CONSENT_MAX_MS;
@@ -1830,7 +1830,7 @@ function askLiftWaits() {
 // ---------- age (terms section 1, privacy policy "Children"): accounts, groups and anything sent to us need 13 or over.
 // Asked once, neutrally (a year of birth, not "are you over 13?"), the first time one of them is used. Only the outcome is
 // kept on the phone, never the year; an answer under 13 is remembered so the question cannot simply be answered again.
-const AGE_GATED = new Set(['create-group', 'join-group', 'start-join-go', 'signin-start', 'signin-provider', 'link-start', 'report-send', 'report-reply', 'fb-send']);
+const AGE_GATED = new Set(['create-group', 'join-group', 'start-join-go', 'signin-start', 'signin-provider', 'link-start', 'report-send', 'report-reply', 'fb-send', 'fc-pin-locate']);
 const AGE_MIN = 13;
 /** Where the law makes the App Store or Google Play share the person's age range (Texas SB 2420; ios-beta/native.js
  *  sets window.SkiWithMeAge), the store's answer decides ahead of the year-of-birth question. Either answer
@@ -3504,7 +3504,7 @@ function sheetPass(why) {
       <button class="btn alt" data-act="signout">Sign out</button>
       <button class="btn alt" data-act="signout-all">Sign out of all devices</button>
       <button class="learn" data-act="acct-delete-ask">Delete my account</button>
-      ${S.askDelete ? '<p class="note">This deletes your account, sign-ins, saved settings, crew list and pass on our server, and any pass ends. Cancel a renewing Season Pass first: from the link in your Paddle receipt, or for one bought in the iPhone app, in iPhone Settings → your name → Subscriptions. Paddle and Apple keep their payment records as the law requires. Ski days saved on this phone stay on this phone.</p>' + (acct.nativeStore()?.name === 'google' ? `<p class="note">${t('A Season Pass bought in the Android app is cancelled in Google Play → Payments & subscriptions → Subscriptions. Google keeps its payment records as the law requires.')}</p>` : '') + '<button class="btn danger" data-act="acct-delete">Delete my account</button>' : ''}</div>`;
+      ${S.askDelete ? '<p class="note">This deletes your account, sign-ins, saved settings, crew list and pass on our server, and any pass ends. A renewing pass bought on the website is cancelled with it. Cancel one bought in the iPhone app yourself first, in iPhone Settings → your name → Subscriptions. Paddle and Apple keep their payment records as the law requires. Ski days saved on this phone stay on this phone.</p>' + (acct.nativeStore()?.name === 'google' ? `<p class="note">${t('A Season Pass bought in the Android app is cancelled in Google Play → Payments & subscriptions → Subscriptions. Google keeps its payment records as the law requires.')}</p>` : '') + '<button class="btn danger" data-act="acct-delete">Delete my account</button>' : ''}</div>`;
   } else if (!acct.signInOpen()) {
     who = '<div class="card"><h4>Sign in</h4><p class="sub">Accounts open with the paid launch. Until then everything is free.</p></div>';
   } else if (S.signin?.sent) {
@@ -4399,7 +4399,7 @@ async function onClick(e) {
   // still signed in after an "under 13" when the sign-out failed: nothing goes to Strava, disconnecting stays allowed
   if (act.startsWith('send-strava') && act !== 'send-strava-off' && prefs.get('ageGate', null) === 'under') { ageRefused(); return; }
   if (dayFiles.act(act, d) || sendDay.act(act, d)) return;
-  if (act.startsWith('fc-')) { fcUi?.onClick(b); return; }
+  if (act.startsWith('fc-')) { if (!AGE_GATED.has(act) || ageOk(() => fcUi?.onClick(b))) fcUi?.onClick(b); return; }
   // a child joining with the parent's code needs no age question: the parent agreed for them (#534)
   const kidJoin = (act === 'join-group' && childCode($('#f-code')?.value)) || (act === 'start-join-go' && childCode($('#f-join')?.value));
   const joinBox = act === 'start-join-go' && b.closest('.modal-box');   // the age question takes its place: put back after, with its code
@@ -4763,7 +4763,7 @@ async function onClick(e) {
       break;
     }
     case 'block-member': if (S.group && confirm(t('Block this person? From now on neither of you sees the other’s location, name or meeting points in this group.'))) { S.group.client.block(d.id); closeSheet(); } break;
-    case 'remove-member': if (S.group && confirm(t('Remove this person from the group? Their location is deleted and they cannot rejoin this group.'))) { S.group.client.remove(d.id); closeSheet(); } break;
+    case 'remove-member': if (S.group && confirm(t('Remove this person from the group? Their location is deleted. If you are worried about them having the group\'s code, close this group and start a new one.'))) { S.group.client.remove(d.id); closeSheet(); } break;
     case 'nav-friend': { const f = friends().find((m) => m.id === d.id); if (f) startNav({ type: 'friend', id: f.id, name: f.name }); break; }
     case 'nav-poi': startNav({ type: 'poi', id: +d.id, name: S.resort.pois[+d.id].name }); break;
     case 'nav-pin': if (S.pin) startNav({ type: 'pin', name: S.pin.name || 'Dropped pin', x: S.pin.x, y: S.pin.y }); break;
