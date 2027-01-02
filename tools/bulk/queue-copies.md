@@ -843,3 +843,17 @@ Trips with today's directions and with v.1.3.0, the same result for both: Altay 
 Trips with today's directions and with v.1.3.0, the same result for both: Cannon 612, Adelboden 3,444; none lost, none with more ground above the skier's level. At Cannon one trip takes 5.8 minutes longer for blue, black and expert skiers, from the bottom of Cannonball Quad to the top of Mittersill Double (13.0 to 18.8 minutes, by the lift, 0 m on foot): the old way skied the climb. No run lost its way in or out (115 and 192 checked). The three map test suites pass. Nothing was tried on a real phone.
 
 The Lägerpiste crosses open meadow, where there is no cut to follow: it was moved because of the water, with a written exception. The resort's own map (www.infosnow.ch, read 2027-01-01, 23:11 UTC) draws run 50 black in the same place, too coarsely to show the pond.
+
+## 2027-01-02: one gap closed, two lines moved by the aerial photo
+
+| Mountain | Live build before | Copy | What changed |
+| --- | --- | --- | --- |
+| Zermatt-Cervinia (`zermatt`) | 7f99fa891723 | 01c2ee22b12f (`-air`) | 22 m of road that the map lacked are a walk in the directions, from (8959, 13477) to (8939, 13487) (row 1941); card: 150 runs |
+| Elsigenalp (`elsigenalp`) | 08a5524032fb | 5db72a57a738 (`-air`) | 126 Talabfahrt (949455813, blue) on its road for about 580 m just below the top station, at most 43 m moved; steepest 30 m from 27 to 15 degrees, climb 5.1 m as before |
+| Hunter Mountain (`hunter-mountain`) | 1a97a7abbd90 | 9ca8c0a004cf (`-air`) | KMC Drive (9000000006, green) on the path behind the hotel instead of over its roof, at most 45 m moved; steepest 30 m from 5.1 to 8.3 degrees, climb from 0 to 1.0 m |
+
+Trips with today's directions and with v.1.3.0: Elsigenalp 924, Hunter 924; none lost, none with more ground above the skier's level, none over 5 minutes longer, and one at Elsigenalp with less. Zermatt with today's directions: 34,584, none lost, none with more ground above the level, none over 5 minutes longer; with v.1.3.0 the same. No run lost its way in or out (383, 38 and 78 checked).
+
+The two moved lines are exceptions to the light/dark test, which stays at 0.00: the Talabfahrt's road lies in deep shade, and the KMC path is no forest cut.
+
+The three map test suites pass. Nothing was tried on a real phone.
