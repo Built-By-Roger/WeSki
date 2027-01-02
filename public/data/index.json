@@ -6309,7 +6309,8 @@
    2702,
    1694
   ],
-  "local": "\u30a8\u30b3\u30fc\u30d0\u30ec\u30fc"
+  "local": "\u30a8\u30b3\u30fc\u30d0\u30ec\u30fc",
+  "notRunning": "2026-27"
  },
  {
   "id": "echo-valley-washington",
@@ -7845,7 +7846,8 @@
    3108,
    2002
   ],
-  "local": "\u82b8\u5317\u56fd\u969b\u30b9\u30ad\u30fc\u5834"
+  "local": "\u82b8\u5317\u56fd\u969b\u30b9\u30ad\u30fc\u5834",
+  "notRunning": "2026-27"
  },
  {
   "id": "geikopf",
@@ -8213,7 +8215,8 @@
    1988,
    2632
   ],
-  "local": "\u30b0\u30e9\u30f3\u30c9\u30b5\u30f3\u30d4\u30a2\u732a\u82d7\u4ee3\u30ea\u30be\u30fc\u30c8\u30b9\u30ad\u30fc\u5834"
+  "local": "\u30b0\u30e9\u30f3\u30c9\u30b5\u30f3\u30d4\u30a2\u732a\u82d7\u4ee3\u30ea\u30be\u30fc\u30c8\u30b9\u30ad\u30fc\u5834",
+  "notRunning": "2026-27"
  },
  {
   "id": "grand-targhee",
@@ -8386,7 +8389,8 @@
   "ext": [
    3080,
    2142
-  ]
+  ],
+  "notRunning": "2026-27"
  },
  {
   "id": "great-divide",
@@ -9380,7 +9384,8 @@
   "ext": [
    3752,
    1932
-  ]
+  ],
+  "notRunning": "2026-27"
  },
  {
   "id": "hickory-center",
@@ -9423,7 +9428,8 @@
    2254,
    2352
   ],
-  "local": "\u3072\u3060\u821f\u5c71\u30b9\u30ce\u30fc\u30ea\u30be\u30fc\u30c8\u30a2\u30eb\u30b3\u30d4\u30a2\u30b9\u30ad\u30fc\u5834\u304f\u308b\u307f"
+  "local": "\u3072\u3060\u821f\u5c71\u30b9\u30ce\u30fc\u30ea\u30be\u30fc\u30c8\u30a2\u30eb\u30b3\u30d4\u30a2\u30b9\u30ad\u30fc\u5834\u304f\u308b\u307f",
+  "notRunning": "2026-27"
  },
  {
   "id": "hida-nagareha",
@@ -17079,28 +17085,6 @@
   "ext": [
    2618,
    2828
-  ]
- },
- {
-  "id": "nasfjallet",
-  "name": "N\u00e4sfj\u00e4llet",
-  "region": "Dalarna, Sweden",
-  "tz": "Europe/Stockholm",
-  "lat": 61.37431,
-  "lon": 12.92613,
-  "baseLat": 61.38006,
-  "baseLon": 12.93573,
-  "top": 824,
-  "base": 652,
-  "trails": 12,
-  "lifts": 1,
-  "zones": true,
-  "bytes": 203165,
-  "checked": true,
-  "coarse": true,
-  "ext": [
-   1946,
-   1890
   ]
  },
  {
@@ -27142,28 +27126,6 @@
   "ext": [
    1414,
    1470
-  ]
- },
- {
-  "id": "unterberg",
-  "name": "Unterberg",
-  "region": "Lower Austria, Austria",
-  "tz": "Europe/Vienna",
-  "lat": 47.9384,
-  "lon": 15.81931,
-  "baseLat": 47.93334,
-  "baseLon": 15.83484,
-  "top": 1334,
-  "base": 921,
-  "trails": 11,
-  "lifts": 5,
-  "zones": true,
-  "bytes": 425825,
-  "checked": false,
-  "coarse": true,
-  "ext": [
-   3780,
-   2352
   ]
  },
  {

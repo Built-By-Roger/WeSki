@@ -49,6 +49,12 @@ have = {r["id"] for r in index}
 old = json.load(open(f"{out}/index.json")) if os.path.exists(f"{out}/index.json") else []
 index += [r for r in old if r["id"] in r2 and r["id"] not in have]
 for r in index:
+    # closed for the winter ("not_running": "2026-27" in the config): the card says so (docs/CLOSED_THIS_WINTER.md)
+    cp = f"{cfgdir}/{r['id']}.json"
+    off = os.path.exists(cp) and json.load(open(cp)).get("not_running")
+    r.pop("notRunning", None)
+    if off:
+        r["notRunning"] = off
     place_names.apply(r)  # English name first, the local one underneath, other languages (tools/place_names.py)
 index.sort(key=lambda r: r["id"])
 json.dump(index, open(f"{out}/index.json", "w"), indent=1)

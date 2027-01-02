@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { COMING_SOON } from '../src/resorts.js';
+import { COMING_SOON, GONE } from '../src/resorts.js';
 
 // The start screen lists built mountains (public/data/index.json) and the coming-soon ones in src/resorts.js.
 // A mountain must never show twice: once built, under the same or another id, its coming-soon entry goes.
@@ -12,6 +12,17 @@ describe('the start-screen mountain list', () => {
     for (const r of COMING_SOON) {
       const twin = built.find((b) => b.id === r.id || km(b, r) < 15);
       expect(twin, `${r.name} is built as ${twin?.id}: remove it from src/resorts.js`).toBeUndefined();
+    }
+  });
+
+  it('leaves out the closed mountains everywhere, and keeps their maps for the days saved there', () => {
+    const json = (f) => JSON.parse(readFileSync(new URL(`../public/${f}`, import.meta.url), 'utf8'));
+    const r2 = json('data/r2.json').ids, forecast = json('forecast/catalog-index.json');
+    for (const g of GONE) {
+      expect(built.some((b) => b.id === g.id), g.id).toBe(false);
+      expect(forecast.rows.some((r) => r[0] === g.id), g.id).toBe(false);
+      expect(r2, g.id).toContain(g.id);
+      expect(g, g.id).toMatchObject({ available: true, name: expect.any(String), tz: expect.any(String), lat: expect.any(Number), lon: expect.any(Number) });
     }
   });
 

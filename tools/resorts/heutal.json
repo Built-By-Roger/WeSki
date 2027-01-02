@@ -35,5 +35,7 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "not_running": "2026-27",
+ "not_running_note": "no lift runs in winter 2026/27, rebuilding planned (the operator's notice in heute.at, 2026-04-22; schneehoehen.de: \"bleibt im Winter 26/27 geschlossen\"; read 2027-01-02)"
 }

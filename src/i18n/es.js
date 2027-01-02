@@ -1526,4 +1526,5 @@ export default {
   3822: "Un solo color",
   3840: "Permite las notificaciones para que tu Apple Watch te avise con un toque en la muñeca antes de cada giro.",
   3841: "Bloquea tu iPhone antes de guardarlo, para que tu Apple Watch pueda avisarte con un toque en la muñeca.",
+  3860: "Esta estación de esquí no abre este invierno ({0}).",
 };

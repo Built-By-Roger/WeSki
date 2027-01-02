@@ -1526,4 +1526,5 @@ export default {
   3822: "Un solo colore",
   3840: "Consenti le notifiche: il tuo Apple Watch ti darà un tocco sul polso prima di ogni svolta.",
   3841: "Blocca l’iPhone prima di metterlo via, così il tuo Apple Watch può darti un tocco sul polso.",
+  3860: "Questo comprensorio sciistico non è in funzione quest’inverno ({0}).",
 };

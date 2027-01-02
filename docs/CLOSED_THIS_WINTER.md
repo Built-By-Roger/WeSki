@@ -1,4 +1,4 @@
-# Hidden for this winter only
+# Closed for this winter, and closed mountains
 
 Lifts and runs that the app hides because the resort says they are closed in winter 2026-27. They are not gone: from
 **October 2027** look at each resort's own site again (robots.txt first), and bring back what runs again.
@@ -10,6 +10,32 @@ change the season in the row and in the reason.
 
 **To add one:** write the reason in the config as "this winter (2026-27) only, bring it back afterwards: ..." and add a
 row here. `tools/test_closed_this_winter.py` fails when a config says so and its mountain has no row.
+
+## Whole mountains that do not run this winter
+
+They stay in the app with everything that works, and their card, their "Lift & run status" and their public page say
+"This ski area does not run this winter (2026-27)." **To add one:** `"not_running": "2026-27"` and `"not_running_note"` (why
+and where it says so) in `tools/resorts/<id>.json`, `"notRunning": "2026-27"` at its entry in `public/data/index.json`
+(`tools/build_index.py` writes it), and a row here; the test above checks all three. **In October 2027** look at each again:
+take the note off, change the season, or take the mountain out. The Forecast does not know about it and still scores them.
+
+| Mountain | Why, and where it says so (read 2027-01-02) |
+| --- | --- |
+| Graukogel (`graukogel`) | the lift company pauses three winters, 2026/27 to 2028/29; summer stays open (schneehoehen.de/artikel/graukogel-pausiert-skibetrieb) |
+| Heutal (`heutal`) | no lift in winter 2026/27, to be rebuilt; the cross-country tracks stay open (heute.at, 2026-04-22, quoting the managing director; schneehoehen.de; snowplaza.nl, 2026-04-24) |
+| Echo Valley, Nagano (`echo-valley-nagano-prefecture`) | closed since the season 2020-21, the owner looks for a buyer (snow.tabiris.com/echovalley.html; blog.skibumpslabo.com/archives/9403). No page speaks of 2026-27 itself. Not Echo Valley in Washington, which runs |
+| Geihoku Kokusai (`geihoku-kokusai`) | closed since the season 2020-21 (snow.tabiris.com/geihoku.html; jp.wamazing.com); the operator's own list leaves it out (www.macearthgroup.jp/snowresorts/). No page speaks of 2026-27 itself |
+| Grand Sunpia Inawashiro (`grand-sunpia-inawashiro`) | not operating (gelanding.com/japanskiarea/tohoku/grandsunpia; the list of Fukushima prefecture, which is old). No page speaks of 2026-27 itself |
+| Hida Funayama Arkopia (`hida-funayama-snow-arkopia`) | **closed for good** in March 2023: the city of Takayama abolished it (bill 15 of March 2023, www.city.takayama.lg.jp). It has the note for now; taking it out is the owners' decision |
+
+## Mountains taken out because they closed
+
+How: "Taking a mountain out" in `ADDING_MOUNTAINS.md`.
+
+| Mountain | Why, and where it says so (read 2027-01-02) |
+| --- | --- |
+| Unterberg (`unterberg`) | closed for good (its own site, www.schigebiet-unterberg.at; heute.at; schneehoehen.de, September 2026) |
+| Näsfjället (`nasfjallet`) | bankrupt since 2021 and for sale (siljannews.se); Swedish news of spring 2026, seen in search results only, says still without a buyer. Not said to be closed for good: if a new owner opens it, bring it back |
 
 ## Closed for the winter
 

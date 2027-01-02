@@ -1526,4 +1526,5 @@ export default {
   3822: "Eine Farbe",
   3840: "Erlaube Mitteilungen, damit deine Apple Watch dir vor jeder Abbiegung aufs Handgelenk tippt.",
   3841: "Sperre dein iPhone, bevor du es einsteckst, damit deine Apple Watch dir aufs Handgelenk tippen kann.",
+  3860: "Dieses Skigebiet ist diesen Winter nicht in Betrieb ({0}).",
 };

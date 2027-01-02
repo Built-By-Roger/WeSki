@@ -54,7 +54,8 @@ once the globe arrives, Ski Here is tapped or 4 s pass (`holdMapBuild` in `src/m
 
 The panel has the search, Use my location (sorts by distance) and a Favorites filter (favourites are kept on the phone as
 `favorites`). Each mountain shows its mountain card picture, or a painted `thumbSvg` when it has none, and opens a preview
-card with a Favorite star, Ski Here and Join Group.
+card with a Favorite star, Ski Here and Join Group. A mountain closed for the winter says so there and under "Lift & run status"
+(`notRunning`, `CLOSED_THIS_WINTER.md`).
 
 Globe (2026-11-18): the first tap on the globe slides the mountain list down to its bar (as dragging the bar down does)
 so the globe fills the space (`globe.onTap` in `openStart`); after that, tapping zooms in on that spot (`zoomAt` in `src/globe.js`, four steps down to about 220 km

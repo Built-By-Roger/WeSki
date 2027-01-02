@@ -122,6 +122,7 @@ ${p.local ? `<p class="where" translate="no">${esc(p.local)}</p>` : ''}<p class=
 <h2>${f.runs ? `Runs by rating (${esc(f.runs)})` : 'Runs'}</h2>
 ${f.runs ? `<ul class="list">${rated}${guessed}</ul>
 <p class="note">Runs are counted by name. A run with parts of different ratings counts at its hardest part.${f.unlisted ? ` ${esc(f.unlisted)} of these ${f.unlisted === 1 ? 'is' : 'are'} not on the resort’s trail map: ${f.unlisted === 1 ? 'its rating is' : 'their ratings are'} unconfirmed.` : ''}</p>` : `<p>${f.unnamed ? 'Our map data has no run names for this mountain, so its runs are not counted. The 3D map shows them.' : 'Our map data has no runs for this mountain.'}</p>`}
+${p.notRunning ? `<p class="note"><b>This ski area does not run this winter (${esc(p.notRunning)}).</b></p>` : ''}
 ${p.checked === false ? '<p class="note">Trail ratings not yet checked against the resort’s own list: they come from OpenStreetMap. Signs on the mountain always win.</p>' : ''}
 ${p.coarse ? '<p class="note">Lower-detail terrain for this mountain: the 3D slopes look smoother than they are.</p>' : ''}
 <h2>Lifts (${esc(f.lifts.length)})</h2>

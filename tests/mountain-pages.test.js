@@ -4,6 +4,7 @@ import { describe, it, expect, vi, afterEach } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { mountainFacts, parseLight } from '../worker/mountainpage.js';
 import { SECURITY_HEADERS } from '../worker/headers.js';
+import { GONE } from '../src/resorts.js';
 
 vi.mock('cloudflare:workers', () => ({ DurableObject: class { constructor(ctx, env) { this.ctx = ctx; this.env = env; } } }));
 vi.mock('./static/manifest.js', () => ({ FILES: {} }));
@@ -94,6 +95,13 @@ describe('a mountain\'s page', () => {
     expect(html).toContain('Rating not in the map data, shown as a guess: <b>1</b>');
     expect(html).toContain('Trail ratings not yet checked against the resort’s own list');
     expect(html).toContain(new Intl.DisplayNames(['en'], { type: 'region' }).of(place.region.slice(-2)));
+  });
+
+  it('says when the ski area does not run this winter, and has no page for a mountain that was taken out', async () => {
+    const off = INDEX.find((p) => p.notRunning);
+    expect((await ask(`/mountains/${off.id}`, { [off.id]: { map: map() } })).html).toContain(`This ski area does not run this winter (${off.notRunning}).`);
+    expect((await ask('/mountains/stowe', { stowe: { map: map() } })).html).not.toContain('does not run this winter');
+    expect((await ask(`/mountains/${GONE[0].id}`, { [GONE[0].id]: { map: map() } })).res.status).toBe(404);
   });
 
   it('says why there is no count when the map has no run names', async () => {
