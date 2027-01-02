@@ -2364,7 +2364,12 @@
   },
   "fujimi-panorama": {
    "country": "JP",
-   "checked": "2026-12-13"
+   "phone": "+81 90-2499-3446",
+   "tel": "+819024993446",
+   "label": "Fujimi Panorama Ski Patrol (emergency)",
+   "source": "https://www.fujimipanorama.com/snow/course/",
+   "source_note": "On the course page, read 2027-01-02: パトロール緊急連絡先: 090-2499-3446",
+   "checked": "2027-01-02"
   },
   "fukui-izumi": {
    "country": "JP",
@@ -4023,7 +4028,12 @@
   },
   "marunuma-kogen": {
    "country": "JP",
-   "checked": "2026-12-13"
+   "phone": "+81 80-2671-5508",
+   "tel": "+818026715508",
+   "label": "Marunuma Kogen Ski Patrol (emergency)",
+   "source": "https://www.marunuma.jp/winter/wp/wp-content/uploads/2024/11/course-map2025.pdf",
+   "source_note": "Course map of 2025, still the download on www.marunuma.jp/winter/course-guide/, read 2027-01-02: 緊急通報ダイヤル パトロール本部電話番号 080-2671-5508. The newer picture of the map on that page (2026) has the words パトロール本部電話番号 but no number.",
+   "checked": "2027-01-02"
   },
   "massanutten": {
    "country": "US",
@@ -4244,7 +4254,12 @@
   },
   "montage-mountain": {
    "country": "US",
-   "checked": "2026-12-13"
+   "phone": "570-344-4621",
+   "tel": "+15703444621",
+   "label": "Montage Mountain Ski Patrol (emergency)",
+   "source": "https://www.montagemountainresorts.com/trails/",
+   "source_note": "Printed on the trail map of winter 2026 on that page (MM_Winter26_TrailMap_Website_V1.jpg), read 2027-01-02: \"Ski Patrol 570-344-4621 in case of an emergency\".",
+   "checked": "2027-01-02"
   },
   "montagnes-de-lans": {
    "country": "FR",
