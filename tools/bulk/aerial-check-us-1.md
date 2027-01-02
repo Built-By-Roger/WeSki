@@ -15,6 +15,10 @@ Every map was pulled fresh, and its build compared with live, before the photos 
 | Ragged Mountain (`ragged`) | 2dce80680f1c | 7 / 7 | 10 of 10 | 2 |
 | Mohawk Mountain (`mohawk-mountain`) | f1f33e807d85 | 4 / 4 | 14 of 14 | 2 |
 | Whitecap Mountain (`whitecap-mountain`) | affc943195c0 | 4 / 4 | 12 of 12 | 9 |
+| Lost Trail (`lost-trail`) | 4db4754fefb2 | 11 / 11 | 16 of 16 | 18 |
+| White Pass (`white-pass`) | 37507010c222 | 13 / 13 | 16 of 16 | 25 |
+| Eldora (`eldora`) | 28d14b5ace85 | 7 / 7 | 20 of 20 | 37 |
+| Timberline Lodge (`timberline-lodge`) | f0b77d9b9d2b | 16 / 16 | 24 of 24 | 33 |
 
 These are nine of the thirteen maps of `us-map-shifts.md`, whose wrong shift of 9 to 18 m was taken out in December. **Without the shift their runs lie in their cuts.** Many lie in the shaded half of the cut, up to about 12 m from its middle, and stay.
 
@@ -60,3 +64,22 @@ These are nine of the thirteen maps of `us-map-shifts.md`, whose wrong shift of 
 
 - **Nothing to move.** Davos, South Pole Slide, Hintertux and Courchevel lie within 10 m of their narrow lanes.
 - The upper 300 m of Matterhorn (549475863) lie under closed trees with no lane of their own (row 1953).
+
+## Lost Trail (2027-01-02)
+
+- **Nothing to move.** Sacajawea, Lewis and Clark, Super G and Two Dot lie at the south edge of their lanes. Bill's Bluff, Ice Tea, Hideout and Powder Bowl go through open trees with no lane beside them.
+- Candy Stick (473190446, green) goes about 170 m through open forest with no lane (row 1961).
+
+## White Pass (2027-01-02)
+
+- **Moved: Base Area Access (1373234385, green).** It lay in trees up to 15 m north-west of its lane inside the box x 1900 to 1990, y 2540 to 2640, and cut off the bend at x 1540 to 1610, y 2130 to 2250. At most 13.3 m moved, length 1,362 to 1,371 m, climb 5.9 m before and after. Steepest 30 m from 24.2 to 25.0 degrees at (1775 to 1802, 2417 to 2437), where the line did not move. Photo score 0.08 to 0.09: the lane is narrow and half in shade. Copy f8931373dddf.
+
+## Eldora (2027-01-02)
+
+- **Moved: Alpenhorn (463932030, black).** It lay in closed forest beside its cut inside the box x 790 to 985, y 1370 to 1665. At most 19.3 m moved, length 892 to 884 m, no climb. Steepest 30 m from 26.4 to 26.6 degrees at (1085 to 1107, 1863 to 1889), where the line did not move. Photo score 0.07 to 0.11: tree shadow covers half of the cut. Copy 1da01090b89e.
+- Reel It In (1443965732, blue) goes through closed forest with no cut under it (row 1959).
+
+## Timberline Lodge (2027-01-02)
+
+- **Nothing to move.** Uncle Jon's Band, Buzz Cut, Vicky's Run, Norm's, Back Way, Molly's Run and Kruser lie in the shaded side of their cuts. Above the tree line everything is open ground.
+- EZ Way, Waterline and parts of Wy'East and Uncle Jon's Band go through closed forest with no cut (row 1960).

@@ -30,6 +30,38 @@
   "skimap": "184",
   "web": "https://www.skiwhitepass.com"
  },
+ "way_pts": {
+  "1373234385": {
+   "pts": [
+    [-121.409426, 46.6152],
+    [-121.40909, 46.615737],
+    [-121.408714, 46.616518],
+    [-121.408194, 46.617458],
+    [-121.407824, 46.617845],
+    [-121.407186, 46.618338],
+    [-121.406463, 46.618927],
+    [-121.405583, 46.619311],
+    [-121.405247, 46.619571],
+    [-121.405239, 46.619868],
+    [-121.405155, 46.620047],
+    [-121.405019, 46.620216],
+    [-121.40462, 46.6204],
+    [-121.404307, 46.620605],
+    [-121.403995, 46.620811],
+    [-121.402814, 46.621665],
+    [-121.401597, 46.622277],
+    [-121.400915, 46.622814],
+    [-121.400561, 46.623033],
+    [-121.400149, 46.623262],
+    [-121.399856, 46.623447],
+    [-121.399642, 46.623633],
+    [-121.399547, 46.623826],
+    [-121.398865, 46.624729]
+   ],
+   "len": 1362,
+   "why": "Line lay in trees up to 15 m north-west of its lane for about 80 m at x 1900-1990, y 2540-2640, and cut off the bend at x 1540-1610, y 2130-2250. Moved onto the one continuous lane seen on the enlarged USGS photo (2027-01-02). Photo score 0.08 to 0.09 (lane is narrow and half in shade). Climb 5.9 m before and after, steepest 30 m 24.2 to 25.0 degrees at x 1775-1802, y 2417-2437, a place that did not move; no trip changed."
+  }
+ },
  "area_name": "White Pass Ski Area",
  "area_buffer": 300,
  "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",

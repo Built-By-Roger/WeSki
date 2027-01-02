@@ -175,7 +175,7 @@ Findings, and from 2027-01-02 on also moved lines. Every map was pulled fresh, a
 
 ## Elsigenalp (2027-01-02)
 
-- **Moved: 126 Talabfahrt (949455813, blue).** For about 580 m just below the top station the line lay up to 43 m beside the road, in closed forest, and cut across its two bends. The road is the only open strip. Steepest 30 m from 27 to 15 degrees, climb 5.1 m as before. Box x 1780 to 1960, y 2040 to 2520. The light/dark score stays 0.00, because the road lies in deep shade: exception under the written rule. Copy 5db72a57a738, figures in `queue-copies.md`.
+- **Moved: 126 Talabfahrt (949455813, blue).** For about 580 m just below the top station the line lay up to 43 m beside the road, in closed forest, and cut across its two bends. The road is the only open strip. Steepest 30 m from 27 to 15 degrees, climb 5.1 m as before. Box x 1780 to 1960, y 2040 to 2520. The light/dark score goes from 0.24 to 0.22, because the road lies in deep shade: exception under the written rule. Copy 5db72a57a738, figures in `queue-copies.md`.
 - Further down, at (1240 to 1310, 2490 to 2660), the line lies up to 13 m beside the road on open meadow. Left.
 
 ## Savognin (2027-01-02)
@@ -188,7 +188,7 @@ Findings, and from 2027-01-02 on also moved lines. Every map was pulled fresh, a
 
 ## Gstaad-Saanen-Rougemont (2027-01-02)
 
-- **Moved: five lines, four of them off a building.** Every limit of the rule for such cases holds (below). The light/dark score stays at 0.00 for all five.
+- **Moved: five lines, four of them off a building.** Every limit of the rule for such cases holds (below). The light/dark score rises for none of the five by the 0.05 the check asks (between 0.01 less and 0.02 more). Corrected 2027-01-02: the scores first written here were 0.00 because the check had asked the wrong photo source; measured again on the right photo.
 
 | Run | Why | Box | Farthest moved | Climb | Steepest 30 m |
 | --- | --- | --- | --- | --- | --- |
