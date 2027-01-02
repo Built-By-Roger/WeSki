@@ -870,3 +870,16 @@ Climb and steepest 30 m of each line are in `aerial-check-swiss-2.md`. No level,
 Trips with today's directions and with v.1.3.0, the same result for both: Gstaad 760, Rinerhorn 364; none lost, none with more or less ground above the skier's level, none over 5 minutes longer. No run lost its way in or out (37 and 43 checked). The three map test suites pass. Nothing was tried on a real phone.
 
 All six are exceptions to the light/dark test, which stays at 0.00: five cross open ground or water, where there is no cut, and the forest road of 80 lies in shade.
+
+## 2027-01-02, third group: three lines led off a barn, a tarn and a stream
+
+| Mountain | Live build before | Copy | What changed |
+| --- | --- | --- | --- |
+| Wildhaus (`wildhaus`) | 070deca87ada | 860fe7c3e4c7 (`-air`) | Galferroute beside the barn it crossed, at most 7.4 m moved |
+| Madrisa (`madrisa`) | 1ed17c570398 | c24675bf926b (`-air`) | 4 past a small tarn and 10 over its road bridge, at most 12 m moved |
+
+Climb and steepest 30 m of each line are in `aerial-check-swiss-2.md`. No level, colour or guess mark changed.
+
+Trips with today's directions and with v.1.3.0, the same result for both: Wildhaus 612, Madrisa 1,104; none lost, none with more ground above the skier's level, none over 5 minutes longer. No run lost its way in or out (49 and 26 checked). The three map test suites pass. Nothing was tried on a real phone.
+
+All three are exceptions to the light/dark test, whose score does not rise: they cross open ground, or a road in shade.
