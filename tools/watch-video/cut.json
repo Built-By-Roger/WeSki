@@ -1,0 +1,242 @@
+{
+"crf": 21,
+"early": {
+"phone": [
+{
+"mark": "run",
+"plus": 60000
+},
+6000
+]
+},
+"scenes": [
+{
+"from": {
+"mark": "open",
+"plus": -1000
+},
+"to": {
+"mark": "open-end",
+"plus": -3000
+},
+"speed": 2.5,
+"text": "Open a mountain on the iPhone: its map appears on the watch"
+},
+{
+"from": {
+"mark": "start",
+"plus": 0
+},
+"to": {
+"mark": "start-end",
+"plus": -5000
+},
+"speed": 1.5,
+"text": "Press Start tracking on the watch: the iPhone starts too"
+},
+{
+"from": {
+"mark": "run",
+"plus": 0
+},
+"to": {
+"mark": "run-end",
+"plus": 0
+},
+"speed": 6,
+"text": "Ski a run: the watch map turns with you, and the iPhone locks itself"
+},
+{
+"from": {
+"mark": "crown",
+"plus": 0
+},
+"to": {
+"mark": "crown-end",
+"plus": 0
+},
+"speed": 2.5,
+"text": "Turn the crown to see the whole mountain, and back"
+},
+{
+"from": {
+"mark": "slide",
+"plus": 0
+},
+"to": {
+"mark": "slide-end",
+"plus": 0
+},
+"speed": 1.5,
+"text": "Slide the map with a finger, then go back to where you are"
+},
+{
+"from": {
+"mark": "lift",
+"plus": 0
+},
+"to": {
+"mark": "lift-end",
+"plus": -4000
+},
+"speed": 30,
+"text": "On the lift: the watch shows the minutes left"
+},
+{
+"from": {
+"mark": "today",
+"plus": 0
+},
+"to": {
+"mark": "today-end",
+"plus": 0
+},
+"speed": 3,
+"text": "Today: the day so far on the watch"
+},
+{
+"from": {
+"mark": "sos",
+"plus": 0
+},
+"to": {
+"mark": "sos-end",
+"plus": 0
+},
+"speed": 2.5,
+"text": "Emergency: ski patrol's number and where you are"
+},
+{
+"from": {
+"mark": "save",
+"plus": 0
+},
+"to": {
+"mark": "save-end",
+"plus": 0
+},
+"speed": 3.5,
+"text": "End and save the day on the watch"
+},
+{
+"from": {
+"mark": "day",
+"plus": 0
+},
+"to": {
+"mark": "join",
+"plus": 0
+},
+"speed": 3,
+"text": "The saved day is on the iPhone"
+},
+{
+"from": {
+"mark": "join",
+"plus": 0
+},
+"to": {
+"mark": "join-end",
+"plus": 0
+},
+"speed": 3,
+"text": "Join friends on the iPhone with their group code"
+},
+{
+"from": {
+"mark": "friends",
+"plus": 0
+},
+"to": {
+"mark": "friends-end",
+"plus": 0
+},
+"speed": 2,
+"text": "Your friends are on both maps"
+},
+{
+"from": {
+"mark": "list",
+"plus": 0
+},
+"to": {
+"mark": "anna",
+"plus": 0
+},
+"speed": 2,
+"text": "Friends on the watch: how far away each one is"
+},
+{
+"from": {
+"mark": "anna",
+"plus": 0
+},
+"to": {
+"mark": "go-end",
+"plus": 0
+},
+"speed": 2,
+"text": "Choose Anna and press Take me there: directions start on the iPhone"
+},
+{
+"from": {
+"mark": "directions",
+"plus": 0
+},
+"to": {
+"mark": "directions-end",
+"plus": 0
+},
+"speed": 1.5,
+"text": "The same blue route on both"
+},
+{
+"from": {
+"mark": "follow",
+"plus": 0
+},
+"to": {
+"mark": "turn",
+"plus": 9000
+},
+"speed": 6,
+"text": "Ski there: the watch shows the next turn"
+},
+{
+"from": {
+"mark": "turn",
+"plus": 9000
+},
+"to": {
+"mark": "turn-end",
+"plus": 7000
+},
+"speed": 1.5,
+"text": "Stop, and the iPhone unlocks: the same route and turn"
+},
+{
+"from": {
+"mark": "turn-end",
+"plus": 7000
+},
+"to": {
+"mark": "arrive",
+"plus": 10000
+},
+"speed": 8,
+"text": "On to Anna"
+},
+{
+"from": {
+"mark": "arrive",
+"plus": 10000
+},
+"to": {
+"mark": "arrive",
+"plus": 15400
+},
+"speed": 1,
+"text": "Arrived, on both"
+}
+]
+}

@@ -1,7 +1,9 @@
 """Puts the two films side by side: plain device frames, a caption, and a soft circle where each real touch was.
 Both films are cut at the same moments and sped up by the same factor, so they stay in step.
 Usage: python3 compose.py <results folder with phone.mov, watch.mov, film.json> <cut.json> <out.mp4>
-cut.json: {"offset": {"phone": ms, "watch": ms}, "scenes": [{"from": mark or ms, "to": ..., "speed": 1, "text": "..."}]}
+cut.json: {"early": {"phone": [mark or ms, ms]}, "scenes": [{"from": mark or ms, "to": ..., "speed": 1, "text": "..."}]}
+early: from that moment on, this film shows everything so many ms too soon (the recorder lost time there), so it is held back.
+Give watch.mov through even.py first: its stored times have long gaps.
 """
 import json
 import subprocess
@@ -29,12 +31,14 @@ class Film:
         self.who, path = who, f"{src}/{who}.mov"
         w, h = size(path)
         self.h, self.w = height, round(height * w / h / 2) * 2
-        self.start = film[who] + cut.get("offset", {}).get(who, 0)
+        self.start, self.early = film[who], cut.get("early", {}).get(who)
         self.p = subprocess.Popen(["ffmpeg", "-v", "error", "-i", path, "-vf", f"fps={FPS},scale={self.w}:{self.h}:flags=lanczos", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE, bufsize=1 << 24)
         self.n, self.last = -1, None
 
-    def at(self, ms):
-        want = max(0, int((ms - self.start) / 1000 * FPS))
+    def at(self, t):
+        if self.early and t >= ms(self.early[0]):
+            t -= self.early[1]
+        want = max(0, int((t - self.start) / 1000 * FPS))
         while self.n < want:
             b = self.p.stdout.read(self.w * self.h * 3)
             if len(b) < self.w * self.h * 3:
