@@ -22,6 +22,7 @@ enum L10n {
         "End and save": ["Terminar y guardar", "Arrêter et enregistrer", "Beenden und speichern", "Termina e salva", "Terminar e guardar", "Stoppen en bewaren", "終了して保存", "끝내고 저장", "结束并保存"],
         "Keep tracking": ["Seguir registrando", "Continuer le suivi", "Weiter aufzeichnen", "Continua a tracciare", "Continuar a registar", "Blijven bijhouden", "記録を続ける", "계속 기록", "继续记录"],
         "Emergency": ["Emergencia", "Urgence", "Notfall", "Emergenza", "Emergência", "Noodgeval", "緊急", "긴급", "紧急"],
+        "Answer the question on your iPhone": ["Responde a la pregunta en tu iPhone", "Réponds à la question sur ton iPhone", "Beantworte die Frage auf deinem iPhone", "Rispondi alla domanda sul tuo iPhone", "Responde à pergunta no teu iPhone", "Beantwoord de vraag op je iPhone", "iPhoneの質問に答えてください", "iPhone의 질문에 답해 주세요", "请回答 iPhone 上的问题"],
         "Waiting for GPS on your iPhone": ["Esperando el GPS de tu iPhone", "En attente du GPS de ton iPhone", "Warte auf GPS des iPhones", "In attesa del GPS dell'iPhone", "À espera do GPS do iPhone", "Wachten op gps van je iPhone", "iPhoneのGPSを待っています", "iPhone의 GPS를 기다리는 중", "正在等待 iPhone 的 GPS"],
         "1 run": ["1 bajada", "1 descente", "1 Abfahrt", "1 discesa", "1 descida", "1 afdaling", "1本", "1회 활강", "1 趟"],
         "{0} runs": ["{0} bajadas", "{0} descentes", "{0} Abf.", "{0} discese", "{0} descidas", "{0} afdalingen", "{0}本", "{0}회 활강", "{0} 趟"],

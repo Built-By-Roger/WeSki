@@ -1907,6 +1907,9 @@ function askMapHelp() {
     <p class="note" style="text-align:center"><a href="/legal/privacy" target="_blank" rel="noopener noreferrer">Privacy policy</a></p></div>`);
 }
 
+/** The phone's first question about location is open and unanswered. */
+const askingLocation = () => !!$('#modal .maphelp') && !isHidden('#modal');
+
 let lock = null;
 async function wakeLock() {
   // Keep the screen awake while tracking/sharing: iOS stops web GPS when the screen locks.
@@ -4951,7 +4954,7 @@ function pushWatch(force = false) {
   bridge.push(watchSnapshot({
     map, pos: inMap ? { x: me.x, y: me.y, up } : null,
     units: S.units, lang: getLang(), resort: S.place?.name || null,
-    track: { on: !!S.tracker, kind: S.session?.kind || null, state: S.tracker ? ['idle', 'ski', 'lift'][S.tracker.state] : null, gps: !!fresh },
+    track: { on: !!S.tracker, kind: S.session?.kind || null, state: S.tracker ? ['idle', 'ski', 'lift'][S.tracker.state] : null, gps: !!fresh, ...(askingLocation() ? { ask: true } : {}) },
     here, speed: fresh ? fmtSpeed(S.me.speed || 0) : null, speedUnit: speedUnit(),
     moving: !!S.mlock?.locked, stats: watchStats(), group, nav: watchNavNow(),
     // not following directions: the wait at the lift just ahead, when skiers have reported one
@@ -4970,7 +4973,13 @@ function liftMins() {
 function watchCommand(c) {
   if (c.type === 'map') window.SkiWithMeWatch?.resend();
   if (S.place && S.resort) {
-    if (c.type === 'start' && !S.tracker) { startSession('solo'); renderSheet(); renderChrome(); toast(t('Tracking started from your watch.')); }
+    if (c.type === 'start' && !S.tracker) {
+      startSession('solo');
+      // the first time, the phone asks about map help before it turns location on. The phone may be in a pocket, so record
+      // right away when location is already allowed; the watch says that a question waits (askingLocation)
+      if (askingLocation()) { const { loc } = S; loc.startIfAllowed(() => S.loc === loc && needsLocation()); }
+      renderSheet(); renderChrome(); toast(t('Tracking started from your watch.'));
+    }
     // a group ski day ends when the skier leaves the group, on the phone, as on the phone's own Group tab
     else if (c.type === 'stop' && S.tracker && S.session?.kind !== 'group') endSession(t('Tracking ended from your watch.')).then(() => { S.historyLoaded = false; renderSheet(); });
     else if (c.type === 'friend') { const f = friends().find((m) => m.id === c.id); if (f) startNav({ type: 'friend', id: f.id, name: f.name }).catch(console.warn); }
