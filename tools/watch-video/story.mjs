@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { CAST, Friend, along, chain, length, lift, newGroup, router, run, startServer, wait } from './world.mjs';
-import { Gps, Hand, bridge, bridgePresses, calm, deadline, devices, film, freshLink, install, keepNotes, realLink, say, settle, shot, simctl } from './mac.mjs';
+import { Gps, Hand, bridge, bridgePresses, calm, deadline, devices, film, freshLink, install, keepNotes, say, settle, shot, simctl } from './mac.mjs';
 
 const built = resolve(process.argv[2]), out = resolve(process.argv[3]);
 mkdirSync(out, { recursive: true });
@@ -40,14 +40,24 @@ try {
   await watch.must('launch', {}, 120000); await phone.must('launch', {}, 120000);
   await wait(12000);
   filming = await film(d, out);
-  await phone.tap('I have read and agree', { kind: 'switch', wait: 60, dx: -163 });
-  await wait(1500);
-  if (!realLink()) bridge();
+  bridge();
+  const agree = { text: 'I understand and agree', kind: 'button' };
+  // the first touch after the start is sometimes lost: look whether the box is ticked, and touch it again if not
+  for (let i = 0; i < 4; i++) {
+    await phone.tap('I have read and agree', { kind: 'switch', wait: 60, dx: -163 }); await wait(1500);
+    const b = await phone.do('find', agree), t = await phone.do('find', { text: 'I have read and agree', kind: 'switch' });
+    say(`button ${b.enabled}, box ${t.value}`);
+    if (b.enabled || t.value === '1') break;
+  }
   await scene('open', async () => {
-    await phone.tap('I understand and agree');
-    if (!(await watch.do('find', { text: 'Start tracking', wait: 60 }, 120000)).ok) { bridge(); await watch.must('find', { text: 'Start tracking', wait: 60 }, 120000); }
+    for (let i = 0; i < 3; i++) {
+      await phone.tap('I understand and agree'); await wait(1500);
+      if (!(await phone.do('find', agree)).ok) break;
+    }
+    await watch.must('find', { text: 'Start tracking', wait: 90 }, 150000);
     await wait(6000);
   });
+  if (bad) throw new Error('the mountain did not open: no use in going on');
   await scene('start', async () => { await gps.idle(); await watch.tap('Start tracking'); await wait(14000); });
   await scene('run', async () => { await gps.ski(down, 11); await wait(10000); });
   await scene('crown', async () => {
