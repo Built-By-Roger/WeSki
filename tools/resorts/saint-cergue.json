@@ -30,6 +30,28 @@
   "skimap": null,
   "web": "https://www.st-cergue.ch/activites/33511"
  },
+ "way_pts": {
+  "264170699": {
+   "pts": [
+    [6.155601, 46.442889],
+    [6.155437, 46.443066],
+    [6.155512, 46.444039],
+    [6.155696, 46.444483],
+    [6.15578, 46.444984],
+    [6.155666, 46.445122],
+    [6.155588, 46.445262],
+    [6.155605, 46.445332],
+    [6.155735, 46.44537],
+    [6.155864, 46.445385],
+    [6.155935, 46.445417],
+    [6.155997, 46.445543],
+    [6.156223, 46.445624],
+    [6.156529, 46.445678]
+   ],
+   "len": 364,
+   "why": "Aerial photo (swisstopo) read 2027-01-02: the line crossed the south-east corner of a fenced tennis court by the bottom lift; led round the corner over the open grass between the fence and the trees, at most 8.4 m moved. Climb 0.4 m as before, steepest 30 m 21.3 to 22.3 degrees, measured higher up where the line did not move. The light/dark score stays at 0.76 because open grass has no cut."
+  }
+ },
  "area_name": "Saint-Cergue",
  "area_buffer": 300,
  "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",

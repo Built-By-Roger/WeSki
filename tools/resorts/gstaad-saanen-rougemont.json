@@ -165,7 +165,7 @@
     [7.241089, 46.453845]
    ],
    "len": 2852,
-   "why": "On the swisstopo aerial photo (2027-01-02) the red 83 went over the south half of a house at (3125,1208); it now follows the road round it, 12.4 m from the old line at most. Climb 3.4 to 3.5 m, steepest 30 m 20.8 to 21.0 degrees. No forest cut, so the photo score stays 0.00."
+   "why": "On the swisstopo aerial photo (2027-01-02) the red 83 went over the south half of a house at (3125,1208); it now follows the road round it, 12.4 m from the old line at most. Climb 3.4 to 3.5 m, steepest 30 m 20.8 to 21.0 degrees. No forest cut, so the photo score stays at 0.37."
   },
   "92938531": {
    "pts": [
@@ -208,7 +208,7 @@
     [7.241793, 46.45368]
    ],
    "len": 1827,
-   "why": "On the swisstopo aerial photo (2027-01-02) the blue 80 runs on the forest road; between (3659,768) and (3893,1004) our line lay in the trees up to 22 m beside it. Moved 1.4 m on average, 22.3 m at most; climb 2.5 to 0.3 m, steepest 30 m 19.1 to 19.6 degrees (below, where the line is unchanged). The photo score stays 0.00 because the road lies in deep shade."
+   "why": "On the swisstopo aerial photo (2027-01-02) the blue 80 runs on the forest road; between (3659,768) and (3893,1004) our line lay in the trees up to 22 m beside it. Moved 1.4 m on average, 22.3 m at most; climb 2.5 to 0.3 m, steepest 30 m 19.1 to 19.6 degrees (below, where the line is unchanged). The photo score does not rise (0.30 to 0.29) because the road lies in deep shade."
   }
  },
  "area_name": "Gstaad - Saanen - Rougemont",

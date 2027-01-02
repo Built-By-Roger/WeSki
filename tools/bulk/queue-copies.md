@@ -854,7 +854,7 @@ The Lägerpiste crosses open meadow, where there is no cut to follow: it was mov
 
 Trips with today's directions and with v.1.3.0: Elsigenalp 924, Hunter 924; none lost, none with more ground above the skier's level, none over 5 minutes longer, and one at Elsigenalp with less. Zermatt with today's directions: 34,584, none lost, none with more ground above the level, none over 5 minutes longer; with v.1.3.0 the same. No run lost its way in or out (383, 38 and 78 checked).
 
-The two moved lines are exceptions to the light/dark test, which stays at 0.00: the Talabfahrt's road lies in deep shade, and the KMC path is no forest cut.
+The two moved lines are exceptions to the light/dark test, whose score does not rise (0.24 to 0.22 and 0.26 to 0.22): the Talabfahrt's road lies in deep shade, and the KMC path is no forest cut. Corrected 2027-01-02: the scores first written here were 0.00 because the check had asked the wrong photo source; measured again on the right photo.
 
 The three map test suites pass. Nothing was tried on a real phone.
 
@@ -869,4 +869,83 @@ Climb and steepest 30 m of each line are in `aerial-check-swiss-2.md`. No level,
 
 Trips with today's directions and with v.1.3.0, the same result for both: Gstaad 760, Rinerhorn 364; none lost, none with more or less ground above the skier's level, none over 5 minutes longer. No run lost its way in or out (37 and 43 checked). The three map test suites pass. Nothing was tried on a real phone.
 
-All six are exceptions to the light/dark test, which stays at 0.00: five cross open ground or water, where there is no cut, and the forest road of 80 lies in shade.
+All six are exceptions to the light/dark test, whose score does not rise by the 0.05 it asks: five cross open ground or water, where there is no cut, and the forest road of 80 lies in shade.
+
+## 2027-01-02, third group: three lines led off a barn, a tarn and a stream
+
+| Mountain | Live build before | Copy | What changed |
+| --- | --- | --- | --- |
+| Wildhaus (`wildhaus`) | 070deca87ada | 860fe7c3e4c7 (`-air`) | Galferroute beside the barn it crossed, at most 7.4 m moved |
+| Madrisa (`madrisa`) | 1ed17c570398 | c24675bf926b (`-air`) | 4 past a small tarn and 10 over its road bridge, at most 12 m moved |
+
+Climb and steepest 30 m of each line are in `aerial-check-swiss-2.md`. No level, colour or guess mark changed.
+
+Trips with today's directions and with v.1.3.0, the same result for both: Wildhaus 612, Madrisa 1,104; none lost, none with more ground above the skier's level, none over 5 minutes longer. No run lost its way in or out (49 and 26 checked). The three map test suites pass. Nothing was tried on a real phone.
+
+All three are exceptions to the light/dark test, whose score does not rise: they cross open ground, or a road in shade.
+
+## 2027-01-02, fourth group: two lines led off two roofs
+
+| Mountain | Live build before | Copy | What changed |
+| --- | --- | --- | --- |
+| La Berra (`la-berra`) | 2f8b90d5b68f | 1335a8a5407f (`-air`) | Le Brand and Les Pointes clear of the buildings at the valley station, at most 7.1 m and 3.9 m moved |
+
+Climb and steepest 30 m of each line are in `aerial-check-swiss-2.md`. No level, colour or guess mark changed.
+
+Trips with today's directions and with v.1.3.0, the same result for both: 180; none lost, none with more ground above the skier's level, none over 5 minutes longer. No run lost its way in or out (15 checked). The three map test suites pass. Nothing was tried on a real phone.
+
+Both are exceptions to the light/dark test, whose score does not rise: they cross open ground beside buildings.
+
+## 2027-01-02, fifth group: three lines led off three buildings
+
+| Mountain | Live build before | Copy | What changed |
+| --- | --- | --- | --- |
+| Nara (`nara`) | 160ac5381e35 | 900d951dad94 (`-air`) | 7 Monti and 6 Pian Di clear of two buildings, at most 13 m and 10 m moved |
+| Stoos (`stoos`) | 6f2eb88c251d | 644439d35c31 (`-air`) | an unnamed blue run clear of the hotel's porch, at most 5.5 m moved |
+
+Climb and steepest 30 m of each line are in `aerial-check-swiss-2.md`. No level, colour or guess mark changed.
+
+Trips with today's directions and with v.1.3.0, the same result for both: Nara 364, Stoos 1,512; none lost, none over 5 minutes longer. Stoos: none with more ground above the skier's level. Nara: 21 trips with 8 m more, because 7 Monti, the only way to the valley, is itself 8 m longer now. No run lost its way in or out (27 and 32 checked). The three map test suites pass. Nothing was tried on a real phone.
+
+7 Monti and the Stoos run are exceptions to the light/dark test, whose score does not rise: they cross open ground beside buildings. 6 Pian Di passes it (0.14 to 0.29).
+
+## 2027-01-02, sixth group: six lines led onto a road and off three roofs, a pond and a tennis court
+
+| Mountain | Live build before | Copy | What changed |
+| --- | --- | --- | --- |
+| Meiringen-Hasliberg (`meiringen-hasliberg`) | 232288ca4873 | ec5389742006 (`-air`) | an unnamed red onto its forest road, two blue runs clear of a barn and a gondola station, 8 off a small pond, at most 12.6 m moved |
+| Saint-Cergue (`saint-cergue`) | dccff184b57b | 2aeba4151edb (`-air`) | Corps de Garde round the corner of a tennis court, at most 8.4 m moved |
+| Brunni-Haggenegg (`brunni-haggenegg`) | fb7e08bbfc9b | 89c2704d4437 (`-air`) | an unnamed blue run between a hut and the restaurant, at most 7.4 m moved |
+
+Climb and steepest 30 m of each line are in `aerial-check-swiss-2.md`. No level, colour or guess mark changed.
+
+Trips with today's directions and with v.1.3.0, the same result for both: Meiringen-Hasliberg 1,984, Saint-Cergue 180, Brunni-Haggenegg 180; none lost, none with more ground above the skier's level, none over 5 minutes longer. No run lost its way in or out (62, 12 and 11 checked). The three map test suites pass. Nothing was tried on a real phone.
+
+All six are exceptions to the light/dark test, whose score does not rise: five cross open ground, and the forest road lies in shade.
+
+## 2027-01-02, seventh group: five lines led off four roofs and out of a clump of trees
+
+| Mountain | Live build before | Copy | What changed |
+| --- | --- | --- | --- |
+| Amden-Arvenbüel (`amden-arvenbuel`) | f13049f0e9dd | fe3d10dd7a0e (`-air`) | two unnamed blue runs clear of a house and a hut, at most 10.1 m moved |
+| Sarn-Heinzenberg (`sarn-heinzenberg`) | 12eda7672e8b | f0cc9a3791f0 (`-air`) | an unnamed blue run clear of a hut, another onto the grass strip beside a clump of spruce, at most 24.4 m moved |
+| Fideriser Heuberge (`fideriser-heuberge`) | fb3e481aa037 | 8371767ce82b (`-air`) | an unnamed blue run clear of a hut, at most 5.9 m moved |
+
+Climb and steepest 30 m of each line are in `aerial-check-swiss-2.md`. No level, colour or guess mark changed.
+
+Trips with today's directions and with v.1.3.0, the same result for both: Amden-Arvenbüel 60, Sarn-Heinzenberg 24, Fideriser Heuberge 60; none lost, none with more ground above the skier's level, none over 5 minutes longer. No run lost its way in or out (11, 13 and 9 checked). The three map test suites pass. Nothing was tried on a real phone.
+
+All five are exceptions to the light/dark test, whose score does not rise: they cross open ground.
+
+## White Pass and Eldora, lines only (2027-01-02, #837)
+
+| Mountain | Live build before | Copy | What changed |
+| --- | --- | --- | --- |
+| White Pass (`white-pass`) | 37507010c222 | f8931373dddf (`-air`) | Base Area Access (green) onto its lane, at most 13.3 m moved |
+| Eldora (`eldora`) | 28d14b5ace85 | 1da01090b89e (`-air`) | Alpenhorn (black) onto its cut, at most 19.3 m moved |
+
+Climb, steepest 30 m and photo score of each line are in `aerial-check-us-1.md`. No level, colour or guess mark changed.
+
+Trips with today's directions and with v.1.3.0, the same result for both: White Pass 480, Eldora 760; none lost, none with more ground above the skier's level, none over 5 minutes longer. No run lost its way in or out (72 and 73 checked). The three map test suites pass. Nothing was tried on a real phone.
+
+Both are exceptions to the light/dark test, whose score rises by less than 0.05: the old line lay in trees and the lane is seen as one strip, half of it in shade.

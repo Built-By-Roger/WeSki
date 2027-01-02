@@ -135,7 +135,7 @@
     [7.606387, 46.529034]
    ],
    "len": 3363,
-   "why": "moved 2027-01-02 on to the road down to Elsigbach, for about 580 m just below the top station: the swisstopo photo shows the road as the only open strip, the line lay up to 43 m beside it in closed forest and cut across its two bends; steepest 30 m from 27 to 15 degrees, climb as before. The light/dark score does not rise (0.00 both, road in deep shade): exception under the written rule in docs/LINE_ACCURACY.md, seen as one continuous strip on the enlarged photo"
+   "why": "moved 2027-01-02 on to the road down to Elsigbach, for about 580 m just below the top station: the swisstopo photo shows the road as the only open strip, the line lay up to 43 m beside it in closed forest and cut across its two bends; steepest 30 m from 27 to 15 degrees, climb as before. The light/dark score does not rise (0.24 to 0.22, road in deep shade): exception under the written rule in docs/LINE_ACCURACY.md, seen as one continuous strip on the enlarged photo"
   }
  }
 }
