@@ -83,5 +83,30 @@
   "154483815": "in OpenStreetMap a backcountry line without a name; 1 Zün (Talabfahrt) and 4b Spina, yellow on the 2026/27 map: neither prepared nor checked, stored as ski routes (4), read 2026-12-26, two readings agree",
   "478619601": "in OpenStreetMap a backcountry line without a name; 1 Zün (Talabfahrt) and 4b Spina, yellow on the 2026/27 map: neither prepared nor checked, stored as ski routes (4), read 2026-12-26, two readings agree",
   "names": "numbers and names on the Davos Klosters piste map 2026/27 with its list (Pistenplan-DKM.pdf, davos.ch, read 2026-12-26), two readings agree; 11b is only on the map, the list has one 11 Rügg. In the last part to the valley the map draws the red 4 and the blue 2 side by side: 120726800 is taken as 2 Rieder"
+ },
+ "way_pts": {
+  "478619601": {
+   "pts": [
+    [9.798581, 46.741558],
+    [9.798184, 46.741373],
+    [9.797982, 46.741308],
+    [9.797572, 46.741199],
+    [9.797163, 46.741145],
+    [9.796977, 46.741077],
+    [9.796829, 46.740981],
+    [9.796571, 46.740779],
+    [9.796424, 46.740701],
+    [9.796254, 46.740645],
+    [9.795912, 46.740588],
+    [9.794963, 46.740555],
+    [9.793843, 46.740285],
+    [9.793004, 46.740268],
+    [9.792413, 46.73998],
+    [9.791044, 46.740344],
+    [9.79005, 46.741671]
+   ],
+   "len": 795,
+   "why": "Aerial photo (swisstopo) and the resort's 2026/27 map: the line ran over the north tip of the snow pond, which the map draws as Nülli See with 4b passing on its north side; led round that shore on the meadow, about 20 m off the water, 26 m at most"
+  }
  }
 }
