@@ -922,3 +922,17 @@ Climb and steepest 30 m of each line are in `aerial-check-swiss-2.md`. No level,
 Trips with today's directions and with v.1.3.0, the same result for both: Meiringen-Hasliberg 1,984, Saint-Cergue 180, Brunni-Haggenegg 180; none lost, none with more ground above the skier's level, none over 5 minutes longer. No run lost its way in or out (62, 12 and 11 checked). The three map test suites pass. Nothing was tried on a real phone.
 
 All six are exceptions to the light/dark test, whose score does not rise: five cross open ground, and the forest road lies in shade.
+
+## 2027-01-02, seventh group: five lines led off four roofs and out of a clump of trees
+
+| Mountain | Live build before | Copy | What changed |
+| --- | --- | --- | --- |
+| Amden-Arvenbüel (`amden-arvenbuel`) | f13049f0e9dd | fe3d10dd7a0e (`-air`) | two unnamed blue runs clear of a house and a hut, at most 10.1 m moved |
+| Sarn-Heinzenberg (`sarn-heinzenberg`) | 12eda7672e8b | f0cc9a3791f0 (`-air`) | an unnamed blue run clear of a hut, another onto the grass strip beside a clump of spruce, at most 24.4 m moved |
+| Fideriser Heuberge (`fideriser-heuberge`) | fb3e481aa037 | 8371767ce82b (`-air`) | an unnamed blue run clear of a hut, at most 5.9 m moved |
+
+Climb and steepest 30 m of each line are in `aerial-check-swiss-2.md`. No level, colour or guess mark changed.
+
+Trips with today's directions and with v.1.3.0, the same result for both: Amden-Arvenbüel 60, Sarn-Heinzenberg 24, Fideriser Heuberge 60; none lost, none with more ground above the skier's level, none over 5 minutes longer. No run lost its way in or out (11, 13 and 9 checked). The three map test suites pass. Nothing was tried on a real phone.
+
+All five are exceptions to the light/dark test, whose score does not rise: they cross open ground.

@@ -7,12 +7,12 @@ Compared with the live maps of 2026-12-28 (`queue-copies.md`, "Cleaning the queu
 | copy | can be done now on a corrected copy of the live map: the place and the level are known | 2 | 0 |
 | rebuild | right on the live map, changed there by hand: repeat it, or check that it held, after a rebuild (cut points stay in the row) | 199 | 1 |
 | extract | a new OpenStreetMap extract | 550 | 363 |
-| resort | the resort: its map, its list or its word | 437 | 84 |
+| resort | the resort: its map, its list or its word | 439 | 84 |
 | photo | an aerial photo or laser picture we may use | 59 | 14 |
 | release | a change to the app or the build, or its next release | 106 | 6 |
 | season | a date: look again when the season or the page changes | 21 | 3 |
 | owner | a decision of the owner | 4 | 1 |
-| **all** | | **1378** | **472** |
+| **all** | | **1380** | **472** |
 
 **High** means: the resort shows a run or lift that we lack, a level may be too easy, or directions lead wrong or find no way.
 Every other row is closed; its State says why. When you change a word, change the count above too (`grep -c` on the word).
@@ -1862,6 +1862,8 @@ Read on the resorts' own maps and lift lists. All need the extract; effects on d
 | 1954 | San Bernardino Confin (`confin-san-bernardino`) | three lines cross a stream where the summer photo shows no bridge: 31744549 at (2580, 1612), bridge at (2548, 1592); run 1 (31725864) at (2765, 1430), footbridge at (2738, 1422); run 3 (31744555) over a small gorge at (2152, 1141). The photo also shows a carpet lift at (2590, 1575) that the map lacks. Stays as live | are there winter crossings, and is the carpet open to skiers | the resort's own winter map or a winter photo | `aerial-check-swiss-2.md`, 2027-01-02 | **resort** |
 | 1955 | Charmey (`charmey`) | Nouvelle Bleue (315160092) goes about 60 m through a stand of trees at (4640 to 4665, 2185 to 2250). An open strip lies 15 to 25 m east of it and ends among trees at y 2185, so the photo shows no continuous lane. Stays as live | on which side of the trees does the run go | the resort's own winter map or a winter photo | `aerial-check-swiss-2.md`, 2027-01-02 | **resort** |
 | 1956 | Meiringen-Hasliberg (`meiringen-hasliberg`) | the unnamed red 49861747 goes about 200 m through open forest at (2057 to 2232, 3590 to 3770), and the photo shows no lane there; a forest road lies 40 to 100 m west of it. Stays as live | does the run follow the forest road | the resort's own winter map or a winter photo | `aerial-check-swiss-2.md`, 2027-01-02 | **resort** |
+| 1957 | Jaunpass (`jaunpass`) | the unnamed blue 313545905 crosses a belt of spruce for about 45 m at (1318 to 1350, 858 to 893), and the photo shows no gap there. Stays as live | where does the run pass the trees | the resort's own winter map or a winter photo | `aerial-check-swiss-2.md`, 2027-01-02 | **resort** |
+| 1958 | Avers (`avers`) | the black 1569649698 crosses the river bed at (1720 to 1800, 900 to 980) with no bridge on the photo; 1569649701 crosses the stream at (1800 to 1830, 1085 to 1120) and 1569649697 a gravel gully at (1010 to 1060, 690 to 780). Nothing hidden or moved | is there a bridge or a snow crossing at each place | the resort's own winter map or its word | `aerial-check-swiss-2.md`, 2027-01-02 | **resort** |
 | 1537 | Métabief (`metabief-mont-d-or`) | Fraisier (400871230, 470 m) goes through closed forest; the photo shows no cut and no track under it. It stays on the map (a missing cut hides nothing) | the true line, or proof that the run is gone | the resort's own current map; a new extract | `aerial-check-france-3.md`, 2026-12-27 | **resort** |
 | 1538 | Roc d'Enfer (`roc-d-enfer`) | the lower half of an unnamed blue link (177028016, 606 m) goes through closed forest with no track to be seen; both its ends lie on Les Sapins. It stays on the map | whether the link exists | the resort's own current map; a new extract | `aerial-check-france-3.md`, 2026-12-27 | **resort** |
 | 1539 | Montagnes de Lans (`montagnes-de-lans`) | Hirondelles (331655169, blue) lies up to 19 m beside a clear narrow cut, for about 200 m between the Roche Rousse cut and the Trois Buissons lift. Not moved: the photo does not show where skiers enter the cut, and the visible way in climbs about 6 m | where the run leaves Bartavelles and enters the cut | a new extract; a skier's track | `aerial-check-france-4.md`, 2026-12-27 | **extract** |
