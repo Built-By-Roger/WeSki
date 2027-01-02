@@ -7,12 +7,12 @@ Compared with the live maps of 2026-12-28 (`queue-copies.md`, "Cleaning the queu
 | copy | can be done now on a corrected copy of the live map: the place and the level are known | 2 | 0 |
 | rebuild | right on the live map, changed there by hand: repeat it, or check that it held, after a rebuild (cut points stay in the row) | 199 | 1 |
 | extract | a new OpenStreetMap extract | 550 | 363 |
-| resort | the resort: its map, its list or its word | 434 | 84 |
+| resort | the resort: its map, its list or its word | 435 | 84 |
 | photo | an aerial photo or laser picture we may use | 59 | 14 |
 | release | a change to the app or the build, or its next release | 106 | 6 |
 | season | a date: look again when the season or the page changes | 21 | 3 |
 | owner | a decision of the owner | 4 | 1 |
-| **all** | | **1375** | **472** |
+| **all** | | **1376** | **472** |
 
 **High** means: the resort shows a run or lift that we lack, a level may be too easy, or directions lead wrong or find no way.
 Every other row is closed; its State says why. When you change a word, change the count above too (`grep -c` on the word).
@@ -1859,6 +1859,7 @@ Read on the resorts' own maps and lift lists. All need the extract; effects on d
 | 1951 | Gstaad-Saanen-Rougemont (`gstaad-saanen-rougemont`) | 89 (1314726631, black) crosses the bed of a mountain stream at (2655, 1127), and the summer photo shows no bridge there; the road bridge is 30 m below. Stays as live | is there a winter crossing, or do skiers use the road bridge | the resort's own winter map or a winter photo | `aerial-check-swiss-2.md`, 2027-01-02 | **resort** |
 | 1952 | Jakobshorn (`jakobshorn`) | the ski route Teufi (103548294) crosses the Dischma stream at (5360, 2517), and the summer photo shows no bridge there; the nearest are at (5265, 2765) and (5705, 2205). Stays as live | is there a winter crossing | the resort's own winter map or a winter photo | `aerial-check-swiss-2.md`, 2027-01-02 | **resort** |
 | 1953 | Whitecap Mountain (`whitecap-mountain`) | the upper 300 m of Matterhorn (549475863, black) lie under closed trees at (595 to 680, 1400 to 1660). The photo shows no lane there; the lanes 45 m west and east belong to Lech and Kilimanjaro. Stays as live | is it a run through trees, or does it start in one of the two lanes | the resort's own map | `aerial-check-us-1.md`, 2027-01-02 | **resort** |
+| 1954 | San Bernardino Confin (`confin-san-bernardino`) | three lines cross a stream where the summer photo shows no bridge: 31744549 at (2580, 1612), bridge at (2548, 1592); run 1 (31725864) at (2765, 1430), footbridge at (2738, 1422); run 3 (31744555) over a small gorge at (2152, 1141). The photo also shows a carpet lift at (2590, 1575) that the map lacks. Stays as live | are there winter crossings, and is the carpet open to skiers | the resort's own winter map or a winter photo | `aerial-check-swiss-2.md`, 2027-01-02 | **resort** |
 | 1537 | Métabief (`metabief-mont-d-or`) | Fraisier (400871230, 470 m) goes through closed forest; the photo shows no cut and no track under it. It stays on the map (a missing cut hides nothing) | the true line, or proof that the run is gone | the resort's own current map; a new extract | `aerial-check-france-3.md`, 2026-12-27 | **resort** |
 | 1538 | Roc d'Enfer (`roc-d-enfer`) | the lower half of an unnamed blue link (177028016, 606 m) goes through closed forest with no track to be seen; both its ends lie on Les Sapins. It stays on the map | whether the link exists | the resort's own current map; a new extract | `aerial-check-france-3.md`, 2026-12-27 | **resort** |
 | 1539 | Montagnes de Lans (`montagnes-de-lans`) | Hirondelles (331655169, blue) lies up to 19 m beside a clear narrow cut, for about 200 m between the Roche Rousse cut and the Trois Buissons lift. Not moved: the photo does not show where skiers enter the cut, and the visible way in climbs about 6 m | where the run leaves Bartavelles and enters the cut | a new extract; a skier's track | `aerial-check-france-4.md`, 2026-12-27 | **extract** |

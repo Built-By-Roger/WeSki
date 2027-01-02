@@ -883,3 +883,15 @@ Climb and steepest 30 m of each line are in `aerial-check-swiss-2.md`. No level,
 Trips with today's directions and with v.1.3.0, the same result for both: Wildhaus 612, Madrisa 1,104; none lost, none with more ground above the skier's level, none over 5 minutes longer. No run lost its way in or out (49 and 26 checked). The three map test suites pass. Nothing was tried on a real phone.
 
 All three are exceptions to the light/dark test, whose score does not rise: they cross open ground, or a road in shade.
+
+## 2027-01-02, fourth group: two lines led off two roofs
+
+| Mountain | Live build before | Copy | What changed |
+| --- | --- | --- | --- |
+| La Berra (`la-berra`) | 2f8b90d5b68f | 1335a8a5407f (`-air`) | Le Brand and Les Pointes clear of the buildings at the valley station, at most 7.1 m and 3.9 m moved |
+
+Climb and steepest 30 m of each line are in `aerial-check-swiss-2.md`. No level, colour or guess mark changed.
+
+Trips with today's directions and with v.1.3.0, the same result for both: 180; none lost, none with more ground above the skier's level, none over 5 minutes longer. No run lost its way in or out (15 checked). The three map test suites pass. Nothing was tried on a real phone.
+
+Both are exceptions to the light/dark test, whose score does not rise: they cross open ground beside buildings.
