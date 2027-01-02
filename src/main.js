@@ -55,6 +55,7 @@ import { loadList } from './forecast/watchlist.js';
 import { canForecast } from './forecast/resorts.js';
 import { forecastPoints } from './forecast/catalog.js';
 import { FRAME, createDayPicture, trackParts } from './daypic.js';
+import { dayHere, routeHere, trackHere, withFrame } from './frames.js';
 import { riddenLines, shootDay } from './daymap.js';
 import { loadWeather, loadSnowMap, loadHistory as loadSnowHistory, describeCode, hourIndex, skiNotes } from './weather.js';
 import { COMING_SOON } from './resorts.js';
@@ -315,6 +316,8 @@ const sendDay = createSendDay({
 /** Settings that belong to one mountain (closures, saved routes, tracks...) are stored per resort. */
 const pkey = (k) => `${k}:${S.place.id}`;
 const resortOf = (session) => session.resort || 'jay-peak'; // sessions saved before multi-resort were all Jay Peak
+/** The open map, for moving something saved on an earlier map of this mountain (src/frames.js). */
+const hereMap = () => ({ resort: S.resort, geo: S.geo });
 
 // ---------- boot
 let mapP = null, mapId = null, mapBuild = 0, ticking = false;
@@ -1920,7 +1923,7 @@ function startSession(kind) {
   if (S.tracker) { if (kind === 'group') { S.session.kind = 'group'; S.session.group = S.group?.code; } return; }
   S.tracker = new Tracker(S.geo, S.resort.lifts);
   stopCrumbs();                               // stats tracking records the track itself from here on
-  S.session = { id: 's' + Date.now(), resort: S.place.id, kind, group: kind === 'group' ? S.group?.code : null, start: Date.now(), sim: S.testMode, end: null, active: true, routes: [], points: S.tracker.points, stats: null };
+  S.session = { id: 's' + Date.now(), resort: S.place.id, kind, group: kind === 'group' ? S.group?.code : null, start: Date.now(), sim: S.testMode, end: null, active: true, routes: [], points: S.tracker.points, stats: null, frame: S.geo.p };
   ensureLocation(kind === 'group' && resumeOffered());
   wakeLock();
 }
@@ -1979,7 +1982,8 @@ async function recoverSession() {
   try { list = await sessions.list(); } catch { return; }
   for (const s of list.filter((x) => x.active)) {
     const lastT = s.points.length ? s.points[s.points.length - 1][0] : s.start;
-    if (!S.session && resortOf(s) === S.place.id && Date.now() - lastT < 10 * 60 * 1000) {
+    // a day begun on an earlier map of the mountain is not carried on: its points and the new ones would not share one frame
+    if (!S.session && resortOf(s) === S.place.id && Date.now() - lastT < 10 * 60 * 1000 && dayHere(s, hereMap()) === s) {
       S.tracker = new Tracker(S.geo, S.resort.lifts);
       S.tracker.points = s.points;
       S.tracker.state = s.points.length ? s.points[s.points.length - 1][4] : 0;
@@ -1999,7 +2003,7 @@ async function recoverSession() {
 const MAX_TRACK_POINTS = 60000;
 
 /** Keep just the skied parts of a recording (plus the point before each, so segments join up). */
-function skiOnly(P) {
+function skiOnly({ points: P, geo }) {
   const out = [];
   let kept = -2;
   for (let i = 1; i < P.length; i++) {
@@ -2008,7 +2012,7 @@ function skiOnly(P) {
     out.push(P[i].slice(0, 6));
     kept = i;
   }
-  return out;
+  return withFrame(out, geo);
 }
 
 function startCrumbs(quiet = false) {
@@ -2019,14 +2023,14 @@ function startCrumbs(quiet = false) {
 }
 
 async function saveTracks(withLive = false) {
-  const lists = withLive && S.crumbRec ? [...S.tracksSaved, skiOnly(S.crumbRec.points)] : S.tracksSaved;
+  const lists = withLive && S.crumbRec ? [...S.tracksSaved, skiOnly(S.crumbRec)] : S.tracksSaved;
   try { await kv.set(pkey('tracks'), lists.filter((l) => l.length > 1)); } catch { /* storage full or unavailable */ }
 }
 
 /** Stop the location-only recorder and keep what it recorded. */
 async function stopCrumbs() {
   if (!S.crumbRec) return;
-  const pts = skiOnly(S.crumbRec.points);
+  const pts = skiOnly(S.crumbRec);
   S.crumbRec = null;
   if (pts.length > 1) {
     S.tracksSaved.push(pts);
@@ -2045,7 +2049,7 @@ function showTracks() {
   if (S.tracker) lists.push(S.tracker.points);
   if (S.crumbRec) lists.push(S.crumbRec.points);
   if (S.crumbScope === 'all') {
-    lists.push(...(S.tracksSaved || []));
+    lists.push(...(S.tracksSaved || []).map((l) => trackHere(l, S.place.id, hereMap())));
     for (const s of S.history || []) if (!s.origin) lists.push(s.points);
   }
   S.map.setBreadcrumbs(lists);
@@ -2630,6 +2634,7 @@ function mlockSpeed() {
 function recordRoute(name, r) {
   const rec = { t: Date.now(), to: name, time: r.time, dist: r.dist, steps: r.steps.map((s) => ({ kind: s.kind, name: s.name, d: s.d, dist: s.dist })), pts: r.pts.map((v) => Math.round(v)), walk: (r.walk || []).map((w) => w.map((v) => Math.round(v))) };
   // Kept with the current session, or in a standalone list when nothing is being tracked.
+  if (!S.session) rec.frame = S.geo.p;   // a day's own routes are on the day's map
   const list = S.session ? S.session.routes : prefs.get(pkey('routes'), []), last = list[list.length - 1];
   if (last && last.to === name && Date.now() - last.t < 30 * 60 * 1000) list[list.length - 1] = { ...rec, t: last.t };
   else list.push(rec);
@@ -3223,10 +3228,10 @@ async function loadHistory() {
   let all = [];
   try { all = (await sessions.list()).filter((s) => !s.active); } catch { /* storage unavailable */ }
   badges.take(all);
-  S.history = all.filter((s) => resortOf(s) === S.place.id);
+  S.history = all.filter((s) => resortOf(s) === S.place.id).map((s) => dayHere(s, hereMap()));
   S.historyElsewhere = all.length - S.history.length;
   // an imported day at a mountain we have no map of (origin) is listed at every mountain
-  if (all.some((s) => s.origin)) { S.history = all.filter((s) => s.origin || S.history.includes(s)); S.historyElsewhere = all.length - S.history.length; }
+  if (all.some((s) => s.origin)) { const here = new Map(S.history.map((s) => [s.id, s])); S.history = all.filter((s) => s.origin || here.has(s.id)).map((s) => here.get(s.id) || s); S.historyElsewhere = all.length - S.history.length; }
   showTracks();
   S.historyLoaded = true;
   if (S.pendingDay && S.history.some((s) => s.id === S.pendingDay)) { const id = S.pendingDay; S.pendingDay = null; openSheet('session', id); return; }
@@ -3729,7 +3734,7 @@ async function flushContrib() {
     if (s.active || s.imported || resortOf(s) !== S.place.id || s.start < since || !s.points?.length) continue;   // imported days are never sent
     const day = new Date(s.start).toLocaleDateString('en-CA');
     if (day >= today || done.has(`${S.place.id}:${day}`)) continue;
-    (byDay.get(day) || byDay.set(day, []).get(day)).push(s);
+    (byDay.get(day) || byDay.set(day, []).get(day)).push(dayHere(s, hereMap()));
   }
   for (const [day, list] of byDay) {
     const runs = new Set(), cells = new Set(), onCells = new Set();
@@ -4809,7 +4814,7 @@ async function onClick(e) {
     case 'fb-skip': await answerSkiDayFeedback(d.id, false); break;
     case 'delete-session': if (confirm(t('Delete this session from this phone?'))) { await sessions.del(d.id); S.historyLoaded = false; openSheet('history'); } break;
     case 'replay': { const s = S.history.find((x) => x.id === d.id); if (s) startReplay(s, d.run != null ? +d.run : null); break; }
-    case 'show-route': { const r = d.id === 'loose' ? prefs.get(pkey('routes'), [])[+d.i] : S.history.find((x) => x.id === d.id)?.routes[+d.i]; if (r) { S.map.setRoute(r.pts, r.walk); S.map.fit(r.pts); closeSheet(); toast(`Saved route to ${r.to}. Tap the map to dismiss.`); S.savedRouteShown = true; } break; }
+    case 'show-route': { const loose = d.id === 'loose' && prefs.get(pkey('routes'), [])[+d.i], r = loose ? routeHere(loose, S.place.id, hereMap()) : S.history.find((x) => x.id === d.id)?.routes[+d.i]; if (r) { S.map.setRoute(r.pts, r.walk); S.map.fit(r.pts); closeSheet(); toast(`Saved route to ${r.to}. Tap the map to dismiss.`); S.savedRouteShown = true; } break; }
     case 'play-toggle': { const P = S.player; if (P.t >= P.pts[P.pts.length - 1][0]) { P.t = P.pts[0][0]; P.i = 0; } P.playing = !P.playing; b.textContent = P.playing ? '❚❚' : '▶'; break; }
     case 'play-rate': { const P = S.player, r = [5, 20, 60, 180]; P.rate = r[(r.indexOf(P.rate) + 1) % r.length]; b.textContent = P.rate + '×'; break; }
     case 'play-close': stopReplay(); break;

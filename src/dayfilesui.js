@@ -7,6 +7,7 @@ import { repairEdges } from './seam.js';
 import { esc } from './safetext.js';
 import { t } from './i18n.js';
 import { DayFileError, MAX_BYTES, MAX_DAYS, PART_BYTES, GPX_HEAD, GPX_TAIL, parseGpx, splitDays, nearPlaces, shareInside, daySession, alreadySaved, dayTrack, flatGeo } from './dayfiles.js';
+import { dayGeo } from './frames.js';
 
 const WHY = {
   notgpx: 'This is not a GPX file.',
@@ -133,7 +134,7 @@ export function createDayFiles(ctx) {
     const close = () => { if (texts.length) parts.push(new Blob([GPX_HEAD, ...texts, GPX_TAIL], { type: TYPE })); texts = []; size = 0; };
     for (const s of list) {
       try {
-        const id = s.resort || 'jay-peak', geo = s.origin ? flatGeo(s.origin) : (await resortOf(id)).geo;
+        const id = s.resort || 'jay-peak', geo = s.origin ? flatGeo(s.origin) : dayGeo(s, await resortOf(id));
         const text = new Blob([dayTrack(s, geo, s.origin ? s.place : placeName(id))]);
         if (texts.length >= MAX_DAYS || (size && size + text.size > PART_BYTES)) close();
         texts.push(text); size += text.size; days++;
@@ -182,7 +183,7 @@ export function createDayFiles(ctx) {
 
   return {
     /** The map a saved day lies on: {geo, name} (src/sendday.js). */
-    place: async (s) => { const id = s.resort || 'jay-peak'; return { geo: (await resortOf(id)).geo, name: placeName(id) || '' }; },
+    place: async (s) => { const id = s.resort || 'jay-peak'; return { geo: dayGeo(s, await resortOf(id)), name: placeName(id) || '' }; },
     /** Handles one of this file's buttons; false when the button is not ours. */
     act(name, data) { if (!Object.hasOwn(actions, name)) return false; actions[name](data); return true; },
     /** The card in History. */

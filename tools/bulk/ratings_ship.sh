@@ -14,4 +14,4 @@ for i in sys.argv[1:]:
 P
 if npx vitest run tests/resorts tests/connections tests/cards.test.js 2>&1 | tee /tmp/ship-test.txt | grep -qE "FAIL|failed"; then
   echo "TESTS FAILED: not pushed"; grep -E "FAIL" /tmp/ship-test.txt | head; exit 1; fi
-echo "tests pass"; node tools/maps_r2.mjs push "$@" 2>&1 | grep uploaded
+echo "tests pass"; node tools/maps_r2.mjs push "$@" 2>&1 | grep -E 'uploaded|WARNING|\{ until'
