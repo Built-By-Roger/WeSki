@@ -854,7 +854,7 @@ The Lägerpiste crosses open meadow, where there is no cut to follow: it was mov
 
 Trips with today's directions and with v.1.3.0: Elsigenalp 924, Hunter 924; none lost, none with more ground above the skier's level, none over 5 minutes longer, and one at Elsigenalp with less. Zermatt with today's directions: 34,584, none lost, none with more ground above the level, none over 5 minutes longer; with v.1.3.0 the same. No run lost its way in or out (383, 38 and 78 checked).
 
-The two moved lines are exceptions to the light/dark test, which stays at 0.00: the Talabfahrt's road lies in deep shade, and the KMC path is no forest cut.
+The two moved lines are exceptions to the light/dark test, whose score does not rise (0.24 to 0.22 and 0.26 to 0.22): the Talabfahrt's road lies in deep shade, and the KMC path is no forest cut. Corrected 2027-01-02: the scores first written here were 0.00 because the check had asked the wrong photo source; measured again on the right photo.
 
 The three map test suites pass. Nothing was tried on a real phone.
 
@@ -869,7 +869,7 @@ Climb and steepest 30 m of each line are in `aerial-check-swiss-2.md`. No level,
 
 Trips with today's directions and with v.1.3.0, the same result for both: Gstaad 760, Rinerhorn 364; none lost, none with more or less ground above the skier's level, none over 5 minutes longer. No run lost its way in or out (37 and 43 checked). The three map test suites pass. Nothing was tried on a real phone.
 
-All six are exceptions to the light/dark test, which stays at 0.00: five cross open ground or water, where there is no cut, and the forest road of 80 lies in shade.
+All six are exceptions to the light/dark test, whose score does not rise by the 0.05 it asks: five cross open ground or water, where there is no cut, and the forest road of 80 lies in shade.
 
 ## 2027-01-02, third group: three lines led off a barn, a tarn and a stream
 
@@ -907,7 +907,7 @@ Climb and steepest 30 m of each line are in `aerial-check-swiss-2.md`. No level,
 
 Trips with today's directions and with v.1.3.0, the same result for both: Nara 364, Stoos 1,512; none lost, none over 5 minutes longer. Stoos: none with more ground above the skier's level. Nara: 21 trips with 8 m more, because 7 Monti, the only way to the valley, is itself 8 m longer now. No run lost its way in or out (27 and 32 checked). The three map test suites pass. Nothing was tried on a real phone.
 
-All three are exceptions to the light/dark test, whose score does not rise: they cross open ground beside buildings.
+7 Monti and the Stoos run are exceptions to the light/dark test, whose score does not rise: they cross open ground beside buildings. 6 Pian Di passes it (0.14 to 0.29).
 
 ## 2027-01-02, sixth group: six lines led onto a road and off three roofs, a pond and a tennis court
 

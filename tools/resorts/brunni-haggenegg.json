@@ -64,7 +64,7 @@
     [8.704792, 47.045116]
    ],
    "len": 886,
-   "why": "Aerial photo (swisstopo) read 2027-01-02: the valley end crossed the roof of a small hut; led through the open gap between the hut and the restaurant, clear of both roofs, at most 7.4 m moved. Climb 2.0 to 2.3 m, steepest 30 m 17.6 to 17.7 degrees. The light/dark score stays 0.00 because open ground has no cut."
+   "why": "Aerial photo (swisstopo) read 2027-01-02: the valley end crossed the roof of a small hut; led through the open gap between the hut and the restaurant, clear of both roofs, at most 7.4 m moved. Climb 2.0 to 2.3 m, steepest 30 m 17.6 to 17.7 degrees. The light/dark score does not rise (0.26 to 0.25) because open ground has no cut."
   }
  },
  "area_name": "Brunni-Haggenegg",
