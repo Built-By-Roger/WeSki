@@ -145,6 +145,8 @@
   "Reine Bianche": "Reine Blanche",
   "Gran Pista di Valtournenche": "Reine Blanche"
  },
+ "walks": [[[7.733912, 46.000405], [7.73417, 46.000316]]],
+ "walks_note": "2027-01-02: 22 m of road between two pieces of a road south-west of the village that OpenStreetMap does not join; the swisstopo photo (wms.geo.admin.ch, read 2027-01-01) shows the road whole there. On foot both ways, no run changed.",
  "way_pts": {
   "399077978": {
    "pts": [
