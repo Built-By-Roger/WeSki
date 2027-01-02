@@ -49,9 +49,9 @@ export function calm() {
   let n = 0;
   const go = () => {
     sh("for p in $(ps -Ao pid,pcpu,comm | awk '$3 ~ /diagnosticd$/ && $2 > 8 {print $1}'); do sudo kill -9 $p; done; sudo pkill -STOP -x apsd");
-    if (n++ % 8 === 0) say(`busy: ${sh("top -l 2 -n 9 -s 1 -o cpu -stats command,cpu,mem | tail -10; top -l 1 -n 0 | grep -E 'CPU usage|PhysMem'").split('\n').slice(1).map((x) => x.trim().replace(/ +/g, ' ')).join(' | ')}`);
+    if (n++ % 10 === 0) say(`busy: ${sh("top -l 2 -n 9 -s 1 -o cpu -stats command,cpu,mem | tail -10; top -l 1 -n 0 | grep -E 'CPU usage|PhysMem'").split('\n').slice(1).map((x) => x.trim().replace(/ +/g, ' ')).join(' | ')}`);
   };
-  go(); setInterval(go, 7000).unref();
+  go(); setInterval(go, 30000).unref();
 }
 
 /** Waits until the Mac has caught up with everything a fresh simulator does after its start. */
@@ -122,14 +122,14 @@ export class Gps {
   stand([x, y]) { this.at = [x, y]; const [lat, lon] = latLon([x, y]); simctl('location', this.udid, 'set', `${lat.toFixed(7)},${lon.toFixed(7)}`); }
   send(way) { return this.hand.must('gps', { way: way.map(([t, p, v, h]) => [t, ...latLon(p).map((n) => +n.toFixed(7)), v, ((h % 360) + 360) % 360]) }); }
   /** Standing still: a few metres to and fro, as the app hears nothing from a position that never changes. */
-  idle() { return this.send(Array.from({ length: 150 }, (_, i) => [i * 6, [this.at[0] + (i % 2 ? 3 : 0), this.at[1]], 0, 0])); }
+  idle() { return this.send(Array.from({ length: 150 }, (_, i) => [i * 6, [this.at[0] + (i % 2 ? 2.4 : 0), this.at[1]], 0, 0])); }
   /** Goes along `pts` through [metres, m/s] steps one after the other, then stands there. Resolves when it stands. */
   async go(pts, legs) {
     const way = []; let t = 0, d = 0;
     for (const [to, speed] of legs) { while (d < to) { way.push([t, d, speed]); d = Math.min(to, d + speed); t += 1; } }
     const end = along(pts, d); this.at = [end.x, end.y];
     await this.send([...way.map(([s, m, v]) => { const p = along(pts, m); return [s, [p.x, p.y], v, p.hdg]; }),
-      ...Array.from({ length: 150 }, (_, i) => [t + i * 6, [end.x + (i % 2 ? 3 : 0), end.y], 0, end.hdg])]);
+      ...Array.from({ length: 150 }, (_, i) => [t + i * 6, [end.x + (i % 2 ? 2.4 : 0), end.y], 0, end.hdg])]);
     say(`gps: ${Math.round(d)} m in ${t} s`);
     await wait(t * 1000);
   }

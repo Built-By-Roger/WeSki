@@ -45,8 +45,7 @@ try {
   if (!realLink()) bridge();
   await scene('open', async () => {
     await phone.tap('I understand and agree');
-    const real = await watch.do('find', { text: 'Start tracking', wait: 60 }, 120000);
-    if (!real.ok) { say('the real link brought nothing'); bridge(); await watch.must('find', { text: 'Start tracking', wait: 60 }, 120000); } else say('the real link brought the mountain');
+    if (!(await watch.do('find', { text: 'Start tracking', wait: 60 }, 120000)).ok) { bridge(); await watch.must('find', { text: 'Start tracking', wait: 60 }, 120000); }
     await wait(6000);
   });
   await scene('start', async () => { await gps.idle(); await watch.tap('Start tracking'); await wait(14000); });
@@ -101,7 +100,7 @@ try {
     if ((await phone.do('find', { ...ask, wait: 10 })).ok) { mark('allow'); await phone.do('tap', ask); }
     await wait(12000);
   });
-  await scene('directions', async () => { await openMenu(); await wait(3500); await back(); });
+  await scene('directions', async () => { await back(); await wait(9000); });      // the watch opened Directions by itself
   await scene('follow', async () => {
     await gps.ski(toAnna, 10, 0, 410);
     mark('turn'); await wait(14000); mark('turn-end');
