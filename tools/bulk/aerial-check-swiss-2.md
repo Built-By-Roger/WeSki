@@ -56,6 +56,17 @@ Findings, and from 2027-01-02 on also moved lines. Every map was pulled fresh, a
 | Axalp (`axalp`) | cdb570c62ac9 | 1,850 m | 6 / 6 | 8 of 8 | 6 |
 | Ebenalp-Horn (`ebenalp-horn`) | 8d4832c1bab0 | 1,750 m | 9 / 9 | 11 of 12 | 3 |
 | Les Bugnenets-Savagnières (`bugnenets-savagnieres`) | 7bbf2c5b3e27 | every run | 7 / 7 | 20 of 20 | 5 |
+| Les Marecottes (`les-marecottes`) | a4fc697f749b | 2,000 m | 6 / 6 | 8 of 8 | 5 |
+| Les Pléiades (`les-pleiades`) | 487705334793 | none, every run | 5 / 5 | 14 of 14 | 4 |
+| Rothwald (`rothwald`) | 076b8d2271dd | 2,200 m | 5 / 5 | 4 of 4 | 4 |
+| Saas-Almagell (`saas-almagell-furggstalden-heidbodme`) | f4e0485eba18 | 2,250 m | 4 / 4 | 12 of 12 | 6 |
+| Vichères-Bavon (`vicheres-bavon`) | 335b31e5f3e1 | 2,150 m | 7 / 7 | 8 of 8 | 0 |
+| Wiriehorn (`wiriehorn`) | 40ed28ad75a1 | 1,850 m | 5 / 5 | 8 of 8 | 0 |
+| La Forclaz (`la-forclaz`) | 1373ec21fb78 | 2,100 m | 4 / 4 | 6 of 6 | 7 |
+| Les Paccots (`les-paccots`) | 2e863d1f061e | none, every run | 7 / 7 | 18 of 18 | 2 |
+| Nara (`nara`) | 160ac5381e35 | 2,000 m | 10 / 10 | 14 of 14 | 9 |
+| Oberholz-Farner (`oberholz-farner`) | a333bb1fb0a5 | 1,800 m | 3 / 3 | 6 of 6 | 2 |
+| Stoos (`stoos`) | 6f2eb88c251d | 1,800 m | 8 / 8 | 25 of 28 | 6 |
 
 ## Andermatt-Sedrun
 
@@ -216,3 +227,21 @@ Findings, and from 2027-01-02 on also moved lines. Every map was pulled fresh, a
 - Hochwang: Plongga (1348774975) goes for about 100 m under trees between two meadows, from (1948, 1390) to (1952, 1290). The photo shows no lane to move it to.
 - Ebenalp-Horn: run 9 (1421617519) follows its own open lane 20 to 40 m beside the road.
 - Les Bugnenets-Savagnières: Combe (151541054) and Stade (151541060) follow their forest roads, up to 7 m off. The unnamed red 151542176 crosses a loose stand of trees at (1330 to 1470, 1330 to 1365), where no cleared lane is seen.
+
+## Nara (2027-01-02)
+
+- **Moved: 7 Monti (386226986, ski route), off the corner of a house and its terrace.** Box x 3498 to 3533, y 738 to 769, at most 13 m moved. Climb 0.1 m, steepest 30 m 22.7 to 23.1 degrees, 2,422 to 2,430 m long.
+- **Moved: 6 Pian Di (553338311, blue), off the roof beside the Cancorì lift station.** Box x 2690 to 2711, y 857 to 886, at most 10 m moved. Climb 0.8 m, steepest 30 m 10.2 to 10.3 degrees. Copy 900d951dad94 has both lines, figures in `queue-copies.md`.
+- Bosco Nero (386225719) and Pian Di (386225931) follow the edge of their lanes, up to about 10 m from the middle. Left.
+
+## Stoos (2027-01-02)
+
+- **Moved: the unnamed blue 399308528, off the corner of the hotel's porch** at (2708, 2765). Box x 2692 to 2717, y 2750 to 2782, at most 5.5 m moved. Climb 4.0 to 3.6 m, steepest 30 m 9.4 degrees as before. Copy 644439d35c31, figures in `queue-copies.md`.
+- 48368940 goes between the houses of the village and over no roof; 399308516 ends at its lift inside the station. Both left.
+
+## Les Marecottes, Les Pléiades, Rothwald, Saas-Almagell, Vichères-Bavon, Wiriehorn, La Forclaz, Les Paccots, Oberholz-Farner (2027-01-02)
+
+- **Nothing to move.**
+- Les Marecottes: La Route (465037998) follows its road, up to 7 m off at the bends. Rothwald: Bärenfalle (657581461) follows the west edge of its lane, up to 9 m off, for its last 100 m.
+- La Forclaz: Rouge du Tsaté (644855660) follows the shaded east edge of its lane for about 80 m, about 10 m from the middle.
+- Saas-Almagell: Heidbodme (1242804751) passes along the wall of a hut, not over its roof. Les Paccots: Corbetta (1474146106) goes between houses, over no roof.

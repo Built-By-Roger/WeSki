@@ -895,3 +895,16 @@ Climb and steepest 30 m of each line are in `aerial-check-swiss-2.md`. No level,
 Trips with today's directions and with v.1.3.0, the same result for both: 180; none lost, none with more ground above the skier's level, none over 5 minutes longer. No run lost its way in or out (15 checked). The three map test suites pass. Nothing was tried on a real phone.
 
 Both are exceptions to the light/dark test, whose score does not rise: they cross open ground beside buildings.
+
+## 2027-01-02, fifth group: three lines led off three buildings
+
+| Mountain | Live build before | Copy | What changed |
+| --- | --- | --- | --- |
+| Nara (`nara`) | 160ac5381e35 | 900d951dad94 (`-air`) | 7 Monti and 6 Pian Di clear of two buildings, at most 13 m and 10 m moved |
+| Stoos (`stoos`) | 6f2eb88c251d | 644439d35c31 (`-air`) | an unnamed blue run clear of the hotel's porch, at most 5.5 m moved |
+
+Climb and steepest 30 m of each line are in `aerial-check-swiss-2.md`. No level, colour or guess mark changed.
+
+Trips with today's directions and with v.1.3.0, the same result for both: Nara 364, Stoos 1,512; none lost, none over 5 minutes longer. Stoos: none with more ground above the skier's level. Nara: 21 trips with 8 m more, because 7 Monti, the only way to the valley, is itself 8 m longer now. No run lost its way in or out (27 and 32 checked). The three map test suites pass. Nothing was tried on a real phone.
+
+All three are exceptions to the light/dark test, whose score does not rise: they cross open ground beside buildings.
