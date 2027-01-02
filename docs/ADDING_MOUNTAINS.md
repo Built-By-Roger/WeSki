@@ -333,6 +333,8 @@ stays in git because the unit tests load it. No other map folder is in git (2026
 - The Deploy workflow downloads every R2 map before `npm test`, so the tests still check every mountain. If the maps cannot
   be downloaded it fails and deploys nothing.
 - `build_index.py` keeps index entries for R2 mountains that are not downloaded.
+- A push that ends with "WARNING: THE FRAME OF ... LIVE MAP CHANGED" moves the ski days saved there: add the row it prints to
+  `FRAMES` in `src/frames.js` in the same pull request ("Saved days on a rebuilt map" in `docs/MAPS.md`).
 - **The numbers of runs and lifts on a mountain's card** are what the app shows, without hidden ones (`tools/shown_counts.py`,
   #817). A change that hides or names a run or lift corrects them in the same pull request: with the corrected map in
   `public/data/<id>`, `python3 tools/shown_counts.py <id>`. The map tests compare the lifts, not the runs.

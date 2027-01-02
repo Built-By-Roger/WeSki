@@ -177,6 +177,20 @@ edge `k: 'x'`). Directions measure each join on the terrain along its whole line
 - The map build measures its joins by the same rule (`tools/ski_joins.py`): it leaves out those directions never use, and the
   score card lists the long, steep and climbing ones. A wrong one is taken out with `drop_links` (`docs/MAP_CONFIG.md`).
 
+## Saved days on a rebuilt map (#1175)
+
+A saved day, a "where I've skied" track and saved directions are kept in metres of the map they were recorded on. A rebuilt
+map with another extent counts its metres from another corner, so since #1175 each of them also keeps that map's projection
+(`frame`), and `src/frames.js` moves the points when they are read: for the replay, tracks, picture, video, GPX file, Strava, Apple
+Health and the optional map help. The saved points are never rewritten.
+
+Days saved before that have no frame. `FRAMES` in `src/frames.js` lists the earlier frames of the mountains whose live map moved by 5 m or
+more since the public launch (13 December 2026), each with the last time the live map was known to have it. A day from before that time gets
+that frame. After it, the frame whose points lie clearly nearer to the runs and lifts is taken; when none does, the day stays as it is.
+
+**When a rebuild changes the frame of a live mountain,** `node tools/maps_r2.mjs push` ends with a warning and prints the row to
+add to `FRAMES`. Add it in the same pull request: phones with an older version of the app still save days without a frame.
+
 ## Building a resort by hand
 
 `tools/pipeline.py <id>` runs all of this (see [`ADDING_MOUNTAINS.md`](ADDING_MOUNTAINS.md)). The steps underneath:

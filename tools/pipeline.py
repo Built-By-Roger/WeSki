@@ -782,7 +782,9 @@ def one(rid, opt):
     if opt["r2"] and not opt["checks_only"] and logs.get("height_gate_failed"):
         raise StepFailed(f"{rid}: height gate failed (summit or base moved more than 25 m against the live map): not uploaded; see tools/cards/{rid}.md")
     if opt["r2"] and not opt["checks_only"]:  # never without --r2: R2 is what the live app serves
-        run(["node", "tools/maps_r2.mjs", "push", rid], log)
+        _, warn, text = run(["node", "tools/maps_r2.mjs", "push", rid], log).partition("WARNING: THE FRAME")
+        if warn:  # saved ski days move with the map's frame: not to be lost in the log (src/frames.js)
+            print(f"\n{warn}{text}")
     return result
 
 

@@ -22,6 +22,7 @@ import { tmpdir } from 'node:os';
 import { API, curl, list } from './r2_api.mjs';
 import { packResort, isPackedCopy } from './heights_pack.mjs';
 import { splitGraph, joinGraph } from './graph_split.mjs';
+import { frameChange, frameWarning } from '../src/frames.js';
 import { pullReason, shouldPull, savedState, staleFolders, groupById, olderThanLive, writeNew, keptNote } from './r2_fresh.mjs';
 
 const DATA = 'public/data';
@@ -44,6 +45,7 @@ async function pool(jobs, n = 6) {
   return out;
 }
 
+const moved = [];   // live mountains whose frame this push changes
 const etags = (id) => list(`data/${id}/`);
 const localSums = (dir) => Object.fromEntries([...FILES, ...OPTIONAL, ...PACKED].filter((f) => existsSync(join(dir, f))).map((f) => [f, md5(readFileSync(join(dir, f)))]));
 const readState = (id) => { try { return JSON.parse(readFileSync(join(DATA, id, STATE), 'utf8')); } catch { return null; } };
@@ -59,6 +61,12 @@ async function push(id) {
   writeFileSync(join(tmp, 'resort.json'), JSON.stringify(R));
   for (const [name, buf] of Object.entries(packResort(dir, R))) writeFileSync(join(tmp, name), buf);
   const have = await etags(id);
+  // a rebuilt map that counts its metres from another corner moves the days skiers saved there (src/frames.js)
+  const liveKey = `data/${id}/resort.json`;
+  if (have[liveKey] && have[liveKey] !== md5(readFileSync(join(tmp, 'resort.json')))) {
+    const change = frameChange(id, JSON.parse(await curl([`${API()}/${liveKey}`])), R);
+    if (change) moved.push({ id, ...change });
+  }
   let sent = 0;
   await pool([...FILES, ...OPTIONAL, ...PACKED].map((f) => async () => {
     const src = f === 'resort.json' || f === 'graph.json' || PACKED.includes(f) ? join(tmp, f) : join(dir, f);
@@ -130,7 +138,11 @@ if (cmd === 'status') {
   const all = ids[0] === '--all'
     ? JSON.parse(readFileSync(join(DATA, 'index.json'), 'utf8')).map((r) => r.id).filter((id) => !KEEP.includes(id) && onDisk(id))
     : ids;
-  try { await pool(all.map((id) => () => push(id)), 3); } finally { save(); }
+  try { await pool(all.map((id) => () => push(id)), 3); } finally {
+    save();
+    // last, so nobody misses it, and also when another mountain failed
+    if (moved.length) console.error(frameWarning(moved));
+  }
 } else if (cmd === 'drop') {
   prune();
   for (const id of cfg.ids) rmSync(join(DATA, id), { recursive: true, force: true });

@@ -245,7 +245,7 @@ export async function daySession(day, map) {
   return {
     id: day.own?.id || `i${Math.round(start)}`, resort: map?.id || NO_MAP, kind: 'solo', group: null, start, end, sim: !!day.own?.sim, active: false,
     routes: [], points, stats: { ...computeStats(points), rejected }, imported: true,
-    ...(map ? {} : { origin, place: day.name, noHeights: !heights }),
+    ...(map ? { frame: map.geo.p } : { origin, place: day.name, noHeights: !heights }),
   };
 }
 
