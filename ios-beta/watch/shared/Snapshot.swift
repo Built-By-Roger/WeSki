@@ -40,6 +40,8 @@ struct Track: Codable, Equatable {
     var kind: String?
     var state: String?
     var gps: Bool?
+    /// The phone is asking about location for the first time, and nobody has answered yet.
+    var ask: Bool?
 }
 
 /// The run or lift the skier is on.

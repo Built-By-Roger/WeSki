@@ -169,6 +169,17 @@ T = {
         "긴급",
         "紧急",
     ],
+    "Answer the question on your iPhone": [
+        "Responde a la pregunta en tu iPhone",
+        "Réponds à la question sur ton iPhone",
+        "Beantworte die Frage auf deinem iPhone",
+        "Rispondi alla domanda sul tuo iPhone",
+        "Responde à pergunta no teu iPhone",
+        "Beantwoord de vraag op je iPhone",
+        "iPhoneの質問に答えてください",
+        "iPhone의 질문에 답해 주세요",
+        "请回答 iPhone 上的问题",
+    ],
     "Waiting for GPS on your iPhone": [
         "Esperando el GPS de tu iPhone",
         "En attente du GPS de ton iPhone",

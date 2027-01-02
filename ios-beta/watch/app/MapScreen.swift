@@ -190,7 +190,9 @@ struct MapScreen: View {
     @ViewBuilder private var message: some View {
         VStack(spacing: 2) {
             NoticeLine()
-            if model.map != nil && snap?.pos == nil && snap?.track?.gps == false { Text(tr("Waiting for GPS on your iPhone")).font(.footnote) }
+            if model.map != nil && snap?.pos == nil && snap?.track?.gps == false {
+                Text(snap?.track?.ask == true ? tr("Answer the question on your iPhone") : tr("Waiting for GPS on your iPhone")).font(.footnote)
+            }
             LinkLine(now: now)
         }
         .multilineTextAlignment(.center)

@@ -85,6 +85,11 @@ describe('main.js is wired to the tested modules', () => {
     expect(part('function ensureLocation(')).toContain('if(quiet){const{loc}=S;loc.startIfAllowed(()=>S.loc===loc&&needsLocation());return;}');
     expect(part('function renderChrome(')).toContain("gp.className=S.loc&&needsLocation()?'pillwarn':'pillhidden'");
   });
+  it('starting from the watch: records at once when location is allowed, and tells the watch when the phone waits for an answer', () => {
+    expect(part('function watchCommand(')).toContain("startSession('solo');if(askingLocation()){const{loc}=S;loc.startIfAllowed(()=>S.loc===loc&&needsLocation());}");
+    expect(part('function pushWatch(')).toContain('...(askingLocation()?{ask:true}:{})');
+    expect(main).toContain("constaskingLocation=()=>!!$('#modal.maphelp')&&!isHidden('#modal')");
+  });
   it('creating a group: a sign-in the server no longer knows is looked up again before the sign-in card opens', () => {
     expect(part("case 'create-group'", "case 'family-agree'")).toContain('if(err.signIn){awaitacct.refreshMe();askAccount();}');
     expect(part('async function startFamilyGroup(')).toContain('if(err.signIn){hideModal();awaitacct.refreshMe();askAccount();}');
