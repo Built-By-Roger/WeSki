@@ -908,3 +908,17 @@ Climb and steepest 30 m of each line are in `aerial-check-swiss-2.md`. No level,
 Trips with today's directions and with v.1.3.0, the same result for both: Nara 364, Stoos 1,512; none lost, none over 5 minutes longer. Stoos: none with more ground above the skier's level. Nara: 21 trips with 8 m more, because 7 Monti, the only way to the valley, is itself 8 m longer now. No run lost its way in or out (27 and 32 checked). The three map test suites pass. Nothing was tried on a real phone.
 
 All three are exceptions to the light/dark test, whose score does not rise: they cross open ground beside buildings.
+
+## 2027-01-02, sixth group: six lines led onto a road and off three roofs, a pond and a tennis court
+
+| Mountain | Live build before | Copy | What changed |
+| --- | --- | --- | --- |
+| Meiringen-Hasliberg (`meiringen-hasliberg`) | 232288ca4873 | ec5389742006 (`-air`) | an unnamed red onto its forest road, two blue runs clear of a barn and a gondola station, 8 off a small pond, at most 12.6 m moved |
+| Saint-Cergue (`saint-cergue`) | dccff184b57b | 2aeba4151edb (`-air`) | Corps de Garde round the corner of a tennis court, at most 8.4 m moved |
+| Brunni-Haggenegg (`brunni-haggenegg`) | fb7e08bbfc9b | 89c2704d4437 (`-air`) | an unnamed blue run between a hut and the restaurant, at most 7.4 m moved |
+
+Climb and steepest 30 m of each line are in `aerial-check-swiss-2.md`. No level, colour or guess mark changed.
+
+Trips with today's directions and with v.1.3.0, the same result for both: Meiringen-Hasliberg 1,984, Saint-Cergue 180, Brunni-Haggenegg 180; none lost, none with more ground above the skier's level, none over 5 minutes longer. No run lost its way in or out (62, 12 and 11 checked). The three map test suites pass. Nothing was tried on a real phone.
+
+All six are exceptions to the light/dark test, whose score does not rise: five cross open ground, and the forest road lies in shade.

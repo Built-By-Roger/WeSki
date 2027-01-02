@@ -67,6 +67,20 @@ Findings, and from 2027-01-02 on also moved lines. Every map was pulled fresh, a
 | Nara (`nara`) | 160ac5381e35 | 2,000 m | 10 / 10 | 14 of 14 | 9 |
 | Oberholz-Farner (`oberholz-farner`) | a333bb1fb0a5 | 1,800 m | 3 / 3 | 6 of 6 | 2 |
 | Stoos (`stoos`) | 6f2eb88c251d | 1,800 m | 8 / 8 | 25 of 28 | 6 |
+| Wispile-Gstaad (`wispile-gstaad`) | 6810675b01a9 | 2,150 m | 6 / 6 | 10 of 10 | 5 |
+| Brunni-Holzegg-Rotenflue (`brunni-holzegg-rotenflue`) | 7e731baa3bdb | 1,950 m | 14 / 14 | 18 of 18 | 18 |
+| Charmey (`charmey`) | 662cbb4149f8 | 1,950 m | 9 / 9 | 8 of 8 | 15 |
+| Gantrisch-Gurnigel (`gantrisch-gurnigel`) | 12730c8b0e6d | 1,900 m | 3 / 3 | 4 of 4 | 4 |
+| Kiental (`kiental`) | 57275ea8a295 | 1,950 m | 4 / 4 | 4 of 4 | 8 |
+| Meiringen-Hasliberg (`meiringen-hasliberg`) | 232288ca4873 | 2,100 m | 21 / 21 | 29 of 32 | 48 |
+| Vals (`vals`) | a2a99ac77f1f | 2,150 m | 6 / 6 | 5 of 8 | 8 |
+| Adelboden-Tschentenalp (`adelboden-tschentenalp`) | cfe7e69fd766 | 2,050 m | 4 / 4 | 7 of 10 | 6 |
+| Jeizinen (`jeizinen`) | 7bc80f910acf | 2,250 m | 6 / 6 | 11 of 12 | 12 |
+| Rosswald (`rosswald`) | 74980a9ed683 | 2,250 m | 5 / 5 | 8 of 10 | 6 |
+| Saint-Cergue (`saint-cergue`) | dccff184b57b | 1,700 m | 3 / 3 | 10 of 10 | 10 |
+| San Bernardino-Pian Cales (`san-bernadino-pian-cales`) | 8d54b225e7f3 | 2,150 m | 2 / 2 | 8 of 8 | 6 |
+| Brunni-Haggenegg (`brunni-haggenegg`) | fb7e08bbfc9b | 1,900 m | 5 / 5 | 10 of 10 | 16 |
+| Skilift Oberiberg (`skilift-oberiberg`) | 25259f67d935 | 1,850 m | 3 / 3 | 8 of 8 | 6 |
 
 ## Andermatt-Sedrun
 
@@ -245,3 +259,30 @@ Findings, and from 2027-01-02 on also moved lines. Every map was pulled fresh, a
 - Les Marecottes: La Route (465037998) follows its road, up to 7 m off at the bends. Rothwald: Bärenfalle (657581461) follows the west edge of its lane, up to 9 m off, for its last 100 m.
 - La Forclaz: Rouge du Tsaté (644855660) follows the shaded east edge of its lane for about 80 m, about 10 m from the middle.
 - Saas-Almagell: Heidbodme (1242804751) passes along the wall of a hut, not over its roof. Les Paccots: Corbetta (1474146106) goes between houses, over no roof.
+
+## Meiringen-Hasliberg (2027-01-02)
+
+- **Moved: the unnamed red 49861747, onto its forest road.** It lay 8 to 12 m beside the road in closed forest. Box x 1318 to 1690, y 3718 to 3890, at most 12.6 m moved. Climb 14.1 m as before, steepest 30 m 23.8 to 24.1 degrees, measured where the line did not move.
+- **Moved: the blue 32653267, off the roof of a barn.** Box x 3580 to 3632, y 1721 to 1782, at most 7.5 m moved. Climb 2.2 m, steepest 30 m 24.7 to 25.3 degrees, also measured elsewhere on the line (the points of a moved line are spaced anew).
+- **Moved: the blue 31971895, off the west end of the gondola station's roof.** Box x 5181 to 5205, y 2779 to 2819, at most 4.7 m moved. Climb 4.3 m, steepest 30 m 18.7 to 19.2 degrees.
+- **Moved: run 8 (31971899, red), off a small pond to its south bank.** Box x 4471 to 4518, y 4015 to 4028, at most 6.9 m moved. Climb 5.1 to 4.7 m, steepest 30 m 26.6 to 27.0 degrees. Copy ec5389742006 has all four lines, figures in `queue-copies.md`.
+- **Left: two places of 49861747 among trees.** At (687 to 788, 3411 to 3474) it goes through a grove. The way round it on the north-west side (38 m) makes the steepest 30 m rise from 23.8 to 25.6 or more, in three versions tried. At (2057 to 2232, 3590 to 3770) it goes about 200 m through open forest without a lane, 40 to 100 m beside the forest road (row 1956).
+- Also left: 32653267 ends under the roof of the bottom gondola station, 103965400 ends over the open shed of its own chairlift, and 31971902 follows a strip of trees up to 10.6 m from its road.
+
+## Saint-Cergue (2027-01-02)
+
+- **Moved: Corps de Garde (264170699, red), off the corner of a fenced tennis court** beside the bottom lift. Box x 1108 to 1140, y 777 to 808, at most 8.4 m moved. Climb 0.4 m, steepest 30 m 21.3 to 22.3 degrees, measured higher up where the line did not move, 364 to 367 m long. Copy 2aeba4151edb, figures in `queue-copies.md`.
+
+## Brunni-Haggenegg (2027-01-02)
+
+- **Moved: the unnamed blue 198419774, off the roof of a small hut at its valley end.** It now goes through the gap of about 6 m between the hut and the restaurant, over neither roof. Box x 2232 to 2272, y 771 to 784, at most 7.4 m moved. Climb 2.0 to 2.3 m, steepest 30 m 17.6 to 17.7 degrees, 886 to 890 m long. Copy 89c2704d4437, figures in `queue-copies.md`.
+- 198419775 ends between its lift and a building, over no roof. 198419777 follows the edge of two stands of trees, under 10 m. Both left.
+
+## Wispile, Brunni-Holzegg, Charmey, Gantrisch-Gurnigel, Kiental, Vals, Tschentenalp, Jeizinen, Rosswald, San Bernardino-Pian Cales, Skilift Oberiberg (2027-01-02)
+
+- **Nothing to move.**
+- Charmey: Nouvelle Bleue (315160092) goes about 60 m through a stand of trees at (4640 to 4665, 2185 to 2250). An open strip lies 15 to 25 m east of it, but it ends among trees at y 2185 (row 1955).
+- Wispile: 63 (95407365) crosses a small stand of trees for about 35 m at (1330 to 1362, 1553 to 1572), with open ground on both sides and no one clear lane.
+- Brunni-Holzegg: Talabfahrt Rickenbach (723894023) goes under leafless trees at (880 to 950, 665 to 675), where no lane is seen. Ski route 22 (328471742) follows the south edge of its lane, up to 8 m.
+- Gantrisch-Gurnigel: the piece shared by three runs passes the mountain restaurant at (455 to 476, 660 to 690) and touches its eave by less than 1 m.
+- Vals: the black valley run 149958537 lies in tree shade at (4655 to 4713, 2029), 5 to 13 m from its road at a hairpin.
