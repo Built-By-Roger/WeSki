@@ -6,7 +6,8 @@ Newest first. Day-to-day changes are in the git history and the merged pull requ
 
 ## 2027-01-02: closed mountains (#1171)
 
-Owners' decision: Unterberg (closed for good) is out of the app; days saved there still open. Graukogel, Heutal, Echo Valley (Nagano), Geihoku Kokusai, Grand Sunpia Inawashiro and Hida Funayama
+Owners' decision: Unterberg (closed for good) and Näsfjället (bankrupt since 2021, no buyer) are out of the app; days saved there
+still open. Graukogel, Heutal, Echo Valley (Nagano), Geihoku Kokusai, Grand Sunpia Inawashiro and Hida Funayama
 Arkopia say that they do not run this winter. Sources: `docs/CLOSED_THIS_WINTER.md`. Not tried on a real phone.
 
 ## 2026-12-31: directions free for everyone, costumes only with a pass

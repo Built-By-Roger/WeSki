@@ -17088,28 +17088,6 @@
   ]
  },
  {
-  "id": "nasfjallet",
-  "name": "N\u00e4sfj\u00e4llet",
-  "region": "Dalarna, Sweden",
-  "tz": "Europe/Stockholm",
-  "lat": 61.37431,
-  "lon": 12.92613,
-  "baseLat": 61.38006,
-  "baseLon": 12.93573,
-  "top": 824,
-  "base": 652,
-  "trails": 12,
-  "lifts": 1,
-  "zones": true,
-  "bytes": 203165,
-  "checked": true,
-  "coarse": true,
-  "ext": [
-   1946,
-   1890
-  ]
- },
- {
   "id": "nashoba-valley",
   "name": "Nashoba Valley",
   "region": "Massachusetts, USA",

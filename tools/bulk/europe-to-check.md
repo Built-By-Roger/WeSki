@@ -64,7 +64,7 @@ This file is the reference: a mountain gets its result in the last column.
 | 31 | Skigebiet Hündle-Thalkirchdorf (`hundle-thalkirchdorf`) | Bavaria, Germany | 12 | 8 |  | done 2026-12-26, `full-checks-x.md` |
 | 32 | Skigebiet Grasgehren (`grasgehren`) | Bavaria, Germany | 12 | 4 |  | done 2026-12-26, `full-checks-x.md` |
 | 33 | Crévacol (`crevacol`) | Valle D'Aosta, Italy | 12 | 3 |  | not possible: its site refuses us |
-| 34 | Näsfjället (`nasfjallet`) | Dalarna, Sweden | 12 | 1 |  | waits: closed for good, the owner has the question |
+| 34 | Näsfjället (`nasfjallet`) | Dalarna, Sweden | 12 | 1 |  | closed: taken out of the app 2027-01-02 (#1171) |
 | 35 | Gstaad - Saanen - Rougemont (`gstaad-saanen-rougemont`) | Bern, Switzerland | 11 | 10 |  | done 2026-12-26, `full-checks-x.md` |
 | 36 | Le Chazelet (`le-chazelet`) | Hautes-Alpes, France | 11 | 7 | part of its levels read 2026-12-24 | done 2026-12-26, `full-checks-x.md` |
 | 37 | leMelette (`lemelette`) | Vicenza, Italy | 11 | 7 |  | done 2026-12-26, `full-checks-x.md` |

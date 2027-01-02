@@ -35,6 +35,7 @@ How: "Taking a mountain out" in `ADDING_MOUNTAINS.md`.
 | Mountain | Why, and where it says so (read 2027-01-02) |
 | --- | --- |
 | Unterberg (`unterberg`) | closed for good (its own site, www.schigebiet-unterberg.at; heute.at; schneehoehen.de, September 2026) |
+| Näsfjället (`nasfjallet`) | bankrupt since 2021 and for sale (siljannews.se); Swedish news of spring 2026, seen in search results only, says still without a buyer. Not said to be closed for good: if a new owner opens it, bring it back |
 
 ## Closed for the winter
 
