@@ -857,3 +857,16 @@ Trips with today's directions and with v.1.3.0: Elsigenalp 924, Hunter 924; none
 The two moved lines are exceptions to the light/dark test, which stays at 0.00: the Talabfahrt's road lies in deep shade, and the KMC path is no forest cut.
 
 The three map test suites pass. Nothing was tried on a real phone.
+
+## 2027-01-02, later: six lines led off buildings, trees and a pond
+
+| Mountain | Live build before | Copy | What changed |
+| --- | --- | --- | --- |
+| Gstaad-Saanen-Rougemont (`gstaad-saanen-rougemont`) | 99550baa4fd5 | 1778071e2202 (`-air`) | 80 on its forest road, at most 22.3 m moved; 83, 82, 46 and 70 round the buildings they crossed, at most 15.3 m |
+| Rinerhorn (`rinerhorn`) | a2ec2695b184 | 5ff42cd32bc2 (`-air`) | 4b Spina round the shore of the Nülli See instead of over it, at most 26.7 m moved |
+
+Climb and steepest 30 m of each line are in `aerial-check-swiss-2.md`. No level, colour or guess mark changed.
+
+Trips with today's directions and with v.1.3.0, the same result for both: Gstaad 760, Rinerhorn 364; none lost, none with more or less ground above the skier's level, none over 5 minutes longer. No run lost its way in or out (37 and 43 checked). The three map test suites pass. Nothing was tried on a real phone.
+
+All six are exceptions to the light/dark test, which stays at 0.00: five cross open ground or water, where there is no cut, and the forest road of 80 lies in shade.
