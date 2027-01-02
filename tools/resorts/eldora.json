@@ -35,6 +35,35 @@
   "skimap": 508,
   "web": "https://www.eldora.com/"
  },
+ "way_pts": {
+  "463932030": {
+   "pts": [
+    [-105.606029, 39.940062],
+    [-105.605286, 39.940604],
+    [-105.605182, 39.94072],
+    [-105.604706, 39.941091],
+    [-105.60445, 39.941246],
+    [-105.604194, 39.941436],
+    [-105.603996, 39.9416],
+    [-105.603895, 39.94172],
+    [-105.603684, 39.94198],
+    [-105.603522, 39.942206],
+    [-105.603257, 39.942694],
+    [-105.603059, 39.943237],
+    [-105.603007, 39.94349],
+    [-105.602717, 39.944044],
+    [-105.602529, 39.944371],
+    [-105.602426, 39.944499],
+    [-105.602078, 39.944861],
+    [-105.6019, 39.945044],
+    [-105.601609, 39.945309],
+    [-105.600942, 39.945735],
+    [-105.599998, 39.946276]
+   ],
+   "len": 892,
+   "why": "Line lay in closed forest up to 19 m south-east of its cut for about 300 m, box x 790-985, y 1370-1665. Moved onto the one continuous cut seen on the enlarged USGS photo (2027-01-02). Photo score 0.07 to 0.11 (tree shadow covers half of the cut). Climb 0 m before and after, steepest 30 m 26.4 to 26.6 degrees at x 1085-1107, y 1863-1889, a place that did not move; no trip changed."
+  }
+ },
  "area_name": "Eldora",
  "area_buffer": 300,
  "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
