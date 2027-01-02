@@ -26,6 +26,15 @@ Findings, and from 2027-01-02 on also moved lines. Every map was pulled fresh, a
 | Airolo Pesciüm (`airolo-pescium`) | 0cbcb2f20328 | 2,200 m | 9 / 9 | 16 of 16 | 0 |
 | Elsigenalp (`elsigenalp`) | 08a5524032fb | 2,100 m | 12 / 12 | 21 of 22 | 5 |
 | Savognin (`savognin`) | 44815bd16bfb | 2,200 m | 17 / 17 | 19 of 24 | 1 |
+| Arolla (`arolla`) | 75d328b54534 | 2,300 m | 6 / 6 | 8 of 12 | 2 |
+| Ovronnaz (`ovronnaz`) | dd9f5061af5e | 2,200 m | 7 / 7 | 13 of 14 | 1 |
+| Gstaad-Saanen-Rougemont (`gstaad-saanen-rougemont`) | 99550baa4fd5 | 2,000 m | 22 / 22 | 20 of 20 | 11 |
+| Melchsee-Frutt (`melchsee-frutt`) | 3c2588814f8e | 2,100 m | 15 / 15 | 28 of 28 | 3 |
+| Rinerhorn (`rinerhorn`) | a2ec2695b184 | 2,100 m | 7 / 7 | 11 of 14 | 7 |
+| Jakobshorn (`jakobshorn`) | aeac1c03d16c | 2,100 m | 14 / 14 | 24 of 34 | 4 |
+| Splügen-Tambo (`splugen-tambo`) | d0a9e7c3ff5c | 2,050 m | 9 / 9 | 14 of 14 | 3 |
+| Vercorin (`vercorin`) | 85a484fa01ac | 2,250 m | 9 / 9 | 20 of 24 | 7 |
+| Betelberg (`betelberg`) | 698b8a361290 | 1,950 m | 10 / 10 | 20 of 20 | 4 |
 
 ## Andermatt-Sedrun
 
@@ -113,3 +122,44 @@ Findings, and from 2027-01-02 on also moved lines. Every map was pulled fresh, a
 ## Savognin (2027-01-02)
 
 - **Nothing to move.** Tigia lies on its road the whole way down, Lai Lung over the clearing and beside its road. List only: Tiem (31981611) crosses a stream bed at (2540, 990), where the photo shows no bridge.
+
+## Arolla, Ovronnaz (2027-01-02)
+
+- **Nothing to move.** Piste des Hotels (Arolla) follows its thin forest track; Grande Creuse (Ovronnaz, 842014054) lies in the shaded half of its cut.
+
+## Gstaad-Saanen-Rougemont (2027-01-02)
+
+- **Moved: five lines, four of them off a building.** Every limit of the rule for such cases holds (below). The light/dark score stays at 0.00 for all five.
+
+| Run | Why | Box | Farthest moved | Climb | Steepest 30 m |
+| --- | --- | --- | --- | --- | --- |
+| 80 (92938531, blue) | lay in trees up to 22 m beside its forest road | x 3630 to 3900, y 750 to 1010 | 22.3 m | 2.5 to 0.3 m | 19.1 to 19.6 |
+| 83 (95407325, red) | crossed a house at (3125, 1208); now on the road round it | x 3040 to 3230, y 1150 to 1250 | 12.4 m | 3.4 to 3.5 m | 20.8 to 21.0 |
+| 82 (86249806, blue) | crossed a barn at (2089, 545) | x 2060 to 2120, y 535 to 560 | 7.7 m | 1.4 to 1.5 m | 22.3 to 22.6 |
+| 46 (86249830, blue) | crossed a farmhouse at (4868, 1704) | x 4845 to 4890, y 1680 to 1735 | 10.9 m | 2.6 m as before | 16.1 to 17.0 |
+| 70 (95463096, red) | crossed farm buildings at (5862, 2998) | x 5810 to 5920, y 2980 to 3020 | 15.3 m | 1.5 m as before | 23.0 to 23.4 |
+
+- For 80, 82, 46 and 70 the steepest 30 m lie where the line did not move: the small rise comes from the points being spaced anew. Copy 1778071e2202, figures in `queue-copies.md`.
+- 87 (95407359) follows the bed of a small creek (row 1950), and 89 (1314726631) crosses the bed of a mountain stream 30 m from the road bridge (row 1951).
+- Left: 70 touches the corner of a shed at (6130, 2842). The lower part of 80 lies up to 13 m off its road at (3474, 525), because on the road the steepest 30 m would rise to 23 degrees. 79 (1314723111) and 71 (95409398) go through narrow gaps with no clear lane beside them.
+
+**The rule for such cases** (controller, 2027-01-02): a line that runs over a building or a pond may be led round it without asking when it moves less than 50 m, no level gets harder by it, the steepest 30 m stay under 20 (green), 25 (blue) or 30 degrees (red), or rise by no more than 2 degrees where they were over that already, and no trip is lost. It is written down here each time.
+
+## Melchsee-Frutt (2027-01-02)
+
+- **Nothing to move.** The lines lie on roads and open alp. 1493264630 crosses the frozen lake beside the resort's own lift there (known, `links-over-water.md`).
+
+## Rinerhorn (2027-01-02)
+
+- **Moved: 4b Spina (478619601, ski route), off the water.** It ran over the northern tip of a snow pond at (1750 to 1785, 1773 to 1800). The resort's map for 2026/27 (Davos Klosters piste map, page 2, api.davos.ch, read 2027-01-02, 00:44 UTC) draws the pond as "Nülli See" and 4b on its north side. The line now follows that shore, about 20 m off the water. Box x 1695 to 1845, y 1755 to 1845, at most 26.7 m moved. Length 795 to 797 m, climb 0.3 to 0 m. Steepest 30 m from 22.8 to 24.1 degrees at (1288, 1737), where the line did not move. Copy 5ff42cd32bc2, figures in `queue-copies.md`.
+- The ski route 1 Zün (154483815) goes 160 m through trees at (1690 to 1834, 2616 to 2693), which is allowed.
+
+## Jakobshorn (2027-01-02)
+
+- **Nothing to move.** Gämpen and the Waldabfahrt lie on their lanes and roads; the red Bräma runs pass the snow pond on its bank. The ski routes Müli and Teufi go through open forest.
+- Teufi (103548294) crosses the Dischma stream where the photo shows no bridge (row 1952).
+
+## Splügen-Tambo, Vercorin, Betelberg (2027-01-02)
+
+- **Nothing to move.** Splügen's Funpiste (904506152) passes over a hut of 5 m at its foot, (1020, 1715). Vercorin's Bisse (764294962) is the flat path along the old water channel, not the forest road 50 m south of it, which lies up to 40 m higher.
+- Betelberg: runs 1 and 2 (4380593 and 783684282) meet at the gondola's middle station. That point lies inside the building, so the last 30 m of each are drawn over its roof. Left, because the lift's own point is the join.
