@@ -302,6 +302,24 @@ joins, new runs and lifts, then rebuild, preview and publish. Their edits land i
 `links`. **Before rebuilding a mountain any other way, merge or close its open `studio/<id>` pull request**
 (`git ls-remote origin 'refs/heads/studio/*'`), and never undo a Studio edit without asking: the owner looked at it.
 
+## Taking a mountain out
+
+Only on the owners' decision, and only when a current source says it has closed (2027-01-02, #1171). Days saved there
+must keep their name, map and replay, so the map itself stays:
+
+1. `hold` and `hold_by_hand` with the reason and source in `tools/resorts/<id>.json`, so no rebuild lists it again.
+2. Move its entry from `public/data/index.json` to `GONE` in `src/resorts.js`, with `available: true`. That takes it out of the
+   list, search, globe, public page and sitemap; a saved day, a download and a group there still open. An old `/?skip=<id>` link goes
+   to the start screen and says that the map is not available.
+3. **Leave** the id in `public/data/r2.json`, its files in R2 (live `data/<id>/`) and its entry in `src/emergency.json`.
+4. Delete `public/photos/<id>.jpg` and `<id>-s.jpg` and its entry in `public/photos/cards.json`.
+5. Take it out of the Forecast: its row and `idAliases` in `public/forecast/catalog-index.json`, its entry in
+   `public/forecast/detail/<country>.json` (write both with `tools/catalog_json.py`) and the old id in
+   `tools/forecast_catalog_ids.json`. A newly built catalog could bring it back under its OpenSkiMap id: look.
+6. A row in `CLOSED_THIS_WINTER.md`. To bring it back, undo all of this.
+
+A mountain that only pauses stays in, with a note: `not_running` in `MAP_CONFIG.md`.
+
 ## Map storage (Cloudflare R2)
 
 Since 2026-11-21 every mountain's map files live in Cloudflare R2 (bucket `skiwithme-maps`), except Jay Peak, which

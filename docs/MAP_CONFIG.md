@@ -240,6 +240,11 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
   offices and visitor centres become places; walking guideposts, boards and maps are left out (Galibier-Thabor had 139).
   Without the key every named information point is a place, as before. Say why in `info_places_note`.
 
+## A mountain that does not run this winter (`not_running`, 2027-01-02)
+
+`not_running`: the season as it is shown ("2026-27"), with `not_running_note`: why and where it says so. `build_index.py`
+copies it to `notRunning` in `index.json`, and the card says it. List and steps: `CLOSED_THIS_WINTER.md`.
+
 ## Only what the resort itself shows (existence check, 2026-11-20)
 
 The owner found a lift and runs at Sunday River (Merrill Hill II and runs toward it) that are not on the resort's map.

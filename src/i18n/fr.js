@@ -1526,4 +1526,5 @@ export default {
   3822: "Une seule couleur",
   3840: "Autorisez les notifications pour que votre Apple Watch vous tapote le poignet avant chaque changement de direction.",
   3841: "Verrouillez votre iPhone avant de le ranger, pour que votre Apple Watch puisse vous tapoter le poignet.",
+  3860: "Cette station de ski ne fonctionne pas cet hiver ({0}).",
 };

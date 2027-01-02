@@ -57,7 +57,7 @@ import { forecastPoints } from './forecast/catalog.js';
 import { FRAME, createDayPicture, trackParts } from './daypic.js';
 import { riddenLines, shootDay } from './daymap.js';
 import { loadWeather, loadSnowMap, loadHistory as loadSnowHistory, describeCode, hourIndex, skiNotes } from './weather.js';
-import { COMING_SOON } from './resorts.js';
+import { COMING_SOON, GONE } from './resorts.js';
 import { Clouds } from './clouds.js';
 import { runCard, runRating, ratingNotes, pinPieces } from './runcard.js';
 import { dragPanel, dragStops } from './drag.js';
@@ -298,10 +298,11 @@ function saveStartFilters() {
   const v = { fav: !!S.favOnly, ...S.mf };
   if (JSON.stringify(prefs.get('startFilters', null)) !== JSON.stringify(v)) prefs.set('startFilters', v);
 }
-const placeById = (id) => PLACES.find((r) => r.id === id);
+// a closed mountain (GONE) is in no list, but days saved there keep its name and its map
+const placeById = (id) => PLACES.find((r) => r.id === id) || GONE.find((r) => r.id === id);
 // Ski days in from other apps and out as files (#1024)
 const dayFiles = createDayFiles({
-  sessions, places: () => PLACES, here: () => (S.place && S.resort && S.geo ? { id: S.place.id, geo: S.geo, resort: S.resort } : null), inApp: inPhoneApp(),
+  sessions, places: () => [...PLACES, ...GONE], here: () => (S.place && S.resort && S.geo ? { id: S.place.id, geo: S.geo, resort: S.resort } : null), inApp: inPhoneApp(),
   saved: () => { S.allDays = null; return loadHistory(); }, redraw: () => { if (S.sheet === 'history' || S.sheet === 'session') renderSheet(); },
   toast: (m) => toast(m, 5000), modal: (html) => showModal(/* safe: made in src/dayfilesui.js */ html), closeModal: () => hideModal(), fmtDate: (x) => fmtDay(x),
 });
@@ -615,7 +616,8 @@ async function boot() {
   // Straight to the map when rejoining a group (you're mid-ski-day) or when asked to skip.
   const back = takeReopen(), saved = reopened(prefs.get('group', null), !!back);
   if (saved) prefs.set('group', saved);
-  if (!kidLink && (saved || back || q.has('skip'))) {
+  const gone = !saved && !back && GONE.some((r) => r.id === q.get('skip'));   // an old link to a closed mountain: the start screen
+  if (!kidLink && !gone && (saved || back || q.has('skip'))) {
     const want = (saved && saved.resort) || back?.resort || q.get('skip') || 'jay-peak';
     try {
       await initMap(placeById(want)?.available ? want : 'jay-peak');
@@ -630,6 +632,7 @@ async function boot() {
   }
   try {
     await openStart(); hideSplash();
+    if (gone) toast('That mountain\'s map is not available.');
     if (kidLink) childJoin(kidLink);
     showAlert();
     if (!alertTap) acctReady.then(() => powder.check()).catch(() => {});
@@ -986,6 +989,8 @@ function thumbPic(r) {
 }
 
 const STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"><path d="M12 3.200l2.700 5.600 6.100.8-4.500 4.200 1.100 6.100L12 17l-5.400 2.900 1.100-6.100L3.200 9.600l6.100-.8z"/></svg>';
+/** A mountain that is closed for the winter (`notRunning`, "2026-27": docs/CLOSED_THIS_WINTER.md). */
+const notRunningText = (r) => t('This ski area does not run this winter ({0}).', r.notRunning);
 // r.trails counts the names of runs: 0 means that our data has no names there, not that there are no runs, so it is left out
 function resortCard(r) {
   const fav = S.favs.has(r.id);
@@ -993,6 +998,7 @@ function resortCard(r) {
   return `<button class="back" data-act="resort-back">‹ All mountains</button>${photo}
     <div class="head">${photo ? '' : thumbSvg(r)}<div class="grow"><h2>${esc(r.name)}</h2>${r.under ? `<p class="local" translate="no">${esc(r.under)}</p>` : ''}<p class="region">${esc(r.region)}</p></div><button class="fav ${fav ? 'on' : ''}" data-act="fav" data-id="${esc(r.id)}">${STAR}${fav ? 'Favorite' : 'Favorite'}</button></div>
     ${r.available ? `<div class="facts"><div><b>${fmtVert(r.top)}</b><span>Summit</span></div><div><b>${fmtVert(r.top - r.base)}</b><span>Vertical</span></div>${r.trails > 0 ? `<div><b>${esc(r.trails)}</b><span>Trails</span></div>` : ''}<div><b>${esc(r.lifts)}</b><span>Lifts</span></div></div>
+      ${r.notRunning ? `<p class="note map-note" data-info="not-running"><b>${esc(notRunningText(r))}</b></p>` : ''}
       ${r.checked === false ? '<p class="note map-note">Trail ratings not yet checked against the resort’s own list: they come from OpenStreetMap. Signs on the mountain always win.</p>' : ''}
       ${r.coarse ? '<p class="note map-note">Lower-detail terrain for this mountain: the 3D slopes look smoother than they are.</p>' : ''}
       <button class="ski-here" data-act="ski-here" data-id="${esc(r.id)}">Ski Here</button>
@@ -3825,6 +3831,7 @@ function sheetClosures() {
 
 /** One line for the More tab: the open counts, or why there are none. */
 function liveSummary() {
+  if (S.place?.notRunning) return notRunningText(S.place);
   const st = S.live;
   if (!st) return t('Loading…');
   if (st.assumed) return t('No live status for this mountain');

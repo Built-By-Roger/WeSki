@@ -4,6 +4,11 @@
 then. Some of it has been replaced since. For what holds now read `CLAUDE.md` and the document for the job.
 Newest first. Day-to-day changes are in the git history and the merged pull requests.
 
+## 2027-01-02: closed mountains (#1171)
+
+Owners' decision: Unterberg (closed for good) is out of the app; days saved there still open. Graukogel, Heutal, Echo Valley (Nagano), Geihoku Kokusai, Grand Sunpia Inawashiro and Hida Funayama
+Arkopia say that they do not run this winter. Sources: `docs/CLOSED_THIS_WINTER.md`. Not tried on a real phone.
+
 ## 2026-12-31: directions free for everyone, costumes only with a pass
 
 Owner decision: directions anywhere on the mountain are free, with no account; the pass keeps their voice (in a group

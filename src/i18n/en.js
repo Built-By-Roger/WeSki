@@ -2038,4 +2038,6 @@ export default {
   // wrist taps on the Apple Watch (#1115)
   3840: "Allow notifications so your Apple Watch taps your wrist before each turn.",
   3841: "Lock your iPhone before you put it away, so your Apple Watch can tap your wrist.",
+  // a ski area that is closed for the winter (#1171)
+  3860: "This ski area does not run this winter ({0}).",
 };

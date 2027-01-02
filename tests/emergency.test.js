@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { iso1A2Code } from '@rapideditor/country-coder';
 import DATA from '../src/emergency.json';
+import { GONE } from '../src/resorts.js';
 import { emergencyFor, mainNumber, telHref, fmtCoords, nearestLift, nearestRun, sourceHost } from '../src/emergency.js';
 
 const INDEX = JSON.parse(readFileSync(new URL('../public/data/index.json', import.meta.url), 'utf8'));
@@ -22,7 +23,7 @@ const COUNTRY_NAME = new Intl.DisplayNames(['en'], { type: 'region' });
 
 describe('emergency numbers data', () => {
   it('has each mountain in the country it lies in, so the numbers are the right ones', () => {
-    for (const r of INDEX) {
+    for (const r of [...INDEX, ...GONE]) {
       const { country } = DATA.resorts[r.id];
       const at = [[r.lon, r.lat], [r.baseLon, r.baseLat]].map((p) => iso1A2Code(p, { level: 'territory' })).join('/');
       expect(at, `${r.id}: summit/base`).toBe(ON_A_BORDER[r.id] ?? `${country}/${country}`);
@@ -30,8 +31,8 @@ describe('emergency numbers data', () => {
       expect([country, COUNTRY_NAME.of(country), country === 'US' && 'USA'], r.id).toContain(r.region.split(', ').at(-1));
     }
   });
-  it('has an entry for every built mountain, and none for mountains that do not exist', () => {
-    expect(Object.keys(DATA.resorts).sort()).toEqual(INDEX.map((r) => r.id).sort());
+  it('has an entry for every built mountain and every closed one a saved day can open, and none for others', () => {
+    expect(Object.keys(DATA.resorts).sort()).toEqual([...INDEX, ...GONE].map((r) => r.id).sort());
   });
   it('gives every country in use its general numbers, each dialable', () => {
     for (const r of Object.values(DATA.resorts)) expect(DATA.general[r.country], r.country).toBeTruthy();

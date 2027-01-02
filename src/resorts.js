@@ -4,3 +4,10 @@
 // main.js also leaves out any entry within 15 km of a built mountain, and tests/resorts-list.test.js checks it.
 export const COMING_SOON = [
 ];
+
+// Mountains taken out of the app because they have closed (docs/CLOSED_THIS_WINTER.md). They are in no list, search,
+// globe or forecast, but a day saved there, a download or a group still finds its name and its map here, so their files
+// stay in the map storage (their ids stay in public/data/r2.json) and their country stays in src/emergency.json.
+export const GONE = [
+  { id: 'unterberg', name: 'Unterberg', region: 'Lower Austria, Austria', tz: 'Europe/Vienna', lat: 47.9384, lon: 15.81931, baseLat: 47.93334, baseLon: 15.83484, top: 1334, base: 921, trails: 11, lifts: 5, zones: true, bytes: 425825, checked: false, coarse: true, ext: [3780, 2352], available: true },
+];
