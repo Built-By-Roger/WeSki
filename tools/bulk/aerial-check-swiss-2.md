@@ -46,6 +46,16 @@ Findings, and from 2027-01-02 on also moved lines. Every map was pulled fresh, a
 | Grächen (`grachen`) | 7a006466c6e3 | 2,250 m | 7 / 7 | 25 of 30 | 3 |
 | Visperterminen (`visperterminen`) | 9c26bc83b130 | 2,250 m | 8 / 8 | 8 of 8 | 8 |
 | Zuoz (`zuoz`) | 04cdce213759 | 2,250 m | 7 / 7 | 14 of 14 | 0 |
+| Carì (`cari`) | 4a7919c7a731 | 2,000 m | 4 / 4 | 5 of 8 | 2 |
+| San Bernardino Confin (`confin-san-bernardino`) | 2659e6f22122 | 2,050 m | 2 / 2 | 7 of 12 | 3 |
+| Nax Mont-Noble (`nax-mont-noble`) | a35f0b413999 | 2,200 m | 8 / 8 | 9 of 10 | 4 |
+| Grüsch-Danusa (`grusch-danusa`) | c31bbbb72345 | 1,950 m | 11 / 11 | 18 of 18 | 5 |
+| Hochwang (`hochwang`) | 12643cc2648c | 1,950 m | 7 / 7 | 7 of 8 | 3 |
+| La Berra (`la-berra`) | 2f8b90d5b68f | 1,700 m | 7 / 7 | 10 of 10 | 3 |
+| Schwarzsee (`schwarzsee`) | e2ca03570e62 | 1,800 m | 7 / 7 | 10 of 10 | 4 |
+| Axalp (`axalp`) | cdb570c62ac9 | 1,850 m | 6 / 6 | 8 of 8 | 6 |
+| Ebenalp-Horn (`ebenalp-horn`) | 8d4832c1bab0 | 1,750 m | 9 / 9 | 11 of 12 | 3 |
+| Les Bugnenets-Savagnières (`bugnenets-savagnieres`) | 7bbf2c5b3e27 | every run | 7 / 7 | 20 of 20 | 5 |
 
 ## Andermatt-Sedrun
 
@@ -191,3 +201,18 @@ Findings, and from 2027-01-02 on also moved lines. Every map was pulled fresh, a
 - Lines left at the edge of their lane, each about 10 m or less from it: Bellwald's Sektion Flesch (670654569), Saas-Grund 482088065 and Grächen's Hannigalp-Grächen (255403576), which follows the shaded south-east side of its cut. One leg of the Giwstrasse in Visperterminen (36781628) lies up to 12 m beside its road for about 50 m, in shade, and was left as well.
 - Visperterminen: the unnamed link 888419345 goes among trees at (2232 to 2260, 1175 to 1205), 12 to 15 m from a lane. Only the lower half of that lane can be seen, so it is no continuous cut and the line stays.
 - Jaun: 337481339 passes over a white thing 4 m wide at (1267, 1443), which cannot be recognised as a building. Saas-Grund: Trift (33002212) passes 1 m beside a small flat roof at the Kreuzboden station.
+
+## La Berra (2027-01-02)
+
+- **Moved: Le Brand (20315073951), off a roof at the valley station**, (588, 2235). Box x 550 to 638, y 2208 to 2286, at most 7.1 m moved. Climb 0 m and steepest 30 m 19 degrees, both as before.
+- **Moved: Les Pointes (60315159506), between the hut and the station.** Box x 475 to 522, y 2278 to 2324, at most 3.9 m moved. Climb 2.0 to 2.3 m, steepest 30 m 17 degrees as before. Copy 1335a8a5407f has both lines, figures in `queue-copies.md`.
+
+## Carì, San Bernardino Confin, Nax, Grüsch-Danusa, Hochwang, Schwarzsee, Axalp, Ebenalp-Horn, Les Bugnenets-Savagnières (2027-01-02)
+
+- **Nothing to move.**
+- San Bernardino Confin: three runs cross a stream where the photo shows no bridge, and the photo shows a carpet lift that the map lacks (row 1954). 31744550 follows the shaded side of its lane, about 10 m from the middle.
+- Nax: Grands Esserts (918328532) lies about 7 m inside the south edge of its lane for 35 m.
+- Grüsch-Danusa: run 9 (1463685938) goes for 110 m through a band of trees 15 to 25 m beside the cleared road. A track is seen at both ends of that piece, so it is a way of its own.
+- Hochwang: Plongga (1348774975) goes for about 100 m under trees between two meadows, from (1948, 1390) to (1952, 1290). The photo shows no lane to move it to.
+- Ebenalp-Horn: run 9 (1421617519) follows its own open lane 20 to 40 m beside the road.
+- Les Bugnenets-Savagnières: Combe (151541054) and Stade (151541060) follow their forest roads, up to 7 m off. The unnamed red 151542176 crosses a loose stand of trees at (1330 to 1470, 1330 to 1365), where no cleared lane is seen.
