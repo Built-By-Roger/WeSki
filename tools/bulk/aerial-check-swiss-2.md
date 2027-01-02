@@ -35,6 +35,17 @@ Findings, and from 2027-01-02 on also moved lines. Every map was pulled fresh, a
 | Splügen-Tambo (`splugen-tambo`) | d0a9e7c3ff5c | 2,050 m | 9 / 9 | 14 of 14 | 3 |
 | Vercorin (`vercorin`) | 85a484fa01ac | 2,250 m | 9 / 9 | 20 of 24 | 7 |
 | Betelberg (`betelberg`) | 698b8a361290 | 1,950 m | 10 / 10 | 20 of 20 | 4 |
+| Elm (`elm`) | 080d675b60ae | 1,900 m | 9 / 9 | 15 of 16 | 4 |
+| Tschiertschen (`tschiertschen`) | 460af2701ca0 | 2,050 m | 14 / 14 | 9 of 10 | 9 |
+| Wildhaus (`wildhaus`) | 070deca87ada | 1,800 m | 19 / 19 | 13 of 18 | 7 |
+| Bellwald (`bellwald`) | 8120d2a5773c | 2,250 m | 6 / 6 | 7 of 8 | 4 |
+| Jaun (`jaun-gastlosen-bergbahnen`) | e38afb970e4f | 1,900 m | 5 / 5 | 8 of 8 | 3 |
+| Madrisa (`madrisa`) | 1ed17c570398 | 2,050 m | 11 / 11 | 21 of 24 | 7 |
+| La Fouly (`la-fouly`) | 0fa87c32dd7c | 2,150 m | 4 / 4 | 8 of 8 | 3 |
+| Saas-Grund (`saas-grund`) | 9b00065d879e | 2,250 m | 7 / 7 | 5 of 12 | 4 |
+| Grächen (`grachen`) | 7a006466c6e3 | 2,250 m | 7 / 7 | 25 of 30 | 3 |
+| Visperterminen (`visperterminen`) | 9c26bc83b130 | 2,250 m | 8 / 8 | 8 of 8 | 8 |
+| Zuoz (`zuoz`) | 04cdce213759 | 2,250 m | 7 / 7 | 14 of 14 | 0 |
 
 ## Andermatt-Sedrun
 
@@ -163,3 +174,20 @@ Findings, and from 2027-01-02 on also moved lines. Every map was pulled fresh, a
 
 - **Nothing to move.** Splügen's Funpiste (904506152) passes over a hut of 5 m at its foot, (1020, 1715). Vercorin's Bisse (764294962) is the flat path along the old water channel, not the forest road 50 m south of it, which lies up to 40 m higher.
 - Betelberg: runs 1 and 2 (4380593 and 783684282) meet at the gondola's middle station. That point lies inside the building, so the last 30 m of each are drawn over its roof. Left, because the lift's own point is the join.
+
+## Wildhaus (2027-01-02)
+
+- **Moved: Galferroute (119461806, ski route), off a barn.** It ran over the roof at (6415, 2836) and now passes beside it, at most 7.4 m moved over 37 m. Climb 20.1 to 20.4 m. Steepest 30 m from 23 to 24 degrees at (5863, 2797), where the line did not move: the points were spaced anew. Copy 860fe7c3e4c7, figures in `queue-copies.md`.
+- 31139450 ends at its lift inside the hall of the valley chair. Left, as at Betelberg.
+
+## Madrisa (2027-01-02)
+
+- **Moved: run 4 (1444770312, blue), off the water.** It crossed the edge of a small tarn at about (1893, 3200). Box x 1877 to 1906, y 3159 to 3260, at most 12 m moved over 100 m. Climb 1.2 to 0.7 m, steepest 30 m 23 degrees as before.
+- **Moved: run 10 (49180509, red), out of a stream.** It ran through the water beside the road bridge; now it follows the road over the bridge. Box x 3043 to 3097, y 1691 to 1817, at most 12 m moved over 130 m. Climb 4.6 m and steepest 30 m 19 degrees, both as before. Copy c24675bf926b has both lines.
+
+## Elm, Tschiertschen, Bellwald, Jaun, La Fouly, Saas-Grund, Grächen, Visperterminen, Zuoz (2027-01-02)
+
+- **Nothing to move.**
+- Lines left at the edge of their lane, each about 10 m or less from it: Bellwald's Sektion Flesch (670654569), Saas-Grund 482088065 and Grächen's Hannigalp-Grächen (255403576), which follows the shaded south-east side of its cut. One leg of the Giwstrasse in Visperterminen (36781628) lies up to 12 m beside its road for about 50 m, in shade, and was left as well.
+- Visperterminen: the unnamed link 888419345 goes among trees at (2232 to 2260, 1175 to 1205), 12 to 15 m from a lane. Only the lower half of that lane can be seen, so it is no continuous cut and the line stays.
+- Jaun: 337481339 passes over a white thing 4 m wide at (1267, 1443), which cannot be recognised as a building. Saas-Grund: Trift (33002212) passes 1 m beside a small flat roof at the Kreuzboden station.
