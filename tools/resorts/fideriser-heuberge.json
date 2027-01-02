@@ -32,5 +32,23 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "way_pts": {
+  "614133723": {
+   "pts": [
+    [9.716259, 46.868832],
+    [9.721035, 46.867467],
+    [9.721191, 46.867442],
+    [9.721361, 46.867434],
+    [9.72153, 46.867376],
+    [9.721763, 46.867261],
+    [9.722845, 46.866949],
+    [9.724496, 46.866359],
+    [9.725199, 46.866223],
+    [9.725976, 46.866202]
+   ],
+   "len": 801,
+   "why": "swisstopo photo read 2027-01-02: the line crossed the north-east corner of a hut roof at about (1219, 1169); led a few metres north of the hut over open ground"
+  }
  }
 }

@@ -81,6 +81,19 @@ Findings, and from 2027-01-02 on also moved lines. Every map was pulled fresh, a
 | San Bernardino-Pian Cales (`san-bernadino-pian-cales`) | 8d54b225e7f3 | 2,150 m | 2 / 2 | 8 of 8 | 6 |
 | Brunni-Haggenegg (`brunni-haggenegg`) | fb7e08bbfc9b | 1,900 m | 5 / 5 | 10 of 10 | 16 |
 | Skilift Oberiberg (`skilift-oberiberg`) | 25259f67d935 | 1,850 m | 3 / 3 | 8 of 8 | 6 |
+| Kandersteg (`kandersteg`) | 047ee2a7743c | 2,500 m | 3 / 3 | 11 of 12 | 8 |
+| Marbachegg (`marbachegg`) | 1213bc75cc42 | 2,500 m | 5 / 5 | 8 of 8 | 12 |
+| Aeschiallmend (`aeschiallmend`) | f0fca0cb506d | 2,500 m | 3 / 3 | 8 of 8 | 6 |
+| Amden-Arvenbüel (`amden-arvenbuel`) | f13049f0e9dd | 2,500 m | 5 / 5 | 6 of 6 | 17 |
+| Rathvel (`rathvel`) | 15e74c8ae2fc | 2,500 m | 4 / 4 | 6 of 6 | 6 |
+| Saint-George (`saint-george`) | 30aa11c31338 | 2,500 m | 2 / 2 | 4 of 4 | 6 |
+| Degersheim (`degersheim`) | ff837f118179 | 2,500 m | 2 / 2 | 6 of 6 | 6 |
+| Hohwald-Beatenberg (`hohwald-beatenberg`) | e6e51b3e12f4 | 2,500 m | 4 / 4 | 6 of 6 | 8 |
+| Jaunpass (`jaunpass`) | d1db6707d246 | 2,500 m | 4 / 4 | 4 of 4 | 6 |
+| Sarn-Heinzenberg (`sarn-heinzenberg`) | 12eda7672e8b | 2,100 m | 10 / 10 | 4 of 4 | 21 |
+| Fideriser Heuberge (`fideriser-heuberge`) | fb3e481aa037 | 2,250 m | 5 / 5 | 6 of 6 | 11 |
+| Avers (`avers`) | e35b4e19ceb9 | 2,250 m | 5 / 5 | 5 of 6 | 6 |
+| Leysin (`leysin`) | f393346126bb | 2,000 m | 12 / 12 | 22 of 24 | 24 |
 
 ## Andermatt-Sedrun
 
@@ -286,3 +299,30 @@ Findings, and from 2027-01-02 on also moved lines. Every map was pulled fresh, a
 - Brunni-Holzegg: Talabfahrt Rickenbach (723894023) goes under leafless trees at (880 to 950, 665 to 675), where no lane is seen. Ski route 22 (328471742) follows the south edge of its lane, up to 8 m.
 - Gantrisch-Gurnigel: the piece shared by three runs passes the mountain restaurant at (455 to 476, 660 to 690) and touches its eave by less than 1 m.
 - Vals: the black valley run 149958537 lies in tree shade at (4655 to 4713, 2029), 5 to 13 m from its road at a hairpin.
+
+## Amden-Arvenbüel (2027-01-02)
+
+- **Moved: the unnamed blue 422718886, off the roof of a house,** through the grass gap between the house and the trees. Box x 1478 to 1495, y 708 to 778, at most 7.3 m moved. Climb 1.8 m as before, steepest 30 m 4.8 to 5.9 degrees, 273 to 276 m long.
+- **Moved: the unnamed blue 422718879, off the roof of a hut,** round its west side. Box x 1352 to 1372, y 1164 to 1247, at most 10.1 m moved. No climb, steepest 30 m 19.0 to 19.3 degrees, 644 to 647 m long. Copy fe3d10dd7a0e has both, figures in `queue-copies.md`.
+- Left: the last 30 m of 422718882 go through a belt of trees along a stream at (1425 to 1452, 515 to 542), with no gap seen. 422718881 goes under one large tree at (1155 to 1175, 1085 to 1095).
+
+## Sarn-Heinzenberg (2027-01-02)
+
+- **Moved: the unnamed blue 27178655, off the roof of a hut,** round its south side. Box x 1137 to 1213, y 1214 to 1238, at most 14.9 m moved. Climb 0.7 to 0.8 m, steepest 30 m 19.8 to 20.8 degrees at (1252 to 1290, 1245 to 1250), where the line did not move (the points of a moved line are spaced anew), 1,530 to 1,537 m long.
+- **Moved: the unnamed blue 27178652, out of a clump of spruce** onto the continuous grass strip just south of it. Box x 2287 to 2440, y 1567 to 1593, at most 24.4 m moved. Climb 2.1 m as before, steepest 30 m 23.0 to 23.8 degrees at (2783 to 2817, 1740 to 1753), where the line did not move, 2,112 to 2,121 m long. Copy f0cc9a3791f0 has both, figures in `queue-copies.md`.
+- Left: 27178659 clips a stack of silage bales, 27178651 passes over some bales and through the garden north of a house, 27178657 crosses a farm's concrete yard at (1018 to 1032, 2015 to 2030), and 27178653 goes through low bushes. None lies over a roof.
+
+## Fideriser Heuberge (2027-01-02)
+
+- **Moved: the unnamed blue 614133723, off the corner of a hut's roof and a small shed,** a few metres north of them. Box x 1185 to 1250, y 1157 to 1182, at most 5.9 m moved. Climb 1.0 m as before, steepest 30 m 23.5 to 24.0 degrees at (1051 to 1092, 1218 to 1234), where the line did not move, 801 to 802 m long. Copy 8371767ce82b, figures in `queue-copies.md`.
+- Left: 614133724, 614133727 and 614133728 pass buildings by 3 to 5 m, over no roof. 614133728 crosses two small streams at (1720, 715) and (1850, 610).
+
+## Kandersteg, Marbachegg, Aeschiallmend, Rathvel, Saint-George, Degersheim, Hohwald-Beatenberg, Jaunpass, Avers, Leysin (2027-01-02)
+
+- **Nothing to move.**
+- Jaunpass: the blue 313545905 crosses a belt of spruce for about 45 m at (1318 to 1350, 858 to 893), with no gap seen (row 1957).
+- Avers: the black 1569649698 crosses the gravel bed of the river at (1720 to 1800, 900 to 980) with no bridge seen, 1569649701 the stream at (1800 to 1830, 1085 to 1120) beside building works, and 1569649697 a gravel gully at (1010 to 1060, 690 to 780) (row 1958). 1569649701 also passes over the yard of the small lift's base hut.
+- Kandersteg: 532072383 lies in the trees beside its road, up to about 12 m at (2822, 1026), mostly under 9 m.
+- Marbachegg: the blue 548908745 goes about 45 m between two stands of trees in deep shade at (2299 to 2343, 533 to 567).
+- Leysin: 48740079 touches trees at the edge of its lane for a few metres at (1620 to 1632, 2460 to 2540). The runs at the lift stations end at the stations.
+- Rathvel, Saint-George, Degersheim, Aeschiallmend and Hohwald-Beatenberg: some lines follow the edge of their lane or touch a tree, all under 10 m.
