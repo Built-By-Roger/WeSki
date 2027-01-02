@@ -936,3 +936,16 @@ Climb and steepest 30 m of each line are in `aerial-check-swiss-2.md`. No level,
 Trips with today's directions and with v.1.3.0, the same result for both: Amden-Arvenbüel 60, Sarn-Heinzenberg 24, Fideriser Heuberge 60; none lost, none with more ground above the skier's level, none over 5 minutes longer. No run lost its way in or out (11, 13 and 9 checked). The three map test suites pass. Nothing was tried on a real phone.
 
 All five are exceptions to the light/dark test, whose score does not rise: they cross open ground.
+
+## White Pass and Eldora, lines only (2027-01-02, #837)
+
+| Mountain | Live build before | Copy | What changed |
+| --- | --- | --- | --- |
+| White Pass (`white-pass`) | 37507010c222 | f8931373dddf (`-air`) | Base Area Access (green) onto its lane, at most 13.3 m moved |
+| Eldora (`eldora`) | 28d14b5ace85 | 1da01090b89e (`-air`) | Alpenhorn (black) onto its cut, at most 19.3 m moved |
+
+Climb, steepest 30 m and photo score of each line are in `aerial-check-us-1.md`. No level, colour or guess mark changed.
+
+Trips with today's directions and with v.1.3.0, the same result for both: White Pass 480, Eldora 760; none lost, none with more ground above the skier's level, none over 5 minutes longer. No run lost its way in or out (72 and 73 checked). The three map test suites pass. Nothing was tried on a real phone.
+
+Both are exceptions to the light/dark test, whose score rises by less than 0.05: the old line lay in trees and the lane is seen as one strip, half of it in shade.

@@ -7,12 +7,12 @@ Compared with the live maps of 2026-12-28 (`queue-copies.md`, "Cleaning the queu
 | copy | can be done now on a corrected copy of the live map: the place and the level are known | 2 | 0 |
 | rebuild | right on the live map, changed there by hand: repeat it, or check that it held, after a rebuild (cut points stay in the row) | 199 | 1 |
 | extract | a new OpenStreetMap extract | 550 | 363 |
-| resort | the resort: its map, its list or its word | 440 | 84 |
+| resort | the resort: its map, its list or its word | 442 | 84 |
 | photo | an aerial photo or laser picture we may use | 59 | 14 |
 | release | a change to the app or the build, or its next release | 106 | 6 |
 | season | a date: look again when the season or the page changes | 21 | 3 |
 | owner | a decision of the owner | 4 | 1 |
-| **all** | | **1381** | **472** |
+| **all** | | **1383** | **472** |
 
 **High** means: the resort shows a run or lift that we lack, a level may be too easy, or directions lead wrong or find no way.
 Every other row is closed; its State says why. When you change a word, change the count above too (`grep -c` on the word).
@@ -1865,6 +1865,8 @@ Read on the resorts' own maps and lift lists. All need the extract; effects on d
 | 1957 | Jaunpass (`jaunpass`) | the unnamed blue 313545905 crosses a belt of spruce for about 45 m at (1318 to 1350, 858 to 893), and the photo shows no gap there. Stays as live | where does the run pass the trees | the resort's own winter map or a winter photo | `aerial-check-swiss-2.md`, 2027-01-02 | **resort** |
 | 1958 | Avers (`avers`) | the black 1569649698 crosses the river bed at (1720 to 1800, 900 to 980) with no bridge on the photo; 1569649701 crosses the stream at (1800 to 1830, 1085 to 1120) and 1569649697 a gravel gully at (1010 to 1060, 690 to 780). Nothing hidden or moved | is there a bridge or a snow crossing at each place | the resort's own winter map or its word | `aerial-check-swiss-2.md`, 2027-01-02 | **resort** |
 | 1959 | Eldora (`eldora`) | the blue Reel It In (1443965732) goes through closed forest from (1710, 2000) to (1645, 1895), and the photo shows no cut under the line. Stays as live | where does this run go | the resort's own map or a newer photo | `aerial-check-us-1.md`, 2027-01-02 | **resort** |
+| 1960 | Timberline Lodge (`timberline-lodge`) | four runs go through closed forest and the photo shows no cut under them: the green EZ Way (49396712) about 250 m from (2985, 1860) to (2800, 1800); the green Waterline (52559091) about 200 m at (3475, 2240 to 2440); the black Wy'East (52549432) about 100 m at (3430 to 3500, 2620 to 2700); the blue Uncle Jon's Band (54583693) about 100 m at (3200 to 3240, 2500 to 2590). All stay as live | where do these runs go | the resort's own map or a winter photo | `aerial-check-us-1.md`, 2027-01-02 | **resort** |
+| 1961 | Lost Trail (`lost-trail`) | the green Candy Stick (473190446) goes about 170 m through open forest at (1808 to 1895, 2620 to 2770), and the photo shows no lane there. Stays as live | where does this run go | the resort's own map or a winter photo | `aerial-check-us-1.md`, 2027-01-02 | **resort** |
 | 1537 | Métabief (`metabief-mont-d-or`) | Fraisier (400871230, 470 m) goes through closed forest; the photo shows no cut and no track under it. It stays on the map (a missing cut hides nothing) | the true line, or proof that the run is gone | the resort's own current map; a new extract | `aerial-check-france-3.md`, 2026-12-27 | **resort** |
 | 1538 | Roc d'Enfer (`roc-d-enfer`) | the lower half of an unnamed blue link (177028016, 606 m) goes through closed forest with no track to be seen; both its ends lie on Les Sapins. It stays on the map | whether the link exists | the resort's own current map; a new extract | `aerial-check-france-3.md`, 2026-12-27 | **resort** |
 | 1539 | Montagnes de Lans (`montagnes-de-lans`) | Hirondelles (331655169, blue) lies up to 19 m beside a clear narrow cut, for about 200 m between the Roche Rousse cut and the Trois Buissons lift. Not moved: the photo does not show where skiers enter the cut, and the visible way in climbs about 6 m | where the run leaves Bartavelles and enters the cut | a new extract; a skier's track | `aerial-check-france-4.md`, 2026-12-27 | **extract** |
