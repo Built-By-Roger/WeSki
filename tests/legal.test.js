@@ -65,13 +65,30 @@ describe('powder alert notifications (#1020)', () => {
   it('name every push service a message can go to, and the most mountains, in the privacy page', async () => {
     const { pushHost } = await import('../worker/webpush.js');
     const { MAX_MOUNTAINS } = await import('../src/powder.js');
-    const row = privacy.slice(privacy.indexOf('<b>Notification services</b>'), privacy.indexOf('<b>Weather</b>'));
+    const row = privacy.slice(privacy.indexOf('<b>Powder alert notifications</b>'), privacy.indexOf('<b>Our email providers</b>'));
     for (const [maker, address] of [['Google', 'https://fcm.googleapis.com/x'], ['Apple', 'https://web.push.apple.com/x'],
       ['Mozilla', 'https://updates.push.services.mozilla.com/x'], ['Microsoft', 'https://a.notify.windows.com/x']]) {
       expect(pushHost(address), maker).toBeTruthy();
       expect(row).toContain(maker);
     }
     expect(privacy).toContain(`the mountains you picked (${MAX_MOUNTAINS} at most)`);
+  });
+});
+
+describe('what the pages promise and the code does (#1168)', () => {
+  it('the abuse, live-wait and recovery-copy times, and the watch and the lock screen', async () => {
+    const { LIVE_KEEP_S } = await import('../src/waits.js');
+    expect(LIVE_KEEP_S).toBe(3600);
+    expect(privacy).toContain('Live reports are deleted after one hour');
+    expect(privacy).toMatch(/recovery copies of our databases for up to 30 days/);
+    expect(privacy).toMatch(/Lock screen and Apple Watch/);
+  });
+  it('the year-of-birth question comes before "Use my location" for a forecast pin', () => {
+    expect(main).toMatch(/AGE_GATED = new Set\(\[[^\]]*'fc-pin-locate'/);
+    expect(main).toMatch(/startsWith\('fc-'\)\) \{ if \(!AGE_GATED\.has\(act\) \|\| ageOk\(/);
+  });
+  it('the signature line of the assessment stays empty here', () => {
+    expect(read('docs/DATA_PROTECTION_ASSESSMENT.md')).toMatch(/Signed off for Built By Roger LLC: _{20} \(name, date\)/);
   });
 });
 

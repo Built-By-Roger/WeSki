@@ -231,8 +231,8 @@ without the entitlement (the workflow prints a warning) and only the year-of-bir
   consent given through the store; the app's safety limits still apply. Remaining uncertainty: the Fifth Circuit appeal,
   and exactly what counts as "enforcing".
 - **Connecticut.** `docs/DATA_PROTECTION_ASSESSMENT.md` is the written data protection assessment for location data
-  (Conn. Gen. Stat. 42-522 and the minors' sections). Kept in the repository, not published; Connor signs and dates it;
-  review yearly.
+  (Conn. Gen. Stat. 42-522 and the minors' sections). The working version is in this public repository; Connor signs and dates a
+  copy that is kept privately; review yearly.
 - **Warranty disclaimer (terms 13)** is now in capitals and names merchantability. Under UCC 2-316, a disclaimer of
   merchantability must name it and be conspicuous, if the UCC applies to an app at all; it costs nothing to meet.
 - **Liability, release and indemnity (14, 17)** re-read against Connecticut law: no change.
@@ -356,9 +356,10 @@ battery is low the app draws the map lighter and asks for fewer positions; while
 sees a "battery low" flag (never the level), on by default and switchable off on the Group screen and in More.
 
 Groups: private, joined only with a code from a friend. Display names and meeting-point names are filtered for offensive
-words; any member can block another (neither then sees the other); the creator can remove a member, who cannot rejoin;
+words; any member can block another (neither then sees the other); the creator can remove a member, whose
+membership then cannot be used again;
 anyone can leave; every member's card has "Report this person", an in-app form (reason and note) that our server
-emails to us at once, and we review reports promptly. Group
+emails to us (normally at once), and we review reports promptly. Group
 data is deleted 12 hours after last activity.
 
 Age: the first time someone creates or joins a group, signs in or sends anything, the app asks the year of birth;

@@ -242,7 +242,7 @@ export class GroupClient {
   /** The phone keeps its key, so it can come back to the group as the same member. */
   leave() { this.sayLeft(this.since && this.stay(), this.stay()); this.stop(); }
   close() { this.send({ t: 'close' }); }
-  /** Creator only: take a member out of the group; they cannot rejoin it. */
+  /** Creator only: take a member out of the group; that member number cannot be used in it again. */
   remove(id) { this.send({ t: 'remove', id }); }
   /** Family groups, the parent only: ask for a child code (it arrives as handlers.invite), let someone waiting in. */
   invite() { return this.send({ t: 'invite' }); }
